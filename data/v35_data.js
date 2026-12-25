@@ -28,17 +28,19 @@ window.V35 = {
  // 이벤트 도전: 무리를 차례로 물리치고 마지막 우두머리까지 이기면 깬 것이다. 처음 깨면 rw (펫), 다시 깨면 again.
  // lv 는 짐승 레벨(우두머리는 +2), hp 는 우두머리의 HP 배수. 싸움 사이에 HP는 돌아오지 않고, 져도 잃는 것은 없다
  stages: [
-  {k: 'crest', n: '볏이 무리의 장난', d: '마을 곳간을 어지럽히는 볏이 무리를 쫓아내자', lv: 6, rec: 'Lv5~8', hp: 1.9, boss: '우두머리 잿볏이',
+  {k: 'crest', n: '볏이 무리의 장난', d: '마을 곳간을 어지럽히는 볏이 무리를 쫓아내자', lv: 6, rec: 'Lv5~8', hp: 3.4, boss: '우두머리 잿볏이',
    waves: [['leafcrest', 'wavecrest'], ['flamecrest', 'suncrest'], ['ashcrest']], rw: {sh: 300, pet: [['ashcrest', 6]]}, again: {sh: 80}},
-  {k: 'lion', n: '사자 떼의 습격', d: '초원에 나타난 사자 떼를 막아 내자', lv: 13, rec: 'Lv12~15', hp: 2.1, boss: '갈기왕 붉은사자',
+  {k: 'lion', n: '사자 떼의 습격', d: '초원에 나타난 사자 떼를 막아 내자', lv: 13, rec: 'Lv12~15', hp: 3.8, boss: '갈기왕 붉은사자',
    waves: [['lion_tawny', 'lion_tawny'], ['lion_green', 'lion_tawny'], ['lion_red']], rw: {sh: 700, pet: [['lion_red', 13]]}, again: {sh: 150}},
-  {k: 'dino', n: '가시룡의 골짜기', d: '골짜기를 차지한 가시룡 무리를 몰아내자', lv: 20, rec: 'Lv19~22', hp: 2.3, boss: '골짜기의 주인 노란줄무늬룡',
+  {k: 'dino', n: '가시룡의 골짜기', d: '골짜기를 차지한 가시룡 무리를 몰아내자', lv: 20, rec: 'Lv19~22', hp: 4.1, boss: '골짜기의 주인 노란줄무늬룡',
    waves: [['dino_brown', 'dino_red'], ['dino_yellow', 'dino_brown', 'dino_red'], ['dino_yellow']], rw: {sh: 1200, pet: [['dino_yellow', 20]]}, again: {sh: 250}},
-  {k: 'horn', n: '뿔 짐승 대행진', d: '고원을 내달리는 뿔 짐승 떼를 멈춰 세우자', lv: 28, rec: 'Lv27~30', hp: 2.5, boss: '선두의 비취뿔',
+  {k: 'horn', n: '뿔 짐승 대행진', d: '고원을 내달리는 뿔 짐승 떼를 멈춰 세우자', lv: 28, rec: 'Lv27~30', hp: 4.5, boss: '선두의 비취뿔',
    waves: [['emberhorn', 'tidehorn'], ['silverhorn', 'emberhorn', 'tidehorn'], ['jadehorn']], rw: {sh: 2000, pet: [['jadehorn', 28]]}, again: {sh: 400}},
-  {k: 'king', n: '사자왕의 포효', d: '대륙의 사자들을 이끄는 황금 사자왕에게 도전하자', lv: 36, rec: 'Lv35~40', hp: 2.8, boss: '황금 사자왕',
+  {k: 'king', n: '사자왕의 포효', d: '대륙의 사자들을 이끄는 황금 사자왕에게 도전하자', lv: 36, rec: 'Lv35~40', hp: 4.5, boss: '황금 사자왕',
    waves: [['lion_red', 'lion_green', 'lion_tawny'], ['lion_red', 'lion_red', 'lion_green'], ['lion_gold']], rw: {sh: 4000, pet: [['lion_red', 36, 1]]}, again: {sh: 800}}
  ],
+ // 이벤트 도전의 무리(hp, atk)와 우두머리 공격력(batk) 배수
+ stageT: {hp: 1.5, atk: 1.12, batk: 1.25},
  // 보스를 처음 물리쳤을 때 함께 받는 펫 (보스 이름표: [펫 ID, 레벨])
  bossPet: {sand: ['dino_brown', 18], wind: ['silverhorn', 26]},
  // 싸움에 펫이 한 마리만 나서게 되면서 보스의 HP를 이만큼 곱해 낮춘다 (v3.4 의 값은 펫 둘 기준이었다)
@@ -84,9 +86,11 @@ window.V35 = {
  // 알: 품고 걸으면 부화한다. 한 번에 3개까지. 등급 1 보통, 2 귀한, 3 빛나는. steps 는 부화까지의 걸음, shiny 는 빛나는 개체로 태어날 확률
  egg: {max: 3, steps: [0, 300, 500, 800], shiny: [0, .08, .15, 1], drop: .025, rare: .2},
  // 필드 보스: 지역마다 한 마리. 물리치면 respawn 걸음 뒤에 다시 나타난다. hp, atk 는 배수, lv 는 그 지역 가장 높은 레벨에 더하는 값
- fboss: {zones: ['lake', 'south', 'jungle', 'coast', 'volcano', 'dry', 'highland'], lv: 3, hp: 2.6, atk: 1.12, respawn: 500, egg: .35, book: .2,
+ fboss: {zones: ['lake', 'south', 'jungle', 'coast', 'volcano', 'dry', 'highland'], lv: 3, hp: 4.4, atk: 1.28, respawn: 500, egg: .35, book: .2,
   books: ['bk_poison', 'bk_stun', 'bk_weak', 'bk_brk', 'bk_drain', 'bk_sleep']},
  // 투기장: 차례로 이겨 올라간다. team 은 상대의 펫(한꺼번에 나온다), lv 는 레벨. 처음 이기면 rw, 다시 이기면 조개 lv×12
+ // arenaT: 상대 펫의 HP와 공격력 배수 [첫 상대의 값, 한 명 올라갈 때마다 더하는 값]
+ arenaT: {hp: [2.6, .09], atk: [1.15, .018]},
  arena: [
   {n: '풋내기 조련사 도토리', lv: 5, team: ['ppul', 'leaf'], rw: {sh: 200, item: [['herb', 5]]}},
   {n: '물가의 조련사 미르', lv: 8, team: ['pond', 'brook'], rw: {sh: 300, egg: [1]}},
@@ -102,9 +106,14 @@ window.V35 = {
   {n: '투기장의 주인 천둥', lv: 45, team: ['lion_gold', 'dino_blue', 'emberhorn'], rw: {sh: 8000, egg: [3], pet: [['silverhorn', 40, 1]]}}
  ],
  // 마을 건물 안으로 들어가기: at 은 그 집이 놓인 대륙 칸. 문 칸은 집 아래쪽의 걸을 수 있는 칸으로 저절로 잡힌다 (door: [x, y] 로 직접 정할 수도 있다)
- bld: {chief: {at: [95, 164]}, hospital: {at: [101, 175]}, store: {at: [98, 157]}, bank: {at: [113, 168]}},
+ // room 은 방의 종류(hospital 병원, store 상점, bank 은행, chief 족장의 집), n 은 이름, shop 은 그 상점이 쓰는 판매 목록, who 는 안에 있는 사람 이름
+ bld: {chief: {at: [95, 164], room: 'chief'}, hospital: {at: [101, 175], room: 'hospital'}, store: {at: [98, 157], room: 'store', shop: 'village'}, bank: {at: [113, 168], room: 'bank'},
+  p_hospital: {at: [169, 108], room: 'hospital', n: '해안 병원', who: '의원 물보라'}, p_store: {at: [174, 106], room: 'store', n: '해안 상점', shop: 'port', who: '점원 갈매'}},
  // 도감에서 아직 만나지 못한 종도 그림과 정보를 모두 보여 줄지 (false 로 바꾸면 예전처럼 그림자와 ??? 로 나온다)
  dexAll: true,
+ // 칭호: 업적을 이루면 그 업적 이름을 칭호로 달 수 있다. 달고 있는 동안의 능력치 (h 체력, a 공격, d 방어, s 순발)
+ title: {k50: {h: 5}, k300: {a: 2}, k1000: {a: 4, h: 10}, w10: {s: 1}, w30: {s: 3}, c10: {h: 8}, call: {h: 20}, hall: {d: 2}, e1: {h: 5}, e5: {a: 2, d: 2}, bd: {h: 10}, s1: {s: 2},
+  t20: {d: 3}, t40: {a: 5, d: 5}, b4: {a: 3, h: 15}, g4: {a: 6, d: 4, h: 20, s: 2}, fb: {a: 3}, ar6: {d: 2, s: 1}, ar12: {a: 5, s: 3}, eg5: {h: 8}, bk3: {d: 1}},
  // 확률
  shinyRate: .012,  // 야생 싸움 한 번에 빛나는 짐승이 나올 확률
  findRate: .012,   // 한 걸음마다 길에서 무언가를 주울 확률
