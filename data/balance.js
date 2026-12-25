@@ -84,5 +84,12 @@ zones:{
  icecave:{level:[24,28],count:[2,4],young:.1,tough:{hp:1.18,atk:1.08,up:29,max:15}, // 얼음 굴 Lv24~43
   wild:{icegator:3,frostneck:3,frosthorn:2,rock:2,snowtiger:1,silver_cragdragon:1}},
  aurora:{level:[28,33],count:[2,4],young:.08,tough:{hp:1.2,atk:1.1,up:34,max:14}, // 오로라 언덕 Lv28~47
-  wild:{snowcrest:3,snowbird:3,frosthorn:3,snowtiger:3,frostneck:2,lion_gold:1}}
+  wild:{snowcrest:3,snowbird:3,frosthorn:3,snowtiger:3,frostneck:2,lion_gold:1}},
+ // ----- 태고의 섬 (v3.7). 다 키운 뒤에 가는 곳. 선착장(isle)은 싸움이 없다. 밤에는 v37_data.js 의 night 표가 더해진다 -----
+ primal:{level:[36,41],count:[2,4],young:0,tough:{hp:1.26,atk:1.1,up:43,max:8}, // 태고의 밀림 Lv36~49
+  wild:{fossilcrest:5,amberneck:4,dino_yellow:2,boltfang:1}},
+ starfall:{level:[42,48],count:[2,4],young:0,tough:{hp:1.3,atk:1.12,up:50,max:7}, // 별똥별 분지 Lv42~55
+  wild:{magmahorn:4,boltfang:3,fossilcrest:2,amberneck:2,primelion:1}},
+ abyss:{level:[47,53],count:[2,4],young:0,tough:{hp:1.34,atk:1.14,up:55,max:5}, // 땅속 깊은 굴 Lv47~58
+  wild:{magmahorn:4,amberneck:3,boltfang:2,primelion:1}}
 }};
