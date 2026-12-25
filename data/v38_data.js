@@ -53,6 +53,9 @@ window.V38={
    [150,{gear:[['wep','g95']]}],[150,{gear:[['arm','g95']]}],[150,{gear:[['acc','g95']]}],[240,{gear:[['wep','g110']]}],[240,{gear:[['arm','g110']]}],[240,{gear:[['acc','g110']]}]]},
  /* 여러 층으로 된 굴. list 의 f 는 2층부터 차례로 {k 종류(n 보통, h 레벨업 명당, r 쉼터, b 맨 아래층), lv 레벨, th 모습(theme), t 나오는 짐승, chest 상자 둘, boss 명당의 우두머리}
     at 1층에서 내려가는 계단의 자리, boss 굴 주인의 종, first 처음 쓰러뜨렸을 때, ore 캐는 자리 [재료, 빛깔] (깊어질수록 뒤의 것). xp 보통 층의 경험치 배수, hx 명당은 같은 레벨대 사냥터의 몇 배, bhp, batk 굴 주인의 세기 */
+ /* 환생. lv 할 수 있는 레벨, rate 물려받는 몫, xpMul 전에 가 본 레벨까지의 경험치 배수, over 이만큼 넘게 높은 짐승은 경험치를 더 쳐 주지 않는다, gifts [이름, 설명, 한 번 고를 때마다 늘어나는 몫], ghost 전생의 나 */
+ rebirth:{lv:100,rate:.2,xpMul:2,over:10,gifts:{x:['빠른 발자국','경험치를 20% 더 받는다',.2],s:['부자의 손','스톤을 30% 더 받는다',.3],c:['짐승의 마음','포획이 15% 더 잘 된다',.15]},
+  ghost:{hp:4.5,atk:.6,bp:{sk:[{kind:'atk',w:3},{n:'지난 생의 일격',kind:'one',m:1.5,w:2},{n:'별빛 휩쓸기',kind:'all',m:.9,w:2}],phase:[{hp:.4,msg:'그림자가 푸르게 타오른다!',fx:'up',t:4}]}}},
  caves:{xp:1.3,hx:1.2,bhp:6.5,batk:1.1,
   bp:{sk:[{kind:'atk',w:3},{n:'굴 무너뜨리기',kind:'all',m:.85,w:2},{n:'짓밟기',kind:'one',m:1.6,w:2},{n:'천장 떨어뜨리기',kind:'all',m:1.7,charge:'굴 천장이 우르르 흔들린다…',w:1}],phase:[{hp:.35,msg:'굴 주인이 미친 듯이 날뛰기 시작한다!',fx:'up',t:5}]},
   theme:{
@@ -123,3 +126,5 @@ window.V38={
 /* 기술서를 새 기술에 맞춘다: 물건 이름표(bk_*)는 그대로 두고 가르치는 기술만 바꾼다. 없어진 기술서(맹독, 자장가, 껍질)는 비슷한 것으로 바꿔 준다. 상점에서는 「펫 기술 상점」만 판다 */
 (()=>{const A=window.V35,K=window.V38.skills;if(!A||!K)return;const N={bk_poison:'bk_stun',bk_sleep:'bk_stun',bk_brk:'bk_mega'},fix=o=>{if(!o||typeof o!='object')return;if(Array.isArray(o)&&typeof o[0]=='string'&&N[o[0]])o[0]=N[o[0]];for(const v of Object.values(o))fix(v)};
  A.books={};for(const k in K.list){const s=K.list[k];A.books[s.bk]={n:`기술서 「${s.n}」`,book:[s.n,'s_'+k],p:0}}A.bookShop={};if(A.fboss)A.fboss.books=['bk_stun','bk_up','bk_weak'];for(const k in A)if(k!='books'&&k!='fboss')fix(A[k])})();
+/* ---------- 환생 업적과 칭호 ---------- */
+(()=>{const B=window.V35;if(!B||!window.V38.rebirth)return;Object.assign(B.title||(B.title={}),{rb1:{h:120,a:14,d:12,s:5},rb3:{h:220,a:26,d:22,s:9},rb7:{h:400,a:48,d:40,s:16}});Object.assign(B.ach||(B.ach={}),{rb1:{sh:50000,egg:[3]},rb3:{sh:120000,egg:[3,3]},rb7:{sh:300000,egg:[3,3,3]}})})();
