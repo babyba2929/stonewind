@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-25 15:05 KST'</script>
+<script>window.__BUILD='2026-12-25 15:22 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 길들여 동료로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -480,7 +480,7 @@ async function gang(us,t){const d=st(t),gd=bx(t).guard,ps=us.map(u=>{const a=st(
   else{b.lt=now();b.lx=(bx(t).x-b.x)*.5;b.ly=(bx(t).y-b.y)*.5}}
  await sleep(run?380:170);
  t.hp=Math.max(0,t.hp-sum);if(t.hp<=0)bKill(us,t);bx(t).fl=now();bx(t).rx=Math.sign(bx(t).x-bx(us[0]).x)*16;B.gm={u:t,t0:now()};B.fx.push({u:t,t0:now(),el:0});snd(gd?'guard':cr?'crit':'hit');B.ft.push({u:t,t:'-'+sum,t0:now(),c:e>=EGOOD?'#ffe066':e<=EBAD?'#bcd':'#fff'});hud();
- log(`합동 공격! ${nm(t)}에게 ${sum}의 피해 (${ps.map(p=>p.dm).join(' + ')}).${cr?' 제대로 들어갔다!':''}${e>=EGOOD?' 속성 상성이 좋다!':e<=EBAD?' 속성 상성이 나쁘다…':''}`);await sleep(700);
+ log(`합동 공격! ${nm(t)}에게 ${sum}의 피해 (${ps.map(p=>p.dm).join(' + ')}).${cr?' 제대로 들어갔다!':''}${!V35.batEl?'':e>=EGOOD?' 속성 상성이 좋다!':e<=EBAD?' 속성 상성이 나쁘다…':''}`);await sleep(700);
  if(t.hp<=0){bx(t).dt=now();snd('faint');await msg(`${nm(t)}${j(nm(t),'이','가')} 쓰러졌다.`,600)}}
 
 /* ----- 탑승 -----
@@ -1757,7 +1757,7 @@ function bBar(u,b,foe,s){const big=foe&&B.boss,bw=big?72:46,top=b.y+(big?16:9),x
  if(fq&&UISK[id]){const hp=fq.hp||[0,0,fq.w,fq.h],k=bw/fq.w,fx=x+hp[0]*k,fy=top+hp[1]*k,fw=hp[2]*k,fh=hp[3]*k;bh=fq.h*k;uiDraw(g,'bar_frame_foe',x,top,bw,bh);if(r>0){g.save();g.beginPath();g.rect(fx,fy,fw*r,fh);g.clip();uiDraw(g,id,fx,fy,fw,fh);g.restore()}}
  else{g.fillStyle='#2b1a10';g.fillRect(x-1,top-1,bw+2,7);g.fillStyle=r>.5?'#4fbf5a':r>.25?'#f0b429':'#e2452c';g.fillRect(x,top,bw*r,5)}
  if(!foe){const t=u.hp+' / '+s.mhp;g.font='bold 10px '+FONT;const rd=u==S.hero&&B.rp,tx=rd?x+bw+3:b.x,ty=rd?top+bh/2+3.5:top+bh+10;g.textAlign=rd?'left':'center';if(rd)g.font='bold 9px '+FONT;g.lineWidth=3;g.strokeStyle='#2b1a10';g.fillStyle='#fff';g.strokeText(t,tx,ty);g.fillText(t,tx,ty);g.textAlign='center';if(rd)bBarRide(B.rp,b,top+bh+4)}
- if(s.el){const ex=x-10,ey=top+bh/2;if(!uiDraw(g,UIEL[s.el],ex-8,ey-8,16,16)){g.fillStyle=EL[s.el].c;g.strokeStyle='#2b1a10';g.lineWidth=1.5;g.beginPath();g.arc(ex,ey,8,0,7);g.fill();g.stroke();g.font='11px '+FONT;g.fillStyle='#fff';g.textAlign='center';g.fillText(ELN[s.el],ex,ey+4)}if(s.ea)bEl2(s,ex,ey)}}
+ if(s.el&&V35.batEl){const ex=x-10,ey=top+bh/2;if(!uiDraw(g,UIEL[s.el],ex-8,ey-8,16,16)){g.fillStyle=EL[s.el].c;g.strokeStyle='#2b1a10';g.lineWidth=1.5;g.beginPath();g.arc(ex,ey,8,0,7);g.fill();g.stroke();g.font='11px '+FONT;g.fillStyle='#fff';g.textAlign='center';g.fillText(ELN[s.el],ex,ey+4)}if(s.ea)bEl2(s,ex,ey)}}
 // 발밑 고리: 지금 명령을 받는 쪽(초록), 고를 수 있는 상대(노랑)
 function bRing(x,y,z,c){const rx=24+z*9;g.save();g.beginPath();g.ellipse(x,y+1,rx,rx*.46,0,0,7);g.globalAlpha=.22;g.fillStyle=c;g.fill();g.globalAlpha=.95;g.lineWidth=2.5;g.strokeStyle=c;g.stroke();g.restore()}
 // 진형 시험 전투 (개발자 메뉴). 가상 인원과 적으로 자리 배치를 확인한다.
@@ -1777,8 +1777,8 @@ async function formTest(){log('진형 시험 전투\n가상 인원으로 자리 
 const now=()=>performance.now();
 async function hit(u,t,mult,label,pow){const a=bSt(u),d=bSt(t);if(bDodge(u,t,a,d))return bMiss(u,t,label);const e=a.ea&&d.ea?emul2(a.ea,d.ea):1;let dm=Math.max(1,Math.round((a.atk*mult*e-d.def*.4)*rnd(.9,1.1)*(u.w?[.9,.85,.78,.7,.62][B.foes.length-1]||.6:1)));const cr=Math.random()<bCrit(a,d);if(cr)dm=Math.round(dm*1.5);if(bx(t).guard)dm=Math.ceil(dm/2);const rs=rideSplit(u,t,a,mult,e,cr,dm),dm2=rs[1],rm=rs[2];dm=rs[0];let fell=null;
  log(`${nm(u)}의 ${label||'공격'}!`);const b=bx(u),ha=!reduce&&!(u==S.hero&&B.rp),hs=!!u.hero,sk=!u.hero&&(pow||label==SP[u.id].sk),zz=u.hero?1:SP[u.id].z;snd('swing');if(ha){b.at=now();b.sk=sk;b.big=B.boss&&!hs&&B.foes.includes(u);const dx=bx(t).x-b.x,dy=bx(t).y-b.y,L=Math.hypot(dx,dy)||1,gap=hs?0:Math.min(.6,(26+18*(b.big?2.4:zz))/L),f=b.big?.28:hs?.74:1-gap;b.lx=dx*f;b.ly=dy*f+(hs?10:4);await sleep(hs?340:380)}else{b.lt=now();b.lx=(bx(t).x-b.x)*.5;b.ly=(bx(t).y-b.y)*.5;await sleep(170)}
- t.hp=Math.max(0,t.hp-dm);bWake(t);if(t.hp<=0)bKill([u],t);if(rm){rm.hp=Math.max(0,rm.hp-dm2);B.ft.push({u:t,t:'-'+dm2,t0:now(),c:'#ffc680',dy:24});if(rm.hp<=0){rideOff(rm);fell=rm}}bx(t).fl=now();bx(t).rx=Math.sign(bx(t).x-b.x)*(ha?16:9);B.fx.push({u:t,t0:now(),el:sk?a.el:0});snd(bx(t).guard?'guard':cr?'crit':'hit');if(sk)snd(a.el);B.ft.push({u:t,t:'-'+dm,t0:now(),c:e>=EGOOD?'#ffe066':e<=EBAD?'#bcd':'#fff'});if(e>=EGOOD||e<=EBAD)B.ft.push({u:t,t:e>=EGOOD?'상성 좋음':'상성 나쁨',t0:now()+90,c:e>=EGOOD?'#ffe066':'#bcd',dy:-16});hud();
- log(`${nm(u)}의 ${label||'공격'}! ${nm(t)}에게 ${dm}${rm?`, ${nm(rm)}에게 ${dm2}`:''}의 피해.${cr?' 제대로 들어갔다!':''}${e>=EGOOD?' 속성 상성이 좋다!':e<=EBAD?' 속성 상성이 나쁘다…':''}`);await sleep(620);
+ t.hp=Math.max(0,t.hp-dm);bWake(t);if(t.hp<=0)bKill([u],t);if(rm){rm.hp=Math.max(0,rm.hp-dm2);B.ft.push({u:t,t:'-'+dm2,t0:now(),c:'#ffc680',dy:24});if(rm.hp<=0){rideOff(rm);fell=rm}}bx(t).fl=now();bx(t).rx=Math.sign(bx(t).x-b.x)*(ha?16:9);B.fx.push({u:t,t0:now(),el:sk?a.el:0});snd(bx(t).guard?'guard':cr?'crit':'hit');if(sk)snd(a.el);B.ft.push({u:t,t:'-'+dm,t0:now(),c:e>=EGOOD?'#ffe066':e<=EBAD?'#bcd':'#fff'});if(V35.batEl&&(e>=EGOOD||e<=EBAD))B.ft.push({u:t,t:e>=EGOOD?'상성 좋음':'상성 나쁨',t0:now()+90,c:e>=EGOOD?'#ffe066':'#bcd',dy:-16});hud();
+ log(`${nm(u)}의 ${label||'공격'}! ${nm(t)}에게 ${dm}${rm?`, ${nm(rm)}에게 ${dm2}`:''}의 피해.${cr?' 제대로 들어갔다!':''}${!V35.batEl?'':e>=EGOOD?' 속성 상성이 좋다!':e<=EBAD?' 속성 상성이 나쁘다…':''}`);await sleep(620);
  if(fell&&t.hp>0){snd('faint');await msg(`${nm(fell)}${j(nm(fell),'이','가')} 쓰러졌다. 나루는 땅으로 내려섰다.`,900)}
  if(t.hp<=0){bx(t).dt=now();snd('faint');await msg(`${nm(t)}${j(nm(t),'이','가')} 쓰러졌다.`,600)}}
 async function battle(foes,boss,opt={}){mode='battle';held=null;const hero=S.hero;
@@ -1944,9 +1944,10 @@ let FOLLOW=false;
 const RIDE_S={lion_gold:.78,lion_green:.84,lion_red:.84,lion_tawny:.84,fang:.85,sand:.85,brook:.85,dusk:.85},rideS=id=>RIDE_S[id]||1;
 function rider(c,m,x,y,sc,hd,dir,tm,fl,pal=PAL,d8,ph){const psc=sc;sc*=rideS(m.id);const k=sc*SP[m.id].z*1.1,bk=dir==3,a=AT['m_'+m.id+(bk?'_nw':'_sw')],cq=CUST[m.id],H=a[5]/a[6]*k*(cq?.o.s||1),q=SEAT[m.id]||[.2,.6,0,.7],sg=hd<0?1:-1;let ox=sg*q[bk?2:0]*H,oy=q[bk?3:1]*H,beh=0,ov=null,ofl=false,st=0,og='';
  if(cq){const F=frameOf(cq,d8||(bk?'n':'s')+(hd<0?'w':'e'),'idle',0),f=F[0];if(f){if(f[8]!=null){st=1;const u=refH(m.id)/cq.H*cq.o.s*k;ox=(F[1]?-1:1)*(f[8]-f[4])*u+cq.o.dx*k*.5;oy=(f[5]-f[9])*u-cq.o.dy*k*.5}beh=f[10];const at=cq.map[F[4]],oi=cq.act.findIndex((t,i)=>t=='over'&&cq.fr[i]&&cq.map[i]==at);if(oi>=0){ov=cq.fr[oi];ofl=F[1];og='c'+F[4]+at}}}
- const ry=ph!=null?y-Math.abs(Math.sin(gf(ph)/GF*2*Math.PI))*H*.016:y,pet=()=>mon(c,m.id,x,y,sc,hd,tm,fl,false,bk,d8,ph),man=()=>person(c,x+ox,ry-oy-(cq?.o.seat||0)*k*.5,bk?3:0,tm,pal,false,psc*1.2,st?true:1,hd,void 0,st||!CUST['h_'+pal.k]?.part?rideDir(pal,d8):void 0);
- if(fl)return pet();if(beh){man();pet()}else{pet();man()}
- if(ov){const u=refH(m.id)/cq.H*cq.o.s*k,G=ph!=null&&cq.gc?cq.gc.get(og):null,ob=G?G.bob[gf(ph)]:0;c.save();c.translate(x+cq.o.dx*k*.5,y+cq.o.dy*k*.5);c.scale(ofl?-u:u,u);c.imageSmoothingEnabled=false;c.drawImage(cq.cv,ov[0],ov[1],ov[2],ov[3],-ov[4],-ov[5]-ob,ov[2],ov[3]);c.restore()}}
+ const RN=window.RNO,rf=RN||fl?null:rideFix(m,hd,dir,pal,d8),ry=(ph!=null?y-Math.abs(Math.sin(gf(ph)/GF*2*Math.PI))*H*.016:y)-(rf?rf.lift*psc:0),pet=()=>mon(c,m.id,x,y,sc,hd,tm,fl,false,bk,d8,ph),man=()=>person(c,x+ox,ry-oy-(cq?.o.seat||0)*k*.5,bk?3:0,tm,pal,false,psc*1.2,st?true:1,hd,void 0,st||!CUST['h_'+pal.k]?.part?rideDir(pal,d8):void 0);
+ if(fl)return pet();if(RN=='m')return man();if(RN=='c'){if(beh)return pet()}else if(beh){man();pet()}else{pet();man()}
+ if(ov){const u=refH(m.id)/cq.H*cq.o.s*k,G=ph!=null&&cq.gc?cq.gc.get(og):null,ob=G?G.bob[gf(ph)]:0;c.save();c.translate(x+cq.o.dx*k*.5,y+cq.o.dy*k*.5);c.scale(ofl?-u:u,u);c.imageSmoothingEnabled=false;c.drawImage(cq.cv,ov[0],ov[1],ov[2],ov[3],-ov[4],-ov[5]-ob,ov[2],ov[3]);c.restore()}
+ if(rf&&rf.top&&ov)rideTop(c,rf,x,y,ry-y,psc,man)}
 function bake(M){const mw=M.m[0].length,mh=M.m.length,q=1.5,w=(mw+mh+2*PAD)*32+64,h=(mw+mh+2*PAD)*16+48,c=document.createElement('canvas'),ox=(mh+PAD)*32+32,oy=PAD*16+24;c.width=w*q;c.height=h*q;const x=c.getContext('2d');
  const layer=(tex,test,soft,ex=0)=>{const l=document.createElement('canvas');l.width=c.width;l.height=c.height;const z=l.getContext('2d');z.setTransform(32*q,16*q,-32*q,16*q,ox*q,oy*q);let any=false;
   for(let y=-PAD;y<mh+PAD;y++)for(let i=-PAD;i<mw+PAD;i++)if(test(M.m[y]?.[i],i,y)){any=true;if(soft){const jx=i+(hash(i,y)-.5)*.3,jy=y+(hash(y,i)-.5)*.3,gr=z.createRadialGradient(jx,jy,0,jx,jy,soft);gr.addColorStop(0,'#000');gr.addColorStop(.6,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');z.fillStyle=gr;z.fillRect(i-1.5,y-1.5,3,3)}else{z.fillStyle='#000';z.fillRect(i-.5-ex,y-.5-ex,1+2*ex,1+2*ex)}}
@@ -3062,6 +3063,30 @@ const BACKRE=/^(뒤로|닫기|나가기|나간다|다음에|아니오|물러난�
   dlgOff();const short=!m&&txt&&txt.length<=14&&!txt.includes('\n'),w=winOpen(m?m[1]:short?txt:'선택',0,()=>done(bi>=0?bi:opts.length-1)),body=mkEl('p',m?m[2]:short?'':txt);body.style.cssText='white-space:pre-line;word-break:keep-all;margin:2px 0 10px;line-height:1.45;max-height:calc(var(--H)*.34);overflow:auto;font-size:15px';if(body.textContent)w.append(body);
   const g=mkEl('div');g.style.cssText='display:grid;gap:6px;grid-template-columns:'+(opts.length>4?'1fr 1fr':'1fr')+';max-height:calc(var(--H)*.5);overflow:auto;padding:2px';
   opts.forEach((o,i)=>{const b=btn(lab(o),()=>{snd('tap');done(i)},!!(o&&o.dis));b.style.cssText='width:100%;min-height:44px';g.append(b)});w.append(g);pending=g;ui()})}}
+
+/* ---------- v3.5 탑승 모습 바로잡기 + 전투 이름표의 우리 편 레벨 ----------
+   탄 사람이 펫 그림(앞 덮개, ride_front)에 가려 머리카락만 보이던 것을 그릴 때 바로잡는다. 그림 파일과 목록(JSON)은 고치지 않는다.
+   - 등을 보이는 방향(nw, n, ne): 펫의 머리가 탄 사람보다 멀리 있으므로 탄 사람의 윗몸(위쪽 62%)을 덮개 위에 다시 그린다.
+   - 그 밖의 방향: 머리 쪽(위쪽 42%)이 25% 넘게 가리면, 가리지 않을 만큼만 탄 사람을 위로 올린다.
+   값은 펫·방향마다 처음 한 번 작은 캔버스에 그려서 재고 RFX 에 넣어 둔다. rider() 는 window.RNO 가 'm' 이면 사람만, 'c' 이면 가리는 쪽만 그린다. */
+const RFX=new Map;let RFXB=0,RFXC=null;
+function rideFix(m,hd,dir,pal,d8){if(RFXB||!V35.rideFix)return null;const cq=CUST[m.id],f=cq?frameOf(cq,d8||(dir==3?'n':'s')+(hd<0?'w':'e'),'idle',0)[0]:null,key=m.id+'|'+(d8||dir)+'|'+hd+'|'+(pal&&pal.k),
+  sig=cq?[cq.fr.length,cq.o.s,cq.o.dx,cq.o.dy,cq.o.seat,f?f[8]:'',f?f[9]:'',f?f[10]:'',CUST['h_'+(pal&&pal.k)]?1:0].join():'-';
+ const v=RFX.get(key);if(v&&v.sig==sig)return v;
+ RFXB=1;let o=null;try{const Z=320,X=160,Y=270,cv=RFXC||(RFXC=document.createElement('canvas'));cv.width=cv.height=Z;const c=cv.getContext('2d',{willReadFrequently:true});
+  const grab=k=>{c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.clearRect(0,0,Z,Z);window.RNO=k;try{rider(c,m,X,Y,1,hd,dir,0,false,pal,d8,null)}finally{window.RNO=0}return c.getImageData(0,0,Z,Z).data};
+  const M=grab('m'),C=grab('c');let x0=Z,y0=Z,x1=-1,y1=-1,n=0;for(let y=0;y<Z;y++)for(let x=0;x<Z;x++)if(M[(y*Z+x)*4+3]>40){n++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(n>30){const h=y1-y0+1,hid=(part,dy)=>{const ye=y0+Math.round(h*part);let a=0,b=0;for(let y=y0;y<ye;y++)for(let x=x0;x<=x1;x++)if(M[(y*Z+x)*4+3]>40){a++;const yy=y-dy;if(yy>=0&&C[(yy*Z+x)*4+3]>40)b++}return a?b/a:0};
+   const back=d8?d8[0]=='n':dir==3,beh=f?f[10]:0;let lift=0,top=0;
+   if(back)top=!beh&&hid(.62,0)>.08?1:0;else{const mx=Math.round(h*.7);while(lift<mx&&hid(.42,lift)>.25)lift++;if(lift)lift+=1}
+   o={sig,lift,top,box:[x0-X,y0-Y,x1-X,y1-Y]}}}catch(e){console.warn('rideFix',e)}RFXB=0;if(o)RFX.set(key,o);return o}
+// 덮개를 그린 뒤 탄 사람의 윗몸을 다시 그린다 (등을 보이는 방향)
+function rideTop(c,rf,x,y,dy,psc,man){const b=rf.box,h=b[3]-b[1]+1;c.save();c.beginPath();c.rect(x+(b[0]-3)*psc,y+dy+(b[1]-3)*psc,(b[2]-b[0]+7)*psc,(h*.62+3)*psc);c.clip();man();c.restore()}
+
+// 전투 이름표: 우리 편(주인공, 펫, 탄 펫)도 레벨을 적는다. 속성 그림을 끈 자리(막대 왼쪽)에 놓는다
+function lvMine(lv,x,y){const t='Lv'+lv;g.save();g.font='bold 10px '+FONT;g.textAlign='right';g.lineWidth=3;g.strokeStyle='rgba(30,16,8,.85)';g.strokeText(t,x,y);g.fillStyle='#ffe9a8';g.fillText(t,x,y);g.restore()}
+{const b0=bBar;bBar=function(u,b,foe,s){b0(u,b,foe,s);if(foe||!V35.batLv||u.hp<=0)return;const fq=UISK.bar_frame_foe,bh=fq&&UISK.bar_hp?fq.h*46/fq.w:7;lvMine(u.lv,b.x-23-(V35.batEl&&s.el?22:4),b.y+9+bh/2+3.5)}}
+{const r0=bBarRide;bBarRide=function(m,b,y){r0(m,b,y);if(!V35.batLv||m.hp<=0)return;const fq=UISK.bar_frame_foe,bh=fq&&UISK.bar_hp?fq.h*46/fq.w:5;lvMine(m.lv,b.x-23-4,y+bh/2+3.5)}}
 
 /* ---------- 시작 ---------- */
 // 저장된 자리가 지나갈 수 없는 칸이면 (지도가 바뀐 뒤 예전 저장을 열었을 때) 가장 가까운 빈 칸으로 옮긴다
