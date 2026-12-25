@@ -13,13 +13,13 @@ window.V38={
   {at:1000,n:'부족의 용사',d:'고급 탑승서',rw:{sh:2000,egg:[2]}},
   {at:2500,n:'부족의 영웅',d:'상점 물건 10% 싸게',rw:{sh:6000,egg:[2,2]}},
   {at:5000,n:'돌바람의 전설',d:'온 부족이 우러러본다',rw:{sh:15000,egg:[3]}}]},
- /* 펫 탑승서. n 이름, d 탈 수 있는 무리, rank 받을 수 있는 부족 명성 등급, pets 이 등급부터 탈 수 있는 펫('*' 은 나머지 모두), show 창에 먼저 보여 줄 펫 */
+ /* 펫 탑승서. n 이름, d 탈 수 있는 무리, rank 받을 수 있는 부족 명성 등급, pets 탈 수 있는 펫 (여기 적힌 것만 탈 수 있다), gift 받을 때 하나 고르는 펫 (레벨 1)
+    more 지역마다 이 펫들이 더 자주 나오게 하는 값 [지역, 펫, 무게] */
  ride:{tiers:[
-  {n:'초급 탑승서',d:'사자와 공룡',rank:1,show:['lion_tawny','dino_yellow','lion_green','vine','ttungtti'],
-   pets:['lion_green','lion_red','lion_tawny','lion_gold','moonmane','primelion','vine','dino_red','dino_blue','dino_brown','dino_yellow','frostneck','amberneck','ttungtti','tongtong','ppangppang','mallang','tosil']},
-  {n:'중급 탑승서',d:'호랑이, 타조, 악어, 멧돼지',rank:2,show:['fang','flamecrest','swamp','sand'],
-   pets:['fang','sand','brook','dusk','snowtiger','shadefang','boltfang','wavecrest','flamecrest','suncrest','ashcrest','leafcrest','snowcrest','fossilcrest','swamp','icegator','apricot_pig','spotted_pig','silver_pig','brownboar','goldboar','horned_boar','greenboar']},
-  {n:'고급 탑승서',d:'들소, 거북, 용, 나머지 모두',rank:3,show:['silverhorn','rock','steamback','aurorabird'],pets:'*'}]},
+  {n:'초급 탑승서',d:'사자 둘, 공룡 둘',rank:1,pets:['lion_green','lion_tawny','dino_blue','dino_yellow'],gift:['lion_green','lion_tawny','dino_blue','dino_yellow']},
+  {n:'중급 탑승서',d:'호랑이 둘, 타조 둘',rank:2,pets:['sand','brook','flamecrest','wavecrest'],gift:['sand','brook','flamecrest','wavecrest']},
+  {n:'고급 탑승서',d:'귀한 펫과 사신수',rank:3,pets:['lion_gold','silverhorn','silver_cragdragon','wyvern','cheongryong','baekho','jujak','hyeonmu'],gift:['lion_gold','silverhorn']}],
+  more:[['grass','lion_tawny',3],['grass','dino_yellow',3],['south','lion_tawny',3],['south','dino_yellow',3],['jungle','lion_green',3],['jungle','dino_blue',3],['lake','brook',3],['coast','brook',4],['dry','sand',5],['volcano','flamecrest',4],['jungle','wavecrest',3],['aurora','lion_gold',2],['highland','silverhorn',3]]},
  /* 펫 기술. 모든 펫은 공격과 방어를 할 줄 알고, 나머지는 여기 있는 공통 기술을 배운다. n 이름, d 한 줄 설명, p 값, bk 기술서의 물건 이름표, auto 저절로 되는 기술, q 상점에서 열리는 퀘스트 {t 글, f 세는 것, n 수}
     k: m 위력, x 때리는 횟수, all 적 모두, miss 빗나갈 확률, h 회복, fx 상태 이상, up 다음 공격이 몇 배, p 저절로 될 확률. max 한 마리가 배우는 수, gift 예전부터 키우던 펫이 있으면 주는 기술서 */
  skills:{max:4,gift:['double','sweep','deadly','guard'],list:{
