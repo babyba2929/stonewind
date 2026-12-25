@@ -69,5 +69,20 @@ zones:{
  highland:{level:[18,23],count:[2,4],young:.12,tough:{hp:1.18,atk:1.08,up:25,max:5}, // 북쪽 고원 Lv18~28
   wild:{fang:3,dusk:3,rock:3,brook:2,silverhorn:2,mammoth:2,jade_cragdragon:1,lion_green:1}},
  windcave:{level:[22,27],count:[2,4],young:.12,tough:{hp:1.2,atk:1.1,up:29,max:6}, // 바람굴 Lv22~33
-  wild:{rock:4,dusk:3,fang:2,coal:2,silver_cragdragon:1,silverhorn:1,mammoth:1,jade_cragdragon:1,wyvern:1,lion_gold:1}}
+  wild:{rock:4,dusk:3,fang:2,coal:2,silver_cragdragon:1,silverhorn:1,mammoth:1,jade_cragdragon:1,wyvern:1,lion_gold:1}},
+ // ----- 하얀숨 대륙 (v3.6). 새 석상으로 언제든 갈 수 있어서, 나루가 많이 자랐으면 야생 레벨도 더 멀리(max) 따라 오른다. 이 표의 까닭: 다 키운 뒤에도 갈 만한 곳이 되도록 -----
+ snow:{level:[10,13],count:[1,3],young:.15,tough:{hp:1.06,atk:1.02,up:14,max:14}, // 눈꽃 벌판 Lv10~27
+  wild:{snowbull:5,frostleaf:5,snowcrest:3,snowbird:1,frostmane:1}},
+ pine:{level:[13,16],count:[1,3],young:.15,tough:{hp:1.08,atk:1.03,up:17,max:14}, // 솔눈 숲 Lv13~30
+  wild:{frostleaf:3,snowbird:4,frostmane:3,snowbull:2,frostneck:2,fang:1}},
+ icelake:{level:[16,19],count:[2,3],young:.12,tough:{hp:1.1,atk:1.04,up:20,max:15}, // 거울 호수 Lv16~34
+  wild:{icegator:4,frostneck:3,snowcrest:3,pond:2,tidehorn:1,brook:1}},
+ steam:{level:[18,21],count:[2,3],young:.12,tough:{hp:1.12,atk:1.05,up:22,max:15}, // 김나는 골짜기 Lv18~36
+  wild:{ember:4,vine:3,swamp:2,flamecrest:2,steamback:1,emberhorn:1}},
+ glacier:{level:[22,26],count:[2,4],young:.1,tough:{hp:1.16,atk:1.07,up:27,max:15}, // 푸른 빙하 Lv22~41
+  wild:{frostmane:3,icegator:3,snowbird:3,frosthorn:2,mammoth:2,snowtiger:1,silverhorn:1}},
+ icecave:{level:[24,28],count:[2,4],young:.1,tough:{hp:1.18,atk:1.08,up:29,max:15}, // 얼음 굴 Lv24~43
+  wild:{icegator:3,frostneck:3,frosthorn:2,rock:2,snowtiger:1,silver_cragdragon:1}},
+ aurora:{level:[28,33],count:[2,4],young:.08,tough:{hp:1.2,atk:1.1,up:34,max:14}, // 오로라 언덕 Lv28~47
+  wild:{snowcrest:3,snowbird:3,frosthorn:3,snowtiger:3,frostneck:2,lion_gold:1}}
 }};
