@@ -1,0 +1,109 @@
+// 돌바람 부족 v3.5 자료: 펫 선물 이벤트, 도전의 돌탑, 업적 보상. 값만 바꾸려면 이 파일만 고치면 된다 (index.html 은 고치지 않는다)
+// 보상 꼴: {sh:조개, item:[[도구 ID, 수]], mat:[[재료 ID, 수]], gear:[[종류, 장비 ID]], pet:[[펫 ID, 레벨, 빛나는 개체면 1]]}
+// 펫은 데리고 있는 펫이 5마리면 보관소로 간다. 자리가 전혀 없으면 받기 단추가 막힌다.
+window.V35 = {
+ v: '3.5',
+ // 출석 선물: 날짜가 바뀌면 다음 칸을 받는다. 7칸을 다 받으면 처음으로 돌아간다.
+ // rand 는 두 번째 바퀴부터 pet 대신 쓰는 무작위 펫 (ids 가운데 하나, 레벨 lv)
+ attend: [
+  {sh: 100, item: [['herb', 3]]},
+  {item: [['meat', 2], ['lure', 1]]},
+  {pet: [['wavecrest', 5]], rand: {ids: ['wavecrest', 'flamecrest', 'suncrest', 'ashcrest', 'leafcrest'], lv: 8}},
+  {sh: 300, item: [['big', 2], ['antidote', 2]]},
+  {mat: [['ore', 3], ['amber', 2]], item: [['feather', 1]]},
+  {sh: 400, item: [['honey', 2], ['elixir', 1]]},
+  {sh: 500, pet: [['lion_green', 8]], rand: {ids: ['lion_green', 'lion_red', 'lion_tawny', 'dino_red', 'dino_brown', 'dino_yellow', 'emberhorn', 'jadehorn', 'tidehorn'], lv: 12}}
+ ],
+ // 환영 선물: 촌장의 첫 부탁을 마친 뒤 셋 가운데 하나를 한 번만 고른다. 레벨은 나루 레벨 (lv[0]~lv[1] 사이)
+ welcome: {ids: ['lion_green', 'dino_blue', 'flamecrest'], lv: [5, 15]},
+ // 나루 레벨 달성 선물
+ level: [
+  [5, {sh: 200, item: [['big', 3], ['lure', 2]]}],
+  [10, {sh: 300, pet: [['leafcrest', 8]]}],
+  [15, {sh: 500, item: [['elixir', 2], ['honey', 2]]}],
+  [20, {sh: 800, pet: [['lion_tawny', 16]]}],
+  [30, {sh: 1500, pet: [['tidehorn', 25]]}],
+  [40, {sh: 3000, pet: [['lion_gold', 35, 1]]}]
+ ],
+ // 이벤트 도전: 무리를 차례로 물리치고 마지막 우두머리까지 이기면 깬 것이다. 처음 깨면 rw (펫), 다시 깨면 again.
+ // lv 는 짐승 레벨(우두머리는 +2), hp 는 우두머리의 HP 배수. 싸움 사이에 HP는 돌아오지 않고, 져도 잃는 것은 없다
+ stages: [
+  {k: 'crest', n: '볏이 무리의 장난', d: '마을 곳간을 어지럽히는 볏이 무리를 쫓아내자', lv: 6, rec: 'Lv5~8', hp: 1.9, boss: '우두머리 잿볏이',
+   waves: [['leafcrest', 'wavecrest'], ['flamecrest', 'suncrest'], ['ashcrest']], rw: {sh: 300, pet: [['ashcrest', 6]]}, again: {sh: 80}},
+  {k: 'lion', n: '사자 떼의 습격', d: '초원에 나타난 사자 떼를 막아 내자', lv: 13, rec: 'Lv12~15', hp: 2.1, boss: '갈기왕 붉은사자',
+   waves: [['lion_tawny', 'lion_tawny'], ['lion_green', 'lion_tawny'], ['lion_red']], rw: {sh: 700, pet: [['lion_red', 13]]}, again: {sh: 150}},
+  {k: 'dino', n: '가시룡의 골짜기', d: '골짜기를 차지한 가시룡 무리를 몰아내자', lv: 20, rec: 'Lv19~22', hp: 2.3, boss: '골짜기의 주인 노란줄무늬룡',
+   waves: [['dino_brown', 'dino_red'], ['dino_yellow', 'dino_brown', 'dino_red'], ['dino_yellow']], rw: {sh: 1200, pet: [['dino_yellow', 20]]}, again: {sh: 250}},
+  {k: 'horn', n: '뿔 짐승 대행진', d: '고원을 내달리는 뿔 짐승 떼를 멈춰 세우자', lv: 28, rec: 'Lv27~30', hp: 2.5, boss: '선두의 비취뿔',
+   waves: [['emberhorn', 'tidehorn'], ['silverhorn', 'emberhorn', 'tidehorn'], ['jadehorn']], rw: {sh: 2000, pet: [['jadehorn', 28]]}, again: {sh: 400}},
+  {k: 'king', n: '사자왕의 포효', d: '대륙의 사자들을 이끄는 황금 사자왕에게 도전하자', lv: 36, rec: 'Lv35~40', hp: 2.8, boss: '황금 사자왕',
+   waves: [['lion_red', 'lion_green', 'lion_tawny'], ['lion_red', 'lion_red', 'lion_green'], ['lion_gold']], rw: {sh: 4000, pet: [['lion_red', 36, 1]]}, again: {sh: 800}}
+ ],
+ // 보스를 처음 물리쳤을 때 함께 받는 펫 (보스 이름표: [펫 ID, 레벨])
+ bossPet: {sand: ['dino_brown', 18], wind: ['silverhorn', 26]},
+ // 싸움에 펫이 한 마리만 나서게 되면서 보스의 HP를 이만큼 곱해 낮춘다 (v3.4 의 값은 펫 둘 기준이었다)
+ bossHp: .72,
+ // 도전의 돌탑: 수호자 층(5층마다)을 처음 넘을 때의 보상
+ towerMax: 40,
+ tower: {
+  5: {sh: 300, item: [['big', 3], ['lure', 2]]},
+  10: {sh: 600, pet: [['suncrest', 12]]},
+  15: {sh: 900, mat: [['ore', 6], ['e_earth', 1], ['e_water', 1]]},
+  20: {sh: 1400, pet: [['emberhorn', 22]]},
+  25: {sh: 2000, mat: [['e_fire', 2], ['e_wind', 2], ['windstone', 3]]},
+  30: {sh: 3000, pet: [['dino_red', 30]]},
+  35: {sh: 4000, mat: [['core', 2]]},
+  40: {sh: 8000, pet: [['dino_blue', 40, 1]], mat: [['core', 2]]}
+ },
+ // 업적 보상 (조건은 v35_fun.js 의 ACH 표)
+ ach: {
+  k50: {sh: 200, item: [['big', 2]]}, k300: {sh: 800, item: [['elixir', 2]]}, k1000: {sh: 3000, mat: [['core', 1]]},
+  c10: {sh: 400, item: [['lure', 3]]}, call: {sh: 1500, mat: [['core', 1]]}, hall: {sh: 1200, item: [['elixir', 3]]},
+  e1: {sh: 300, item: [['honey', 2]]}, e5: {sh: 1500, mat: [['e_earth', 1], ['e_water', 1], ['e_fire', 1], ['e_wind', 1]]},
+  s1: {sh: 1000, item: [['honey', 3]]}, w10: {sh: 300, item: [['meat', 3]]}, w30: {sh: 1200, item: [['elixir', 2]]},
+  bd: {sh: 500, item: [['honey', 2]]}, b4: {sh: 3000, mat: [['core', 2]]}, g4: {sh: 10000, pet: [['lion_gold', 40, 1]]},
+  t20: {sh: 1000, item: [['elixir', 2]]}, t40: {sh: 5000, mat: [['core', 3]]},
+  fb: {sh: 2500, egg: [2]}, ar6: {sh: 1500, item: [['bk_drain', 1]]}, ar12: {sh: 6000, mat: [['core', 3]]}, eg5: {sh: 800, egg: [2]}, bk3: {sh: 600, item: [['honey', 3]]}
+ },
+ // 기술서: 「가방」에서 펫에게 쓰면 그 기술을 배운다 (펫마다 한 칸. 다시 쓰면 바뀐다). book: [기술 이름, 종류]. p 는 상점 값
+ books: {
+  bk_poison: {n: '기술서 「맹독 가시」', book: ['맹독 가시', 'poison'], p: 900},
+  bk_sleep: {n: '기술서 「자장가 바람」', book: ['자장가 바람', 'sleep'], p: 1100},
+  bk_stun: {n: '기술서 「정신 흔들기」', book: ['정신 흔들기', 'stun'], p: 900},
+  bk_drain: {n: '기술서 「기운 빨기」', book: ['기운 빨기', 'drain'], p: 1200},
+  bk_weak: {n: '기술서 「기세 꺾기」', book: ['기세 꺾기', 'weak'], p: 800},
+  bk_brk: {n: '기술서 「껍질 부수기」', book: ['껍질 부수기', 'brk'], p: 1000},
+  bk_mend: {n: '기술서 「보듬기」', book: ['보듬기', 'mend'], p: 1400},
+  bk_wall: {n: '기술서 「버티기」', book: ['버티기', 'wall'], p: 1200},
+  bk_up: {n: '기술서 「북돋기」', book: ['북돋기', 'up'], p: 0},
+  bk_storm: {n: '기술서 「휘몰아치기」', book: ['휘몰아치기', 'storm'], p: 0},
+  bk_mega: {n: '기술서 「혼신의 일격」', book: ['혼신의 일격', 'mega'], p: 0}
+ },
+ // 상점에서 파는 기술서 (상점 이름표: 기술서 목록). 값이 0인 기술서는 보상으로만 얻는다
+ bookShop: {camp: ['bk_weak', 'bk_stun', 'bk_poison'], high: ['bk_drain', 'bk_mend', 'bk_wall', 'bk_sleep', 'bk_brk']},
+ // 알: 품고 걸으면 부화한다. 한 번에 3개까지. 등급 1 보통, 2 귀한, 3 빛나는. steps 는 부화까지의 걸음, shiny 는 빛나는 개체로 태어날 확률
+ egg: {max: 3, steps: [0, 300, 500, 800], shiny: [0, .08, .15, 1], drop: .025, rare: .2},
+ // 필드 보스: 지역마다 한 마리. 물리치면 respawn 걸음 뒤에 다시 나타난다. hp, atk 는 배수, lv 는 그 지역 가장 높은 레벨에 더하는 값
+ fboss: {zones: ['lake', 'south', 'jungle', 'coast', 'volcano', 'dry', 'highland'], lv: 3, hp: 2.6, atk: 1.12, respawn: 500, egg: .35, book: .2,
+  books: ['bk_poison', 'bk_stun', 'bk_weak', 'bk_brk', 'bk_drain', 'bk_sleep']},
+ // 투기장: 차례로 이겨 올라간다. team 은 상대의 펫(한꺼번에 나온다), lv 는 레벨. 처음 이기면 rw, 다시 이기면 조개 lv×12
+ arena: [
+  {n: '풋내기 조련사 도토리', lv: 5, team: ['ppul', 'leaf'], rw: {sh: 200, item: [['herb', 5]]}},
+  {n: '물가의 조련사 미르', lv: 8, team: ['pond', 'brook'], rw: {sh: 300, egg: [1]}},
+  {n: '숲지기 솔잎', lv: 11, team: ['vine', 'leaf', 'fang'], rw: {sh: 400, item: [['bk_poison', 1]]}},
+  {n: '들판의 조련사 바우', lv: 14, team: ['sand', 'rock', 'ppul'], rw: {sh: 600, item: [['elixir', 2]]}},
+  {n: '불씨 조련사 아라', lv: 17, team: ['ember', 'coal', 'dusk'], rw: {sh: 800, item: [['bk_brk', 1]]}},
+  {n: '볏이 조련사 나래', lv: 20, team: ['wavecrest', 'flamecrest', 'leafcrest'], rw: {sh: 1000, egg: [2]}},
+  {n: '사자 조련사 한별', lv: 24, team: ['lion_tawny', 'lion_green', 'lion_red'], rw: {sh: 1400, item: [['bk_storm', 1]]}},
+  {n: '가시룡 조련사 마루', lv: 28, team: ['dino_red', 'dino_brown', 'dino_yellow'], rw: {sh: 1800, mat: [['core', 1]]}},
+  {n: '뿔 조련사 가람', lv: 32, team: ['emberhorn', 'jadehorn', 'tidehorn'], rw: {sh: 2400, item: [['bk_mega', 1]]}},
+  {n: '고원의 조련사 설희', lv: 36, team: ['silverhorn', 'lion_gold', 'dino_blue'], rw: {sh: 3000, egg: [2, 2]}},
+  {n: '사천왕 온새미', lv: 40, team: ['lion_gold', 'dino_blue', 'silverhorn'], rw: {sh: 4000, item: [['bk_up', 1]], mat: [['core', 2]]}},
+  {n: '투기장의 주인 천둥', lv: 45, team: ['lion_gold', 'dino_blue', 'emberhorn'], rw: {sh: 8000, egg: [3], pet: [['silverhorn', 40, 1]]}}
+ ],
+ // 확률
+ shinyRate: .012,  // 야생 싸움 한 번에 빛나는 짐승이 나올 확률
+ findRate: .012,   // 한 걸음마다 길에서 무언가를 주울 확률
+ gangRound: .5,    // 자동 전투에서 한 차례를 "함께 공격"으로 맞추는 확률 (순발력이 비슷한 동료가 있을 때)
+ gangBonus: .15    // 합동 공격: 함께한 수가 하나 늘 때마다 더해지는 피해 비율
+};
