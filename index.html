@@ -2781,6 +2781,10 @@ function eventWin(){return new Promise(res=>{let tab=evDot('e')?'e':evDot('a')?'
 const EVB=mkEl('button','이벤트');
 {const box=$('menu').firstElementChild,ref=$('m5');EVB.setAttribute('role','menuitem');EVB.onclick=()=>{snd('tap');menuShut();sys(async()=>{const G=await eventWin();if(G)await evStage(G)})};box.insertBefore(EVB,ref)}
 {const h0=hud;hud=function(){h0();try{EVB.textContent='이벤트'+(evAny()?' ●':'')}catch(e){}}}
+// 화면 아래 단추 줄에 「도감」 (캐릭터 왼쪽). 메뉴의 「도감」과 같은 창을 연다
+{const b=mkEl('button',null,'hbtn');b.id='b3';b.style.cssText='right:240px;bottom:0';b.setAttribute('aria-label','도감');
+ b.append(uiIco('icon_dex','<path d="M5 6h9.5c1.4 0 2.5 1 2.5 2.4V27c0-1.2-1.1-2-2.5-2H5z" fill="#e2bd84" stroke="#3a2a1c" stroke-width="1.5" stroke-linejoin="round"/><path d="M27 6h-7.5C18.100 6 17 7 17 8.400V27c0-1.200 1.100-2 2.500-2H27z" fill="#f2e8cf" stroke="#3a2a1c" stroke-width="1.500" stroke-linejoin="round"/><circle cx="22" cy="13" r="2.600" fill="#e2552d" stroke="#3a2a1c" stroke-width="1"/><path d="M8 11h6M8 15h6M8 19h4" stroke="#6b3f1a" stroke-width="1.600" stroke-linecap="round"/>',30),mkEl('span','도감'));
+ $('act').append(b);press(b,()=>{audio();if(!B)later(()=>sys(dexWin))})}
 
 /* ----- 도전의 돌탑 -----
  돌바람 마을의 돌탑지기 한울에게 말을 걸어 오른다. 층마다 짐승 무리, 5층마다 수호자. 층 사이에 HP는 돌아오지 않는다.
