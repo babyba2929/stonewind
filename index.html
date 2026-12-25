@@ -718,7 +718,7 @@ function objL(c,M,t,x,y,cx,cy,sc){
  if(t==7||t==17){const m=LAND.m,ax=m[y]?.[x-1]==t||m[y]?.[x+1]==t,ay=m[y-1]?.[x]==t||m[y+1]?.[x]==t;A(c,OBJK[t],cx,cy,sc*OBJS[t],ay&&!ax);return}
  const n=OBJK[t];if(n)A(c,n,cx,cy,sc*OBJS[t])}
 // 굴 입구 (전용 그림이 오기 전의 임시 모양)
-function caveMouth(cx,cy,door){const art=door=='drycave'?'o_cave_mouth_sand':door=='volcave'?'o_cave_mouth':'o_cave_mouth_wind';if(CUST[art])return A(g,art,cx,cy,1);g.fillStyle='rgba(0,0,0,.3)';el(g,cx,cy+3,30,12);g.fillStyle='#6b635a';g.beginPath();g.moveTo(cx-27,cy+5);g.quadraticCurveTo(cx-30,cy-46,cx,cy-52);g.quadraticCurveTo(cx+30,cy-46,cx+27,cy+5);g.fill();g.fillStyle='#8f867a';g.beginPath();g.moveTo(cx-27,cy+5);g.quadraticCurveTo(cx-30,cy-46,cx,cy-52);g.quadraticCurveTo(cx-18,cy-40,cx-17,cy+5);g.fill();
+function caveMouth(cx,cy,door){if(door[0]=='b'&&door[1]=='_')return bldDoor(cx,cy,door);const art=door=='drycave'?'o_cave_mouth_sand':door=='volcave'?'o_cave_mouth':'o_cave_mouth_wind';if(CUST[art])return A(g,art,cx,cy,1);g.fillStyle='rgba(0,0,0,.3)';el(g,cx,cy+3,30,12);g.fillStyle='#6b635a';g.beginPath();g.moveTo(cx-27,cy+5);g.quadraticCurveTo(cx-30,cy-46,cx,cy-52);g.quadraticCurveTo(cx+30,cy-46,cx+27,cy+5);g.fill();g.fillStyle='#8f867a';g.beginPath();g.moveTo(cx-27,cy+5);g.quadraticCurveTo(cx-30,cy-46,cx,cy-52);g.quadraticCurveTo(cx-18,cy-40,cx-17,cy+5);g.fill();
  g.fillStyle='#140c0a';g.beginPath();g.moveTo(cx-17,cy+5);g.quadraticCurveTo(cx-19,cy-34,cx,cy-39);g.quadraticCurveTo(cx+19,cy-34,cx+17,cy+5);g.fill()}
 // 한 칸을 그릴 목록(L)에 넣는다. 물결은 바로 그린다
 function landTile(L,M,x,y,cx,cy,tm){const t=LAND.m[y]?.[x]??3;
@@ -2894,6 +2894,32 @@ async function arena35(){S.fl.arv=1;for(;;){const w=Math.min(ARN.length,S.fl.ar|
   else await talk([ARN.map((T,i)=>`${i+1}. ${i<=w?T.n:'???'} Lv${T.lv}${i<w?' ✔':` · ${rw36Txt(T.rw)}`}`).slice(Math.max(0,w-2),w+4).join('\n')])}}
 if(W34.ok){const V=hubAt('start');PALS.arena={k:'guard',skin:'#b97b55',fur:'#a8452f',spot:'#f7eeda',hair:'#2a1a12'};addNpc34('arena','투기장지기 불끈','arena',spot(V[0]+11,V[1]+9,0,12),arena35)}
 {const m0=marks;marks=function(){const o=m0();if(!S.fl.arv&&S.pets.length&&!o.has('투기장지기 불끈'))o.set('투기장지기 불끈','new');return o}}
+
+/* ----- 마을 건물 안: 병원, 상점, 은행, 족장의 집 -----
+ 돌바람 마을의 집 네 채에 들어갈 수 있다. 문 앞 칸(이름표가 떠 있다)을 밟으면 안으로, 안에서 아래쪽 문을 밟으면 밖으로 나온다.
+ 안은 작은 방 지도(MAPS.b_…)이고 사람이 한두 명 있다. 집의 자리(대륙 칸)는 V35.bld, 문 칸은 집 아래쪽에서 걸을 수 있는 가장 가까운 칸으로 잡는다 */
+const BLD=V35.bld||{},BLDN={};
+// 방 지도: 돌벽(1)으로 둘러싸인 w×h 칸. 바닥은 길(4, 나무 바닥 무늬), 문은 아래쪽 벽 가운데. 돌집 안이라 굴과 같은 방식으로 그린다
+function roomMap(w,h,deco=[]){const m=Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>(x==0||y==0||x==w-1||y==h-1)?1:4));m[h-1][w>>1]=4;for(const[x,y,t]of deco)if(m[y]&&m[y][x]===4)m[y][x]=t;return m}
+// 문 앞 칸에는 굴 입구 그림을 그리지 않는다 (집 그림에 문이 있고, 나가는 길 표시와 이름은 게임이 알아서 띄운다)
+function bldDoor(cx,cy,id){}
+// 은행: 조개를 맡기고 찾는다. 맡긴 조개는 싸움에서 져도 줄지 않는다
+async function bank35(){for(;;){const b=S.fl.bank|0;log(`은행지기 조약돌: 조개를 맡아 드려요. 맡긴 조개는 싸움에서 져도 줄지 않아요.\n가진 조개 ${S.sh} · 맡긴 조개 ${b}`);const i=await choose([{t:'맡긴다',dis:S.sh<1},{t:'찾는다',dis:b<1},'나간다']);if(i!=0&&i!=1)return;
+  const have=i==0?S.sh:b,A=[100,500,1000,5000].filter(v=>v<have);log(i==0?'얼마나 맡길까?':'얼마나 찾을까?');const k=await choose([...A.map(v=>`${v}개`),`전부 (${have}개)`,'뒤로']);if(k<0||k>A.length)continue;const v=k==A.length?have:A[k];
+  if(i==0){S.sh-=v;S.fl.bank=b+v}else{S.sh+=v;S.fl.bank=b-v}snd('buy');save();hud();await talk([i==0?`조개 ${v}개를 맡겼다. (맡긴 조개 ${S.fl.bank})`:`조개 ${v}개를 찾았다. (가진 조개 ${S.sh})`])}}
+if(W34.ok&&LAND){const P=(k,skin,fur,hair)=>({k,skin,fur,spot:'#f7eeda',hair}),here=hubAt('start');
+ const ROOMS={
+  hospital:{n:'병원',w:9,h:8,deco:[[1,1,13],[7,1,13],[1,6,8],[7,6,8]],npcs:[{x:4,y:2,n:'의원 새벽',p:P('healer','#eab890','#f1efe6','#3a2418'),f:async()=>{await talk(['새벽: 어서 오세요. 다친 곳을 봐 드릴게요.']);healAll();snd('heal');await talk(['나루와 동료들이 모두 기운을 되찾았다! (쓰러진 동료도 일어났다)','새벽: 치료는 언제든 그냥 해 드려요. 무리하지 마세요.']);save();hud()}}]},
+  store:{n:'상점',w:9,h:8,deco:[[1,1,8],[2,1,8],[6,1,8],[7,1,8],[1,6,13],[7,6,13]],npcs:[{x:4,y:2,n:'점원 다솜',p:P('stall','#d9a57c','#b9824a','#5a2e1a'),f:async()=>{await talk(['다솜: 어서 오세요! 도구와 장비는 여기서 다 살 수 있어요. 안 쓰는 물건은 팔아도 돼요.']);await shop34('village')}}]},
+  bank:{n:'은행',w:9,h:8,deco:[[1,1,16],[7,1,16],[1,6,8],[7,6,8]],npcs:[{x:4,y:2,n:'은행지기 조약돌',p:P('guard','#c98f66','#4a6a8a','#2b1a10'),f:bank35}]},
+  chief:{n:'족장의 집',w:11,h:9,deco:[[1,1,16],[9,1,16],[1,7,13],[9,7,13],[5,1,15]],npcs:[
+   {x:3,y:3,n:'족장의 손녀 이슬',p:P('kid','#eab890','#c2573a','#6a3a1e'),f:async()=>{const L=['이슬: 어서 와, 나루! 여기는 족장님 댁이야. 할아버지는 늘 집 앞에 나와 계셔.',`이슬: 지금 할 일은 이거야. 「${goal()}」`];if(!S.fl.chg){S.fl.chg=1;L.push('이슬: 참, 이건 할아버지가 나루에게 주라고 하신 거야.\n얻은 것: '+rwd({sh:200,item:[['big',2],['lure',1]]}))}else L.push('이슬: 다치면 병원, 물건은 상점, 조개는 은행에 맡기면 돼. 모두 마을 안에 있어.');await talk(L);save();hud()}},
+   {x:7,y:3,n:'족장의 아내 달님',p:P('stall','#e0b090','#7a5a9a','#d8d8d8'),f:async()=>{await talk(['달님: 먼 길 다니느라 고생이 많구나. 여기서 쉬었다 가렴.']);healAll();snd('heal');await talk(['따뜻한 자리에서 푹 쉬었다. 나루와 동료들이 모두 기운을 되찾았다!']);save();hud()}}]}};
+ for(const k in BLD){const R=ROOMS[k],b=BLD[k];if(!R||!b)continue;const free=(x,y)=>{const t=LAND.m[y]?.[x];return(t===0||t===4)&&!LNPC.some(n=>n.x==x&&n.y==y)&&!LANDX.some(e=>e.x==x&&e.y==y)};
+  const d=b.door||[[0,1],[0,2],[-1,2],[1,2],[-1,1],[1,1],[0,3],[-1,3],[1,3]].map(([dx,dy])=>[b.at[0]+dx,b.at[1]+dy]).find(([x,y])=>free(x,y));if(!d)continue;
+  const out=[[0,1],[-1,1],[1,1],[0,2],[-1,0],[1,0]].map(([dx,dy])=>[d[0]+dx,d[1]+dy]).find(([x,y])=>free(x,y)&&!(x==d[0]&&y==d[1]))||landNear(d[0],d[1]+1),id='b_'+k,dx=R.w>>1;
+  MAPS[id]={n:R.n,m:roomMap(R.w,R.h,R.deco),gr:'#8a6a48',gr2:'#8a6a48',mix:1.5,pc:'#b08a5c',tx:b.tx||['stone','stone','plank','lava'],cave:1,bgm:'village',npcs:R.npcs,exits:[{x:dx,y:R.h-1,to:'village',tx:out[0],ty:out[1]}],room:1};
+  LANDX.push({x:d[0],y:d[1],to:id,tx:dx,ty:R.h-2});DOORAT.set(d[1]*LAND.w+d[0],id);BLDN[id]=R.n}}
 
 /* ----- 업적 추가, 이벤트 창의 알 목록 ----- */
 ACH.push(['fb','터줏대감 사냥꾼','필드 보스를 지역마다 한 번씩 물리치기',()=>(FB.zones||[]).filter(z=>S.fl['fk_'+z]).length,()=>(FB.zones||[]).length],

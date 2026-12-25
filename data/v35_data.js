@@ -101,6 +101,8 @@ window.V35 = {
   {n: '사천왕 온새미', lv: 40, team: ['lion_gold', 'dino_blue', 'silverhorn'], rw: {sh: 4000, item: [['bk_up', 1]], mat: [['core', 2]]}},
   {n: '투기장의 주인 천둥', lv: 45, team: ['lion_gold', 'dino_blue', 'emberhorn'], rw: {sh: 8000, egg: [3], pet: [['silverhorn', 40, 1]]}}
  ],
+ // 마을 건물 안으로 들어가기: at 은 그 집이 놓인 대륙 칸. 문 칸은 집 아래쪽의 걸을 수 있는 칸으로 저절로 잡힌다 (door: [x, y] 로 직접 정할 수도 있다)
+ bld: {chief: {at: [95, 164]}, hospital: {at: [101, 175]}, store: {at: [98, 157]}, bank: {at: [113, 168]}},
  // 확률
  shinyRate: .012,  // 야생 싸움 한 번에 빛나는 짐승이 나올 확률
  findRate: .012,   // 한 걸음마다 길에서 무언가를 주울 확률
