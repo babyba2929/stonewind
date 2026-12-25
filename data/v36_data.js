@@ -25,6 +25,8 @@ window.V36 = {
  fboss: ['snow', 'pine', 'icelake', 'steam', 'glacier', 'aurora'],
  // 새 석상으로 가는 곳: n 이름, d 설명
  fly: {start: {n: '돌바람 마을', d: '나루의 고향. 촌장, 병원, 상점, 은행이 있다'}, port: {n: '해안 마을', d: '동쪽 바닷가 마을'}, morak: {n: '모락 마을', d: '하얀숨 대륙의 온천 마을 (둘레 권장 Lv10 이상)'}},
+ // 특수템(시험용): 게임을 열 때 없으면 가방에 넣어 준다. 그만 주려면 give 를 false 로 (이미 받은 것은 남는다)
+ special: {give: true, acc: ['calm'], item: ['windhorn']},
  // 온천욕(4장에서 온천을 되살린 뒤 하루 한 번): 싸움 bath 번 동안 경험치가 오른다 (움집의 국과 같은 효과)
  bath: 20,
  // 모락 마을의 집 (자리는 world2.js 의 bld). room 은 방의 종류, who 는 안에 있는 사람
@@ -43,6 +45,9 @@ window.V36 = {
   glacierring: {n: '빙하 고리', d: '방어 +18 · HP +60', d2: 18, h: 60, g: 4, lv: 28}, aurorafeather: {n: '오로라 깃', d: '공격 +22 · 순발 +9', a: 22, s: 9, g: 4, lv: 32}});
  // 도구: 온천 달걀은 상태 이상을 풀고 HP 150 을 채운다
  Object.assign(A.item, {hotegg: {n: '온천 달걀', d: '독·수면·기절·약화를 풀고 HP 150 회복', p: 90, cure: 150, pic: 'big'}});
+ // 특수템: calm 걸고 있으면 짐승이 덤비지 않는다, fly 어디서든 마을로 간다, keep 써도 없어지지 않고 버릴 수 없다, nb 싸움 중에는 쓸 수 없다
+ A.acc.calm = {n: '고요의 목걸이', d: '걸고 있으면 걸어 다녀도 짐승이 덤비지 않는다 (자동 이동과 보스는 그대로)', calm: 1, g: 5, lv: 1};
+ A.item.windhorn = {n: '바람 뿔피리', d: '어디서든 불면 하얀 바람이 고른 마을로 데려다준다. 써도 없어지지 않는다', fly: 1, keep: 1, nb: 1, p: 0, pic: 'feather'};
  A.craft.push({out: ['item', 'hotegg'], need: {warmstone: 1, snowbloom: 1}, sh: 20, lv: 10}, {out: ['acc', 'warmcharm'], need: {snowbloom: 6, hide: 5}, sh: 150, lv: 12}, {out: ['wep', 'icicle'], need: {frost: 6, iceshard: 4, bone: 6}, sh: 700, lv: 23},
   {out: ['arm', 'icemail'], need: {frost: 6, iceshard: 4, scale: 6}, sh: 700, lv: 23}, {out: ['wep', 'glacieraxe'], need: {iceshard: 10, windstone: 6, ore: 8}, sh: 2600, lv: 32}, {out: ['arm', 'glacierplate'], need: {iceshard: 10, warmstone: 6, hide: 10}, sh: 2600, lv: 32},
   {out: ['wep', 'auroraspear'], need: {aurorashard: 10, iceshard: 8, core: 1}, sh: 6000, lv: 40}, {out: ['arm', 'auroramail'], need: {aurorashard: 10, warmstone: 8, core: 1}, sh: 6000, lv: 40});
