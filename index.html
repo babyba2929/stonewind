@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-26 03:54 KST'</script>
+<script>window.__BUILD='2026-12-26 08:55 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -5704,6 +5704,8 @@ boxWin=function(){dlgOff();return new Promise(res=>{const shut=()=>{winShut();sa
 {const m0=mapWin;mapWin=function(){const r=m0();const fx=()=>{const t=$('win').querySelector('.tabs');if(t&&t.children.length>4)t.classList.add('t5')};fx();const o=new MutationObserver(fx);o.observe($('win'),{childList:true,subtree:true});Promise.resolve(r).finally(()=>o.disconnect());return r}}
 // 말하는 사람이 없는 고르기 창의 이름. 마땅한 이름이 없으면 이름표를 숨긴다
 function dlgNm(t){for(const[r,n]of[[/자동 (전투|이동|사냥)/,'자동 전투 설정'],[/정말|사라진다/,'확인'],[/기술/,'기술'],[/승강기|몇 층/,'승강기'],[/석상/,'석상'],[/제단/,'제단']])if(r.test(t))return n;return''}
+// 처음 시작한 사람 지키기: 펫이 없으면 한 마리만, 레벨 3이 되기 전에는 두 마리까지 순한 짐승만 나온다 (희귀한 센 짐승을 먼저 만나 지던 것)
+{const w0=wild;wild=function(M){const fs=w0(M);if(M.hg||!M.enc||S.fl.rb||S.pets.length&&(S.hero.lv>2||S.map!='grass'))return fs;const T=[...M.enc.t].filter(e=>SP[e[0]]&&rar(e[0])<=1).sort((a,b)=>b[1]-a[1]).slice(0,3),n=S.pets.length?Math.min(2,fs.length):1,L=[];for(let i=0;i<n;i++){const f=mk(pick(T.length?T:M.enc.t)[0],Math.min(S.hero.lv,2));f.w=1;f.hp=st(f).mhp;L.push(f)}return L}}
 
 /* ---------- v3.8 소리: 짐승 울음, 지역의 소리, 발소리, 몇 지역의 배경음 ----------
    모두 코드로 만드는 소리다(파일 없음). 효과음 스위치(SO.s)를 따른다. cry(종) 은 종마다 정해 둔 목소리(CRY)를 몸 크기에 맞춰 높낮이를 바꿔 낸다 */
