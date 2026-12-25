@@ -49,15 +49,15 @@ species:{
 zones:{
  // 마을 둘레에서 멀어질수록 레벨이 오른다. 이름 옆은 적정 레벨
  grass:{level:[1,3],count:[1,3],young:.35,tough:{hp:.9,atk:.9,up:5,max:2}, // 바람풀 초원 Lv1~5
-  wild:{ppul:5,leaf:5,pond:3,leafcrest:3,suncrest:2,apricot_pig:2,brownboar:1,sand:1,lion_tawny:1,dino_yellow:1}},
+  wild:{ppul:5,leaf:5,pond:3,leafcrest:3,suncrest:2,apricot_pig:2,brownboar:1,sand:1,lion_tawny:1,dino_yellow:1,ttungtti:1}},
  lake:{level:[3,5],count:[1,3],young:.3,tough:{hp:1,atk:1,up:7,max:2}, // 물빛 호숫가 Lv3~7
-  wild:{pond:5,leaf:3,silver_pig:3,swamp:2,ppul:2,brook:2,cerulean_frill:1,jadehorn:1,tidehorn:1}},
+  wild:{pond:5,leaf:3,silver_pig:3,swamp:2,ppul:2,brook:2,cerulean_frill:1,jadehorn:1,tidehorn:1,tongtong:1}},
  south:{level:[4,7],count:[1,3],young:.25,tough:{hp:1.04,atk:1,up:9,max:3}, // 남쪽 곶 Lv4~10
-  wild:{ppul:4,sand:3,leaf:3,vine:2,brownboar:2,suncrest:2,fang:1,dino_yellow:1,lion_tawny:1}},
+  wild:{ppul:4,sand:3,leaf:3,vine:2,brownboar:2,suncrest:2,fang:1,dino_yellow:1,lion_tawny:1,ppangppang:1}},
  jungle:{level:[4,6],count:[1,3],young:.25,tough:{hp:1.06,atk:1.02,up:9,max:3}, // 안개 밀림 Lv4~9
-  wild:{vine:4,swamp:4,wavecrest:3,dino_blue:2,ember:2,greenboar:2,fang:1,brook:1,lion_green:1,fern_frill:1}},
+  wild:{vine:4,swamp:4,wavecrest:3,dino_blue:2,ember:2,greenboar:2,fang:1,brook:1,lion_green:1,fern_frill:1,mallang:1}},
  coast:{level:[6,9],count:[2,3],young:.2,tough:{hp:1.07,atk:1.02,up:11,max:3}, // 동쪽 해안 Lv6~12
-  wild:{pond:4,brook:3,swamp:3,sand:2,spotted_pig:2,wavecrest:2,jadehorn:1,tidehorn:1,river_cragdragon:1}},
+  wild:{pond:4,brook:3,swamp:3,sand:2,spotted_pig:2,wavecrest:2,jadehorn:1,tidehorn:1,river_cragdragon:1,tosil:1}},
  volcano:{level:[8,11],count:[2,3],young:.2,tough:{hp:1.1,atk:1.03,up:13,max:3}, // 붉은 산 Lv8~14
   wild:{ember:4,coal:4,rock:3,flamecrest:2,dusk:1,emberhorn:1,wyvern:1,ruby_frill:1,ruby_cragdragon:1}},
  cave:{level:[10,13],count:[2,3],young:.18,tough:{hp:1.1,atk:1.03,up:15,max:3}, // 붉은 산 동굴 Lv10~16 (주인 타오름 Lv14)

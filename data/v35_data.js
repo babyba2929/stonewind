@@ -30,6 +30,8 @@ window.V35 = {
  stages: [
   {k: 'crest', n: '볏이 무리의 장난', d: '마을 곳간을 어지럽히는 볏이 무리를 쫓아내자', lv: 6, rec: 'Lv5~8', hp: 3.4, boss: '우두머리 잿볏이',
    waves: [['leafcrest', 'wavecrest'], ['flamecrest', 'suncrest'], ['ashcrest']], rw: {sh: 300, pet: [['ashcrest', 6]]}, again: {sh: 80}},
+  {k: 'bro', n: '뚱띠 오형제의 도전장', d: '다섯 형제가 힘을 겨뤄 보자며 찾아왔다', lv: 9, rec: 'Lv10~12', hp: 3.2, boss: '맏형 뚱띠', pic: 'banner_brothers',
+   waves: [['mallang', 'tosil'], ['ppangppang', 'tongtong'], ['ttungtti']], rw: {sh: 500, pet: [['ttungtti', 10]]}, again: {sh: 110}},
   {k: 'lion', n: '사자 떼의 습격', d: '초원에 나타난 사자 떼를 막아 내자', lv: 13, rec: 'Lv12~15', hp: 3.8, boss: '갈기왕 붉은사자',
    waves: [['lion_tawny', 'lion_tawny'], ['lion_green', 'lion_tawny'], ['lion_red']], rw: {sh: 700, pet: [['lion_red', 13]]}, again: {sh: 150}},
   {k: 'dino', n: '가시룡의 골짜기', d: '골짜기를 차지한 가시룡 무리를 몰아내자', lv: 20, rec: 'Lv19~22', hp: 4.1, boss: '골짜기의 주인 노란줄무늬룡',
@@ -115,12 +117,16 @@ window.V35 = {
  title: {k50: {h: 5}, k300: {a: 2}, k1000: {a: 4, h: 10}, w10: {s: 1}, w30: {s: 3}, c10: {h: 8}, call: {h: 20}, hall: {d: 2}, e1: {h: 5}, e5: {a: 2, d: 2}, bd: {h: 10}, s1: {s: 2},
   t20: {d: 3}, t40: {a: 5, d: 5}, b4: {a: 3, h: 15}, g4: {a: 6, d: 4, h: 20, s: 2}, fb: {a: 3}, ar6: {d: 2, s: 1}, ar12: {a: 5, s: 3}, eg5: {h: 8}, bk3: {d: 1}},
  // 시험용 선물: 「이벤트 → 펫 선물」 맨 위에서 한 번 받는다. 이름표(k)를 바꾸면 다시 받을 수 있고, gift 줄을 지우면 사라진다
- gift: {k: 't2', n: '시험용 선물', rw: {sh: 5000,
-  pet: [['silver_cragdragon', 15], ['ruby_cragdragon', 15], ['lion_gold', 15], ['cerulean_frill', 15]],
-  gear: [['wep', 'flintaxe'], ['wep', 'harpoon'], ['wep', 'fangblade'], ['wep', 'sunspear'], ['wep', 'galespear'], ['wep', 'moonblade'],
-   ['arm', 'vinecoat'], ['arm', 'shellmail'], ['arm', 'drakemail'], ['arm', 'sandplate'], ['arm', 'furcoat'], ['arm', 'galeplate'],
-   ['acc', 'shellcharm'], ['acc', 'embercharm'], ['acc', 'sandanklet'], ['acc', 'tamebell'], ['acc', 'wolffang'], ['acc', 'frostcloak']],
-  item: [['big', 10], ['elixir', 5], ['feather', 3], ['honey', 5], ['lure', 5], ['bk_storm', 1], ['bk_mend', 1]], mat: [['ore', 10]]}},
+ gift: {k: 't3', n: '뚱띠 다섯 형제', pic: 'banner_brothers', rw: {
+  pet: [['ttungtti', 15], ['tongtong', 15], ['ppangppang', 15], ['mallang', 15], ['tosil', 15]], item: [['honey', 5], ['meat', 5]]}},
+ // 펫의 애칭과 소개. 애칭(nk)은 길들이거나 받았을 때 처음 이름이 되고(「이름 변경」으로 바꿀 수 있다), 소개(d)는 도감에 나온다
+ petInfo: {
+  ttungtti: {nk: '뚱띠', d: '씩씩한 리더. 다섯 형제의 맏이'},
+  tongtong: {nk: '통통', d: '침착한 전략가. 서두르는 법이 없다'},
+  ppangppang: {nk: '빵빵', d: '먹보 분위기 메이커. 먹을 것 앞에서는 못 참는다'},
+  mallang: {nk: '말랑', d: '다정한 치유 담당. 다친 친구를 그냥 지나치지 못한다'},
+  tosil: {nk: '토실', d: '재빠른 장난꾸러기. 눈 깜짝할 새 뒤에 와 있다'}},
+ release: false,   // 펫 창의 「놓아주기」 단추 (누르면 펫이 영영 사라진다)
  // 확률
  shinyRate: .012,  // 야생 싸움 한 번에 빛나는 짐승이 나올 확률
  findRate: .012,   // 한 걸음마다 길에서 무언가를 주울 확률

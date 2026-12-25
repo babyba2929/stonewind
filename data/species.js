@@ -126,5 +126,26 @@ window.SPECIES={v:1,species:[
  {id:'cheongryong',name:'청룡',element:'바람',elements:{풍:10},base:'dino_blue',size:1.45,
   stats:{hp:42,atk:17,def:11,spd:19},growth:{hp:1.02,atk:1.1,def:1,spd:1.22},capture:.06,reward:{xp:70,shells:80},
   skills:[{name:'회오리 꼬리',kind:'one'},{name:'바람 가르기',kind:'all'},{name:'청룡 승천',kind:'big'}],
-  ride:{front:[.12,.52],back:[.12,.58]},drops:[{item:'scale',rate:.6},{item:'flint',rate:.6}],wild:[],solo:true}
+  ride:{front:[.12,.52],back:[.12,.58]},drops:[{item:'scale',rate:.6},{item:'flint',rate:.6}],wild:[],solo:true},
+ // ----- 뚱띠 다섯 형제 (2026-12-25). 이름, 애칭, 성격, 그림은 소유자가 만들었고 수치·속성·기술은 등급 3(좋음) 기준으로 새로 정했다. 애칭과 소개는 v35_data.js 의 petInfo, 출현은 balance.js 의 zones
+ {id:'ttungtti',name:'뚱띠노사우르스',element:'땅',elements:{지:7,풍:3},base:'dino_blue',size:1.3,
+  stats:{hp:33,atk:13,def:8,spd:8},growth:{hp:1.04,atk:1.06,def:1.02,spd:1},capture:.3,reward:{xp:19,shells:15},
+  skills:[{name:'뚱띠 펀치',kind:'one',power:1.7},{name:'꼬리 한 바퀴',kind:'all'},{name:'오형제의 힘',kind:'big'}],
+  ride:true,drops:[{item:'frond',rate:.4},{item:'scale',rate:.3}],wild:[],solo:true},
+ {id:'tongtong',name:'통통케라톱스',element:'물',elements:{수:7,지:3},base:'dino_blue',size:1.28,
+  stats:{hp:34,atk:10,def:12,spd:6},growth:{hp:1.05,atk:1,def:1.12,spd:.96},capture:.3,reward:{xp:18,shells:14},
+  skills:[{name:'통통 박치기',kind:'one'},{name:'물방울 작전',kind:'stun'},{name:'차분한 파도',kind:'all'}],
+  ride:true,drops:[{item:'scale',rate:.4},{item:'bone',rate:.3}],wild:[],solo:true},
+ {id:'ppangppang',name:'빵빵고사우르스',element:'바람',elements:{풍:6,화:4},base:'dino_blue',size:1.34,
+  stats:{hp:40,atk:12,def:7,spd:6},growth:{hp:1.12,atk:1.02,def:1,spd:.96},capture:.32,reward:{xp:18,shells:14},
+  skills:[{name:'빵빵 배치기',kind:'one'},{name:'한 입만!',kind:'drain'},{name:'데굴데굴 구르기',kind:'all'}],
+  ride:true,drops:[{item:'hide',rate:.4},{item:'bone',rate:.3}],wild:[],solo:true},
+ {id:'mallang',name:'말랑키오사우르스',element:'물',elements:{수:5,풍:5},base:'dino_blue',size:1.22,
+  stats:{hp:32,atk:10,def:9,spd:9},growth:{hp:1.06,atk:.98,def:1.06,spd:1.02},capture:.32,reward:{xp:18,shells:14},
+  skills:[{name:'말랑 볼 부비기',kind:'one'},{name:'다정한 손길',kind:'mend',power:.45},{name:'분홍 물안개',kind:'all'}],
+  ride:true,drops:[{item:'down',rate:.4},{item:'frond',rate:.3}],wild:[],solo:true},
+ {id:'tosil',name:'토실랩터',element:'바람',elements:{풍:8,화:2},base:'dino_blue',size:1.18,
+  stats:{hp:25,atk:13,def:5,spd:15},growth:{hp:.96,atk:1.06,def:.94,spd:1.16},capture:.3,reward:{xp:19,shells:15},
+  skills:[{name:'토실 할퀴기',kind:'one'},{name:'메롱 장난',kind:'stun'},{name:'번개 발차기',kind:'big'}],
+  ride:true,drops:[{item:'tusk',rate:.35},{item:'down',rate:.3}],wild:[],solo:true}
 ]};

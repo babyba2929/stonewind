@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-25 17:22 KST'</script>
+<script>window.__BUILD='2026-12-25 17:36 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 길들여 동료로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -951,7 +951,7 @@ function petWin(i0){return new Promise(res=>{let i=Math.max(0,Math.min(S.pets.le
   if(ren){const inp=mkEl('input'),ok=()=>{const v=inp.value.trim().slice(0,8);if(v)p.name=v;else delete p.name;ren=false;save();hud();draw()};inp.id='petname';inp.maxLength=8;inp.value=p.name||'';inp.placeholder='새 이름 (8자까지, 비우면 원래 이름)';inp.setAttribute('aria-label','펫 이름');inp.style.flex='2 1 160px';inp.onkeydown=e=>{e.stopPropagation();if(e.key=='Enter')ok()};ac.append(inp,btn('확인',ok),btn('그만둔다',()=>{ren=false;draw()}))}
   else if(ask){const t=mkEl('span',`${nm(p)}${j(nm(p),'을','를')} 숲으로 돌려보낼까?`);t.style.cssText='flex:2 1 160px;align-self:center';ac.append(t,btn('아니오',()=>{ask=false;draw()}),btn('놓아준다',()=>{S.pets.splice(i,1);S.act=0;activePet();ask=false;i=0;hud();draw()}))}
   else{const lead=i==S.act,riding=S.ride&&lead,can=canRide(p.id)&&p.lv>=5&&p.hp>0,isB=batPet()==p,b0=btn(isB?'전투 중':'전투',()=>{[...S.pets,...(S.box||[])].forEach(q=>{delete q.fgt});p.fgt=1;if(!S.ride)S.act=i;hud();draw()},p.hp<=0||isB),b1=btn(riding?'내리기':'탑승',()=>{if(S.ride&&!lead)S.ride=false;S.act=i;fin('ride')},!riding&&!can);b0.setAttribute('aria-label',isB?'전투에 나서는 펫':'전투에 내보내기');
-   ac.append(b0,b1,btn(view=='stat'?'기술':'능력',()=>{view=view=='stat'?'skill':'stat';draw()}),btn('이름 변경',()=>{ren=true;draw()}),btn('놓아주기',()=>{ask=true;draw()}));if(UI.dev)ac.append(btn('그림 바꾸기',()=>fin('art')));ac.append(btn('닫기',()=>fin()))}
+   ac.append(b0,b1,btn(view=='stat'?'기술':'능력',()=>{view=view=='stat'?'skill':'stat';draw()}),btn('이름 변경',()=>{ren=true;draw()}),...(V35.release?[btn('놓아주기',()=>{ask=true;draw()})]:[]));if(UI.dev)ac.append(btn('그림 바꾸기',()=>fin('art')));ac.append(btn('닫기',()=>fin()))}
   C.append(L,M,R);w.append(C,ac);if(ren)$('petname').focus({preventScroll:true})};draw()})}
 async function petMenu(){if(!S.pets.length){await msg('아직 동료가 없다.',800);return}let i=S.act;
  for(;;){const r=await petWin(i);if(!r)return;i=r.i;if(r.a=='ride'){await rideToggle();return}if(r.a=='art'){await artWin(S.pets[i].id);hud();if(!S.pets.length)return}}}
@@ -1000,7 +1000,7 @@ const SIDE={
  leaf:{who:'아이',t:'잎새비 보여 주기',q:1,ask:['아이: 있잖아, 귀가 잎사귀처럼 생긴 잎새비를 꼭 한번 만져 보고 싶어!','아이: 초원에서 길들여서 데려와 주면 안 돼?'],prog:()=>[S.pets.some(p=>p.id=='leaf')?1:0,1],end:['아이: 우아, 진짜 잎새비다! 귀가 보들보들해!','아이: 이건 내 보물인데 너한테 줄게. 잎새비는 계속 같이 다녀도 돼.','바람깃 장식과 깨움 깃털 1개를 받았다!'],give(){S.inv.feather++;return'plume'}},
  swamp:{who:'사냥꾼',t:'늪턱이 3마리 물리치기',q:2,k:'swamp',ask:['사냥꾼: 밀림의 늪턱이들이 사냥길을 막고 있어.','사냥꾼: 세 마리만 물리쳐 줘. 풍은 지에, 지는 수에 강하다는 걸 잊지 말고.'],prog:()=>[Math.min(3,kc('swamp')-S.side.swamp.b),3],end:['사냥꾼: 덕분에 길이 트였군. 내 사냥 이빨을 엮어 만든 목걸이다.','이빨 목걸이와 스톤 120개를 받았다!'],give(){S.sh+=120;return'fangs'}},
  raise:{who:'조련사',t:'동료 하나를 Lv8까지 키우기',q:2,ask:['조련사: 어린 짐승을 끝까지 돌보는 사람은 드물어.','조련사: 동료 하나를 Lv8까지 키워서 보여 줘. 그러면 내 피리를 물려줄게.'],prog:()=>[Math.min(8,Math.max(0,...S.pets.map(p=>p.wl&&p.lv<=p.wl?0:p.lv))),8],end:['조련사: 눈빛이 아주 좋아. 사랑받고 자란 짐승이야.','조련 피리와 기력수 3개를 받았다!'],give(){S.inv.tonic+=3;return'pipe'}},
- four:{who:'노점 주인',t:'네 속성의 짐승을 모두 길들여 보기',q:2,ask:['노점 주인: 지, 수, 화, 풍. 네 속성의 짐승과 모두 벗이 된 사람이 있다던데, 정말일까?','노점 주인: 네가 해내면 귀한 구슬을 줄게. 길들인 뒤에 놓아주어도 괜찮아.'],prog:()=>{const d=Object.keys(S.dex).filter(k=>SP[k]);return[ELK.filter((e,i)=>d.some(k=>eaOf(k)[i]>0||EL0[k]==e)).length,4]},end:['노점 주인: 정말 해냈구나! 약속한 구슬이야.','네 속성 구슬과 스톤 200개를 받았다!'],give(){S.sh+=200;return'bead'}},
+ four:{who:'노점 주인',t:'네 속성의 짐승을 모두 길들여 보기',q:2,ask:['노점 주인: 지, 수, 화, 풍. 네 속성의 짐승과 모두 벗이 된 사람이 있다던데, 정말일까?','노점 주인: 네가 해내면 귀한 구슬을 줄게. 길들인 뒤에 조련사에게 맡겨 두어도 괜찮아.'],prog:()=>{const d=Object.keys(S.dex).filter(k=>SP[k]);return[ELK.filter((e,i)=>d.some(k=>eaOf(k)[i]>0||EL0[k]==e)).length,4]},end:['노점 주인: 정말 해냈구나! 약속한 구슬이야.','네 속성 구슬과 스톤 200개를 받았다!'],give(){S.sh+=200;return'bead'}},
  rock:{who:'문지기',t:'바위등 3마리 물리치기',q:3,k:'rock',ask:['문지기: 붉은 산 동굴에 간다고? 거기 바위등은 등이 돌처럼 단단하지.','문지기: 세 마리를 물리치면 그 등껍질로 방패를 만들어 주마.'],prog:()=>[Math.min(3,kc('rock')-S.side.rock.b),3],end:['문지기: 이 정도 껍질이면 충분하다. 자, 받아라.','바위 방패와 큰 약초 3개를 받았다!'],give(){S.inv.big+=3;return'shield'}}};
 const sideOf=k=>{const d=SIDE[k],s=S.side[k];if(!s)return S.q>=d.q?'new':'';if(s.s==2)return'done';const[a,b]=d.prog();return a>=b?'ready':'on'};
 const sideLines=()=>sideL0().concat(reqLines(),window.V34W?q34Lines():[]),sideL0=()=>Object.keys(SIDE).filter(k=>['on','ready'].includes(sideOf(k))).map(k=>{const d=SIDE[k],[a,b]=d.prog();return a>=b?`${d.who}: ${d.t} (다 했다. 돌아가자)`:`${d.who}: ${d.t} (${a}/${b})`});
@@ -2380,13 +2380,13 @@ function dexWin(){return new Promise(res=>{let sel=null,fe='',fr=0,fs=-1,fn='';c
   const inp=mkEl('input');inp.placeholder='이름';inp.value=fn;inp.style.cssText='font:inherit;width:70px;padding:2px 4px';inp.onchange=()=>{fn=inp.value.trim();draw()};
   top.append(dexTog(draw),inp,mkSel([['','속성'],...ELK.map(k=>[k,ELN[k]])],fe,v=>{fe=v;draw()}),mkSel([[0,'희귀도'],...[1,2,3,4,5,6].map(r=>[r,RARN[r]])],fr,v=>{fr=+v;draw()}),mkSel([[-1,'상태'],[2,'길들임'],[1,'만남'],[0,'미발견']],fs,v=>{fs=+v;draw()}));
   const G=mkEl('div',null,'v34grid'),list=ids.filter(k=>{const s=dexSt(k);return(!fe||SP[k].el==fe)&&(!fr||rar(k)==fr)&&(fs<0||s==fs)&&(!fn||((s||DEXALL())&&SP[k].n.includes(fn)))});if(sel==null||!list.includes(sel))sel=list[0]||null;
-  for(const k of list){const s0=dexSt(k),s=DEXALL()?2:s0,b=mkEl('button',null,'v34cell'+(k==sel?' on':'')+(s?'':' un'));b.append(petMini(k,s>0),mkEl('span',s?SP[k].n:'???'));const m=mkEl('i',s0==2?'●':s0==1?'○':'');m.style.color=RARC[rar(k)];b.append(m);b.setAttribute('aria-label',s?SP[k].n:'아직 만나지 못한 짐승');b.onclick=()=>{sel=k;draw()};G.append(b)}
+  for(const k of list){const s0=dexSt(k),s=DEXALL()?2:s0,b=mkEl('button',null,'v34cell'+(k==sel?' on':'')+(s?'':' un'));const ns=mkEl('span',s?SP[k].n:'???');if(s&&SP[k].n.length>5)ns.style.cssText='white-space:nowrap;letter-spacing:-.06em;font-size:'+(SP[k].n.length>7?10:SP[k].n.length>6?11:12)+'px';b.append(petMini(k,s>0),ns);const m=mkEl('i',s0==2?'●':s0==1?'○':'');m.style.color=RARC[rar(k)];b.append(m);b.setAttribute('aria-label',s?SP[k].n:'아직 만나지 못한 짐승');b.onclick=()=>{sel=k;draw()};G.append(b)}
   if(!list.length)G.append(mkEl('p','조건에 맞는 짐승이 없다.','note'));
   const R=mkEl('div',null,'col');R.style.cssText='max-height:calc(var(--H) - 110px);overflow:auto;font-size:14px';
   if(sel){const s0=dexSt(sel),s=DEXALL()?2:s0,sp=SP[sel],r=rar(sel),hd=mkEl('div',null,'v34row');hd.append(petMini(sel,s>0,64),mkEl('b',s?sp.n:'???'),tagEl(RARN[r],RARC[r]),mkEl('span',s0==2?'길들임':s0==1?'만남':'미발견'));R.append(hd);
    if(!s)R.append(mkEl('p','아직 만나지 못했다. 여러 지역을 돌아다니며 찾아보자.','note'));
    else{const dl=mkEl('dl',null,'kv');dl.style.gridTemplateColumns='auto 1fr';const row=(a,b)=>dl.append(mkEl('dt',a),typeof b=='string'?mkEl('dd',b):b);
-    row('속성',eaEl(eaOf(sel)));row('출현',sel=='lord'?'붉은 산 동굴 가장 안쪽':SACRED.includes(sel)?'신수의 시련 (3장)':spZones(sel).join(', ')||'야생에는 나오지 않는다');row('탑승',canRide(sel)?'탈 수 있다 (Lv5부터)':'탈 수 없다');
+    {const I=V35.petInfo&&V35.petInfo[sel];if(I)row('소개',`${I.d} · 애칭 ${I.nk}`)}row('속성',eaEl(eaOf(sel)));row('출현',sel=='lord'?'붉은 산 동굴 가장 안쪽':SACRED.includes(sel)?'신수의 시련 (3장)':spZones(sel).join(', ')||'야생에는 나오지 않는다');row('탑승',canRide(sel)?'탈 수 있다 (Lv5부터)':'탈 수 없다');
     const ev=EVO.find(e=>e.from==sel),fm=EVO.filter(e=>e.to==sel).map(e=>SP[e.from].n);row('진화',sel=='lord'?'없음':ev?`${SP[ev.to].n} (Lv${ev.lv})`+(fm.length?` · ${fm.join(', ')}에서 진화`:''):(fm.length?`${fm.join(', ')}에서 진화 · `:'')+'각성할 수 있다');
     if(s==2){row('능력치',`HP ${sp.hp} · 공격 ${sp.atk} · 방어 ${sp.def} · 순발 ${sp.spd} (Lv1)`);row('성장',spGrow(sel));row('기술',skills({id:sel}).map(q=>`${q[0]} (Lv${q[2]})`).join(', '))}
     else row('능력치','길들이면 능력치, 성장, 기술을 알 수 있다');R.append(dl)}}
@@ -2770,12 +2770,12 @@ function eventWin(){return new Promise(res=>{let tab=evDot('e')?'e':evDot('a')?'
   const line=(a,d,bt,f,dis,on,ic)=>{const r=mkEl('div');r.style.cssText='display:flex;gap:8px;align-items:center;padding:6px 2px;border-bottom:1px solid rgba(255,255,255,.12)'+(on?';background:rgba(255,224,102,.1)':'');const L=mkEl('div');L.style.cssText='flex:1;min-width:0';const d2=mkEl('div',d);d2.style.cssText='font-size:13px;opacity:.85';L.append(mkEl('b',a),d2);if(ic)try{const c=petMini(ic,true,40);c.style.flex='none';r.append(c)}catch(e){}r.append(L);
    if(bt){const b=btn(bt,f,dis);b.style.cssText='flex:none;min-width:78px;min-height:40px';r.append(b)}box.append(r)};
   if(tab=='e'){box.append(mkEl('p','무리를 차례로 물리치고 우두머리까지 이기면 이벤트를 깬 것이다. 처음 깨면 펫을 받는다. 싸움 사이에 HP는 돌아오지 않고, 져도 잃는 것은 없다.','note'));
-   for(const G of STG){const cl=S.fl['es_'+G.k],got=S.fl['er_'+G.k],lock=S.q<2||!S.pets.length;line(`${G.n}${cl?' ✔':''}`,`${G.d} · 권장 ${G.rec} · 무리 ${G.waves.length} · ${got?'다시 깨면 '+rw35Txt(G.again):'보상 '+rw35Txt(G.rw)}`,cl&&!got?'보상 받기':lock?'잠김':cl?'다시 도전':'도전',cl&&!got?()=>take(G.rw,()=>{S.fl['er_'+G.k]=1}):()=>shut(G),lock&&!(cl&&!got),!lock&&!got,G.rw.pet&&G.rw.pet[0]&&G.rw.pet[0][0])}
+   for(const G of STG){evPic(box,G.pic);const cl=S.fl['es_'+G.k],got=S.fl['er_'+G.k],lock=S.q<2||!S.pets.length;line(`${G.n}${cl?' ✔':''}`,`${G.d} · 권장 ${G.rec} · 무리 ${G.waves.length} · ${got?'다시 깨면 '+rw35Txt(G.again):'보상 '+rw35Txt(G.rw)}`,cl&&!got?'보상 받기':lock?'잠김':cl?'다시 도전':'도전',cl&&!got?()=>take(G.rw,()=>{S.fl['er_'+G.k]=1}):()=>shut(G),lock&&!(cl&&!got),!lock&&!got,G.rw.pet&&G.rw.pet[0]&&G.rw.pet[0][0])}
    if(S.q<2||!S.pets.length)box.append(mkEl('p','촌장의 첫 부탁(짐승 길들이기)을 마치면 도전할 수 있다.','note'))}
   else if(tab=='a'){const A=V35.attend||[],n=S.fl.an|0,i0=n%A.length,base=n-i0,can=attCan();box.append(mkEl('p',`하루에 한 번 선물을 받는다. ${A.length}칸을 다 받으면 처음으로 돌아가고, 다음 바퀴의 펫 칸은 무작위 펫이 나온다. (지금까지 ${n}번 받았다)`,'note'));
    A.forEach((_,i)=>{const cur=i==i0;line(`${i+1}일째`,attTxt(base+i),i<i0?'받음':cur?(can?'받기':'내일'):'',cur&&can?()=>{const r=attR(n,1);take(r,()=>{S.fl.ad=today();S.fl.an=n+1})}:null,!(cur&&can),cur&&can)})}
   else if(tab=='g'){const W=V35.welcome,PP=S.fl.pp||[];if(typeof eggLines=='function')eggLines(box);
-   if(giftCan()){const G=V35.gift;line(G.n,rw35Txt(G.rw),'받기',()=>{S.fl['gf_'+G.k]=1;const t=rwd(G.rw);snd('level');note='얻은 것: '+t;save();hud();draw()},false,true)}
+   if(giftCan()){const G=V35.gift;evPic(box,G.pic);line(G.n,rw35Txt(G.rw),'받기',()=>{S.fl['gf_'+G.k]=1;const t=rwd(G.rw);snd('level');note='얻은 것: '+t;save();hud();draw()},false,true)}
    PP.forEach((q,i)=>{if(SP[q[0]])line(`맡겨 둔 펫: ${q[2]?'빛나는 ':''}${SP[q[0]].n} Lv${q[1]}`,'자리가 없어 받지 못한 펫이다.','찾기',()=>{if(petFree()<1){note='펫을 둘 자리가 없다. 조련사나 여관에서 보관소를 비운 뒤 다시 받자.';snd('miss');return draw()}PP.splice(i,1);const g=petGive(q[0],q[1],q[2]);snd('level');note=`${nm(g.m)}${j(nm(g.m),'을','를')} 찾았다.${g.box?' (보관소로 갔다)':''}`;save();hud();draw()},false,true,q[0])});
    if(W){const lv=Math.max(W.lv[0],Math.min(W.lv[1],S.hero.lv));if(S.fl.wl)line('환영 선물','이미 받았다: '+(SP[S.fl.wl]?SP[S.fl.wl].n:''),'받음',null,true);
     else if(S.q<2)line('환영 선물','촌장의 첫 부탁(짐승 길들이기)을 마치면 펫 셋 가운데 하나를 고를 수 있다.','잠김',null,true);
@@ -3149,6 +3149,15 @@ window.FXHIT=(f,b,k,z)=>fxStrip(f.by&&!f.by.hero?'fx_claw':'fx_slash',b,z,k);
 // 아래 단추 줄의 「도감」 그림(icon_dex): 인터페이스 그림을 읽은 뒤에 바꿔 끼운다
 UIT.icon_dex=['c',96,96];
 {const u0=uiFresh;uiFresh=function(){u0();try{const v=$('bsp');if(v&&UISK.chip&&!v.classList.contains('chip')){v.style.cssText='position:absolute;left:calc(8px + var(--sl,0px));top:8px;z-index:3;font:400 13px Jua,sans-serif;min-height:34px;padding:0 9px;white-space:nowrap;cursor:pointer';v.classList.add('chip')}}catch(e){}try{const o=$('b3')&&$('b3').firstElementChild;if(o&&UISK.icon_dex)o.replaceWith(uiIco('icon_dex','',30))}catch(e){}}}
+
+// 애칭: V35.petInfo 에 적힌 종은 길들이거나 받았을 때 애칭이 첫 이름이 된다 (빛나는 개체는 "빛나는 ○○" 그대로)
+const PINFO=V35.petInfo||{},nickOn=m=>{if(m&&PINFO[m.id]&&PINFO[m.id].nk&&!m.shy&&!m.name)m.name=PINFO[m.id].nk;return m};
+{const g0=petGive;petGive=function(id,lv,shy){const r=g0(id,lv,shy);if(r)nickOn(r.m);return r}}
+{const t0=tamed;tamed=function(t){return nickOn(t0(t))}}
+
+// 이벤트 띠 그림: 이벤트 도전과 선물 줄 위에 놓는다 (pic 에 인터페이스 그림 ID)
+UIT.banner_brothers=['i',900,300];
+function evPic(box,id){const q=id&&UISK[id];if(!q)return;const i=document.createElement('img');i.src=q.src;i.alt='';i.draggable=false;i.style.cssText='display:block;width:min(100%,390px);margin:8px auto 0';box.append(i)}
 
 /* ---------- 시작 ---------- */
 // 저장된 자리가 지나갈 수 없는 칸이면 (지도가 바뀐 뒤 예전 저장을 열었을 때) 가장 가까운 빈 칸으로 옮긴다

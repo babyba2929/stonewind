@@ -4,11 +4,12 @@ window.V34={v:1,
  // 사신수의 펫 ID (data/species.js 에 등록된 것만 쓰인다)
  sacred:['hyeonmu','baekho','jujak','cheongryong'],
  // 희귀도를 직접 정할 종 {펫 ID: 1 일반, 2 고급, 3 희귀, 4 영웅, 5 전설, 6 신수}. 적지 않은 종은 Lv1 능력치의 힘으로 정해진다
- rarity:{hyeonmu:6,baekho:6,jujak:6,cheongryong:6,lord:5,wyvern:4,mammoth:5},
+ rarity:{hyeonmu:6,baekho:6,jujak:6,cheongryong:6,lord:5,wyvern:4,mammoth:5,ttungtti:3,tongtong:3,ppangppang:3,mallang:3,tosil:3},
  // 넷째 기술 (Lv15, 사신수는 Lv13) {펫 ID: [이름, 종류, {m:위력}]}. 종류: poison 독, sleep 수면, weak 공격↓, brk 방어↓, stun 기절, wall 우리 편 방어↑, up 우리 편 공격↑, mega 엄청난 한 방, storm 센 전체 공격
  // 적지 않은 종은 대표 속성에 따라 정해진다 (지 독, 수 공격↓, 화 방어↓, 풍 수면. 방어가 가장 높은 종은 우리 편 방어↑)
  skill4:{hyeonmu:['현무의 수호','wall'],baekho:['백호의 일섬','mega'],jujak:['주작의 겁화','storm',{m:1.35}],cheongryong:['청룡의 뇌우','storm',{m:1.25}],
-  mammoth:['얼음 발 구르기','stun'],wyvern:['노을 불비','storm'],lion_gold:['황금 갈기 포효','up'],rock:['바위 웅크리기','wall'],leaf:['풀잎 자장가','sleep'],pond:['거품 장막','wall']},
+  mammoth:['얼음 발 구르기','stun'],wyvern:['노을 불비','storm'],lion_gold:['황금 갈기 포효','up'],rock:['바위 웅크리기','wall'],leaf:['풀잎 자장가','sleep'],pond:['거품 장막','wall'],
+  ttungtti:['모두 모여라!','up'],tongtong:['약점 간파','brk'],ppangppang:['신나는 빵빵춤','up'],mallang:['포근히 감싸기','wall'],tosil:['간질간질 가루','weak']},
 
  /* ----- 장비 -----  v 공격(무기)·방어(갑옷), lv 착용 레벨, g 등급 1 일반 2 고급 3 희귀 4 전설, p 상점 값(스톤). 기존 장비는 lv, g, p 만 덧붙인다 */
  wep:{club:{lv:1,g:1},axe:{lv:2,g:1,p:120},spear:{lv:6,g:1,p:320},blade:{lv:10,g:2,p:650},
@@ -51,6 +52,6 @@ window.V34={v:1,
   {from:'cerulean_frill',to:'river_cragdragon',lv:18,bond:40,item:{e_water:2},ch:8,chn:'2장을 끝낸다'},{from:'ruby_frill',to:'ruby_cragdragon',lv:20,bond:40,item:{e_fire:2},ch:8,chn:'2장을 끝낸다'},
   {from:'fern_frill',to:'jade_cragdragon',lv:22,bond:40,item:{e_earth:3},ch:8,chn:'2장을 끝낸다'},{from:'gold_frill',to:'silver_cragdragon',lv:24,bond:50,item:{e_wind:3},ch:8,chn:'2장을 끝낸다'}],
  // 도감 수집 보상 [길들인 종 수, 보상], 탐험 보상 [찾은 곳 수, 보상]
- dexReward:[[5,{sh:200,item:[['honey',2]]}],[10,{sh:400,mat:[['e_earth',1],['e_water',1],['e_fire',1],['e_wind',1]]}],[20,{sh:800,gear:[['acc','tamebell']]}],[30,{sh:1500,item:[['elixir',5]],mat:[['core',1]]}],[40,{sh:3000,mat:[['core',2]]}],[52,{sh:8000,mat:[['core',3]]}]],
+ dexReward:[[5,{sh:200,item:[['honey',2]]}],[10,{sh:400,mat:[['e_earth',1],['e_water',1],['e_fire',1],['e_wind',1]]}],[20,{sh:800,gear:[['acc','tamebell']]}],[30,{sh:1500,item:[['elixir',5]],mat:[['core',1]]}],[40,{sh:3000,mat:[['core',2]]}],[52,{sh:8000,mat:[['core',3]]}],[57,{sh:10000,mat:[['core',3]]}]],
  exploreReward:[[8,{sh:200,item:[['lure',3]]}],[16,{sh:500,mat:[['ore',5]],item:[['elixir',1]]}],[26,{sh:1000,mat:[['e_earth',1],['e_water',1],['e_fire',1],['e_wind',1]]}],[36,{sh:2500,mat:[['core',1]]}]]
 };
