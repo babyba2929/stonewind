@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-25 18:34 KST'</script>
+<script>window.__BUILD='2026-12-25 18:49 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 길들여 동료로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -2843,6 +2843,7 @@ async function evStage(G){const W=G.waves,zone=TWZ[Math.min(TWZ.length-1,Math.fl
 // 보스를 처음 물리치면 펫도 받는다. 싸움에 펫이 한 마리만 나서므로 보스 HP를 낮춘다
 for(const k in V35.bossPet||{})if(BOSS[k]&&SP[V35.bossPet[k][0]])BOSS[k].first={...BOSS[k].first,pet:[V35.bossPet[k]]};
 if(V35.bossHp)for(const k in BOSS)BOSS[k].t={...BOSS[k].t,hp:+(BOSS[k].t.hp*V35.bossHp).toFixed(2)};
+for(const k in V35.bossAtk||{})if(BOSS[k])BOSS[k].t={...BOSS[k].t,atk:+(BOSS[k].t.atk*V35.bossAtk[k]).toFixed(3)};
 // 아직 말을 걸어 보지 않았으면 한울 머리 위에 느낌표
 {const m0=marks;marks=function(){const o=m0();if(!S.fl.twv&&S.pets.length&&!o.has('돌탑지기 한울'))o.set('돌탑지기 한울','new');return o}}
 
@@ -3247,7 +3248,7 @@ async function homePetTalk(p){const n=nm(p),up=2+(S.fl.hm&&S.fl.hm.pot>0?1:0),di
 /* ----- 살림 창 ----- 왼쪽: 가구 목록. 오른쪽: 고른 가구의 설명과 방 그림. 방의 칸을 누르면 그 자리에 놓는다 */
 const HICO=new Map; // 가구 그림은 한 번 그려 두고 다시 쓴다
 function hmIco(k,size=40){const c=mkEl('canvas'),x=c.getContext('2d');c.width=c.height=96;const key=k+(k=='nest'?eggs().length:'')+(CUST['o_furn_'+k]||CUST['o_'+k]?1:0),old=HICO.get(key);if(old)x.drawImage(old,0,0);else{const dr=(o,z,X,Y)=>{o.save();o.translate(X,Y);o.scale(z,z);o.lineWidth=1.4;o.strokeStyle='#2b1a10';obDraw(o,{ob:k,n:'',x:0,y:0},0,0,0);o.restore()};try{if(!fitDraw(x,96,96,(o,N)=>dr(o,3,N/2,N*.8),.04))dr(x,1.5,48,72)}catch(e){}HICO.set(key,c)}c.style.cssText=`width:${size}px;height:${size}px;display:block;margin:0 auto;background:none;border:0;border-radius:0;box-shadow:none;padding:0`;return c}
-function homeWin(){dlgOff();return new Promise(res=>{let sel=Object.keys(HF)[0],note='가구를 고른 뒤 방의 칸을 누르면 그 자리에 놓인다.';const shut=()=>{winShut();save();hud();if(HMAP)HMAP.fresh();res()};
+function homeWin(){dlgOff();return new Promise(res=>{let sel=Object.keys(HF)[0],note='방의 칸을 누르면 그 자리에 놓인다.';const shut=()=>{winShut();save();hud();if(HMAP)HMAP.fresh();res()};
  const put=(k,x,y)=>{const H=hmS(),v=y*100+x,o=Object.keys(H).find(q=>q!=k&&H[q]===v);if(v===HCH[1]*100+HCH[0])note='살림 상자가 있는 자리다.';else if(x==HDX&&y>=HH-3)note='문 앞은 비워 두자.';else if(x==S.x&&y==S.y)note='나루가 서 있는 자리다.';
    else{const old=H[k],B2=hmBlk(k);if(o){if(old>0)B2.add(old);B2.delete(v)}B2.add(v);const seen=hmPath(B2),near=(X,Y)=>[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>seen&&seen.has((Y+b)*100+X+a)),here=seen&&seen.has(S.y*100+S.x);
     if(!seen||!here||![...B2].every(q=>near(q%100,q/100|0)))note='거기에 놓으면 길이 막힌다. 다른 자리를 고르자.';else{H[k]=v;if(o)H[o]=old>0?old:0;snd('buy');note=`${HF[k].n}${j(HF[k].n,'을','를')} 놓았다.${o?old>0?` (${HF[o].n}${j(HF[o].n,'과','와')} 자리를 바꿨다)`:` (${HF[o].n}${j(HF[o].n,'은','는')} 치워 두었다)`:''}`;save();if(HMAP)HMAP.fresh();return draw()}}
@@ -3255,15 +3256,15 @@ function homeWin(){dlgOff();return new Promise(res=>{let sel=Object.keys(HF)[0],
  const draw=()=>{const H=hmS(),F=HF[sel],w=winOpen(`살림 꾸미기 · 가진 스톤 ${S.sh.toLocaleString('en-US')}개`,1,shut),C=cols('minmax(0,1fr)','minmax(0,1.15fr)'),L=mkEl('div',null,'col'),R=mkEl('div',null,'col');
   const gr=mkEl('div',null,'grid');gr.style.cssText='max-height:calc(var(--H) - 110px);grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:20px 6px;padding:18px 2px 4px';
   for(const k in HF)shopSlot(gr,hmIco(k),k in H?(H[k]>0?'놓음':'치움'):HF[k].p+'스톤',null,k==sel,!(k in H)&&S.sh<HF[k].p,HF[k].n,()=>{sel=k;note='';draw()});L.append(gr);
-  const t=mkEl('p');t.style.cssText='margin:0;font-size:14px;line-height:1.4';t.append(mkEl('b',F.n),document.createTextNode(' · '+F.d));R.append(t);
+  const t=mkEl('p');t.setAttribute('role','status');t.style.cssText='margin:0;font-size:14px;line-height:1.35;min-height:2.7em;padding-right:26px';t.append(mkEl('b',F.n),document.createTextNode(' · '+F.d));if(note){const q=mkEl('span',' '+note);q.style.color='#ffe9a8';t.append(q)}R.append(t);
   // 방 그림: 위에서 본 칸. 위쪽이 방의 안쪽, 아래 가운데가 문이다
-  const bd=mkEl('div'),sz='min(30px,calc((var(--H) - 214px)/'+(HH-2)+'))';bd.style.cssText=`display:grid;grid-template-columns:repeat(${HW-2},${sz});grid-auto-rows:${sz};gap:2px;justify-content:center;padding:4px;border-radius:6px;background:#3a2416`;
+  const bd=mkEl('div'),sz='min(31px,calc((var(--H) - 190px)/'+(HH-2)+'))';bd.style.cssText=`display:grid;grid-template-columns:repeat(${HW-2},minmax(0,40px));grid-auto-rows:${sz};gap:2px;justify-content:center;padding:4px;border-radius:6px;background:#3a2416`;
   for(let y=1;y<HH-1;y++)for(let x=1;x<HW-1;x++){const v=y*100+x,k=Object.keys(H).find(q=>H[q]===v&&HF[q]),bx1=x==HCH[0]&&y==HCH[1],dr=x==HDX&&y>=HH-3,b=mkEl('button');b.style.cssText=`all:unset;box-sizing:border-box;width:100%;height:100%;border-radius:4px;display:grid;place-items:center;cursor:pointer;background:${k==sel&&k?'#7a5a1c':k?'#5e432b':dr?'#4a6a3a':'#8a6a48'};${k==sel&&k?'outline:2px solid #ffe066;':''}`;
-   if(k||bx1)b.append(hmIco(k||'chest',24));b.setAttribute('aria-label',k?HF[k].n:bx1?'살림 상자':dr?'문 앞':`${x}, ${y} 칸`);b.onclick=()=>{if(k&&k!=sel){sel=k;note='';return draw()}if(!(sel in H)){note='먼저 사야 놓을 수 있다.';snd('miss');return draw()}put(sel,x,y)};bd.append(b)}
+   if(k||bx1)b.append(hmIco(k||'chest',22));b.setAttribute('aria-label',k?HF[k].n:bx1?'살림 상자':dr?'문 앞':`${x}, ${y} 칸`);b.onclick=()=>{if(k&&k!=sel){sel=k;note='';return draw()}if(!(sel in H)){note='먼저 사야 놓을 수 있다.';snd('miss');return draw()}put(sel,x,y)};bd.append(b)}
   R.append(bd);const ac=mkEl('div',null,'acts');ac.style.marginTop='0';
   if(!(sel in H))ac.append(btn(`사기 (${F.p}스톤)`,()=>{if(S.sh<F.p)return;S.sh-=F.p;H[sel]=0;snd('level');note=`${F.n}${j(F.n,'을','를')} 샀다! 놓을 칸을 누르자.`;save();hud();draw()},S.sh<F.p));
   else if(H[sel]>0)ac.append(btn('치워 두기',()=>{H[sel]=0;snd('buy');note=`${F.n}${j(F.n,'을','를')} 치워 두었다.`;save();if(HMAP)HMAP.fresh();draw()}));
-  ac.append(btn('닫기',shut));R.append(ac);const p=mkEl('p',note,'note');p.setAttribute('role','status');p.style.margin='0';R.append(p);C.append(L,R);w.append(C)};draw()})}
+  ac.append(btn('닫기',shut));R.append(ac);C.append(L,R);w.append(C)};draw()})}
 // 처음 들어왔을 때와 처음 알려 줄 때
 {const i0=idle;idle=function(){i0();try{if(!S.fl||!HMAP)return;if(S.map=='b_home'&&!S.fl.hmv){S.fl.hmv=1;hmS();save();setTimeout(()=>sys(async()=>{await talk(['비어 있던 움집이다. 촌장이 나루에게 내주었다. 이제 여기가 나루의 집이다!','오른쪽 안쪽의 「살림 상자」에 말을 걸면 가구를 사고 놓을 수 있다.\n조련사에게 맡긴 펫들은 이 집에서 지낸다.'])}),350)}
   else if(S.q>=2&&!S.fl.hmt&&MAPS[S.map].land&&mode=='map'){S.fl.hmt=1;setTimeout(()=>toast('촌장이 마을 서쪽의 빈 움집을 나루에게 내주었다! 지도에서 「내 움집」을 찾아가 보자.',4600),2500)}}catch(e){}}}
@@ -3342,6 +3343,11 @@ function evPic(box,id){const q=id&&UISK[id];if(!q)return;const i=document.create
 
 // 이 종에 그 동작의 그림이 있는지 (전투에서 매 프레임 부르므로 종마다 한 번만 센다. 그림이 바뀌면 다시 센다)
 const PACTC=new Map;window.PACT=(id,act)=>{const q=CUST[id];if(!q)return false;const k=id+act,v=PACTC.get(k);if(v&&v[0]===q&&v[1]===q.fr.length)return v[2];const r=q.act.some((a,i)=>a==act&&q.fr[i]&&q.map[i]);PACTC.set(k,[q,q.fr.length,r]);return r};
+
+// 줄거리 3장 신수의 시련: 어디로 가야 하는지 목표 글과 노란 화살표로 알려 준다 (전에는 이 단계에서만 화살표가 없었다). 증표가 없는 신수를 권장 레벨 순서로
+const nextSac=()=>SACRED.find(k=>BOSS[k]&&!S.fl['tk_'+k]);
+{const g0=chGoal;chGoal=function(){const k=S.ch==11&&nextSac();return k?`[3장] 네 신수의 시련 (증표 ${tokN()}/${SACRED.length}). 다음은 ${BOSS[k].n}: ${BOSS[k].where} (권장 ${BOSS[k].rec})`:g0()}}
+{const t0=chTarget;chTarget=function(){const k=S.ch==11&&nextSac();return k&&W34.npc['b_'+k]||t0()}}
 
 /* ---------- 시작 ---------- */
 // 저장된 자리가 지나갈 수 없는 칸이면 (지도가 바뀐 뒤 예전 저장을 열었을 때) 가장 가까운 빈 칸으로 옮긴다
