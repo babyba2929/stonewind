@@ -61,6 +61,7 @@ window.V35 = {
  },
  // 업적 보상 (조건은 v35_fun.js 의 ACH 표)
  ach: {
+  set1: {sh: 500, mat: [['ore', 3]]}, dq7: {sh: 1500, item: [['elixir', 2]], egg: [2]}, hm5: {sh: 600, item: [['honey', 3]]},
   k50: {sh: 200, item: [['big', 2]]}, k300: {sh: 800, item: [['elixir', 2]]}, k1000: {sh: 3000, mat: [['core', 1]]},
   c10: {sh: 400, item: [['lure', 3]]}, call: {sh: 1500, mat: [['core', 1]]}, hall: {sh: 1200, item: [['elixir', 3]]},
   e1: {sh: 300, item: [['honey', 2]]}, e5: {sh: 1500, mat: [['e_earth', 1], ['e_water', 1], ['e_fire', 1], ['e_wind', 1]]},
@@ -114,7 +115,7 @@ window.V35 = {
  // 도감에서 아직 만나지 못한 종도 그림과 정보를 모두 보여 줄지 (false 로 바꾸면 예전처럼 그림자와 ??? 로 나온다)
  dexAll: true,
  // 칭호: 업적을 이루면 그 업적 이름을 칭호로 달 수 있다. 달고 있는 동안의 능력치 (h 체력, a 공격, d 방어, s 순발)
- title: {k50: {h: 5}, k300: {a: 2}, k1000: {a: 4, h: 10}, w10: {s: 1}, w30: {s: 3}, c10: {h: 8}, call: {h: 20}, hall: {d: 2}, e1: {h: 5}, e5: {a: 2, d: 2}, bd: {h: 10}, s1: {s: 2},
+ title: {set1: {a: 2}, dq7: {h: 15, s: 1}, hm5: {h: 10}, k50: {h: 5}, k300: {a: 2}, k1000: {a: 4, h: 10}, w10: {s: 1}, w30: {s: 3}, c10: {h: 8}, call: {h: 20}, hall: {d: 2}, e1: {h: 5}, e5: {a: 2, d: 2}, bd: {h: 10}, s1: {s: 2},
   t20: {d: 3}, t40: {a: 5, d: 5}, b4: {a: 3, h: 15}, g4: {a: 6, d: 4, h: 20, s: 2}, fb: {a: 3}, ar6: {d: 2, s: 1}, ar12: {a: 5, s: 3}, eg5: {h: 8}, bk3: {d: 1}},
  // 시험용 선물: 「이벤트 → 펫 선물」 맨 위에서 한 번 받는다. 이름표(k)를 바꾸면 다시 받을 수 있고, gift 줄을 지우면 사라진다
  gift: {k: 't3', n: '뚱띠 다섯 형제', pic: 'banner_brothers', rw: {
@@ -137,6 +138,26 @@ window.V35 = {
  rideFix: true,    // 탈 때 사람이 펫 그림에 가려지면 바로잡는다 (등을 보이는 방향은 사람을 앞에, 그 밖에는 조금 올려 앉힌다)
  rideTop: 1,      // 등을 보이는 방향에서 앞에 그리는 범위: 1 = 다리까지 온몸, .62 = 윗몸만 (다리는 펫 몸에 가린다)
  rideLeg: .45,     // 왼쪽 위·오른쪽 위로 갈 때 보는 사람 쪽 다리가 이 비율 넘게 가리면 사람을 앞에 그린다
+ // 타고 싸우기: 동작은 v35_rideb.js. 값은 없다
+ // 장비 세트: k 이름표, wep/arm/acc 짝(acc 가 목록이면 아무거나 하나), two 두 개, three 세 개를 맞췄을 때의 능력치 (h 체력, a 공격, d 방어, s 순발력)
+ sets: [
+  {k: 'fern', n: '풀숲 사냥꾼', wep: 'flintaxe', arm: 'vinecoat', acc: 'fern', two: {h: 10}, three: {h: 25, a: 2, s: 1}},
+  {k: 'bone', n: '뼈 사냥꾼', wep: 'spear', arm: 'bone', acc: 'fangs', two: {a: 2}, three: {a: 5, h: 15}},
+  {k: 'sea', n: '바다 사냥꾼', wep: 'harpoon', arm: 'shellmail', acc: 'shellcharm', two: {h: 20}, three: {h: 40, d: 4}},
+  {k: 'fire', n: '불의 전사', wep: 'blade', arm: 'scale', acc: 'embercharm', two: {a: 3}, three: {a: 8, h: 20}},
+  {k: 'drake', n: '용 사냥꾼', wep: 'fangblade', arm: 'drakemail', acc: 'shield', two: {d: 4}, three: {d: 9, a: 6, h: 20}},
+  {k: 'sand', n: '모래바람', wep: 'sunspear', arm: 'sandplate', acc: 'sandanklet', two: {s: 3}, three: {s: 7, a: 8, h: 25}},
+  {k: 'high', n: '설산 늑대', wep: 'galespear', arm: 'furcoat', acc: 'wolffang', two: {a: 6}, three: {a: 14, s: 4, h: 30}},
+  {k: 'moon', n: '달빛 파수꾼', wep: 'moonblade', arm: 'galeplate', acc: 'frostcloak', two: {d: 8}, three: {d: 16, a: 10, h: 50}},
+  {k: 'god', n: '신수의 사도', wep: 'godspear', arm: 'godmail', acc: ['tk_hyeonmu', 'tk_baekho', 'tk_jujak', 'tk_cheongryong'], two: {a: 10, d: 8}, three: {a: 22, d: 16, h: 80, s: 6}}],
+ // 오늘의 할 일: kinds 세 묶음에서 하나씩 [종류, 바탕 수, 레벨마다 더하는 수]. rw 묶음마다의 보상(sh + shLv×레벨), all 셋을 다 끝냈을 때 (알 하나, rare 귀한 알일 확률, book 기술서가 붙을 확률)
+ daily: {kinds: [[['kill', 12, .3], ['zone', 8, .1], ['streak', 6, .1]], [['gather', 4], ['walk', 400], ['tame', 1], ['feed', 2]], [['tower', 3], ['arena', 1], ['boss', 1]]],
+  rw: [{sh: 80, shLv: 14, item: [['big', 1]]}, {sh: 60, shLv: 10, item: [['honey', 1], ['herb', 2]]}, {sh: 120, shLv: 18, item: [['lure', 1]]}], all: {sh: 150, shLv: 25, rare: .25, book: .35}},
+ // 내 움집: at 집의 자리(대륙 칸), w×h 방 크기, show 돌아다니는 펫 수. furn 가구 {n 이름, p 값, d 설명, at 처음부터 놓여 있는 칸}
+ home: {at: [97, 170], n: '내 움집', w: 11, h: 9, show: 8, stew: 20, stewUp: 20, meal: 5, train: .5, shelf: [['herb', 3], ['big', 1]], jar: [['honey', 2]],
+  furn: {bed: {n: '짚 침대', p: 0, d: '누우면 나루와 펫들이 모두 회복한다.', at: [1, 1]}, pot: {n: '꽃 화분', p: 200, d: '집에서 펫을 쓰다듬을 때 친밀도가 1 더 오른다.'}, hearth: {n: '화덕', p: 400, d: '하루 한 번 국을 끓인다. 싸움 20번 동안 경험치 +20%.'},
+   table: {n: '탁자', p: 600, d: '하루 한 번 함께 밥을 먹는다. 데리고 있는 펫의 친밀도 +5.'}, shelf: {n: '약초 선반', p: 800, d: '하루 한 번 약초 3개와 큰 약초 1개를 꺼낸다.'}, jar: {n: '꿀 항아리', p: 1000, d: '하루 한 번 꿀 열매 2개를 꺼낸다.'},
+   vault: {n: '돌 금고', p: 1500, d: '집에서도 스톤을 맡기고 찾는다.'}, nest: {n: '알 둥지', p: 2500, d: '품고 있는 알이 두 배 빨리 부화한다.'}, totem: {n: '훈련 말뚝', p: 4000, d: '하루 한 번 집에 있는 펫들이 모두 경험치를 얻는다.'}}},
  autoBasic: true, // 자동 전투는 기본 공격만 한다 (false 면 「자동 사냥」 설정의 기술 쓰기를 따른다)
  resultShow: ['경험치', '재료', '주운 것', '장비', '알', '줄거리', '사냥 의뢰']   // 사냥 결과 창에 남길 줄. 지우면(null) 모든 줄이 나온다: 물리친 짐승, 스톤, 친밀도, 연승
 };
