@@ -4,7 +4,7 @@
 window.V37 = {
  v: '3.7',
  /* ----- 낮과 밤 ----- min: 게임의 한 시간이 실제로 몇 분인지 (1이면 하루가 24분). 해 지는 때 18~20시, 해 뜨는 때 5~7시
-    xp: 밤에 야생에서 얻는 경험치 배수, mix: 밤에 만나는 짐승 한 마리가 밤 짐승일 확률, moon: 며칠마다 보름달이 뜨는지, moonRate: 보름달 밤에 달빛사자가 섞일 확률 (지역 레벨 moonLv 이상) */
+    xp: 밤에 야생에서 얻는 경험치 배수, mix: 밤에 만나는 짐승 한 마리가 밤 짐승일 확률, moon: 며칠마다 보름달이 뜨는지, moonRate: 보름달 밤에 달레오가 섞일 확률 (지역 레벨 moonLv 이상) */
  day: {on: true, min: 1, xp: 1.15, mix: .4, moon: 3, moonRate: .12, moonLv: 12},
  // 밤에만 나오는 짐승 {지역: [[종, 빈도]..]}
  night: {
@@ -15,16 +15,16 @@ window.V37 = {
  // 밤장수: 밤에만 돌바람 마을과 모락 마을에 온다. 달빛 조각과 바꿔 주는 것 [달빛 조각 수, 보상, 글]
  trade: [[3, {item: [['lure', 5]]}, '향긋한 미끼 5개'], [6, {egg: [2]}, '귀한 알'], [10, {gear: [['acc', 'moonlamp']]}, '달빛 등불 (장신구)'], [20, {egg: [3]}, '빛나는 알']],
 
- /* ----- 음악 ----- 자리마다 n 이름, d 어디인지, maps 마을(그 집 안까지), file 기본 곡, tn 곡 이름, ls 초부터 len 초를 되풀이한다. bgm: 기본 곡이 나올 가락 이름 (field 는 지역의 bgm, battle 은 battle·boss·giant), fight: 싸움 음악
+ /* ----- 음악 ----- 자리마다 n 이름, d 어디인지, maps 마을(그 집 안까지), file 기본 곡, tn 곡 이름, ls 초부터 len 초를 되풀이한다. bgm: 기본 곡이 나올 가락 이름 (field 는 지역의 bgm, battle 은 battle·boss·giant), fight: 전투 음악
     rms: 고른 음악의 크기를 맞출 값. 마을을 옮기려면 maps 와 d 를 고친다 */
  music: {rms: .15, slots: {
   town: {n: '큰 마을', d: '돌바람 마을, 모락 마을', maps: ['village', 'morak'], file: 'assets/music/town.mp3', tn: '돌바람 장날', ls: .1, len: 60},
   small: {n: '작은 마을', d: '해안 마을, 태고의 섬', maps: ['port', 'isle'], file: 'assets/music/village.mp3', tn: '모닥불 곁의 저녁', ls: .1, len: 72},
   field: {n: '마을 밖', d: '들판, 숲, 굴', bgm: ['grass'], file: 'assets/music/field.mp3', tn: '바람을 따라 걷는 길', ls: .1, len: 71.11111},
-  battle: {n: '싸움', d: '파일을 고르면 보스 싸움까지', bgm: ['battle'], file: 'assets/music/battle.mp3', tn: '뿔나팔이 울리면', ls: .1, len: 53.33333, fight: 1}}},
+  battle: {n: '전투', d: '파일을 고르면 보스 전투까지', bgm: ['battle'], file: 'assets/music/battle.mp3', tn: '뿔나팔이 울리면', ls: .1, len: 53.33333, fight: 1}}},
 
- /* ----- 거대 보스 ----- 월요일마다 바뀐다. tiers: 토벌의 크기 (lv 보스 레벨, hp·atk 배수, x 는 장비 이름 끝 글자). 깎은 HP 는 그 주 동안 남는다
-    forms: 모습마다 {sp 그림을 빌리는 종, n 이름, at 이 HP 비율 아래에서 바뀐다, say 바뀔 때의 글, z 크기 배수, bp 패턴(v34_battle.js), stop 큰 공격을 끊는 데 필요한 피해(최대 HP 의 비율)} */
+ /* ----- 거대 보스 ----- 월요일마다 바뀐다. tiers: 토벌의 크기 (lv 보스 레벨, hp·atk 배수, x 는 장비 이름 끝 글자). 깎은 체력 는 그 주 동안 남는다
+    forms: 모습마다 {sp 그림을 빌리는 종, n 이름, at 이 체력 비율 아래에서 바뀐다, say 바뀔 때의 글, z 크기 배수, bp 패턴(v34_battle.js), stop 큰 공격을 끊는 데 필요한 피해(최대 체력의 비율)} */
  giant: {
   at: 'isle', order: ['taesan', 'byeorak', 'geumeum'], bz: 3.1,
   tiers: [{k: 'a', n: '작은 토벌', lv: 18, rec: 'Lv16~20', hp: 5, atk: 1}, {k: 'b', n: '큰 토벌', lv: 36, rec: 'Lv34~40', hp: 6.8, atk: 1.02}, {k: 'c', n: '태고의 토벌', lv: 54, rec: 'Lv50~60', hp: 7.8, atk: 1.04}],
@@ -44,7 +44,7 @@ window.V37 = {
      {sp: 'geumeum', at: 1, n: '그믐', bp: {sk: [{kind: 'atk', w: 2}, {n: '어둠 숨결', kind: 'all', m: .75, fx: 'sleep', w: 2}, {n: '그림자 발톱', kind: 'one', m: 1.6, w: 2}, {n: '달 삼키기', kind: 'all', m: 1.7, charge: '커다란 입을 벌려 달빛을 빨아들인다…', w: 2}]}},
      {sp: 'geumeum2', at: .66, z: 1.04, n: '반달 그믐', say: '구름 사이로 반달이 떠오르자 그믐의 몸이 은빛으로 물든다!', bp: {every: {n: 4, nm: '달빛 머금기', kind: 'heal', m: .03}, sk: [{kind: 'atk', w: 2}, {n: '은빛 칼바람', kind: 'all', m: .95, fx: 'brk', w: 2}, {n: '달빛 창', kind: 'one', m: 1.8, w: 2}, {n: '달 떨구기', kind: 'all', m: 1.8, charge: '반달이 천천히 내려오기 시작한다…', w: 1}]}},
      {sp: 'geumeum3', at: .33, z: 1.1, n: '붉은달 그믐', say: '달이 핏빛으로 물들었다! 그믐이 미친 듯이 날뛴다!', fx: 'up', bp: {acts: 2, sk: [{kind: 'atk', w: 3}, {n: '붉은 할퀴기', kind: 'one', m: 1.3, fx: 'poison', w: 2}, {n: '핏빛 포효', kind: 'all', m: .72, w: 2}, {n: '붉은 달의 심판', kind: 'all', m: 2.1, charge: '붉은 달이 눈앞까지 다가온다…', w: 1}]}}]}}},
- stop: .035, // 큰 공격을 모으는 동안 최대 HP 의 이만큼을 깎으면 끊긴다
+ stop: .035, // 큰 공격을 모으는 동안 최대 체력의 이만큼을 깎으면 끊긴다
 
  /* ----- 후반 성장 ----- */
  lvmax: 60,
@@ -72,8 +72,8 @@ window.V37 = {
   byeorak_a: {n: '벼락 뿔칼', v: 33, lv: 18, g: 3}, byeorak_b: {n: '벼락 뿔창', v: 65, lv: 36, g: 4}, byeorak_c: {n: '벼락왕의 뿔창', v: 98, lv: 52, g: 4}});
  Object.assign(A.arm, {fossilmail: {n: '태고뼈 갑옷', v: 68, lv: 45, g: 4}, starmail: {n: '별쇠 갑주', v: 79, lv: 52, g: 4},
   taesan_a: {n: '태산 조끼', v: 28, lv: 18, g: 3}, taesan_b: {n: '태산 갑옷', v: 56, lv: 36, g: 4}, taesan_c: {n: '태산왕의 갑주', v: 86, lv: 52, g: 4}});
- Object.assign(A.acc, {moonlamp: {n: '달빛 등불', d: '공격 +10 · 순발 +6 · 밤에 둘레가 더 밝다', a: 10, s: 6, g: 3, lv: 14, lamp: 1}, fossilfang: {n: '태고의 송곳니', d: '공격 +27 · HP +70', need: 1, a: 27, h: 70, g: 4, lv: 45}, starring: {n: '별똥 고리', d: '순발 +13 · 방어 +16 · HP +90', need: 1, s: 13, d2: 16, h: 90, g: 4, lv: 52},
-  geumeum_a: {n: '그믐의 눈동자', d: '공격 +12 · 순발 +6 · HP +40', need: 1, a: 12, s: 6, h: 40, g: 3, lv: 18}, geumeum_b: {n: '반달의 눈동자', d: '공격 +24 · 순발 +11 · HP +80', need: 1, a: 24, s: 11, h: 80, g: 4, lv: 36}, geumeum_c: {n: '붉은 달의 눈동자', d: '공격 +38 · 순발 +17 · 방어 +12 · HP +130', need: 1, a: 38, s: 17, d2: 12, h: 130, g: 4, lv: 52}});
+ Object.assign(A.acc, {moonlamp: {n: '달빛 등불', d: '공격력 +10 · 순발력 +6 · 밤에 둘레가 더 밝다', a: 10, s: 6, g: 3, lv: 14, lamp: 1}, fossilfang: {n: '태고의 송곳니', d: '공격력 +27 · 체력 +70', need: 1, a: 27, h: 70, g: 4, lv: 45}, starring: {n: '별똥 고리', d: '순발력 +13 · 방어력 +16 · 체력 +90', need: 1, s: 13, d2: 16, h: 90, g: 4, lv: 52},
+  geumeum_a: {n: '그믐의 눈동자', d: '공격력 +12 · 순발력 +6 · 체력 +40', need: 1, a: 12, s: 6, h: 40, g: 3, lv: 18}, geumeum_b: {n: '반달의 눈동자', d: '공격력 +24 · 순발력 +11 · 체력 +80', need: 1, a: 24, s: 11, h: 80, g: 4, lv: 36}, geumeum_c: {n: '붉은 달의 눈동자', d: '공격력 +38 · 순발력 +17 · 방어력 +12 · 체력 +130', need: 1, a: 38, s: 17, d2: 12, h: 130, g: 4, lv: 52}});
  A.craft.push({out: ['wep', 'fossilblade'], need: {fossil: 8, iceshard: 6, starstone: 2}, sh: 7000, lv: 45}, {out: ['arm', 'fossilmail'], need: {fossil: 8, warmstone: 6, starstone: 2}, sh: 7000, lv: 45}, {out: ['acc', 'fossilfang'], need: {fossil: 10, moonshard: 6}, sh: 6000, lv: 45},
   {out: ['wep', 'staraxe'], need: {starstone: 10, fossil: 8, core: 2}, sh: 16000, lv: 52}, {out: ['arm', 'starmail'], need: {starstone: 10, fossil: 8, core: 2}, sh: 16000, lv: 52}, {out: ['acc', 'starring'], need: {starstone: 8, moonshard: 10, core: 1}, sh: 14000, lv: 52});
  // 거인의 심장으로 다른 거인의 장비도 만들 수 있다

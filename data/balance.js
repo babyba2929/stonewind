@@ -6,8 +6,8 @@
 // species  종마다 고칠 값만 적는다 (적지 않은 값은 그대로)
 //   stats   [HP, 공격, 방어, 순발]  Lv1 기준 능력치 (개체마다 ±12%)
 //   growth  [HP, 공격, 방어, 순발]  성장률 배수 (1 = 기본 속도)
-//   capture 길들이기 기본 확률 0~1,  reward [경험치, 스톤(돈)]  Lv1 기준 (레벨마다 경험치 +35%, 스톤 +30%)
-//   등급 기준 (힘 = HP×0.35 + 공격 + 방어×0.9 + 순발×0.6):
+//   capture 포획 기본 확률 0~1,  reward [경험치, 스톤(돈)]  Lv1 기준 (레벨마다 경험치 +35%, 스톤 +30%)
+//   등급 기준 (힘 = 체력×0.35 + 공격력 + 방어×0.9 + 순발×0.6):
 //     1 흔함 23~27 / 2 보통 29~33 / 3 좋음 33~37 / 4 귀함 35~39 / 5 아주 귀함 40~44.  성장률 합: 4.06 / 4.06 / 4.08 / 4.12 / 4.2 안팎
 // zones    지역마다 적정 레벨과 출현표
 //   level [낮은, 높은] 야생 레벨,  count [적게, 많게] 한 번에 나오는 수,  young 어린(Lv1) 짐승이 섞이는 비율
@@ -31,7 +31,7 @@ species:{
  goldboar:{stats:[27,12,8,8],growth:[1,1.06,1,1.02],capture:.35,reward:[17,12]},
  greenboar:{stats:[29,12,9,7],growth:[1.06,1,1.06,.96],capture:.35,reward:[17,12]},
  horned_boar:{stats:[29,13,8,7],growth:[1.02,1.08,1.02,.96],capture:.33,reward:[19,14]},
- // ----- 노을날개 (등급 4, 가장 빠름), 털보설산 (등급 5, 묵직함) -----
+ // ----- 불날개 (등급 4, 가장 빠름), 복실모스 (등급 5, 묵직함) -----
  wyvern:{stats:[30,13,7,14],growth:[.98,1.06,.96,1.12],capture:.24,reward:[23,17]},
  mammoth:{stats:[40,15,11,5],growth:[1.1,1.06,1.06,.98],capture:.18,reward:[27,20]},
  // ----- 솔룡 5종 (등급 3): 같은 성장률이던 다섯을 성격별로 -----
@@ -40,7 +40,7 @@ species:{
  gold_frill:{stats:[28,11,6,13],growth:[.96,1.04,.95,1.14],capture:.34,reward:[19,14]},
  ruby_frill:{stats:[32,15,7,8],growth:[.98,1.12,.96,1.03],capture:.27,reward:[21,15]},
  fern_frill:{stats:[36,10,11,6],growth:[1.08,.96,1.1,.95],capture:.34,reward:[18,13]},
- // ----- 벼랑룡 4종 (등급 5): 은갑벼랑룡이 혼자 너무 세던 것을 맞춤 -----
+ // ----- 벼랑룡 4종 (등급 5): 은라노가 혼자 너무 세던 것을 맞춤 -----
  ruby_cragdragon:{stats:[40,16,10,6],growth:[1.06,1.1,1.04,1],capture:.18,reward:[28,21]},
  jade_cragdragon:{stats:[44,12,13,5],growth:[1.1,1,1.1,1],capture:.2,reward:[27,20]},
  silver_cragdragon:{stats:[44,13,14,5],growth:[1.08,1.02,1.1,1],capture:.14,reward:[30,23]},
@@ -85,7 +85,7 @@ zones:{
   wild:{icegator:3,frostneck:3,frosthorn:2,rock:2,snowtiger:1,silver_cragdragon:1}},
  aurora:{level:[28,33],count:[2,4],young:.08,tough:{hp:1.2,atk:1.1,up:34,max:14}, // 오로라 언덕 Lv28~47
   wild:{snowcrest:3,snowbird:3,frosthorn:3,snowtiger:3,frostneck:2,lion_gold:1}},
- // ----- 태고의 섬 (v3.7). 다 키운 뒤에 가는 곳. 선착장(isle)은 싸움이 없다. 밤에는 v37_data.js 의 night 표가 더해진다 -----
+ // ----- 태고의 섬 (v3.7). 다 키운 뒤에 가는 곳. 선착장(isle)은 전투가 없다. 밤에는 v37_data.js 의 night 표가 더해진다 -----
  primal:{level:[36,41],count:[2,4],young:0,tough:{hp:1.26,atk:1.1,up:43,max:8}, // 태고의 밀림 Lv36~49
   wild:{fossilcrest:5,amberneck:4,dino_yellow:2,boltfang:1}},
  starfall:{level:[42,48],count:[2,4],young:0,tough:{hp:1.3,atk:1.12,up:50,max:7}, // 별똥별 분지 Lv42~55

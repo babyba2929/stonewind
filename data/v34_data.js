@@ -18,15 +18,15 @@ window.V34={v:1,
  arm:{none:{lv:1,g:1},hide:{lv:1,g:1,p:100},bone:{lv:6,g:1,p:280},scale:{lv:10,g:2,p:620},
   vinecoat:{n:'덩굴 엮은 옷',v:5,lv:3,g:1,p:170},shellmail:{n:'조개 갑옷',v:11,lv:8,g:2,p:500},drakemail:{n:'용비늘 갑옷',v:19,lv:13,g:2},
   sandplate:{n:'모래거북 갑주',v:24,lv:17,g:3},furcoat:{n:'설산 털옷',v:29,lv:22,g:3,p:2400},galeplate:{n:'바람지기 갑주',v:35,lv:26,g:3},godmail:{n:'사신의 갑주',v:45,lv:30,g:4}},
- // 장신구: h HP, a 공격, d2 방어, s 순발, c 길들이기 배수. d 는 설명
+ // 장신구: h HP, a 공격, d2 방어, s 순발, c 포획 배수. d 는 설명
  acc:{fern:{g:1},plume:{g:1},fangs:{g:1},pipe:{g:2},bead:{g:2},shield:{g:2},
-  shellcharm:{n:'물결 조개 목걸이',d:'HP +40',h:40,g:2,lv:8,p:520},embercharm:{n:'불씨 부적',d:'공격 +9',a:9,g:2,lv:10},sandanklet:{n:'모래 발찌',d:'순발 +7',s:7,g:2,lv:14,p:900},
-  tamebell:{n:'길들임 방울',d:'길들이기가 훨씬 잘 된다',c:1.6,g:3,lv:8},wolffang:{n:'고원 늑대 송곳니',d:'공격 +14',a:14,g:3,lv:20,p:2200},frostcloak:{n:'서리 망토',d:'방어 +12 · HP +30',d2:12,h:30,g:3,lv:20},
-  tk_hyeonmu:{n:'현무의 등껍질 조각',d:'방어 +16 · HP +50',d2:16,h:50,g:4,lv:28},tk_baekho:{n:'백호의 송곳니',d:'공격 +16 · 순발 +5',a:16,s:5,g:4,lv:28},tk_jujak:{n:'주작의 깃',d:'공격 +21',a:21,g:4,lv:28},tk_cheongryong:{n:'청룡의 비늘',d:'순발 +13 · 공격 +8',s:13,a:8,g:4,lv:28}},
- // 도구: cure 상태 이상을 풀고 그만큼 회복, full 모두 회복, bond 친밀도(펫 전용), lure 이번 싸움의 길들이기 확률 1.5배, nb 싸움 중에는 못 쓴다
- item:{antidote:{n:'해독초',d:'독·수면·기절·약화를 풀고 HP 20 회복',p:25,cure:20,pic:'herb'},elixir:{n:'생기 열매',d:'HP를 모두 회복',p:240,full:1,pic:'big'},
+  shellcharm:{n:'물결 조개 목걸이',d:'체력 +40',h:40,g:2,lv:8,p:520},embercharm:{n:'불씨 부적',d:'공격력 +9',a:9,g:2,lv:10},sandanklet:{n:'모래 발찌',d:'순발력 +7',s:7,g:2,lv:14,p:900},
+  tamebell:{n:'포획 방울',d:'포획이 훨씬 잘 된다',c:1.6,g:3,lv:8},wolffang:{n:'고원 늑대 송곳니',d:'공격력 +14',a:14,g:3,lv:20,p:2200},frostcloak:{n:'서리 망토',d:'방어력 +12 · 체력 +30',d2:12,h:30,g:3,lv:20},
+  tk_hyeonmu:{n:'현무의 등껍질 조각',d:'방어력 +16 · 체력 +50',d2:16,h:50,g:4,lv:28},tk_baekho:{n:'백호의 송곳니',d:'공격력 +16 · 순발력 +5',a:16,s:5,g:4,lv:28},tk_jujak:{n:'주작의 깃',d:'공격력 +21',a:21,g:4,lv:28},tk_cheongryong:{n:'청룡의 비늘',d:'순발력 +13 · 공격력 +8',s:13,a:8,g:4,lv:28}},
+ // 도구: cure 상태 이상을 풀고 그만큼 회복, full 모두 회복, bond 친밀도(펫 전용), lure 이번 전투의 포획 확률 1.5배, nb 전투 중에는 못 쓴다
+ item:{antidote:{n:'해독초',d:'독·수면·기절·약화를 풀고 체력 20 회복',p:25,cure:20,pic:'herb'},elixir:{n:'생기 열매',d:'체력을 모두 회복',p:240,full:1,pic:'big'},
   meat:{n:'말린 고기',d:'펫에게 준다. 친밀도 +4',p:30,bond:4,nb:1,pic:'tonic'},honey:{n:'꿀 열매',d:'펫에게 준다. 친밀도 +10',p:90,bond:10,nb:1,pic:'big'},
-  lure:{n:'향긋한 미끼',d:'이번 싸움에서 짐승이 손을 더 잘 따른다',p:60,lure:1,pic:'herb'}},
+  lure:{n:'향긋한 미끼',d:'이번 전투에서 짐승이 손을 더 잘 따른다',p:60,lure:1,pic:'herb'}},
  // 재료: p 는 팔 때 값. e_* 는 진화에 쓰는 속성 결정, core 는 신수의 정수
  mat:{hide:{p:6},bone:{p:6},tusk:{p:8},horn:{p:7},scale:{p:7},down:{p:6},frond:{p:4},cord:{p:5},cinder:{p:8},flint:{p:8},
   shell:{n:'무지개 조개',p:14},amber:{n:'호박 조각',p:16},ore:{n:'단단한 광석',p:18},sandglass:{n:'모래 수정',p:24},frost:{n:'서리 결정',p:30},windstone:{n:'바람돌',p:36},
@@ -41,7 +41,7 @@ window.V34={v:1,
   port:{n:'해안 상인',hi:'바다 건너온 물건도 있다네.',item:['herb','big','antidote','feather','lure'],wep:['harpoon','blade'],arm:['shellmail','scale'],acc:['shellcharm']},
   camp:{n:'떠돌이 상인 모래발',hi:'마른 들까지 오다니 대단하군. 싸게 줄게.',item:['big','tonic','antidote','feather','elixir','honey'],wep:['sunspear'],acc:['sandanklet']},
   high:{n:'고원 사냥꾼 눈매',hi:'고원의 추위를 견디려면 좋은 장비가 있어야지.',item:['big','elixir','feather','antidote','honey'],wep:['galespear'],arm:['furcoat'],acc:['wolffang']}},
- // 지역마다 짐승이 가끔 떨어뜨리는 장비 [종류, 키, 싸움마다 확률]
+ // 지역마다 짐승이 가끔 떨어뜨리는 장비 [종류, 키, 전투마다 확률]
  drop:{jungle:[['arm','vinecoat',.03]],coast:[['acc','shellcharm',.02],['wep','harpoon',.02]],volcano:[['acc','embercharm',.025]],cave:[['wep','fangblade',.02]],dry:[['acc','sandanklet',.025]],sandcave:[['arm','drakemail',.03],['wep','sunspear',.012]],
   highland:[['acc','wolffang',.015],['arm','furcoat',.012]],windcave:[['acc','frostcloak',.015],['wep','galespear',.015]]},
 
@@ -51,7 +51,7 @@ window.V34={v:1,
   {from:'fang',to:'lion_green',lv:16,bond:30,item:{e_earth:2}},{from:'dusk',to:'lion_red',lv:18,bond:30,item:{e_fire:2}},{from:'sand',to:'lion_tawny',lv:14,bond:30,item:{e_wind:2}},{from:'lion_tawny',to:'lion_gold',lv:26,bond:60,item:{e_wind:3,core:1}},
   {from:'cerulean_frill',to:'river_cragdragon',lv:18,bond:40,item:{e_water:2},ch:8,chn:'2장을 끝낸다'},{from:'ruby_frill',to:'ruby_cragdragon',lv:20,bond:40,item:{e_fire:2},ch:8,chn:'2장을 끝낸다'},
   {from:'fern_frill',to:'jade_cragdragon',lv:22,bond:40,item:{e_earth:3},ch:8,chn:'2장을 끝낸다'},{from:'gold_frill',to:'silver_cragdragon',lv:24,bond:50,item:{e_wind:3},ch:8,chn:'2장을 끝낸다'}],
- // 도감 수집 보상 [길들인 종 수, 보상], 탐험 보상 [찾은 곳 수, 보상]
+ // 도감 수집 보상 [포획한 종 수, 보상], 탐험 보상 [찾은 곳 수, 보상]
  dexReward:[[5,{sh:200,item:[['honey',2]]}],[10,{sh:400,mat:[['e_earth',1],['e_water',1],['e_fire',1],['e_wind',1]]}],[20,{sh:800,gear:[['acc','tamebell']]}],[30,{sh:1500,item:[['elixir',5]],mat:[['core',1]]}],[40,{sh:3000,mat:[['core',2]]}],[52,{sh:8000,mat:[['core',3]]}],[57,{sh:10000,mat:[['core',3]]}]],
  exploreReward:[[8,{sh:200,item:[['lure',3]]}],[16,{sh:500,mat:[['ore',5]],item:[['elixir',1]]}],[26,{sh:1000,mat:[['e_earth',1],['e_water',1],['e_fire',1],['e_wind',1]]}],[36,{sh:2500,mat:[['core',1]]}]]
 };

@@ -3,7 +3,7 @@
 // 이 파일과 world2.js 를 index.html 에서 빼면 첫 대륙만으로 예전처럼 돈다.
 window.V36 = {
  v: '3.6',
- // 지역: n 이름, bgm 음악, tx 싸움터 바닥, dk 싸움터 둘레의 사물. enc 의 t 는 balance.js 의 wild 가 채운다. msg 는 아직 못 들어갈 때의 글
+ // 지역: n 이름, bgm 음악, tx 전투 장소 바닥, dk 전투 장소 둘레의 사물. enc 의 t 는 balance.js 의 wild 가 채운다. msg 는 아직 못 들어갈 때의 글
  zones: {
   morak: {n: '모락 마을', bgm: 'morak', tx: ['snowpath', 'snow', 'pave', 'hotspring'], dk: ['o_tree_pine_snow', 'o_bush_snow', 'o_boulder_snow'], enc: 0, c2: 1},
   snow: {n: '눈꽃 벌판', bgm: 'snow', tx: ['snow', 'snowdeep', 'snowpath', 'water'], dk: ['o_tree_pine_snow', 'o_tree_dry_snow', 'o_boulder_snow', 'o_bush_snow'], c2: 1, enc: {t: [['snowbull', 5]], lv: [10, 13], n: [1, 3], rows: ['front', 'front', 'mixed']}},
@@ -27,7 +27,7 @@ window.V36 = {
  fly: {start: {n: '돌바람 마을', d: '나루의 고향. 촌장, 병원, 상점, 은행이 있다'}, port: {n: '해안 마을', d: '동쪽 바닷가 마을'}, morak: {n: '모락 마을', d: '하얀숨 대륙의 온천 마을 (둘레 권장 Lv10 이상)'}},
  // 특수템(시험용): 게임을 열 때 없으면 가방에 넣어 준다. 그만 주려면 give 를 false 로 (이미 받은 것은 남는다)
  special: {give: true, acc: ['calm'], item: ['windhorn']},
- // 온천욕(4장에서 온천을 되살린 뒤 하루 한 번): 싸움 bath 번 동안 경험치가 오른다 (움집의 국과 같은 효과)
+ // 온천욕(4장에서 온천을 되살린 뒤 하루 한 번): 전투 bath 번 동안 경험치가 오른다 (움집의 국과 같은 효과)
  bath: 20,
  // 모락 마을의 집 (자리는 world2.js 의 bld). room 은 방의 종류, who 는 안에 있는 사람
  bld: {chief: {n: '족장의 큰 집', room: 'chief2'}, hospital: {n: '모락 약방', room: 'hospital', who: '약방지기 하늘'}, store: {n: '모락 상점', room: 'store', who: '점원 방울', shop: 'morak'}, hut1: {n: '모락 은행', room: 'bank', who: '은행지기 차돌'}, hut2: {n: '모락 여관', room: 'inn2', who: '여관 주인 솜이'}}
@@ -41,12 +41,12 @@ window.V36 = {
  // 장비: v 공격·방어, lv 착용 레벨, g 등급, p 값(스톤. 없으면 제작이나 보상으로만)
  Object.assign(A.wep, {frostblade: {n: '서리칼', v: 25, lv: 14, g: 2, p: 1300}, icicle: {n: '고드름 창', v: 37, lv: 23, g: 3, p: 3200}, glacieraxe: {n: '빙하 도끼', v: 57, lv: 32, g: 4}, auroraspear: {n: '오로라 창', v: 68, lv: 40, g: 4}});
  Object.assign(A.arm, {snowcoat: {n: '눈토끼 털옷', v: 21, lv: 14, g: 2, p: 1200}, icemail: {n: '고드름 갑옷', v: 32, lv: 23, g: 3, p: 3000}, glacierplate: {n: '빙하 갑주', v: 49, lv: 32, g: 4}, auroramail: {n: '오로라 갑주', v: 59, lv: 40, g: 4}});
- Object.assign(A.acc, {warmcharm: {n: '온기 목걸이', d: 'HP +60 · 방어 +3', h: 60, d2: 3, g: 2, lv: 12, p: 1300}, steamshell: {n: '김등 부적', d: 'HP +80 · 공격 +8', h: 80, a: 8, g: 3, lv: 18}, snowflake: {n: '눈결정 귀걸이', d: '순발 +11', s: 11, g: 3, lv: 22, p: 2600},
-  glacierring: {n: '빙하 고리', d: '방어 +18 · HP +60', d2: 18, h: 60, g: 4, lv: 28}, aurorafeather: {n: '오로라 깃', d: '공격 +22 · 순발 +9', a: 22, s: 9, g: 4, lv: 32}});
- // 도구: 온천 달걀은 상태 이상을 풀고 HP 150 을 채운다
- Object.assign(A.item, {hotegg: {n: '온천 달걀', d: '독·수면·기절·약화를 풀고 HP 150 회복', p: 90, cure: 150, pic: 'big'}});
- // 특수템: calm 걸고 있으면 짐승이 덤비지 않는다, fly 어디서든 마을로 간다, keep 써도 없어지지 않고 버릴 수 없다, nb 싸움 중에는 쓸 수 없다
- A.acc.calm = {n: '고요의 목걸이', d: '걸고 있으면 걸어 다녀도 짐승이 덤비지 않는다 (자동 이동과 보스는 그대로)', calm: 1, g: 5, lv: 1};
+ Object.assign(A.acc, {warmcharm: {n: '온기 목걸이', d: '체력 +60 · 방어력 +3', h: 60, d2: 3, g: 2, lv: 12, p: 1300}, steamshell: {n: '김등 부적', d: '체력 +80 · 공격력 +8', h: 80, a: 8, g: 3, lv: 18}, snowflake: {n: '눈결정 귀걸이', d: '순발력 +11', s: 11, g: 3, lv: 22, p: 2600},
+  glacierring: {n: '빙하 고리', d: '방어력 +18 · 체력 +60', d2: 18, h: 60, g: 4, lv: 28}, aurorafeather: {n: '오로라 깃', d: '공격력 +22 · 순발력 +9', a: 22, s: 9, g: 4, lv: 32}});
+ // 도구: 온천 달걀은 상태 이상을 풀고 체력 150 을 채운다
+ Object.assign(A.item, {hotegg: {n: '온천 달걀', d: '독·수면·기절·약화를 풀고 체력 150 회복', p: 90, cure: 150, pic: 'big'}});
+ // 특수템: calm 장착하면 짐승이 덤비지 않는다, fly 어디서든 마을로 간다, keep 써도 없어지지 않고 버릴 수 없다, nb 전투 중에는 쓸 수 없다
+ A.acc.calm = {n: '고요의 목걸이', d: '장착하면 걸어 다녀도 짐승이 덤비지 않는다 (자동 이동과 보스는 그대로)', calm: 1, g: 5, lv: 1};
  A.item.windhorn = {n: '바람 뿔피리', d: '어디서든 불면 하얀 바람이 고른 마을로 데려다준다. 써도 없어지지 않는다', fly: 1, keep: 1, nb: 1, p: 0, pic: 'feather'};
  A.craft.push({out: ['item', 'hotegg'], need: {warmstone: 1, snowbloom: 1}, sh: 20, lv: 10}, {out: ['acc', 'warmcharm'], need: {snowbloom: 6, hide: 5}, sh: 150, lv: 12}, {out: ['wep', 'icicle'], need: {frost: 6, iceshard: 4, bone: 6}, sh: 700, lv: 23},
   {out: ['arm', 'icemail'], need: {frost: 6, iceshard: 4, scale: 6}, sh: 700, lv: 23}, {out: ['wep', 'glacieraxe'], need: {iceshard: 10, windstone: 6, ore: 8}, sh: 2600, lv: 32}, {out: ['arm', 'glacierplate'], need: {iceshard: 10, warmstone: 6, hide: 10}, sh: 2600, lv: 32},
@@ -55,7 +55,7 @@ window.V36 = {
  A.shop.morak = {n: '상인 곱슬', hi: '눈길 뚫고 잘 왔어! 따뜻한 물건이 많아.', item: ['herb', 'big', 'tonic', 'hotegg', 'antidote', 'feather', 'elixir', 'meat', 'honey', 'lure'], wep: ['frostblade', 'icicle'], arm: ['snowcoat', 'icemail'], acc: ['warmcharm', 'snowflake']};
  A.shop.glacier = {n: '탐험가 고드름', hi: '빙하 앞까지 온 손님이라니! 넉넉히 챙겨 가.', item: ['big', 'hotegg', 'elixir', 'feather', 'antidote', 'honey'], wep: ['icicle'], arm: ['icemail'], acc: ['snowflake']};
  B.bookShop.morak = ['bk_mend', 'bk_wall', 'bk_sleep']; B.bookShop.glacier = ['bk_drain', 'bk_brk', 'bk_stun'];
- // 짐승이 가끔 떨어뜨리는 장비 [종류, 키, 싸움마다 확률]
+ // 짐승이 가끔 떨어뜨리는 장비 [종류, 키, 전투마다 확률]
  Object.assign(A.drop, {snow: [['arm', 'snowcoat', .02]], pine: [['wep', 'frostblade', .02]], icelake: [['acc', 'warmcharm', .02]], steam: [['acc', 'embercharm', .02]], glacier: [['wep', 'icicle', .015], ['arm', 'icemail', .015]], icecave: [['acc', 'snowflake', .015], ['wep', 'glacieraxe', .005]], aurora: [['arm', 'glacierplate', .005], ['acc', 'glacierring', .006]]});
  // 희귀도, 넷째 기술, 진화
  Object.assign(A.rarity, {snowtiger: 4, steamback: 4, aurorabird: 5, frosthorn: 4});
@@ -69,7 +69,7 @@ window.V36 = {
   {k: 'berg', n: '빙하의 주인', wep: 'glacieraxe', arm: 'glacierplate', acc: 'glacierring', two: {d: 12}, three: {d: 22, a: 18, h: 90}}, {k: 'light', n: '오로라의 벗', wep: 'auroraspear', arm: 'auroramail', acc: 'aurorafeather', two: {a: 14, s: 5}, three: {a: 28, s: 12, d: 14, h: 100}});
  Object.assign(B.ach, {n4: {sh: 4000, mat: [['aurorashard', 5], ['core', 1]]}, fb2: {sh: 3000, egg: [2]}, c2a: {sh: 2000, item: [['elixir', 3]], mat: [['iceshard', 5]]}, dx2: {sh: 2500, egg: [2]}});
  Object.assign(B.title, {n4: {h: 25, a: 3, d: 3}, fb2: {a: 3, s: 2}, c2a: {h: 15}, dx2: {s: 3, h: 10}});
- B.stages.push({k: 'snow', n: '눈보라 속의 그림자', d: '눈보라를 틈타 모락 마을로 내려온 짐승 떼를 막아 내자', lv: 24, rec: 'Lv23~27', hp: 4.2, boss: '눈보라의 눈범',
+ B.stages.push({k: 'snow', n: '눈보라 속의 그림자', d: '눈보라를 틈타 모락 마을로 내려온 짐승 떼를 막아 내자', lv: 24, rec: 'Lv23~27', hp: 4.2, boss: '눈보라의 눈어흥',
   waves: [['snowcrest', 'frostleaf'], ['frosthorn', 'snowbird'], ['snowtiger']], rw: {sh: 1600, pet: [['snowtiger', 24]]}, again: {sh: 320}});
  Object.assign(B.bossPet, {steam: ['steamback', 20], ice: ['frosthorn', 28]});
  // 펫 소개(도감)와 애칭

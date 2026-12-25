@@ -2,8 +2,8 @@
 window.V38={
  /* 주인공 다섯. n 이름(이야기의 「나루」를 이 이름으로 바꿔 보여 준다. 받침이 없는 이름만), d 한 줄 소개. 그림은 ext/characters/<키>/ */
  heroes:{hero:{n:'나루',d:'바람처럼 잘 뛰는 더벅머리 사냥꾼'},hero2:{n:'두루',d:'숲에서 자라 어디든 길을 찾아내는 소년'},hero3:{n:'하루',d:'겁이 없고 웃음이 많은 붉은 머리 소녀'},hero4:{n:'미루',d:'물가 마을에서 조개를 모으며 자란 소녀'},hero5:{n:'우루',d:'맨손으로 들소를 넘긴다는 힘센 사냥꾼'}},
- /* 싸움에 들어가는 장면 (밀리초). [「!」가 뜨고 둘레가 어두워진다, 발톱 자국이 검게 덮는다, 깜깜하다, 싸움터가 드러난다]
-    wild 보통 싸움, fast 자동으로 돌아다니며 알아서 싸울 때, boss 보스, back 지도로 돌아올 때 걷히는 시간. null 이면 예전처럼 바로 들어간다 */
+ /* 전투에 들어가는 장면 (밀리초). [「!」가 뜨고 둘레가 어두워진다, 발톱 자국이 검게 덮는다, 깜깜하다, 전투 장소가 드러난다]
+    wild 보통 전투, fast 자동으로 돌아다니며 알아서 싸울 때, boss 보스, back 지도로 돌아올 때 걷히는 시간. null 이면 예전처럼 바로 들어간다 */
  enc:{wild:[390,240,140,360],fast:[230,150,80,240],boss:[600,300,820,480],back:300},
  /* 부족 명성. pt 한 번에 오르는 명성, ranks 등급 {at 명성, n 이름, d 좋은 점, rw 한 번 받는 선물}, sale 이 등급부터 상점 물건이 off 만큼 싸다 */
  fame:{pt:{win:1,ask:20,hunt:20,boss:50,giant:30,day:30,story:20},sale:{rank:4,off:.1},ranks:[
@@ -26,13 +26,13 @@ window.V38={
   double:{n:'더블공격',d:'같은 상대를 두 번 때린다',p:600,bk:'bk_drain',k:{m:.8,x:2}},
   sweep:{n:'휩쓸기',d:'적 모두를 한꺼번에 때린다',p:1500,bk:'bk_storm',k:{m:.8,all:1}},
   deadly:{n:'일격필살',d:'아주 세게 때린다. 가끔 빗나간다',p:1500,bk:'bk_mega',k:{m:2.6,miss:.22}},
-  lick:{n:'상처 핥기',d:'가장 다친 우리 편의 HP를 채운다',p:800,bk:'bk_mend',k:{h:.35}},
+  lick:{n:'상처 핥기',d:'가장 다친 우리 편의 체력을 채운다',p:800,bk:'bk_mend',k:{h:.35}},
   guard:{n:'충견 진돗개',d:'나루가 맞을 것을 절반은 대신 맞는다',p:2000,bk:'bk_wall',auto:1,k:{p:.5}},
-  bash:{n:'박치기',d:'때리고 가끔 기절시킨다',p:1000,bk:'bk_stun',k:{m:1.15,fx:'stun'},q:{t:'싸움 100번 이기기',f:'win',n:100}},
+  bash:{n:'박치기',d:'때리고 가끔 기절시킨다',p:1000,bk:'bk_stun',k:{m:1.15,fx:'stun'},q:{t:'전투 100번 이기기',f:'win',n:100}},
   charge:{n:'기 모으기',d:'한 번 쉬고, 다음 공격이 세 배로 아프다',p:1000,bk:'bk_up',k:{up:3},q:{t:'투기장에서 3명 이기기',f:'arena',n:3}},
   counter:{n:'반격',d:'맞으면 가끔 바로 되받아친다',p:2000,bk:'bk_weak',auto:1,k:{p:.4,m:.9},q:{t:'사냥꾼의 의뢰 5번 끝내기',f:'hunt',n:5}}}},
  /* 레벨업 사냥터. 짐승이 다섯 마리씩 나온다. list 의 lv 레벨대, t 나오는 짐승 [종, 빈도], boss 우두머리의 종, xp 경험치 배수, mark 이길 때마다 얻는 징표, tx 바닥, dk 둘레의 나무와 바위, bgm 가락
-    hp, atk 짐승이 약해지는 정도, bhp, batk 우두머리의 세기, bxp 우두머리의 경험치 배수, bossAt 몇 번 이길 때마다 우두머리가 나오는지, gold 복덩이 무리의 확률, heal 이길 때마다 되찾는 HP 비율, trade 징표 바꾸기 [징표 수, 보상] */
+    hp, atk 짐승이 약해지는 정도, bhp, batk 우두머리의 세기, bxp 우두머리의 경험치 배수, bossAt 몇 번 이길 때마다 우두머리가 나오는지, gold 복덩이 무리의 확률, heal 이길 때마다 되찾는 체력 비율, trade 징표 바꾸기 [징표 수, 보상] */
  ground:{hp:.62,atk:.9,bhp:6,batk:1.1,bxp:7,bossAt:25,gold:.04,heal:.4,
   bp:{sk:[{kind:'atk',w:3},{n:'짓밟기',kind:'one',m:1.5,w:2},{n:'울부짖기',kind:'all',m:.75,w:2},{n:'힘껏 들이받기',kind:'one',m:2,charge:'몸을 낮추고 힘을 모은다…',w:1}]},
   list:[
@@ -48,7 +48,7 @@ window.V38={
    {id:'hg10',n:'레오 언덕',lv:[95,104],xp:2,mark:4,seed:410,tx:['dirt','sand','grass','water'],gr:'#d9b26a',gr2:'#e2cf98',dk:['o_crag','o_tree_v','o_boulder','o_tree_dry'],bgm:'grass',t:[['lion_green',3],['lion_tawny',4],['lion_red',2],['lion_gold',1]],boss:'lion_gold'},
    {id:'hg11',n:'얼음 왕국',lv:[105,114],xp:2,mark:4,seed:421,tx:['glacier','ice','snow','water'],gr:'#b8dcf0',gr2:'#9cc8e8',pc:'#eaf6ff',dk:['o_crag_ice','o_boulder_ice','o_tree_pine_snow'],bgm:'aurora',t:[['icegator',3],['frosthorn',3],['frostneck',2],['snowtiger',2]],boss:'steamback'},
    {id:'hg12',n:'별밤 끝',lv:[115,120],xp:1.8,mark:5,water:0,seed:432,tx:['stardust','starglass','stardust','water'],gr:'#3c2c5c',gr2:'#4c3a70',pc:'#5c4a80',dk:['o_crystal_star','o_boulder_star','o_crag_star'],bgm:'starfall',t:[['starhorn',3],['shadefang',3],['boltfang',3],['moonmane',1]],boss:'primelion'}],
-  trade:[[3,{item:[['big',3]],d:'HP 120 회복 약 세 개'}],[25,{egg:[2],d:'품고 걸으면 귀한 펫이 나온다'}],[120,{egg:[3],d:'품고 걸으면 빛나는 펫이 나온다'}],
+  trade:[[3,{item:[['big',3]],d:'체력 120 회복 약 세 개'}],[25,{egg:[2],d:'품고 걸으면 귀한 펫이 나온다'}],[120,{egg:[3],d:'품고 걸으면 빛나는 펫이 나온다'}],
    [45,{gear:[['wep','g65']]}],[45,{gear:[['arm','g65']]}],[45,{gear:[['acc','g65']]}],[90,{gear:[['wep','g80']]}],[90,{gear:[['arm','g80']]}],[90,{gear:[['acc','g80']]}],
    [150,{gear:[['wep','g95']]}],[150,{gear:[['arm','g95']]}],[150,{gear:[['acc','g95']]}],[240,{gear:[['wep','g110']]}],[240,{gear:[['arm','g110']]}],[240,{gear:[['acc','g110']]}]]},
  /* 여러 층으로 된 굴. list 의 f 는 2층부터 차례로 {k 종류(n 보통, h 레벨업 명당, r 쉼터, b 맨 아래층), lv 레벨, th 모습(theme), t 나오는 짐승, chest 상자 둘, boss 명당의 우두머리}
@@ -106,7 +106,7 @@ window.V38={
  A.mat.hmark={n:'사냥 징표',p:8};
  Object.assign(A.wep,{g65:{n:'타조깃 창',v:118,lv:65,g:4},g80:{n:'우르스 도끼',v:148,lv:80,g:4},g95:{n:'레오 발톱칼',v:180,lv:95,g:4},g110:{n:'별밤 창',v:216,lv:110,g:4},byeorak_d:{n:'벼락신의 뿔창',v:192,lv:90,g:4}});
  Object.assign(A.arm,{g65:{n:'타조깃 옷',v:102,lv:65,g:4},g80:{n:'우르스 갑옷',v:128,lv:80,g:4},g95:{n:'레오 갈기옷',v:156,lv:95,g:4},g110:{n:'별밤 갑주',v:188,lv:110,g:4},taesan_d:{n:'태산신의 갑주',v:166,lv:90,g:4}});
- const ac=(n,a,s,d2,h,lv)=>({n,d:`공격 +${a} · 순발 +${s} · 방어 +${d2} · HP +${h}`,need:1,a,s,d2,h,g:4,lv});
+ const ac=(n,a,s,d2,h,lv)=>({n,d:`공격력 +${a} · 순발력 +${s} · 방어력 +${d2} · 체력 +${h}`,need:1,a,s,d2,h,g:4,lv});
  Object.assign(A.acc,{g65:ac('타조깃 장식',46,19,15,170,65),g80:ac('우르스 뿔피리',58,23,20,220,80),g95:ac('레오 송곳니',72,27,26,280,95),g110:ac('별밤 고리',90,32,33,350,110),geumeum_d:ac('검은 달의 눈동자',78,30,28,300,90)});
  B.sets.push({k:'g65',n:'바람을 가르는 자',wep:'g65',arm:'g65',acc:'g65',two:{a:18,s:6},three:{a:40,s:16,h:140}},{k:'g80',n:'우르스를 이긴 자',wep:'g80',arm:'g80',acc:'g80',two:{h:120,d:12},three:{h:260,d:32,a:36}},
   {k:'g95',n:'사자의 심장',wep:'g95',arm:'g95',acc:'g95',two:{a:30,d:12},three:{a:66,d:30,h:240,s:10}},{k:'g110',n:'별밤의 주인',wep:'g110',arm:'g110',acc:'g110',two:{a:40,h:160},three:{a:90,d:44,h:360,s:18}},

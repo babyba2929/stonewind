@@ -14,7 +14,7 @@ window.V35 = {
   {sh: 400, item: [['honey', 2], ['elixir', 1]]},
   {sh: 500, pet: [['lion_green', 8]], rand: {ids: ['lion_green', 'lion_red', 'lion_tawny', 'dino_red', 'dino_brown', 'dino_yellow', 'emberhorn', 'jadehorn', 'tidehorn'], lv: 12}}
  ],
- // 환영 선물: 촌장의 첫 부탁을 마친 뒤 셋 가운데 하나를 한 번만 고른다. 레벨은 나루 레벨 (lv[0]~lv[1] 사이)
+ // 환영 선물: 촌장의 첫 퀘스트를 마친 뒤 셋 가운데 하나를 한 번만 고른다. 레벨은 나루 레벨 (lv[0]~lv[1] 사이)
  welcome: {ids: ['lion_green', 'dino_blue', 'flamecrest'], lv: [5, 15]},
  // 나루 레벨 달성 선물
  level: [
@@ -26,17 +26,17 @@ window.V35 = {
   [40, {sh: 3000, pet: [['lion_gold', 35, 1]]}]
  ],
  // 이벤트 도전: 무리를 차례로 물리치고 마지막 우두머리까지 이기면 깬 것이다. 처음 깨면 rw (펫), 다시 깨면 again.
- // lv 는 짐승 레벨(우두머리는 +2), hp 는 우두머리의 HP 배수. 싸움 사이에 HP는 돌아오지 않고, 져도 잃는 것은 없다
+ // lv 는 짐승 레벨(우두머리는 +2), hp 는 우두머리의 체력 배수. 전투 사이에 체력은 돌아오지 않고, 져도 잃는 것은 없다
  stages: [
-  {k: 'crest', n: '볏이 무리의 장난', d: '마을 곳간을 어지럽히는 볏이 무리를 쫓아내자', lv: 6, rec: 'Lv5~8', hp: 3.4, boss: '우두머리 잿볏이',
+  {k: 'crest', n: '볏이 무리의 장난', d: '마을 곳간을 어지럽히는 볏이 무리를 쫓아내자', lv: 6, rec: 'Lv5~8', hp: 3.4, boss: '우두머리 은타조',
    waves: [['leafcrest', 'wavecrest'], ['flamecrest', 'suncrest'], ['ashcrest']], rw: {sh: 300, pet: [['ashcrest', 6]]}, again: {sh: 80}},
   {k: 'bro', n: '뚱띠 오형제의 도전장', d: '다섯 형제가 힘을 겨뤄 보자며 찾아왔다', lv: 9, rec: 'Lv10~12', hp: 3.2, boss: '맏형 뚱띠', pic: 'banner_brothers',
    waves: [['mallang', 'tosil'], ['ppangppang', 'tongtong'], ['ttungtti']], rw: {sh: 500, pet: [['ttungtti', 10]]}, again: {sh: 110}},
-  {k: 'lion', n: '사자 떼의 습격', d: '초원에 나타난 사자 떼를 막아 내자', lv: 13, rec: 'Lv12~15', hp: 3.8, boss: '갈기왕 붉은사자',
+  {k: 'lion', n: '사자 떼의 습격', d: '초원에 나타난 사자 떼를 막아 내자', lv: 13, rec: 'Lv12~15', hp: 3.8, boss: '갈기왕 불레오',
    waves: [['lion_tawny', 'lion_tawny'], ['lion_green', 'lion_tawny'], ['lion_red']], rw: {sh: 700, pet: [['lion_red', 13]]}, again: {sh: 150}},
-  {k: 'dino', n: '가시룡의 골짜기', d: '골짜기를 차지한 가시룡 무리를 몰아내자', lv: 20, rec: 'Lv19~22', hp: 4.1, boss: '골짜기의 주인 노란줄무늬룡',
+  {k: 'dino', n: '가시룡의 골짜기', d: '골짜기를 차지한 가시룡 무리를 몰아내자', lv: 20, rec: 'Lv19~22', hp: 4.1, boss: '골짜기의 주인 금라키오',
    waves: [['dino_brown', 'dino_red'], ['dino_yellow', 'dino_brown', 'dino_red'], ['dino_yellow']], rw: {sh: 1200, pet: [['dino_yellow', 20]]}, again: {sh: 250}},
-  {k: 'horn', n: '뿔 짐승 대행진', d: '고원을 내달리는 뿔 짐승 떼를 멈춰 세우자', lv: 28, rec: 'Lv27~30', hp: 4.5, boss: '선두의 비취뿔',
+  {k: 'horn', n: '뿔 짐승 대행진', d: '고원을 내달리는 뿔 짐승 떼를 멈춰 세우자', lv: 28, rec: 'Lv27~30', hp: 4.5, boss: '선두의 풀우르스',
    waves: [['emberhorn', 'tidehorn'], ['silverhorn', 'emberhorn', 'tidehorn'], ['jadehorn']], rw: {sh: 2000, pet: [['jadehorn', 28]]}, again: {sh: 400}},
   {k: 'king', n: '사자왕의 포효', d: '대륙의 사자들을 이끄는 황금 사자왕에게 도전하자', lv: 36, rec: 'Lv35~40', hp: 4.5, boss: '황금 사자왕',
    waves: [['lion_red', 'lion_green', 'lion_tawny'], ['lion_red', 'lion_red', 'lion_green'], ['lion_gold']], rw: {sh: 4000, pet: [['lion_red', 36, 1]]}, again: {sh: 800}}
@@ -45,7 +45,7 @@ window.V35 = {
  stageT: {hp: 1.5, atk: 1.12, batk: 1.25},
  // 보스를 처음 물리쳤을 때 함께 받는 펫 (보스 이름표: [펫 ID, 레벨])
  bossPet: {sand: ['dino_brown', 18], wind: ['silverhorn', 26]},
- // 싸움에 펫이 한 마리만 나서게 되면서 보스의 HP를 이만큼 곱해 낮춘다 (v3.4 의 값은 펫 둘 기준이었다)
+ // 전투에 펫이 한 마리만 나서게 되면서 보스의 체력을 이만큼 곱해 낮춘다 (v3.4 의 값은 펫 둘 기준이었다)
  bossHp: .72,
  // 신수의 공격력 배수: 줄거리를 처음부터 끝까지 돌려 보니 자동 전투(기본 공격)로 백호와 주작을 권장 레벨에서 자주 져서 조금 낮췄다
  bossAtk: {baekho: .88, jujak: .84},
@@ -94,7 +94,7 @@ window.V35 = {
  fboss: {zones: ['lake', 'south', 'jungle', 'coast', 'volcano', 'dry', 'highland'], lv: 3, hp: 4.4, atk: 1.28, respawn: 500, egg: .35, book: .2,
   books: ['bk_poison', 'bk_stun', 'bk_weak', 'bk_brk', 'bk_drain', 'bk_sleep']},
  // 투기장: 차례로 이겨 올라간다. team 은 상대의 펫(한꺼번에 나온다), lv 는 레벨. 처음 이기면 rw, 다시 이기면 스톤 lv×12
- // arenaT: 상대 펫의 HP와 공격력 배수 [첫 상대의 값, 한 명 올라갈 때마다 더하는 값]
+ // arenaT: 상대 펫의 체력과 공격력 배수 [첫 상대의 값, 한 명 올라갈 때마다 더하는 값]
  arenaT: {hp: [2.6, .09], atk: [1.15, .018]},
  arena: [
   {n: '풋내기 조련사 도토리', lv: 5, team: ['ppul', 'leaf'], rw: {sh: 200, item: [['herb', 5]]}},
@@ -131,9 +131,9 @@ window.V35 = {
   tosil: {nk: '토실', d: '재빠른 장난꾸러기. 눈 깜짝할 새 뒤에 와 있다'}},
  release: false,   // 펫 창의 「놓아주기」 단추 (누르면 펫이 영영 사라진다)
  // 확률
- shinyRate: .012,  // 야생 싸움 한 번에 빛나는 짐승이 나올 확률
+ shinyRate: .012,  // 야생 전투 한 번에 빛나는 짐승이 나올 확률
  findRate: .012,   // 한 걸음마다 길에서 무언가를 주울 확률
- gangRound: .5,    // 자동 전투에서 한 차례를 "함께 공격"으로 맞추는 확률 (순발력이 비슷한 동료가 있을 때)
+ gangRound: .5,    // 자동 전투에서 한 차례를 "함께 공격"으로 맞추는 확률 (순발력이 비슷한 펫이 있을 때)
  gangBonus: .15,   // 합동 공격: 함께한 수가 하나 늘 때마다 더해지는 피해 비율
  batEl: false,     // 전투 화면에 속성 그림과 「상성 좋음/나쁨」 알림을 보일지 (계산은 그대로 한다)
  batLv: true,      // 전투 화면에서 우리 편(주인공, 펫, 탄 펫)의 레벨도 적는다
@@ -142,7 +142,7 @@ window.V35 = {
  rideTop: 1,      // 등을 보이는 방향에서 앞에 그리는 범위: 1 = 다리까지 온몸, .62 = 윗몸만 (다리는 펫 몸에 가린다)
  rideLeg: .45,     // 왼쪽 위·오른쪽 위로 갈 때 보는 사람 쪽 다리가 이 비율 넘게 가리면 사람을 앞에 그린다
  // 타고 싸우기: 동작은 v35_rideb.js. 값은 없다
- // 자동 퀘스트(목표 창을 누르면 시작): rest 쉬는 시간, read + char×글자 수(최대 readMax) 뒤에 이야기를 넘긴다 (밀리초). cap 첫 짐승에게 손을 내미는 확률 기준
+ // 자동 퀘스트(퀘스트 창을 누르면 시작): rest 쉬는 시간, read + char×글자 수(최대 readMax) 뒤에 이야기를 넘긴다 (밀리초). cap 첫 짐승에게 손을 내미는 확률 기준
  quest: {rest: 2600, read: 900, char: 42, readMax: 3800, cap: .5},
  // 동작 그림이 없는 펫의 움직임 세기 (0 이면 끈다)
  petMove: 1,
@@ -162,7 +162,7 @@ window.V35 = {
   rw: [{sh: 80, shLv: 14, item: [['big', 1]]}, {sh: 60, shLv: 10, item: [['honey', 1], ['herb', 2]]}, {sh: 120, shLv: 18, item: [['lure', 1]]}], all: {sh: 150, shLv: 25, rare: .25, book: .35}},
  // 내 움집: at 집의 자리(대륙 칸), w×h 방 크기, show 돌아다니는 펫 수. furn 가구 {n 이름, p 값, d 설명, at 처음부터 놓여 있는 칸}
  home: {at: [97, 170], n: '내 움집', w: 11, h: 9, show: 8, stew: 20, stewUp: 20, meal: 5, train: .5, shelf: [['herb', 3], ['big', 1]], jar: [['honey', 2]],
-  furn: {bed: {n: '짚 침대', p: 0, d: '누우면 나루와 펫들이 모두 회복한다.', at: [1, 1]}, pot: {n: '꽃 화분', p: 200, d: '집에서 펫을 쓰다듬을 때 친밀도가 1 더 오른다.'}, hearth: {n: '화덕', p: 400, d: '하루 한 번 국을 끓인다. 싸움 20번 동안 경험치 +20%.'},
+  furn: {bed: {n: '짚 침대', p: 0, d: '누우면 나루와 펫들이 모두 회복한다.', at: [1, 1]}, pot: {n: '꽃 화분', p: 200, d: '집에서 펫을 쓰다듬을 때 친밀도가 1 더 오른다.'}, hearth: {n: '화덕', p: 400, d: '하루 한 번 국을 끓인다. 전투 20번 동안 경험치 +20%.'},
    table: {n: '탁자', p: 600, d: '하루 한 번 함께 밥을 먹는다. 데리고 있는 펫의 친밀도 +5.'}, shelf: {n: '약초 선반', p: 800, d: '하루 한 번 약초 3개와 큰 약초 1개를 꺼낸다.'}, jar: {n: '꿀 항아리', p: 1000, d: '하루 한 번 꿀 열매 2개를 꺼낸다.'},
    vault: {n: '돌 금고', p: 1500, d: '집에서도 스톤을 맡기고 찾는다.'}, nest: {n: '알 둥지', p: 2500, d: '품고 있는 알이 두 배 빨리 부화한다.'}, totem: {n: '훈련 말뚝', p: 4000, d: '하루 한 번 집에 있는 펫들이 모두 경험치를 얻는다.'}}},
  autoBasic: true, // 자동 전투는 기본 공격만 한다 (false 면 「자동 사냥」 설정의 기술 쓰기를 따른다)
