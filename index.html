@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-26 01:06 KST'</script>
+<script>window.__BUILD='2026-12-26 01:09 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 길들여 동료로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -587,7 +587,7 @@ const LAND=WD?(()=>{const dec=r=>r.replace(/(\D)(\d+)/g,(m,c,n)=>c.repeat(+n)),T
 // 두 번째 대륙(data/world2.js)은 같은 칸 배열의 아래쪽에 이어 붙어 있다. LC(y) 는 그 줄이 속한 대륙의 지도 그림 정보 (v3.6)
 const C2=WD&&WD.c2||null,C2Y=C2?C2.y0:1e9,C3=WD&&WD.c3||null,C3Y=C3?C3.y0:1e9,isC3=y=>y>=C3Y,isC2=y=>y>=C2Y&&y<C3Y,LCA=LAND&&{K:LAND.K,ox:LAND.ox,oy:LAND.oy,px:LAND.px,py:LAND.py,pic:WD.pic,im:'world',sea:'#2f7fcf',n:'돌바람 대륙'},LCB=C2&&{K:C2.K,ox:C2.ox,oy:C2.oy,px:(C2.ox-C2.oy)*32,py:(C2.ox+C2.oy)*16,pic:C2.pic,im:'world2',sea:'#2a6aa8',n:'하얀숨 대륙'},LCC=C3&&{K:C3.K,ox:C3.ox,oy:C3.oy,px:(C3.ox-C3.oy)*32,py:(C3.ox+C3.oy)*16,pic:C3.pic,im:'world3',sea:'#216ca3',n:'태고의 섬'},LC=y=>isC3(y)?LCC:isC2(y)?LCB:LCA;
 // 지금 있는 대륙 (굴이나 집 안이면 나가는 문이 있는 쪽)
-const mapY=k=>{const M=MAPS[k];return M.land?(k==S.map?S.y:M.c3?C3Y:M.c2?C2Y:0):(M.exits&&M.exits[0]&&M.exits[0].ty)||0},contY=()=>mapY(S.map),inC2=()=>!!C2&&isC2(contY()),inC3=()=>!!C3&&isC3(contY()),contOf=y=>isC3(y)?3:isC2(y)?2:1,mapC2=k=>!!C2&&isC2(mapY(k));
+const mapY=k=>{const M=MAPS[k];if(M.base38)return mapY(M.base38);return M.land?(k==S.map?S.y:M.c3?C3Y:M.c2?C2Y:0):(M.exits&&M.exits[0]&&M.exits[0].ty)||0},contY=()=>mapY(S.map),inC2=()=>!!C2&&isC2(contY()),inC3=()=>!!C3&&isC3(contY()),contOf=y=>isC3(y)?3:isC2(y)?2:1,mapC2=k=>!!C2&&isC2(mapY(k));
 // 아직 열리지 않은 지역: 촌장의 부탁(need)이나 그 지역의 조건(lock)
 const zshut=M=>!!(M&&(M.need&&S.q<M.need||M.lock&&M.lock()));
 const wpt=v=>Array.isArray(v)?v:[v.x,v.y];
@@ -636,7 +636,7 @@ if(LAND){
  (WD.crit||[]).forEach((p,i)=>LCRIT.push([['vine','leaf','pond','ppul','fang'][i%5],p[0],p[1],i%5]));
  if(window.RES&&window.RES.textures&&!window.RES.textures.world)window.RES.textures.world=WD.img||'assets/maps/world.jpg'}
 // 지도 창에 적는 지역 목록과 갈 수 있는지
-const LWAY=()=>Object.keys(MAPS).filter(k=>MAPS[k].land||MAPS[k].cave).map(k=>{const M=MAPS[k],t=TOUGH[k];return[k,M.enc?`권장 Lv${M.enc.lv[0]}~${M.enc.lv[1]}`:'쉬고 물건을 살 수 있다']});
+const LWAY=()=>Object.keys(MAPS).filter(k=>MAPS[k].land||MAPS[k].cave&&!MAPS[k].base38).map(k=>{const M=MAPS[k],t=TOUGH[k];return[k,M.enc?`권장 Lv${M.enc.lv[0]}~${M.enc.lv[1]}`:'쉬고 물건을 살 수 있다']});
 const lopen=()=>{const o={};for(const k in MAPS){const M=MAPS[k],e=LANDX.find(e=>e.to==k);o[k]=!zshut(M)&&!(e&&e.need&&S.q<e.need)}return o};
 // 걸어서 닿을 수 있는 땅 (시작 자리와 굴 출구에서 퍼져 나간다). 향긋풀 자리와 길잡이 점을 고를 때 쓴다
 let LREACH=null,ZCELL=null;
@@ -1996,7 +1996,7 @@ function drawMap(tm){const M=MAPS[S.map],mw=M.m[0].length,mh=M.m.length,k=mv?Mat
  spots(S.map).forEach(([x,y],i)=>{if(!grown(S.map,i))return;const[cx,cy]=iso(x,y);if(vis(cx,cy))L.push({d:x+y,f:()=>{A(g,'o_tuft',cx,cy+4,1);for(let n=0;n<4;n++){const a=n*1.7+x,h=8+n%2*7;g.fillStyle='#ff8cc6';el(g,cx+Math.cos(a)*9,cy-h,3,3);g.fillStyle='#fff3a8';el(g,cx+Math.cos(a)*9,cy-h,1.2,1.2)}const w=reduce?.7:Math.abs(Math.sin(tm/420+i));g.globalAlpha=w;g.fillStyle='#fff';const X=cx+7,Y=cy-24;g.beginPath();g.moveTo(X,Y-7);g.lineTo(X+2,Y-2);g.lineTo(X+7,Y);g.lineTo(X+2,Y+2);g.lineTo(X,Y+7);g.lineTo(X-2,Y+2);g.lineTo(X-7,Y);g.lineTo(X-2,Y-2);g.closePath();g.fill();g.globalAlpha=1}})});
  const gd=mode=='map'?guide():null;
  L.push({d:fx+fy+.01,f:()=>{if(rd)return rider(g,pet,px,py+4,1,S.hd||1,S.dir,tm,false,PAL,S.d8,mv?wd/2.6:null);if(rest){CA='sit';CAT=tm-mvEnd-5000}person(g,px,py+3,S.dir,tm,PAL,mv?wd/1.6:false,1.25,false,S.hd||1,0,S.d8);CA=null}});
- for(const e of M.exits){const[cx,cy]=iso(e.x,e.y);if(vis(cx,cy))L.push({d:e.x+e.y+.02,f:()=>{const a=reduce?.5:.42+Math.sin(tm/260)*.12,gr=g.createLinearGradient(0,cy-84,0,cy);gr.addColorStop(0,'rgba(120,220,255,0)');gr.addColorStop(1,`rgba(120,220,255,${a})`);g.fillStyle=gr;g.fillRect(cx-15,cy-84,30,84);g.fillStyle=`rgba(200,245,255,${a+.2})`;el(g,cx,cy,20,8);label(g,MAPS[e.to].n,cx,cy-90)}})}
+ for(const e of M.exits){const[cx,cy]=iso(e.x,e.y);if(vis(cx,cy))L.push({d:e.x+e.y+.02,f:()=>{if(e.st38)hole38(g,cx,cy,e.st38);const a=reduce?.5:.42+Math.sin(tm/260)*.12,gr=g.createLinearGradient(0,cy-84,0,cy);gr.addColorStop(0,'rgba(120,220,255,0)');gr.addColorStop(1,`rgba(120,220,255,${a})`);g.fillStyle=gr;g.fillRect(cx-15,cy-84,30,84);g.fillStyle=`rgba(200,245,255,${a+.2})`;el(g,cx,cy,20,8);label(g,MAPS[e.to].n,cx,cy-90)}})}
  mapNight37(tm,()=>L.sort((a,b)=>a.d-b.d).forEach(o=>o.f()));
  // 머리 위 느낌표(부탁)와 노란 화살표(다음에 갈 곳)
  const hy=n=>n.ob?n.hy||64:n.mon?(n.lh?n.lh+16:112):Math.max(54,AT['h_'+n.p.k+'_stand_sw'][5]/2.6*1.25+8)+18;
@@ -2549,7 +2549,7 @@ async function sqTalk(k){const q=SQ[k],s=sqOf(k);if(s==2)return false;if(!s){S.s
 /* ----- 사냥 의뢰 (되풀이): 사냥꾼이 레벨에 맞는 짐승을 골라 준다 ----- */
 async function hunt34(who='사냥꾼'){const h=S.hq;if(h&&SP[h.id]){const n=Math.min(h.n,kc(h.id)-h.b);if(n<h.n){await talk([`${who}: ${SP[h.id].n} ${h.n}마리 의뢰는 아직이군. (${n}/${h.n}) ${MAPS[h.z].n}에 가면 만날 수 있어.`]);const i=await choose(['계속한다','의뢰를 그만둔다']);if(i==1){S.hq=null;save()}return}
   S.hq=null;S.sh+=h.sh;S.inv.big=(S.inv.big||0)+1;S.fl.hqn=(S.fl.hqn|0)+1;snd('level');await talk([`${who}: 솜씨가 좋군! 약속한 스톤 ${h.sh}개와 큰 약초다. (끝낸 의뢰 ${S.fl.hqn}번)`]);save();hud();return}
- const zs=Object.keys(MAPS).filter(k=>MAPS[k].enc&&!MAPS[k].hg&&contOf(mapY(k))==contOf(contY())&&MAPS[k].enc.lv[0]<=S.hero.lv+1&&!zshut(MAPS[k])).sort((a,b)=>MAPS[b].enc.lv[0]-MAPS[a].enc.lv[0]).slice(0,3),opts=zs.map(z=>{const e=MAPS[z].enc.t.slice().sort((a,b)=>b[1]-a[1])[ri(0,1)]||MAPS[z].enc.t[0];return{id:e[0],z,n:5,sh:60+MAPS[z].enc.lv[0]*22}});
+ const zs=Object.keys(MAPS).filter(k=>MAPS[k].enc&&!MAPS[k].hg&&!MAPS[k].base38&&contOf(mapY(k))==contOf(contY())&&MAPS[k].enc.lv[0]<=S.hero.lv+1&&!zshut(MAPS[k])).sort((a,b)=>MAPS[b].enc.lv[0]-MAPS[a].enc.lv[0]).slice(0,3),opts=zs.map(z=>{const e=MAPS[z].enc.t.slice().sort((a,b)=>b[1]-a[1])[ri(0,1)]||MAPS[z].enc.t[0];return{id:e[0],z,n:5,sh:60+MAPS[z].enc.lv[0]*22}});
  if(!opts.length){await talk([who+': 아직 맡길 만한 의뢰가 없군.']);return}log(who+': 사냥 의뢰를 받아 볼 텐가? 다섯 마리를 물리치고 돌아오면 사례하지.\n'+opts.map(o=>`${MAPS[o.z].n}의 ${SP[o.id].n} ${o.n}마리 · 스톤 ${o.sh}`).join('\n'));
  const i=await choose([...opts.map(o=>`${SP[o.id].n} (${MAPS[o.z].n})`),'다음에']);const o=opts[i];if(!o)return;S.hq={...o,b:kc(o.id)};snd('buy');await talk([`사냥 의뢰를 맡았다: ${MAPS[o.z].n}의 ${SP[o.id].n} ${o.n}마리`]);save();hud()}
 
@@ -3422,7 +3422,7 @@ function aqPath(M,tx,ty,adj){const m=M.m,w=m[0].length,h=m.length,N=w*h,D=new Fl
  if(end<0)return null;const o=[];for(let k=end;k!=s;k=P[k])o.unshift([k%w,k/w|0]);return o}
 
 /* ----- 할 일 정하기 -----  {to 사람·물체} 가서 말 걸기 · {hunt 지역} 그 지역에서 사냥 · {cell,map} 그 칸 밟기 · {stop 글} 멈추기. boss: 싸울 상대라 기운을 채우고 간다 */
-const aqNpc=n=>LNPC.find(p=>p.n==n&&!(p.hide&&p.hide())),aqOpen=z=>MAPS[z]&&MAPS[z].enc&&!MAPS[z].hg&&!zshut(MAPS[z])&&!((e=>e&&e.need&&S.q<e.need)(LANDX.find(e=>e.to==z)));
+const aqNpc=n=>LNPC.find(p=>p.n==n&&!(p.hide&&p.hide())),aqOpen=z=>MAPS[z]&&MAPS[z].enc&&!MAPS[z].hg&&!MAPS[z].base38&&!zshut(MAPS[z])&&!((e=>e&&e.need&&S.q<e.need)(LANDX.find(e=>e.to==z)));
 // 레벨 올리기에 알맞은 지역: 너무 세지 않은 곳 가운데 가장 높은 곳. 지금 있는 곳이 아직 쓸 만하면 그대로
 // 함께 싸울 만한 펫이 적거나 한 번 졌으면(AQ.easy) 더 쉬운 곳을 고른다
 function aqZone(){const lv=S.hero.lv,pn=S.pets.filter(p=>p.lv>=lv*.5).length,mg=(pn>=3?2:pn==2?1:0)-(AQ.easy|0),c=Object.keys(MAPS).filter(z=>aqOpen(z)&&contOf(mapY(z))==contOf(contY())&&MAPS[z].enc.lv[1]<=lv+mg).sort((a,b)=>MAPS[b].enc.lv[1]-MAPS[a].enc.lv[1]);return c.includes(S.map)&&MAPS[S.map].enc.lv[1]>=lv-3+Math.min(0,mg)?S.map:c[0]||'grass'}
@@ -4425,7 +4425,7 @@ function fameList(){const P=FM38.pt,cnt=(o,f)=>Object.values(o||{}).filter(f).le
  ['싸움에서 이기기',S.bw|0,P.win],
  ['사람들의 부탁 들어주기',cnt(S.side,v=>v&&v.s==2)+cnt(S.sq,v=>v==2)+Object.values(S.rq&&S.rq.d||{}).reduce((a,b)=>a+(b|0),0),P.ask],
  ['사냥꾼의 의뢰 끝내기',S.fl.hqn|0,P.hunt],
- ['새로운 보스 물리치기',(S.boss?1:0)+Object.keys(BOSS).filter(k=>k!='lord'&&bwN(k)>0).length,P.boss],
+ ['새로운 보스와 우두머리 물리치기',(S.boss?1:0)+Object.keys(BOSS).filter(k=>k!='lord'&&bwN(k)>0).length+Object.keys(S.fl.cb||{}).length+Object.values(S.fl.hg||{}).filter(v=>v&&v.b>0).length,P.boss],
  ['거대 보스 쓰러뜨리기',Object.values(S.fl.gk||{}).reduce((a,q)=>a+Object.values(q||{}).reduce((x,y)=>x+(y|0),0),0),P.giant],
  ['오늘의 할 일 모두 끝내기',S.fl.dqn|0,P.day],
  ['이야기 나아가기',(S.q|0)+(S.ch|0)+(S.fl.n4|0),P.story]]}
@@ -4570,18 +4570,18 @@ if(SKL&&typeof LNPC!='undefined'&&W34.ok)['조련사','조련사 눈결','조련
    - 다섯 마리는 한꺼번에 덤벼든다 (pack38). 그래서 싸움이 짧다
    저장: S.fl.hg {사냥터: {w 이긴 횟수, b 우두머리를 쓰러뜨린 횟수}}, S.fl.hgw 사냥터에서 이긴 모든 횟수, S.fl.hgb 들어오기 전에 있던 자리 {m,x,y}, S.fl.hgs 안내한 가장 높은 사냥터
    레벨 한도는 V37.lvmax(120), 돌탑은 V35.towerMax(100층) */
-const HG38=window.V38&&V38.ground||null,HGL=HG38?HG38.list:[],hgOf=k=>HGL.find(q=>q.id==k),hgHere=()=>MAPS[S.map]&&MAPS[S.map].hg?hgOf(S.map):null;
+const HG38=window.V38&&V38.ground||null,HGL=HG38?HG38.list:[],hgOf=k=>HGL.find(q=>q.id==k)||HGC.find(q=>q.id==k),hgHere=()=>MAPS[S.map]&&MAPS[S.map].hg?hgOf(S.map):null;
 const hgS=k=>{const A=S.fl.hg&&typeof S.fl.hg=='object'?S.fl.hg:(S.fl.hg={});return A[k]||(A[k]={w:0,b:0})};
 for(const q of HGL){const T=q.t.filter(e=>SP[e[0]]);if(!T.length)continue;const w=24,h=18,m=gen(w,h,q.seed,{grass:7,water:q.water==null?1:q.water,wall:.035,path:[[2,9],[9,9],[9,5],[16,5],[16,12],[21,12]]});for(let y=8;y<=10;y++)for(let x=2;x<=4;x++)if(m[y][x]!=4)m[y][x]=0;
- MAPS[q.id]={n:q.n,m,gr:q.gr||'#8fc04e',gr2:q.gr2||'#cdb676',mix:.6,pc:q.pc||'#dcc48c',tx:q.tx,bgm:BGM[q.bgm]?q.bgm:'grass',exits:[],hg:1,dk38:q.dk,enc:{t:T.map(e=>[...e]),lv:[q.lv[0],q.lv[1]],n:[5,5],rows:['mixed','front']},npcs:[]};
+ MAPS[q.id]={n:q.n,m,gr:q.gr||'#8fc04e',gr2:q.gr2||'#cdb676',mix:.6,pc:q.pc||'#dcc48c',tx:q.tx,bgm:BGM[q.bgm]?q.bgm:'grass',exits:[],hg:1,x38:1,dk38:q.dk,enc:{t:T.map(e=>[...e]),lv:[q.lv[0],q.lv[1]],n:[5,5],rows:['mixed','front']},npcs:[]};
  MAPS[q.id].npcs.push({x:2,y:8,n:'사냥터지기 바우',p:{k:'guard',skin:'#c98f66',fur:'#7a5a2a',spot:'#f7eeda',hair:'#2b1a10'},f:hgKeeper});ENC0[q.id]=T.map(e=>[...e])}
 // 둘레의 나무와 바위를 사냥터에 맞는 것으로
-if(HG38){const o0=obj;obj=function(c,M,t,x,y,cx,cy,sc){if(M.hg&&t==1&&M.dk38){const L=M.dk38,k=L[Math.floor(hash(x*3+7,y*5+1)*L.length)%L.length];return A(c,k,cx,cy,sc*(.74+hash(x,y)*.22),hash(y+2,x+9)<.5)}return o0(c,M,t,x,y,cx,cy,sc)}}
+if(HG38){const o0=obj;obj=function(c,M,t,x,y,cx,cy,sc){if(t==1&&M.dk38){const L=M.dk38,k=L[Math.floor(hash(x*3+7,y*5+1)*L.length)%L.length];return A(c,k,cx,cy,sc*(.74+hash(x,y)*.22),hash(y+2,x+9)<.5)}return o0(c,M,t,x,y,cx,cy,sc)}}
 
 /* ----- 드나들기 ----- */
 function hgMove(m,x,y){path=[];dest=null;held=null;JD=null;mv=null;fol=null;cam.m=null;S.map=m;S.x=S.fx=x;S.y=S.fy=y;S.dir=0;S.safe=3;miniKey='';if(ENCT&&!reduce){encSize();encRun('back',420)}snd('warp')}
-function hgEnter(id){const q=hgOf(id);if(!q||!MAPS[id])return;if(!MAPS[S.map].hg)S.fl.hgb={m:S.map,x:S.x,y:S.y};if(window.AQ&&AQ.on)aqStop('사냥터로 간다.');autoSet(0);hgMove(id,4,9);S.fl.hgl=0;save();hud();S.ao.bt=1;setTimeout(()=>{if(S.map==id&&mode=='map'&&!B&&!AUTO.on){autoSet(1);toast(`${q.n} (Lv${q.lv[0]}~${q.lv[1]})\n자동 사냥을 시작한다. 짐승이 다섯 마리씩 나온다!`,3600)}},ENCT&&!reduce?450:80)}
-function hgLeave(){const b=S.fl.hgb;autoSet(0);if(b&&MAPS[b.m]&&!MAPS[b.m].hg)hgMove(b.m,b.x,b.y);else{const p=LAND?landHeal():[4,10];hgMove('village',p[0],p[1])}if(MAPS[S.map].land)S.map=zkey(S.x,S.y)||S.map;delete S.fl.hgb;if(inC2()||inC3())loadWn('world'+contOf(contY()));LZP=null;save();hud();setTimeout(()=>toast(MAPS[S.map].n,1500),200)}
+function hgEnter(id){const q=hgOf(id);if(!q||!MAPS[id])return;if(!MAPS[S.map].hg||MAPS[S.map].base38)S.fl.hgb={m:S.map,x:S.x,y:S.y};if(window.AQ&&AQ.on)aqStop('사냥터로 간다.');autoSet(0);hgMove(id,4,9);S.fl.hgl=0;save();hud();S.ao.bt=1;setTimeout(()=>{if(S.map==id&&mode=='map'&&!B&&!AUTO.on){autoSet(1);toast(`${q.n} (Lv${q.lv[0]}~${q.lv[1]})\n자동 사냥을 시작한다. 짐승이 다섯 마리씩 나온다!`,3600)}},ENCT&&!reduce?450:80)}
+function hgLeave(){if(MAPS[S.map].base38)return cvOut();const b=S.fl.hgb;autoSet(0);if(b&&MAPS[b.m]&&(!MAPS[b.m].hg||MAPS[b.m].base38))hgMove(b.m,b.x,b.y);else{const p=LAND?landHeal():[4,10];hgMove('village',p[0],p[1])}if(MAPS[S.map].land)S.map=zkey(S.x,S.y)||S.map;delete S.fl.hgb;if(inC2()||inC3())loadWn('world'+contOf(contY()));LZP=null;save();hud();setTimeout(()=>toast(MAPS[S.map].n,1500),200)}
 async function hgKeeper(){for(;;){const q=hgHere(),s=q&&hgS(q.id);log(`바우: 다치면 내가 돌봐 줄게. 우두머리는 ${HG38.bossAt}번 이길 때마다 나온다네.${s?` (지금 ${s.w%HG38.bossAt}/${HG38.bossAt})`:''}\n가진 사냥 징표 ${matN('hmark')}개`);const i=await choose(['사냥터에서 나간다','다른 사냥터로 간다','징표 바꾸기','다음에']);
   if(i==0){mode='map';hgLeave();return}if(i==1){const id=await groundWin();if(id){mode='map';setTimeout(()=>hgEnter(id),60);return}}else if(i==2)await markWin();else return;mode='talk';ui()}}
 
@@ -4621,7 +4621,7 @@ const hgBest=()=>{const L=HGL.filter(q=>MAPS[q.id]&&S.hero.lv>=q.lv[0]);return L
 function groundWin(){dlgOff();return new Promise(res=>{const shut=v=>{winShut();res(typeof v=='string'?v:null)},w=winOpen('레벨업 사냥터',1,()=>shut()),best=hgBest(),here=hgHere(),n=mkEl('p','짐승이 다섯 마리씩 나오고 경험치를 많이 준다. 이길 때마다 기운을 되찾고, 져도 잃는 것이 없다.','note'),g=mkEl('div',null,'hgg');n.style.margin='0 46px 7px 0';w.append(n);let to=null;
  for(const q of HGL){if(!MAPS[q.id])continue;const ok=S.hero.lv>=q.lv[0]-2,s=(S.fl.hg||{})[q.id]||{w:0,b:0},c=mkEl('div',null,'hgc'+(q==best?' best':ok?'':' no')),pp=mkEl('div',null,'pp');for(const e of MAPS[q.id].enc.t.slice(0,5))pp.append(petMini(e[0],true,32));if(q==best)c.append(mkEl('em','추천'));
   c.append(mkEl('b',q.n),mkEl('small',`Lv${q.lv[0]}~${q.lv[1]} · 우두머리 ${s.w%HG38.bossAt}/${HG38.bossAt}${s.b?` · ${s.b}번 쓰러뜨림`:''}`),pp);const b=btn(here==q?'지금 여기':ok?'가서 자동 사냥':`Lv${q.lv[0]-2}부터`,()=>{snd('tap');shut(q.id)},!ok||here==q);if(q==best&&here!=q)b.className='go';c.append(b);g.append(c);if(q==best)to=c}
- w.append(g);const a=mkEl('div',null,'acts');a.style.marginTop='8px';if(here)a.append(btn('사냥터에서 나가기',()=>shut('out')));a.append(btn(`징표 바꾸기 (${matN('hmark')}개)`,()=>shut('mark')),btn('닫기',()=>shut()));w.append(a);if(to)setTimeout(()=>{try{w.scrollTop=Math.max(0,to.offsetTop-w.clientHeight/2+to.offsetHeight/2)}catch(e){}},30)})}
+ w.append(g);const a=mkEl('div',null,'acts');a.style.marginTop='8px';if(here)a.append(btn(here.cave?'굴 밖으로 나가기':'사냥터에서 나가기',()=>shut('out')));a.append(btn(`징표 바꾸기 (${matN('hmark')}개)`,()=>shut('mark')),btn('닫기',()=>shut()));w.append(a);if(to)setTimeout(()=>{try{w.scrollTop=Math.max(0,to.offsetTop-w.clientHeight/2+to.offsetHeight/2)}catch(e){}},30)})}
 async function groundGo(){const v=await groundWin();if(v=='mark')return markWin();if(v=='out'){setTimeout(()=>{if(mode=='map')hgLeave()},60);return}if(v)setTimeout(()=>{if(mode=='map'&&!B)hgEnter(v)},60)}
 // 사냥 징표를 장비와 알로 바꾸기
 function markWin(){dlgOff();return new Promise(res=>{let note='';const shut=()=>{winShut();save();hud();res()},draw=()=>{const w=winOpen('사냥 징표 바꾸기',1,shut),n=mkEl('p',note||`사냥터에서 이길 때마다 얻는 징표다. (가진 징표 ${matN('hmark')}개)`,'note');n.style.margin='0 46px 6px 0';if(note)n.style.color='#ffe066';n.setAttribute('role','status');w.append(n);const top=w.scrollTop;
@@ -4631,7 +4631,7 @@ function markWin(){dlgOff();return new Promise(res=>{let note='';const shut=()=>
 if(HG38){// 메뉴와 「자동 이동」
  const box=$('menu').firstElementChild,ref=$('m5'),b=mkEl('button','사냥터');b.id='mhg';b.setAttribute('role','menuitem');b.onclick=()=>{snd('tap');menuShut();sys(groundGo)};box.insertBefore(b,ref);
  const a0=autoSet;autoSet=function(v,why){if(v&&!AUTO.on&&!B&&mode=='map'&&!pending&&!MAPS[S.map].enc&&S.pets.length){later(()=>sys(groundGo));return}return a0(v,why)};
- const q0=aqStart;aqStart=function(job){if(hgHere()&&mode=='map'&&!B&&!pending){hgLeave();setTimeout(()=>{if(mode=='map'&&!B)q0(job)},500);return}return q0(job)};
+ const q0=aqStart;aqStart=function(job){if(hgHere()&&!MAPS[S.map].base38&&mode=='map'&&!B&&!pending){hgLeave();setTimeout(()=>{if(mode=='map'&&!B)q0(job)},500);return}return q0(job)};
  // 알맞은 사냥터가 새로 열리면 알려 준다
  const i0=idle;idle=function(){i0();try{const q=hgBest();if(mode!='map'||!q||S.hero.lv<q.lv[0]||!S.pets.length||S.q<2||AUTO.on||AQ.on||(S.fl.hgs|0)>=q.lv[0])return;const first=!S.fl.hgs;S.fl.hgs=q.lv[0];if(hgHere())return;setTimeout(()=>{if(mode=='map'&&!B)toast(first?`레벨업 사냥터가 열렸다! 짐승이 다섯 마리씩 나온다.\n메뉴의 「사냥터」를 눌러 보자. (추천: ${q.n})`:`새 사냥터 「${q.n}」에 갈 수 있다. (메뉴 → 사냥터)`,4600)},first?9000:3200)}catch(e){}}}
 // 성장 점수 알아서 나누기: 공격 절반, 체력과 방어에 반씩
@@ -4639,6 +4639,61 @@ function ptAuto(PD,n){const a=Math.ceil(n/2),h=Math.floor((n-a)/2);PD.fill(0);PD
 
 /* ----- 업적 ----- */
 if(HG38)ACH.push(['hg100','사냥터 단골','사냥터에서 100번 이기기',()=>S.fl.hgw|0,100],['hg1000','사냥터의 주인','사냥터에서 1000번 이기기',()=>S.fl.hgw|0,1000],['hgb','우두머리 사냥꾼','사냥터의 우두머리를 모두 쓰러뜨리기',()=>HGL.filter(q=>((S.fl.hg||{})[q.id]||{}).b>0).length,()=>HGL.length],['lv90','아흔 고개','나루의 레벨을 90까지 올리기',()=>S.hero.lv,90],['lv120','끝까지 자란 자','나루의 레벨을 120까지 올리기',()=>S.hero.lv,120]);
+
+/* ---------- v3.8 여러 층으로 된 굴 ----------
+   굴 다섯 곳에 아래층을 붙였다 (V38.caves: 붉은 산 동굴 3층, 모래굴 4층, 바람굴 5층, 얼음 굴 7층, 땅속 깊은 굴 10층). 1층은 예전 그대로이고 줄거리의 보스도 거기 있다.
+   - 층의 종류: n 보통, h 레벨업 명당(사냥터처럼 다섯 마리씩 나오고 경험치가 많다), r 쉬어 가는 층(모닥불과 장수, 짐승 없음), b 맨 아래층(굴 주인이 있다)
+   - 층마다 보물상자 둘(처음 한 번)과 캐는 자리가 있다. 두레박 승강기로 가 본 층까지 한 번에 오르내린다
+   - 지도는 켤 때 씨앗(seed)으로 만든다. 이름표는 cave_2, abyss_10 처럼 「굴_층」. M.base38 은 1층의 이름표, M.fl38 은 층
+   저장: S.fl.cv {굴: 가 본 가장 깊은 층}, S.fl.cx {상자: 1}, S.fl.cb {굴: 굴 주인을 쓰러뜨린 횟수}, 캐는 자리는 S.ga */
+const CV38=window.V38&&V38.caves&&MAPS.cave?V38.caves:null,CVK=CV38?Object.keys(CV38.list).filter(k=>MAPS[k]&&MAPS[k].exits&&MAPS[k].exits[0]):[],cvId=(k,f)=>f<2?k:k+'_'+f,cvMax=k=>Math.max(1,(S.fl.cv||{})[k]|0),cvTop=k=>CV38.list[k].f.length+1;
+const cvBase=(m=S.map)=>MAPS[m]?MAPS[m].base38||(CVK.includes(m)?m:''):'',cvFl=(m=S.map)=>MAPS[m]&&MAPS[m].fl38||1;
+// 닿을 수 있는 칸 가운데 (x,y) 에 가장 가깝고 길, 사람, 문에서 떨어진 칸
+function cvSpot(M,x,y,o={}){const w=M.m[0].length,h=M.m.length,ok=(a,b)=>{const t=M.m[b]?.[a];return t===0||t===2||t===4},seen=new Set,q=[[M.exits[0].x,M.exits[0].y]];seen.add(q[0][1]*w+q[0][0]);for(let i=0;i<q.length;i++)for(const[dx,dy]of D8){const a=q[i][0]+dx,b=q[i][1]+dy;if(!ok(a,b)||seen.has(b*w+a)||(dx&&dy&&(!ok(a,q[i][1])||!ok(q[i][0],b))))continue;seen.add(b*w+a);q.push([a,b])}
+ for(const pd of[o.path==null?2:o.path,1,0]){let best=null,bd=1e9;for(const[a,b]of q){if(M.m[b][a]==4&&pd>0)continue;if(M.exits.some(e=>Math.max(Math.abs(e.x-a),Math.abs(e.y-b))<3)||M.npcs.some(n=>Math.max(Math.abs(n.x-a),Math.abs(n.y-b))<(o.gap||2)))continue;let near=false;for(let j=-pd+1;j<pd&&!near;j++)for(let i=-pd+1;i<pd;i++)if(M.m[b+j]?.[a+i]==4){near=true;break}if(near)continue;const d=Math.hypot(a-x,b-y);if(d<bd){bd=d;best=[a,b]}}if(best)return best}return null}
+// 계단 옆의 설 자리
+const cvSide=(M,x,y)=>[[1,0],[0,1],[-1,0],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]].map(([a,b])=>[x+a,y+b]).find(([a,b])=>{const t=M.m[b]?.[a];return(t===0||t===2||t===4)&&!M.exits.some(e=>e.x==a&&e.y==b)&&!M.npcs.some(n=>n.x==a&&n.y==b)})||[x,y];
+const HGC=[];
+if(CV38){const TH=CV38.theme;
+ for(const k of CVK){const C=CV38.list[k],B0=MAPS[k],N=C.f.length;let up=null;B0.fl38=1;
+  {const at=cvSpot(B0,C.at[0],C.at[1]);if(!at)continue;up={M:B0,x:at[0],y:at[1],id:k}}
+  C.f.forEach((F,i)=>{const f=i+2,id=cvId(k,f),last=f==N+1,w=28+(f%3)*2,h=16+(f%2)*2,r=rng(C.seed+f*17),R=(a,b)=>a+Math.floor(r()*(b-a+1)),T=TH[F.th],y1=R(4,h-5),y2=R(3,h-4),y3=R(4,h-5),x1=R(7,10),x2=R(16,19),px=w-5;
+   const m=gen(w,h,C.seed+f*31,{grass:0,water:T.water==null?2:T.water,wall:F.k=='r'?.03:.075,path:[[3,y1],[x1,y1],[x1,y2],[x2,y2],[x2,y3],[px,y3]]});for(const[a,b]of[[3,y1],[px,y3]])for(let j=-1;j<=1;j++)for(let q=-1;q<=1;q++)if(m[b+j][a+q]!=4)m[b+j][a+q]=0;
+   const M=MAPS[id]={n:`${B0.n} ${f}층`+(F.k=='h'?' 명당':F.k=='r'?' 쉼터':''),m,gr:T.gr,gr2:T.gr2,pc:T.pc,mix:1.1,tx:T.tx,cave:1,vig:T.vig,bgm:BGM[T.bgm]?T.bgm:'cave',npcs:[],exits:[],base38:k,fl38:f,k38:F.k,dk38:T.dk,xp38:F.k=='n'||F.k=='b'?CV38.xp:0};
+   const a0=cvSide(up.M,up.x,up.y);M.exits.push({x:3,y:y1,to:up.id,tx:a0[0],ty:a0[1],st38:1});up.M.exits.push({x:up.x,y:up.y,to:id,tx:4,ty:y1,st38:2});if(!last)up={M,x:px,y:y3,id};
+   if(F.t){const t=F.t.filter(e=>SP[e[0]]);M.enc={t:t.map(e=>[...e]),lv:[F.lv[0],F.lv[1]],n:F.k=='h'?[5,5]:[2,4],rows:F.k=='h'?['mixed','front']:['front','mixed','back']};ENC0[id]=t.map(e=>[...e]);TOUGH[id]={hp:1.05,atk:1,up:99,max:0}}
+   if(F.k=='h'){M.hg=1;const b=HGL.filter(q=>q.lv[0]<=F.lv[0]).pop()||HGL[0]||{xp:1,mark:1};HGC.push({id,n:M.n,lv:F.lv,xp:+(b.xp*CV38.hx).toFixed(2),mark:b.mark,t:F.t,boss:F.boss,cave:1})}
+   // 승강기, 상자, 캐는 자리, 모닥불, 굴 주인
+   const put=(ob,n,at,f0,o)=>{if(!at)return null;const q={x:at[0],y:at[1],n,ob,f:f0,v34:`cv_${id}_${M.npcs.length}`,...o};M.npcs.push(q);return q};
+   put('lift38','승강기',cvSpot(M,5,y1+2),()=>liftWin(k),{tall:70,hy:86});
+   if(F.k=='r'){put('hearth','',cvSpot(M,x1+3,y2+2,{path:1}),async()=>{await talk(['모닥불이 따뜻하다. 잠깐 앉아 쉬어 가자…']);healAll();snd('heal');save();hud();await talk(['나루와 동료들이 모두 기운을 되찾았다!'])},{});const at=cvSpot(M,x2+2,y3-2);if(at)M.npcs.push({x:at[0],y:at[1],n:'굴 장수 두더지',p:{k:'stall',skin:'#a87050',fur:'#3a3030',spot:'#c8b8a0',hair:'#1a1210'},f:()=>shop34('deep')})}
+   (F.chest||[]).forEach((rw,j)=>{const key=id+'_'+j;put('chest','보물상자',cvSpot(M,j?w-8:x1+2,j?3:h-4,{path:2}),async function(){(S.fl.cx||(S.fl.cx={}))[key]=1;snd('level');const t=rwd(rw);await talk(['낡은 상자를 열었다!',`얻은 것: ${t}`]);save();hud()},{hide:()=>!!(S.fl.cx||{})[key]})});
+   if(C.ore)[[x1-3,h-4],[x2+3,4]].forEach(([a,b])=>{const O=C.ore[Math.min(C.ore.length-1,Math.floor(i*C.ore.length/N))],n=put('node','',cvSpot(M,a,b,{path:1}),function(){return nodeTake(this)},{m:O[0],c:O[1],z:id,M});if(n)n.hide=()=>!nodeOn(n)});
+   if(last&&C.boss){const at=cvSpot(M,px,y3,{path:0,gap:1})||[px,y3];M.npcs.push({x:at[0],y:at[1],n:'굴 주인 '+SP[C.boss].n,mon:C.boss,ms:C.ms||2.1,lh:C.lh,f:()=>cvBoss(k,id),v34:'cvb_'+k})}});
+  // 1층의 승강기
+  {const at=cvSpot(B0,B0.exits[0].x+4,B0.exits[0].y+2);if(at)B0.npcs.push({x:at[0],y:at[1],n:'승강기',ob:'lift38',f:()=>liftWin(k),v34:'lift_'+k,tall:70,hy:86,hide:()=>cvMax(k)<2})}}
+ // 두레박 승강기: 우물 그림을 쓴다
+ const o0=obDraw;obDraw=function(c,n,x,y,tm){if(n.ob!='lift38')return o0(c,n,x,y,tm);A(c,'o_well',x,y+2,1);label(c,n.n,x,y-66)}}
+// 계단: 내려가는 구멍(2)과 올라가는 돌계단(1)
+function hole38(c,x,y,k){c.save();c.translate(x,y);if(k==2){c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(0,2,30,15,0,0,7);c.fill();const q=c.createLinearGradient(0,-13,0,13);q.addColorStop(0,'#000');q.addColorStop(1,'#241a16');c.fillStyle=q;c.strokeStyle='#8d8078';c.lineWidth=3;c.beginPath();c.ellipse(0,0,26,12.500,0,0,7);c.fill();c.stroke();c.save();c.clip();for(let i=0;i<4;i++){c.fillStyle=['#a99c90','#857a70','#5e554e','#3a332f'][i];c.fillRect(-22+i*9,-9+i*4,13,5)}c.restore()}
+ else{for(let i=0;i<4;i++){c.fillStyle=['#6d635b','#857a70','#a09488','#c2b6a8'][i];c.strokeStyle='#2b211c';c.lineWidth=1.200;const w=40-i*6,Y=5-i*7;c.beginPath();c.moveTo(-w/2,Y);c.lineTo(w/2,Y);c.lineTo(w/2-3,Y-7);c.lineTo(-w/2+3,Y-7);c.closePath();c.fill();c.stroke()}}c.restore()}
+// 굴 밖(처음 들어온 문 앞)으로
+function cvOut(){const k=cvBase(),e=k&&MAPS[k].exits[0];if(!e)return;autoSet(0);hgMove(e.to,e.tx,e.ty);if(MAPS[S.map].land)S.map=zkey(S.x,S.y)||S.map;LZP=null;save();hud();idle()}
+function cvGo(k,f){const id=cvId(k,f),M=MAPS[id];if(!M)return;const L=M.npcs.find(n=>n.ob=='lift38'),at=L?cvSide(M,L.x,L.y):[M.exits[0].x+1,M.exits[0].y];autoSet(0);hgMove(id,at[0],at[1]);save();hud();idle();cvSay(id)}
+function cvSay(id){const M=MAPS[id],k=M.base38||id,f=M.fl38||1,C=S.fl.cv||(S.fl.cv={}),nw=f>(C[k]|0)&&f>1;if(f>(C[k]|0)&&f>1)C[k]=f;const e=M.enc,hi=e&&e.lv[0]>S.hero.lv+3;toast(`${M.n}${e?` · Lv${e.lv[0]}~${e.lv[1]}`:''}${M.k38=='h'?'\n레벨업 명당이다! 짐승이 다섯 마리씩 나오고 경험치가 많다.':M.k38=='r'?'\n짐승이 없는 층이다. 모닥불 곁에서 쉬어 가자.':M.k38=='b'?'\n맨 아래층이다. 어딘가에 굴 주인이 있다.':''}${hi?'\n지금 레벨로는 위험하다!':nw?'\n이제 승강기로 이 층까지 올 수 있다.':''}`,3600);if(nw)save()}
+if(CV38){const a0=arrive;arrive=function(){const m=S.map,r=a0.apply(this,arguments);if(S.map!=m&&MAPS[S.map].fl38&&(MAPS[S.map].base38||MAPS[m]&&MAPS[m].base38)&&cvBase(S.map)==cvBase(m))cvSay(S.map);return r};
+ const x0=xpShare;xpShare=function(){const r=x0(),k=B&&!B.boss&&!B.opt.hgx&&MAPS[B.area]&&MAPS[B.area].xp38;return k?r.map(([u,x])=>[u,Math.round(x*k)]):r};
+ // 깊은 층에서 줄거리 자동 진행을 누르면 먼저 굴 밖으로 나간다
+ const q0=aqStart;aqStart=function(job){if(MAPS[S.map].base38&&mode=='map'&&!B&&!pending){cvOut();setTimeout(()=>{if(mode=='map'&&!B)q0(job)},500);return}return q0(job)}}
+// 승강기 창
+function liftWin(k){dlgOff();return new Promise(res=>{const shut=f=>{winShut();res();if(typeof f=='number')setTimeout(()=>{if(mode=='map'&&!B)f?cvGo(k,f):cvOut()},60)},w=winOpen(`${MAPS[k].n} 승강기`,0,()=>shut()),mx=cvMax(k),n=mkEl('p',`가 본 층까지 한 번에 오르내린다. (가장 깊이 간 층 ${mx} / ${cvTop(k)}층)`,'note');n.style.margin='0 46px 6px 0';w.append(n);let to=null;
+ for(let f=1;f<=cvTop(k);f++){const M=MAPS[cvId(k,f)];if(!M)continue;const ok=f<=mx,here=S.map==cvId(k,f),r=mkEl('div',null,'mkr'),t=mkEl('div'),e=M.enc,G=M.k38;t.append(mkEl('b',`${f}층`+(ok&&G=='h'?' · 레벨업 명당':ok&&G=='r'?' · 쉼터':ok&&G=='b'?' · 굴 주인':'')),mkEl('small',!ok?'아직 가 보지 않았다':e?`권장 Lv${e.lv[0]}~${e.lv[1]}`:'짐승이 나오지 않는다'));t.firstChild.style.cssText="font-weight:400;font-family:'Jua',sans-serif;font-size:16px";if(G=='h'&&ok)t.firstChild.style.color='#ffe066';const b=btn(here?'지금 여기':ok?'가기':'잠김',()=>{snd('warp');shut(f)},here||!ok);if(ok&&!here&&G=='h')b.className='go';r.append(mkEl('span',ok?(G=='h'?'★':G=='r'?'♨':G=='b'?'♛':'▾'):'·'),t,b);w.append(r);if(here)to=r}
+ const a=mkEl('div',null,'acts');a.style.marginTop='8px';a.append(btn('굴 밖으로 나가기',()=>shut(0)),btn('닫기',()=>shut()));w.append(a);if(to)setTimeout(()=>{try{w.scrollTop=Math.max(0,to.offsetTop-80)}catch(e){}},30)})}
+// 굴 주인
+async function cvBoss(k,id){const C=CV38.list[k],F=C.f[C.f.length-1],lv=Math.min(LVMAX,F.lv[1]+1),n='굴 주인 '+SP[C.boss].n,A0=S.fl.cb||(S.fl.cb={}),first=!A0[k];await talk([`${n}${j(n,'이','가')} 어둠 속에서 눈을 뜬다. (Lv${lv} · 권장 Lv${lv}~${Math.min(LVMAX,lv+4)}${first?'':` · ${A0[k]}번 쓰러뜨림`})`]);if(await choose(['싸운다','물러난다'])!=0)return;
+ const b=mk(C.boss,lv);b.g=[1.05,1.05,1.05,1.05];b.t={hp:CV38.bhp,atk:CV38.batk};b.name=n;b.hp=st(b).mhp;let won=false;await battle([b],true,{id:'cv_'+k,title:n,soft:1,flee:1,nc:1,area:id,bz:2.2,bp:C.bp||CV38.bp,intro:`${n}${j(n,'이','가')} 굴이 울리도록 포효한다!`,nocap:'굴 주인은 길들일 수 없다.',onWin:async()=>{won=true}});mode='talk';ui();
+ if(!won){await talk(['밀려났다… 정신을 차려 보니 기운이 돌아와 있다. (잃은 것은 없다)']);return}A0[k]=(A0[k]|0)+1;const R=first?C.first:{sh:lv*30,mat:[['hmark',Math.max(5,Math.round(lv/5))]]},t=rwd(R);snd('level');const L=[`${n}${j(n,'을','를')} 쓰러뜨렸다!`,`${first?'첫 승리의 보상: ':'얻은 것: '}${t}`];for(const a of achNew())L.push(`업적 「${a[1]}」 달성! 「이벤트 → 업적」에서 보상을 받자.`);save();hud();await talk(L)}
+if(CV38)ACH.push(['cvb','굴 정복자','굴 주인을 모두 쓰러뜨리기',()=>Object.keys(S.fl.cb||{}).length,()=>CVK.length],['cvx','굴 속의 보물','아래층의 보물상자 10개 열기',()=>Object.keys(S.fl.cx||{}).length,10],['cv10','땅속 끝까지','땅속 깊은 굴 10층에 닿기',()=>(S.fl.cv||{}).abyss|0,10]);
 
 /* ---------- v3.8 음악 한 번에 넣기 ----------
    고른 음악이 하나도 없으면 켰을 때 한 번 음악 창을 띄운다. 가지고 있는 파일 여러 개를 한꺼번에 고르면 이름을 보고 큰 마을, 작은 마을, 마을 밖, 싸움에 넣고, 이름으로 알 수 없는 것은 남은 자리에 넣는다.

@@ -42,13 +42,59 @@ window.V38={
    {id:'hg6',n:'어흥 고개',lv:[55,64],xp:1.5,mark:2,seed:366,tx:['jungle','dirt','sand','water'],gr:'#4f8f42',gr2:'#a8793f',dk:['o_tree_n','o_tree_p','o_crag','o_fern'],bgm:'jungle',t:[['fang',3],['sand',3],['dusk',2],['brook',2]],boss:'dusk'},
    {id:'hg7',n:'타조 달리기터',lv:[65,74],xp:1.7,mark:2,seed:377,tx:['sand','dryland','dirt','water'],gr:'#e2cf98',gr2:'#cdb676',dk:['o_palm','o_shrub_dry','o_boulder','o_tree_dry'],bgm:'grass',t:[['wavecrest',3],['flamecrest',3],['ashcrest',2],['leafcrest',2]],boss:'flamecrest'},
    {id:'hg8',n:'우르스 목장',lv:[75,84],xp:1.8,mark:3,seed:388,tx:['grass','jungle','dirt','water'],dk:['o_tree_c','o_boulder','o_fence','o_bush'],bgm:'grass',t:[['emberhorn',3],['jadehorn',3],['tidehorn',3],['silverhorn',1]],boss:'silverhorn'},
-   {id:'hg9',n:'라키오 숲',lv:[85,94],xp:2,mark:3,seed:399,tx:['primal','primaldeep','dirt','water'],gr:'#4a8a3a',gr2:'#3a6a30',dk:['o_fern_giant','o_boulder_moss','o_tree_p'],bgm:'primal',t:[['dino_red',3],['dino_blue',3],['dino_brown',2],['dino_yellow',2]],boss:'amberneck'},
+   {id:'hg9',n:'라키오 숲',lv:[85,94],xp:2,mark:3,seed:399,tx:['primal','primaldeep','dirt','water'],gr:'#4a8a3a',gr2:'#3a6a30',dk:['o_fern','o_boulder_moss','o_tree_p','o_fern'],bgm:'primal',t:[['dino_red',3],['dino_blue',3],['dino_brown',2],['dino_yellow',2]],boss:'amberneck'},
    {id:'hg10',n:'레오 언덕',lv:[95,104],xp:2,mark:4,seed:410,tx:['dirt','sand','grass','water'],gr:'#d9b26a',gr2:'#e2cf98',dk:['o_crag','o_tree_v','o_boulder','o_tree_dry'],bgm:'grass',t:[['lion_green',3],['lion_tawny',4],['lion_red',2],['lion_gold',1]],boss:'lion_gold'},
    {id:'hg11',n:'얼음 왕국',lv:[105,114],xp:2,mark:4,seed:421,tx:['glacier','ice','snow','water'],gr:'#b8dcf0',gr2:'#9cc8e8',pc:'#eaf6ff',dk:['o_crag_ice','o_boulder_ice','o_tree_pine_snow'],bgm:'aurora',t:[['icegator',3],['frosthorn',3],['frostneck',2],['snowtiger',2]],boss:'steamback'},
    {id:'hg12',n:'별밤 끝',lv:[115,120],xp:1.8,mark:5,water:0,seed:432,tx:['stardust','starglass','stardust','water'],gr:'#3c2c5c',gr2:'#4c3a70',pc:'#5c4a80',dk:['o_crystal_star','o_boulder_star','o_crag_star'],bgm:'starfall',t:[['starhorn',3],['shadefang',3],['boltfang',3],['moonmane',1]],boss:'primelion'}],
   trade:[[3,{item:[['big',3]],d:'HP 120 회복 약 세 개'}],[25,{egg:[2],d:'품고 걸으면 귀한 펫이 나온다'}],[120,{egg:[3],d:'품고 걸으면 빛나는 펫이 나온다'}],
    [45,{gear:[['wep','g65']]}],[45,{gear:[['arm','g65']]}],[45,{gear:[['acc','g65']]}],[90,{gear:[['wep','g80']]}],[90,{gear:[['arm','g80']]}],[90,{gear:[['acc','g80']]}],
-   [150,{gear:[['wep','g95']]}],[150,{gear:[['arm','g95']]}],[150,{gear:[['acc','g95']]}],[240,{gear:[['wep','g110']]}],[240,{gear:[['arm','g110']]}],[240,{gear:[['acc','g110']]}]]}
+   [150,{gear:[['wep','g95']]}],[150,{gear:[['arm','g95']]}],[150,{gear:[['acc','g95']]}],[240,{gear:[['wep','g110']]}],[240,{gear:[['arm','g110']]}],[240,{gear:[['acc','g110']]}]]},
+ /* 여러 층으로 된 굴. list 의 f 는 2층부터 차례로 {k 종류(n 보통, h 레벨업 명당, r 쉼터, b 맨 아래층), lv 레벨, th 모습(theme), t 나오는 짐승, chest 상자 둘, boss 명당의 우두머리}
+    at 1층에서 내려가는 계단의 자리, boss 굴 주인의 종, first 처음 쓰러뜨렸을 때, ore 캐는 자리 [재료, 빛깔] (깊어질수록 뒤의 것). xp 보통 층의 경험치 배수, hx 명당은 같은 레벨대 사냥터의 몇 배, bhp, batk 굴 주인의 세기 */
+ caves:{xp:1.3,hx:1.2,bhp:6.5,batk:1.1,
+  bp:{sk:[{kind:'atk',w:3},{n:'굴 무너뜨리기',kind:'all',m:.85,w:2},{n:'짓밟기',kind:'one',m:1.6,w:2},{n:'천장 떨어뜨리기',kind:'all',m:1.7,charge:'굴 천장이 우르르 흔들린다…',w:1}],phase:[{hp:.35,msg:'굴 주인이 미친 듯이 날뛰기 시작한다!',fx:'up',t:5}]},
+  theme:{
+   stone:{tx:['stone','rock','cpath','lava'],gr:'#5e5753',gr2:'#6d6560',pc:'#857a72',vig:'20,6,2',dk:['o_cave_rock_a','o_cave_rock_a','o_cave_rock_b','o_cave_rock_c','o_boulder']},
+   ember:{tx:['volcanic','stone','cpath','lava'],gr:'#4a3a3c',gr2:'#5a4644',pc:'#7a5a4a',vig:'34,8,0',water:3,dk:['o_cave_rock_a','o_cave_rock_b','o_crag','o_boulder']},
+   sand:{tx:['dryland','sand','cpath','water'],gr:'#c9ab72',gr2:'#d8c08c',pc:'#e6d6aa',vig:'30,18,4',water:1,dk:['o_crag','o_boulder','o_cave_rock_c']},
+   wind:{tx:['rock','stone','cpath','water'],gr:'#6f7a84',gr2:'#808c96',pc:'#a6b2ba',vig:'8,14,24',dk:['o_cave_rock_a','o_cave_rock_c','o_crag','o_node_crystal']},
+   ice:{tx:['icefloor','glacier','icepath','water'],gr:'#5f86b0',gr2:'#6f98c4',pc:'#a8cbe6',vig:'6,14,40',dk:['o_cave_rock_a_ice','o_crag_ice','o_boulder_ice','o_cave_rock_c_ice']},
+   deepice:{tx:['glacier','ice','icepath','water'],gr:'#86b8de',gr2:'#6a9ccc',pc:'#d2ecfb',vig:'4,10,46',dk:['o_crag_ice','o_crag_ice','o_boulder_ice','o_cave_rock_b_ice']},
+   warm:{tx:['warmsoil','icefloor','icepath','hotspring'],gr:'#9a7a5c',gr2:'#7d98b4',pc:'#c8dcea',vig:'30,18,14',water:4,bgm:'morak',dk:['o_boulder_ice','o_crag_ice','o_bush_snow']},
+   moss:{tx:['primaldeep','volcanic','cpath','water'],gr:'#3a5a30',gr2:'#4a3a3c',pc:'#8a7a5a',vig:'4,18,6',dk:['o_boulder_moss','o_fern','o_cave_rock_a','o_boulder_moss']},
+   garden:{tx:['primal','primaldeep','cpath','water'],gr:'#4a8a3a',gr2:'#3a6a30',pc:'#a89a72',vig:'6,20,8',water:4,bgm:'isle',dk:['o_fern','o_boulder_moss','o_bush','o_fern']},
+   star:{tx:['starglass','stardust','starglass','water'],gr:'#2c2450',gr2:'#3c2c5c',pc:'#6a58a0',vig:'8,2,34',water:0,bgm:'starfall',dk:['o_crystal_star','o_crag_star','o_boulder_star']},
+   heart:{tx:['starglass','volcanic','stardust','lava'],gr:'#2c2450',gr2:'#5a2a2a',pc:'#7a5a9a',vig:'36,2,18',water:3,bgm:'starfall',dk:['o_crag_star','o_crystal_star','o_cave_rock_b','o_crag_star']}},
+  list:{
+   cave:{seed:7100,at:[10,5],boss:'rock',ms:1.7,first:{sh:4000,item:[['bk_stun',1]],egg:[2],mat:[['hmark',10]]},ore:[['ore','#c8b090'],['cinder','#ff9a5c']],f:[
+     {k:'h',lv:[14,18],th:'stone',t:[['coal',4],['ember',4],['dusk',1]],boss:'ember',chest:[{sh:500,item:[['big',3]]},{sh:300,mat:[['ore',4]]}]},
+     {k:'b',lv:[17,21],th:'ember',t:[['rock',4],['coal',3],['lion_red',1],['dusk',2]],chest:[{sh:700,item:[['elixir',2]]},{sh:400,egg:[1]}]}]},
+   sandcave:{seed:7200,at:[10,6],boss:'boltfang',ms:2,first:{sh:6000,egg:[2],mat:[['hmark',14],['core',1]]},ore:[['sandglass','#ffe2a0'],['ore','#c8b090']],f:[
+     {k:'n',lv:[19,23],th:'sand',t:[['rock',3],['sand',4],['coal',2]],chest:[{sh:700,item:[['big',4]]},{sh:400,mat:[['sandglass',4]]}]},
+     {k:'h',lv:[22,27],th:'sand',t:[['sand',3],['ashcrest',4],['ember',3]],boss:'ashcrest',chest:[{sh:900,item:[['honey',2]]},{sh:500,mat:[['hmark',8]]}]},
+     {k:'b',lv:[26,30],th:'ember',t:[['dino_brown',3],['rock',3],['sand',3]],chest:[{sh:1200,item:[['elixir',2]]},{sh:600,egg:[2]}]}]},
+   windcave:{seed:7300,at:[12,6],boss:'shadefang',ms:2,first:{sh:9000,item:[['bk_up',1]],egg:[2],mat:[['hmark',20],['core',1]]},ore:[['windstone','#bfe8ff'],['ore','#c8b090'],['core','#ffb0ff']],f:[
+     {k:'n',lv:[27,31],th:'wind',t:[['dusk',3],['fang',3],['coal',2]],chest:[{sh:1200,item:[['big',5]]},{sh:600,mat:[['windstone',4]]}]},
+     {k:'h',lv:[30,35],th:'wind',t:[['fang',4],['gloombeak',4],['shadefang',1]],boss:'gloombeak',chest:[{sh:1400,item:[['elixir',2]]},{sh:700,mat:[['hmark',10]]}]},
+     {k:'n',lv:[34,38],th:'stone',t:[['silverhorn',2],['dusk',3],['rock',3]],chest:[{sh:1600,item:[['feather',3]]},{sh:800,egg:[1]}]},
+     {k:'b',lv:[38,42],th:'wind',t:[['silverhorn',3],['jadehorn',2],['shadefang',3]],chest:[{sh:2200,egg:[2]},{sh:1000,mat:[['core',1]]}]}]},
+   icecave:{seed:7400,at:[17,6],boss:'snowtiger',ms:2.1,first:{sh:16000,item:[['bk_weak',1]],egg:[2,2],mat:[['hmark',35],['core',2]]},ore:[['frost','#bfe8ff'],['iceshard','#8fd0ff'],['aurorashard','#b8ffd8']],f:[
+     {k:'n',lv:[30,34],th:'ice',t:[['icegator',3],['snowbull',3],['frostmane',3]],chest:[{sh:1500,item:[['big',5]]},{sh:800,mat:[['iceshard',3]]}]},
+     {k:'h',lv:[34,39],th:'ice',t:[['snowbull',4],['frostleaf',4],['snowbird',2]],boss:'snowbird',chest:[{sh:1800,item:[['elixir',2]]},{sh:900,mat:[['hmark',12]]}]},
+     {k:'r',th:'warm',chest:[{sh:2000,item:[['hotegg',5]]}]},
+     {k:'n',lv:[40,45],th:'deepice',t:[['frosthorn',3],['icegator',3],['frostneck',2]],chest:[{sh:2400,item:[['feather',3]]},{sh:1200,egg:[2]}]},
+     {k:'h',lv:[45,51],th:'deepice',t:[['icegator',3],['frostmane',4],['snowcrest',3]],boss:'frosthorn',chest:[{sh:2800,item:[['elixir',3]]},{sh:1400,mat:[['hmark',18]]}]},
+     {k:'b',lv:[50,56],th:'deepice',t:[['snowtiger',2],['frosthorn',4],['steamback',2]],chest:[{sh:4000,egg:[2]},{sh:2000,mat:[['core',2]]}]}]},
+   abyss:{seed:7500,at:[18,7],boss:'primelion',ms:2.6,lh:150,first:{sh:60000,egg:[3,3],mat:[['hmark',120],['core',5],['giantheart',3]]},ore:[['fossil','#ffe2b0'],['starstone','#c79bff'],['core','#ffb0ff']],f:[
+     {k:'n',lv:[53,58],th:'ember',t:[['magmahorn',3],['amberneck',3],['rock',2]],chest:[{sh:4000,item:[['elixir',3]]},{sh:2000,mat:[['fossil',4]]}]},
+     {k:'h',lv:[57,63],th:'moss',t:[['fossilcrest',5],['gloombeak',3],['boltfang',2]],boss:'fossilcrest',chest:[{sh:4500,mat:[['hmark',20]]},{sh:2200,egg:[2]}]},
+     {k:'n',lv:[62,68],th:'moss',t:[['boltfang',3],['magmahorn',3],['amberneck',3]],chest:[{sh:5000,item:[['feather',5]]},{sh:2500,mat:[['starstone',2]]}]},
+     {k:'r',th:'garden',chest:[{sh:6000,item:[['elixir',5]]}]},
+     {k:'h',lv:[68,75],th:'ember',t:[['magmahorn',3],['emberhorn',3],['coal',4]],boss:'magmahorn',chest:[{sh:6500,mat:[['hmark',30]]},{sh:3000,egg:[2]}]},
+     {k:'n',lv:[75,82],th:'star',t:[['starhorn',3],['amberneck',2],['boltfang',3]],chest:[{sh:7500,mat:[['starstone',4]]},{sh:3500,item:[['elixir',5]]}]},
+     {k:'h',lv:[82,90],th:'star',t:[['starhorn',3],['shadefang',4],['glowtail',3]],boss:'starhorn',chest:[{sh:9000,mat:[['hmark',50]]},{sh:4500,egg:[3]}]},
+     {k:'n',lv:[90,100],th:'star',t:[['starhorn',3],['moonmane',1],['boltfang',4]],chest:[{sh:11000,mat:[['core',3]]},{sh:5500,mat:[['starstone',6]]}]},
+     {k:'b',lv:[100,112],th:'heart',t:[['primelion',1],['starhorn',3],['magmahorn',4],['boltfang',3]],chest:[{sh:15000,egg:[3]},{sh:8000,mat:[['hmark',80]]}]}]}}}
 };
 /* ---------- 만렙 120: 앞선 표에 새 줄을 더한다 ---------- */
 (()=>{const A=window.V34,B=window.V35,V=window.V37;if(!A||!B||!V||!window.V38.ground)return;V.lvmax=120;
@@ -66,6 +112,8 @@ window.V38={
  // 도전의 돌탑 100층
  B.towerMax=100;const T=B.tower,P=(f,r)=>T[f]=T[f]||r;P(45,{sh:9000,egg:[2]});P(50,{sh:10000,mat:[['starstone',4],['core',1]]});P(55,{sh:11000,mat:[['hmark',30]]});P(60,{sh:14000,pet:[['starhorn',60,1]]});P(65,{sh:14000,mat:[['hmark',50]]});P(70,{sh:16000,egg:[3]});
  P(75,{sh:18000,mat:[['core',3],['starstone',6]]});P(80,{sh:22000,pet:[['magmahorn',80,1]]});P(85,{sh:22000,mat:[['hmark',100]]});P(90,{sh:26000,egg:[3,3]});P(95,{sh:30000,mat:[['core',5],['giantheart',5]]});P(100,{sh:60000,pet:[['primelion',100,1]],mat:[['hmark',200]]});
+ A.shop.deep={n:'굴 장수 두더지',hi:'이 깊은 데까지 온 손님은 오랜만이야. 필요한 건 다 있어.',item:['big','elixir','feather','antidote','lure','honey']};
+ Object.assign(B.ach,{cvb:{sh:40000,mat:[['hmark',100]],egg:[3]},cvx:{sh:5000,item:[['elixir',5]]},cv10:{sh:15000,egg:[3]}});Object.assign(B.title,{cvb:{a:8,d:8,h:60},cvx:{s:3,h:20},cv10:{a:6,h:50}});
  // 레벨 선물과 업적 보상
  B.level.push([70,{sh:15000,egg:[2,2]}],[80,{sh:20000,mat:[['hmark',40]],egg:[2]}],[90,{sh:26000,egg:[3]}],[100,{sh:40000,pet:[['moonmane',60,1]]}],[110,{sh:50000,mat:[['hmark',120]],egg:[3]}],[120,{sh:100000,egg:[3,3,3]}]);
  Object.assign(B.ach,{hg100:{sh:3000,mat:[['hmark',10]]},hg1000:{sh:20000,mat:[['hmark',80]],egg:[3]},hgb:{sh:30000,mat:[['hmark',100]],egg:[3]},lv90:{sh:30000,mat:[['core',5]]},lv120:{sh:80000,mat:[['core',10]],egg:[3]}});
