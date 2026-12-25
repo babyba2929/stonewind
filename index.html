@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-26 02:31 KST'</script>
+<script>window.__BUILD='2026-12-26 02:33 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -5142,6 +5142,7 @@ function skSlots(R,p,draw,fin){const G=mkEl('div',null,'sl'),L=p.ls||[];G.style.
 #menu>div:first-child{width:min(318px,calc(100% - 20px));grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 12px 10px}
 #menu .mt{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-rows:44px auto;justify-items:center;align-items:center;gap:2px;min-height:78px;padding:6px 3px 7px;border-radius:11px;background:rgba(0,0,0,.3);border:1.5px solid rgba(201,162,94,.5);color:#fff3d8;font:400 15px/1.2 'Jua',sans-serif;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #menu .mt:active{background:rgba(255,211,77,.22)}#menu .mt:focus-visible,#menu .ms button:focus-visible{outline:3px solid #ffd34d}#menu .mt .uic{width:42px;height:42px}#menu .mt.dot::after{content:'';position:absolute;right:7px;top:7px;width:11px;height:11px;border-radius:50%;background:#e2452c;border:2px solid #fff3d8}
+#menu .mh{grid-column:1/-1;position:relative;display:grid;place-items:center;height:32px;color:#ffe3ae;font:400 17px 'Jua',sans-serif}#menu .mh .xbtn{position:absolute;right:-4px;top:-5px;width:42px;height:42px;min-height:0;padding:0}
 #menu .ms{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:2px}#menu .ms button{all:unset;box-sizing:border-box;min-height:42px;display:grid;place-items:center;border-radius:9px;background:rgba(255,226,170,.1);color:#ffe3ae;font:400 15px 'Jua',sans-serif;cursor:pointer;text-align:center}
 #menu>div:first-child>button:not(.mt){grid-column:1/-1;all:unset;grid-column:1/-1;box-sizing:border-box;min-height:36px;display:grid;place-items:center;color:#cbb896;font:400 13.5px 'Jua',sans-serif;cursor:pointer;text-align:center}
 #menu>div:first-child>div{position:static!important;width:auto!important;display:block!important;grid-column:1/-1;padding:0!important;margin:-6px 0 0!important;border:0!important;background:none!important;box-shadow:none!important;color:#a99878;opacity:1!important}
@@ -5155,7 +5156,8 @@ const MENU38=[
  {id:'ground',o:40,t:'사냥터',ic:'icon_attack',f:()=>sys(groundGo),on:()=>!!HG38},
  {id:'fly',o:50,t:'마을 이동',ic:'item_feather',f:()=>sys(flyMenu),on:()=>!!$('mfly')}];
 const MBOX=$('menu').firstElementChild,MOLD=mkEl('section');MOLD.id='oldmenu';MOLD.append(...MBOX.children);$('menu').append(MOLD);
-function menuDraw(){for(const e of[...MBOX.querySelectorAll('.mt,.ms')])e.remove();const ref=MBOX.firstChild,L=MENU38.filter(m=>!m.on||m.on()).sort((a,b)=>a.o-b.o);
+function menuDraw(){for(const e of[...MBOX.querySelectorAll('.mt,.ms,.mh')])e.remove();const ref=MBOX.firstChild,L=MENU38.filter(m=>!m.on||m.on()).sort((a,b)=>a.o-b.o);
+ {const h=mkEl('section',null,'mh'),x=mkEl('button','✕','xbtn');x.type='button';x.setAttribute('aria-label','메뉴 닫기');x.onclick=()=>{snd('tap');menuShut()};h.append(mkEl('span','메뉴'),x);MBOX.insertBefore(h,ref)}
  for(const m of L){const b=mkEl('button',null,'mt'+(m.dot&&m.dot()?' dot':''));b.type='button';b.setAttribute('role','menuitem');b.dataset.m=m.id;b.append(uiIco(m.ic,'',42),mkEl('span',m.t));b.onclick=()=>{snd('tap');menuShut();m.f()};MBOX.insertBefore(b,ref)}
  const s=mkEl('section',null,'ms'),on=SO.m||SO.s;for(const[t,f]of[['저장',()=>{menuShut();save();toast('저장했다.')}],[on?'소리 끄기':'소리 켜기',()=>{SO.m=SO.s=!on;setSnd();sndIcon();menuDraw()}],['설정',()=>{menuShut();sys(settings)}]]){const b=mkEl('button',t);b.type='button';b.setAttribute('role','menuitem');b.onclick=()=>{snd('tap');f()};s.append(b)}MBOX.insertBefore(s,ref)}
 {const o0=$('menuB').onclick;$('menuB').onclick=()=>{o0();if(!$('menu').hidden)menuDraw()}}
