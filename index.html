@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-26 01:58 KST'</script>
+<script>window.__BUILD='2026-12-26 02:06 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 길들여 동료로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -326,6 +326,7 @@ button.hbtn .mdot{position:absolute;right:-3px;top:-3px}
 <script src="data/v36_data.js"></script>
 <script src="data/v37_data.js"></script>
 <script src="data/v38_data.js"></script>
+<script src="data/wear.js"></script>
 <script src="data/art.default.js"></script>
 <script src="data/ui.default.js"></script>
 <script>
@@ -2177,7 +2178,7 @@ xpShare=function(){const h=S.hero,fs=B.foes.filter(f=>!f.cap),tot=fs.reduce((s,f
 /* ----- 지역 이름과 권장 레벨 ----- */
 const zLv=k=>{const M=MAPS[k];return M&&M.enc?`권장 Lv${M.enc.lv[0]}~${M.enc.lv[1]}`:''};
 // 높은 레벨 지역에 처음 들어설 때 한 번 묻는다. 「들어간다」를 고르면 그 지역은 다시 묻지 않는다
-async function zoneAsk(z){const M=MAPS[z];mode='talk';ui();log(`이 앞은 ${M.n} (${zLv(z)}).\n지금 나루는 Lv${S.hero.lv}이라 짐승들이 훨씬 세다. 들어갈까?`);const i=await choose(['돌아간다','들어간다']);if(i==1){S.zw[z]=1;save()}mode='map';idle()}
+async function zoneAsk(z){const M=MAPS[z];mode='talk';ui();log(`${M.n}: 권장 레벨 ${M.enc.lv[0]}~${M.enc.lv[1]}, 지금 레벨 ${S.hero.lv}\n짐승이 훨씬 세서 위험하다.`);const i=await choose(['취소','들어가기']);if(i==1){S.zw[z]=1;save()}mode='map';idle()}
 const zHigh=z=>!!(z&&MAPS[z]&&MAPS[z].enc&&!S.zw[z]&&MAPS[z].enc.lv[0]>S.hero.lv+3);
 {const s0=stepTo;stepTo=function(x,y,tm){const M=MAPS[S.map];if(M.land&&!B){const z=zkey(x,y);if(z&&z!=S.map&&zkey(S.x,S.y)!=z&&zHigh(z)&&!(calm36()&&!AUTO.on&&!AQ.on)&&!zlock(x,y)&&okT(M,x,y)){path=[];held=null;JD=null;dest=null;if(AUTO.on)autoSet(0,'레벨이 높은 지역 앞이라 자동 이동을 멈췄다.');zoneAsk(z);return}}return s0(x,y,tm)}}
 // 자동 이동: 레벨이 높은 이웃 지역 가까이(3칸)로는 가지 않는다
@@ -3083,7 +3084,7 @@ function titleSet(k){if(S.fl.ttl==k)delete S.fl.ttl;else S.fl.ttl=k;const h=S.he
 /* ----- 고르는 화면을 가운데 창으로 -----
  사람에게 말을 걸었을 때와 메뉴에서 여는 화면의 선택지(둘 이상)를 아래 대화창 대신 화면 가운데 창으로 보여 준다.
  여관, 돌탑, 투기장, 사냥 의뢰, 길잡이, 조련사, 설정, 자동 사냥 설정이 모두 여기에 해당한다. 싸움 중의 명령과 "다음 ▸" 한 줄은 예전 그대로다 */
-const BACKRE=/^(뒤로|닫기|나가기|나간다|다음에|아니오|물러난다|그만둔다)$/;
+const BACKRE=/^(취소|뒤로|닫기|나가기|나간다|다음에|아니오|물러난다|그만둔다)$/;
 {const c0=choose;choose=function(opts,top){if(B||opts.length<2||(mode!='talk'&&mode!='menu')||!$('win').hidden||opts.some(o=>o&&o.ic))return c0(opts,top);
  return new Promise(res=>{if(skipT){skipT=false;if(skipL)log(skipL);skipL=''}const txt=dlgT||'',m=/^([가-힣 ]{1,10}): ([^]*)$/.exec(txt),lab=o=>typeof o=='string'?o:o.t,bi=opts.findIndex(o=>BACKRE.test(lab(o))),done=i=>{pending=null;winShut();dlgT='';$('dlg').hidden=true;ui();res(i)};
   dlgOff();const short=!m&&txt&&txt.length<=14&&!txt.includes('\n'),w=winOpen(m?m[1]:short?txt:'선택',0,()=>done(bi>=0?bi:opts.length-1)),body=mkEl('p',m?m[2]:short?'':txt);body.style.cssText='white-space:pre-line;word-break:keep-all;margin:2px 0 10px;line-height:1.45;max-height:calc(var(--H)*.34);overflow:auto;font-size:15px';if(body.textContent)w.append(body);
@@ -3157,10 +3158,10 @@ const RSIDE=[[-.33,.25],[-.51,.16],[-.85,.36],[-.46,.6]];
 function rideSwing(c,x,y,k,i){const q=CUST['h_'+PAL.k];if(!q)return false;const R=frameOf(q,'nw','ride',0),T=frameOf(q,'nw','attack',i),r=R[0],a=T[0];if(R[3]!='ride'||T[3]!='attack'||R[1]||T[1]||!r||!a||r[8]==null||a[8]==null)return false;
  const u=refH('h_'+PAL.k)/q.H*q.o.s*k,U=a[5]-a[9],bx0=r[8]-r[4],by0=r[9]-r[5],ov=U*.08,z=.97;c.save();c.translate(x+q.o.dx*k*.5,y+q.o.dy*k*.5);c.scale(u,u);c.imageSmoothingEnabled=false;
  // 허리 아래: 앉은 다리
- const cut=Math.max(0,Math.min(r[3]-1,Math.round(r[9]-U*.03)));c.drawImage(q.cv,r[0],r[1]+cut,r[2],r[3]-cut,-r[4],-r[5]+cut,r[2],r[3]-cut);
+ const cut=Math.max(0,Math.min(r[3]-1,Math.round(r[9]-U*.03)));const rc=r.cv||q.cv,rx=r.cv?0:r[0],ry=r.cv?0:r[1],ac=a.cv||q.cv,ax=a.cv?0:a[0],ay=a.cv?0:a[1];c.drawImage(rc,rx,ry+cut,r[2],r[3]-cut,-r[4],-r[5]+cut,r[2],r[3]-cut);
  // 허리 위: 휘두르는 몸. 허리 점을 맞추고, 내려온 팔과 무기는 따로 덧그린다
- c.translate(bx0,by0);c.scale(z,z);const top=Math.min(a[3],Math.round(a[9]+ov));c.drawImage(q.cv,a[0],a[1],a[2],top,-a[8],-a[9],a[2],top);
- const s=RSIDE[i],w=Math.round(a[8]+s[0]*U),h=Math.min(a[3],Math.round(a[9]+s[1]*U))-top;if(w>0&&h>0)c.drawImage(q.cv,a[0],a[1]+top,w,h,-a[8],-a[9]+top,w,h);c.restore();return true}
+ c.translate(bx0,by0);c.scale(z,z);const top=Math.min(a[3],Math.round(a[9]+ov));c.drawImage(ac,ax,ay,a[2],top,-a[8],-a[9],a[2],top);
+ const s=RSIDE[i],w=Math.round(a[8]+s[0]*U),h=Math.min(a[3],Math.round(a[9]+s[1]*U))-top;if(w>0&&h>0)c.drawImage(ac,ax,ay+top,w,h,-a[8],-a[9]+top,w,h);c.restore();return true}
 {const p0=person;person=function(c,x,y,dir,t,p,walk,s=1,sit,...r){if(window.RSW!=null&&!window.RNO&&sit&&p===PAL&&rideSwing(c,x,y,s*.8,window.RSW))return;return p0(c,x,y,dir,t,p,walk,s,sit,...r)}}
 // 동작 그림에서 등이 대기 그림보다 얼마나 움직였는지: 윗부분(위 60%)의 무게중심으로 잰다. 칸마다 한 번만 잰다
 const RBK=new Map;
@@ -5005,6 +5006,50 @@ async function rbDo(g){const h=S.hero,b=rbGet(),R=S.fl.rb||(S.fl.rb={n:0,b:[0,0,
  mode='talk';ui();const d=mkEl('div'),i=document.createElement('img'),t=mkEl('p');d.style.cssText='position:absolute;inset:0;z-index:59;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,#fff 0,#d9ccff 30%,#5a49c8 70%,#150c38 100%);opacity:0;transition:opacity .9s';i.src=heroImg(R.ps.hc);i.alt='';i.style.cssText='position:absolute;left:50%;bottom:16%;height:62%;transform:translateX(-50%);transform-origin:50% 100%;transition:transform 2.6s cubic-bezier(.5,0,.3,1),filter 1.6s';i.onerror=()=>i.remove();t.style.cssText="position:absolute;left:0;right:0;bottom:5%;margin:0;text-align:center;font:400 clamp(17px,5.4vh,26px)/1.3 Jua,sans-serif;color:#fff;text-shadow:0 0 8px #2a1670,0 2px 0 #2a1670";d.append(i,t);stage.append(d);
  const say=(x,ms)=>{t.textContent=hnm(x);return new Promise(r=>setTimeout(r,reduce?Math.min(ms,900):ms))};void d.offsetWidth;d.style.opacity=1;snd('heal');await say('별빛이 온몸을 감싼다…',1700);i.style.filter='brightness(3) saturate(.2)';i.style.transform='translateX(-50%) scale(.34)';snd('level');await say('걸어온 길이 하나씩 빛이 되어 스며든다…',2700);snd('level');await say(`나루가 ${['','첫','두','세','네','다섯','여섯','일곱','여덟','아홉','열'][R.n]||R.n} 번째로 다시 태어났다!`,1900);
  const w=wpt(WD.start);hgMove('village',w[0],w[1]);d.style.opacity=0;setTimeout(()=>d.remove(),950);mode='map';hud();idle();const L=[`다시 태어났다! 물려받은 힘: 체력 +${b[0]}, 공격력 +${b[1]}, 방어력 +${b[2]}, 순발력 +${b[3]}`,`선물 「${RB38.gifts[g][0]}」: ${RB38.gifts[g][1]}`,`레벨 ${R.mx}까지는 경험치를 ${RB38.xpMul}배로 받는다. 힘을 내자!`];for(const a of achNew())L.push(`업적 「${a[1]}」 달성! 칭호를 얻었다.`);await sleep(500);mode='talk';ui();await talk(L);mode='map';ui();idle();save()}
+
+/* ---------- v3.8 장비 외형 ----------
+   장착한 무기를 손에 쥐여 주고 방어구의 빛깔과 무늬를 옷에 입힌다. 다섯 주인공의 모든 동작(서기, 걷기, 공격, 탑승)에 된다.
+   - 무기와 옷이 놓일 자리는 미리 찾아 두었다: data/wear.js (칸마다 손 자리와 무기 각도, 옷의 네모), ext/baked/wear_<주인공>.png (R 옷, G 원래 돌칼, B 손). tools/wear/wear_mask.py 가 만든다
+   - 새 그림은 장비 아이콘(ui 의 wep_*, arm_*)에서 가져온다. 아이콘이 바뀌면 모습도 바뀐다
+   - 칸은 처음 그릴 때 하나씩 만들어 둔다. 모습 하나는 CUST0['h_w38_<번호>'] 이고, 나루는 PAL.k 가 그것을 가리킨다
+   - 「장비 외형」을 끄면 원래 모습이다. 저장: S.fl.nw 1이면 끔 */
+const WR38=window.WEAR38||null,WRL=new Map,WRM={},WRI=new Map,WSP=new Set(['spear','galespear','godspear','sunspear','auroraspear','byeorak_a','byeorak_b','byeorak_c','byeorak_d','harpoon','icicle','g65','g110']);let WRN=0;
+const wrOK=k=>{const q=CUST0['h_'+k],b=EXT.bk&&EXT.bk['characters/'+k];return!!(WR38&&WR38[k]&&q&&q.ext&&b&&b.h==WR38[k].h&&LZ&&LZ['h_'+k]&&!LZ['h_'+k].raw&&q.fr.length==WR38[k].c.length)};
+// 가림판 읽기
+function wrMask(k){return WRM[k]||(WRM[k]=(async()=>{const r=await fetch(`${EXTD}baked/wear_${k}.png?h=${WR38[k].h}`);if(!r.ok)throw new Error('wear');const b=await lzImg(await r.blob()),c=mkC(b.width,b.height),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);return c})().catch(()=>{WRM[k]=null;return null}))}
+// 방어구 아이콘에서 천 무늬: 투명한 자리는 그 방어구의 평균 빛깔로 메운다
+function wrCloth(arm){const id='arm_'+arm,u=UISK[id];if(!u||arm=='none')return null;const im=WRI.get(id);if(im!==undefined)return im;WRI.set(id,null);const i=new Image();i.onload=()=>{try{const n=96,c=mkC(n,n),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,n,n);const I=x.getImageData(0,0,n,n),d=I.data;let r=0,g0=0,b=0,q=0,x0=n,x1=0,y0=n,y1=0;for(let k=0;k<n*n;k++)if(d[k*4+3]>200){r+=d[k*4];g0+=d[k*4+1];b+=d[k*4+2];q++;const X=k%n,Y=k/n|0;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}if(!q)return;const m=[r/q,g0/q,b/q];for(let k=0;k<n*n;k++)if(d[k*4+3]<=200){d[k*4]=m[0]*.8;d[k*4+1]=m[1]*.8;d[k*4+2]=m[2]*.8;d[k*4+3]=255}x.putImageData(I,0,0);const o=mkC(x1-x0+1,y1-y0+1);o.getContext('2d').drawImage(c,-x0,-y0);WRI.set(id,{c:o,m});for(const L of WRL.values())if(L.arm==arm)wrReset(L)}catch(e){}};i.src=u.src;return null}
+function wrIcon(wep){const id='wep_'+wep,u=UISK[id];if(!u)return null;const im=WRI.get(id);if(im!==undefined)return im;WRI.set(id,null);const i=new Image();i.onload=()=>{WRI.set(id,i);for(const L of WRL.values())if(L.wep==wep)wrReset(L)};i.src=u.src;return null}
+const wrReset=L=>{L.cv=[];L.q&&(L.q.gc=new Map)};
+// 칸 하나를 입힌다. P: 무기가 칸 밖으로 나가므로 둘레에 두는 여백
+const WRP=64;
+function wrDraw(L,i){const q=L.base,f=q.fr[i],[w,h]=[f[2],f[3]],o=mkC(w+WRP*2,h+WRP*2),x=o.getContext('2d'),C=WR38[L.k].c[i],M=L.mask,cl=wrCloth(L.arm),wi=wrIcon(L.wep);x.imageSmoothingQuality='high';const body=mkC(w,h),b=body.getContext('2d',{willReadFrequently:true});b.drawImage(q.cv,f[0],f[1],w,h,0,0,w,h);
+ if(!C||!M||!cl&&!wi){x.drawImage(body,WRP,WRP);return o}
+ const[hx,hy,an,x0,y0,x1,y1,act]=C,D=b.getImageData(0,0,w,h),d=D.data,m=M.getContext('2d',{willReadFrequently:true}).getImageData(f[0],f[1],w,h).data,hand=wi&&act<2?b.createImageData(w,h):null;
+ if(hand)for(let k=0;k<w*h;k++)if(m[k*4+2]>128)for(let t=0;t<4;t++)hand.data[k*4+t]=d[k*4+t];
+ if(cl){const W1=Math.max(2,x1-x0+5),H1=Math.max(2,y1-y0+5),t=mkC(W1,H1),tx=t.getContext('2d',{willReadFrequently:true});tx.imageSmoothingQuality='high';tx.drawImage(cl.c,0,0,W1,H1);const T=tx.getImageData(0,0,W1,H1).data,X0=x0-2,Y0=y0-2,V=[];for(let k=0;k<w*h;k+=3)if(m[k*4]>128)V.push(Math.max(d[k*4],d[k*4+1],d[k*4+2]));V.sort((a,b)=>a-b);const rf=Math.max(40,V[V.length*.7|0]||200);
+  for(let k=0;k<w*h;k++)if(m[k*4]>128){const X=k%w-X0,Y=(k/w|0)-Y0,s=Math.max(.2,Math.min(1.18,.45+.62*Math.max(d[k*4],d[k*4+1],d[k*4+2])/rf)),j=X>=0&&Y>=0&&X<W1&&Y<H1?(Y*W1+X)*4:-1;for(let t=0;t<3;t++)d[k*4+t]=Math.min(255,(j<0?cl.m[t]:T[j+t])*s)}}
+ if(wi&&act<2)for(let k=0;k<w*h;k++)if(m[k*4+1]>128)d[k*4+3]=0;
+ b.putImageData(D,0,0);const sp=WSP.has(L.wep),z=(sp?104:78)*(L.k=='hero5'?1.12:1)*(q.H/180),dir=q.map[i],bk=dir=='n'||dir=='nw'||dir=='ne',gx=sp?.42:.27,gy=sp?.58:.73,wd=(px,py,a)=>{x.save();x.translate(WRP+px,WRP+py);x.rotate((a+45)*Math.PI/180);x.drawImage(wi,-gx*z,-gy*z,z,z);x.restore()};
+ if(!wi)x.drawImage(body,WRP,WRP);
+ else if(act==2){const l=dir=='sw'||dir=='s'||dir=='w'||dir=='nw',px=(x0+x1)/2+(l?-14:14),py=(y0+y1)/2+14,a=l?-62:-118;if(!bk)wd(px,py,a);x.drawImage(body,WRP,WRP);if(bk)wd(px,py,a)}
+ else{x.drawImage(body,WRP,WRP);wd(hx,hy,sp&&!act?hx<f[4]?-100:-80:an);const hc=mkC(w,h);hc.getContext('2d').putImageData(hand,0,0);x.drawImage(hc,WRP,WRP)}
+ return o}
+// 모습 하나를 마련한다. 돌려주는 값: 인물 키 (예: w38_3). 아직 준비가 안 됐으면 원래 키
+function wearLook(k,wep,arm){if(!HR38||!wrOK(k)||!UISK['wep_'+wep]&&!UISK['arm_'+arm])return k;const id=k+'|'+wep+'|'+arm;let L=WRL.get(id);if(L&&L.base!==CUST0['h_'+k]){WRL.delete(id);L=null}
+ if(!L){const base=CUST0['h_'+k],n='w38_'+WRN++;L={k,wep,arm,key:n,base,mask:null,cv:[],q:null};WRL.set(id,L);L.q={...base,gc:new Map,def:1,ext:1,fr:base.fr.map((f,i)=>{if(!f)return f;const g0=[0,0,f[2]+WRP*2,f[3]+WRP*2,f[4]+WRP,f[5]+WRP,...f.slice(6)];if(g0[8]!=null){g0[8]+=WRP;g0[9]+=WRP}Object.defineProperty(g0,'cv',{get(){return L.cv[i]||(L.cv[i]=wrDraw(L,i))}});return g0})};
+  CUST0['h_'+n]=L.q;REFH['h_'+n]=refH('h_hero');for(const a in AT)if(a.startsWith('h_hero_'))AT['h_'+n+a.slice(6)]=AT[a];wrMask(k).then(m=>{L.mask=m;wrReset(L);wrWarm(L)});
+  if(WRL.size>5){const old=[...WRL.entries()].find(([,o])=>o!==L&&PAL.k!=o.key&&!(window.wrUsed&&wrUsed(o.key)));if(old){WRL.delete(old[0]);delete CUST0['h_'+old[1].key]}}}
+ L.t=now();return L.mask?L.key:k}
+// 쉬는 틈에 걷는 칸을 미리 만들어 첫걸음이 끊기지 않게 한다
+function wrWarm(L){const ix=L.q.fr.map((f,i)=>f?i:-1).filter(i=>i>=0);const go=()=>{if(L.dead||![...WRL.values()].includes(L))return;const i=ix.shift();if(i==null)return;if(!L.cv[i])try{L.cv[i]=wrDraw(L,i)}catch(e){}setTimeout(go,mv?90:35)};setTimeout(go,200)}
+const wearOn=()=>!(S&&S.fl&&S.fl.nw);
+// 나루: 장비나 주인공이 바뀌면 모습을 바꾼다
+function wearMe(){if(!S||!S.hero||!HR38)return;const k=heroNow(),b=k=='hero'||CUST0['h_'+k]?k:'hero',n=wearOn()?wearLook(b,S.hero.wep,S.hero.arm):b;if(PAL.k!=n){PAL.k=n;actKey=''}}
+if(WR38){setInterval(()=>{try{wearMe()}catch(e){}},400);const h0=hud;hud=function(){try{wearMe()}catch(e){}return h0()};
+ // 캐릭터 창의 큰 그림: 외형을 켰으면 입은 모습
+ window.wearPic=k=>{const c=mkEl('canvas'),x=c.getContext('2d'),dpr=Math.min(3,window.devicePixelRatio||1);c.width=Math.round(190*dpr);c.height=Math.round(200*dpr);const draw=()=>{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);const q=CUST0['h_'+PAL.k]||CUST0['h_'+k]||CUST0.h_hero;if(!q)return person(x,c.width/2,c.height*.92,0,0,PAL,false,c.height/62);const[f]=frameOf(q,'sw','idle',0),s=c.height*.93/q.H,ax=f[4],ay=f[5];x.imageSmoothingQuality='high';x.drawImage(f.cv||q.cv,f.cv?0:f[0],f.cv?0:f[1],f.cv?f.cv.width:f[2],f.cv?f.cv.height:f[3],c.width*.5-ax*s,c.height*.965-ay*s,f[2]*s,f[3]*s)};draw();let n=0;const t=setInterval(()=>{if(!c.isConnected&&n>2||n++>12)return clearInterval(t);draw()},260);return c};
+ window.wearRow=draw=>{const r=mkEl('div',null,'pt38'),b=btn(wearOn()?'켜짐':'꺼짐',()=>{snd('tap');if(S.fl.nw)delete S.fl.nw;else S.fl.nw=1;save();wearMe();draw()});r.style.background='rgba(0,0,0,.2)';r.style.borderColor='rgba(201,162,94,.4)';r.append(mkEl('span','장비 모습을 캐릭터에 보이기'),b);return r}}
 
 /* ---------- v3.8 음악 한 번에 넣기 ----------
    고른 음악이 하나도 없으면 켰을 때 한 번 음악 창을 띄운다. 가지고 있는 파일 여러 개를 한꺼번에 고르면 이름을 보고 큰 마을, 작은 마을, 마을 밖, 싸움에 넣고, 이름으로 알 수 없는 것은 남은 자리에 넣는다.
