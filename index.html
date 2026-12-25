@@ -1632,6 +1632,7 @@ async function extFetch(){
  try{const r=await fetch(EXTD+EXTF,extOpt());if(!r.ok)return null;const t=(await r.text()).replace(/^\uFEFF/,'').trim();if(t[0]!='{')return null; // 없는 주소에 HTML 을 돌려주는 서버
   try{man=JSON.parse(t)}catch(e){console.warn('ext: resource-pack.json 을 읽지 못했다. JSON 문법을 확인하자. ('+e.message+')');return null}}catch(e){return null}
  if(!man||typeof man!='object'||man.format!='stonewind-pack'){console.warn('ext: resource-pack.json 의 format 이 "stonewind-pack" 이 아니어서 외부 그래픽을 쓰지 않는다.');return null}
+ try{const r2=await fetch(EXTD+'resource-pack.user.json',extOpt());if(r2.ok){const t2=(await r2.text()).replace(/^\uFEFF/,'').trim();if(t2[0]=='{'){const m2=JSON.parse(t2),have=new Set((Array.isArray(man.resources)?man.resources:[]).map(r=>r&&r.id));if(m2&&Array.isArray(m2.resources))man.resources=[...(Array.isArray(man.resources)?man.resources:[]),...m2.resources.filter(r=>r&&!have.has(r.id))]}}}catch(e){}
  const want=new Set(),add=f=>{if(!extPath(f))return;if(f.includes('{dir}'))for(const d of DIR8)want.add(f.replace('{dir}',d));else want.add(f)};
  for(const r of(Array.isArray(man.resources)?man.resources:[]).slice(0,EXTMAX)){if(!r||typeof r!='object')continue;for(const s of Array.isArray(r.sheets)?r.sheets:[])if(s)add(s.file);if(r.ride&&r.ride.front)add(r.ride.front.file)}
  if(man.ui&&Array.isArray(man.ui.items))for(const it of man.ui.items)if(it&&typeof it=='object')for(const k of['file',...UIST])add(it[k]);
