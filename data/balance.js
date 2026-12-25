@@ -31,7 +31,7 @@ species:{
  goldboar:{stats:[27,12,8,8],growth:[1,1.06,1,1.02],capture:.35,reward:[17,12]},
  greenboar:{stats:[29,12,9,7],growth:[1.06,1,1.06,.96],capture:.35,reward:[17,12]},
  horned_boar:{stats:[29,13,8,7],growth:[1.02,1.08,1.02,.96],capture:.33,reward:[19,14]},
- // ----- 불날개 (등급 4, 가장 빠름), 복실모스 (등급 5, 묵직함) -----
+ // ----- 레드와이번 (등급 4, 가장 빠름), 빅모스 (등급 5, 묵직함) -----
  wyvern:{stats:[30,13,7,14],growth:[.98,1.06,.96,1.12],capture:.24,reward:[23,17]},
  mammoth:{stats:[40,15,11,5],growth:[1.1,1.06,1.06,.98],capture:.18,reward:[27,20]},
  // ----- 솔룡 5종 (등급 3): 같은 성장률이던 다섯을 성격별로 -----
@@ -40,7 +40,7 @@ species:{
  gold_frill:{stats:[28,11,6,13],growth:[.96,1.04,.95,1.14],capture:.34,reward:[19,14]},
  ruby_frill:{stats:[32,15,7,8],growth:[.98,1.12,.96,1.03],capture:.27,reward:[21,15]},
  fern_frill:{stats:[36,10,11,6],growth:[1.08,.96,1.1,.95],capture:.34,reward:[18,13]},
- // ----- 벼랑룡 4종 (등급 5): 은라노가 혼자 너무 세던 것을 맞춤 -----
+ // ----- 벼랑룡 4종 (등급 5): 실버가로스가 혼자 너무 세던 것을 맞춤 -----
  ruby_cragdragon:{stats:[40,16,10,6],growth:[1.06,1.1,1.04,1],capture:.18,reward:[28,21]},
  jade_cragdragon:{stats:[44,12,13,5],growth:[1.1,1,1.1,1],capture:.2,reward:[27,20]},
  silver_cragdragon:{stats:[44,13,14,5],growth:[1.08,1.02,1.1,1],capture:.14,reward:[30,23]},

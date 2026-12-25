@@ -69,7 +69,7 @@ window.V36 = {
   {k: 'berg', n: '빙하의 주인', wep: 'glacieraxe', arm: 'glacierplate', acc: 'glacierring', two: {d: 12}, three: {d: 22, a: 18, h: 90}}, {k: 'light', n: '오로라의 벗', wep: 'auroraspear', arm: 'auroramail', acc: 'aurorafeather', two: {a: 14, s: 5}, three: {a: 28, s: 12, d: 14, h: 100}});
  Object.assign(B.ach, {n4: {sh: 4000, mat: [['aurorashard', 5], ['core', 1]]}, fb2: {sh: 3000, egg: [2]}, c2a: {sh: 2000, item: [['elixir', 3]], mat: [['iceshard', 5]]}, dx2: {sh: 2500, egg: [2]}});
  Object.assign(B.title, {n4: {h: 25, a: 3, d: 3}, fb2: {a: 3, s: 2}, c2a: {h: 15}, dx2: {s: 3, h: 10}});
- B.stages.push({k: 'snow', n: '눈보라 속의 그림자', d: '눈보라를 틈타 모락 마을로 내려온 짐승 떼를 막아 내자', lv: 24, rec: 'Lv23~27', hp: 4.2, boss: '눈보라의 눈어흥',
+ B.stages.push({k: 'snow', n: '눈보라 속의 그림자', d: '눈보라를 틈타 모락 마을로 내려온 짐승 떼를 막아 내자', lv: 24, rec: 'Lv23~27', hp: 4.2, boss: '눈보라의 블리자드팽',
   waves: [['snowcrest', 'frostleaf'], ['frosthorn', 'snowbird'], ['snowtiger']], rw: {sh: 1600, pet: [['snowtiger', 24]]}, again: {sh: 320}});
  Object.assign(B.bossPet, {steam: ['steamback', 20], ice: ['frosthorn', 28]});
  // 펫 소개(도감)와 애칭

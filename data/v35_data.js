@@ -28,15 +28,15 @@ window.V35 = {
  // 이벤트 도전: 무리를 차례로 물리치고 마지막 우두머리까지 이기면 깬 것이다. 처음 깨면 rw (펫), 다시 깨면 again.
  // lv 는 짐승 레벨(우두머리는 +2), hp 는 우두머리의 체력 배수. 전투 사이에 체력은 돌아오지 않고, 져도 잃는 것은 없다
  stages: [
-  {k: 'crest', n: '볏이 무리의 장난', d: '마을 곳간을 어지럽히는 볏이 무리를 쫓아내자', lv: 6, rec: 'Lv5~8', hp: 3.4, boss: '우두머리 은타조',
+  {k: 'crest', n: '볏이 무리의 장난', d: '마을 곳간을 어지럽히는 볏이 무리를 쫓아내자', lv: 6, rec: 'Lv5~8', hp: 3.4, boss: '우두머리 실버러너',
    waves: [['leafcrest', 'wavecrest'], ['flamecrest', 'suncrest'], ['ashcrest']], rw: {sh: 300, pet: [['ashcrest', 6]]}, again: {sh: 80}},
   {k: 'bro', n: '뚱띠 오형제의 도전장', d: '다섯 형제가 힘을 겨뤄 보자며 찾아왔다', lv: 9, rec: 'Lv10~12', hp: 3.2, boss: '맏형 뚱띠', pic: 'banner_brothers',
    waves: [['mallang', 'tosil'], ['ppangppang', 'tongtong'], ['ttungtti']], rw: {sh: 500, pet: [['ttungtti', 10]]}, again: {sh: 110}},
-  {k: 'lion', n: '사자 떼의 습격', d: '초원에 나타난 사자 떼를 막아 내자', lv: 13, rec: 'Lv12~15', hp: 3.8, boss: '갈기왕 불레오',
+  {k: 'lion', n: '사자 떼의 습격', d: '초원에 나타난 사자 떼를 막아 내자', lv: 13, rec: 'Lv12~15', hp: 3.8, boss: '갈기왕 레드레오',
    waves: [['lion_tawny', 'lion_tawny'], ['lion_green', 'lion_tawny'], ['lion_red']], rw: {sh: 700, pet: [['lion_red', 13]]}, again: {sh: 150}},
-  {k: 'dino', n: '가시룡의 골짜기', d: '골짜기를 차지한 가시룡 무리를 몰아내자', lv: 20, rec: 'Lv19~22', hp: 4.1, boss: '골짜기의 주인 금라키오',
+  {k: 'dino', n: '가시룡의 골짜기', d: '골짜기를 차지한 가시룡 무리를 몰아내자', lv: 20, rec: 'Lv19~22', hp: 4.1, boss: '골짜기의 주인 옐로라키오',
    waves: [['dino_brown', 'dino_red'], ['dino_yellow', 'dino_brown', 'dino_red'], ['dino_yellow']], rw: {sh: 1200, pet: [['dino_yellow', 20]]}, again: {sh: 250}},
-  {k: 'horn', n: '뿔 짐승 대행진', d: '고원을 내달리는 뿔 짐승 떼를 멈춰 세우자', lv: 28, rec: 'Lv27~30', hp: 4.5, boss: '선두의 풀우르스',
+  {k: 'horn', n: '뿔 짐승 대행진', d: '고원을 내달리는 뿔 짐승 떼를 멈춰 세우자', lv: 28, rec: 'Lv27~30', hp: 4.5, boss: '선두의 리프혼',
    waves: [['emberhorn', 'tidehorn'], ['silverhorn', 'emberhorn', 'tidehorn'], ['jadehorn']], rw: {sh: 2000, pet: [['jadehorn', 28]]}, again: {sh: 400}},
   {k: 'king', n: '사자왕의 포효', d: '대륙의 사자들을 이끄는 황금 사자왕에게 도전하자', lv: 36, rec: 'Lv35~40', hp: 4.5, boss: '황금 사자왕',
    waves: [['lion_red', 'lion_green', 'lion_tawny'], ['lion_red', 'lion_red', 'lion_green'], ['lion_gold']], rw: {sh: 4000, pet: [['lion_red', 36, 1]]}, again: {sh: 800}}

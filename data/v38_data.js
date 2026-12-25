@@ -21,8 +21,8 @@ window.V38={
   {n:'고급 탑승서',d:'귀한 펫과 사신수',rank:3,pets:['lion_gold','silverhorn','silver_cragdragon','wyvern','cheongryong','baekho','jujak','hyeonmu'],gift:['lion_gold','silverhorn']}],
   more:[['grass','lion_tawny',3],['grass','dino_yellow',3],['south','lion_tawny',3],['south','dino_yellow',3],['jungle','lion_green',3],['jungle','dino_blue',3],['lake','brook',3],['coast','brook',4],['dry','sand',5],['volcano','flamecrest',4],['jungle','wavecrest',3],['aurora','lion_gold',2],['highland','silverhorn',3]]},
  /* 펫 기술. 모든 펫은 공격과 방어를 할 줄 알고, 나머지는 여기 있는 공통 기술을 배운다. n 이름, d 한 줄 설명, p 값, bk 기술서의 물건 이름표, auto 저절로 되는 기술, q 상점에서 열리는 퀘스트 {t 글, f 세는 것, n 수}
-    k: m 위력, x 때리는 횟수, all 적 모두, miss 빗나갈 확률, h 회복, fx 상태 이상, up 다음 공격이 몇 배, p 저절로 될 확률. max 한 마리가 배우는 수, gift 예전부터 키우던 펫이 있으면 주는 기술서 */
- skills:{max:4,gift:['double','sweep','deadly','guard'],list:{
+    k: m 위력, x 때리는 횟수, all 적 모두, miss 빗나갈 확률, h 회복, fx 상태 이상, up 다음 공격이 몇 배, p 저절로 될 확률. max 한 마리가 더 배우는 수(공격, 방어를 빼고), gift 예전부터 키우던 펫이 있으면 주는 기술서 */
+ skills:{max:2,gift:['double','sweep','deadly','guard'],list:{
   double:{n:'더블공격',d:'같은 상대를 두 번 때린다',p:600,bk:'bk_drain',k:{m:.8,x:2}},
   sweep:{n:'휩쓸기',d:'적 모두를 한꺼번에 때린다',p:1500,bk:'bk_storm',k:{m:.8,all:1}},
   deadly:{n:'일격필살',d:'아주 세게 때린다. 가끔 빗나간다',p:1500,bk:'bk_mega',k:{m:2.6,miss:.22}},
