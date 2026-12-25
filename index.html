@@ -2373,7 +2373,7 @@ function dexWin(){return new Promise(res=>{let sel=null,fe='',fr=0,fs=-1,fn='';c
   const top=mkEl('div',null,'v34row');top.append(mkEl('b',`길들임 ${cn}/${ids.length} (${Math.round(cn/ids.length*100)}%) · 만남 ${sn}`));
   const mkSel=(opts,v,f)=>{const s=mkEl('select');s.style.cssText='font:inherit;padding:2px 4px;max-width:92px';for(const[a,b]of opts){const o=mkEl('option',b);o.value=a;if(a==v)o.selected=true;s.append(o)}s.onchange=()=>f(s.value);return s};
   const inp=mkEl('input');inp.placeholder='이름';inp.value=fn;inp.style.cssText='font:inherit;width:70px;padding:2px 4px';inp.onchange=()=>{fn=inp.value.trim();draw()};
-  top.append(inp,mkSel([['','속성'],...ELK.map(k=>[k,ELN[k]])],fe,v=>{fe=v;draw()}),mkSel([[0,'희귀도'],...[1,2,3,4,5,6].map(r=>[r,RARN[r]])],fr,v=>{fr=+v;draw()}),mkSel([[-1,'상태'],[2,'길들임'],[1,'만남'],[0,'미발견']],fs,v=>{fs=+v;draw()}));
+  top.append(dexTog(draw),inp,mkSel([['','속성'],...ELK.map(k=>[k,ELN[k]])],fe,v=>{fe=v;draw()}),mkSel([[0,'희귀도'],...[1,2,3,4,5,6].map(r=>[r,RARN[r]])],fr,v=>{fr=+v;draw()}),mkSel([[-1,'상태'],[2,'길들임'],[1,'만남'],[0,'미발견']],fs,v=>{fs=+v;draw()}));
   const G=mkEl('div',null,'v34grid'),list=ids.filter(k=>{const s=dexSt(k);return(!fe||SP[k].el==fe)&&(!fr||rar(k)==fr)&&(fs<0||s==fs)&&(!fn||((s||DEXALL())&&SP[k].n.includes(fn)))});if(sel==null||!list.includes(sel))sel=list[0]||null;
   for(const k of list){const s0=dexSt(k),s=DEXALL()?2:s0,b=mkEl('button',null,'v34cell'+(k==sel?' on':'')+(s?'':' un'));b.append(petMini(k,s>0),mkEl('span',s?SP[k].n:'???'));const m=mkEl('i',s0==2?'●':s0==1?'○':'');m.style.color=RARC[rar(k)];b.append(m);b.setAttribute('aria-label',s?SP[k].n:'아직 만나지 못한 짐승');b.onclick=()=>{sel=k;draw()};G.append(b)}
   if(!list.length)G.append(mkEl('p','조건에 맞는 짐승이 없다.','note'));
@@ -2936,7 +2936,15 @@ function eggLines(box){const E=eggs(),p=mkEl('p',E.length?`품고 있는 알 ${E
  전에는 대화창의 선택지로 고르던 것을 화면 가운데 창으로 바꿨다. 사람에게 말을 걸면 창이 뜨고, 닫으면 대화가 이어진다.
  하는 일(값, 조건, 저장)은 예전 함수와 같다: shop34, sell34, forge34, boxWin, bank35 */
 // 도감: V35.dexAll 이 참이면 아직 만나지 못한 종도 그림과 정보를 모두 보여 준다 (길들임·만남 표시와 수집 수는 그대로)
-function DEXALL(){return!!V35.dexAll}
+// 게임 안에서 켜고 끈다: 메뉴의 「도감 모두 보기」와 도감 창 위쪽의 단추. 고른 값은 저장(S.fl.dxa)에 남고, 고른 적이 없으면 V35.dexAll 을 따른다
+function DEXALL(){return S.fl&&S.fl.dxa!=null?!!S.fl.dxa:!!V35.dexAll}
+const DXB=mkEl('button','');
+function dexSet(v){S.fl.dxa=v?1:0;save();dexLab()}
+function dexLab(){DXB.textContent='도감 모두 보기: '+(DEXALL()?'켬':'끔')}
+{const box=$('menu').firstElementChild,ref=$('m5');DXB.setAttribute('role','menuitem');DXB.onclick=()=>{snd('tap');dexSet(!DEXALL());toast(DEXALL()?'도감에서 모든 펫을 볼 수 있다.':'도감에서 만나지 못한 펫은 가려진다.',2200)};box.insertBefore(DXB,ref)}
+{const h1=hud;hud=function(){h1();try{dexLab()}catch(e){}}}
+// 도감 창 위쪽에 놓는 단추
+function dexTog(draw){const b=btn('모두 보기 '+(DEXALL()?'켬':'끔'),()=>{snd('tap');dexSet(!DEXALL());draw()});b.style.cssText='min-height:32px;padding:2px 8px;font-size:13px';return b}
 // 창을 띄우기 전에 아래 대화창을 치운다
 function dlgOff(){dlgT='';$('dlg').hidden=true}
 // 물건 그림: 도구, 무기, 갑옷, 장신구, 재료
