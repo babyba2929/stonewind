@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-26 02:28 KST'</script>
+<script>window.__BUILD='2026-12-26 02:31 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -3183,7 +3183,7 @@ function rideBat(c,m,x,y,sc,tm,fl,b,bk){const win=!!B.won,ht=tm-b.fl,q=CUST[m.id
 /* ---------- v3.5 장비 세트: 무기, 갑옷, 장신구를 짝 맞춰 걸치면 능력이 더 붙는다 ----------
    표는 V35.sets: {k 이름표, n 이름, wep, arm, acc(목록이면 그 가운데 아무거나), two 두 개, three 세 개일 때 능력치 {h 체력, a 공격, d 방어, s 순발력}}. 세 개를 맞추면 two 대신 three 가 붙는다.
    저장은 없다. 지금 걸친 장비로 그때그때 셈한다 */
-const SETS=(V35.sets||[]).filter(t=>GT.wep[t.wep]&&GT.arm[t.arm]),setAcc=t=>[].concat(t.acc||[]).filter(k=>GT.acc[k]),SETN={h:'체력',a:'공격',d:'방어',s:'순발력'};
+const SETS=(V35.sets||[]).filter(t=>GT.wep[t.wep]&&GT.arm[t.arm]),setAcc=t=>[].concat(t.acc||[]).filter(k=>GT.acc[k]),SETN={h:'체력',a:'공격력',d:'방어력',s:'순발력'};
 const setBonTxt=b=>Object.keys(SETN).filter(k=>b&&b[k]).map(k=>`${SETN[k]} +${b[k]}`).join(' · ');
 // 이 세트에서 걸친 것: [무기, 갑옷, 장신구]
 const setOn=(t,h=S.hero)=>[h.wep==t.wep,h.arm==t.arm,setAcc(t).includes(h.acc)];
@@ -4918,7 +4918,7 @@ function charWin(tab0){if(mode!='map'||mv||pending)return;mode='menu';path=[];de
     if(h.pts>0){const pm=mkEl('div',null,'pm'),dn=mkEl('button','−','rbtn'),up=mkEl('button','+','rbtn');if(UISK.icon_minus){dn.textContent='';dn.append(uiIco('icon_minus','',22))}if(UISK.icon_plus){up.textContent='';up.append(uiIco('icon_plus','',22))}dn.disabled=!PD[i];up.disabled=rest<=0;dn.setAttribute('aria-label',n+' 내리기');up.setAttribute('aria-label',n+' 올리기');dn.onclick=()=>{PD[i]--;snd('tap');draw()};up.onclick=()=>{PD[i]++;snd('tap');draw()};pm.append(dn,up);r.append(pm)}box.append(r)});
    const ck=mkEl('div',null,'ck38'),kv=(a,b)=>{const d=mkEl('div',a);d.append(mkEl('b',b));ck.append(d)};kv('스톤',S.sh.toLocaleString('en-US'));kv('부족 명성',fameName());kv('이긴 전투',(S.bw|0).toLocaleString('en-US')+'번');kv('물리친 짐승',killN().toLocaleString('en-US')+'마리');if(S.fl.rb)kv('환생',S.fl.rb.n+'번');box.append(ck);if(!h.pts)box.append(mkEl('p','레벨이 오르면 성장 점수를 받는다. 점수로 능력치를 올릴 수 있다.','note'))}
   else if(tab=='eq'){for(const[t,n]of[['wep','무기'],['arm','방어구'],['acc','장신구']]){const k=t=='acc'?h.acc:h[t],has=k&&GT[t][k]&&!(t=='arm'&&k=='none'),b=mkEl('button',null,'g38'),tx=mkEl('div',null,'t');b.type='button';tx.append(mkEl('small',n),mkEl('b',has?gName(t,k):'없음'),mkEl('span',has?gDesc(t,k):`장착한 ${n}${j(n,'이','가')} 없다`));if(has)tx.children[1].style.color=GRC[gGr(t,k)]||'#fff';b.append(has?gearIc(t,k):uiIco('item_'+(t=='wep'?'weapon':t=='arm'?'armor':'acc'),PIC[t],52),tx,mkEl('span','바꾸기','go'));if(!has)b.firstChild.style.opacity=.35;b.onclick=async()=>{snd('tap');winShut();await bagWin(t);draw()};box.append(b)}
-   const q=setNow(h);if(q){const p=mkEl('div',null,'setbox');p.append(mkEl('b',`세트 효과: ${q.t.n} ${q.n}개`),mkEl('div',setBonTxt(q.b)));box.append(p)}if(window.wearRow)box.append(wearRow(draw));box.append(mkEl('p','강화와 제작은 마을의 대장장이에게 맡긴다.','note'))}
+   const q=setNow(h);if(q){const p=mkEl('div',null,'setbox');p.append(mkEl('b',`세트 효과: ${q.t.n} ${q.n}개`),mkEl('div',setBonTxt(q.b)));box.append(p)}if(window.wearRow)box.append(wearRow(draw));box.append(mkEl('p','강화와 제작은 메뉴의 「제작」에서 한다.','note'))}
   else if(tab=='sk'){for(const k of HSK){const on=h.lv>=k.lv,r=mkEl('div',null,'sk38'+(on?'':' no')),m=mkEl('div');m.append(mkEl('b',k.n),mkEl('br'),mkEl('span',HSD(k)));r.append(m,mkEl('i',on?'배움':`Lv ${k.lv}`));box.append(r)}}
   else titleGrid(box,draw);
   C.append(L,R);w.append(C)};draw()}
@@ -4938,15 +4938,15 @@ bagWin=function(tab0){return new Promise(res=>{let tab=typeof tab0=='string'&&BT
   const G=mkEl('div',null,'sc ig38');for(const e of ls){const b=mkEl('button',null,'i38'+(e.k==sel?' on':'')+(e.c===0||gear&&h.lv<e.lv?' no':'')),t=mkEl('div');b.type='button';t.append(mkEl('b',e.n));
    if(gear){t.firstChild.style.color=GRC[e.gr]||'#fff';if(e.on)t.append(mkEl('br'),mkEl('u','장착 중'));else if(h.lv<e.lv)t.append(mkEl('small',`Lv ${e.lv}부터`));else{const[a,z]=cmp(tab,e.g),v=(z.atk-a.atk)*2+(z.def-a.def)*2+(z.mhp-a.mhp)/3+(z.spd-a.spd)*2;t.append(mkEl('small',v>0?'▲ 더 좋다':gDesc(tab,e.g),v>0?'up':'dm'))}}
    else if(e.c!=null)t.append(mkEl('small',`${e.c}개`));b.append(gear?gearIc(tab,e.g,42):uiIco(e.ic,e.svg,42),t);b.setAttribute('aria-label',e.n+(e.c!=null?` ${e.c}개`:'')+(e.on?' 장착 중':''));b.onclick=()=>{if(sel!=e.k)snd('tap');sel=e.k;drop=false;note='';draw()};G.append(b)}
-  if(!ls.length)G.append(mkEl('p',tab=='acc'?'가진 장신구가 없다. 퀘스트, 상점, 보물상자에서 얻는다.':tab=='arm'?'가진 방어구가 없다. 상점에서 살 수 있다.':'아직 아무것도 없다.','note'));L.append(tb,G);
+  if(!ls.length)G.append(mkEl('p',tab=='acc'?'가진 장신구가 없다. 퀘스트, 상점, 보물상자에서 얻는다.':tab=='arm'?'가진 방어구가 없다. 상점에서 살 수 있다.':'아직 아무것도 없다.','note'));if((tab=='wep'||tab=='arm')&&window.V38){const J=junk38();if(J.length>1){const b=btn(drop=='junk'?'정말 팔기':`약한 장비 ${J.length}개 팔기 (${J.reduce((a,x)=>a+junkP(x),0).toLocaleString('en-US')}스톤)`,()=>{if(drop!='junk'){drop='junk';snd('tap');return draw()}drop=false;note=junkSell();draw()});b.className='mr38';G.append(b)}const c=btn('제작하러 가기',()=>{snd('tap');shut();setTimeout(()=>sys(()=>craftWin('',tab)),60)});c.className='mr38';G.append(c)}L.append(tb,G);
   // 오른쪽: 고른 것의 설명과 단추
   const B1=mkEl('div',null,'sc'),ac=mkEl('div',null,'ac');if(cur){const hd=mkEl('div',null,'hd'),t=mkEl('div');t.append(mkEl('b',cur.n));if(gear){t.firstChild.style.color=GRC[cur.gr]||'#fff';t.append(mkEl('small',cur.on?'장착 중':h.lv<cur.lv?`Lv ${cur.lv}부터 장착`:gDesc(tab,cur.g)))}else if(cur.c!=null)t.append(mkEl('small',`가진 수 ${cur.c}개`));hd.append(gear?gearIc(tab,cur.g,62):uiIco(cur.ic,cur.svg,62),t);B1.append(hd);
    if(note)B1.append(mkEl('p',note,'say'));
    if(gear){if(cur.on||h.lv<cur.lv||tab=='acc')B1.append(mkEl('p',gDesc(tab,cur.g)));if(!cur.on&&h.lv>=cur.lv){const[a,z]=cmp(tab,cur.g),q=mkEl('div',null,'cm');for(const[n,k]of STN38){const d=z[k]-a[k];if(!d)continue;const i=mkEl('i',d?(d>0?'▲':'▼')+Math.abs(d):'');i.style.color=d>0?'#b6f28a':'#ffb09a';q.append(mkEl('span',n),mkEl('b',`${a[k]} → ${z[k]}`),i)}if(q.children.length)B1.append(q)}setLine(B1,tab,cur.g);
     if(cur.on&&(tab=='acc'||tab=='arm'&&S.eq.arm.includes('none')))ac.append(btn('해제',()=>{if(tab=='acc')h.acc=null;else h.arm='none';h.hp=Math.min(h.hp,st(h).mhp);snd('buy');hud();note=`${cur.n}${j(cur.n,'을','를')} 해제했다.`+(tab=='acc'&&ACC[cur.g].calm?' 이제 다시 짐승이 덤빈다.':'');save();draw()}));
     else ac.append(btn(cur.on?'장착 중':h.lv<cur.lv?`Lv ${cur.lv}부터`:'장착',()=>{if(!gearOn(tab,cur.g))return;snd('buy');note=`${cur.n}${j(cur.n,'을','를')} 장착했다.`+(tab=='acc'&&ACC[cur.g].calm?' 이제 짐승이 덤비지 않는다.':'');save();draw()},cur.on||h.lv<cur.lv))}
-   else{B1.append(mkEl('p',drop?`${cur.n} 하나를 버릴까? 버린 물건은 되찾을 수 없다.`:cur.d));
-    if(drop)ac.append(btn('아니오',()=>{drop=false;draw()}),btn('버린다',()=>{S.inv[cur.k]=Math.max(0,(S.inv[cur.k]||0)-1);drop=false;note=`${cur.n} 하나를 버렸다.`;snd('tap');save();draw()}));
+   else{B1.append(mkEl('p',drop===true?`${cur.n} 하나를 버릴까? 버린 물건은 되찾을 수 없다.`:cur.d));
+    if(drop===true)ac.append(btn('취소',()=>{drop=false;draw()}),btn('버린다',()=>{S.inv[cur.k]=Math.max(0,(S.inv[cur.k]||0)-1);drop=false;note=`${cur.n} 하나를 버렸다.`;snd('tap');save();draw()}));
     else if(cur.t=='item'&&ITEM[cur.k].fly){const u=btn('사용',async()=>{snd('tap');if(await horn36(cur.k))res();else draw()});u.setAttribute('aria-label',cur.n+' 사용');ac.append(u)}
     else if(cur.t=='item'){const u=btn('사용',()=>who(cur.k),!cur.c||cur.off);u.setAttribute('aria-label',cur.n+' 사용');ac.append(u,btn('버리기',()=>{drop=true;draw()},!cur.c))}
     else B1.append(mkEl('p','장비를 만들거나 강화할 때, 퀘스트를 할 때 쓴다.','note'))}}
@@ -5165,6 +5165,46 @@ settings=function(){return new Promise(res=>{const shut=f=>{winShut();save();res
  sw('배경음',SO.m,()=>{SO.m=!SO.m;setSnd();sndIcon()});sw('효과음',SO.s,()=>{SO.s=!SO.s;setSnd();sndIcon()});if($('mmus'))go('음악 바꾸기',musicWin);go('화면 크기',zoomWin);
  sw('전체 화면',!!document.fullscreenElement,async()=>{if(document.fullscreenElement){try{await document.exitFullscreen()}catch(e){}}else if(!await goFull())toast('여기서는 전체 화면을 쓸 수 없다.',2400)});sw('도감 모두 보기',DEXALL(),()=>dexSet(!DEXALL()));
  go('자동 전투 설정',autoMenu);go('도움말',helpMenu);go('진행 백업과 복구',codeWin);if(UI.dev)go('개발자',devMenu);go('처음부터 다시',async()=>{log('정말 처음부터 다시 시작할까? 지금까지의 기록이 사라진다.');if(await choose(['취소','처음부터 시작'])==1){S=fresh();hideTip();save();mode='map';$('log').textContent='';return boot()}},' red');w.append(G)};draw()})};
+
+/* ---------- v3.8 제작 ----------
+   어디서나 메뉴의 「제작」이나 가방에서 연다. 대장간에 말을 걸어도 같은 창이다. 탭: 무기, 방어구, 장신구, 강화.
+   - 지금 장착한 것보다 좋은 것 가운데 가까운 넷만 보인다. 나머지는 「모두 보기」. 고르면 능력치가 얼마나 오르는지와 재료만 크게 보인다
+   - 재료가 모자라면 「재료 모으러 가기」: 자동 퀘스트(AQ, 일감 craft)가 모자란 재료를 하나씩 모은다. 다 모이면 멈추고 알려 준다
+   - 레벨 제한은 없다. 희귀(g 3) 이상은 상점에서 팔지 않으므로 여기서 만들거나 짐승, 보스, 사냥 징표로 얻는다 (data/v38_data.js 의 「제작」)
+   저장: S.fl.crf [종류, 장비] 모으고 있는 것 */
+{const e=mkEl('style');e.textContent=`
+#win .cr38{display:grid;gap:6px}#win .crm{all:unset;box-sizing:border-box;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:0 9px;align-items:center;min-height:41px;padding:3px 10px 3px 6px;border-radius:9px;background:rgba(0,0,0,.26);border:1px solid rgba(201,162,94,.4)}
+#win .crm .uic{width:34px;height:34px}#win .crm b{display:block;font:400 15px/1.2 'Jua',sans-serif;color:#fff}#win .crm small{display:block;font-size:12.2px;line-height:1.25;color:#e0cda4;word-break:keep-all}#win .crm i{font-style:normal;font:400 16px 'Jua',sans-serif;color:#ffb59a}#win .crm.ok{border-color:#8fc46a}#win .crm.ok i{color:#b6f28a}
+#win .up38{display:flex;align-items:baseline;justify-content:center;gap:10px;padding:6px 8px;border-radius:9px;background:rgba(0,0,0,.26);font:400 15px 'Jua',sans-serif;color:#ffe3ae}#win .up38 b{font:400 22px/1.1 'Jua',sans-serif;color:#fff}#win .up38 i{font-style:normal;color:#b6f28a;font-size:17px}#win .up38 i.dn{color:#ffb09a}
+#win .mr38{grid-column:1/-1;min-height:42px;font-size:15px}`;document.head.append(e)}
+const MATW={core:'신수의 시련, 깊은 굴의 보스',giantheart:'거대 보스',hmark:'사냥터',moonshard:'밤에 나오는 짐승'};
+// 재료가 나오는 곳: 캐는 자리와 떨어뜨리는 짐승이 사는 곳 가운데 레벨이 낮은 두 곳
+function matWhere(m){if(MATW[m])return MATW[m];const Z=[...new Set([...W34.ob.filter(n=>n.ob=='node'&&n.m==m).map(n=>n.z),...Object.keys(MAPS).filter(z=>MAPS[z].enc&&!MAPS[z].hg&&!MAPS[z].base38&&MAPS[z].enc.t.some(e=>(DROP[e[0]]||[]).some(d=>d[0]==m)))])].filter(z=>MAPS[z]&&MAPS[z].enc).sort((a,b)=>MAPS[a].enc.lv[0]-MAPS[b].enc.lv[0]),op=Z.filter(aqOpen);return(op.length?op:Z).slice(0,2).map(z=>MAPS[z].n).join(', ')||'아직 모르는 곳'}
+const crOK=r=>S.sh>=(r.sh||0)&&Object.keys(r.need).every(k=>matN(k)>=r.need[k]),crPow=(t,k)=>t=='acc'?(a=>(a.a||0)*2+(a.d2||0)*2+(a.s||0)*2+(a.h||0)/3)(ACC[k]):GT[t][k].v;
+const gearVs=(t,k)=>{const h=S.hero,was=st(h),o=t=='acc'?h.acc:h[t];if(t=='acc')h.acc=k;else h[t]=k;const now=st(h);if(t=='acc')h.acc=o;else h[t]=o;return STN38.map(([n,q])=>[n,was[q],now[q]]).filter(x=>x[1]!=x[2])};
+// 장착한 것보다 약하고 세트에도 안 쓰는, 팔아도 되는 장비
+const junk38=()=>[...S.eq.wep.filter(k=>k!='club').map(k=>['wep',k]),...S.eq.arm.filter(k=>k!='none').map(k=>['arm',k])].filter(([t,k])=>GT[t][k]&&S.hero[t]!=k&&gGr(t,k)<=3&&(t=='wep'?wepV(k)<wepV(S.hero.wep):armV(k)<armV(S.hero.arm))),junkP=([t,k])=>Math.round((GT[t][k].p||300)*.4);
+function junkSell(){const L=junk38(),n=L.length,p=L.reduce((a,x)=>a+junkP(x),0);for(const[t,k]of L){S.eq[t]=S.eq[t].filter(x=>x!=k);delete S.enh[(t=='wep'?'w_':'a_')+k]}S.sh+=p;snd('buy');save();hud();return`장비 ${n}개를 팔아 ${p.toLocaleString('en-US')}스톤을 얻었다.`}
+const CRT=[['wep','무기'],['arm','방어구'],['acc','장신구'],['item','도구'],['enh','강화']];
+function craftWin(who,tab0){who=typeof who=='string'&&who!='wep'?who:'';eqSync();dlgOff();return new Promise(res=>{let tab=tab0||(CR38.t||'wep'),sel=null,all=!!CR38.all,note='';const shut=f=>{winShut();save();hud();res();if(typeof f=='function')setTimeout(f,60)},h=S.hero;
+ const RC=()=>(V34.craft||[]).filter(r=>r.out[0]==tab&&GT[tab]&&GT[tab][r.out[1]]),own=r=>r.out[0]!='item'&&gOwn(r.out[0],r.out[1]),cur0=()=>tab=='acc'?(h.acc?crPow('acc',h.acc):0):tab=='wep'?WEP[h.wep].v:ARM[h.arm].v;
+ const cost=(t,k,p)=>{const e=enhN(p+k),X=V37.enh||{};return e<5?{sh:120*(e+1)*gGr(t,k),ore:e+1,e,star:0}:{sh:(X.sh||240)*(e+1)*gGr(t,k),ore:e+1+(X.ore||0),e,star:(X.star||[])[e-5]||1}};
+ const draw=()=>{CR38.t=tab;CR38.all=all;const enh=tab=='enh',{gr,R}=shopFrame('제작',()=>shut(),CRT,tab,k=>{tab=k;sel=null;note='';draw()});let L=enh?[['wep',h.wep,'w_'],['arm',h.arm,'a_']].filter(x=>x[1]!='none'):RC().sort((a,b)=>tab=='item'?0:crPow(tab,a.out[1])-crPow(tab,b.out[1])),more=0;
+  if(!enh&&tab!='item'&&!all){const n=L.length,q=L.filter(r=>!own(r)&&crPow(tab,r.out[1])>cur0());L=(q.length?q:L.filter(r=>!own(r)).slice(-4)).slice(0,4);more=n-L.length}const key=e=>enh?e[0]:e.out[1];if(!L.some(e=>key(e)==sel))sel=L[0]&&key(L[0]);const cur=L.find(e=>key(e)==sel);
+  for(const e of L){const[t,k]=enh?e:e.out,has=!enh&&own(e),nm0=Object.keys(enh?{}:e.need),ok=!enh&&crOK(e),b=mkEl('button',null,'i38'+(key(e)==sel?' on':'')+(has?' no':'')),x=mkEl('div'),n=mkEl('b',enh?gName(t,k):GT[t][k].n);if(t!='item')n.style.color=GRC[gGr(t,k)]||'#fff';b.type='button';x.append(n);if(has)x.append(mkEl('br'),mkEl('u','가지고 있음'));else if(enh)x.append(mkEl('small',gDesc(t,k)));else x.append(mkEl('small',ok?'만들 수 있다':t=='item'||t=='acc'?`재료 ${nm0.filter(q=>matN(q)>=e.need[q]).length}/${nm0.length}`:`${t=='wep'?'공격력':'방어력'} ${GT[t][k].v} · 재료 ${nm0.filter(q=>matN(q)>=e.need[q]).length}/${nm0.length}`,ok?'up':''));b.append(icoOf(t,k,42),x);b.setAttribute('aria-label',n.textContent);b.onclick=()=>{sel=key(e);note='';snd('tap');draw()};gr.append(b)}
+  if(!L.length)gr.append(mkEl('p',enh?'강화할 장비가 없다.':'모두 만들었다.','note'));if(more>0||all&&!enh&&tab!='item'){const b=btn(all?'다음 장비만 보기':`모두 보기 (${more}개 더)`,()=>{all=!all;snd('tap');draw()});b.className='mr38';gr.append(b)}
+  const B1=mkEl('div',null,'sc'),ac=mkEl('div',null,'ac');R.append(B1,ac);if(note)B1.append(mkEl('p',note,'say'));if(!cur){ac.append(btn('닫기',()=>shut()));return}
+  const[t,k]=enh?cur:cur.out,hd=mkEl('div',null,'hd'),ht=mkEl('div'),hb=mkEl('b',enh?gName(t,k):GT[t][k].n);if(t!='item')hb.style.color=GRC[gGr(t,k)]||'#fff';ht.append(hb,mkEl('small',t=='item'?ITEM[k].d:t=='acc'?ACC[k].d:GRN[gGr(t,k)]||''));hd.append(icoOf(t,k,62),ht);B1.append(hd);
+  const row=(m,n,ic)=>{const have=m=='sh'?S.sh:matN(m),ok=have>=n,e=mkEl('div',null,'crm'+(ok?' ok':'')),x=mkEl('div');x.append(mkEl('b',m=='sh'?'스톤':MAT[m].n));if(!ok&&m!='sh')x.append(mkEl('small',matWhere(m)));e.append(m=='sh'?uiIco(UISK.stone?'stone':'mat_ore',PIC.mat||'',34):icoOf('mat',m,34),x,mkEl('i',`${have.toLocaleString('en-US')} / ${n.toLocaleString('en-US')}`));return e},up=(n,a,b)=>{const u=mkEl('div',null,'up38'),d=b-a;u.append(mkEl('span',n),mkEl('b',`${a} → ${b}`),mkEl('i',(d>0?'▲':'▼')+Math.abs(d),d>0?'':'dn'));B1.append(u)};
+  if(enh){const q=cost(...cur),mx=q.e>=ENHMAX,v=t=='wep'?wepV(k):armV(k);if(mx)B1.append(mkEl('p','끝까지 강화했다.'));else{up(t=='wep'?'무기 공격력':'방어구 방어력',v,v+enhUp(q.e+1)-enhUp(q.e));const G=mkEl('div',null,'cr38');G.append(row('ore',q.ore));if(q.star)G.append(row('starstone',q.star));B1.append(G)}
+   ac.append(btn(mx?'최대 강화':`강화 (${q.sh.toLocaleString('en-US')}스톤)`,()=>{const p=cur[2];S.sh-=q.sh;S.mat.ore=matN('ore')-q.ore;if(q.star)S.mat.starstone=matN('starstone')-q.star;S.enh[p+k]=q.e+1;snd('level');note=`${gName(t,k)}${j(gName(t,k),'이','가')} 되었다!`;hud();save();draw()},mx||S.sh<q.sh||matN('ore')<q.ore||matN('starstone')<q.star));if(!mx&&(matN('ore')<q.ore||matN('starstone')<q.star))ac.append(btn('재료 모으러 가기',()=>{CR38.need=matN('ore')<q.ore?{ore:q.ore}:{starstone:q.star};shut(()=>aqStart('craft'))}));return}
+  const has=own(cur);if(!has&&t!='item')for(const[n,a,b]of gearVs(t,k).slice(0,t=='acc'?4:2))up(n,a,b);if(has)B1.append(mkEl('p','가지고 있는 장비다. 가방에서 장착할 수 있다.'));else{const G=mkEl('div',null,'cr38');for(const m in cur.need)G.append(row(m,cur.need[m]));B1.append(G)}
+  const miss=Object.keys(cur.need).filter(m=>matN(m)<cur.need[m]);if(has)ac.append(btn('닫기',()=>shut()));else if(!miss.length)ac.append(btn(cur.sh?`만들기 (${cur.sh.toLocaleString('en-US')}스톤)`:'만들기',()=>{for(const m in cur.need)S.mat[m]=matN(m)-cur.need[m];S.sh-=cur.sh||0;gearGet(t,k);const x=GT[t][k].n,on=t!='item'&&gearAuto(t,k);if(S.fl.crf&&S.fl.crf[1]==k)delete S.fl.crf;snd('level');note=`${x}${j(x,'을','를')} 만들었다!${on?' 바로 장착했다.':''}`;hud();save();draw()},S.sh<(cur.sh||0)));
+  else{const go=miss.find(m=>!MATW[m])||miss[0];ac.append(btn('재료 모으러 가기',()=>{S.fl.crf=[t,k];CR38.need=null;if(go=='hmark')return shut(()=>sys(groundGo));if(MATW[go]){note=`${MAT[go].n}: ${MATW[go]}에게서 얻는다.`.replace('시련, ','시련과 ');return draw()}shut(()=>aqStart('craft'))}))}};draw()})}
+const CR38={};
+forgeWin=who=>craftWin(who,S.hero.lv<4?'wep':undefined);if(W34.npc.smith)W34.npc.smith.f=forgeWin;for(const n of LNPC)if(/대장장이/.test(n.n)&&n.f&&/forge/.test(String(n.f)))n.f=forgeWin;
+{const j0=aqJobs;aqJobs=function(){const o=j0();if(AQ.on&&AQ.job=='craft'){const r=CR38.need?{need:CR38.need}:S.fl.crf&&V34.craft.find(r=>r.out[0]==S.fl.crf[0]&&r.out[1]==S.fl.crf[1]);if(r)o.push({k:'craft',t:'재료 모으기',plan:()=>{const m=Object.keys(r.need).find(m=>matN(m)<r.need[m]&&!MATW[m]);if(!m){const rest=Object.keys(r.need).filter(m=>matN(m)<r.need[m]);return{stop:rest.length?`${MAT[rest[0]].n}만 더 있으면 된다. (${MATW[rest[0]]})`:'재료를 다 모았다! 메뉴의 「제작」에서 만들자.'}}return aqMat(m,`${MAT[m].n} 모으기 (${matN(m)}/${r.need[m]})`)}})}return o}}
+MENU38.push({id:'craft',o:35,t:'제작',ic:'mat_ore',f:()=>sys(craftWin),dot:()=>{try{return V34.craft.some(r=>(r.out[0]=='wep'||r.out[0]=='arm')&&GT[r.out[0]][r.out[1]]&&!gOwn(r.out[0],r.out[1])&&crOK(r)&&GT[r.out[0]][r.out[1]].v>GT[r.out[0]][S.hero[r.out[0]]].v)}catch(e){return false}}});
 
 /* ---------- 시작 ---------- */
 // 저장된 자리가 지나갈 수 없는 칸이면 (지도가 바뀐 뒤 예전 저장을 열었을 때) 가장 가까운 빈 칸으로 옮긴다

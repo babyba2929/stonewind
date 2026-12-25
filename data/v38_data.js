@@ -17,7 +17,7 @@ window.V38={
     more 지역마다 이 펫들이 더 자주 나오게 하는 값 [지역, 펫, 무게] */
  ride:{tiers:[
   {n:'초급 탑승서',d:'사자 둘, 공룡 둘',rank:1,pets:['lion_green','lion_tawny','dino_blue','dino_yellow'],gift:['lion_green','lion_tawny','dino_blue','dino_yellow']},
-  {n:'중급 탑승서',d:'호랑이 둘, 타조 둘',rank:2,pets:['sand','brook','flamecrest','wavecrest'],gift:['sand','brook','flamecrest','wavecrest']},
+  {n:'중급 탑승서',d:'타이거 둘, 러너 둘',rank:2,pets:['sand','brook','flamecrest','wavecrest'],gift:['sand','brook','flamecrest','wavecrest']},
   {n:'고급 탑승서',d:'귀한 펫과 사신수',rank:3,pets:['lion_gold','silverhorn','silver_cragdragon','wyvern','cheongryong','baekho','jujak','hyeonmu'],gift:['lion_gold','silverhorn']}],
   more:[['grass','lion_tawny',3],['grass','dino_yellow',3],['south','lion_tawny',3],['south','dino_yellow',3],['jungle','lion_green',3],['jungle','dino_blue',3],['lake','brook',3],['coast','brook',4],['dry','sand',5],['volcano','flamecrest',4],['jungle','wavecrest',3],['aurora','lion_gold',2],['highland','silverhorn',3]]},
  /* 펫 기술. 모든 펫은 공격과 방어를 할 줄 알고, 나머지는 여기 있는 공통 기술을 배운다. n 이름, d 한 줄 설명, p 값, bk 기술서의 물건 이름표, auto 저절로 되는 기술, q 상점에서 열리는 퀘스트 {t 글, f 세는 것, n 수}
@@ -40,10 +40,10 @@ window.V38={
    {id:'hg2',n:'돌진 언덕',lv:[15,24],xp:1,mark:1,seed:322,tx:['dirt','grass','dirt','water'],gr:'#dcbb7c',gr2:'#86b54e',dk:['o_tree_dry','o_boulder','o_crag','o_bush'],bgm:'grass',t:[['ember',5],['suncrest',3],['sand',2]],boss:'ember'},
    {id:'hg3',n:'첨벙 늪',lv:[25,34],xp:1.1,mark:1,water:4,seed:333,tx:['jungle','grass','dirt','water'],gr:'#4f8f42',gr2:'#3f7a3a',dk:['o_tree_j','o_fern','o_tree_n','o_bush'],bgm:'jungle',t:[['swamp',4],['pond',4],['glowtail',2]],boss:'swamp'},
    {id:'hg4',n:'꽁꽁 벌판',lv:[35,44],xp:1.2,mark:1,seed:344,tx:['snow','snowdeep','snow','ice'],gr:'#eaf2fa',gr2:'#d4e2f0',pc:'#f6fbff',dk:['o_tree_pine_snow','o_bush_snow','o_boulder_snow'],bgm:'snow',t:[['snowbull',4],['frostleaf',3],['frostmane',3]],boss:'snowbull'},
-   {id:'hg5',n:'까옥 골짜기',lv:[45,54],xp:1.3,mark:1,water:0,seed:355,tx:['volcanic','stone','cpath','lava'],gr:'#5e5753',gr2:'#6d6560',pc:'#857a72',dk:['o_crag','o_boulder','o_tree_dry'],bgm:'cave',t:[['coal',4],['gloombeak',4],['snowbird',2]],boss:'gloombeak'},
-   {id:'hg6',n:'어흥 고개',lv:[55,64],xp:1.5,mark:2,seed:366,tx:['jungle','dirt','sand','water'],gr:'#4f8f42',gr2:'#a8793f',dk:['o_tree_n','o_tree_p','o_crag','o_fern'],bgm:'jungle',t:[['fang',3],['sand',3],['dusk',2],['brook',2]],boss:'dusk'},
-   {id:'hg7',n:'타조 달리기터',lv:[65,74],xp:1.7,mark:2,seed:377,tx:['sand','dryland','dirt','water'],gr:'#e2cf98',gr2:'#cdb676',dk:['o_palm','o_shrub_dry','o_boulder','o_tree_dry'],bgm:'grass',t:[['wavecrest',3],['flamecrest',3],['ashcrest',2],['leafcrest',2]],boss:'flamecrest'},
-   {id:'hg8',n:'우르스 목장',lv:[75,84],xp:1.8,mark:3,seed:388,tx:['grass','jungle','dirt','water'],dk:['o_tree_c','o_boulder','o_fence','o_bush'],bgm:'grass',t:[['emberhorn',3],['jadehorn',3],['tidehorn',3],['silverhorn',1]],boss:'silverhorn'},
+   {id:'hg5',n:'검은날개 골짜기',lv:[45,54],xp:1.3,mark:1,water:0,seed:355,tx:['volcanic','stone','cpath','lava'],gr:'#5e5753',gr2:'#6d6560',pc:'#857a72',dk:['o_crag','o_boulder','o_tree_dry'],bgm:'cave',t:[['coal',4],['gloombeak',4],['snowbird',2]],boss:'gloombeak'},
+   {id:'hg6',n:'송곳니 고개',lv:[55,64],xp:1.5,mark:2,seed:366,tx:['jungle','dirt','sand','water'],gr:'#4f8f42',gr2:'#a8793f',dk:['o_tree_n','o_tree_p','o_crag','o_fern'],bgm:'jungle',t:[['fang',3],['sand',3],['dusk',2],['brook',2]],boss:'dusk'},
+   {id:'hg7',n:'바람 달리기터',lv:[65,74],xp:1.7,mark:2,seed:377,tx:['sand','dryland','dirt','water'],gr:'#e2cf98',gr2:'#cdb676',dk:['o_palm','o_shrub_dry','o_boulder','o_tree_dry'],bgm:'grass',t:[['wavecrest',3],['flamecrest',3],['ashcrest',2],['leafcrest',2]],boss:'flamecrest'},
+   {id:'hg8',n:'뿔왕 목장',lv:[75,84],xp:1.8,mark:3,seed:388,tx:['grass','jungle','dirt','water'],dk:['o_tree_c','o_boulder','o_fence','o_bush'],bgm:'grass',t:[['emberhorn',3],['jadehorn',3],['tidehorn',3],['silverhorn',1]],boss:'silverhorn'},
    {id:'hg9',n:'라키오 숲',lv:[85,94],xp:2,mark:3,seed:399,tx:['primal','primaldeep','dirt','water'],gr:'#4a8a3a',gr2:'#3a6a30',dk:['o_fern','o_boulder_moss','o_tree_p','o_fern'],bgm:'primal',t:[['dino_red',3],['dino_blue',3],['dino_brown',2],['dino_yellow',2]],boss:'amberneck'},
    {id:'hg10',n:'레오 언덕',lv:[95,104],xp:2,mark:4,seed:410,tx:['dirt','sand','grass','water'],gr:'#d9b26a',gr2:'#e2cf98',dk:['o_crag','o_tree_v','o_boulder','o_tree_dry'],bgm:'grass',t:[['lion_green',3],['lion_tawny',4],['lion_red',2],['lion_gold',1]],boss:'lion_gold'},
    {id:'hg11',n:'얼음 왕국',lv:[105,114],xp:2,mark:4,seed:421,tx:['glacier','ice','snow','water'],gr:'#b8dcf0',gr2:'#9cc8e8',pc:'#eaf6ff',dk:['o_crag_ice','o_boulder_ice','o_tree_pine_snow'],bgm:'aurora',t:[['icegator',3],['frosthorn',3],['frostneck',2],['snowtiger',2]],boss:'steamback'},
@@ -104,11 +104,11 @@ window.V38={
 /* ---------- 만렙 120: 앞선 표에 새 줄을 더한다 ---------- */
 (()=>{const A=window.V34,B=window.V35,V=window.V37;if(!A||!B||!V||!window.V38.ground)return;V.lvmax=120;
  A.mat.hmark={n:'사냥 징표',p:8};
- Object.assign(A.wep,{g65:{n:'타조깃 창',v:118,lv:65,g:4},g80:{n:'우르스 도끼',v:148,lv:80,g:4},g95:{n:'레오 발톱칼',v:180,lv:95,g:4},g110:{n:'별밤 창',v:216,lv:110,g:4},byeorak_d:{n:'벼락신의 뿔창',v:192,lv:90,g:4}});
- Object.assign(A.arm,{g65:{n:'타조깃 옷',v:102,lv:65,g:4},g80:{n:'우르스 갑옷',v:128,lv:80,g:4},g95:{n:'레오 갈기옷',v:156,lv:95,g:4},g110:{n:'별밤 갑주',v:188,lv:110,g:4},taesan_d:{n:'태산신의 갑주',v:166,lv:90,g:4}});
+ Object.assign(A.wep,{g65:{n:'바람깃털 창',v:118,lv:65,g:4},g80:{n:'뿔왕 도끼',v:148,lv:80,g:4},g95:{n:'레오 발톱칼',v:180,lv:95,g:4},g110:{n:'별밤 창',v:216,lv:110,g:4},byeorak_d:{n:'벼락신의 뿔창',v:192,lv:90,g:4}});
+ Object.assign(A.arm,{g65:{n:'바람깃털 옷',v:102,lv:65,g:4},g80:{n:'뿔왕 갑옷',v:128,lv:80,g:4},g95:{n:'레오 갈기옷',v:156,lv:95,g:4},g110:{n:'별밤 갑주',v:188,lv:110,g:4},taesan_d:{n:'태산신의 갑주',v:166,lv:90,g:4}});
  const ac=(n,a,s,d2,h,lv)=>({n,d:`공격력 +${a} · 순발력 +${s} · 방어력 +${d2} · 체력 +${h}`,need:1,a,s,d2,h,g:4,lv});
- Object.assign(A.acc,{g65:ac('타조깃 장식',46,19,15,170,65),g80:ac('우르스 뿔피리',58,23,20,220,80),g95:ac('레오 송곳니',72,27,26,280,95),g110:ac('별밤 고리',90,32,33,350,110),geumeum_d:ac('검은 달의 눈동자',78,30,28,300,90)});
- B.sets.push({k:'g65',n:'바람을 가르는 자',wep:'g65',arm:'g65',acc:'g65',two:{a:18,s:6},three:{a:40,s:16,h:140}},{k:'g80',n:'우르스를 이긴 자',wep:'g80',arm:'g80',acc:'g80',two:{h:120,d:12},three:{h:260,d:32,a:36}},
+ Object.assign(A.acc,{g65:ac('바람깃털 장식',46,19,15,170,65),g80:ac('뿔왕 피리',58,23,20,220,80),g95:ac('레오 송곳니',72,27,26,280,95),g110:ac('별밤 고리',90,32,33,350,110),geumeum_d:ac('검은 달의 눈동자',78,30,28,300,90)});
+ B.sets.push({k:'g65',n:'바람을 가르는 자',wep:'g65',arm:'g65',acc:'g65',two:{a:18,s:6},three:{a:40,s:16,h:140}},{k:'g80',n:'뿔왕을 이긴 자',wep:'g80',arm:'g80',acc:'g80',two:{h:120,d:12},three:{h:260,d:32,a:36}},
   {k:'g95',n:'사자의 심장',wep:'g95',arm:'g95',acc:'g95',two:{a:30,d:12},three:{a:66,d:30,h:240,s:10}},{k:'g110',n:'별밤의 주인',wep:'g110',arm:'g110',acc:'g110',two:{a:40,h:160},three:{a:90,d:44,h:360,s:18}},
   {k:'giant_d',n:'신이 된 사냥꾼',wep:'byeorak_d',arm:'taesan_d',acc:'geumeum_d',two:{h:180,a:28,d:12},three:{h:380,a:70,d:42,s:18}});
  for(const[t,k]of[['arm','taesan_d'],['wep','byeorak_d'],['acc','geumeum_d']])A.craft.push({out:[t,k],need:{giantheart:12},sh:40000,lv:90});
@@ -128,3 +128,10 @@ window.V38={
  A.books={};for(const k in K.list){const s=K.list[k];A.books[s.bk]={n:`기술서 「${s.n}」`,book:[s.n,'s_'+k],p:0}}A.bookShop={};if(A.fboss)A.fboss.books=['bk_stun','bk_up','bk_weak'];for(const k in A)if(k!='books'&&k!='fboss')fix(A[k])})();
 /* ---------- 환생 업적과 칭호 ---------- */
 (()=>{const B=window.V35;if(!B||!window.V38.rebirth)return;Object.assign(B.title||(B.title={}),{rb1:{h:120,a:14,d:12,s:5},rb3:{h:220,a:26,d:22,s:9},rb7:{h:400,a:48,d:40,s:16}});Object.assign(B.ach||(B.ach={}),{rb1:{sh:50000,egg:[3]},rb3:{sh:120000,egg:[3,3]},rb7:{sh:300000,egg:[3,3,3]}})})();
+/* ---------- 제작 ---------- 희귀(g 3) 이상 장비는 상점에서 팔지 않는다. 만들거나, 짐승과 보스에게서 얻거나, 사냥 징표로 바꾼다. 없던 제작법을 더한다 (out 만들 것, need 재료, sh 스톤) */
+(()=>{const A=window.V34;if(!A||!A.craft)return;const has=(t,k)=>A.craft.some(r=>r.out[0]==t&&r.out[1]==k),add=(t,k,need,sh)=>{if(!has(t,k))A.craft.push({out:[t,k],need,sh})};
+ add('wep','flintaxe',{flint:4,cord:2},60);add('arm','bone',{bone:5,hide:3},90);add('wep','blade',{flint:6,bone:4},160);add('arm','scale',{scale:6,hide:4},160);
+ add('wep','galespear',{windstone:5,ore:5,tusk:6},900);add('arm','sandplate',{sandglass:5,scale:6,ore:3},480);add('arm','furcoat',{hide:12,down:8,frost:4},850);add('wep','moonblade',{windstone:8,sandglass:6,ore:8},1500);add('arm','galeplate',{windstone:8,hide:10,ore:6},1400);
+ add('acc','wolffang',{tusk:10,windstone:4,cord:6},800);add('acc','snowflake',{iceshard:6,snowbloom:8},900);add('acc','glacierring',{iceshard:10,warmstone:5,ore:6},2600);add('acc','aurorafeather',{aurorashard:10,down:10,core:1},6000);
+ for(const[g,n]of[['g65',45],['g80',90],['g95',150],['g110',240]])for(const t of['wep','arm','acc'])add(t,g,{hmark:n},0);
+ for(const k in A.shop)for(const t of['wep','arm','acc'])if(A.shop[k][t]){A.shop[k][t]=A.shop[k][t].filter(x=>!(({...A[t]}[x]||{}).g>=3));if(!A.shop[k][t].length)delete A.shop[k][t]}})();
