@@ -2374,11 +2374,11 @@ function dexWin(){return new Promise(res=>{let sel=null,fe='',fr=0,fs=-1,fn='';c
   const mkSel=(opts,v,f)=>{const s=mkEl('select');s.style.cssText='font:inherit;padding:2px 4px;max-width:92px';for(const[a,b]of opts){const o=mkEl('option',b);o.value=a;if(a==v)o.selected=true;s.append(o)}s.onchange=()=>f(s.value);return s};
   const inp=mkEl('input');inp.placeholder='이름';inp.value=fn;inp.style.cssText='font:inherit;width:70px;padding:2px 4px';inp.onchange=()=>{fn=inp.value.trim();draw()};
   top.append(inp,mkSel([['','속성'],...ELK.map(k=>[k,ELN[k]])],fe,v=>{fe=v;draw()}),mkSel([[0,'희귀도'],...[1,2,3,4,5,6].map(r=>[r,RARN[r]])],fr,v=>{fr=+v;draw()}),mkSel([[-1,'상태'],[2,'길들임'],[1,'만남'],[0,'미발견']],fs,v=>{fs=+v;draw()}));
-  const G=mkEl('div',null,'v34grid'),list=ids.filter(k=>{const s=dexSt(k);return(!fe||SP[k].el==fe)&&(!fr||rar(k)==fr)&&(fs<0||s==fs)&&(!fn||(s&&SP[k].n.includes(fn)))});if(sel==null||!list.includes(sel))sel=list[0]||null;
-  for(const k of list){const s=dexSt(k),b=mkEl('button',null,'v34cell'+(k==sel?' on':'')+(s?'':' un'));b.append(petMini(k,s>0),mkEl('span',s?SP[k].n:'???'));const m=mkEl('i',s==2?'●':s==1?'○':'');m.style.color=RARC[rar(k)];b.append(m);b.setAttribute('aria-label',s?SP[k].n:'아직 만나지 못한 짐승');b.onclick=()=>{sel=k;draw()};G.append(b)}
+  const G=mkEl('div',null,'v34grid'),list=ids.filter(k=>{const s=dexSt(k);return(!fe||SP[k].el==fe)&&(!fr||rar(k)==fr)&&(fs<0||s==fs)&&(!fn||((s||DEXALL())&&SP[k].n.includes(fn)))});if(sel==null||!list.includes(sel))sel=list[0]||null;
+  for(const k of list){const s0=dexSt(k),s=DEXALL()?2:s0,b=mkEl('button',null,'v34cell'+(k==sel?' on':'')+(s?'':' un'));b.append(petMini(k,s>0),mkEl('span',s?SP[k].n:'???'));const m=mkEl('i',s0==2?'●':s0==1?'○':'');m.style.color=RARC[rar(k)];b.append(m);b.setAttribute('aria-label',s?SP[k].n:'아직 만나지 못한 짐승');b.onclick=()=>{sel=k;draw()};G.append(b)}
   if(!list.length)G.append(mkEl('p','조건에 맞는 짐승이 없다.','note'));
   const R=mkEl('div',null,'col');R.style.cssText='max-height:calc(var(--H) - 110px);overflow:auto;font-size:14px';
-  if(sel){const s=dexSt(sel),sp=SP[sel],r=rar(sel),hd=mkEl('div',null,'v34row');hd.append(petMini(sel,s>0,64),mkEl('b',s?sp.n:'???'),tagEl(RARN[r],RARC[r]),mkEl('span',s==2?'길들임':s==1?'만남':'미발견'));R.append(hd);
+  if(sel){const s0=dexSt(sel),s=DEXALL()?2:s0,sp=SP[sel],r=rar(sel),hd=mkEl('div',null,'v34row');hd.append(petMini(sel,s>0,64),mkEl('b',s?sp.n:'???'),tagEl(RARN[r],RARC[r]),mkEl('span',s0==2?'길들임':s0==1?'만남':'미발견'));R.append(hd);
    if(!s)R.append(mkEl('p','아직 만나지 못했다. 여러 지역을 돌아다니며 찾아보자.','note'));
    else{const dl=mkEl('dl',null,'kv');dl.style.gridTemplateColumns='auto 1fr';const row=(a,b)=>dl.append(mkEl('dt',a),typeof b=='string'?mkEl('dd',b):b);
     row('속성',eaEl(eaOf(sel)));row('출현',sel=='lord'?'붉은 산 동굴 가장 안쪽':SACRED.includes(sel)?'신수의 시련 (3장)':spZones(sel).join(', ')||'야생에는 나오지 않는다');row('탑승',canRide(sel)?'탈 수 있다 (Lv5부터)':'탈 수 없다');
@@ -2915,7 +2915,7 @@ if(W34.ok&&LAND){const P=(k,skin,fur,hair)=>({k,skin,fur,spot:'#f7eeda',hair}),h
  const ROOMS={
   hospital:{n:'병원',w:9,h:8,deco:[[1,1,13],[7,1,13],[1,6,8],[7,6,8]],npcs:[{x:4,y:2,n:'의원 새벽',p:P('healer','#eab890','#f1efe6','#3a2418'),f:async()=>{await talk(['새벽: 어서 오세요. 다친 곳을 봐 드릴게요.']);healAll();snd('heal');await talk(['나루와 동료들이 모두 기운을 되찾았다! (쓰러진 동료도 일어났다)','새벽: 치료는 언제든 그냥 해 드려요. 무리하지 마세요.']);save();hud()}}]},
   store:{n:'상점',w:9,h:8,deco:[[1,1,8],[2,1,8],[6,1,8],[7,1,8],[1,6,13],[7,6,13]],npcs:[{x:4,y:2,n:'점원 다솜',p:P('stall','#d9a57c','#b9824a','#5a2e1a'),f:async()=>{await talk(['다솜: 어서 오세요! 도구와 장비는 여기서 다 살 수 있어요. 안 쓰는 물건은 팔아도 돼요.']);await shop34('village')}}]},
-  bank:{n:'은행',w:9,h:8,deco:[[1,1,16],[7,1,16],[1,6,8],[7,6,8]],npcs:[{x:4,y:2,n:'은행지기 조약돌',p:P('guard','#c98f66','#4a6a8a','#2b1a10'),f:bank35}]},
+  bank:{n:'은행',w:9,h:8,deco:[[1,1,16],[7,1,16],[1,6,8],[7,6,8]],npcs:[{x:4,y:2,n:'은행지기 조약돌',p:P('guard','#c98f66','#4a6a8a','#2b1a10'),f:()=>bank35()}]},
   chief:{n:'족장의 집',w:11,h:9,deco:[[1,1,16],[9,1,16],[1,7,13],[9,7,13],[5,1,15]],npcs:[
    {x:3,y:3,n:'족장의 손녀 이슬',p:P('kid','#eab890','#c2573a','#6a3a1e'),f:async()=>{const L=['이슬: 어서 와, 나루! 여기는 족장님 댁이야. 할아버지는 늘 집 앞에 나와 계셔.',`이슬: 지금 할 일은 이거야. 「${goal()}」`];if(!S.fl.chg){S.fl.chg=1;L.push('이슬: 참, 이건 할아버지가 나루에게 주라고 하신 거야.\n얻은 것: '+rwd({sh:200,item:[['big',2],['lure',1]]}))}else L.push('이슬: 다치면 병원, 물건은 상점, 조개는 은행에 맡기면 돼. 모두 마을 안에 있어.');await talk(L);save();hud()}},
    {x:7,y:3,n:'족장의 아내 달님',p:P('stall','#e0b090','#7a5a9a','#d8d8d8'),f:async()=>{await talk(['달님: 먼 길 다니느라 고생이 많구나. 여기서 쉬었다 가렴.']);healAll();snd('heal');await talk(['따뜻한 자리에서 푹 쉬었다. 나루와 동료들이 모두 기운을 되찾았다!']);save();hud()}}]}};
@@ -2931,6 +2931,72 @@ ACH.push(['fb','터줏대감 사냥꾼','필드 보스를 지역마다 한 번�
  ['eg5','알 품는 사람','알 5개 부화시키기',()=>S.fl.egn|0,5],['bk3','가르치는 재미','기술서를 3번 쓰기',()=>S.fl.bkn|0,3]);
 // 「이벤트 → 펫 선물」 맨 위에 품고 있는 알을 보여 준다 (eventWin 이 부른다)
 function eggLines(box){const E=eggs(),p=mkEl('p',E.length?`품고 있는 알 ${E.length}/${EGG.max} · `+E.map((e,i)=>`${EGGN[e.r]}${i==0?(e.n>0?` (부화까지 ${e.n}걸음)`:' (부화 준비 끝: 펫 자리 필요)'):' (기다리는 중)'}`).join(', '):'품고 있는 알이 없다. 알은 싸움에서 이기거나 길에서 줍거나, 투기장과 필드 보스의 보상으로 얻는다.','note');p.style.margin='4px 0';box.append(p)}
+
+/* ---------- v3.5 창으로 바꾼 화면: 상점(사기·팔기), 대장간, 펫 보관소, 은행. 도감 모두 보기 (2026-12-25) ----------
+ 전에는 대화창의 선택지로 고르던 것을 화면 가운데 창으로 바꿨다. 사람에게 말을 걸면 창이 뜨고, 닫으면 대화가 이어진다.
+ 하는 일(값, 조건, 저장)은 예전 함수와 같다: shop34, sell34, forge34, boxWin, bank35 */
+// 도감: V35.dexAll 이 참이면 아직 만나지 못한 종도 그림과 정보를 모두 보여 준다 (길들임·만남 표시와 수집 수는 그대로)
+function DEXALL(){return!!V35.dexAll}
+// 창을 띄우기 전에 아래 대화창을 치운다
+function dlgOff(){dlgT='';$('dlg').hidden=true}
+// 물건 그림: 도구, 무기, 갑옷, 장신구, 재료
+function icoOf(T,k,size=36){if(T=='item'){const pc=(ITEM[k]&&ITEM[k].pic)||k;return uiIco('item_'+pc,PIC[k]||PIC[pc]||ICON.item,size)}
+ if(T=='wep')return uiIco(UISK['wep_'+k]?'wep_'+k:'item_weapon',PIC.wep,size);if(T=='arm')return uiIco(UISK['arm_'+k]?'arm_'+k:'item_armor',PIC.arm,size);
+ if(T=='acc')return uiIco(UISK['acc_'+k]?'acc_'+k:'item_acc',PIC.acc,size);return uiIco('mat_'+k,ICON.item,size)}
+// 창의 공통 모양: 왼쪽에 탭과 물건 칸, 오른쪽에 가진 조개·고른 물건·단추·알림
+function shopFrame(title,shut,tabs,tab,setTab){const w=winOpen(title,1,shut),C=cols('minmax(0,1.15fr)','minmax(0,1fr)'),L=mkEl('div',null,'col'),R=mkEl('div',null,'col');
+ if(tabs.length>1){const tb=mkEl('div',null,'tabs');for(const[k,t]of tabs){const b=btn(t,()=>setTab(k));if(k==tab)b.className='on';tb.append(b)}L.append(tb)}
+ const gr=mkEl('div',null,'grid');gr.style.cssText='max-height:calc(var(--H) - 176px);grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:20px 6px;padding:18px 2px 4px';L.append(gr);C.append(L,R);w.append(C);return{gr,R}}
+function shopSlot(gr,ic,top,cnt,on,off,lab,f){const b=mkEl('button',null,'slot'+(on?' on':'')+(off?' off':''));b.style.width='100%';b.append(ic);if(top)b.append(mkEl('small',top));if(cnt!=null)b.append(mkEl('u','×'+cnt));b.setAttribute('aria-label',lab);b.onclick=f;gr.append(b)}
+function shopSide(R,o){const sh=mkEl('span',`가진 조개 ${S.sh.toLocaleString('en-US')}개`,'chip');sh.style.cssText='display:inline-flex;align-items:center;justify-self:start';const dt=mkEl('div',null,'boxd det');
+ if(o.ic){const t=mkEl('div');t.append(mkEl('b',o.name),...o.lines.filter(Boolean).map(x=>mkEl('span',x)));dt.append(o.ic,t)}else dt.append(mkEl('span'),mkEl('span',o.empty||''));
+ const ac=mkEl('div',null,'acts');ac.style.marginTop='0';for(const[t,f,dis]of o.btns||[])ac.append(btn(t,f,dis));R.append(sh,dt,ac);
+ if(o.note){const p=mkEl('p',o.note,'note');p.setAttribute('role','status');p.style.margin='0';R.append(p)}const c=btn('닫기',o.shut);c.style.width='100%';R.append(c)}
+
+/* ----- 상점: 사기와 팔기 ----- */
+function shopWin(id){const P=V34.shop[id];eqSync();dlgOff();return new Promise(res=>{const CATS=[['item','도구'],['wep','무기'],['arm','갑옷'],['acc','장신구']].filter(c=>P[c[0]]&&P[c[0]].some(k=>GT[c[0]][k]));CATS.push(['sell','팔기']);
+ let tab=CATS[0][0],sel=null,note=`${P.n}: ${P.hi}`;const shut=()=>{winShut();save();hud();res()};
+ const buyL=T=>P[T].filter(k=>GT[T][k]).map(k=>({T,k,n:GT[T][k].n,p:GT[T][k].p||0,own:T!='item'&&gOwn(T,k),lv:T=='item'?0:gLv(T,k),c:T=='item'?S.inv[k]||0:null}));
+ const sellL=()=>[...Object.keys(MAT).filter(k=>matN(k)>0).map(k=>({T:'mat',k,n:MAT[k].n,p:MAT[k].p||5,c:matN(k)})),...S.eq.wep.filter(k=>k!=S.hero.wep&&k!='club').map(k=>({T:'wep',k,n:gName('wep',k),p:Math.round((WEP[k].p||300)*.4)})),...S.eq.arm.filter(k=>k!=S.hero.arm&&k!='none').map(k=>({T:'arm',k,n:gName('arm',k),p:Math.round((ARM[k].p||300)*.4)}))];
+ const draw=()=>{const sell=tab=='sell',list=sell?sellL():buyL(tab);if(!list.some(e=>e.T+e.k==sel))sel=list[0]?list[0].T+list[0].k:null;const cur=list.find(e=>e.T+e.k==sel),{gr,R}=shopFrame(P.n,shut,CATS,tab,k=>{tab=k;sel=null;note='';draw()});
+  for(const e of list)shopSlot(gr,icoOf(e.T,e.k),e.own?'보유':e.p+'조개',e.c,e.T+e.k==sel,!sell&&(e.own||S.sh<e.p),e.n,()=>{sel=e.T+e.k;note='';draw()});
+  if(!list.length)gr.append(mkEl('p',sell?'팔 만한 것이 없다.':'파는 물건이 없다.','note'));
+  const buy=n=>{const o=cur;if(S.sh<o.p*n)return;S.sh-=o.p*n;snd('buy');if(o.T=='item'){S.inv[o.k]=(S.inv[o.k]||0)+n;note=`${o.n} ${n}개를 샀다.`}else{gearGet(o.T,o.k);const on=gearAuto(o.T,o.k);note=on?`${o.n}${j(o.n,'을','를')} 사서 바로 들었다.`:S.hero.lv<o.lv?`${o.n}${j(o.n,'을','를')} 샀다. Lv${o.lv}부터 쓸 수 있다.`:`${o.n}${j(o.n,'을','를')} 샀다. 메뉴의 「장비」에서 바꿔 든다.`}hud();draw()};
+  const sellN=n=>{const o=cur;if(o.T=='mat'){n=Math.min(n,matN(o.k));S.mat[o.k]=matN(o.k)-n;S.sh+=o.p*n;note=`${o.n} ${n}개를 ${o.p*n}조개에 팔았다.`}else{S.sh+=o.p;S.eq[o.T]=S.eq[o.T].filter(x=>x!=o.k);delete S.enh[(o.T=='wep'?'w_':'a_')+o.k];note=`${o.n}${j(o.n,'을','를')} ${o.p}조개에 팔았다.`}snd('buy');hud();draw()};
+  shopSide(R,{shut,note,empty:sell?'재료와 쓰지 않는 장비를 팔 수 있다.':'',ic:cur&&icoOf(cur.T,cur.k,40),name:cur&&cur.n,
+   lines:cur?(sell?[cur.T=='mat'?`재료 · 가진 수 ${cur.c}`:gDesc(cur.T,cur.k),cur.T=='mat'?`1개에 ${cur.p}조개 (부탁에 쓸 재료는 남겨 두자)`:`팔면 ${cur.p}조개`]:[gDesc(cur.T,cur.k),cur.T=='item'?`가진 수 ${cur.c}`:`${GRN[gGr(cur.T,cur.k)]} · Lv${cur.lv}부터${cur.own?' · 가지고 있다':''}`,`값 ${cur.p}조개`]):[],
+   btns:!cur?[]:sell?(cur.T=='mat'?[['1개 팔기',()=>sellN(1)],['모두 팔기',()=>sellN(cur.c)]]:[['팔기',()=>sellN(1)]]):cur.T=='item'?[['1개',()=>buy(1),S.sh<cur.p],['5개',()=>buy(5),S.sh<cur.p*5],['10개',()=>buy(10),S.sh<cur.p*10]]:[['사기',()=>buy(1),cur.own||S.sh<cur.p]]})};draw()})}
+{const s0=shop34;shop34=function(id){return V34.shop&&V34.shop[id]?shopWin(id):s0(id)}}
+
+/* ----- 대장간: 만들기와 강화 ----- */
+function forgeWin(){eqSync();dlgOff();return new Promise(res=>{let tab='make',sel=0,note='무쇠: 재료만 가져오면 뭐든 두드려 주지.';const shut=()=>{winShut();save();hud();res()},h=S.hero;
+ const RC=()=>(V34.craft||[]).filter(r=>GT[r.out[0]]&&GT[r.out[0]][r.out[1]]),has=r=>r.out[0]!='item'&&gOwn(r.out[0],r.out[1]),can=r=>h.lv>=(r.lv||1)&&S.sh>=(r.sh||0)&&Object.keys(r.need).every(k=>matN(k)>=r.need[k])&&!has(r);
+ const EN=()=>[['wep',h.wep,'w_'],['arm',h.arm,'a_']].filter(x=>x[1]!='none'),cost=(t,k,p)=>{const e=enhN(p+k);return{sh:120*(e+1)*gGr(t,k),ore:e+1,e}};
+ const draw=()=>{const mk=tab=='make',list=mk?RC():EN();sel=Math.min(sel,Math.max(0,list.length-1));const cur=list[sel],{gr,R}=shopFrame('대장간',shut,[['make','만들기'],['enh','강화']],tab,k=>{tab=k;sel=0;note='';draw()});
+  list.forEach((e,i)=>mk?shopSlot(gr,icoOf(e.out[0],e.out[1]),has(e)?'보유':can(e)?'가능':'',null,i==sel,!can(e),GT[e.out[0]][e.out[1]].n,()=>{sel=i;note='';draw()}):shopSlot(gr,icoOf(e[0],e[1]),'+'+enhN(e[2]+e[1]),null,i==sel,false,gName(e[0],e[1]),()=>{sel=i;note='';draw()}));
+  if(!list.length)gr.append(mkEl('p',mk?'만들 수 있는 것이 없다.':'강화할 장비를 들고 있지 않다.','note'));
+  if(mk)shopSide(R,{shut,note,ic:cur&&icoOf(cur.out[0],cur.out[1],40),name:cur&&GT[cur.out[0]][cur.out[1]].n,lines:cur?[gDesc(cur.out[0],cur.out[1])+(h.lv<(cur.lv||1)?` · Lv${cur.lv}부터`:''),'재료: '+needTxt(cur.need),`조개 ${cur.sh||0}`+(has(cur)?' · 가지고 있다':'')]:[],
+   btns:cur?[['만들기',()=>{const r=cur;for(const k in r.need)S.mat[k]=matN(k)-r.need[k];S.sh-=r.sh||0;const t=gearGet(r.out[0],r.out[1]);if(r.out[0]!='item')gearAuto(r.out[0],r.out[1]);snd('level');note=`무쇠: 좋아, 다 됐다! ${t}${j(t,'을','를')} 얻었다.`;hud();draw()},!can(cur)]]:[]});
+  else{const q=cur&&cost(...cur);shopSide(R,{shut,note,empty:'강화할 장비를 들고 있지 않다.',ic:cur&&icoOf(cur[0],cur[1],40),name:cur&&gName(cur[0],cur[1]),lines:cur?[gDesc(cur[0],cur[1])+' · 강화하면 2씩 오른다 (최대 +'+ENHMAX+')',q.e>=ENHMAX?'더 강화할 수 없다':`조개 ${q.sh} · 단단한 광석 ${matN('ore')}/${q.ore}`,'단단한 광석은 붉은 산과 굴의 바위에서 캔다.']:[],
+   btns:cur?[['강화',()=>{const[t,k,p]=cur;S.sh-=q.sh;S.mat.ore=matN('ore')-q.ore;S.enh[p+k]=q.e+1;snd('level');note=`무쇠: 쾅, 쾅! …됐다. ${gName(t,k)}${j(GT[t][k].n,'이','가')} 되었다.`;hud();draw()},q.e>=ENHMAX||S.sh<q.sh||matN('ore')<q.ore]]:[]})}};draw()})}
+if(W34.npc.smith)W34.npc.smith.f=forgeWin;
+
+/* ----- 펫 보관소: 왼쪽은 데리고 있는 펫, 오른쪽은 맡긴 펫. 누르면 옮긴다 ----- */
+boxWin=function(who='조련사'){dlgOff();return new Promise(res=>{let note=`${who}: 맡길 아이와 데려갈 아이를 눌러 줘. 맡긴 펫은 어느 보관소에서나 찾을 수 있어.`;const shut=()=>{winShut();save();hud();res()};
+ const row=(p,f,dis)=>{const b=mkEl('button',null,'rowp'),t=mkEl('span');b.style.cssText='display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center;width:100%;text-align:left;margin-bottom:5px;min-height:52px;padding:3px 8px';t.style.lineHeight='1.3';
+  t.append(mkEl('b',`${nm(p)} Lv${p.lv}`),mkEl('br'),document.createTextNode(`${eaTxt(eaOf(p.id))} · ${RARN[rar(p.id)]||''} · 자질 ${grade(p)}`));b.append(petMini(p.id,true,40),t);b.disabled=!!dis;b.onclick=f;return b};
+ const draw=()=>{const w=winOpen('펫 보관소',1,shut),C=cols('minmax(0,1fr)','minmax(0,1fr)'),col=t=>{const d=mkEl('div',null,'col'),s=mkEl('div');s.style.cssText='max-height:calc(var(--H) - 196px);overflow:auto;touch-action:pan-y';d.append(mkEl('b',t),s);return[d,s]};
+  const[A,a]=col(`데리고 있는 펫 ${S.pets.length}/5 · 누르면 맡긴다`),[Bx,b]=col(`맡긴 펫 ${S.box.length}/${BOXMAX} · 누르면 데려간다`);
+  S.pets.forEach((p,k)=>a.append(row(p,()=>{if(S.ride&&activePet()==p)S.ride=false;p.hp=st(p).mhp;S.pets.splice(k,1);S.box.push(p);S.act=0;activePet();snd('buy');note=`${nm(p)}${j(nm(p),'을','를')} 맡겼다.`;hud();draw()},S.box.length>=BOXMAX)));if(!S.pets.length)a.append(mkEl('p','데리고 있는 펫이 없다.','note'));
+  S.box.slice().sort((x,y)=>y.lv-x.lv).forEach(p=>b.append(row(p,()=>{S.box.splice(S.box.indexOf(p),1);S.pets.push(p);snd('buy');note=`${nm(p)}${j(nm(p),'을','를')} 데려왔다.`;hud();draw()},S.pets.length>=5)));if(!S.box.length)b.append(mkEl('p','맡긴 펫이 없다.','note'));
+  C.append(A,Bx);const n=mkEl('p',note,'note');n.setAttribute('role','status');n.style.margin='6px 0';const c=btn('닫기',shut);c.style.width='100%';w.append(C,n,c)};draw()})};
+
+/* ----- 은행 ----- */
+bank35=function(){dlgOff();return new Promise(res=>{let note='은행지기 조약돌: 조개를 맡아 드려요. 맡긴 조개는 싸움에서 져도 줄지 않아요.';const shut=()=>{winShut();save();hud();res()};
+ const mv=(v,dep)=>{const b=S.fl.bank|0;v=Math.min(v,dep?S.sh:b);if(v<1)return;if(dep){S.sh-=v;S.fl.bank=b+v}else{S.sh+=v;S.fl.bank=b-v}snd('buy');note=dep?`조개 ${v}개를 맡겼다.`:`조개 ${v}개를 찾았다.`;save();hud();draw()};
+ const draw=()=>{const w=winOpen('은행',0,shut),b=S.fl.bank|0,dl=mkEl('dl',null,'kv');dl.style.cssText='grid-template-columns:auto 1fr;font-size:17px;margin:4px 0 10px';dl.append(mkEl('dt','가진 조개'),mkEl('dd',S.sh.toLocaleString('en-US')+'개'),mkEl('dt','맡긴 조개'),mkEl('dd',b.toLocaleString('en-US')+'개'));w.append(dl);
+  for(const[t,dep,have]of[['맡기기',1,S.sh],['찾기',0,b]]){const r=mkEl('div',null,'acts');r.style.cssText='margin:0 0 8px;align-items:center';const l=mkEl('b',t);l.style.cssText='flex:none;min-width:52px';r.append(l);for(const v of[100,1000,10000])r.append(btn(v.toLocaleString('en-US'),()=>mv(v,dep),have<v));r.append(btn('전부',()=>mv(have,dep),have<1));w.append(r)}
+  const n=mkEl('p',note,'note');n.setAttribute('role','status');n.style.margin='4px 0 8px';const c=btn('닫기',shut);c.style.width='100%';w.append(n,c)};draw()})};
 
 /* ---------- 시작 ---------- */
 // 저장된 자리가 지나갈 수 없는 칸이면 (지도가 바뀐 뒤 예전 저장을 열었을 때) 가장 가까운 빈 칸으로 옮긴다
