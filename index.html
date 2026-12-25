@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-25 16:19 KST'</script>
+<script>window.__BUILD='2026-12-25 17:22 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 길들여 동료로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -804,7 +804,7 @@ function ui(){const idleM=mode==='map'&&!pending,U=$('ui'),cm=!!(B&&pending&&pen
  if(idleM){dlgT='';$('dlg').hidden=true;if(skipT){skipT=false;if(skipL)toast(skipL,3600);skipL=''}}else{menuShut();$('dlg').hidden=!dlgT}}
 const ICON={"swap":"<path d=\"M6 11h17l-4-4M26 21H9l4 4\" fill=\"none\" stroke=\"#f3e7cf\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>","atk": "<path d=\"M6 26 20 12\" stroke=\"#7a5230\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M15 5l10 3 2 10-7 2-7-7z\" fill=\"#cfcabd\" stroke=\"#3a2a1c\" stroke-width=\"1.5\"/>", "skill": "<path d=\"M16 2l3.5 9.5L29 12l-7.5 6 2.8 10L16 22l-8.3 6 2.8-10L3 12l9.5-.5z\" fill=\"#ffd23f\" stroke=\"#7a4a00\" stroke-width=\"1.5\"/>", "guard": "<path d=\"M16 3l11 4v8c0 7-5 11-11 14C10 26 5 22 5 15V7z\" fill=\"#b9824a\" stroke=\"#3a2a1c\" stroke-width=\"1.5\"/><circle cx=\"16\" cy=\"14\" r=\"4\" fill=\"#f2e8cf\"/>", "cap": "<path d=\"M16 28C6 21 3 15 6 10c2-4 8-4 10 1 2-5 8-5 10-1 3 5 0 11-10 18z\" fill=\"#e8798c\" stroke=\"#5a1c2a\" stroke-width=\"1.5\"/>", "item": "<path d=\"M9 12c-5 5-5 15 7 15s12-10 7-15z\" fill=\"#c79a5c\" stroke=\"#3a2a1c\" stroke-width=\"1.5\"/><path d=\"M10 12c2-3 2-5 0-7h12c-2 2-2 4 0 7z\" fill=\"#e2bd84\" stroke=\"#3a2a1c\" stroke-width=\"1.5\"/>", "run": "<path d=\"M5 16h16M15 8l8 8-8 8\" fill=\"none\" stroke=\"#2f7fc4\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"};
 let chRes=null,chTop=false;
-function choose(opts,top){return new Promise(res=>{const b=$('btns');if(skipT&&!(opts.length==1&&/^다음/.test(opts[0]))){skipT=false;if(skipL)log(skipL);skipL=''}b.textContent='';b.className=(opts.some(o=>o.ic)?'cmd':'')+(B&&B.tg?' tgm':'')+(opts.some(o=>o.ic=='patk')&&!UISK.icon_pet_attack?' petc':'');opts.forEach((o,i)=>{const e=document.createElement('button');if(o.ic){e.append(uiIco(UIIC[o.ic],ICON[o.ic],28),mkEl('span',o.t))}else e.textContent=(opts.length>1?(i+1)+'. ':'')+(o.t||o);if(o.dis)e.disabled=true;e.onclick=()=>{snd('tap');chRes=null;b.textContent='';pending=null;ui();res(i)};b.append(e)});chRes=()=>{chRes=null;b.textContent='';pending=null;ui();res(-1)};chTop=!!top;pending=b;ui()})}
+function choose(opts,top){return new Promise(res=>{const b=$('btns');if(skipT&&!(opts.length==1&&/^다음/.test(opts[0]))){skipT=false;if(skipL)log(skipL);skipL=''}b.textContent='';b.className=(opts.some(o=>o.ic)?'cmd':'')+(B&&B.tg?' tgm':'')+(opts.some(o=>o.ic=='patk')?UISK.icon_pet_attack?' petg':' petc':'');opts.forEach((o,i)=>{const e=document.createElement('button');if(o.ic){e.append(uiIco(UIIC[o.ic],ICON[o.ic],28),mkEl('span',o.t))}else e.textContent=(opts.length>1?(i+1)+'. ':'')+(o.t||o);if(o.dis)e.disabled=true;e.onclick=()=>{snd('tap');chRes=null;b.textContent='';pending=null;ui();res(i)};b.append(e)});chRes=()=>{chRes=null;b.textContent='';pending=null;ui();res(-1)};chTop=!!top;pending=b;ui()})}
 async function talk(lines){for(const l of lines){log(l);if(skipT)continue;await choose(['다음 ▸'])}}
 async function msg(t,ms=750){log(t);hud();await sleep(B&&autoOn()?ms*.6:ms)}
 function goal(){return['마을 북서쪽 큰 돌집 앞에 있는 촌장을 눌러 말을 걸어 보자.','초원에서 짐승을 길들여 촌장에게 돌아가자.',`동북쪽 안개 밀림에서 짐승을 물리치자. (${Math.min(S.kills,6)}/6) 다 하면 촌장에게.`,S.boss?'촌장에게 돌아가 소식을 전하자.':'마을 북쪽 붉은 산 동굴 깊은 곳의 주인을 쓰러뜨리자.','부족에 평화가 찾아왔다. 자유롭게 동료를 모으고 키워 보자.'][S.q]}
@@ -2003,7 +2003,7 @@ function drawBattle(tm){const M=MAPS[B.area];if(!M.bp){M.bp=g.createPattern(IM[M
   BARS.push(()=>{bBar(u,b,foe,s);if(foe&&!B.boss&&u.hp>0)lvTag(u,b)});
   if(b.guard&&!uiDraw(g,'guard_ring',b.x-30,b.y-62,60,72)){g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=2;g.beginPath();g.ellipse(b.x,b.y-24,30,36,0,0,7);g.stroke()}}
  for(const f of BARS)f();BARS.length=0;
- if(B.tg)for(const u of B.tg){const b=bx(u),zz=SP[u.id].z,ty=b.y-(B.boss?170:zz*62)-22-(reduce?0:Math.abs(Math.sin(tm/170))*6);if(!uiDraw(g,'arrow_target',b.x-10,ty-11,20,25.5)){g.fillStyle='#ffd21f';g.strokeStyle='#5a3a00';g.lineWidth=1.5;g.beginPath();g.moveTo(b.x,ty+14);g.lineTo(b.x-9,ty);g.lineTo(b.x-3,ty);g.lineTo(b.x-3,ty-9);g.lineTo(b.x+3,ty-9);g.lineTo(b.x+3,ty);g.lineTo(b.x+9,ty);g.closePath();g.fill();g.stroke()}if(B.tg.length<=5)label(g,nm(u),b.x,ty-14)}
+ if(B.tg)for(const u of B.tg){const b=bx(u),zz=SP[u.id].z,ty=b.y-(B.boss?170:zz*62)-22-(reduce?0:Math.abs(Math.sin(tm/170))*6);if(!uiDraw(g,'arrow_target',b.x-14,ty-20,28,35.7)){g.fillStyle='#ffd21f';g.strokeStyle='#5a3a00';g.lineWidth=1.5;g.beginPath();g.moveTo(b.x,ty+14);g.lineTo(b.x-9,ty);g.lineTo(b.x-3,ty);g.lineTo(b.x-3,ty-9);g.lineTo(b.x+3,ty-9);g.lineTo(b.x+3,ty);g.lineTo(b.x+9,ty);g.closePath();g.fill();g.stroke()}if(B.tg.length<=5)label(g,nm(u),b.x,ty-14)}
  B.fx=B.fx.filter(f=>tm-f.t0<(f.el?620:230));for(const f of B.fx){if(f.el){burst(f,tm);if(tm-f.t0>230)continue}const b=bx(f.u),k=(tm-f.t0)/230,zz=f.u.hero?1:SP[f.u.id].z;if(window.FXHIT&&window.FXHIT(f,b,k,zz))continue;g.strokeStyle=`rgba(255,255,255,${1-k})`;g.lineCap='round';for(let i=-1;i<=1;i++){g.lineWidth=4-Math.abs(i)*1.5;g.beginPath();g.moveTo(b.x-16*zz+i*7+k*10,b.y-44*zz+k*14);g.lineTo(b.x+10*zz+i*7+k*10,b.y-8*zz+k*14);g.stroke()}}
  B.ft=B.ft.filter(f=>tm-f.t0<800);for(const f of B.ft){if(f.t[0]=='-')f.c=f.c=='#fff'?'#ff4a3a':f.c;const b=bx(f.u),k=(tm-f.t0)/800;g.font='24px '+FONT;g.textAlign='center';g.lineWidth=4;g.strokeStyle='#2b1a10';g.strokeText(f.t,b.x,b.y-50-k*26+(f.dy||0));g.fillStyle=f.c;g.fillText(f.t,b.x,b.y-50-k*26+(f.dy||0))}if(B.gm&&tm-B.gm.t0<700&&UISK.fx_gang){const b=bx(B.gm.u),k=(tm-B.gm.t0)/700;g.globalAlpha=k<.7?1:Math.max(0,(1-k)/.3);uiDraw(g,'fx_gang',b.x-40,b.y-110-k*8,80,40);g.globalAlpha=1}g.restore()}
 
@@ -3108,7 +3108,15 @@ for(const k in MAT)UIT['mat_'+k]=UIT['mat_'+k]||['c',96,96];for(const k in ITEM)
 for(const k of['icon_pet_attack','icon_pet_skill','icon_pet_guard','icon_swap','item_book'])UIT[k]=UIT[k]||['c',96,96];
 Object.defineProperties(UIIC,{patk:{get:()=>UISK.icon_pet_attack?'icon_pet_attack':'icon_attack'},pskill:{get:()=>UISK.icon_pet_skill?'icon_pet_skill':'icon_skill'},pguard:{get:()=>UISK.icon_pet_guard?'icon_pet_guard':'icon_guard'},swap:{get:()=>UISK.icon_swap?'icon_swap':void 0}});
 ICON.patk=ICON.atk;ICON.pskill=ICON.skill;ICON.pguard=ICON.guard;
-{const e=document.createElement('style');e.textContent='#btns.petc button{filter:hue-rotate(58deg) saturate(1.2)}';document.head.append(e)}
+{const e=document.createElement('style');e.textContent=`#btns.petc button{filter:hue-rotate(58deg) saturate(1.2)}
+#ui.bt #btns:empty{display:none!important}
+#ui.bt #btns.petg button{position:relative}
+#ui.bt #btns.petg button::before{content:'';position:absolute;inset:-6px;border-radius:9px;background:rgba(44,170,84,.34);box-shadow:inset 0 0 0 2px rgba(150,235,130,.45);pointer-events:none}
+#ui.bt #btns.petg button>*{position:relative;z-index:1}
+#ui.bt #btns.cmd button .uic{width:33px;height:33px}
+button.hbtn .uic{width:35px;height:35px;margin:-3px 0 -1px}
+#ui.bt #btns.cmd button .uic,button.hbtn .uic,#mapB .uic{filter:brightness(1.28) contrast(1.04) drop-shadow(0 0 1.5px rgba(255,226,170,.55))}
+#win select,#win input{background:#2a1d16;color:#f8e9cd;border:1px solid #7a5a3c;border-radius:6px}`;document.head.append(e)}
 
 // 물체 그림 자리: 코드로 그리던 물체(상자, 채집 자리, 비석, 제단, 벽화, 틈, 반짝임, 가구)와 동굴·방 벽에 그림 ID 를 준다. 그림이 없으면 전과 같은 모양이다.
 // [이름, 화면 기준 높이]. 패키지에서는 environment/<키> 또는 buildings/<키> 로 적는다
@@ -3124,6 +3132,13 @@ const OBK={stone:'monolith',shrine:'altar',spot:'sparkle',crack:'crack',chest:'c
 const ROOMM=new Set(Object.keys(MAPS).filter(k=>k.startsWith('b_')).map(k=>MAPS[k]));
 window.CAVK=(M,x,y)=>{const L=(ROOMM.has(M)?['o_room_wall_a','o_room_wall_b']:['o_cave_rock_a','o_cave_rock_b','o_cave_rock_c']).filter(k=>CUST[k]);return L.length?L[Math.floor(hash(x*5+3,y*7+1)*L.length)%L.length]:null};
 
+// 새 벽 그림이 있을 때의 놓는 법. 건물 안: 뒤쪽 두 변에만 이어 세우고(왼쪽 변은 좌우를 뒤집는다) 앞쪽 두 변은 비워 방 안이 보이게 한다.
+// 동굴: 이끼 바위를 바탕으로 벽화 바위와 돌기둥을 가끔 섞고, 좌우를 뒤집어 되풀이가 덜 보이게 한다. 그림이 없으면 전과 같다
+{const o0=obj;obj=function(c,M,t,x,y,cx,cy,sc){
+ if(t==1&&ROOMM.has(M)&&CUST.o_room_wall_a){const h=M.m.length,w=M.m[0].length;if(x<0||y<0||x>=w||y>=h||(x&&y))return;const k=CUST.o_room_wall_b&&hash(x+3,y+5)<.34?'o_room_wall_b':'o_room_wall_a';return A(c,k,cx,cy,sc*1.12,!x&&y>0)}
+ if(t==1&&M.cave&&!ROOMM.has(M)&&CUST.o_cave_rock_a){const r=hash(x*5+3,y*7+1),k=r<.06&&CUST.o_cave_rock_b?'o_cave_rock_b':r<.13&&CUST.o_cave_rock_c?'o_cave_rock_c':'o_cave_rock_a';return A(c,k,cx,cy,sc*(.74+hash(x,y)*.24),hash(y+2,x+9)<.5)}
+ return o0(c,M,t,x,y,cx,cy,sc)}}
+
 // 타격 효과 그림: 가로 4칸 띠(1024×256). 주인공 fx_slash, 펫과 짐승 fx_claw, 속성 기술 fx_el_<earth|water|fire|wind>. 없으면 전과 같이 코드로 그린다
 for(const k of['fx_slash','fx_claw','fx_el_earth','fx_el_water','fx_el_fire','fx_el_wind'])UIT[k]=['i',1024,256];
 const FXEL={땅:'fx_el_earth',물:'fx_el_water',불:'fx_el_fire',바람:'fx_el_wind'};
@@ -3133,7 +3148,7 @@ window.FXHIT=(f,b,k,z)=>fxStrip(f.by&&!f.by.hero?'fx_claw':'fx_slash',b,z,k);
 
 // 아래 단추 줄의 「도감」 그림(icon_dex): 인터페이스 그림을 읽은 뒤에 바꿔 끼운다
 UIT.icon_dex=['c',96,96];
-{const u0=uiFresh;uiFresh=function(){u0();try{const o=$('b3')&&$('b3').firstElementChild;if(o&&UISK.icon_dex)o.replaceWith(uiIco('icon_dex','',30))}catch(e){}}}
+{const u0=uiFresh;uiFresh=function(){u0();try{const v=$('bsp');if(v&&UISK.chip&&!v.classList.contains('chip')){v.style.cssText='position:absolute;left:calc(8px + var(--sl,0px));top:8px;z-index:3;font:400 13px Jua,sans-serif;min-height:34px;padding:0 9px;white-space:nowrap;cursor:pointer';v.classList.add('chip')}}catch(e){}try{const o=$('b3')&&$('b3').firstElementChild;if(o&&UISK.icon_dex)o.replaceWith(uiIco('icon_dex','',30))}catch(e){}}}
 
 /* ---------- 시작 ---------- */
 // 저장된 자리가 지나갈 수 없는 칸이면 (지도가 바뀐 뒤 예전 저장을 열었을 때) 가장 가까운 빈 칸으로 옮긴다
