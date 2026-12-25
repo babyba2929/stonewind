@@ -10,7 +10,7 @@ window.V34={v:1,
  skill4:{hyeonmu:['현무의 수호','wall'],baekho:['백호의 일섬','mega'],jujak:['주작의 겁화','storm',{m:1.35}],cheongryong:['청룡의 뇌우','storm',{m:1.25}],
   mammoth:['얼음 발 구르기','stun'],wyvern:['노을 불비','storm'],lion_gold:['황금 갈기 포효','up'],rock:['바위 웅크리기','wall'],leaf:['풀잎 자장가','sleep'],pond:['거품 장막','wall']},
 
- /* ----- 장비 -----  v 공격(무기)·방어(갑옷), lv 착용 레벨, g 등급 1 일반 2 고급 3 희귀 4 전설, p 상점 값(조개). 기존 장비는 lv, g, p 만 덧붙인다 */
+ /* ----- 장비 -----  v 공격(무기)·방어(갑옷), lv 착용 레벨, g 등급 1 일반 2 고급 3 희귀 4 전설, p 상점 값(스톤). 기존 장비는 lv, g, p 만 덧붙인다 */
  wep:{club:{lv:1,g:1},axe:{lv:2,g:1,p:120},spear:{lv:6,g:1,p:320},blade:{lv:10,g:2,p:650},
   flintaxe:{n:'부싯돌 도끼',v:9,lv:4,g:1,p:210},harpoon:{n:'고래뼈 작살',v:14,lv:8,g:2,p:460},fangblade:{n:'송곳니 칼',v:22,lv:13,g:2},
   sunspear:{n:'햇살창',v:27,lv:17,g:3,p:1500},galespear:{n:'바람살 창',v:33,lv:22,g:3,p:2600},moonblade:{n:'달빛 흑요검',v:40,lv:26,g:3},godspear:{n:'사신의 창',v:52,lv:30,g:4}},
@@ -30,7 +30,7 @@ window.V34={v:1,
  mat:{hide:{p:6},bone:{p:6},tusk:{p:8},horn:{p:7},scale:{p:7},down:{p:6},frond:{p:4},cord:{p:5},cinder:{p:8},flint:{p:8},
   shell:{n:'무지개 조개',p:14},amber:{n:'호박 조각',p:16},ore:{n:'단단한 광석',p:18},sandglass:{n:'모래 수정',p:24},frost:{n:'서리 결정',p:30},windstone:{n:'바람돌',p:36},
   e_earth:{n:'대지의 씨앗',p:60},e_water:{n:'맑은 이슬',p:60},e_fire:{n:'불꽃 심지',p:60},e_wind:{n:'바람 깃',p:60},core:{n:'신수의 정수',p:300}},
- // 대장간 제작: out [종류(wep, arm, acc, item), 키], need {재료: 개수}, sh 조개, lv 나루의 레벨
+ // 대장간 제작: out [종류(wep, arm, acc, item), 키], need {재료: 개수}, sh 스톤(돈), lv 나루의 레벨
  craft:[{out:['arm','vinecoat'],need:{cord:5,frond:5},sh:40,lv:3},{out:['wep','fangblade'],need:{tusk:6,flint:4,ore:3},sh:200,lv:12},{out:['arm','drakemail'],need:{scale:8,bone:5,ore:3},sh:220,lv:12},
   {out:['acc','embercharm'],need:{cinder:6,amber:2},sh:150,lv:10},{out:['acc','frostcloak'],need:{frost:6,down:8,hide:6},sh:600,lv:20},{out:['wep','sunspear'],need:{sandglass:6,ore:6,bone:6},sh:500,lv:17},
   {out:['wep','godspear'],need:{core:2,windstone:8,ore:10},sh:3000,lv:30},{out:['arm','godmail'],need:{core:2,frost:8,sandglass:8},sh:3000,lv:30},{out:['item','elixir'],need:{amber:2,shell:2},sh:30,lv:8}],

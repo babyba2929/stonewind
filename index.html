@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-25 15:52 KST'</script>
+<script>window.__BUILD='2026-12-25 15:55 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 길들여 동료로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -187,7 +187,7 @@ button.hbtn .mdot{position:absolute;right:-3px;top:-3px}
 #auto::before{content:'';position:absolute;inset:-3px -2px}
 #auto.run,#auto.run:hover{color:#fff}
 #ui:not(.enc):not(.bt) #auto{display:none}
-/* 아래 가운데: 조개와 맡은 부탁 */
+/* 아래 가운데: 스톤과 맡은 부탁 */
 #info{position:absolute;left:50%;bottom:calc(var(--sb) + 8px);transform:translateX(-50%);max-width:max(150px,calc(100% - 2*(var(--sr) + 252px*var(--k))));display:flex;gap:8px;align-items:center;justify-content:center;font:400 13px/1.2 'Jua',sans-serif;min-height:30px;padding:4px 16px;white-space:nowrap;visibility:hidden}
 #info::before{content:'';position:absolute;inset:-8px -4px}
 #info span{overflow:hidden;text-overflow:ellipsis;line-height:1.6}#sh{flex:none}
@@ -785,7 +785,7 @@ const ACTI={talk:'<path d="M4 6h24v15H16l-7 7v-7H4z" fill="#f2e8cf" stroke="#3a2
  ride:'<ellipse cx="16" cy="21.5" rx="7.5" ry="6" fill="#e2bd84" stroke="#3a2a1c" stroke-width="1.5"/><circle cx="6.5" cy="14" r="3.3" fill="#e2bd84" stroke="#3a2a1c" stroke-width="1.5"/><circle cx="12.5" cy="8" r="3.3" fill="#e2bd84" stroke="#3a2a1c" stroke-width="1.5"/><circle cx="19.5" cy="8" r="3.3" fill="#e2bd84" stroke="#3a2a1c" stroke-width="1.5"/><circle cx="25.5" cy="14" r="3.3" fill="#e2bd84" stroke="#3a2a1c" stroke-width="1.5"/>',
  spiral:'<path d="M17 17c-2 0-3-1.5-3-3 0-2 2-4 5-4 4 0 6 3 6 7 0 5-4 9-10 9-7 0-11-5-11-11C4 8 10 3 17 3c5 0 9 2 11 5" fill="none" stroke="#ffd98a" stroke-width="3" stroke-linecap="round"/><path d="M27 21l1.2 2.8L31 25l-2.8 1.2L27 29l-1.2-2.8L23 25l2.8-1.2z" fill="#fff3c2"/>'};
 /* ---------- 탐험 화면의 단추와 정보 띠 (확정 시안 03) ----------
- 위 가운데: 지역 이름과 작은 목표. 오른쪽 위: 지도 단추, 작은 지도, 메뉴. 아래 가운데: 조개와 맡은 부탁.
+ 위 가운데: 지역 이름과 작은 목표. 오른쪽 위: 지도 단추, 작은 지도, 메뉴. 아래 가운데: 스톤과 맡은 부탁.
  오른쪽 아래: 캐릭터, 가방, 펫, 상호작용. 그 위에 탑승/내리기(탈 수 있는 동료가 앞장섰을 때)와 사냥(짐승이 사는 곳에서만).
  「자동」 칩(#auto)은 짐승이 사는 곳에서 사냥 단추 왼쪽에, 전투 중에는 명령 판 아래에 놓인다.
  전투 중에는 이 단추들을 숨기고, 명령은 오른쪽 위 명령 판(#btns)에서 고른다. */
@@ -809,7 +809,7 @@ async function talk(lines){for(const l of lines){log(l);if(skipT)continue;await 
 async function msg(t,ms=750){log(t);hud();await sleep(B&&autoOn()?ms*.6:ms)}
 function goal(){return['마을 북서쪽 큰 돌집 앞에 있는 촌장을 눌러 말을 걸어 보자.','초원에서 짐승을 길들여 촌장에게 돌아가자.',`동북쪽 안개 밀림에서 짐승을 물리치자. (${Math.min(S.kills,6)}/6) 다 하면 촌장에게.`,S.boss?'촌장에게 돌아가 소식을 전하자.':'마을 북쪽 붉은 산 동굴 깊은 곳의 주인을 쓰러뜨리자.','부족에 평화가 찾아왔다. 자유롭게 동료를 모으고 키워 보자.'][S.q]}
 function idle(){$('goal').textContent='목표 · '+goal();hud();ui();if(S.map=='grass'&&S.q>0)tip('wild');else if(S.hero.pts>0)tip('level');else if(S.hero.hp<st(S.hero).mhp*.35)tip('low');else{const p=activePet();if(p&&canRide(p.id)&&p.lv>=5&&!S.ride)tip('ride');else if(MAPS[S.map].enc&&S.bw>=3&&!AUTO.on)tip('auto')}}
-function hud(){if(S.ride){const p=activePet();if(!p||!canRide(p.id))S.ride=false}const h=S.hero,L=sideLines();$('loc').textContent=MAPS[S.map].n;$('loc').title=`동 ${S.x} 남 ${S.y}`;$('sh').textContent='조개 '+S.sh.toLocaleString('en-US');$('qi').textContent=L.length?'부탁 · '+L[0]:'';$('qi').hidden=!L.length;$('b0').classList.toggle('low',h.hp<st(h).mhp*.35);actKey='';actUI();miniKey=''}
+function hud(){if(S.ride){const p=activePet();if(!p||!canRide(p.id))S.ride=false}const h=S.hero,L=sideLines();$('loc').textContent=MAPS[S.map].n;$('loc').title=`동 ${S.x} 남 ${S.y}`;$('sh').textContent='스톤 '+S.sh.toLocaleString('en-US');$('qi').textContent=L.length?'부탁 · '+L[0]:'';$('qi').hidden=!L.length;$('b0').classList.toggle('low',h.hp<st(h).mhp*.35);actKey='';actUI();miniKey=''}
 function gain(u,x){u.xp+=x;const out=[];while(u.xp>=need(u.lv)&&u.lv<LVMAX){u.xp-=need(u.lv);const o=st(u);if(!u.hero)petGrow(u);u.lv++;const n=st(u);u.hp+=n.mhp-o.mhp;let t=`${nm(u)}의 레벨이 ${u.lv}${j(''+u.lv,'으로','로')} 올랐다!`;
  if(u.hero){u.pts+=3;t+='\n성장 점수 3점을 얻었다. 「캐릭터」 창에서 저장한다.';const k=HSK.find(s=>s.lv==u.lv);if(k)t+=`\n새 기술 「${k.n}」을 익혔다!`}else{t=`${nm(u)} Lv${u.lv}! HP +${n.mhp-o.mhp} · 공격 +${n.atk-o.atk} · 방어 +${n.def-o.def} · 순발 +${n.spd-o.spd}`;const k=skills(u).find(q=>q[2]==u.lv);if(k){t+=`\n「${k[0]}」 기술을 익혔다! ${KIND[k[1]].d}.`;tip('skill')}}out.push(t)}return out}
 async function alloc(){const h=S.hero;while(h.pts>0){const s=st(h);log(`레벨이 올라 성장 점수가 생겼다. 남은 ${h.pts}점을 어디에 쓸까?\n지금 HP ${s.mhp} · 공격 ${s.atk} · 방어 ${s.def} · 속도 ${s.spd}`);const i=await choose(['체력 (HP +5)','완력 (공격 +1)','맷집 (방어 +1)','순발 (속도 +1)']);h.a[i]++;h.pts--;if(i==0)h.hp+=5;hud()}}
@@ -915,7 +915,7 @@ function bagWin(){return new Promise(res=>{let tab='bag',sel=null,note='',drop=f
    else if(cur.t=='acc'){const b=btn(cur.on?'빼기':'걸기',()=>{h.acc=cur.on?null:cur.a;h.hp=Math.min(h.hp,st(h).mhp);snd('buy');hud();note=`${cur.n}${j(cur.n,'을','를')} ${cur.on?'뺐다':'걸었다'}.`;draw()});b.setAttribute('aria-label',cur.n+(cur.on?' 빼기':' 걸기'));ac.append(b)}}
   else dt.append(mkEl('span'),mkEl('span','이 탭에는 아직 아무것도 없다.'));
   if(note){const p=mkEl('p',note,'note');p.setAttribute('role','status');p.style.margin='0';R.append(tb,gr,dt,p)}else R.append(tb,gr,dt);
-  const ft=mkEl('div');ft.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap';const sh=mkEl('span',`조개 ${S.sh.toLocaleString('en-US')}개`,'chip');sh.style.cssText='display:inline-flex;align-items:center;flex:none';ac.style.flex='1';ac.append(btn('닫기',shut));ft.append(sh,ac);R.append(ft);C.append(L,R);w.append(C)};
+  const ft=mkEl('div');ft.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap';const sh=mkEl('span',`스톤 ${S.sh.toLocaleString('en-US')}개`,'chip');sh.style.cssText='display:inline-flex;align-items:center;flex:none';ac.style.flex='1';ac.append(btn('닫기',shut));ft.append(sh,ac);R.append(ft);C.append(L,R);w.append(C)};
  // 쓰기: 누구에게 쓸지 고른다 (예전과 같은 규칙. 깨움 깃털은 쓰러진 동료에게만)
  const who=k=>{const tg=k=='feather'?S.pets.filter(p=>p.hp<=0):[S.hero,...S.pets.filter(p=>p.hp>0)],full=u=>k!='feather'&&!ITEM[k].bond&&!ITEM[k].book&&u.hp>=st(u).mhp;if(!tg.length){note='지금은 쓰러진 동료가 없다.';return draw()}
   const w=winOpen(`${ITEM[k].n}, 누구에게 쓸까?`,0,()=>draw());for(const u of tg){const b=mkEl('button',null,'rowp'),t=mkEl('span',`${nm(u)} Lv${u.lv}`);b.style.cssText='display:grid;grid-template-columns:1fr 1.2fr;gap:8px;align-items:center;width:100%;margin-bottom:6px;text-align:left';b.append(t,hpBar(u));b.setAttribute('aria-label',`${nm(u)} Lv${u.lv} HP ${u.hp}/${st(u).mhp}`);b.disabled=full(u);b.onclick=()=>{note=useItem(k,u);hud();save();draw()};w.append(b)}
@@ -998,9 +998,9 @@ const kc=id=>S.kc[id]||0;
 const SIDE={
  herb:{who:'약초꾼',t:'향긋풀 5포기 모으기',q:1,ask:['약초꾼: 약초탕에 넣을 향긋풀이 다 떨어졌어. 초원이나 밀림에서 반짝이는 풀을 밟으면 캘 수 있단다.','약초꾼: 다섯 포기만 모아다 줄래?'],prog:()=>[Math.min(5,S.fern),5],end:['약초꾼: 향이 참 좋구나! 이 목걸이는 내가 직접 엮은 거야.','풀잎 목걸이와 큰 약초 2개를 받았다!'],give(){S.fern-=5;S.inv.big+=2;return'fern'}},
  leaf:{who:'아이',t:'잎새비 보여 주기',q:1,ask:['아이: 있잖아, 귀가 잎사귀처럼 생긴 잎새비를 꼭 한번 만져 보고 싶어!','아이: 초원에서 길들여서 데려와 주면 안 돼?'],prog:()=>[S.pets.some(p=>p.id=='leaf')?1:0,1],end:['아이: 우아, 진짜 잎새비다! 귀가 보들보들해!','아이: 이건 내 보물인데 너한테 줄게. 잎새비는 계속 같이 다녀도 돼.','바람깃 장식과 깨움 깃털 1개를 받았다!'],give(){S.inv.feather++;return'plume'}},
- swamp:{who:'사냥꾼',t:'늪턱이 3마리 물리치기',q:2,k:'swamp',ask:['사냥꾼: 밀림의 늪턱이들이 사냥길을 막고 있어.','사냥꾼: 세 마리만 물리쳐 줘. 풍은 지에, 지는 수에 강하다는 걸 잊지 말고.'],prog:()=>[Math.min(3,kc('swamp')-S.side.swamp.b),3],end:['사냥꾼: 덕분에 길이 트였군. 내 사냥 이빨을 엮어 만든 목걸이다.','이빨 목걸이와 조개 120개를 받았다!'],give(){S.sh+=120;return'fangs'}},
+ swamp:{who:'사냥꾼',t:'늪턱이 3마리 물리치기',q:2,k:'swamp',ask:['사냥꾼: 밀림의 늪턱이들이 사냥길을 막고 있어.','사냥꾼: 세 마리만 물리쳐 줘. 풍은 지에, 지는 수에 강하다는 걸 잊지 말고.'],prog:()=>[Math.min(3,kc('swamp')-S.side.swamp.b),3],end:['사냥꾼: 덕분에 길이 트였군. 내 사냥 이빨을 엮어 만든 목걸이다.','이빨 목걸이와 스톤 120개를 받았다!'],give(){S.sh+=120;return'fangs'}},
  raise:{who:'조련사',t:'동료 하나를 Lv8까지 키우기',q:2,ask:['조련사: 어린 짐승을 끝까지 돌보는 사람은 드물어.','조련사: 동료 하나를 Lv8까지 키워서 보여 줘. 그러면 내 피리를 물려줄게.'],prog:()=>[Math.min(8,Math.max(0,...S.pets.map(p=>p.wl&&p.lv<=p.wl?0:p.lv))),8],end:['조련사: 눈빛이 아주 좋아. 사랑받고 자란 짐승이야.','조련 피리와 기력수 3개를 받았다!'],give(){S.inv.tonic+=3;return'pipe'}},
- four:{who:'노점 주인',t:'네 속성의 짐승을 모두 길들여 보기',q:2,ask:['노점 주인: 지, 수, 화, 풍. 네 속성의 짐승과 모두 벗이 된 사람이 있다던데, 정말일까?','노점 주인: 네가 해내면 귀한 구슬을 줄게. 길들인 뒤에 놓아주어도 괜찮아.'],prog:()=>{const d=Object.keys(S.dex).filter(k=>SP[k]);return[ELK.filter((e,i)=>d.some(k=>eaOf(k)[i]>0||EL0[k]==e)).length,4]},end:['노점 주인: 정말 해냈구나! 약속한 구슬이야.','네 속성 구슬과 조개 200개를 받았다!'],give(){S.sh+=200;return'bead'}},
+ four:{who:'노점 주인',t:'네 속성의 짐승을 모두 길들여 보기',q:2,ask:['노점 주인: 지, 수, 화, 풍. 네 속성의 짐승과 모두 벗이 된 사람이 있다던데, 정말일까?','노점 주인: 네가 해내면 귀한 구슬을 줄게. 길들인 뒤에 놓아주어도 괜찮아.'],prog:()=>{const d=Object.keys(S.dex).filter(k=>SP[k]);return[ELK.filter((e,i)=>d.some(k=>eaOf(k)[i]>0||EL0[k]==e)).length,4]},end:['노점 주인: 정말 해냈구나! 약속한 구슬이야.','네 속성 구슬과 스톤 200개를 받았다!'],give(){S.sh+=200;return'bead'}},
  rock:{who:'문지기',t:'바위등 3마리 물리치기',q:3,k:'rock',ask:['문지기: 붉은 산 동굴에 간다고? 거기 바위등은 등이 돌처럼 단단하지.','문지기: 세 마리를 물리치면 그 등껍질로 방패를 만들어 주마.'],prog:()=>[Math.min(3,kc('rock')-S.side.rock.b),3],end:['문지기: 이 정도 껍질이면 충분하다. 자, 받아라.','바위 방패와 큰 약초 3개를 받았다!'],give(){S.inv.big+=3;return'shield'}}};
 const sideOf=k=>{const d=SIDE[k],s=S.side[k];if(!s)return S.q>=d.q?'new':'';if(s.s==2)return'done';const[a,b]=d.prog();return a>=b?'ready':'on'};
 const sideLines=()=>sideL0().concat(reqLines(),window.V34W?q34Lines():[]),sideL0=()=>Object.keys(SIDE).filter(k=>['on','ready'].includes(sideOf(k))).map(k=>{const d=SIDE[k],[a,b]=d.prog();return a>=b?`${d.who}: ${d.t} (다 했다. 돌아가자)`:`${d.who}: ${d.t} (${a}/${b})`});
@@ -1027,7 +1027,7 @@ const matText=()=>Object.keys(MAT).filter(k=>matN(k)>0).map(k=>`${MAT[k].n} ×${
 // 물리친 짐승마다 재료를 굴려 가방에 넣고, 이번에 나온 것을 돌려준다 (길들인 짐승은 떨어뜨리지 않는다)
 function dropRoll(foes){const got={};for(const f of foes)if(!f.cap)for(const[k,p]of DROP[f.id]||[])if(MAT[k]&&Math.random()<p){got[k]=(got[k]||0)+1;S.mat[k]=matN(k)+1}return got}
 
-// 재료 부탁. q: 이 줄거리 단계부터 나온다, m 재료, n 개수, sh 조개, it [도구, 개수]
+// 재료 부탁. q: 이 줄거리 단계부터 나온다, m 재료, n 개수, sh 스톤, it [도구, 개수]
 const REQ=[
  {who:'노점 주인',q:1,m:'frond',n:4,sh:60,it:['herb',2],ask:'노점 주인: 열매를 쌀 넓은 잎사귀가 모자라. 초원의 잎새비가 가끔 떨어뜨린대.',end:'노점 주인: 딱 좋은 크기야! 열매가 한결 싱싱하겠어.'},
  {who:'사냥꾼',q:1,m:'horn',n:3,sh:70,it:['herb',2],ask:'사냥꾼: 사냥 나팔을 깎을 굽은 뿔이 필요해. 초원의 뿔몽이한테서 나오지.',end:'사냥꾼: 소리가 멀리까지 울리겠군. 고맙다.'},
@@ -1050,7 +1050,7 @@ const reqLines=()=>reqAct().filter(i=>S.rq.h[i]).map(i=>{const r=REQ[i],a=matN(r
 function marks(){const o=new Map();for(const k in SIDE){const s=sideOf(k);if(s=='new'||s=='ready')o.set(SIDE[k].who,s)}
  for(const i of reqAct()){const r=REQ[i];if(o.has(r.who))continue;if(!S.rq.h[i])o.set(r.who,'new');else if(reqReady(i))o.set(r.who,'ready')}return o}
 async function reqDone(i){const r=REQ[i],R=S.rq,[k,c]=r.it;S.mat[r.m]=matN(r.m)-r.n;S.sh+=r.sh;S.inv[k]=(S.inv[k]||0)+c;R.a=R.a.filter(a=>a!=i);delete R.h[i];R.c[i]=S.bw+3;R.d[i]=(R.d[i]||0)+1;snd('win');hud();
- await talk([r.end,`${MAT[r.m].n} ${r.n}개를 건넸다.\n조개 ${r.sh}개와 ${ITEM[k].n} ${c}개를 받았다!`]);save()}
+ await talk([r.end,`${MAT[r.m].n} ${r.n}개를 건넸다.\n스톤 ${r.sh}개와 ${ITEM[k].n} ${c}개를 받았다!`]);save()}
 // 마을 사람에게 말을 걸 때: 다 모은 재료가 있으면 먼저 건네고, 평소 대화가 끝난 뒤 새 재료 부탁이 있으면 듣는다
 async function npcTalk(n){const mine=()=>reqAct().find(i=>REQ[i].who==n.n),busy=Object.keys(SIDE).some(k=>SIDE[k].who==n.n&&['new','ready'].includes(sideOf(k)));let i=mine();
  if(i!=null&&reqReady(i)){await reqDone(i);if(n.f!=healer)return}
@@ -1063,7 +1063,7 @@ let resShut=null;
 function resultWin(o){return new Promise(res=>{const w=$('win'),cnt={},dl=mkEl('dl'),row=(a,b)=>dl.append(mkEl('dt',a),mkEl('dd',b)),ks=Object.keys(o.got),t0=now();let tm=0;
  o.foes.forEach(f=>{if(!f.cap)cnt[SP[f.id].n]=(cnt[SP[f.id].n]||0)+1});
  w.hidden=false;w.textContent='';w.scrollTop=0;w.append(mkEl('h2','사냥 결과'));
- row('물리친 짐승',Object.entries(cnt).map(([n,c])=>n+(c>1?' ×'+c:'')).join(', '));row('경험치',o.xs?o.xs.filter(q=>q[1]>0).map(([n,x])=>`${n} +${x}`).join(' · ')||'없음':'+'+o.xp);row('조개',`+${o.sh} (가진 조개 ${S.sh})`);
+ row('물리친 짐승',Object.entries(cnt).map(([n,c])=>n+(c>1?' ×'+c:'')).join(', '));row('경험치',o.xs?o.xs.filter(q=>q[1]>0).map(([n,x])=>`${n} +${x}`).join(' · ')||'없음':'+'+o.xp);row('스톤',`+${o.sh} (가진 스톤 ${S.sh})`);
  row('재료',ks.length?ks.map(k=>`${MAT[k].n} ×${o.got[k]}`).join(', '):'나오지 않았다');if(o.herb)row('주운 것','약초 ×1');w.append(dl);
  for(const t of o.ups)for(const l of t.split('\n'))w.append(mkEl('p',l,'note'));
  const b=mkEl('button','확인'),shut=f=>{if(resShut!=shut||(!f&&now()-t0<350))return;resShut=null;clearTimeout(tm);w.onclick=null;w.hidden=true;res()};
@@ -1080,7 +1080,7 @@ function autoSet(v,why){if(!v==!AUTO.on)return;
   AUTO.on=true;S.ao.mv=1;AUTO.go=0;AUTO.nx=0;AUTO.n=AUTO.xp=AUTO.sh=AUTO.mt=0;stopAll();path=[];dest=null;if(B)B.man=0;hideTip('auto');
   toast('자동 이동을 시작한다. 돌아다니며 싸움을 건다.\n「자동 이동 중」을 누르거나 직접 움직이면 멈춘다.'+(S.ao.bt?'':'\n싸움은 직접 한다. 싸움 중에 「자동 전투」를 누르면 알아서 싸운다.'),3600);save();ui();if(resShut)resShut(1);else autoKick();return}
  AUTO.on=false;S.ao.mv=0;save();AUTO.go=0;if(!B){path=[];dest=null}
- const t=AUTO.n?`\n싸움 ${AUTO.n}번 · 경험 ${AUTO.xp} · 조개 ${AUTO.sh}`+(AUTO.mt?` · 재료 ${AUTO.mt}개`:''):'';toast((why||'자동 이동을 멈췄다.')+t,why||t?5200:2000);ui()}
+ const t=AUTO.n?`\n싸움 ${AUTO.n}번 · 경험 ${AUTO.xp} · 스톤 ${AUTO.sh}`+(AUTO.mt?` · 재료 ${AUTO.mt}개`:''):'';toast((why||'자동 이동을 멈췄다.')+t,why||t?5200:2000);ui()}
 // 「자동」 단추. 직접 싸우느라 잠깐 멈춘 싸움에서 누르면 다시 알아서 싸운다
 function autoTap(){audio();snd('tap');if(B){if(S.ao.bt&&B.man){B.man=0;ui();toast('다시 알아서 싸운다.',1500);autoKick();return}S.ao.bt=S.ao.bt?0:1;B.man=0;save();ui();toast(S.ao.bt?'자동 전투를 켰다. 싸움을 알아서 한다.':'자동 전투를 껐다. 직접 명령한다.',1800);if(S.ao.bt)autoKick();return}autoSet(!AUTO.on)}
 // 전투에서 명령을 고르던 중에 자동이 켜지면 그 고르기를 닫는다. 맨 위 명령 고르기(chTop)는 -1로 끝내고, 그 아래 고르기는 「뒤로」를 눌러 맨 위로 돌아가게 한다
@@ -1138,16 +1138,16 @@ function guide(){if(LAND)return landGuide();const M=MAPS[S.map],back={village:0,
 /* ---------- 마을 사람들 ---------- */
 async function elder(){
  if(S.q==0){await talk(['촌장: 나루야, 이제 너도 부족의 사냥꾼이 될 나이구나.','촌장: 우리 부족은 짐승과 싸우지 않고 벗이 되어 함께 살아왔단다.','촌장: 초원에서 짐승 한 마리를 길들여 오너라. 다 자란 짐승도 따르지만, Lv1인 어린 녀석부터 키워야 가장 튼튼하게 자란단다.','촌장: 너무 세게 치면 쓰러지고 만단다. 살짝 약하게 만든 뒤 손을 내밀거라.','약초 5개를 받았다!\n싸움에서 짐승을 약하게 만든 뒤 「포획」을 고르면 된다.']);S.inv.herb+=5;S.q=1;tip('mark')}
- else if(S.q==1){if(!S.pets.length)await talk(['촌장: 아직 벗을 만나지 못했구나. 초원의 길을 벗어나 걷다 보면 짐승을 만날 게다. 약하게 만든 뒤 손을 내밀거라.']);else{await talk([`촌장: 오, ${nm(S.pets[0])}${j(nm(S.pets[0]),'과','와')} 벗이 되었구나! 훌륭하다.`,'촌장: 요즘 동북쪽 안개 밀림의 짐승들이 사나워졌단다. 여섯 마리만 물리쳐 기세를 꺾어 다오.','촌장: 동문을 나서 호숫가 길을 따라가다 다리를 건너면 밀림이란다.','조개 100개와 약초 3개를 받았다! 안개 밀림으로 가는 길이 열렸다.']);S.sh+=100;S.inv.herb+=3;S.q=2;S.kills=0}}
+ else if(S.q==1){if(!S.pets.length)await talk(['촌장: 아직 벗을 만나지 못했구나. 초원의 길을 벗어나 걷다 보면 짐승을 만날 게다. 약하게 만든 뒤 손을 내밀거라.']);else{await talk([`촌장: 오, ${nm(S.pets[0])}${j(nm(S.pets[0]),'과','와')} 벗이 되었구나! 훌륭하다.`,'촌장: 요즘 동북쪽 안개 밀림의 짐승들이 사나워졌단다. 여섯 마리만 물리쳐 기세를 꺾어 다오.','촌장: 동문을 나서 호숫가 길을 따라가다 다리를 건너면 밀림이란다.','스톤 100개와 약초 3개를 받았다! 안개 밀림으로 가는 길이 열렸다.']);S.sh+=100;S.inv.herb+=3;S.q=2;S.kills=0}}
  else if(S.q==2){if(S.kills<6)await talk([`촌장: 밀림의 짐승을 여섯 마리 물리쳐 다오. 지금까지 ${S.kills}마리로구나.`]);else{await talk(['촌장: 수고했다. 그런데 짐승들이 사나워진 까닭을 알아냈단다.','촌장: 붉은 산 동굴의 주인 타오름이 깨어나 온 숲을 달구고 있어. 네가 가서 잠재워 다오.','촌장: 이 뼈창을 가져가거라. 화 속성 짐승에게는 수 속성의 벗이 힘이 될 게다.','뼈창을 받았다! 마을 북쪽 붉은 산 동굴로 가는 길이 열렸다.']);if(WEP[S.hero.wep].v<WEP.spear.v)S.hero.wep='spear';S.q=3}}
- else if(S.q==3){if(!S.boss)await talk(['촌장: 타오름은 마을 북쪽 붉은 산 기슭의 동굴 가장 깊은 곳에 있단다.','촌장: 서두르지 말거라. Lv12쯤 자란 뒤에 수 속성의 벗을 데리고, 약초를 넉넉히 챙겨 가야 한다. 화가 나면 불길이 더 거세지니 끝까지 마음을 놓지 말고.']);else{await talk(['촌장: 산의 열기가 가라앉았구나! 네가 해냈어, 나루야.','촌장: 오늘부터 너는 돌바람 부족의 으뜸 사냥꾼이다.','비늘갑옷과 조개 300개를 받았다!\n이야기는 여기까지. 이제 자유롭게 동료를 모으고 키워 보자.']);if(ARM[S.hero.arm].v<ARM.scale.v)S.hero.arm='scale';S.sh+=300;S.q=4}}
+ else if(S.q==3){if(!S.boss)await talk(['촌장: 타오름은 마을 북쪽 붉은 산 기슭의 동굴 가장 깊은 곳에 있단다.','촌장: 서두르지 말거라. Lv12쯤 자란 뒤에 수 속성의 벗을 데리고, 약초를 넉넉히 챙겨 가야 한다. 화가 나면 불길이 더 거세지니 끝까지 마음을 놓지 말고.']);else{await talk(['촌장: 산의 열기가 가라앉았구나! 네가 해냈어, 나루야.','촌장: 오늘부터 너는 돌바람 부족의 으뜸 사냥꾼이다.','비늘갑옷과 스톤 300개를 받았다!\n이야기는 여기까지. 이제 자유롭게 동료를 모으고 키워 보자.']);if(ARM[S.hero.arm].v<ARM.scale.v)S.hero.arm='scale';S.sh+=300;S.q=4}}
  else await talk(['촌장: 으뜸 사냥꾼 나루야, 오늘도 벗들과 좋은 하루 보내거라.']);
  save()}
 async function healer(){await talk(['약초꾼: 어서 와. 따뜻한 약초탕에 몸을 담그렴.']);healAll();snd('heal');await talk(['나루와 동료들이 모두 기운을 되찾았다!']);await side('herb');save()}
 async function trainer(){if(await side('raise'))return;await talk(['조련사: 짐승에게는 지, 수, 화, 풍 네 속성이 있어. 지는 수를, 수는 화를, 화는 풍을, 풍은 지를 이기지. 두 속성이 섞인 짐승도 많아.','조련사: 다 자란 짐승도 길들일 수 있지만 야생에서 자란 만큼은 힘이 덜 붙어. Lv1 어릴 때부터 키운 아이가 자질에 따라 가장 세게 자라지.','조련사: 같은 짐승이라도 타고난 자질이 달라. S가 으뜸이고 C가 가장 낮아. 마음에 드는 아이를 찾아봐.','조련사: 동료는 다섯 마리까지 데리고 다닐 수 있고, 싸움에는 두 마리까지 함께 나서. 메뉴에서 앞장설 아이를 바꿀 수 있어.'])}
-async function shop(){for(;;){log(`상인: 좋은 물건 많아! (가진 조개 ${S.sh})`);const i=await choose(['도구','무기','갑옷','나가기']);if(i==3)break;
+async function shop(){for(;;){log(`상인: 좋은 물건 많아! (가진 스톤 ${S.sh})`);const i=await choose(['도구','무기','갑옷','나가기']);if(i==3)break;
  for(;;){const list=i==0?Object.entries(ITEM).filter(e=>!e[1].off).map(([k,v])=>({k,n:`${v.n} ${v.p}`,p:v.p,d:v.d})):i==1?[['axe',120],['spear',320],['blade',650]].map(([k,p])=>({k,n:`${WEP[k].n} ${p}`,p,d:`공격 +${WEP[k].v}`,own:WEP[S.hero.wep].v>=WEP[k].v})):[['hide',100],['bone',280],['scale',620]].map(([k,p])=>({k,n:`${ARM[k].n} ${p}`,p,d:`방어 +${ARM[k].v}`,own:ARM[S.hero.arm].v>=ARM[k].v}));
-  log(`가진 조개 ${S.sh}\n`+list.map(o=>`${o.n}조개 · ${o.d}${i==0?' · 보유 '+S.inv[o.k]:o.own?' · 더 좋은 것을 쓰는 중':''}`).join('\n'));
+  log(`가진 스톤 ${S.sh}\n`+list.map(o=>`${o.n}스톤 · ${o.d}${i==0?' · 보유 '+S.inv[o.k]:o.own?' · 더 좋은 것을 쓰는 중':''}`).join('\n'));
   const c=await choose([...list.map(o=>({t:o.n,dis:S.sh<o.p||o.own})),'뒤로']);if(c==list.length)break;const o=list[c];snd('buy');S.sh-=o.p;if(i==0)S.inv[o.k]++;else if(i==1)S.hero.wep=o.k;else S.hero.arm=o.k;hud()}}
  save()}
 const mkBoss=()=>{const b=mk('lord',14);b.g=[1,1,1,1];delete b.v;delete b.v0;const s=st(b);b.hp=Math.round(s.mhp*(1-Math.min(.4,.1*(S.bl||0))));return b};
@@ -1793,7 +1793,7 @@ async function battle(foes,boss,opt={}){mode='battle';held=null;const hero=S.her
    if(xp){S.sh+=sh;S.bw++;const got=dropRoll(foes),herb=Math.random()<.18;if(herb)S.inv.herb++;if(AUTO.on){AUTO.n++;AUTO.xp+=(B.kx&&B.kx.get(hero))||0;AUTO.sh+=sh;for(const k in got)AUTO.mt+=got[k]}await msg('싸움에서 이겼다!',700);
     const xs=xpShare(),ups=[];for(const[u,x]of xs){const dn=u.hp<=0;ups.push(...gain(u,x));if(dn)u.hp=0}if(ups.length)snd('level');hud();await resultWin({foes,xp,sh,got,herb,ups,xs:xs.map(([u,x])=>[nm(u),x])})}
    if(boss){if(opt.onWin)await opt.onWin();else{S.boss=true;await talk(['타오름은 불길을 거두고 깊은 잠에 빠져들었다.','동굴의 열기가 서서히 식어 간다. 촌장에게 돌아가자.'])}}}
-  if(r=='lose'&&!B.test&&opt.soft){snd('lose');healAll()}else if(r=='lose'&&!B.test){snd('lose');await talk(['눈앞이 캄캄해졌다…','정신을 차려 보니 마을 약초꾼의 움막이었다. 조개를 조금 잃어버렸다.']);if(boss&&!opt.id){S.bl=(S.bl||0)+1;await talk(['약초꾼: 타오름과 싸웠구나. 수 속성의 벗을 앞세우고 큰 약초를 넉넉히 챙겨 가렴. 불길이 거세지면 방어로 버티는 것도 방법이야.','약초꾼: 그래도 헛된 싸움은 아니었어. 타오름도 상처를 입어 다음에는 HP가 줄어 있을 거야.'])}S.sh=Math.round(S.sh*.8);S.map='village';[S.x,S.y]=LAND?landHeal():[4,10];S.fx=S.x;S.fy=S.y;S.dir=0;healAll();autoSet(0,'싸움에서 져서 자동 사냥을 멈췄다.')}
+  if(r=='lose'&&!B.test&&opt.soft){snd('lose');healAll()}else if(r=='lose'&&!B.test){snd('lose');await talk(['눈앞이 캄캄해졌다…','정신을 차려 보니 마을 약초꾼의 움막이었다. 스톤을 조금 잃어버렸다.']);if(boss&&!opt.id){S.bl=(S.bl||0)+1;await talk(['약초꾼: 타오름과 싸웠구나. 수 속성의 벗을 앞세우고 큰 약초를 넉넉히 챙겨 가렴. 불길이 거세지면 방어로 버티는 것도 방법이야.','약초꾼: 그래도 헛된 싸움은 아니었어. 타오름도 상처를 입어 다음에는 HP가 줄어 있을 거야.'])}S.sh=Math.round(S.sh*.8);S.map='village';[S.x,S.y]=LAND?landHeal():[4,10];S.fx=S.x;S.fy=S.y;S.dir=0;healAll();autoSet(0,'싸움에서 져서 자동 사냥을 멈췄다.')}
   foes.forEach(f=>delete f.nick);B=null;AUTO.nx=now()+450;hideTip('fight');hideTip('tame');mode='map';save();idle();return r};
  for(;;){
   for(let i=B.pets.length-1;i>=0;i--)if(B.pets[i].hp<=0){const nx=S.pets.find(p=>p.hp>0&&p!=B.rp&&!B.pets.includes(p));if(nx){B.pets[i]=nx;place();await msg(`${nm(nx)}${j(nm(nx),'이','가')} 대신 앞으로 나섰다!`,800)}else B.pets.splice(i,1)}activePet();
@@ -2285,9 +2285,9 @@ const gName=(t,k)=>{const n=GT[t][k].n,e=t=='wep'?enhN('w_'+k):t=='arm'?enhN('a_
 const gDesc=(t,k)=>t=='wep'?`공격 +${wepV(k)}`:t=='arm'?`방어 +${armV(k)}`:t=='acc'?ACC[k].d:ITEM[k].d;
 const gOwn=(t,k)=>t=='acc'?S.accs.includes(k):t=='item'?false:S.eq[t].includes(k);
 function eqSync(){for(const[t,k]of[['wep',S.hero.wep],['arm',S.hero.arm]])if(!S.eq[t].includes(k))S.eq[t].push(k)}
-// 장비나 도구를 얻는다. 이미 가진 장비면 조개로 바꿔 준다. 돌려주는 값: 알림 글
+// 장비나 도구를 얻는다. 이미 가진 장비면 스톤으로 바꿔 준다. 돌려주는 값: 알림 글
 function gearGet(t,k,n=1){if(!GT[t]||!GT[t][k])return'';if(t=='item'){S.inv[k]=(S.inv[k]||0)+n;return`${ITEM[k].n} ×${n}`}
- if(gOwn(t,k)){const v=Math.round((GT[t][k].p||200)*.3);S.sh+=v;return`${GT[t][k].n} (이미 있어 조개 ${v}개로 바꿨다)`}
+ if(gOwn(t,k)){const v=Math.round((GT[t][k].p||200)*.3);S.sh+=v;return`${GT[t][k].n} (이미 있어 스톤 ${v}개로 바꿨다)`}
  if(t=='acc')S.accs.push(k);else{eqSync();S.eq[t].push(k)}return`${GT[t][k].n} [${GRN[gGr(t,k)]}]`}
 function gearOn(t,k){const h=S.hero;if(h.lv<gLv(t,k))return false;if(t=='acc')h.acc=k;else h[t]=k;h.hp=Math.min(h.hp,st(h).mhp);hud();return true}
 // 지금 것보다 좋고 입을 수 있으면 바로 바꿔 든다 (상점, 제작)
@@ -2325,25 +2325,25 @@ function equipWin(){return new Promise(res=>{let tab='wep',sel=null,note='';eqSy
 
 /* ----- 상점 (지역마다 파는 것이 다르다), 팔기 ----- */
 async function shop34(id){const P=V34.shop&&V34.shop[id];if(!P)return shop();eqSync();
- for(;;){log(`${P.n}: ${P.hi} (가진 조개 ${S.sh})`);const cats=[['도구','item'],['무기','wep'],['갑옷','arm'],['장신구','acc']].filter(c=>P[c[1]]&&P[c[1]].some(k=>GT[c[1]][k]));const i=await choose([...cats.map(c=>c[0]),'팔기','나가기']);if(i<0||i>cats.length)break;if(i==cats.length){await sell34();continue}
+ for(;;){log(`${P.n}: ${P.hi} (가진 스톤 ${S.sh})`);const cats=[['도구','item'],['무기','wep'],['갑옷','arm'],['장신구','acc']].filter(c=>P[c[1]]&&P[c[1]].some(k=>GT[c[1]][k]));const i=await choose([...cats.map(c=>c[0]),'팔기','나가기']);if(i<0||i>cats.length)break;if(i==cats.length){await sell34();continue}
   const T=cats[i][1];for(;;){const list=P[T].filter(k=>GT[T][k]).map(k=>({k,n:GT[T][k].n,p:GT[T][k].p||0,own:T!='item'&&gOwn(T,k),lv:T=='item'?0:gLv(T,k)}));
-   log(`가진 조개 ${S.sh}\n`+list.map(o=>`${o.n} ${o.p}조개 · ${gDesc(T,o.k)}${T=='item'?' · 보유 '+(S.inv[o.k]||0):o.own?' · 가지고 있다':` · Lv${o.lv}부터`}`).join('\n'));
+   log(`가진 스톤 ${S.sh}\n`+list.map(o=>`${o.n} ${o.p}스톤 · ${gDesc(T,o.k)}${T=='item'?' · 보유 '+(S.inv[o.k]||0):o.own?' · 가지고 있다':` · Lv${o.lv}부터`}`).join('\n'));
    const c=await choose([...list.map(o=>({t:`${o.n} ${o.p}`,dis:S.sh<o.p||o.own})),'뒤로']);if(c<0||c==list.length)break;const o=list[c];snd('buy');S.sh-=o.p;if(T=='item')S.inv[o.k]=(S.inv[o.k]||0)+1;else{gearGet(T,o.k);const on=gearAuto(T,o.k);toast(on?`${o.n}${j(o.n,'을','를')} 바로 들었다.`:S.hero.lv<o.lv?`${o.n}${j(o.n,'은','는')} Lv${o.lv}부터 쓸 수 있다. 메뉴의 「장비」에 넣어 두었다.`:`${o.n}${j(o.n,'을','를')} 샀다. 메뉴의 「장비」에서 바꿔 든다.`)}hud()}}
  save()}
 async function sell34(){for(;;){const ms=Object.keys(MAT).filter(k=>matN(k)>0),gs=[...S.eq.wep.filter(k=>k!=S.hero.wep&&k!='club').map(k=>['wep',k]),...S.eq.arm.filter(k=>k!=S.hero.arm&&k!='none').map(k=>['arm',k])];
-  if(!ms.length&&!gs.length){await msg('팔 만한 것이 없다.');return}log(`무엇을 팔까? (가진 조개 ${S.sh})\n재료는 가진 만큼 모두 판다. 부탁에 쓸 재료는 남겨 두자.`);
-  const o=[...ms.map(k=>({t:`${MAT[k].n} ×${matN(k)} → ${(MAT[k].p||5)*matN(k)}조개`,f:()=>{S.sh+=(MAT[k].p||5)*matN(k);S.mat[k]=0}})),...gs.map(([t,k])=>({t:`${gName(t,k)} → ${Math.round((GT[t][k].p||300)*.4)}조개`,f:()=>{S.sh+=Math.round((GT[t][k].p||300)*.4);S.eq[t]=S.eq[t].filter(x=>x!=k);delete S.enh[(t=='wep'?'w_':'a_')+k]}}))];
+  if(!ms.length&&!gs.length){await msg('팔 만한 것이 없다.');return}log(`무엇을 팔까? (가진 스톤 ${S.sh})\n재료는 가진 만큼 모두 판다. 부탁에 쓸 재료는 남겨 두자.`);
+  const o=[...ms.map(k=>({t:`${MAT[k].n} ×${matN(k)} → ${(MAT[k].p||5)*matN(k)}스톤`,f:()=>{S.sh+=(MAT[k].p||5)*matN(k);S.mat[k]=0}})),...gs.map(([t,k])=>({t:`${gName(t,k)} → ${Math.round((GT[t][k].p||300)*.4)}스톤`,f:()=>{S.sh+=Math.round((GT[t][k].p||300)*.4);S.eq[t]=S.eq[t].filter(x=>x!=k);delete S.enh[(t=='wep'?'w_':'a_')+k]}}))];
   const i=await choose([...o.map(x=>x.t),'뒤로']);if(i<0||i==o.length)return;o[i].f();snd('buy');hud()}}
 
 /* ----- 대장간: 제작과 강화 ----- */
 const needTxt=n=>Object.keys(n).map(k=>`${MAT[k]?MAT[k].n:k} ${matN(k)}/${n[k]}`).join(', ');
 async function forge34(){eqSync();await talk(['무쇠: 어서 와. 재료만 가져오면 뭐든 두드려 주지.']);
- for(;;){log(`무쇠: 뭘 해 줄까? (가진 조개 ${S.sh})`);const i=await choose(['장비 만들기','지금 든 장비 강화하기','나가기']);if(i!=0&&i!=1)break;
+ for(;;){log(`무쇠: 뭘 해 줄까? (가진 스톤 ${S.sh})`);const i=await choose(['장비 만들기','지금 든 장비 강화하기','나가기']);if(i!=0&&i!=1)break;
   if(i==0)for(;;){const R=(V34.craft||[]).filter(r=>GT[r.out[0]]&&GT[r.out[0]][r.out[1]]),can=r=>S.hero.lv>=(r.lv||1)&&S.sh>=(r.sh||0)&&Object.keys(r.need).every(k=>matN(k)>=r.need[k])&&!(r.out[0]!='item'&&gOwn(r.out[0],r.out[1]));
-    log('만들 수 있는 것\n'+R.map(r=>`${GT[r.out[0]][r.out[1]].n} · ${gDesc(r.out[0],r.out[1])} · ${needTxt(r.need)}, 조개 ${r.sh||0}${S.hero.lv<(r.lv||1)?` · Lv${r.lv}부터`:''}${r.out[0]!='item'&&gOwn(r.out[0],r.out[1])?' · 가지고 있다':''}`).join('\n'));
+    log('만들 수 있는 것\n'+R.map(r=>`${GT[r.out[0]][r.out[1]].n} · ${gDesc(r.out[0],r.out[1])} · ${needTxt(r.need)}, 스톤 ${r.sh||0}${S.hero.lv<(r.lv||1)?` · Lv${r.lv}부터`:''}${r.out[0]!='item'&&gOwn(r.out[0],r.out[1])?' · 가지고 있다':''}`).join('\n'));
     const c=await choose([...R.map(r=>({t:GT[r.out[0]][r.out[1]].n,dis:!can(r)})),'뒤로']);if(c<0||c==R.length)break;const r=R[c];for(const k in r.need)S.mat[k]=matN(k)-r.need[k];S.sh-=r.sh||0;const t=gearGet(r.out[0],r.out[1]);if(r.out[0]!='item')gearAuto(r.out[0],r.out[1]);snd('level');await talk([`무쇠: 좋아, 다 됐다!\n${t}${j(t,'을','를')} 얻었다.`]);hud()}
   else for(;;){const h=S.hero,L=[['wep',h.wep,'w_'],['arm',h.arm,'a_']].filter(x=>x[1]!='none'),cost=(t,k,p)=>{const e=enhN(p+k);return{sh:120*(e+1)*gGr(t,k),ore:e+1,e}};
-    log('강화하면 무기는 공격, 갑옷은 방어가 2씩 오른다 (최대 +5).\n'+L.map(([t,k,p])=>{const c=cost(t,k,p);return`${gName(t,k)} · ${c.e>=ENHMAX?'더 강화할 수 없다':`조개 ${c.sh}, 단단한 광석 ${matN('ore')}/${c.ore}`}`}).join('\n')+'\n단단한 광석은 붉은 산과 굴의 바위에서 캔다.');
+    log('강화하면 무기는 공격, 갑옷은 방어가 2씩 오른다 (최대 +5).\n'+L.map(([t,k,p])=>{const c=cost(t,k,p);return`${gName(t,k)} · ${c.e>=ENHMAX?'더 강화할 수 없다':`스톤 ${c.sh}, 단단한 광석 ${matN('ore')}/${c.ore}`}`}).join('\n')+'\n단단한 광석은 붉은 산과 굴의 바위에서 캔다.');
     const c=await choose([...L.map(([t,k,p])=>{const q=cost(t,k,p);return{t:gName(t,k)+' 강화',dis:q.e>=ENHMAX||S.sh<q.sh||matN('ore')<q.ore}}),'뒤로']);if(c<0||c==L.length)break;const[t,k,p]=L[c],q=cost(t,k,p);S.sh-=q.sh;S.mat.ore=matN('ore')-q.ore;S.enh[p+k]=q.e+1;snd('level');await talk([`무쇠: 쾅, 쾅! …됐다.\n${gName(t,k)}${j(GT[t][k].n,'이','가')} 되었다.`]);hud()}}
  save()}
 
@@ -2354,8 +2354,8 @@ function gearDrop(area){const out=[];for(const[t,k,p]of(V34.drop&&V34.drop[area]
  도감은 종 등록부(SP)를 그대로 읽으므로 species.js 에 종을 더하면 저절로 늘어난다. 진화표는 data/v34_data.js 의 evo.
  저장: S.sn 만난 종, S.dex 길들인 종(예전 그대로), 펫마다 bd 친밀도(0~100), aw 각성했는지, S.box 맡긴 펫 */
 // 보상 주기 {sh, item:[[키,개수]], mat:[[키,개수]], gear:[[종류,키]]} → 알림 글
-function rwd(r){const out=[];if(!r)return'';if(r.sh){S.sh+=r.sh;out.push(`조개 ${r.sh}개`)}for(const[k,n]of r.item||[])if(ITEM[k]){S.inv[k]=(S.inv[k]||0)+n;out.push(`${ITEM[k].n} ×${n}`)}for(const[k,n]of r.mat||[])if(MAT[k]){S.mat[k]=matN(k)+n;out.push(`${MAT[k].n} ×${n}`)}for(const[t,k]of r.gear||[]){const x=gearGet(t,k);if(x)out.push(x)}return out.join(', ')}
-const rwdTxt=r=>[r.sh?`조개 ${r.sh}`:'',...(r.item||[]).map(([k,n])=>ITEM[k]?`${ITEM[k].n} ×${n}`:''),...(r.mat||[]).map(([k,n])=>MAT[k]?`${MAT[k].n} ×${n}`:''),...(r.gear||[]).map(([t,k])=>GT[t]&&GT[t][k]?GT[t][k].n:'')].filter(Boolean).join(', ');
+function rwd(r){const out=[];if(!r)return'';if(r.sh){S.sh+=r.sh;out.push(`스톤 ${r.sh}개`)}for(const[k,n]of r.item||[])if(ITEM[k]){S.inv[k]=(S.inv[k]||0)+n;out.push(`${ITEM[k].n} ×${n}`)}for(const[k,n]of r.mat||[])if(MAT[k]){S.mat[k]=matN(k)+n;out.push(`${MAT[k].n} ×${n}`)}for(const[t,k]of r.gear||[]){const x=gearGet(t,k);if(x)out.push(x)}return out.join(', ')}
+const rwdTxt=r=>[r.sh?`스톤 ${r.sh}`:'',...(r.item||[]).map(([k,n])=>ITEM[k]?`${ITEM[k].n} ×${n}`:''),...(r.mat||[]).map(([k,n])=>MAT[k]?`${MAT[k].n} ×${n}`:''),...(r.gear||[]).map(([t,k])=>GT[t]&&GT[t][k]?GT[t][k].n:'')].filter(Boolean).join(', ');
 function bondAdd(p,n){const o=p.bd||0;p.bd=Math.max(0,Math.min(100,o+n));return p.bd-o}
 const dexSt=id=>S.dex[id]?2:S.sn[id]?1:0,dexIds=()=>Object.keys(SP),dexN=()=>dexIds().filter(k=>S.dex[k]).length;
 // 그 종이 나오는 지역과 레벨
@@ -2524,9 +2524,9 @@ async function sqTalk(k){const q=SQ[k],s=sqOf(k);if(s==2)return false;if(!s){S.s
 
 /* ----- 사냥 의뢰 (되풀이): 사냥꾼이 레벨에 맞는 짐승을 골라 준다 ----- */
 async function hunt34(){const h=S.hq;if(h&&SP[h.id]){const n=Math.min(h.n,kc(h.id)-h.b);if(n<h.n){await talk([`사냥꾼: ${SP[h.id].n} ${h.n}마리 의뢰는 아직이군. (${n}/${h.n}) ${MAPS[h.z].n}에 가면 만날 수 있어.`]);const i=await choose(['계속한다','의뢰를 그만둔다']);if(i==1){S.hq=null;save()}return}
-  S.hq=null;S.sh+=h.sh;S.inv.big=(S.inv.big||0)+1;S.fl.hqn=(S.fl.hqn|0)+1;snd('level');await talk([`사냥꾼: 솜씨가 좋군! 약속한 조개 ${h.sh}개와 큰 약초다. (끝낸 의뢰 ${S.fl.hqn}번)`]);save();hud();return}
+  S.hq=null;S.sh+=h.sh;S.inv.big=(S.inv.big||0)+1;S.fl.hqn=(S.fl.hqn|0)+1;snd('level');await talk([`사냥꾼: 솜씨가 좋군! 약속한 스톤 ${h.sh}개와 큰 약초다. (끝낸 의뢰 ${S.fl.hqn}번)`]);save();hud();return}
  const zs=Object.keys(MAPS).filter(k=>MAPS[k].enc&&MAPS[k].enc.lv[0]<=S.hero.lv+1&&!(MAPS[k].need&&S.q<MAPS[k].need)).sort((a,b)=>MAPS[b].enc.lv[0]-MAPS[a].enc.lv[0]).slice(0,3),opts=zs.map(z=>{const e=MAPS[z].enc.t.slice().sort((a,b)=>b[1]-a[1])[ri(0,1)]||MAPS[z].enc.t[0];return{id:e[0],z,n:5,sh:60+MAPS[z].enc.lv[0]*22}});
- if(!opts.length){await talk(['사냥꾼: 아직 맡길 만한 의뢰가 없군.']);return}log('사냥꾼: 사냥 의뢰를 받아 볼 텐가? 다섯 마리를 물리치고 돌아오면 사례하지.\n'+opts.map(o=>`${MAPS[o.z].n}의 ${SP[o.id].n} ${o.n}마리 · 조개 ${o.sh}`).join('\n'));
+ if(!opts.length){await talk(['사냥꾼: 아직 맡길 만한 의뢰가 없군.']);return}log('사냥꾼: 사냥 의뢰를 받아 볼 텐가? 다섯 마리를 물리치고 돌아오면 사례하지.\n'+opts.map(o=>`${MAPS[o.z].n}의 ${SP[o.id].n} ${o.n}마리 · 스톤 ${o.sh}`).join('\n'));
  const i=await choose([...opts.map(o=>`${SP[o.id].n} (${MAPS[o.z].n})`),'다음에']);const o=opts[i];if(!o)return;S.hq={...o,b:kc(o.id)};snd('buy');await talk([`사냥 의뢰를 맡았다: ${MAPS[o.z].n}의 ${SP[o.id].n} ${o.n}마리`]);save();hud()}
 
 /* ----- 상자, 채집, 숨은 곳 ----- */
@@ -2549,7 +2549,7 @@ function winExtra(o){const ex=[],area=B?B.area:S.map,n=o.foes.filter(f=>!f.cap).
 if(W34.ok){const V=hubAt('start'),near=(k,dx,dy)=>{const h=hubAt(k);return spot(h[0]+dx,h[1]+dy,0,10)};
  // 돌바람 마을: 대장간, 여관, 길잡이. 기존 사람들에게 기능을 더한다
  addNpc34('smith','대장장이 무쇠','smith',spot(V[0]+7,V[1]+8,0,10),forge34);
- addNpc34('inn','여관 주인 다래','inn',spot(V[0]-8,V[1]+7,0,10),async()=>{for(;;){log(`다래: 어서 와요, 돌바람 여관이에요. 하룻밤 20조개. (가진 조개 ${S.sh})`);const i=await choose([{t:'쉬어 간다 (20조개)',dis:S.sh<20},'소문을 듣는다','나간다']);if(i==0){S.sh-=20;healAll();snd('heal');await talk(['푹 쉬었다. 나루와 동료들이 모두 기운을 되찾았다! (쓰러진 동료도 일어났다)']);save();hud()}
+ addNpc34('inn','여관 주인 다래','inn',spot(V[0]-8,V[1]+7,0,10),async()=>{for(;;){log(`다래: 어서 와요, 돌바람 여관이에요. 하룻밤 20스톤. (가진 스톤 ${S.sh})`);const i=await choose([{t:'쉬어 간다 (20스톤)',dis:S.sh<20},'소문을 듣는다','나간다']);if(i==0){S.sh-=20;healAll();snd('heal');await talk(['푹 쉬었다. 나루와 동료들이 모두 기운을 되찾았다! (쓰러진 동료도 일어났다)']);save();hud()}
    else if(i==1)await talk(['다래: '+pick(['폭포 뒤쪽에 맑은 샘이 있대요. 마시면 기운이 난다나요.','모래굴 안쪽에서 밤마다 울음소리가 난대요.','상자는 길에서 조금 벗어난 풀밭에 많대요. 반짝이는 자리는 재료를 캘 수 있고요.','짐승을 재우거나 독을 걸면 길들이기가 쉬워진대요.','친밀도가 높은 펫은 경험치를 더 받는대요. 노점에서 먹이를 팔아요.','대장장이 무쇠 씨는 단단한 광석만 있으면 장비를 더 세게 두드려 준대요.','고원은 Lv18은 되어야 버틴대요. 눈매라는 사냥꾼이 장비를 판다던데요.'])]);else break}});
  addNpc34('guide','길잡이 바람이','guide',spot(V[0]+12,V[1]-2,0,10),async()=>{for(;;){log('바람이: 대륙 길이라면 나한테 물어봐!');const i=await choose(['지역과 권장 레벨','탐험 보상 받기','나간다']);
    if(i==0)await talk(['바람이: 마을 → 바람풀 초원(Lv1~3) → 물빛 호숫가(Lv3~5) → 남쪽 곶(Lv4~7), 안개 밀림(Lv4~6) → 동쪽 해안(Lv6~9)과 해안 마을.','바람이: 그다음은 붉은 산(Lv8~11)과 붉은 산 동굴(Lv10~13). 남쪽 마른 들(Lv12~16)에는 야영지가 있고 그 아래가 모래굴(Lv15~19).','바람이: 북쪽 고원(Lv18~23)과 바람굴(Lv22~27)이 가장 험해. 레벨이 모자란 지역에 들어서려 하면 내가 알려 준 대로 한 번 물어볼 거야.','바람이: 지도 창의 「세계」에서 지역마다 권장 레벨을 볼 수 있어.']);
@@ -2565,7 +2565,7 @@ if(W34.ok){const V=hubAt('start'),near=(k,dx,dy)=>{const h=hubAt(k);return spot(
   if(c==1){S.ch=2;S.fl.ck=0;await talk(['물마루 어른: 촌장이 보낸 아이로구나. 보다시피 그물이 비어 돌아온 지 오래일세.','물마루 어른: 바닷가 짐승들이 사나워져 고깃배를 띄울 수가 없어. 동쪽 해안에서 여덟 마리만 쫓아 주게.','[2장] 동쪽 해안의 짐승을 물리치자. (0/8)'])}
   else if(c==2){if((S.fl.ck|0)<8)return talk([`물마루 어른: 아직 바닷가가 시끄럽구먼. (${S.fl.ck|0}/8)`]);S.ch=3;const t=rwd({sh:400,gear:[['acc','shellcharm']]});await talk(['물마루 어른: 고맙네, 오랜만에 배를 띄우겠어.','물마루 어른: 그런데 짐승들이 왜 이리 날뛰는지 아는가? 남쪽 마른 들에서 땅이 갈라진 뒤부터라네.','물마루 어른: 마른 들 야영지에 가온이라는 조사꾼이 있네. 그 사람을 찾아가 보게.',`얻은 것: ${t}`])}
   else await talk(['물마루 어른: 바다가 잔잔해졌어. 자네 덕분일세.']);save();idle()});
- addNpc34('inn2','해안 여관 주인 소금이','inn',near('port',3,-3),async()=>{for(;;){log(`소금이: 바닷바람 맞으며 쉬어 가요. 하룻밤 20조개, 펫도 맡아 드려요. (가진 조개 ${S.sh})`);const i=await choose([{t:'쉬어 간다 (20조개)',dis:S.sh<20},'펫을 맡기거나 데려간다','나간다']);
+ addNpc34('inn2','해안 여관 주인 소금이','inn',near('port',3,-3),async()=>{for(;;){log(`소금이: 바닷바람 맞으며 쉬어 가요. 하룻밤 20스톤, 펫도 맡아 드려요. (가진 스톤 ${S.sh})`);const i=await choose([{t:'쉬어 간다 (20스톤)',dis:S.sh<20},'펫을 맡기거나 데려간다','나간다']);
    if(i==0){S.sh-=20;healAll();snd('heal');await talk(['파도 소리를 들으며 푹 쉬었다. 모두 기운을 되찾았다!']);save();hud()}else if(i==1)await boxWin('소금이');else break}});
  addNpc34('scout','조사꾼 가온','scout',near('dry',2,-2),async()=>{const c=S.ch;if(S.q<4||c<3)return talk(['가온: 여긴 마른 들 야영지야. 땅이 갈라진 까닭을 조사하고 있지. 위험하니 채비 없이 깊이 가지는 마.']);
   if(c==3){S.ch=4;await talk(['가온: 물마루 어른이 보냈다고? 마침 일손이 모자랐어.','가온: 마른 들 세 곳에 보랏빛으로 갈라진 땅이 있어. 가까이 가서 살펴보고 무엇이 보이는지 알려 줘.','[2장] 마른 들의 갈라진 땅 세 곳을 조사하자.'])}
@@ -2717,13 +2717,13 @@ const rwOk=r=>petFree()>=((r&&r.pet)||[]).length;
 /* ----- 연승, 길에서 줍기 ----- */
 // 지거나 도망치면 연승이 끊긴다
 {const b0=battle;battle=async function(foes,boss,opt={}){const r=await b0(foes,boss,opt);if(r!='win'&&!opt.test&&S.fl)S.fl.stk=0;return r}}
-// 사냥 결과 창에 더할 줄: 연승 보너스(2연승부터 조개 +5%씩, 최대 +50%), 새로 이룬 업적
+// 사냥 결과 창에 더할 줄: 연승 보너스(2연승부터 스톤 +5%씩, 최대 +50%), 새로 이룬 업적
 {const w0=winExtra;winExtra=function(o){const ex=w0(o);try{if(B&&!B.test){const k=S.fl.stk=(S.fl.stk|0)+1;S.fl.stkb=Math.max(S.fl.stkb|0,k);
-   if(k>=2){const b=Math.round((o.sh||0)*Math.min(.5,(k-1)*.05));S.sh+=b;ex.push(['연승',`${k}연승${b?` · 조개 +${b}`:''}`])}
+   if(k>=2){const b=Math.round((o.sh||0)*Math.min(.5,(k-1)*.05));S.sh+=b;ex.push(['연승',`${k}연승${b?` · 스톤 +${b}`:''}`])}
    for(const a of achNew())ex.push(['업적',`「${a[1]}」 달성! 메뉴 → 이벤트에서 보상을 받자`])}}catch(e){}return ex}}
 // 걷다가 가끔 무언가를 줍는다 (자동 이동 중에도 멈추지 않게 알림만 띄운다)
 function find35(){const M=MAPS[S.map];if(!M.enc||B||Math.random()>=(V35.findRate||0))return;const lv=M.enc.lv[1],r=Math.random();
- if(r<.5){const n=ri(4,10)+lv*2;S.sh+=n;toast(`풀숲에서 조개 ${n}개를 주웠다.`);hud()}
+ if(r<.5){const n=ri(4,10)+lv*2;S.sh+=n;toast(`풀숲에서 스톤 ${n}개를 주웠다.`);hud()}
  else if(r<.72){S.inv.herb=(S.inv.herb||0)+1;toast('쓸 만한 약초를 한 포기 주웠다.')}
  else if(r<.88){const k=lv<8?'shell':lv<15?'amber':'ore';if(!MAT[k])return;S.mat[k]=matN(k)+1;toast(`${MAT[k].n}${j(MAT[k].n,'을','를')} 주웠다.`)}
  else if(r<.94&&typeof eggAdd=='function'){toast('풀숲에서 알을 주웠다! '+eggAdd(1),3400)}
@@ -2811,7 +2811,7 @@ async function twClimb(f){let run=false;
   const r=await battle(foes,gd,{soft:1,nc:1,area:twZone(f),nocap:'돌탑의 짐승은 길들일 수 없다.',intro:gd?`돌탑 ${f}층. ${n0}${j(n0,'이','가')} 앞을 막아선다!`:`돌탑 ${f}층. 짐승 ${foes.length}마리가 지키고 있다!`,...(gd?{id:'tower',bp:twBp(f),bz:1.7,onWin:async()=>{}}:{})});
   mode='talk';ui();
   if(r!='win'){await talk([r=='lose'?`${f}층에서 쓰러졌다. 한울이 돌탑 밖으로 데리고 나와 기운을 되찾게 해 주었다. (잃은 것은 없다)`:`${f}층에서 물러났다.`]);return}
-  const first=f>(S.fl.tw|0),sh=f*(first?8:3);if(first)S.fl.tw=f;S.sh+=sh;const L=[`돌탑 ${f}층을 넘었다!${first?' (새 기록)':''} 조개 +${sh}`],R=(V35.tower||{})[f];
+  const first=f>(S.fl.tw|0),sh=f*(first?8:3);if(first)S.fl.tw=f;S.sh+=sh;const L=[`돌탑 ${f}층을 넘었다!${first?' (새 기록)':''} 스톤 +${sh}`],R=(V35.tower||{})[f];
   if(R&&!S.fl['tr'+f]){if(rwOk(R)){S.fl['tr'+f]=1;snd('level');L.push('첫 돌파 보상: '+rwd(R))}else L.push('첫 돌파 보상에 펫이 있는데 둘 자리가 없다. 보관소를 비운 뒤 한울에게 「못 받은 보상 받기」를 고르자.')}
   for(const a of achNew())L.push(`업적 「${a[1]}」 달성! 메뉴 → 이벤트에서 보상을 받자.`);
   save();hud();
@@ -2822,7 +2822,7 @@ async function tower35(){S.fl.twv=1;for(;;){const best=S.fl.tw|0,cp=Math.min(TWM
   log(`한울: 여기는 도전의 돌탑이란다. 층마다 짐승이 지키고, 5층마다 수호자가 있지.\n최고 기록 ${best} / ${TWMAX}층 · 져도 잃는 것은 없지만 층 사이에 HP는 돌아오지 않는다.`);
   const o=['1층부터 오른다'];if(cp>=5)o.push(`${cp+1}층부터 오른다`);if(pd.length)o.push('못 받은 보상 받기');o.push('보상 보기','나간다');const t=o[await choose(o)];
   if(t=='나간다'||t==null)return;
-  if(t=='보상 보기'){const T=V35.tower||{};await talk(['한울: 층을 넘을 때마다 조개를 주고, 수호자 층을 처음 넘으면 특별한 선물을 준단다.',Object.keys(T).map(f=>`${f}층: ${rw35Txt(T[f])}${S.fl['tr'+f]?' (받음)':''}`).join('\n')]);continue}
+  if(t=='보상 보기'){const T=V35.tower||{};await talk(['한울: 층을 넘을 때마다 스톤을 주고, 수호자 층을 처음 넘으면 특별한 선물을 준단다.',Object.keys(T).map(f=>`${f}층: ${rw35Txt(T[f])}${S.fl['tr'+f]?' (받음)':''}`).join('\n')]);continue}
   if(t=='못 받은 보상 받기'){const L=[];for(const f of pd){const R=V35.tower[f];if(rwOk(R)){S.fl['tr'+f]=1;L.push(`${f}층 보상: ${rwd(R)}`)}else L.push(`${f}층 보상은 펫을 둘 자리가 없어 받지 못했다.`)}snd('level');await talk(L);save();hud();continue}
   await twClimb(t.startsWith('1층')?1:cp+1)}}
 if(W34.ok){const V=hubAt('start');PALS.tower={k:'elder',skin:'#c98f66',fur:'#6b5a8a',spot:'#f7eeda',hair:'#dcdcdc'};addNpc34('tower','돌탑지기 한울','tower',spot(V[0]-11,V[1]-4,0,12),tower35)}
@@ -2865,8 +2865,8 @@ for(const k in V35.bookShop||{})if(V34.shop&&V34.shop[k]){V34.shop[k].item=[...(
  싸움에서 이기거나 길에서 줍거나 보상으로 얻는다. 품고 걸으면 부화해 펫이 된다 (얻은 지역에 사는 종, 귀한 알은 그 지역의 가장 귀한 종) */
 const EGG=V35.egg||{max:3,steps:[0,300,500,800],shiny:[0,.08,.15,1],drop:0,rare:.2},EGGN=['','알','귀한 알','빛나는 알'];
 const eggs=()=>Array.isArray(S.fl.eggs)?S.fl.eggs:(S.fl.eggs=[]),eggZone=()=>MAPS[S.map]&&MAPS[S.map].enc?S.map:(TWZ[Math.min(TWZ.length-1,Math.floor(S.hero.lv/4.5))]||TWZ[0]);
-// 알을 하나 얻는다. 자리가 없으면 조개로 바꿔 준다. 알림에 쓸 글을 돌려준다
-function eggAdd(r=1){r=Math.max(1,Math.min(3,r|0));const E=eggs();if(E.length>=EGG.max){const v=r*150;S.sh+=v;return`${EGGN[r]} (품을 자리가 없어 조개 ${v}개로 바꿨다)`}E.push({r,n:EGG.steps[r],z:eggZone()});return`${EGGN[r]} (${EGG.steps[r]}걸음 품으면 부화한다)`}
+// 알을 하나 얻는다. 자리가 없으면 스톤으로 바꿔 준다. 알림에 쓸 글을 돌려준다
+function eggAdd(r=1){r=Math.max(1,Math.min(3,r|0));const E=eggs();if(E.length>=EGG.max){const v=r*150;S.sh+=v;return`${EGGN[r]} (품을 자리가 없어 스톤 ${v}개로 바꿨다)`}E.push({r,n:EGG.steps[r],z:eggZone()});return`${EGGN[r]} (${EGG.steps[r]}걸음 품으면 부화한다)`}
 function eggHatch(e){const A=(MAPS[e.z]&&MAPS[e.z].enc||MAPS[TWZ[0]].enc).t.map(q=>q[0]).filter(k=>SP[k]&&k!='lord'),top=Math.max(...A.map(rar)),P=e.r>=2?A.filter(k=>rar(k)==top):A,id=pick(P.length?P:A),lv=Math.max(3,Math.round(S.hero.lv*.6)),q=petGive(id,lv,Math.random()<EGG.shiny[e.r]);
  if(q){S.fl.egn=(S.fl.egn|0)+1;snd('catch');toast(`알이 부화했다! ${nm(q.m)} Lv${lv}${j(nm(q.m),'이','가')} 태어났다.${q.box?' (보관소로 갔다)':''}`,4200)}return!!q}
 // 한 걸음마다: 맨 앞의 알부터 품는다. 다 품었는데 펫 자리가 없으면 기다린다
@@ -2896,7 +2896,7 @@ const ARN=V35.arena||[];
 async function arenaFight(i){const T=ARN[i],foes=T.team.filter(k=>SP[k]).map(k=>{const f=mk(k,Math.min(LVMAX,T.lv));f.w=1;{const A=V35.arenaT||{hp:[1.15,.03],atk:[1,.01]};f.t={hp:A.hp[0]+i*A.hp[1],atk:A.atk[0]+i*A.atk[1]}}f.hp=st(f).mhp;return f});healAll();
  const r=await battle(foes,false,{soft:1,nc:1,area:TWZ[Math.min(TWZ.length-1,Math.floor(T.lv/4.5))],nocap:'남의 펫은 길들일 수 없다.',intro:`${T.n}${j(T.n,'이','가')} 승부를 걸어왔다! (펫 ${foes.length}마리 · Lv${T.lv})`});mode='talk';ui();healAll();hud();
  if(r!='win'){await talk([r=='lose'?`${T.n}에게 졌다. 불끈: 괜찮아, 다시 준비해서 오라고! (잃은 것은 없다)`:'승부를 그만두었다.']);return false}
- const first=i>=(S.fl.ar|0),L=[`${T.n}${j(T.n,'을','를')} 이겼다!`];if(first){S.fl.ar=i+1;L.push('승리 보상: '+rwd(T.rw));if(i+1<ARN.length)L.push(`다음 상대: ${ARN[i+1].n} (Lv${ARN[i+1].lv})`);else L.push('불끈: 투기장의 주인이 바뀌었군! 네가 대륙 제일의 조련사다!')}else{const v=T.lv*12;S.sh+=v;L.push(`다시 이긴 보상: 조개 ${v}개`)}
+ const first=i>=(S.fl.ar|0),L=[`${T.n}${j(T.n,'을','를')} 이겼다!`];if(first){S.fl.ar=i+1;L.push('승리 보상: '+rwd(T.rw));if(i+1<ARN.length)L.push(`다음 상대: ${ARN[i+1].n} (Lv${ARN[i+1].lv})`);else L.push('불끈: 투기장의 주인이 바뀌었군! 네가 대륙 제일의 조련사다!')}else{const v=T.lv*12;S.sh+=v;L.push(`다시 이긴 보상: 스톤 ${v}개`)}
  for(const a of achNew())L.push(`업적 「${a[1]}」 달성! 「이벤트 → 업적」에서 보상을 받자.`);save();hud();await talk(L);return true}
 async function arena35(){S.fl.arv=1;for(;;){const w=Math.min(ARN.length,S.fl.ar|0),nx=ARN[w];
   log(`불끈: 여기는 조련사들이 실력을 겨루는 투기장이다! 싸움 앞뒤로 기운은 내가 채워 주지.\n이긴 상대 ${w} / ${ARN.length}${nx?` · 다음 상대: ${nx.n} (Lv${nx.lv}, 펫 ${nx.team.length}마리)`:' · 투기장의 주인'}`);
@@ -2916,10 +2916,10 @@ const BLD=V35.bld||{},BLDN={};
 function roomMap(w,h,deco=[]){const m=Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>(x==0||y==0||x==w-1||y==h-1)?1:4));m[h-1][w>>1]=4;for(const[x,y,t]of deco)if(m[y]&&m[y][x]===4)m[y][x]=t;return m}
 // 문 앞 칸에는 굴 입구 그림을 그리지 않는다 (집 그림에 문이 있고, 나가는 길 표시와 이름은 게임이 알아서 띄운다)
 function bldDoor(cx,cy,id){}
-// 은행: 조개를 맡기고 찾는다. 맡긴 조개는 싸움에서 져도 줄지 않는다
-async function bank35(){for(;;){const b=S.fl.bank|0;log(`은행지기 조약돌: 조개를 맡아 드려요. 맡긴 조개는 싸움에서 져도 줄지 않아요.\n가진 조개 ${S.sh} · 맡긴 조개 ${b}`);const i=await choose([{t:'맡긴다',dis:S.sh<1},{t:'찾는다',dis:b<1},'나간다']);if(i!=0&&i!=1)return;
+// 은행: 스톤을 맡기고 찾는다. 맡긴 스톤은 싸움에서 져도 줄지 않는다
+async function bank35(){for(;;){const b=S.fl.bank|0;log(`은행지기 조약돌: 스톤을 맡아 드려요. 맡긴 스톤은 싸움에서 져도 줄지 않아요.\n가진 스톤 ${S.sh} · 맡긴 스톤 ${b}`);const i=await choose([{t:'맡긴다',dis:S.sh<1},{t:'찾는다',dis:b<1},'나간다']);if(i!=0&&i!=1)return;
   const have=i==0?S.sh:b,A=[100,500,1000,5000].filter(v=>v<have);log(i==0?'얼마나 맡길까?':'얼마나 찾을까?');const k=await choose([...A.map(v=>`${v}개`),`전부 (${have}개)`,'뒤로']);if(k<0||k>A.length)continue;const v=k==A.length?have:A[k];
-  if(i==0){S.sh-=v;S.fl.bank=b+v}else{S.sh+=v;S.fl.bank=b-v}snd('buy');save();hud();await talk([i==0?`조개 ${v}개를 맡겼다. (맡긴 조개 ${S.fl.bank})`:`조개 ${v}개를 찾았다. (가진 조개 ${S.sh})`])}}
+  if(i==0){S.sh-=v;S.fl.bank=b+v}else{S.sh+=v;S.fl.bank=b-v}snd('buy');save();hud();await talk([i==0?`스톤 ${v}개를 맡겼다. (맡긴 스톤 ${S.fl.bank})`:`스톤 ${v}개를 찾았다. (가진 스톤 ${S.sh})`])}}
 /* 가구: 코드로 그린 임시 모양 (전용 그림이 오면 obDraw 대신 그 그림을 쓰면 된다). 방 안의 물체(ob)로 놓이고 지나갈 수 없다 */
 const FURN={
  bed:(c,x,y)=>{c.fillStyle='#7a5230';c.beginPath();c.moveTo(x-26,y-2);c.lineTo(x,y-15);c.lineTo(x+26,y-2);c.lineTo(x,y+11);c.closePath();c.fill();c.stroke();c.fillStyle='#e9dcc0';c.beginPath();c.moveTo(x-22,y-6);c.lineTo(x,y-17);c.lineTo(x+22,y-6);c.lineTo(x,y+5);c.closePath();c.fill();c.stroke();
@@ -2933,7 +2933,7 @@ const FURN={
   c.fillStyle='#ffd23f';c.beginPath();c.moveTo(x-5,y-3);c.quadraticCurveTo(x-3,y-13+f,x,y-17+f);c.quadraticCurveTo(x+3,y-13-f,x+5,y-3);c.fill()},
  table:(c,x,y)=>{c.fillStyle='#5a3a1e';c.fillRect(x-2,y-12,4,13);c.fillStyle='#a8743c';c.beginPath();c.ellipse(x,y-13,19,10,0,0,7);c.fill();c.stroke();c.fillStyle='#e9dcc0';c.beginPath();c.ellipse(x-5,y-14,5,3,0,0,7);c.fill();c.stroke();c.fillStyle='#c2573a';c.beginPath();c.arc(x+6,y-14,3,0,7);c.fill()}};
 {const o0=obDraw;obDraw=function(c,n,x,y,tm){const f=FURN[n.ob];if(!f)return o0(c,n,x,y,tm);c.save();c.lineWidth=1.4;c.strokeStyle='#2b1a10';c.fillStyle='rgba(0,0,0,.22)';c.beginPath();c.ellipse(x,y+3,22,9,0,0,7);c.fill();f(c,x,y,tm,n);c.restore()}}
-const FSAY={bed:'푹신한 짚 침대다.',shelf:'약초 단지와 물건이 가지런히 놓여 있다.',counter:'잘 닦인 나무 계산대다.',vault:'단단한 돌 금고다. 조개가 가득 들어 있는 것 같다.',hearth:'화덕의 불이 따뜻하다.',table:'나무 탁자에 그릇이 놓여 있다.'};
+const FSAY={bed:'푹신한 짚 침대다.',shelf:'약초 단지와 물건이 가지런히 놓여 있다.',counter:'잘 닦인 나무 계산대다.',vault:'단단한 돌 금고다. 스톤이 가득 들어 있는 것 같다.',hearth:'화덕의 불이 따뜻하다.',table:'나무 탁자에 그릇이 놓여 있다.'};
 if(W34.ok&&LAND){const P=(k,skin,fur,hair)=>({k,skin,fur,spot:'#f7eeda',hair});
  // 방의 종류마다: 크기, 가구 [x, y, 종류], 사람을 만드는 함수 (b: 그 건물의 설정)
  const heal=who=>async()=>{await talk([`${who}: 어서 오세요. 다친 곳을 봐 드릴게요.`]);healAll();snd('heal');await talk(['나루와 동료들이 모두 기운을 되찾았다! (쓰러진 동료도 일어났다)',`${who}: 치료는 언제든 그냥 해 드려요. 무리하지 마세요.`]);save();hud()};
@@ -2942,7 +2942,7 @@ if(W34.ok&&LAND){const P=(k,skin,fur,hair)=>({k,skin,fur,spot:'#f7eeda',hair});
   store:{n:'상점',w:9,h:8,furn:[[2,1,'shelf'],[3,1,'shelf'],[5,1,'shelf'],[6,1,'shelf'],[2,3,'counter'],[6,3,'counter'],[1,5,'table']],npcs:b=>{const w=(b.who||'점원 다솜'),nm0=w.split(' ').pop();return[{x:4,y:2,n:w,p:P('stall','#d9a57c','#b9824a','#5a2e1a'),f:async()=>{await talk([`${nm0}: 어서 오세요! 도구와 장비는 여기서 다 살 수 있어요. 안 쓰는 물건은 팔아도 돼요.`]);await shop34(b.shop||'village')}}]}},
   bank:{n:'은행',w:9,h:8,furn:[[2,1,'vault'],[3,1,'vault'],[5,1,'vault'],[6,1,'vault'],[2,3,'counter'],[6,3,'counter']],npcs:b=>[{x:4,y:2,n:b.who||'은행지기 조약돌',p:P('guard','#c98f66','#4a6a8a','#2b1a10'),f:()=>bank35()}]},
   chief:{n:'족장의 집',w:11,h:9,furn:[[1,1,'bed'],[1,3,'bed'],[9,1,'shelf'],[8,1,'shelf'],[5,4,'hearth'],[9,6,'table']],npcs:b=>[
-   {x:3,y:3,n:'족장의 손녀 이슬',p:P('kid','#eab890','#c2573a','#6a3a1e'),f:async()=>{const L=['이슬: 어서 와, 나루! 여기는 족장님 댁이야. 할아버지는 늘 집 앞에 나와 계셔.',`이슬: 지금 할 일은 이거야. 「${goal()}」`];if(!S.fl.chg){S.fl.chg=1;L.push('이슬: 참, 이건 할아버지가 나루에게 주라고 하신 거야.\n얻은 것: '+rwd({sh:200,item:[['big',2],['lure',1]]}))}else L.push('이슬: 다치면 병원, 물건은 상점, 조개는 은행에 맡기면 돼. 모두 마을 안에 있어.');await talk(L);save();hud()}},
+   {x:3,y:3,n:'족장의 손녀 이슬',p:P('kid','#eab890','#c2573a','#6a3a1e'),f:async()=>{const L=['이슬: 어서 와, 나루! 여기는 족장님 댁이야. 할아버지는 늘 집 앞에 나와 계셔.',`이슬: 지금 할 일은 이거야. 「${goal()}」`];if(!S.fl.chg){S.fl.chg=1;L.push('이슬: 참, 이건 할아버지가 나루에게 주라고 하신 거야.\n얻은 것: '+rwd({sh:200,item:[['big',2],['lure',1]]}))}else L.push('이슬: 다치면 병원, 물건은 상점, 스톤은 은행에 맡기면 돼. 모두 마을 안에 있어.');await talk(L);save();hud()}},
    {x:7,y:3,n:'족장의 아내 달님',p:P('stall','#e0b090','#7a5a9a','#d8d8d8'),f:async()=>{await talk(['달님: 먼 길 다니느라 고생이 많구나. 여기서 쉬었다 가렴.']);healAll();snd('heal');await talk(['따뜻한 자리에서 푹 쉬었다. 나루와 동료들이 모두 기운을 되찾았다!']);save();hud()}}]}};
  for(const k in BLD){const b=BLD[k],R=b&&ROOMS[b.room||k];if(!R)continue;const free=(x,y)=>{const t=LAND.m[y]?.[x];return(t===0||t===4)&&!LNPC.some(n=>n.x==x&&n.y==y)&&!LANDX.some(e=>e.x==x&&e.y==y)};
   const d=b.door||[[0,1],[0,2],[-1,2],[1,2],[-1,1],[1,1],[0,3],[-1,3],[1,3]].map(([dx,dy])=>[b.at[0]+dx,b.at[1]+dy]).find(([x,y])=>free(x,y));if(!d)continue;
@@ -2977,12 +2977,12 @@ function dlgOff(){dlgT='';$('dlg').hidden=true}
 function icoOf(T,k,size=36){if(T=='item'){const pc=(ITEM[k]&&ITEM[k].pic)||k;return uiIco('item_'+pc,PIC[k]||PIC[pc]||ICON.item,size)}
  if(T=='wep')return uiIco(UISK['wep_'+k]?'wep_'+k:'item_weapon',PIC.wep,size);if(T=='arm')return uiIco(UISK['arm_'+k]?'arm_'+k:'item_armor',PIC.arm,size);
  if(T=='acc')return uiIco(UISK['acc_'+k]?'acc_'+k:'item_acc',PIC.acc,size);return uiIco('mat_'+k,ICON.item,size)}
-// 창의 공통 모양: 왼쪽에 탭과 물건 칸, 오른쪽에 가진 조개·고른 물건·단추·알림
+// 창의 공통 모양: 왼쪽에 탭과 물건 칸, 오른쪽에 가진 스톤·고른 물건·단추·알림
 function shopFrame(title,shut,tabs,tab,setTab){const w=winOpen(title,1,shut),C=cols('minmax(0,1.15fr)','minmax(0,1fr)'),L=mkEl('div',null,'col'),R=mkEl('div',null,'col');
  if(tabs.length>1){const tb=mkEl('div',null,'tabs');for(const[k,t]of tabs){const b=btn(t,()=>setTab(k));if(k==tab)b.className='on';tb.append(b)}L.append(tb)}
  const gr=mkEl('div',null,'grid');gr.style.cssText='max-height:calc(var(--H) - 176px);grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:20px 6px;padding:18px 2px 4px';L.append(gr);C.append(L,R);w.append(C);return{gr,R}}
 function shopSlot(gr,ic,top,cnt,on,off,lab,f){const b=mkEl('button',null,'slot'+(on?' on':'')+(off?' off':''));b.style.width='100%';b.append(ic);if(top)b.append(mkEl('small',top));if(cnt!=null)b.append(mkEl('u','×'+cnt));b.setAttribute('aria-label',lab);b.onclick=f;gr.append(b)}
-function shopSide(R,o){const sh=mkEl('span',`가진 조개 ${S.sh.toLocaleString('en-US')}개`,'chip');sh.style.cssText='display:inline-flex;align-items:center;justify-self:start';const dt=mkEl('div',null,'boxd det');
+function shopSide(R,o){const sh=mkEl('span',`가진 스톤 ${S.sh.toLocaleString('en-US')}개`,'chip');sh.style.cssText='display:inline-flex;align-items:center;justify-self:start';const dt=mkEl('div',null,'boxd det');
  if(o.ic){const t=mkEl('div');t.append(mkEl('b',o.name),...o.lines.filter(Boolean).map(x=>mkEl('span',x)));dt.append(o.ic,t)}else dt.append(mkEl('span'),mkEl('span',o.empty||''));
  const ac=mkEl('div',null,'acts');ac.style.marginTop='0';for(const[t,f,dis]of o.btns||[])ac.append(btn(t,f,dis));R.append(sh,dt,ac);
  if(o.note){const p=mkEl('p',o.note,'note');p.setAttribute('role','status');p.style.margin='0';R.append(p)}const c=btn('닫기',o.shut);c.style.width='100%';R.append(c)}
@@ -2993,12 +2993,12 @@ function shopWin(id){const P=V34.shop[id];eqSync();dlgOff();return new Promise(r
  const buyL=T=>P[T].filter(k=>GT[T][k]).map(k=>({T,k,n:GT[T][k].n,p:GT[T][k].p||0,own:T!='item'&&gOwn(T,k),lv:T=='item'?0:gLv(T,k),c:T=='item'?S.inv[k]||0:null}));
  const sellL=()=>[...Object.keys(MAT).filter(k=>matN(k)>0).map(k=>({T:'mat',k,n:MAT[k].n,p:MAT[k].p||5,c:matN(k)})),...S.eq.wep.filter(k=>k!=S.hero.wep&&k!='club').map(k=>({T:'wep',k,n:gName('wep',k),p:Math.round((WEP[k].p||300)*.4)})),...S.eq.arm.filter(k=>k!=S.hero.arm&&k!='none').map(k=>({T:'arm',k,n:gName('arm',k),p:Math.round((ARM[k].p||300)*.4)}))];
  const draw=()=>{const sell=tab=='sell',list=sell?sellL():buyL(tab);if(!list.some(e=>e.T+e.k==sel))sel=list[0]?list[0].T+list[0].k:null;const cur=list.find(e=>e.T+e.k==sel),{gr,R}=shopFrame(P.n,shut,CATS,tab,k=>{tab=k;sel=null;note='';draw()});
-  for(const e of list)shopSlot(gr,icoOf(e.T,e.k),e.own?'보유':e.p+'조개',e.c,e.T+e.k==sel,!sell&&(e.own||S.sh<e.p),e.n,()=>{sel=e.T+e.k;note='';draw()});
+  for(const e of list)shopSlot(gr,icoOf(e.T,e.k),e.own?'보유':e.p+'스톤',e.c,e.T+e.k==sel,!sell&&(e.own||S.sh<e.p),e.n,()=>{sel=e.T+e.k;note='';draw()});
   if(!list.length)gr.append(mkEl('p',sell?'팔 만한 것이 없다.':'파는 물건이 없다.','note'));
   const buy=n=>{const o=cur;if(S.sh<o.p*n)return;S.sh-=o.p*n;snd('buy');if(o.T=='item'){S.inv[o.k]=(S.inv[o.k]||0)+n;note=`${o.n} ${n}개를 샀다.`}else{gearGet(o.T,o.k);const on=gearAuto(o.T,o.k);note=on?`${o.n}${j(o.n,'을','를')} 사서 바로 들었다.`:S.hero.lv<o.lv?`${o.n}${j(o.n,'을','를')} 샀다. Lv${o.lv}부터 쓸 수 있다.`:`${o.n}${j(o.n,'을','를')} 샀다. 메뉴의 「장비」에서 바꿔 든다.`}hud();draw()};
-  const sellN=n=>{const o=cur;if(o.T=='mat'){n=Math.min(n,matN(o.k));S.mat[o.k]=matN(o.k)-n;S.sh+=o.p*n;note=`${o.n} ${n}개를 ${o.p*n}조개에 팔았다.`}else{S.sh+=o.p;S.eq[o.T]=S.eq[o.T].filter(x=>x!=o.k);delete S.enh[(o.T=='wep'?'w_':'a_')+o.k];note=`${o.n}${j(o.n,'을','를')} ${o.p}조개에 팔았다.`}snd('buy');hud();draw()};
+  const sellN=n=>{const o=cur;if(o.T=='mat'){n=Math.min(n,matN(o.k));S.mat[o.k]=matN(o.k)-n;S.sh+=o.p*n;note=`${o.n} ${n}개를 ${o.p*n}스톤에 팔았다.`}else{S.sh+=o.p;S.eq[o.T]=S.eq[o.T].filter(x=>x!=o.k);delete S.enh[(o.T=='wep'?'w_':'a_')+o.k];note=`${o.n}${j(o.n,'을','를')} ${o.p}스톤에 팔았다.`}snd('buy');hud();draw()};
   shopSide(R,{shut,note,empty:sell?'재료와 쓰지 않는 장비를 팔 수 있다.':'',ic:cur&&icoOf(cur.T,cur.k,40),name:cur&&cur.n,
-   lines:cur?(sell?[cur.T=='mat'?`재료 · 가진 수 ${cur.c}`:gDesc(cur.T,cur.k),cur.T=='mat'?`1개에 ${cur.p}조개 (부탁에 쓸 재료는 남겨 두자)`:`팔면 ${cur.p}조개`]:[gDesc(cur.T,cur.k),cur.T=='item'?`가진 수 ${cur.c}`:`${GRN[gGr(cur.T,cur.k)]} · Lv${cur.lv}부터${cur.own?' · 가지고 있다':''}`,`값 ${cur.p}조개`]):[],
+   lines:cur?(sell?[cur.T=='mat'?`재료 · 가진 수 ${cur.c}`:gDesc(cur.T,cur.k),cur.T=='mat'?`1개에 ${cur.p}스톤 (부탁에 쓸 재료는 남겨 두자)`:`팔면 ${cur.p}스톤`]:[gDesc(cur.T,cur.k),cur.T=='item'?`가진 수 ${cur.c}`:`${GRN[gGr(cur.T,cur.k)]} · Lv${cur.lv}부터${cur.own?' · 가지고 있다':''}`,`값 ${cur.p}스톤`]):[],
    btns:!cur?[]:sell?(cur.T=='mat'?[['1개 팔기',()=>sellN(1)],['모두 팔기',()=>sellN(cur.c)]]:[['팔기',()=>sellN(1)]]):cur.T=='item'?[['1개',()=>buy(1),S.sh<cur.p],['5개',()=>buy(5),S.sh<cur.p*5],['10개',()=>buy(10),S.sh<cur.p*10]]:[['사기',()=>buy(1),cur.own||S.sh<cur.p]]})};draw()})}
 {const s0=shop34;shop34=function(id){return V34.shop&&V34.shop[id]?shopWin(id):s0(id)}}
 
@@ -3009,9 +3009,9 @@ function forgeWin(){eqSync();dlgOff();return new Promise(res=>{let tab='make',se
  const draw=()=>{const mk=tab=='make',list=mk?RC():EN();sel=Math.min(sel,Math.max(0,list.length-1));const cur=list[sel],{gr,R}=shopFrame('대장간',shut,[['make','만들기'],['enh','강화']],tab,k=>{tab=k;sel=0;note='';draw()});
   list.forEach((e,i)=>mk?shopSlot(gr,icoOf(e.out[0],e.out[1]),has(e)?'보유':can(e)?'가능':'',null,i==sel,!can(e),GT[e.out[0]][e.out[1]].n,()=>{sel=i;note='';draw()}):shopSlot(gr,icoOf(e[0],e[1]),'+'+enhN(e[2]+e[1]),null,i==sel,false,gName(e[0],e[1]),()=>{sel=i;note='';draw()}));
   if(!list.length)gr.append(mkEl('p',mk?'만들 수 있는 것이 없다.':'강화할 장비를 들고 있지 않다.','note'));
-  if(mk)shopSide(R,{shut,note,ic:cur&&icoOf(cur.out[0],cur.out[1],40),name:cur&&GT[cur.out[0]][cur.out[1]].n,lines:cur?[gDesc(cur.out[0],cur.out[1])+(h.lv<(cur.lv||1)?` · Lv${cur.lv}부터`:''),'재료: '+needTxt(cur.need),`조개 ${cur.sh||0}`+(has(cur)?' · 가지고 있다':'')]:[],
+  if(mk)shopSide(R,{shut,note,ic:cur&&icoOf(cur.out[0],cur.out[1],40),name:cur&&GT[cur.out[0]][cur.out[1]].n,lines:cur?[gDesc(cur.out[0],cur.out[1])+(h.lv<(cur.lv||1)?` · Lv${cur.lv}부터`:''),'재료: '+needTxt(cur.need),`스톤 ${cur.sh||0}`+(has(cur)?' · 가지고 있다':'')]:[],
    btns:cur?[['만들기',()=>{const r=cur;for(const k in r.need)S.mat[k]=matN(k)-r.need[k];S.sh-=r.sh||0;const t=gearGet(r.out[0],r.out[1]);if(r.out[0]!='item')gearAuto(r.out[0],r.out[1]);snd('level');note=`무쇠: 좋아, 다 됐다! ${t}${j(t,'을','를')} 얻었다.`;hud();draw()},!can(cur)]]:[]});
-  else{const q=cur&&cost(...cur);shopSide(R,{shut,note,empty:'강화할 장비를 들고 있지 않다.',ic:cur&&icoOf(cur[0],cur[1],40),name:cur&&gName(cur[0],cur[1]),lines:cur?[gDesc(cur[0],cur[1])+' · 강화하면 2씩 오른다 (최대 +'+ENHMAX+')',q.e>=ENHMAX?'더 강화할 수 없다':`조개 ${q.sh} · 단단한 광석 ${matN('ore')}/${q.ore}`,'단단한 광석은 붉은 산과 굴의 바위에서 캔다.']:[],
+  else{const q=cur&&cost(...cur);shopSide(R,{shut,note,empty:'강화할 장비를 들고 있지 않다.',ic:cur&&icoOf(cur[0],cur[1],40),name:cur&&gName(cur[0],cur[1]),lines:cur?[gDesc(cur[0],cur[1])+' · 강화하면 2씩 오른다 (최대 +'+ENHMAX+')',q.e>=ENHMAX?'더 강화할 수 없다':`스톤 ${q.sh} · 단단한 광석 ${matN('ore')}/${q.ore}`,'단단한 광석은 붉은 산과 굴의 바위에서 캔다.']:[],
    btns:cur?[['강화',()=>{const[t,k,p]=cur;S.sh-=q.sh;S.mat.ore=matN('ore')-q.ore;S.enh[p+k]=q.e+1;snd('level');note=`무쇠: 쾅, 쾅! …됐다. ${gName(t,k)}${j(GT[t][k].n,'이','가')} 되었다.`;hud();draw()},q.e>=ENHMAX||S.sh<q.sh||matN('ore')<q.ore]]:[]})}};draw()})}
 if(W34.npc.smith)W34.npc.smith.f=forgeWin;
 
@@ -3026,9 +3026,9 @@ boxWin=function(who='조련사'){dlgOff();return new Promise(res=>{let note=`${w
   C.append(A,Bx);const n=mkEl('p',note,'note');n.setAttribute('role','status');n.style.margin='6px 0';const c=btn('닫기',shut);c.style.width='100%';w.append(C,n,c)};draw()})};
 
 /* ----- 은행 ----- */
-bank35=function(){dlgOff();return new Promise(res=>{let note='은행지기 조약돌: 조개를 맡아 드려요. 맡긴 조개는 싸움에서 져도 줄지 않아요.';const shut=()=>{winShut();save();hud();res()};
- const mv=(v,dep)=>{const b=S.fl.bank|0;v=Math.min(v,dep?S.sh:b);if(v<1)return;if(dep){S.sh-=v;S.fl.bank=b+v}else{S.sh+=v;S.fl.bank=b-v}snd('buy');note=dep?`조개 ${v}개를 맡겼다.`:`조개 ${v}개를 찾았다.`;save();hud();draw()};
- const draw=()=>{const w=winOpen('은행',0,shut),b=S.fl.bank|0,dl=mkEl('dl',null,'kv');dl.style.cssText='grid-template-columns:auto 1fr;font-size:17px;margin:4px 0 10px';dl.append(mkEl('dt','가진 조개'),mkEl('dd',S.sh.toLocaleString('en-US')+'개'),mkEl('dt','맡긴 조개'),mkEl('dd',b.toLocaleString('en-US')+'개'));w.append(dl);
+bank35=function(){dlgOff();return new Promise(res=>{let note='은행지기 조약돌: 스톤을 맡아 드려요. 맡긴 스톤은 싸움에서 져도 줄지 않아요.';const shut=()=>{winShut();save();hud();res()};
+ const mv=(v,dep)=>{const b=S.fl.bank|0;v=Math.min(v,dep?S.sh:b);if(v<1)return;if(dep){S.sh-=v;S.fl.bank=b+v}else{S.sh+=v;S.fl.bank=b-v}snd('buy');note=dep?`스톤 ${v}개를 맡겼다.`:`스톤 ${v}개를 찾았다.`;save();hud();draw()};
+ const draw=()=>{const w=winOpen('은행',0,shut),b=S.fl.bank|0,dl=mkEl('dl',null,'kv');dl.style.cssText='grid-template-columns:auto 1fr;font-size:17px;margin:4px 0 10px';dl.append(mkEl('dt','가진 스톤'),mkEl('dd',S.sh.toLocaleString('en-US')+'개'),mkEl('dt','맡긴 스톤'),mkEl('dd',b.toLocaleString('en-US')+'개'));w.append(dl);
   for(const[t,dep,have]of[['맡기기',1,S.sh],['찾기',0,b]]){const r=mkEl('div',null,'acts');r.style.cssText='margin:0 0 8px;align-items:center';const l=mkEl('b',t);l.style.cssText='flex:none;min-width:52px';r.append(l);for(const v of[100,1000,10000])r.append(btn(v.toLocaleString('en-US'),()=>mv(v,dep),have<v));r.append(btn('전부',()=>mv(have,dep),have<1));w.append(r)}
   const n=mkEl('p',note,'note');n.setAttribute('role','status');n.style.margin='4px 0 8px';const c=btn('닫기',shut);c.style.width='100%';w.append(n,c)};draw()})};
 
@@ -3064,7 +3064,7 @@ const BACKRE=/^(뒤로|닫기|나가기|나간다|다음에|아니오|물러난�
   const g=mkEl('div');g.style.cssText='display:grid;gap:6px;grid-template-columns:'+(opts.length>4?'1fr 1fr':'1fr')+';max-height:calc(var(--H)*.5);overflow:auto;padding:2px';
   opts.forEach((o,i)=>{const b=btn(lab(o),()=>{snd('tap');done(i)},!!(o&&o.dis));b.style.cssText='width:100%;min-height:44px';g.append(b)});w.append(g);pending=g;ui()})}}
 
-/* ---------- v3.5 탑승 모습 바로잡기 + 전투 이름표의 우리 편 레벨 + 자동 전투는 기본 공격 ----------
+/* ---------- v3.5 탑승 모습 바로잡기 + 전투 이름표의 우리 편 레벨 ----------
    탄 사람이 펫 그림(앞 덮개, ride_front)에 가려 머리카락만 보이던 것을 그릴 때 바로잡는다. 그림 파일과 목록(JSON)은 고치지 않는다.
    - 등을 보이는 방향(nw, n, ne): 펫의 머리가 탄 사람보다 멀리 있으므로, 윗몸이 가려지는 펫은 탄 사람을 덮개 위에 다시 그린다 (V35.rideTop: 1 이면 다리까지 온몸, .62 면 윗몸만).
    - 그 밖의 방향: 머리 쪽(위쪽 42%)이 25% 넘게 가리면, 가리지 않을 만큼만 탄 사람을 위로 올린다.
@@ -3091,10 +3091,15 @@ function lvMine(lv,x,y){const t='Lv'+lv;g.save();g.font='bold 10px '+FONT;g.text
 {const b0=bBar;bBar=function(u,b,foe,s){b0(u,b,foe,s);if(foe||!V35.batLv||u.hp<=0)return;const fq=UISK.bar_frame_foe,bh=fq&&UISK.bar_hp?fq.h*46/fq.w:7;lvMine(u.lv,b.x-23-(V35.batEl&&s.el?22:4),b.y+9+bh/2+3.5)}}
 {const r0=bBarRide;bBarRide=function(m,b,y){r0(m,b,y);if(!V35.batLv||m.hp<=0)return;const fq=UISK.bar_frame_foe,bh=fq&&UISK.bar_hp?fq.h*46/fq.w:5;lvMine(m.lv,b.x-23-4,y+bh/2+3.5)}}
 
+/* ---------- v3.5 다듬기: 자동 전투는 기본 공격, 사냥 결과 창은 고른 줄만 ---------- */
 // 자동 전투는 기본 공격만 한다 (V35.autoBasic). 전체 기술은 적마다 한 번씩 때려서 혼자 여러 번 치는 것처럼 보였다.
 // 주인공이 HP가 낮을 때 약초를 쓰거나 회복하거나 달아나는 판단은 그대로 둔다. 직접 명령할 때는 기술을 그대로 쓴다
 {const p0=autoPet;autoPet=function(p,al){return V35.autoBasic?{u:p,t:'atk',tg:autoTg(p,al)}:p0(p,al)}}
 {const h0=autoHero;autoHero=function(al){const a=h0(al);return V35.autoBasic&&a&&a.t=='skill'&&!(a.sk&&a.sk.heal)?{t:'atk',tg:autoTg(S.hero,al)}:a}}
+
+// 사냥 결과 창: V35.resultShow 에 적힌 줄만 남긴다 (경험치, 재료와 얻은 물건, 진행 중인 부탁). 레벨이 오른 알림은 그대로 나온다.
+// 뺀 줄(물리친 짐승, 돈, 친밀도, 연승)의 계산과 지급은 전과 같다. 줄 이름은 화폐 이름을 바꾸기 전의 글자가 아니라 화면에 나오는 글자로 견준다
+{const r0=resultWin;resultWin=function(o){const p=r0(o);try{const keep=V35.resultShow,dl=$('win').querySelector('dl');if(keep&&dl){const ks=[...dl.children];for(let i=0;i+1<ks.length;i+=2)if(!keep.includes(ks[i].textContent)){ks[i].remove();ks[i+1].remove()}}}catch(e){}return p}}
 
 /* ---------- 시작 ---------- */
 // 저장된 자리가 지나갈 수 없는 칸이면 (지도가 바뀐 뒤 예전 저장을 열었을 때) 가장 가까운 빈 칸으로 옮긴다
