@@ -135,3 +135,20 @@ window.V38={
  add('acc','wolffang',{tusk:10,windstone:4,cord:6},800);add('acc','snowflake',{iceshard:6,snowbloom:8},900);add('acc','glacierring',{iceshard:10,warmstone:5,ore:6},2600);add('acc','aurorafeather',{aurorashard:10,down:10,core:1},6000);
  for(const[g,n]of[['g65',45],['g80',90],['g95',150],['g110',240]])for(const t of['wep','arm','acc'])add(t,g,{hmark:n},0);
  for(const k in A.shop)for(const t of['wep','arm','acc'])if(A.shop[k][t]){A.shop[k][t]=A.shop[k][t].filter(x=>!(({...A[t]}[x]||{}).g>=3));if(!A.shop[k][t].length)delete A.shop[k][t]}})();
+/* 모든 펫과 보스의 속성 [지,수,화,풍], 합 10. 이 표가 species.js 의 값보다 앞선다.
+   이웃한 속성끼리만 섞인다: 지수, 수화, 화풍, 풍지. 지화, 수풍은 서로 지워져서 쓰지 않는다 (잘못 적으면 게임이 고쳐 읽는다).
+   그림의 색을 따른다: 초록·갈색 지, 파랑·하늘 수, 빨강·주황 화, 노랑·하양·은색 풍, 보라는 수화. 사신수 넷은 네 제단에 맞춰 하나씩 */
+window.V38.elems={
+  ppul:[0,0,6,4],leaf:[7,0,0,3],pond:[0,10,0,0],vine:[7,0,0,3],swamp:[4,6,0,0],fang:[8,0,0,2],sand:[0,0,3,7],brook:[2,8,0,0],
+  dusk:[0,0,9,1],ember:[0,0,10,0],rock:[10,0,0,0],coal:[0,0,6,4],lord:[0,0,10,0],lion_green:[7,3,0,0],lion_red:[0,0,9,1],lion_tawny:[6,0,0,4],
+  lion_gold:[0,0,2,8],dino_red:[0,0,7,3],dino_blue:[3,7,0,0],dino_brown:[8,0,0,2],dino_yellow:[4,0,0,6],wavecrest:[0,8,2,0],flamecrest:[0,0,8,2],suncrest:[0,0,3,7],
+  ashcrest:[0,0,2,8],leafcrest:[8,0,0,2],emberhorn:[0,0,8,2],jadehorn:[6,4,0,0],silverhorn:[3,0,0,7],tidehorn:[3,7,0,0],apricot_pig:[0,0,6,4],wyvern:[0,0,10,0],
+  goldboar:[0,0,0,10],horned_boar:[0,0,0,10],greenboar:[10,0,0,0],mammoth:[7,3,0,0],spotted_pig:[0,0,0,10],silver_pig:[1,0,0,9],brownboar:[8,0,0,2],cerulean_frill:[0,8,2,0],
+  cinder_frill:[0,0,6,4],gold_frill:[0,0,3,7],ruby_frill:[0,0,8,2],fern_frill:[7,3,0,0],ruby_cragdragon:[0,0,9,1],jade_cragdragon:[6,4,0,0],silver_cragdragon:[2,0,0,8],river_cragdragon:[1,9,0,0],
+  hyeonmu:[10,0,0,0],baekho:[0,10,0,0],jujak:[0,0,10,0],cheongryong:[0,0,0,10],ttungtti:[7,0,0,3],tongtong:[3,7,0,0],ppangppang:[0,0,3,7],mallang:[0,0,6,4],
+  tosil:[0,6,4,0],snowbull:[2,0,0,8],frostleaf:[2,8,0,0],snowcrest:[0,0,3,7],snowbird:[3,7,0,0],frostmane:[0,7,3,0],frostneck:[3,7,0,0],icegator:[2,8,0,0],
+  frosthorn:[1,9,0,0],snowtiger:[0,0,1,9],steamback:[0,5,5,0],aurorabird:[0,6,4,0],glowtail:[6,4,0,0],moonear:[0,5,5,0],gloombeak:[0,7,3,0],shadefang:[0,4,6,0],
+  starhorn:[2,8,0,0],moonmane:[0,0,3,7],fossilcrest:[7,0,0,3],amberneck:[0,0,6,4],magmahorn:[0,0,10,0],boltfang:[0,0,2,8],primelion:[5,0,0,5],cloudsheep:[0,0,3,7],
+  bloomhare:[0,0,7,3],cloudcrest:[0,0,1,9],pearlneck:[3,7,0,0],skyfang:[2,8,0,0],goldhorn:[4,0,0,6],dawnwing:[0,0,8,2],sunmane:[0,0,4,6],icelord:[1,9,0,0],
+  taesan:[9,0,0,1],taesan2:[7,0,0,3],taesan3:[0,0,8,2],byeorak:[2,0,0,8],byeorak2:[2,8,0,0],byeorak3:[0,0,2,8],geumeum:[0,4,6,0],geumeum2:[0,6,4,0],
+  geumeum3:[0,0,9,1]};
