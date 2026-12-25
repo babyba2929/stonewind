@@ -15,12 +15,13 @@ window.V37 = {
  // 밤장수: 밤에만 돌바람 마을과 모락 마을에 온다. 달빛 조각과 바꿔 주는 것 [달빛 조각 수, 보상, 글]
  trade: [[3, {item: [['lure', 5]]}, '향긋한 미끼 5개'], [6, {egg: [2]}, '귀한 알'], [10, {gear: [['acc', 'moonlamp']]}, '달빛 등불 (장신구)'], [20, {egg: [3]}, '빛나는 알']],
 
- /* ----- 음악 ----- 자리마다 n 이름, d 어디인지, maps 마을(그 집 안까지), file 기본 곡, tn 곡 이름, ls 초부터 len 초를 되풀이한다. field 의 bgm: 기본 곡이 나올 지역의 가락 이름(balance 의 지역 bgm)
+ /* ----- 음악 ----- 자리마다 n 이름, d 어디인지, maps 마을(그 집 안까지), file 기본 곡, tn 곡 이름, ls 초부터 len 초를 되풀이한다. bgm: 기본 곡이 나올 가락 이름 (field 는 지역의 bgm, battle 은 battle·boss·giant), fight: 싸움 음악
     rms: 고른 음악의 크기를 맞출 값. 마을을 옮기려면 maps 와 d 를 고친다 */
  music: {rms: .15, slots: {
   town: {n: '큰 마을', d: '돌바람 마을, 모락 마을', maps: ['village', 'morak'], file: 'assets/music/town.mp3', tn: '돌바람 장날', ls: .1, len: 60},
   small: {n: '작은 마을', d: '해안 마을, 태고의 섬', maps: ['port', 'isle'], file: 'assets/music/village.mp3', tn: '모닥불 곁의 저녁', ls: .1, len: 72},
-  field: {n: '마을 밖', d: '들판, 숲, 굴', bgm: ['grass'], file: 'assets/music/field.mp3', tn: '바람을 따라 걷는 길', ls: .1, len: 71.11111}}},
+  field: {n: '마을 밖', d: '들판, 숲, 굴', bgm: ['grass'], file: 'assets/music/field.mp3', tn: '바람을 따라 걷는 길', ls: .1, len: 71.11111},
+  battle: {n: '싸움', d: '파일을 고르면 보스 싸움까지', bgm: ['battle'], file: 'assets/music/battle.mp3', tn: '뿔나팔이 울리면', ls: .1, len: 53.33333, fight: 1}}},
 
  /* ----- 거대 보스 ----- 월요일마다 바뀐다. tiers: 토벌의 크기 (lv 보스 레벨, hp·atk 배수, x 는 장비 이름 끝 글자). 깎은 HP 는 그 주 동안 남는다
     forms: 모습마다 {sp 그림을 빌리는 종, n 이름, at 이 HP 비율 아래에서 바뀐다, say 바뀔 때의 글, z 크기 배수, bp 패턴(v34_battle.js), stop 큰 공격을 끊는 데 필요한 피해(최대 HP 의 비율)} */

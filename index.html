@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-26 00:01 KST'</script>
+<script>window.__BUILD='2026-12-26 00:36 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 길들여 동료로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -325,6 +325,7 @@ button.hbtn .mdot{position:absolute;right:-3px;top:-3px}
 <script src="data/v35_data.js"></script>
 <script src="data/v36_data.js"></script>
 <script src="data/v37_data.js"></script>
+<script src="data/v38_data.js"></script>
 <script src="data/art.default.js"></script>
 <script src="data/ui.default.js"></script>
 <script>
@@ -813,8 +814,8 @@ const ICO2={who:'<circle cx="16" cy="10" r="6" fill="#e8b58a" stroke="#3a2a1c" s
 const ico=(k,size)=>uiIco(UIIC[k],k=='pet'?ACTI.ride:k=='bag'?ICON.item:ICO2[k]||ACTI[k]||ICON[k],size);
 const HBTN=[['a0','atk','사냥'],['a2','ride','탑승'],['a3','talk','상호작용'],['b0','who','캐릭터'],['b1','bag','가방'],['b2','pet','펫']];
 let actKey='';
-function actUI(){if(B)return;const p=activePet(),rd=!!(S.ride||(p&&canRide(p.id))),enc=!!MAPS[S.map].enc,key=[S.ride?1:0,rd?1:0,enc?1:0,S.hero.pts>0?1:0,Object.keys(UISK).length].join();if(key==actKey)return;actKey=key;
- for(const[id,ic,t0]of HBTN){const e=$(id),t=id=='a2'&&S.ride?'내리기':t0;e.textContent='';e.append(ico(ic,id=='a0'?32:30),mkEl('span',t));e.setAttribute('aria-label',t)}
+function actUI(){if(B)return;const p=activePet(),rd=!!(S.ride||(p&&canRide(p.id))),enc=!!MAPS[S.map].enc,lk=!S.ride&&p&&canRide(p.id)&&!rideOK(p.id),key=[S.ride?1:0,rd?1:0,lk?1:0,enc?1:0,S.hero.pts>0?1:0,Object.keys(UISK).length].join();if(key==actKey)return;actKey=key;
+ for(const[id,ic,t0]of HBTN){const e=$(id),t=id=='a2'&&S.ride?'내리기':id=='a2'&&lk?'탑승서':t0;if(id=='a2')e.classList.toggle('lock',!!lk);e.textContent='';e.append(ico(ic,id=='a0'?32:30),mkEl('span',t));e.setAttribute('aria-label',t)}
  $('a0').hidden=true;$('a2').hidden=!rd;const d=mkEl('i',null,'mdot');d.hidden=!(S.hero.pts>0);$('b0').append(d);$('mapB').textContent='';$('mapB').append(ico('map',30))}
 function ui(){const idleM=mode==='map'&&!pending,U=$('ui'),cm=!!(B&&pending&&pending.classList.contains('cmd'));U.classList.toggle('bt',!!B);U.classList.toggle('nar',stage.clientWidth<700);U.classList.toggle('idle',idleM);U.classList.toggle('cmdm',cm);U.classList.toggle('subm',!!(B&&pending&&!cm));U.classList.toggle('enc',!!MAPS[S.map].enc);autoUI();actUI();
  if(B)$('round').textContent='ROUND '+(B.round||1);$('dx').hidden=!(pending&&!B&&(pending.children.length==1||backOpt()));
@@ -825,8 +826,8 @@ function choose(opts,top){return new Promise(res=>{const b=$('btns');if(skipT&&!
 async function talk(lines){for(const l of lines){log(l);if(skipT)continue;await choose(['다음 ▸'])}}
 async function msg(t,ms=750){log(t);hud();await sleep(B&&autoOn()?ms*.6:ms)}
 function goal(){return['마을 북서쪽 큰 돌집 앞에 있는 촌장을 눌러 말을 걸어 보자.','초원에서 짐승을 길들여 촌장에게 돌아가자.',`동북쪽 안개 밀림에서 짐승을 물리치자. (${Math.min(S.kills,6)}/6) 다 하면 촌장에게.`,S.boss?'촌장에게 돌아가 소식을 전하자.':'마을 북쪽 붉은 산 동굴 깊은 곳의 주인을 쓰러뜨리자.','부족에 평화가 찾아왔다. 자유롭게 동료를 모으고 키워 보자.'][S.q]}
-function idle(){$('goal').textContent='목표 · '+goal();hud();ui();if(S.map=='grass'&&S.q>0)tip('wild');else if(S.hero.pts>0)tip('level');else if(S.hero.hp<st(S.hero).mhp*.35)tip('low');else{const p=activePet();if(p&&canRide(p.id)&&p.lv>=5&&!S.ride)tip('ride');else if(MAPS[S.map].enc&&S.bw>=3&&!AUTO.on)tip('auto')}}
-function hud(){if(S.ride){const p=activePet();if(!p||!canRide(p.id))S.ride=false}const h=S.hero,L=sideLines();locSet(MAPS[S.map]);$('loc').title=`동 ${S.x} 남 ${S.y}`;$('sh').textContent='스톤 '+S.sh.toLocaleString('en-US');$('qi').textContent=L.length?'부탁 · '+L[0]:'';$('qi').hidden=!L.length;$('b0').classList.toggle('low',h.hp<st(h).mhp*.35);actKey='';actUI();miniKey=''}
+function idle(){$('goal').textContent='목표 · '+goal();hud();ui();if(S.map=='grass'&&S.q>0)tip('wild');else if(S.hero.pts>0)tip('level');else if(S.hero.hp<st(S.hero).mhp*.35)tip('low');else{const p=activePet();if(p&&rideOK(p.id)&&p.lv>=5&&!S.ride)tip('ride');else if(MAPS[S.map].enc&&S.bw>=3&&!AUTO.on)tip('auto')}}
+function hud(){if(S.ride){const p=activePet();if(!p||!rideOK(p.id))S.ride=false}const h=S.hero,L=sideLines();locSet(MAPS[S.map]);$('loc').title=`동 ${S.x} 남 ${S.y}`;$('sh').textContent='스톤 '+S.sh.toLocaleString('en-US');$('qi').textContent=L.length?'부탁 · '+L[0]:'';$('qi').hidden=!L.length;$('b0').classList.toggle('low',h.hp<st(h).mhp*.35);actKey='';actUI();miniKey=''}
 function gain(u,x){u.xp+=x;const out=[];while(u.xp>=need(u.lv)&&u.lv<LVMAX){u.xp-=need(u.lv);const o=st(u);if(!u.hero)petGrow(u);u.lv++;const n=st(u);u.hp+=n.mhp-o.mhp;let t=`${nm(u)}의 레벨이 ${u.lv}${j(''+u.lv,'으로','로')} 올랐다!`;
  if(u.hero){u.pts+=3;t+='\n성장 점수 3점을 얻었다. 「캐릭터」 창에서 저장한다.';const k=HSK.find(s=>s.lv==u.lv);if(k)t+=`\n새 기술 「${k.n}」을 익혔다!`}else{t=`${nm(u)} Lv${u.lv}! HP +${n.mhp-o.mhp} · 공격 +${n.atk-o.atk} · 방어 +${n.def-o.def} · 순발 +${n.spd-o.spd}`;const k=skills(u).find(q=>q[2]==u.lv);if(k){t+=`\n「${k[0]}」 기술을 익혔다! ${KIND[k[1]].d}.`;tip('skill')}}out.push(t)}return out}
 async function alloc(){const h=S.hero;while(h.pts>0){const s=st(h);log(`레벨이 올라 성장 점수가 생겼다. 남은 ${h.pts}점을 어디에 쓸까?\n지금 HP ${s.mhp} · 공격 ${s.atk} · 방어 ${s.def} · 속도 ${s.spd}`);const i=await choose(['체력 (HP +5)','완력 (공격 +1)','맷집 (방어 +1)','순발 (속도 +1)']);h.a[i]++;h.pts--;if(i==0)h.hp+=5;hud()}}
@@ -962,18 +963,18 @@ function petWin(i0){return new Promise(res=>{let i=Math.max(0,Math.min(S.pets.le
   const gr=grade(p),av=Math.round((p.g.reduce((a,b)=>a+b)/4-1.015)*100),top=mkEl('div'),gb=mkEl('b',gr,'grade g'+gr),hb=hpBar(p),xb=gaugeEl(p.xp/need(p.lv),`경험치 ${p.xp} / ${need(p.lv)}`);top.style.cssText='display:flex;gap:8px;align-items:center;justify-content:center';gb.setAttribute('aria-label','자질 '+gr);
   top.append(petPic(p.id,84),gb);hb.style.width=xb.style.width='100%';xb.style.height='14px';M.append(top,mkEl('div',`${i==S.act?'★ ':''}${nm(p)} · Lv ${p.lv}`,'nmchip'+(p.hp<s.mhp*.35?' low':'')),hb,xb);if(v0Txt(p)){const n0=mkEl('p',null,'note');n0.id='v0say';n0.style.cssText='margin:0;text-align:center;font-size:12.5px;line-height:1.45';n0.append(p.wl?`Lv${p.wl} 야생에서 길들임 · Lv1 때`:'처음 능력치 (Lv1)',mkEl('br'),v0Txt(p));M.append(n0)}
   if(view=='stat'){const kv=mkEl('dl',null,'kv'),ed=eaEl(s.ea);kv.style.gridTemplateColumns='auto 1fr auto 1fr';
-   kv.append(mkEl('dt','종류'),mkEl('dd',sp.n),mkEl('dt','속성'),ed);for(const[a,b]of[['공격력',s.atk],['방어력',s.def],['순발력',s.spd],['탑승',!canRide(p.id)?'못 탐':p.lv>=5?'탈 수 있음':'Lv5부터']])kv.append(mkEl('dt',a),mkEl('dd',b));
+   kv.append(mkEl('dt','종류'),mkEl('dd',sp.n),mkEl('dt','속성'),ed);for(const[a,b]of[['공격력',s.atk],['방어력',s.def],['순발력',s.spd],['탑승',!canRide(p.id)?'못 탐':!rideOK(p.id)?licNm(licOf(p.id)):p.lv>=5?'탈 수 있음':'Lv5부터']])kv.append(mkEl('dt',a),mkEl('dd',b));
    const qb=mkEl('div',null,'q');['체력','힘','맷집','빠르기'].forEach((n,k)=>{const v=p.g[k],ge=gaugeEl((v-.85)/.33,'',v>=1.1);ge.firstChild.style.minWidth='6px';qb.append(mkEl('span',n),ge,mkEl('span','×'+v.toFixed(2)))});
    R.append(kv,mkEl('p',eaNote(s.ea),'note'),qb,mkEl('p',{S:'으뜸 자질! 아주 드물다.',A:'좋은 자질이다.',B:'보통 자질이다.',C:'조금 느리게 자란다.'}[gr]+` 같은 종의 ${Math.abs(av)<1?'평균과 비슷하다.':`평균보다 ${Math.abs(av)}% ${av>0?'높다':'낮다'}.`}`,'note'));for(const e of R.querySelectorAll('.note'))e.style.margin='0'}
   else{const sl=mkEl('ul',null,'sks');for(const[n,k,l]of skills(p)){const on=p.lv>=l,li=mkEl('li',null,on?'':'no');li.append(mkEl('span',on?n:`Lv${l}에 새 기술`),mkEl('small',on?KIND[k].d:'레벨이 오르면 배운다'));if(on)skTog(li,p,n,draw);sl.append(li)}R.append(sl,mkEl('p','싸움에 쓸 기술은 4개까지다. 기술을 누르면 쓰기/안 쓰기가 바뀐다.','note'))}
   const ac=mkEl('div',null,'acts');
   if(ren){const inp=mkEl('input'),ok=()=>{const v=inp.value.trim().slice(0,8);if(v)p.name=v;else delete p.name;ren=false;save();hud();draw()};inp.id='petname';inp.maxLength=8;inp.value=p.name||'';inp.placeholder='새 이름 (8자까지, 비우면 원래 이름)';inp.setAttribute('aria-label','펫 이름');inp.style.flex='2 1 160px';inp.onkeydown=e=>{e.stopPropagation();if(e.key=='Enter')ok()};ac.append(inp,btn('확인',ok),btn('그만둔다',()=>{ren=false;draw()}))}
   else if(ask){const t=mkEl('span',`${nm(p)}${j(nm(p),'을','를')} 숲으로 돌려보낼까?`);t.style.cssText='flex:2 1 160px;align-self:center';ac.append(t,btn('아니오',()=>{ask=false;draw()}),btn('놓아준다',()=>{S.pets.splice(i,1);S.act=0;activePet();ask=false;i=0;hud();draw()}))}
-  else{const lead=i==S.act,riding=S.ride&&lead,can=canRide(p.id)&&p.lv>=5&&p.hp>0,isB=batPet()==p,b0=btn(isB?'전투 중':'전투',()=>{[...S.pets,...(S.box||[])].forEach(q=>{delete q.fgt});p.fgt=1;if(!S.ride)S.act=i;hud();draw()},p.hp<=0||isB),b1=btn(riding?'내리기':'탑승',()=>{if(S.ride&&!lead)S.ride=false;S.act=i;fin('ride')},!riding&&!can);b0.setAttribute('aria-label',isB?'전투에 나서는 펫':'전투에 내보내기');
+  else{const lead=i==S.act,riding=S.ride&&lead,lk=canRide(p.id)&&!rideOK(p.id),can=lk||canRide(p.id)&&p.lv>=5&&p.hp>0,isB=batPet()==p,b0=btn(isB?'전투 중':'전투',()=>{[...S.pets,...(S.box||[])].forEach(q=>{delete q.fgt});p.fgt=1;if(!S.ride)S.act=i;hud();draw()},p.hp<=0||isB),b1=btn(riding?'내리기':lk?'탑승서':'탑승',()=>{if(lk)return fin('lic');if(S.ride&&!lead)S.ride=false;S.act=i;fin('ride')},!riding&&!can);b0.setAttribute('aria-label',isB?'전투에 나서는 펫':'전투에 내보내기');
    ac.append(b0,b1,btn(view=='stat'?'기술':'능력',()=>{view=view=='stat'?'skill':'stat';draw()}),btn('이름 변경',()=>{ren=true;draw()}),...(V35.release?[btn('놓아주기',()=>{ask=true;draw()})]:[]));if(UI.dev)ac.append(btn('그림 바꾸기',()=>fin('art')));ac.append(btn('닫기',()=>fin()))}
   C.append(L,M,R);w.append(C,ac);if(ren)$('petname').focus({preventScroll:true})};draw()})}
 async function petMenu(){if(!S.pets.length){await msg('아직 동료가 없다.',800);return}let i=S.act;
- for(;;){const r=await petWin(i);if(!r)return;i=r.i;if(r.a=='ride'){await rideToggle();return}if(r.a=='art'){await artWin(S.pets[i].id);hud();if(!S.pets.length)return}}}
+ for(;;){const r=await petWin(i);if(!r)return;i=r.i;if(r.a=='ride'){await rideToggle();return}if(r.a=='lic'){if(await licWin(''))return;continue}if(r.a=='art'){await artWin(S.pets[i].id);hud();if(!S.pets.length)return}}}
 
 /* ----- 지도 (시안 02): 이 지역 지도와 세계 지도. 세계 지도는 지역 자료(MAPS)의 이름, 나가는 길, 갈 수 있는지를 읽어 그린다 ----- */
 const WAY=[['village','쉬고 물건을 살 수 있다'],['grass','짐승 Lv1~3'],['jungle','짐승 Lv1, Lv3~8'],['cave','짐승 Lv1, Lv7~13']];
@@ -1022,7 +1023,7 @@ const SIDE={
  four:{who:'노점 주인',t:'네 속성의 짐승을 모두 길들여 보기',q:2,ask:['노점 주인: 지, 수, 화, 풍. 네 속성의 짐승과 모두 벗이 된 사람이 있다던데, 정말일까?','노점 주인: 네가 해내면 귀한 구슬을 줄게. 길들인 뒤에 조련사에게 맡겨 두어도 괜찮아.'],prog:()=>{const d=Object.keys(S.dex).filter(k=>SP[k]);return[ELK.filter((e,i)=>d.some(k=>eaOf(k)[i]>0||EL0[k]==e)).length,4]},end:['노점 주인: 정말 해냈구나! 약속한 구슬이야.','네 속성 구슬과 스톤 200개를 받았다!'],give(){S.sh+=200;return'bead'}},
  rock:{who:'문지기',t:'바위등 3마리 물리치기',q:3,k:'rock',ask:['문지기: 붉은 산 동굴에 간다고? 거기 바위등은 등이 돌처럼 단단하지.','문지기: 세 마리를 물리치면 그 등껍질로 방패를 만들어 주마.'],prog:()=>[Math.min(3,kc('rock')-S.side.rock.b),3],end:['문지기: 이 정도 껍질이면 충분하다. 자, 받아라.','바위 방패와 큰 약초 3개를 받았다!'],give(){S.inv.big+=3;return'shield'}}};
 const sideOf=k=>{const d=SIDE[k],s=S.side[k];if(!s)return S.q>=d.q?'new':'';if(s.s==2)return'done';const[a,b]=d.prog();return a>=b?'ready':'on'};
-const sideLines=()=>sideL0().concat(reqLines(),window.V34W?q34Lines():[]),sideL0=()=>Object.keys(SIDE).filter(k=>['on','ready'].includes(sideOf(k))).map(k=>{const d=SIDE[k],[a,b]=d.prog();return a>=b?`${d.who}: ${d.t} (다 했다. 돌아가자)`:`${d.who}: ${d.t} (${a}/${b})`});
+const sideLines=()=>(licReady()?[licLine()]:[]).concat(sideL0(),reqLines(),window.V34W?q34Lines():[]),sideL0=()=>Object.keys(SIDE).filter(k=>['on','ready'].includes(sideOf(k))).map(k=>{const d=SIDE[k],[a,b]=d.prog();return a>=b?`${d.who}: ${d.t} (다 했다. 돌아가자)`:`${d.who}: ${d.t} (${a}/${b})`});
 // 부탁이 있으면 부탁 이야기를 하고 true를 돌려준다
 async function side(k){const d=SIDE[k],s=sideOf(k);if(s=='new'){await talk(d.ask);const i=await choose(['맡을게','다음에']);if(i==0){S.side[k]={s:1,b:d.k?kc(d.k):0};snd('buy');log('부탁을 맡았다: '+d.t);save();if(sideOf(k)=='ready')return side(k)}return true}
  if(s=='ready'){const a=d.give();S.side[k].s=2;if(!S.accs.includes(a))S.accs.push(a);snd('win');await talk(d.end);if(!S.hero.acc){S.hero.acc=a;await msg(`${ACC[a].n}${j(ACC[a].n,'을','를')} 몸에 걸었다. (${ACC[a].d})`,1200)}else await msg('가방에서 장신구를 바꿔 걸 수 있다.',1100);save();return true}
@@ -1144,7 +1145,7 @@ async function autoMenu(){for(;;){const o=S.ao;log('자동 사냥\n자동 이동
 function fixHunt(){const f=fresh(),ob=v=>v&&typeof v=='object'&&!Array.isArray(v);if(!ob(S.mat))S.mat={};S.ao={...f.ao,...(ob(S.ao)?S.ao:{})};S.rq={...f.rq,...(ob(S.rq)?S.rq:{})};for(const k of['h','c','d'])if(!ob(S.rq[k]))S.rq[k]={};if(!Array.isArray(S.rq.a))S.rq.a=[];S.rq.p|=0;S.bw|=0;AUTO.on=!!(S.ao.mv&&MAPS[S.map]&&MAPS[S.map].enc);S.ao.mv=AUTO.on?1:0;S.ao.bt=S.ao.bt?1:0}
 
 /* ---------- 안내 ---------- */
-const TIP={move:'왼쪽 아래 둥근 패드를 밀거나 가고 싶은 땅을 누르면 걸어갑니다. 노란 화살표가 뜬 곳이 다음에 갈 곳입니다.',mark:'머리 위에 느낌표가 있는 사람은 부탁이 있습니다. 눌러서 말을 걸어 보세요.',wild:'길 밖을 걷다 보면 짐승을 만납니다. 다치면 마을 약초꾼에게 가세요. 치료는 공짜입니다.',fight:'「공격」을 누른 뒤 노릴 짐승을 누르세요. 화면의 짐승을 바로 눌러도 됩니다.',tame:'짐승은 길들일 수 있습니다. HP를 줄인 다음 「포획」을 누르세요. HP가 적고 내 레벨이 높을수록 잘 됩니다.',pet:'새 동료입니다! 오른쪽 아래 「펫」에서 자질과 기술을 볼 수 있습니다. 함께 싸우면 자랍니다.',level:'성장 점수를 얻었습니다. 오른쪽 아래 「캐릭터」를 누르고 + 와 − 로 고른 뒤 「저장」을 누르세요.',low:'HP가 얼마 없습니다. 오른쪽 아래 「가방」에서 약초를 쓰거나 마을 약초꾼에게 돌아가세요.',skill:'동료가 새 기술을 배웠습니다. 싸울 때 「기술」에서 고를 수 있습니다.',ride:'이 동료는 이제 탈 수 있습니다. 메뉴의 「동료」 창에서 「탑승」을 눌러 보세요. 싸움에 내보낼 펫은 「전투」로 따로 고릅니다.',auto:'마을 밖에서 화면 오른쪽 아래의 「자동」을 누르면 알아서 돌아다니며 사냥합니다. 다시 누르거나 직접 움직이면 멈춥니다.'};
+const TIP={move:'왼쪽 아래 둥근 패드를 밀거나 가고 싶은 땅을 누르면 걸어갑니다. 노란 화살표가 뜬 곳이 다음에 갈 곳입니다.',mark:'머리 위에 느낌표가 있는 사람은 부탁이 있습니다. 눌러서 말을 걸어 보세요.',wild:'길 밖을 걷다 보면 짐승을 만납니다. 다치면 마을 약초꾼에게 가세요. 치료는 공짜입니다.',fight:'「공격」을 누른 뒤 노릴 짐승을 누르세요. 화면의 짐승을 바로 눌러도 됩니다.',tame:'짐승은 길들일 수 있습니다. HP를 줄인 다음 「포획」을 누르세요. HP가 적고 내 레벨이 높을수록 잘 됩니다.',pet:'새 동료입니다! 오른쪽 아래 「펫」에서 자질과 기술을 볼 수 있습니다. 함께 싸우면 자랍니다.',level:'성장 점수를 얻었습니다. 오른쪽 아래 「캐릭터」를 누르고 + 와 − 로 고른 뒤 「저장」을 누르세요.',low:'HP가 얼마 없습니다. 오른쪽 아래 「가방」에서 약초를 쓰거나 마을 약초꾼에게 돌아가세요.',skill:'동료가 새 기술을 배웠습니다. 싸울 때 「기술」에서 고를 수 있습니다.',ride:'이 동료는 이제 탈 수 있습니다. 화면 오른쪽의 「탑승」을 눌러 보세요. 싸움에 내보낼 펫은 「전투」로 따로 고릅니다.',auto:'마을 밖에서 화면 오른쪽 아래의 「자동」을 누르면 알아서 돌아다니며 사냥합니다. 다시 누르거나 직접 움직이면 멈춥니다.'};
 let tipNow='';
 function tip(k){if(S.tips[k])return;S.tips[k]=1;showTip(TIP[k],k)}
 function showTip(t,k){const e=$('tip');tipNow=k;e.textContent='';const p=document.createElement('span'),b=document.createElement('button');p.textContent=t;b.textContent='알겠어요';b.onclick=()=>{snd('tap');hideTip()};e.append(p,b);e.hidden=false}
@@ -2405,7 +2406,7 @@ function dexWin(){return new Promise(res=>{let sel=null,fe='',fr=0,fs=-1,fn='';c
   if(sel){const s0=dexSt(sel),s=DEXALL()?2:s0,sp=SP[sel],r=rar(sel),hd=mkEl('div',null,'v34row');hd.append(petMini(sel,s>0,64),mkEl('b',s?sp.n:'???'),tagEl(RARN[r],RARC[r]),mkEl('span',s0==2?'길들임':s0==1?'만남':'미발견'));R.append(hd);
    if(!s)R.append(mkEl('p','아직 만나지 못했다. 여러 지역을 돌아다니며 찾아보자.','note'));
    else{const dl=mkEl('dl',null,'kv');dl.style.gridTemplateColumns='auto 1fr';const row=(a,b)=>dl.append(mkEl('dt',a),typeof b=='string'?mkEl('dd',b):b);
-    {const I=V35.petInfo&&V35.petInfo[sel];if(I)row('소개',I.d+(I.nk?` · 애칭 ${I.nk}`:''))}row('속성',eaEl(eaOf(sel)));row('출현',sel=='lord'?'붉은 산 동굴 가장 안쪽':SACRED.includes(sel)?'신수의 시련 (3장)':sel=='aurorabird'?'오로라 언덕의 빛 둥지 (4장)':spZones(sel).join(', ')||'야생에는 나오지 않는다');row('탑승',canRide(sel)?'탈 수 있다 (Lv5부터)':'탈 수 없다');
+    {const I=V35.petInfo&&V35.petInfo[sel];if(I)row('소개',I.d+(I.nk?` · 애칭 ${I.nk}`:''))}row('속성',eaEl(eaOf(sel)));row('출현',sel=='lord'?'붉은 산 동굴 가장 안쪽':SACRED.includes(sel)?'신수의 시련 (3장)':sel=='aurorabird'?'오로라 언덕의 빛 둥지 (4장)':spZones(sel).join(', ')||'야생에는 나오지 않는다');row('탑승',canRide(sel)?window.V38&&V38.ride?`${licNm(licOf(sel))}가 있으면 탈 수 있다 (Lv5부터)`:'탈 수 있다 (Lv5부터)':'탈 수 없다');
     const ev=EVO.find(e=>e.from==sel),fm=EVO.filter(e=>e.to==sel).map(e=>SP[e.from].n);row('진화',sel=='lord'?'없음':ev?`${SP[ev.to].n} (Lv${ev.lv})`+(fm.length?` · ${fm.join(', ')}에서 진화`:''):(fm.length?`${fm.join(', ')}에서 진화 · `:'')+'각성할 수 있다');
     if(s==2){row('능력치',`HP ${sp.hp} · 공격 ${sp.atk} · 방어 ${sp.def} · 순발 ${sp.spd} (Lv1)`);row('성장',spGrow(sel));row('기술',skills({id:sel}).map(q=>`${q[0]} (Lv${q[2]})`).join(', '))}
     else row('능력치','길들이면 능력치, 성장, 기술을 알 수 있다');R.append(dl)}}
@@ -2577,7 +2578,7 @@ if(W34.ok){const V=hubAt('start'),near=(k,dx,dy)=>{const h=hubAt(k);return spot(
  const wrap=(name,f)=>{const n=LNPC.find(q=>q.n==name);if(n){const f0=n.f;n.f=()=>f(f0)}};
  wrap('촌장',elder34);wrap('상인',()=>shop34('village'));wrap('해안 상인',async()=>{await shop34('port')});
  wrap('노점 주인',async f0=>{await f0();if(mode!='talk')return;log('노점 주인: 잡화도 보고 갈래?');const i=await choose(['물건을 본다','다음에']);if(i==0)await shop34('stall')});
- wrap('조련사',async f0=>{await f0();if(mode!='talk')return;for(;;){log('조련사: 펫을 맡아 주거나 키우는 걸 도와줄 수 있어.');const i=await choose(['펫을 맡기거나 데려간다','펫 육성 (먹이, 진화)','다음에']);if(i==0)await boxWin();else if(i==1){await raiseWin(S.act);mode='talk';ui()}else break}});
+ wrap('조련사',async f0=>{await f0();if(mode!='talk')return;for(;;){log('조련사: 펫을 맡아 주거나 키우는 걸 도와줄 수 있어.');const i=await choose(['펫을 맡기거나 데려간다','펫 육성 (먹이, 진화)','펫 탑승서','다음에']);if(i==0)await boxWin();else if(i==1){await raiseWin(S.act);mode='talk';ui()}else if(i==2){await licWin('조련사');mode='talk';ui()}else break}});
  wrap('사냥꾼',async f0=>{await f0();if(mode!='talk')return;await hunt34()});
  wrap('어부',async f0=>{if(!await sqTalk('port'))await f0()});
  // 해안 마을, 야영지, 고원, 그 밖의 지역 사람들
@@ -3870,7 +3871,7 @@ if(C2&&W34.ok){const[px,py]=C2.pool,H=k=>[C2.hubs[k].x,C2.hubs[k].y];
  const who=(key,name,k,at,f)=>{PALS[key]={k,skin:'#e8b58a',fur:'#5f8fc0',spot:'#f7eeda',hair:'#3a2418'};return addNpc34(key,name,key,at,f)},rest=(nm0,t)=>async()=>{healAll();snd('heal');await talk([t]);save();hud()};
  who('w_chief','족장 한결','elder36',at36(px-4,py-6),chief36);who('w_spa','온천지기 온새','healer36',at36(px+4,py+3),spa36);
  who('w_shop','상인 곱슬','shop36',at36(px+8,py+1),()=>shop34('morak'));who('w_smith','대장장이 얼음쇠','guard36',at36(px+2,py+9),()=>forgeWin('얼음쇠'));
- who('w_train','조련사 눈결','trainer36',at36(px-9,py+10),async()=>{for(;;){log('눈결: 눈 나라 짐승은 처음엔 낯을 가려도 금방 친해져. 무엇을 도와줄까?');const i=await choose(['펫을 맡기거나 데려간다','펫 육성 (먹이, 진화)','눈 나라 짐승 이야기','나간다']);if(i==0)await boxWin('눈결');else if(i==1){await raiseWin(S.act);mode='talk';ui()}else if(i==2)await talk(['눈결: 눈꽃 벌판에는 눈뭉치와 서리귀가 많아. 순하니까 처음 친구로 딱 좋지.','눈결: 거울 호수에는 얼음톱니, 솔눈 숲에는 눈깃과 서리갈기, 빙하에는 얼음뿔이 살아.','눈결: 눈범은 정말 드물어. 김등거북은 김나는 골짜기에서만 볼 수 있고.']);else break}});
+ who('w_train','조련사 눈결','trainer36',at36(px-9,py+10),async()=>{for(;;){log('눈결: 눈 나라 짐승은 처음엔 낯을 가려도 금방 친해져. 무엇을 도와줄까?');let i=await choose(['펫을 맡기거나 데려간다','펫 육성 (먹이, 진화)','펫 탑승서','눈 나라 짐승 이야기','나간다']);if(i==2){await licWin('조련사 눈결');mode='talk';ui();continue}if(i>2)i--;if(i==0)await boxWin('눈결');else if(i==1){await raiseWin(S.act);mode='talk';ui()}else if(i==2)await talk(['눈결: 눈꽃 벌판에는 눈뭉치와 서리귀가 많아. 순하니까 처음 친구로 딱 좋지.','눈결: 거울 호수에는 얼음톱니, 솔눈 숲에는 눈깃과 서리갈기, 빙하에는 얼음뿔이 살아.','눈결: 눈범은 정말 드물어. 김등거북은 김나는 골짜기에서만 볼 수 있고.']);else break}});
  who('w_hunt','사냥꾼 서리매','hunter36',at36(px-7,py-1),()=>hunt34('서리매'));who('w_kid','꼬마 송이','kid36',at36(px-1,py+7),async()=>{if(!await sqTalk('n_snow'))await talk(['송이: '+(n4()>=8?'온천이 뜨거워져서 이제 발가락이 안 시려!':'눈꽃 곶에 가 봤어? 내가 만든 눈사람이 지키고 있어!')])});
  // 마을 밖
  who('w_wood','나무꾼 통나무','hunter36',at36(...(([x,y])=>[x+2,y+1])(H('pinehut'))),async()=>{if(!await sqTalk('n_pine'))await rest('','통나무네 모닥불 곁에서 몸을 녹였다. 모두 기운을 되찾았다!')()});
@@ -4160,7 +4161,7 @@ if(C3&&W34.ok){const H=k=>[C3.hubs[k].x,C3.hubs[k].y],[bx,by]=C3.start,rest=asyn
  who('i_shop','상인 너울','shop',at36(bx+5,by-3),()=>shop34('isle'));
  who('i_heal','약초꾼 이끼','healer',at36(bx-4,by+2),()=>rest('이끼의 천막에서 쓴 약초물을 마셨다. 나루와 동료들이 모두 기운을 되찾았다!'));
  who('i_smith','대장장이 돌망치','guard',at36(bx+6,by+3),()=>forgeWin('돌망치'));
- who('i_box','조련사 버들','trainer',at36(bx-2,by+7),async()=>{for(;;){log('버들: 여기 짐승들은 덩치가 커서 정도 크단다. 무엇을 도와줄까?');const i=await choose(['펫을 맡기거나 데려간다','펫 육성 (먹이, 진화)','섬 이야기를 듣는다','나간다']);if(i==0)await boxWin('버들');else if(i==1){await raiseWin(S.act);mode='talk';ui()}else if(i==2)await talk(['버들: 선착장 동쪽 길을 따라가면 태고의 밀림이야. Lv36은 넘어야 해.','버들: 밀림 너머 별똥별 분지는 Lv42, 땅속 깊은 굴은 Lv47부터 가렴.','버들: 거인의 들에는 주마다 다른 거대 보스가 온단다. 작은 토벌도 있으니 겁먹지 말고 가 봐.']);else break}});
+ who('i_box','조련사 버들','trainer',at36(bx-2,by+7),async()=>{for(;;){log('버들: 여기 짐승들은 덩치가 커서 정도 크단다. 무엇을 도와줄까?');let i=await choose(['펫을 맡기거나 데려간다','펫 육성 (먹이, 진화)','펫 탑승서','섬 이야기를 듣는다','나간다']);if(i==2){await licWin('조련사 버들');mode='talk';ui();continue}if(i>2)i--;if(i==0)await boxWin('버들');else if(i==1){await raiseWin(S.act);mode='talk';ui()}else if(i==2)await talk(['버들: 선착장 동쪽 길을 따라가면 태고의 밀림이야. Lv36은 넘어야 해.','버들: 밀림 너머 별똥별 분지는 Lv42, 땅속 깊은 굴은 Lv47부터 가렴.','버들: 거인의 들에는 주마다 다른 거대 보스가 온단다. 작은 토벌도 있으니 겁먹지 말고 가 봐.']);else break}});
  const[cx,cy]=H('primalcamp'),[sx,sy]=H('crater');
  who('i_prof','뼈 학자 마루한','elder',at36(cx-3,cy-3),async()=>{if(!await sqTalk('i_bone'))await rest('마루한의 천막에서 잠깐 눈을 붙였다. 모두 기운을 되찾았다!')});
  who('i_scout','망보기 솔개','hunter',at36(cx+4,cy+3),async()=>{if(!await sqTalk('i_primal'))await rest('솔개가 나눠 준 구운 고기를 먹었다. 모두 기운을 되찾았다!')});
@@ -4211,9 +4212,9 @@ const pct37=v=>Math.max(1,Math.ceil(v*100))+'%';
 // 지도에서 거인에게 다가가면 화면이 위를 조금 더 보여 준다 (머리까지 보이게)
 function camUp37(){const n=GT37&&W34.npc.giant37;if(!n||S.map!='isle')return 0;const d=Math.max(0,Math.hypot(n.x-S.fx,n.y-S.fy)-3);return 74*sm37(0,1,1-d/9)}
 function giantForm0(u,G,i){const f=G.forms[i];u.id=f.sp;u.name=f.n;u.gf=i;return f}
-async function giantFight(id,T,prac){const G=GT37.boss[id],F=G.forms,r0=prac?1:gLeft(T.k),u=mk(F[0].sp,Math.min(LVMAX,T.lv));u.g=[1,1,1,1];u.t={hp:T.hp,atk:T.atk};let fi=0;F.forEach((f,i)=>{if(r0<=f.at)fi=i});const f=giantForm0(u,G,fi),m=st(u).mhp;u.hp=Math.max(1,Math.round(m*r0));if(f.fx)setTimeout(()=>{if(B&&B.foes[0]==u)sfx(u)[f.fx]=99},0);
+async function giantFight(id,T,prac){const G=GT37.boss[id],F=G.forms,r0=prac?1:gLeft(T.k),u=mk(F[0].sp,Math.min(LVMAX,T.lv));u.g=[1,1,1,1];u.t={hp:T.hp,atk:T.atk};let fi=0;F.forEach((f,i)=>{if(r0<=f.at)fi=i});const f=giantForm0(u,G,fi),m=st(u).mhp;u.hp=Math.max(1,Math.round(m*r0));
  healAll();{const M=MAPS.isle;try{M.bp=g.createPattern(IM.giantfloor,'repeat');M.bp.setTransform(new DOMMatrix([.72,.36,-.72,.36,0,0]))}catch(e){}}
- let won=false;const r=await battle([u],true,{id:'g_'+id,giant:G,gid:id,soft:1,flee:1,nc:1,area:'isle',bgm:'giant',bz:GT37.bz*(f.z||1),tall:G.tall||1,bp:f.bp,nocap:'거인은 길들일 수 없다.',intro:`${f.n}${j(f.n,'이','가')} 땅을 울리며 고개를 든다!${r0<1?` (남은 HP ${pct37(r0)})`:''}`,onWin:async()=>{won=true}});mode='talk';ui();
+ let won=false;const r=await battle([u],true,{onStart:()=>{if(f.fx)sfx(u)[f.fx]=99},title:G.n,id:'g_'+id,giant:G,gid:id,soft:1,flee:1,nc:1,area:'isle',bgm:'giant',bz:GT37.bz*(f.z||1),tall:G.tall||1,bp:f.bp,nocap:'거인은 길들일 수 없다.',intro:`${f.n}${j(f.n,'이','가')} 땅을 울리며 고개를 든다!${r0<1?` (남은 HP ${pct37(r0)})`:''}`,onWin:async()=>{won=true}});mode='talk';ui();
  const left=won?0:Math.max(.005,u.hp/m);healAll();if(prac){await talk([won?`연습에서 ${G.n}${j(G.n,'을','를')} 쓰러뜨렸다! 연습에는 보상이 없다.`:'연습을 마쳤다. 잃은 것은 없다.']);save();hud();return won}
  const W=gwk();if(!won){W.h[T.k]=+left.toFixed(4);save();hud();await talk([r=='run'?`${G.n}에게서 물러났다. (남은 HP ${pct37(left)})`:`밀려났다… 하지만 ${G.n}도 크게 다쳤다! (남은 HP ${pct37(left)})`,'깎은 HP는 이번 주 동안 그대로 남는다. 토벌대가 상처를 돌봐 주어 모두 기운을 되찾았다.']);return false}
  const first=!(W.n[T.k]|0),[t,k]=gGear(id,T.k),R=first?{...GT37.first[T.k],gear:[[t,k]]}:GT37.again[T.k]||{};W.h[T.k]=1;W.n[T.k]=(W.n[T.k]|0)+1;const K=S.fl.gk||(S.fl.gk={});(K[id]||(K[id]={}))[T.k]=gkN(id,T.k)+1;
@@ -4305,20 +4306,22 @@ ACH.push(['lv60','끝까지 자란 자','나루의 레벨을 '+LVMAX+'까지 올
 {const b0=bagList;bagList=function(tab){if(tab!='equip')return b0(tab);eqSync();const h=S.hero,L=b0(tab),row=(t,k)=>{const on=h[t]==k,lv=gLv(t,k);return{k:on?t:t+'_'+k,t,g:k,on:on?1:0,ic:UISK[t+'_'+k]?t+'_'+k:t=='wep'?'item_weapon':'item_armor',svg:PIC[t],n:gName(t,k),d:`${on?(t=='wep'?'들고 있는 무기':'입고 있는 옷'):t=='wep'?'무기':'옷'} [${GRN[gGr(t,k)]}] · ${gDesc(t,k)}${lv>h.lv?` · Lv${lv}부터`:''}`,sl:t=='wep'?'무기':'옷'}},own=t=>S.eq[t].filter(k=>GT[t][k]&&k!=h[t]&&!(t=='arm'&&k=='none')).sort((a,b)=>GT[t][b].v-GT[t][a].v);
  return[row('wep',h.wep),row('arm',h.arm),...own('wep').map(k=>row('wep',k)),...own('arm').map(k=>row('arm',k)),...L.slice(2).map(e=>ACC[e.a]&&ACC[e.a].need&&ACC[e.a].lv>h.lv?{...e,d:e.d+` · Lv${ACC[e.a].lv}부터`}:e)]}}
 
-/* ---------- v3.7 음악: 큰 마을, 작은 마을, 마을 밖 ----------
-   세 자리(V37.music.slots)에 음악을 하나씩 둔다. town 큰 마을과 그 집 안, small 작은 마을과 그 집 안, field 마을 밖. 마을에서는 낮에도 밤에도 같은 음악이다.
-   기본 곡 셋은 이 게임을 위해 src/music/ 의 스크립트로 새로 지은 것이다. 마을 밖의 기본 곡은 낮의 풀밭 지역(bgm 이 grass)에서만 나오고, 밀림·굴·눈밭·밤에는 전처럼 코드로 만든 가락이 나온다.
-   메뉴의 「음악 바꾸기」에서 가지고 있는 음악 파일을 자리마다 고를 수 있다. 마을 밖에 고른 음악은 굴까지 모든 곳에서 나온다. 고른 파일은 그 기기의 브라우저 저장소(IndexedDB stonewind-music 의 f/<자리>, {name, buf, v:2})에만 들어가고 어디로도 보내지 않는다. 진행 저장과도 따로다.
+/* ---------- v3.7 음악: 큰 마을, 작은 마을, 마을 밖, 싸움 ----------
+   네 자리(V37.music.slots)에 음악을 하나씩 둔다. town 큰 마을과 그 집 안, small 작은 마을과 그 집 안, field 마을 밖, battle 싸움. 마을에서는 낮에도 밤에도 같은 음악이다.
+   기본 곡 넷은 이 게임을 위해 src/music/ 의 스크립트로 새로 지은 것이다. 마을 밖의 기본 곡은 낮의 풀밭 지역(bgm 이 grass)에서만 나오고, 밀림·굴·눈밭·밤에는 전처럼 코드로 만든 가락이 나온다.
+   메뉴의 「음악 바꾸기」에서 가지고 있는 음악 파일을 자리마다 고를 수 있다. 마을 밖에 고른 음악은 굴까지 모든 곳에서, 싸움에 고른 음악은 보스와 거대 보스까지 모든 싸움에서 나온다 (기본 곡은 보통 싸움에서만, 보스는 전의 가락). 고른 파일은 그 기기의 브라우저 저장소(IndexedDB stonewind-music 의 f/<자리>, {name, buf, v:2})에만 들어가고 어디로도 보내지 않는다. 진행 저장과도 따로다.
    - 풀어 놓은 음악은 크므로(1분에 20MB쯤) 지금 나오는 것과 방금(70초) 나오던 것만 메모리에 둔다. 고른 파일은 끝을 처음에 겹쳐 이어 붙이고(1.6초), 크기는 기본 음악에 맞춘다.
+   - 싸움 음악은 늘 처음부터 나오고, 이기면 멈춘다. 마을 밖에 있는 동안은 미리 풀어 두어 싸움이 시작되면 바로 나온다.
    - 싸움이 끝나거나 잠깐(90초) 다른 곳에 갔다 오면 듣던 데서 이어진다. 파일을 못 읽으면 코드로 만든 가락이 나온다 */
-const MU37=V37.music||{},MSL=MU37.slots||{},TRK=window.TRK={cur:'',pre:'',S:{}};BGM.town=BGM.village;
+const MU37=V37.music||{},MSL=MU37.slots||{},TRK=window.TRK={cur:'',pre:'',hush:false,S:{}};BGM.town=BGM.village;
 for(const k in MSL)TRK.S[k]={k,st:0,t0:0,raw:null,buf:null,ls:0,le:0,s0:0,vol:1,name:'',own:null,src:null,g:null,at:0,off:0,left:-1e9};
 const slotAt=p=>Object.keys(MSL).find(k=>(MSL[k].maps||[]).includes(p))||'';
 // 집 안에서는 문 밖의 지역으로 정한다 (문 앞이 마을 바로 바깥 칸이면 나가는 곳의 이름으로)
 const townSlot=()=>{const M=MAPS[S.map],e=M&&M.room&&M.exits&&M.exits[0];return e?LAND&&slotAt(zkey(e.tx,e.ty))||slotAt(e.to):slotAt(S.map)};
 function inTown37(){return!!townSlot()}
 // 지금 나올 자리. want: sched 가 고른 가락 이름
-function musSlot(want){if(TRK.pre)return TRK.pre;if(B)return'';const t=townSlot();if(t)return t;const F=TRK.S.field;if(!F)return'';return F.own||(MSL.field.bgm||[]).includes(want)?'field':''}
+const musFit=(k,want)=>TRK.S[k]&&(TRK.S[k].own||(MSL[k].bgm||[]).includes(want))?k:'';
+function musSlot(want){if(TRK.pre)return TRK.pre;return B?musFit('battle',want):townSlot()||musFit('field',want)}
 const musDB=async(m,f)=>{const d=await new Promise((r,x)=>{const q=indexedDB.open('stonewind-music',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>r(q.result);q.onerror=()=>x(q.error);q.onblocked=()=>x(new Error('blocked'))});return new Promise((r,x)=>{const t=d.transaction('f',m),q=f(t.objectStore('f'));t.oncomplete=()=>{d.close();r(q&&q.result)};t.onerror=t.onabort=()=>{d.close();x(t.error)}})};
 // 고른 파일의 이름만 먼저 읽는다. 「마을 음악」 하나만 고르던 판(v 없음)에서 고른 것은 작은 마을로 옮긴다
 const musOwn=(async()=>{try{const u=await musDB('readonly',s=>s.get('town'));if(u&&u.buf&&!u.v)await musDB('readwrite',s=>{s.put({...u,v:2},'small');return s.delete('town')});for(const k in MSL){const q=await musDB('readonly',s=>s.get(k));if(q&&q.buf)TRK.S[k].own=q.name||'고른 음악'}}catch(e){}})();
@@ -4332,28 +4335,29 @@ async function trkDecode(k,u){const Q=MSL[k],dec=b=>new Promise((r,x)=>{const p=
  if(b.duration>160){const n=Math.min(b.length,Math.round(sr*360)),o=AC.createBuffer(1,n,sr),d=o.getChannelData(0),K=b.numberOfChannels;for(let c=0;c<K;c++){const s=b.getChannelData(c);for(let i=0;i<n;i++)d[i]+=s[i]/K}b=o}
  let e=0,m=0;for(let c=0;c<b.numberOfChannels;c++){const s=b.getChannelData(c);for(let i=0;i<s.length;i+=1024){let q=0,n=0;for(let v=i;v<i+512&&v<s.length;v+=2){q+=s[v]*s[v];n++}q/=n||1;if(q>1e-5){e+=q;m++}}}
  const vol=Math.max(.2,Math.min(3,(MU37.rms||.15)/Math.max(1e-4,Math.sqrt(e/Math.max(1,m)))));return{buf:b,name:u.name,vol,...(u.name?trkSeam(b):{s0:0,ls:Q.ls||0,le:Math.min(b.duration,(Q.ls||0)+(Q.len||b.duration))})}}
-async function trkLoad(T){const G=T.gen|0;T.st=1;T.t0=now();try{const u=await(T.raw||trkRaw(T.k));T.raw=null;let q;try{q=await trkDecode(T.k,u)}catch(e){if(!u.name)throw e;q=await trkDecode(T.k,await trkBase(T.k))}if((T.gen|0)!=G)return;const again=now()-T.left<9e4;Object.assign(T,q,{st:2},again?{}:{off:q.s0})}catch(e){if((T.gen|0)!=G)return;console.warn('music',e);T.st=-1}}
+async function trkLoad(T){const G=T.gen|0;T.st=1;T.t0=now();try{const u=await(T.raw||trkRaw(T.k));T.raw=null;let q;try{q=await trkDecode(T.k,u)}catch(e){if(!u.name)throw e;q=await trkDecode(T.k,await trkBase(T.k))}if((T.gen|0)!=G)return;const again=now()-T.left<9e4&&!MSL[T.k].fight;Object.assign(T,q,{st:2},again?{}:{off:q.s0})}catch(e){if((T.gen|0)!=G)return;console.warn('music',e);T.st=-1}}
 function trkPos(T){const p=AC.currentTime-T.at;return p<T.le?Math.max(0,p):T.ls+(p-T.ls)%(T.le-T.ls)}
 function trkStop(T,d){const s=T.src,g=T.g&&T.g.gain,t=AC.currentTime;if(!s)return;T.off=trkPos(T);T.left=now();T.src=null;const v=g.value;g.cancelScheduledValues(t);g.setValueAtTime(v,t);g.linearRampToValueAtTime(0,t+d);try{s.stop(t+d+.05)}catch(e){}}
-function trkPlay(T){const back=now()-T.left<9e4,t=AC.currentTime+.04,s=AC.createBufferSource(),g=AC.createGain(),o=Math.min(back?T.off:T.s0,T.le-.05);s.buffer=T.buf;s.loop=true;s.loopStart=T.ls;s.loopEnd=T.le;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(T.vol,t+(back?.7:1.2));s.connect(g);g.connect(busM);s.start(t,Math.max(0,o));T.src=s;T.g=g;T.at=t-o}
+function trkPlay(T){const fg=MSL[T.k].fight,back=!fg&&now()-T.left<9e4,t=AC.currentTime+.04,s=AC.createBufferSource(),g=AC.createGain(),o=Math.min(back?T.off:T.s0,T.le-.05);s.buffer=T.buf;s.loop=true;s.loopStart=T.ls;s.loopEnd=T.le;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(T.vol,t+(fg?.12:back?.7:1.2));s.connect(g);g.connect(busM);s.start(t,Math.max(0,o));T.src=s;T.g=g;T.at=t-o}
 // 음악 시계(sched)가 부를 때마다: 지금 자리의 음악을 켜고, 다른 것은 서서히 끈다. 오래 쉰 음악은 메모리에서 비운다
-function trkTick(want){const k=musSlot(want),t=now();TRK.cur=k;for(const q in TRK.S){const T=TRK.S[q],on=q==k&&SO.m;if(T.src&&!on)trkStop(T,B?.3:1);if(on&&!T.src){if(T.st==0)trkLoad(T);else if(T.st==2&&T.buf)trkPlay(T)}if(!T.src&&q!=k&&T.st==2&&t-T.left>7e4&&t-T.t0>7e4){T.buf=null;T.st=0}}}
+function trkTick(want){let k=musSlot(want);const t=now(),out=!TRK.pre&&!townSlot();TRK.hush=!!(window.ENC38&&ENC38.on&&!TRK.pre||k&&B&&B.won&&!TRK.pre);if(TRK.hush)k='';TRK.cur=k; // 이기면 싸움 음악을 멈추고 결과를 보는 동안 조용히 둔다
+ for(const q in TRK.S){const T=TRK.S[q],on=q==k&&SO.m;if(T.src&&!on)trkStop(T,TRK.hush?(B?.6:.3):B||MSL[q].fight?.3:1);if(on&&!T.src){if(T.st==0)trkLoad(T);else if(T.st==2&&T.buf)trkPlay(T)}if(MSL[q].fight&&out&&SO.m&&T.st==0&&!T.src)trkLoad(T);if(!T.src&&q!=k&&!(out&&(MSL[q].fight||q=='field'))&&T.st==2&&t-T.left>7e4&&t-T.t0>7e4){T.buf=null;T.st=0}}}
 // 코드로 만든 가락을 쉬게 할지: 음악이 나오는 중이거나, 읽는 중(8초까지)
-const trkHush=()=>{const T=TRK.cur&&TRK.S[TRK.cur];return!!T&&(T.st==2||T.st==0||T.st==1&&now()-T.t0<8e3)};
+const trkHush=()=>{if(TRK.hush)return true;const T=TRK.cur&&TRK.S[TRK.cur];return!!T&&(T.st==2||T.st==0||T.st==1&&now()-T.t0<8e3)};
 {const b0=boot;boot=function(){const r=b0();setTimeout(()=>{try{const T=TRK.S[musSlot(bgm37(MAPS[S.map].bgm||S.map))];if(T&&T.st==0&&!T.raw){T.raw=trkRaw(T.k);T.raw.catch(()=>{})}}catch(e){}},1200);return r}}
 
 /* ----- 음악 바꾸기 ----- */
-// 파일 이름을 보고 자리를 고른다 (여러 개를 한꺼번에 골랐을 때). 모르는 이름은 비어 있는 자리에 차례로 넣는다
-const musGuess=n=>{n=n.normalize('NFC').toLowerCase();return/바깥|바깟|바깧|바같|마을\s*밖|들판|필드|사냥|field|outside|wild/.test(n)?'field':/작은|평화|잔잔|일상|small/.test(n)?'small':/마을|메인|큰|town|village|main/.test(n)?'town':''};
-function musPlan(L){const o={},rest=[];for(const f of L.slice(0,12)){const k=musGuess(f.name);if(MSL[k]&&!o[k])o[k]=f;else rest.push(f)}for(const f of rest){const k=Object.keys(MSL).find(k=>!o[k]&&!TRK.S[k].own)||Object.keys(MSL).find(k=>!o[k]);if(k)o[k]=f}return o}
+// 파일 이름을 보고 자리를 고른다 (여러 개를 한꺼번에 골랐을 때). 모르는 이름은 아직 고르지 않은 자리에 차례로 넣는다. 이미 고른 것을 덮어쓰지는 않는다
+const musGuess=n=>{n=n.normalize('NFC').toLowerCase();return/전투|싸움|배틀|결투|보스|battle|fight|boss/.test(n)?'battle':/바깥|바깟|바깧|바같|마을\s*밖|들판|필드|사냥|field|outside|wild/.test(n)?'field':/작은|평화|잔잔|일상|small/.test(n)?'small':/마을|메인|큰|town|village|main/.test(n)?'town':''};
+function musPlan(L){const o={},rest=[],left=[];for(const f of L.slice(0,12)){const k=musGuess(f.name);if(MSL[k]&&!o[k])o[k]=f;else rest.push(f)}for(const f of rest){const k=Object.keys(MSL).find(k=>!o[k]&&!TRK.S[k].own);if(k)o[k]=f;else left.push(f)}return{o,left}}
 async function trkSet(k,u){const T=TRK.S[k],q=await trkDecode(k,u);T.gen=(T.gen|0)+1;if(T.src)trkStop(T,.15);T.raw=null;Object.assign(T,q,{st:2,t0:now(),off:q.s0,left:-1e9,own:u.name||null})}
 function musicWin(){dlgOff();audio();return new Promise(res=>{let note='',busy=false,one='';const bare=n=>n.normalize('NFC').replace(/\.[a-z0-9]{2,5}$/i,''),inp=mkEl('input');inp.type='file';inp.accept='audio/*,.mp3,.m4a,.aac,.ogg,.wav';inp.id='musf';inp.setAttribute('aria-label','음악 파일');inp.style.cssText='position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none';inp.tabIndex=-1;stage.append(inp);
  if(!$('musst')){const s=mkEl('style');s.id='musst';s.textContent=`#win .mus{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:7px 2px;border-bottom:1px solid rgba(255,230,180,.18)}#win .mus b{font-size:16px}#win .mus small{font-size:12.5px;opacity:.8;margin-left:6px}#win .mus div div{font-size:14px;color:#ffe9a8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#win .mus span{display:flex;gap:6px}#win .mus button{min-width:58px;min-height:42px;padding:4px 10px}#win .mus button.on{filter:brightness(1.35)}#win .musft{display:flex;gap:8px;margin-top:9px}#win .musft button{flex:1 1 0;min-height:46px}`;document.head.append(s)}
  const shut=()=>{TRK.pre='';inp.remove();winShut();res()},pickF=k=>{one=k;inp.multiple=!k;snd('tap');inp.click()};
- inp.onchange=async()=>{const L=[...(inp.files||[])];inp.value='';if(!L.length||busy)return;const P=one?{[one]:L[0]}:L.length==1&&!musGuess(L[0].name)?{town:L[0]}:musPlan(L),ok=[],no=[];let keep=true;busy=true;note='음악을 읽는 중…';draw();
+ inp.onchange=async()=>{const L=[...(inp.files||[])];inp.value='';if(!L.length||busy)return;const G=one?{o:{[one]:L[0]},left:[]}:musPlan(L),P=G.o,ok=[],no=[];let keep=true;busy=true;note='음악을 읽는 중…';draw();
   for(const k in P){const f=P[k];if(f.size>25e6){no.push(`「${bare(f.name)}」 25MB보다 크다`);continue}try{const u={name:f.name.slice(0,120),buf:await f.arrayBuffer(),v:2};await trkSet(k,u);ok.push(k);try{await musDB('readwrite',s=>s.put(u,k))}catch(e){keep=false}}catch(e){console.warn('music file',e);no.push(`「${bare(f.name)}」 읽을 수 없다`)}}
   if(ok.length){TRK.pre=ok[0];try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}}
-  note=[ok.length?ok.map(k=>MSL[k].n).join(', ')+' 음악을 바꿨다.':'',no.length?no.join(', ')+'. MP3 파일을 골라 보자.':'',ok.length&&!keep?'이 브라우저에는 저장되지 않아 다시 켜면 또 골라야 한다.':''].filter(Boolean).join(' ');snd(ok.length?'level':'miss');busy=false;draw()};
+  note=[ok.length?ok.map(k=>MSL[k].n).join(', ')+' 음악을 바꿨다.':'',no.length?no.join(', ')+'. MP3 파일을 골라 보자.':'',G.left.length?`「${G.left.map(f=>bare(f.name)).join(', ')}」${j(bare(G.left[G.left.length-1].name),'은','는')} 이름만으로 자리를 알 수 없다. 자리마다 있는 「고르기」로 골라 주자.`:'',ok.length&&!keep?'이 브라우저에는 저장되지 않아 다시 켜면 또 골라야 한다.':''].filter(Boolean).join(' ');snd(ok.length?'level':'miss');busy=false;draw()};
  const back=async k=>{busy=true;try{await musDB('readwrite',s=>s.delete(k))}catch(e){}try{await trkSet(k,await trkBase(k));TRK.pre=k;note=`${MSL[k].n} 음악을 기본으로 되돌렸다.`}catch(e){note='기본 음악을 읽지 못했다.'}busy=false;snd('tap');draw()};
  const draw=()=>{if(!inp.isConnected)return;const w=winOpen('음악 바꾸기',1,shut),ft=mkEl('div',null,'musft'),full=(b,on)=>{if(on)b.className='go';ft.append(b);return b},n=mkEl('p',note||'고른 파일은 이 기기 안에만 저장된다. 여러 개를 한꺼번에 고르면 이름을 보고 자리를 찾아 넣는다.','note');n.setAttribute('role','status');n.style.margin='2px 48px 2px 0';w.append(n);
   if(!SO.m)full(btn('꺼 둔 배경음 켜기',()=>{SO.m=true;setSnd();draw()}));
@@ -4361,6 +4365,93 @@ function musicWin(){dlgOff();audio();return new Promise(res=>{let note='',busy=f
    const p=btn(TRK.pre==k?'■':'▶',()=>{TRK.pre=TRK.pre==k?'':k;draw()},busy);p.style.minWidth='44px';p.setAttribute('aria-label',`${q.n} 음악 ${TRK.pre==k?'그만 듣기':'들어 보기'}`);if(TRK.pre==k)p.className='on';c.append(p);if(T.own){const b=btn('기본',()=>back(k),busy);b.setAttribute('aria-label',q.n+' 기본 음악으로 되돌리기');c.append(b)}const b=btn('고르기',()=>pickF(k),busy);b.setAttribute('aria-label',q.n+' 음악 고르기');c.append(b);r.append(l,c);w.append(r)}
   {const b=btn('여러 파일 한꺼번에 고르기',()=>pickF(''),busy);b.title='파일 이름을 보고 알맞은 자리에 넣는다';full(b,1)}full(btn('닫기',shut));w.append(ft)};musOwn.then(draw);draw()})}
 if(MSL.town){const box=$('menu').firstElementChild,ref=$('m7'),b=mkEl('button','음악 바꾸기');b.id='mmus';b.setAttribute('role','menuitem');b.onclick=()=>{snd('tap');menuShut();sys(musicWin)};box.insertBefore(b,ref)}
+
+/* ---------- v3.8 싸움에 들어가는 장면 ----------
+   짐승과 마주치면 곧바로 화면이 바뀌지 않는다. 나루의 머리 위에 「!」가 뜨고 둘레가 어두워진 다음(shock), 발톱 자국 셋이 화면을 가르며 검게 덮고(slash),
+   잠깐 깜깜한 사이에 싸움터를 차린 뒤(hold), 검은 화면이 발톱 자국을 따라 다시 찢어지며 싸움터가 드러난다(open). 싸움이 끝나 지도로 돌아올 때는 검은 화면이 짧게 걷힌다(back).
+   - 보스는 조금 더 길고, 깜깜한 동안 이름이 뜬다. 빛나는 짐승은 발톱 자국의 테두리가 금빛이다. 알아서 싸우는 중이거나 전투 빠르기를 올렸으면 짧아진다.
+   - 움직임 줄이기를 켠 기기에서는 흔들림이나 번쩍임 없이 어두워졌다 밝아지기만 한다. 시간은 V38.enc 에 있다 (밀리초). V38.enc 를 null 로 두면 예전처럼 바로 들어간다
+   - 장면이 나오는 동안에는 mode 가 'battle' 이고 B 는 아직 없다. B 는 깜깜할 때 만들어진다. B 가 만들어진 직후에 할 일은 battle(…, {onStart}) 로 넘긴다
+   - 저장하는 값은 없다 */
+const ENC38=window.ENC38={on:0},ENCT=window.V38&&V38.enc;
+const ENCV=ENCT?(()=>{const c=mkEl('canvas');c.id='enc38';c.hidden=true;c.setAttribute('aria-hidden','true');const s=mkEl('style');s.textContent='#enc38{position:absolute;inset:0;width:100%;height:100%;z-index:58;pointer-events:none}#enc38.on{pointer-events:auto}#enc38[hidden]{display:none}';document.head.append(s);stage.append(c);return c})():null;
+// 소리: 「!」 하는 순간의 짧은 두 음과 묵직한 북, 발톱이 가르는 바람 소리 셋
+FX.enc=(o,t,k)=>{const b=k=='boss';tone(o,t,hz(b?62:76),.09,.2,{w:'triangle'});tone(o,t+.075,hz(b?56:83),b?.5:.24,.24,{w:'triangle'});tone(o,t,b?96:120,b?.7:.34,.6,{to:b?28:42});nz(o,t,b?.4:.16,.26,b?260:420,{q:.7});if(k=='shy')[88,91,95].forEach((n,i)=>tone(o,t+.12+i*.06,hz(n),.4,.09,{a:.01}))};
+FX.claw=(o,t,d=.05)=>{for(let i=0;i<3;i++)nz(o,t+i*d,.15,.36,1500+i*350,{to:5200,q:.9,a:.012});nz(o,t+d*2,.3,.22,300,{to:90,q:.6})};
+// 발톱 자국의 들쭉날쭉한 가장자리 (늘 같은 모양)
+const ENCJ=(()=>{const h=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)};return[0,1,2].map(i=>Array.from({length:29},(_,k)=>[h(i+1,k+3)-.5,h(i+7,k+11)-.5]))})();
+// 발톱 자국 셋을 그린다. a: 그어진 길이(0~1), w: 벌어진 정도(0~1, 1이면 화면을 모두 덮는다)
+function encRip(x,W0,H0,a,w,fill,edge,ea){const L=Math.hypot(W0,H0)*1.12,gp=L/3.1;x.save();x.translate(W0/2,H0/2);x.rotate(-1.06);x.lineJoin='round';
+ ENCJ.forEach((J,i)=>{const lag=[.12,0,.2][i],aa=cl01((a-lag)/(1-lag));if(aa<=0)return;const v0=(i-1)*gp*(.62+.38*w)+[8,0,-6][i],n=J.length-1,hw=L*(.006+.3*w*w+.012*Math.min(1,w*8)),pw=2+w*26,u1=-L/2+L*aa,P=[],Q=[];
+  for(let k=0;k<=n;k++){const u=-L/2+(u1+L/2)*k/n,t=k/n*2-1,p=Math.max(0,1-Math.pow(Math.abs(t),pw)),j=hw*(.34-.24*w);P.push([u,v0-hw*p-J[k][0]*j*p]);Q.push([u,v0+hw*p+J[k][1]*j*p])}
+  x.beginPath();P.forEach((q,k)=>k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));for(let k=n;k>=0;k--)x.lineTo(Q[k][0],Q[k][1]);x.closePath();if(edge&&ea>0){x.globalAlpha=ea;x.strokeStyle=edge;x.lineWidth=Math.min(13,Math.max(4,hw*.5+3));x.stroke();x.globalAlpha=1}x.fillStyle=fill;x.fill()});x.restore()}
+// 느낌표 말풍선. k: 커진 정도
+function encMark(x,X,Y,k,kind,z){if(k<=0)return;const c={boss:['#ffdf9a','#b3200c'],shy:['#fff6c8','#d08a00'],wild:['#ffffff','#d8351b']}[kind];x.save();x.translate(X,Y);x.scale(k*z,k*z);x.beginPath();x.moveTo(-20,-62);x.quadraticCurveTo(-23,-24,-9,-20);x.lineTo(-1,-7);x.lineTo(6,-19);x.quadraticCurveTo(23,-22,20,-62);x.quadraticCurveTo(0,-70,-20,-62);x.closePath();x.lineWidth=7;x.lineJoin='round';x.strokeStyle='#2b1208';x.stroke();x.fillStyle=c[0];x.fill();
+ x.fillStyle=c[1];x.beginPath();x.moveTo(-6,-60);x.lineTo(6,-60);x.lineTo(3.4,-37);x.lineTo(-3.4,-37);x.closePath();x.fill();x.beginPath();x.arc(0,-29.5,4.1,0,7);x.fill();x.restore()}
+function encDraw(){const E=ENC38,c=ENCV,x=c.getContext('2d'),t=now()-E.t0,W0=E.w,H0=E.h,k=cl01(t/E.d),out=k=>1-Math.pow(1-k,3);x.setTransform(E.q,0,0,E.q,0,0);x.clearRect(0,0,W0,H0);const ink='#0a0605',ed=E.kind=='boss'?'#ff6a2c':E.kind=='shy'?'#ffd84a':'#ffe9c4';
+ if(E.ph=='shock'){const e=out(k),R=Math.hypot(W0,H0);const q=x.createRadialGradient(E.x,E.y,R*(.40-.27*e),E.x,E.y,R*(.92-.46*e));q.addColorStop(0,'rgba(10,6,5,0)');q.addColorStop(1,`rgba(10,6,5,${(E.kind=='boss'?.92:.84)*e})`);x.fillStyle=q;x.fillRect(0,0,W0,H0);
+  if(!reduce&&!E.fast&&t<130){x.fillStyle=`rgba(255,250,235,${.34*(1-t/130)})`;x.fillRect(0,0,W0,H0)}
+  const b=reduce?1:t<90?t/90*1.25:t<190?1.25-(t-90)/100*.25:1;encMark(x,E.x,E.y-E.up,b,E.kind,E.z)}
+ else if(E.ph=='slash'){x.fillStyle=`rgba(10,6,5,${reduce?k:(E.kind=='boss'?.6:.48)*(1-k)+k*k})`;x.fillRect(0,0,W0,H0);if(!reduce){const a=cl01(k/.5),w=cl01((k-.3)/.7);encRip(x,W0,H0,out(a),w*w*(3-2*w),ink,ed,1-cl01((k-.45)/.5));if(k<.3)encMark(x,E.x,E.y-E.up,1,E.kind,E.z)}}
+ else if(E.ph=='hold'){x.fillStyle=ink;x.fillRect(0,0,W0,H0);if(E.txt){const e=out(cl01(t/220)),f=Math.min(W0*.085,H0*.17,Math.max(26,W0*.8/Math.max(4,E.txt.length)));x.globalAlpha=e;if(!reduce){x.save();x.globalAlpha=.5*e;encRip(x,W0,H0,1,.035,'#5a1206',null,0);x.restore();x.globalAlpha=e}
+   x.font=`400 ${f}px Jua,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=f*.2;x.strokeStyle='#1c0603';const Y=H0/2+(1-e)*f*.35;x.strokeText(E.txt,W0/2,Y);x.fillStyle='#ffdf9a';x.fillText(E.txt,W0/2,Y);x.globalAlpha=1}}
+ else if(E.ph=='open'){if(reduce){x.fillStyle=`rgba(10,6,5,${1-k})`;x.fillRect(0,0,W0,H0)}else{x.globalAlpha=1-cl01((k-.55)/.45);x.fillStyle=ink;x.fillRect(0,0,W0,H0);x.globalAlpha=1;x.globalCompositeOperation='destination-out';encRip(x,W0,H0,1,Math.pow(k,1.5)*.98+.004,'#000',null,0);x.globalCompositeOperation='source-over'}}
+ else if(E.ph=='back'){x.fillStyle=`rgba(10,6,5,${.9*Math.pow(1-k,1.6)})`;x.fillRect(0,0,W0,H0)}}
+function encRun(ph,d){const E=ENC38;E.ph=ph;E.t0=now();E.d=Math.max(1,d);if(!E.raf){const f=()=>{E.raf=0;if(!E.ph)return;if((E.ph=='open'||E.ph=='back')&&now()-E.t0>=E.d){E.ph='';ENCV.hidden=true;return}try{encDraw()}catch(e){}E.raf=requestAnimationFrame(f)};E.raf=requestAnimationFrame(f)}try{encDraw()}catch(e){}}
+function encSize(){const E=ENC38,c=ENCV;E.w=stage.clientWidth||W;E.h=stage.clientHeight||H;E.q=Math.min(1.5,window.devicePixelRatio||1);const w=Math.round(E.w*E.q),h=Math.round(E.h*E.q);if(c.width!=w||c.height!=h){c.width=w;c.height=h}c.hidden=false}
+const encWait=ms=>new Promise(r=>setTimeout(r,ms));
+async function encIn(foes,boss,opt){const E=ENC38,kind=boss?'boss':foes.some(f=>f.shy)?'shy':'wild',fast=!boss&&kind=='wild'&&(AUTO.on||!!(window.AQ&&AQ.on))&&!!S.ao.bt,T=ENCT[boss?'boss':fast?'fast':'wild'],v=fast?1:Math.min(1.5,Math.max(1,S.bs||1)),d=i=>(reduce?[120,170,60,200]:T)[i]/v;
+ encSize();E.on=1;E.kind=kind;E.fast=fast;E.z=Math.max(.8,Math.min(1.35,E.h/430))*(boss?1.35:1);E.x=Math.max(60,Math.min(E.w-60,(HP37.x+cam.x)*ZM*E.w/W));E.y=Math.max(110,Math.min(E.h-20,(HP37.y+cam.y)*ZM*E.h/H-22));E.up=(S.ride&&activePet()?92:58)*ZM/1.35;E.txt=boss?String(opt.title||foes[0].name||nm(foes[0])):'';ENCV.classList.add('on');
+ if(!$('toast').hidden)$('toast').hidden=true;snd('enc',kind);encRun('shock',d(0));
+ if(!reduce){cv.style.transformOrigin=`${E.x}px ${E.y}px`;cv.style.transition=`transform ${Math.round(d(0)+d(1))}ms cubic-bezier(.2,.7,.2,1)`;cv.style.transform=`scale(${boss?1.2:fast?1.07:1.13})`}
+ await encWait(d(0));snd('claw',fast?.03:.05);encRun('slash',d(1));await encWait(d(1));encRun('hold',d(2));cv.style.transition='none';cv.style.transform='';await encWait(E.txt?d(2):Math.min(40,d(2)));return d}
+if(ENCT){const b0=battle;battle=async function(foes,boss,opt={}){let d=null;if(!window.ENC_OFF&&!opt.test&&!opt.noenc){mode='battle';held=null;path=[];dest=null;ui();try{d=await encIn(foes,boss,opt)}catch(e){cv.style.transition=cv.style.transform='';ENCV.hidden=true}}
+ let p;try{p=b0(foes,boss,opt);if(B&&opt.onStart)opt.onStart()}finally{ENC38.on=0;ENCV.classList.remove('on');if(d){const lead=ENC38.txt?0:Math.max(0,d(2)-40),go=()=>encRun('open',d(3));lead>10?setTimeout(go,lead):go();setTimeout(()=>{cv.style.transition=''},60)}}
+ const r=await p;if(d&&!reduce){encSize();encRun('back',ENC38.fast?ENCT.back*.6:ENCT.back)}return r}}
+else{const b0=battle;battle=function(foes,boss,opt={}){const p=b0(foes,boss,opt);if(B&&opt.onStart)opt.onStart();return p}}
+
+/* ---------- v3.8 펫 탑승서 ----------
+   탑승서가 있어야 펫을 탈 수 있다. 세 등급(V38.ride.tiers)이 있고 등급마다 탈 수 있는 무리가 늘어난다: 초급 사자와 공룡, 중급 호랑이·타조·악어·멧돼지, 고급 나머지 모두.
+   조건을 채우고 마을의 조련사(돌바람 마을, 모락 마을, 태고의 섬 선착장)에게 말을 걸면 준다. 화면의 「탑승서」 단추나 펫 창의 「탑승」을 누르면 무엇이 필요한지 창으로 보여 주고, 받을 수 있으면 조련사에게 데려다준다.
+   - 탈 수 있는 모습이 있는지는 예전처럼 canRide 가, 탑승서까지 있는지는 rideOK 가 본다
+   - 저장: S.fl.rl {g 받은 등급(0~3), st 펫을 타고 걸은 걸음, w 탄 채로 이긴 싸움, t 알려 준 등급}. 이 판 전부터 하던 저장에는 걸음과 싸움은 채운 것으로 치고 등급만 0 으로 시작한다 (레벨만 되면 한 번에 모두 받는다)
+   - V38.ride 를 지우면 예전처럼 탑승서 없이 탄다 */
+const RD38=window.V38&&V38.ride,LIC38={};if(RD38)RD38.tiers.forEach((t,i)=>{if(Array.isArray(t.pets))for(const id of t.pets)LIC38[id]=i+1});
+function licOf(id){return RD38?LIC38[id]||RD38.tiers.length:0}
+function licS(){const F=S.fl||(S.fl={});if(!F.rl){const o=RD38.old||{},was=(S.steps|0)>=(o.steps||400)||S.hero.lv>=(o.lv||10);F.rl={g:0,st:was?9999:0,w:was?999:0}}return F.rl}
+function rideOK(id){return canRide(id)&&(!RD38||licS().g>=licOf(id))}
+const licNm=i=>RD38.tiers[i-1].n;
+// 다음 등급의 조건들 {t 글, ok}
+function licCond(i){const T=RD38.tiers[i],r=licS(),o=[{t:`나루 Lv${T.lv}`+(S.hero.lv<T.lv?` (지금 Lv${S.hero.lv})`:''),ok:S.hero.lv>=T.lv}];if(T.step)o.push({t:`펫을 타고 ${T.step}걸음 (${Math.min(T.step,r.st)}/${T.step})`,ok:r.st>=T.step});if(T.win)o.push({t:`탄 채로 ${T.win}번 이기기 (${Math.min(T.win,r.w)}/${T.win})`,ok:r.w>=T.win});return o}
+function licReady(){if(!RD38||!S||!S.hero)return false;const g=licS().g;return g<RD38.tiers.length&&licCond(g).every(c=>c.ok)}
+const licWho=()=>['','조련사','조련사 눈결','조련사 버들'][contOf(contY())]||'조련사',licLast=w=>w.split(' ').pop();
+function licLine(){return`${licWho()}: 「${licNm(licS().g+1)}」 받기 (받을 수 있다)`}
+if(RD38){const s=mkEl('style');s.textContent=`#win .lic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:stretch}
+#win .licc{position:relative;display:grid;grid-template-rows:auto auto 1fr auto;gap:5px;align-content:start;padding:9px 9px 10px;border-radius:7px;color:#3a2412;background:linear-gradient(170deg,#f7e9c3,#e6cd96);border:2px solid #8a5f2e;box-shadow:inset 0 0 0 2px rgba(255,248,222,.75)}
+#win .licc.no{filter:grayscale(.55) brightness(.8)}#win .licc h3{margin:0;font:400 18px/1.2 'Jua',sans-serif;color:#5a2e10;text-align:center;text-shadow:none}#win .licc .who{text-align:center;font-size:13.5px;line-height:1.35}
+#win .licc .pp{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:1px;min-height:76px}#win .licc .pp canvas{width:36px;height:36px}#win .licc ul{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.5}#win .licc li.ok{color:#2c6a1e}#win .licc li:not(.ok){color:#8a3a1e}
+#win .licc .stamp{position:absolute;right:7px;top:6px;padding:3px 8px 2px;border:3px solid #c0301c;border-radius:8px;color:#c0301c;font:400 15px/1.1 'Jua',sans-serif;transform:rotate(10deg);background:rgba(255,240,214,.82)}
+#win .licc button{width:100%;min-height:38px}#a2.lock span{font-size:12px}`;document.head.append(s)}
+// 탑승서 창. who: 앞에 있는 조련사 (없으면 멀리서 연 것이라 받기 대신 데려다주기)
+function licWin(who){dlgOff();return new Promise(res=>{let note='',go=false;const shut=()=>{winShut();save();hud();res(go);if(go)setTimeout(()=>{if(mode=='map'&&!pending&&!B)aqStart('lic38')},60)};
+ const draw=()=>{const r=licS(),w=winOpen('펫 탑승서',1,shut),n=mkEl('p',note||(who?`${licLast(who)}: 짐승의 등은 아무나 탈 수 있는 게 아니야. 탑승서를 받은 만큼만 탈 수 있단다.`:licReady()?'탑승서를 받을 수 있다! 조련사에게 가자.':r.g>=RD38.tiers.length?'탑승서를 모두 받았다. 어떤 펫이든 탈 수 있다. (Lv5부터)':'탑승서가 있어야 펫을 탈 수 있다. 조건을 채우고 마을의 조련사를 찾아가면 준다.'),'note'),L=mkEl('div',null,'lic');n.style.margin='0 46px 7px 0';n.setAttribute('role','status');if(note)n.style.color='#ffe066';w.append(n);
+  RD38.tiers.forEach((T,i)=>{const got=r.g>i,now=r.g==i,c=mkEl('div',null,'licc'+(got||now?'':' no')),pp=mkEl('div',null,'pp'),ids=Object.keys(SP).filter(id=>!SP[id].boss36&&id!='lord'&&canRide(id)&&licOf(id)==i+1&&(DEXALL()||dexSt(id)||!S.dex||T.show&&T.show.includes(id))),q=(T.show||[]).filter(id=>ids.includes(id)),A=[...q,...ids.filter(id=>!q.includes(id))].slice(0,8);
+   for(const id of A)pp.append(petMini(id,true,36));c.append(mkEl('h3',T.n),mkEl('div',T.d,'who'),pp);
+   if(got)c.append(mkEl('span','받음','stamp'),Object.assign(mkEl('div','탈 수 있다','who'),{style:'color:#2c6a1e'}));
+   else{const u=mkEl('ul');if(!now)u.append(mkEl('li',`· ${licNm(i)}를 먼저 받기`));for(const q of licCond(i)){const l=mkEl('li',(q.ok?'✓ ':'· ')+q.t);if(q.ok)l.className='ok';u.append(l)}const f=mkEl('div');f.append(u);if(now&&who){const b=btn('받기',()=>{r.g=i+1;r.t=i+1;snd('level');note=`「${T.n}」를 받았다! 이제 ${T.d}${j(T.d,'을','를')} 탈 수 있다.`;save();hud();draw()},!licReady());if(licReady())b.className='go';f.append(b)}c.append(f)}
+   L.append(c)});w.append(L);const ac=mkEl('div',null,'acts');ac.style.marginTop='9px';if(!who&&licReady()){const b=btn('조련사에게 가기 (자동)',()=>{go=true;shut()});b.className='go';ac.append(b)}ac.append(btn('닫기',shut));w.append(ac)};draw()})}
+// 조련사들: 받을 것이 있으면 먼저 내주고, 메뉴에도 「펫 탑승서」가 있다
+if(RD38&&window.LNPC!==null)for(const who of['조련사','조련사 눈결','조련사 버들']){const n=typeof LNPC!='undefined'&&LNPC.find(q=>q.n==who);if(!n)continue;const f0=n.f;n.f=async function(){if(AQ.on&&AQ.job=='lic38'){aqStop(`${who}에게 왔다.`);await licWin(who);return}if(licReady()){await talk([`${licLast(who)}: 마침 잘 왔어! 이제 「${licNm(licS().g+1)}」를 줘도 되겠는걸.`]);await licWin(who);return}return f0.apply(this,arguments)}}
+{const j0=aqJobs;aqJobs=function(){const o=j0();if(licReady())o.unshift({k:'lic38',t:licLine(),plan:()=>{const p=aqNpc(licWho())||aqNpc('조련사');return p?{to:p,txt:'탑승서를 받으러 조련사에게 가기'}:{stop:'조련사를 찾지 못했다.'}}});return o}}
+{const m0=marks;marks=function(){const o=m0();if(licReady())o.set(licWho(),'ready');return o}}
+// 걸음과 싸움 세기
+{const a0=arrive;arrive=function(){const n=S.steps,r=a0.apply(this,arguments);if(RD38&&S.ride&&S.steps>n)licS().st++;return r}}
+{const b0=battle;battle=async function(f,b,o={}){const on=S.ride&&!o.test,r=await b0(f,b,o);if(RD38&&on&&r=='win')licS().w++;return r}}
+// 탑승 단추
+{const t0=rideToggle;rideToggle=async function(){const p=activePet();if(RD38&&!S.ride&&p&&canRide(p.id)&&!rideOK(p.id)){await licWin('');return}return t0()}}
+// 받을 수 있게 되면 한 번 알려 준다
+{const i0=idle;idle=function(){i0();try{if(RD38&&mode=='map'&&licReady()&&S.pets.length&&(licS().t|0)<=licS().g){const r=licS();r.t=r.g+1;setTimeout(()=>toast(`「${licNm(r.g+1)}」를 받을 수 있다! 조련사를 찾아가 보자.\n(아래 가운데 줄을 누르면 데려다준다)`,4200),900)}}catch(e){}}}
+{const b0=boot;boot=function(){const was=S.ride,p=S.pets[S.act]||S.pets[0],r=b0();if(RD38&&was&&p&&canRide(p.id)&&!rideOK(p.id)){S.ride=false;save();hud();const say=()=>{if(mode!='map'||pending||B)return setTimeout(say,1200);toast(`이제 펫을 타려면 「펫 탑승서」가 있어야 한다.\n${licReady()?'지금 받을 수 있다! 오른쪽의 「탑승서」 단추를 눌러 보자.':'오른쪽의 「탑승서」 단추를 누르면 조건을 볼 수 있다.'}`,6000)};licS().t=licS().g+1;setTimeout(say,1500)}return r}}
 
 /* ---------- 시작 ---------- */
 // 저장된 자리가 지나갈 수 없는 칸이면 (지도가 바뀐 뒤 예전 저장을 열었을 때) 가장 가까운 빈 칸으로 옮긴다
