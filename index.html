@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-25 18:49 KST'</script>
+<script>window.__BUILD='2026-12-25 19:06 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 길들여 동료로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -1777,7 +1777,7 @@ async function formTest(){log('진형 시험 전투\n가상 인원으로 자리 
 const now=()=>performance.now();
 async function hit(u,t,mult,label,pow){const a=bSt(u),d=bSt(t);if(bDodge(u,t,a,d))return bMiss(u,t,label);const e=a.ea&&d.ea?emul2(a.ea,d.ea):1;let dm=Math.max(1,Math.round((a.atk*mult*e-d.def*.4)*rnd(.9,1.1)*(u.w?[.9,.85,.78,.7,.62][B.foes.length-1]||.6:1)));const cr=Math.random()<bCrit(a,d);if(cr)dm=Math.round(dm*1.5);if(bx(t).guard)dm=Math.ceil(dm/2);const rs=rideSplit(u,t,a,mult,e,cr,dm),dm2=rs[1],rm=rs[2];dm=rs[0];let fell=null;
  log(`${nm(u)}의 ${label||'공격'}!`);const b=bx(u),mt=u==S.hero&&B.rp,ha=!reduce,hs=!!u.hero&&!mt,sk=!u.hero&&(pow||label==SP[u.id].sk),zz=mt?SP[mt.id].z:u.hero?1:SP[u.id].z;snd('swing');if(ha){b.at=now();b.sk=sk;b.big=B.boss&&!hs&&B.foes.includes(u);const dx=bx(t).x-b.x,dy=bx(t).y-b.y,L=Math.hypot(dx,dy)||1,gap=hs?0:Math.min(.6,(26+18*(b.big?2.4:zz))/L),f=b.big?.28:hs?.74:1-gap;b.lx=dx*f;b.ly=dy*f+(hs?10:4);await sleep(hs?340:380)}else{b.lt=now();b.lx=(bx(t).x-b.x)*.5;b.ly=(bx(t).y-b.y)*.5;await sleep(170)}
- t.hp=Math.max(0,t.hp-dm);bWake(t);if(t.hp<=0)bKill([u],t);if(rm){rm.hp=Math.max(0,rm.hp-dm2);B.ft.push({u:t,t:'-'+dm2,t0:now(),c:'#ffc680',dy:24});if(rm.hp<=0){rideOff(rm);fell=rm}}bx(t).fl=now();bx(t).rx=Math.sign(bx(t).x-b.x)*(ha?16:9);B.fx.push({u:t,t0:now(),el:sk?a.el:0,by:u});snd(bx(t).guard?'guard':cr?'crit':'hit');if(sk)snd(a.el);B.ft.push({u:t,t:'-'+dm,t0:now(),c:e>=EGOOD?'#ffe066':e<=EBAD?'#bcd':'#fff'});if(V35.batEl&&(e>=EGOOD||e<=EBAD))B.ft.push({u:t,t:e>=EGOOD?'상성 좋음':'상성 나쁨',t0:now()+90,c:e>=EGOOD?'#ffe066':'#bcd',dy:-16});hud();
+ t.hp=Math.max(0,t.hp-dm);bWake(t);if(t.hp<=0)bKill([u],t);if(rm){rm.hp=Math.max(0,rm.hp-dm2);B.ft.push({u:t,t:'-'+dm2,t0:now(),c:'#ffc680',dy:24});if(rm.hp<=0){rideOff(rm);fell=rm}}bx(t).fl=now();bx(t).rx=Math.sign(bx(t).x-b.x)*(ha?16:9);B.fx.push({u:t,t0:now(),el:sk?a.el:0,by:mt||u});snd(bx(t).guard?'guard':cr?'crit':'hit');if(sk)snd(a.el);B.ft.push({u:t,t:'-'+dm,t0:now(),c:e>=EGOOD?'#ffe066':e<=EBAD?'#bcd':'#fff'});if(V35.batEl&&(e>=EGOOD||e<=EBAD))B.ft.push({u:t,t:e>=EGOOD?'상성 좋음':'상성 나쁨',t0:now()+90,c:e>=EGOOD?'#ffe066':'#bcd',dy:-16});hud();
  log(`${nm(u)}의 ${label||'공격'}! ${nm(t)}에게 ${dm}${rm?`, ${nm(rm)}에게 ${dm2}`:''}의 피해.${cr?' 제대로 들어갔다!':''}${!V35.batEl?'':e>=EGOOD?' 속성 상성이 좋다!':e<=EBAD?' 속성 상성이 나쁘다…':''}`);await sleep(620);
  if(fell&&t.hp>0){snd('faint');await msg(`${nm(fell)}${j(nm(fell),'이','가')} 쓰러졌다. 나루는 땅으로 내려섰다.`,900)}
  if(t.hp<=0){bx(t).dt=now();snd('faint');await msg(`${nm(t)}${j(nm(t),'이','가')} 쓰러졌다.`,600)}}
@@ -1997,7 +1997,7 @@ function drawBattle(tm){const M=MAPS[B.area];if(!M.bp){M.bp=g.createPattern(IM[M
  for(const u of us){const b=bx(u),lp=(tm-b.lt)/320,q=lp>=0&&lp<1&&!reduce?Math.sin(lp*Math.PI):0,rc=tm-b.fl<240&&!reduce?(1-(tm-b.fl)/240):0,mtd=u==S.hero&&B.rp,bk=(!u.hero||mtd)&&b.at&&tm-b.at<820?tm-b.at:-1,ak=u.hero&&!mtd&&b.at?tm-b.at:-1,qa=bk>=0?(bk<240?bk/240*.86:bk<330?.86-(bk-240)/90*.06:bk<400?.8+(bk-330)/70*.2:bk<500?1-(bk-400)/100*.12:Math.max(0,.88*(1-(bk-500)/320))):ak<0||ak>640?q:ak<190?ak/190:ak<490?1:1-(ak-490)/150,ps=ak>=160&&ak<340?'atk1':ak>=340&&ak<520?'atk2':0,x=b.x+qa*(b.lx||0)+rc*(b.rx||0),y=b.y+qa*(b.ly||0)-rc*3,fl=tm-b.fl<260&&Math.floor((tm-b.fl)/65)%2==0,foe=B.foes.includes(u),sc=u.hero?1.5:B.boss&&foe?(B.opt&&B.opt.bz||2.6):1.25,z=u.hero?(u==S.hero&&B.rp?SP[B.rp.id].z:1):SP[u.id].z;
 
   if(B.cur==u&&pending&&!B.tg)bRing(b.x,b.y,z,'#8be34f');else if(B.tg&&B.tg.includes(u))bRing(b.x,b.y,z,'#ffd21f');
-  if(u.hero){window.HATK=(ak-160)/360;if(B.won){CA='victory';CAT=tm-B.won}if(mtd){CA=null;rideBat(g,B.rp,x,y,1.3,tm,fl,b,bk)}else if(!fl)person(g,x,y,3,tm,u.pal||PAL,false,HS,false,-1,ps);CA=null}else{const run=bk>=0&&(bk<240||bk>500),hop=bk>=330&&bk<500?Math.sin((bk-330)/170*Math.PI)*16*z:0,sq=bk>=240&&bk<330?1-Math.sin((bk-240)/90*Math.PI/2)*.13:bk>=330&&bk<400?1.07:1,hd=!!(window.PACT&&window.PACT(u.id,'death')),ha=!!(window.PACT&&window.PACT(u.id,'attack')),dd=u.hp<=0?Math.min(1,(tm-b.dt)/(hd?900:560)):0;g.save();g.translate(x,y-(ha?hop*.4:hop));if(dd&&hd)g.globalAlpha=dd<.6?1:Math.max(0,1-(dd-.6)/.4);else if(dd){g.globalAlpha=1-dd;g.translate(0,dd*6);g.scale(1,1-dd*.45)}else if(sq!=1&&!ha)g.scale(2-sq,sq);CA=dd?'death':B.won&&!foe?'victory':bk>=240&&bk<500?(b.sk?'skill':'attack'):tm-b.fl<260?'hit':run?'run':null;CAT=dd?tm-b.dt:CA=='victory'?tm-B.won:CA=='hit'?tm-b.fl:bk-240;if(!dd&&!(B.won&&!foe)){if(ha&&bk>=0){CA=b.sk?'skill':'attack';CAT=[32,97,162,227][bk<140?0:bk<300?1:bk<560?2:3]}else if(hd&&tm-b.fl<360){CA='hit';CAT=0}}mon(g,u.id,0,0,sc,foe?1:-1,tm,fl&&!dd,false,!foe,0,run?bk/300:null);CA=null;g.restore();if(dd)continue}
+  if(u.hero){window.HATK=(ak-160)/360;if(B.won){CA='victory';CAT=tm-B.won}if(mtd){CA=null;rideBat(g,B.rp,x,y,1.3,tm,fl,b,bk)}else if(!fl)person(g,x,y,3,tm,u.pal||PAL,false,HS,false,-1,ps);CA=null}else{const run=bk>=0&&(bk<240||bk>500),hop=bk>=330&&bk<500?Math.sin((bk-330)/170*Math.PI)*16*z:0,sq=bk>=240&&bk<330?1-Math.sin((bk-240)/90*Math.PI/2)*.13:bk>=330&&bk<400?1.07:1,hd=!!(window.PACT&&window.PACT(u.id,'death')),ha=!!(window.PACT&&window.PACT(u.id,'attack')),dd=u.hp<=0?Math.min(1,(tm-b.dt)/900):0;g.save();g.translate(x,y-hop*(ha?.4:.5));if(dd&&hd)g.globalAlpha=dd<.6?1:Math.max(0,1-(dd-.6)/.4);else petMove(g,u,b,bk,tm,foe?1:-1,sc,dd,!!B.won&&!foe);CA=dd?'death':B.won&&!foe?'victory':bk>=240&&bk<500?(b.sk?'skill':'attack'):tm-b.fl<260?'hit':run?'run':null;CAT=dd?tm-b.dt:CA=='victory'?tm-B.won:CA=='hit'?tm-b.fl:bk-240;if(!dd&&!(B.won&&!foe)){if(ha&&bk>=0){CA=b.sk?'skill':'attack';CAT=[32,97,162,227][bk<140?0:bk<300?1:bk<560?2:3]}else if(hd&&tm-b.fl<360){CA='hit';CAT=0}}mon(g,u.id,0,0,sc,foe?1:-1,tm,fl&&!dd,false,!foe,0,run?bk/300:null);CA=null;g.restore();if(dd)continue}
   const s=st(u),bw=44;if(B.boss&&foe&&!B.tg)label(g,`${nm(u)} Lv${u.lv}`,b.x,b.y-(u.hero?(B.rp?44*1.3*z+44:84):sc*z*(foe&&B.boss?62:50)*(CUST[u.id]?.o.s||1))-6-5);
   // HP는 발밑에 한 줄. 다른 그림에 가리지 않게 모두 그린 뒤에 그린다
   BARS.push(()=>{bBar(u,b,foe,s);if(foe&&!B.boss&&u.hp>0)lvTag(u,b)});
@@ -3093,6 +3093,24 @@ function lvMine(lv,x,y){const t='Lv'+lv;g.save();g.font='bold 10px '+FONT;g.text
 {const b0=bBar;bBar=function(u,b,foe,s){b0(u,b,foe,s);if(foe||!V35.batLv||u.hp<=0)return;const fq=UISK.bar_frame_foe,bh=fq&&UISK.bar_hp?fq.h*46/fq.w:7;lvMine(u.lv,b.x-23-(V35.batEl&&s.el?22:4),b.y+9+bh/2+3.5)}}
 {const r0=bBarRide;bBarRide=function(m,b,y){r0(m,b,y);if(!V35.batLv||m.hp<=0)return;const fq=UISK.bar_frame_foe,bh=fq&&UISK.bar_hp?fq.h*46/fq.w:5;lvMine(m.lv,b.x-23-4,y+bh/2+3.5)}}
 
+/* ---------- v3.5 동작 그림이 없는 펫의 싸움 동작 ----------
+   공격·맞기·쓰러짐 그림(attack.png, react.png)이 없는 종은 서 있는 그림 한 장을 움직여서 때리는 것처럼 보이게 한다. 그림 파일은 읽기만 하고 고치지 않는다.
+   뒷발을 축으로 앞몸을 번쩍 들었다가(웅크리기) 앞으로 내리찍고(때리기) 눌렸다가 돌아온다. 맞으면 뒤로 젖혀지며 떨고, 쓰러지면 옆으로 넘어지고, 이기면 깡충거린다.
+   그림이 있는 동작은 그 그림이 먼저다. face: 1 오른쪽 아래를 보는 적, -1 왼쪽 위를 보는 우리 편. 세기는 V35.petMove (0 이면 끈다) */
+function petMove(c,u,b,bk,tm,face,sc,dd,win){const P=V35.petMove==null?1:V35.petMove;if(reduce||!P){if(dd){c.globalAlpha=1-dd;c.scale(1,1-dd*.45)}return}
+ const id=u.id,q=CUST[id],k=sc*SP[id].z*1.1,f=q?frameOf(q,face<0?'nw':'se','idle',0)[0]:null,W=f?f[2]*refH(id)/q.H*q.o.s*k:46*k,A=P*Math.min(1,1.5/Math.max(1,sc*SP[id].z*.62)),has=a=>!!(window.PACT&&PACT(id,a)),ease=v=>v*v*(3-2*v);
+ // 축(px)을 중심으로 돌린다. up: 앞몸이 들리는 쪽이 더하기
+ const tip=(up,px=-face*W*.3)=>{c.translate(px,0);c.rotate(-face*up*A);c.translate(-px,0)};
+ if(dd){const v=ease(Math.min(1,dd/.45));c.translate(0,-Math.sin(Math.min(1,dd/.45)*Math.PI)*7);tip(1.25*v/A,-face*W*.22);c.globalAlpha=dd<.6?1:Math.max(0,1-(dd-.6)/.4);return}
+ if(bk>=0&&!has('attack')){
+  if(bk<240){const v=bk/240;c.translate(0,-Math.abs(Math.sin(v*Math.PI*2))*7);tip(-.06+Math.sin(v*Math.PI*4)*.1,0)}
+  else if(bk<330){const v=Math.sin((bk-240)/90*Math.PI/2);c.translate(-face*W*.05*v,0);tip(-.06+.54*v);c.scale(1-.05*v,1+.07*v)}
+  else if(bk<400){const v=(bk-330)/70;c.translate(face*W*.26*v,-Math.sin(v*Math.PI)*8);tip(.48-.76*v*v);c.scale(1+.1*v,1-.05*v)}
+  else if(bk<500){const v=(bk-400)/100,s=Math.sin(v*Math.PI*3)*(1-v);c.translate(face*W*.26*(1-v*.6)+s*3,0);tip(-.28*(1-v),face*W*.2);c.scale(1.12-.12*v,.88+.12*v)}
+  else{const v=Math.min(1,(bk-500)/320);c.translate(face*W*.1*(1-v),-Math.abs(Math.sin(v*Math.PI*2))*5);tip(Math.sin(v*Math.PI*2)*.07,0)}return}
+ if(bk<0&&!win&&tm-b.fl<380&&!has('hit')){const v=(tm-b.fl)/380,e=1-v;c.translate(-face*W*.07*e+Math.sin(v*Math.PI*7)*3.2*e,0);tip(.24*e*e);c.scale(1-.05*e,1+.03*e);return}
+ if(win&&!has('victory')){const t=(tm-B.won)/230;c.translate(0,-Math.abs(Math.sin(t))*9);tip(Math.sin(t)*.08+.06,0)}}
+
 /* ---------- v3.5 타고 싸우기: 탄 채로 달려들고, 휘두르고, 맞고, 이긴다 ----------
    전에는 펫을 타면 공격할 때 그림이 멈춘 채 앞으로 밀려 나가기만 했다. 이제 탄 펫이 뛰어들어 때리고(동작 그림이 있는 종은 그 그림으로), 나루는 등 위에서 무기를 휘두른다.
    새 그림은 쓰지 않는다. 나루는 「공격」 그림의 허리 위와 「탑승」 그림의 허리 아래를 그릴 때 이어 붙인다. 허리 자리는 resource-pack.json 의 cellSeats (characters/hero 의 attack, ride)에 적혀 있다.
@@ -3118,7 +3136,7 @@ function rideBat(c,m,x,y,sc,tm,fl,b,bk){const win=!!B.won,ht=tm-b.fl,q=CUST[m.id
   else if(ht<360)rot=.11*(1-ht/360);else if(win)hop=Math.abs(Math.sin((tm-B.won)/210))*9}
  const act=!window.PACT?null:bk>=0?(PACT(m.id,'attack')?'attack':null):win?(PACT(m.id,'victory')?'victory':null):ht<360?(PACT(m.id,'hit')?'hit':null):null;
  window.RSW=win&&bk<0?0:bk>=250&&bk<345?0:bk>=345&&bk<415?1:bk>=415&&bk<560?2:bk>=560&&bk<660?3:null;
- c.save();c.translate(x,y-hop);c.rotate(rot);c.scale(sx,sy);
+ c.save();if(!act&&(bk>=0||win||ht<380)){c.translate(x,y);petMove(c,m,b,bk,tm,-1,sc,0,win&&bk<0)}else{c.translate(x,y-hop);c.rotate(rot);c.scale(sx,sy)}
  try{let done=false;if(act&&q){const F=frameOf(q,'nw','idle',0),f=F[0],i=act=='attack'?(bk<140?0:bk<300?1:bk<560?2:3):0,T=frameOf(q,'nw',act,i),g0=T[0];
    if(f&&g0&&f[8]!=null&&!f[10]&&T[3]==act&&!T[1]){const s2=sc*rideS(m.id),k=s2*Z*1.1,u=refH(m.id)/q.H*q.o.s*k,rf=rideFix(m,-1,3,PAL,void 0),A0=backAt(q,f),A1=backAt(q,g0),mx=(A1[0]-A0[0])*u*.7,my=(A1[1]-A0[1])*u*.8,
      ox=(F[1]?-1:1)*(f[8]-f[4])*u+q.o.dx*k*.5+mx,oy=(f[5]-f[9])*u-q.o.dy*k*.5-my+(q.o.seat||0)*k*.5+(rf?rf.lift*sc:0);
