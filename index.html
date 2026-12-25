@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-25 15:22 KST'</script>
+<script>window.__BUILD='2026-12-25 15:52 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 길들여 동료로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -3064,9 +3064,9 @@ const BACKRE=/^(뒤로|닫기|나가기|나간다|다음에|아니오|물러난�
   const g=mkEl('div');g.style.cssText='display:grid;gap:6px;grid-template-columns:'+(opts.length>4?'1fr 1fr':'1fr')+';max-height:calc(var(--H)*.5);overflow:auto;padding:2px';
   opts.forEach((o,i)=>{const b=btn(lab(o),()=>{snd('tap');done(i)},!!(o&&o.dis));b.style.cssText='width:100%;min-height:44px';g.append(b)});w.append(g);pending=g;ui()})}}
 
-/* ---------- v3.5 탑승 모습 바로잡기 + 전투 이름표의 우리 편 레벨 ----------
+/* ---------- v3.5 탑승 모습 바로잡기 + 전투 이름표의 우리 편 레벨 + 자동 전투는 기본 공격 ----------
    탄 사람이 펫 그림(앞 덮개, ride_front)에 가려 머리카락만 보이던 것을 그릴 때 바로잡는다. 그림 파일과 목록(JSON)은 고치지 않는다.
-   - 등을 보이는 방향(nw, n, ne): 펫의 머리가 탄 사람보다 멀리 있으므로 탄 사람의 윗몸(위쪽 62%)을 덮개 위에 다시 그린다.
+   - 등을 보이는 방향(nw, n, ne): 펫의 머리가 탄 사람보다 멀리 있으므로, 윗몸이 가려지는 펫은 탄 사람을 덮개 위에 다시 그린다 (V35.rideTop: 1 이면 다리까지 온몸, .62 면 윗몸만).
    - 그 밖의 방향: 머리 쪽(위쪽 42%)이 25% 넘게 가리면, 가리지 않을 만큼만 탄 사람을 위로 올린다.
    값은 펫·방향마다 처음 한 번 작은 캔버스에 그려서 재고 RFX 에 넣어 둔다. rider() 는 window.RNO 가 'm' 이면 사람만, 'c' 이면 가리는 쪽만 그린다. */
 const RFX=new Map;let RFXB=0,RFXC=null;
@@ -3078,15 +3078,23 @@ function rideFix(m,hd,dir,pal,d8){if(RFXB||!V35.rideFix)return null;const cq=CUS
   const M=grab('m'),C=grab('c');let x0=Z,y0=Z,x1=-1,y1=-1,n=0;for(let y=0;y<Z;y++)for(let x=0;x<Z;x++)if(M[(y*Z+x)*4+3]>40){n++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
   if(n>30){const h=y1-y0+1,hid=(part,dy)=>{const ye=y0+Math.round(h*part);let a=0,b=0;for(let y=y0;y<ye;y++)for(let x=x0;x<=x1;x++)if(M[(y*Z+x)*4+3]>40){a++;const yy=y-dy;if(yy>=0&&C[(yy*Z+x)*4+3]>40)b++}return a?b/a:0};
    const back=d8?d8[0]=='n':dir==3,beh=f?f[10]:0;let lift=0,top=0;
-   if(back)top=!beh&&hid(.62,0)>.08?1:0;else{const mx=Math.round(h*.7);while(lift<mx&&hid(.42,lift)>.25)lift++;if(lift)lift+=1}
-   o={sig,lift,top,box:[x0-X,y0-Y,x1-X,y1-Y]}}}catch(e){console.warn('rideFix',e)}RFXB=0;if(o)RFX.set(key,o);return o}
-// 덮개를 그린 뒤 탄 사람의 윗몸을 다시 그린다 (등을 보이는 방향)
-function rideTop(c,rf,x,y,dy,psc,man){const b=rf.box,h=b[3]-b[1]+1;c.save();c.beginPath();c.rect(x+(b[0]-3)*psc,y+dy+(b[1]-3)*psc,(b[2]-b[0]+7)*psc,(h*.62+3)*psc);c.clip();man();c.restore()}
+   // 가까운 쪽 다리: 왼쪽 위를 보면(nw) 왼쪽 다리, 오른쪽 위를 보면(ne) 오른쪽 다리가 보는 사람 쪽에 있다. 아래 40% 가운데 그쪽 절반이 얼마나 가리는지
+   const side=d8=='nw'?-1:d8=='ne'?1:!d8&&dir==3?(hd<0?-1:1):0,xm=(x0+x1)/2,ys=y0+Math.round(h*.6);let la=0,lb=0;if(side)for(let y=ys;y<=y1;y++)for(let x=x0;x<=x1;x++)if((x-xm)*side>0&&M[(y*Z+x)*4+3]>40){la++;if(C[(y*Z+x)*4+3]>40)lb++}
+   const leg=la?lb/la:0;
+   if(back)top=!beh&&(hid(.62,0)>.08||leg>(V35.rideLeg==null?.45:V35.rideLeg))?1:0;else{const mx=Math.round(h*.7);while(lift<mx&&hid(.42,lift)>.25)lift++;if(lift)lift+=1}
+   o={sig,lift,top,leg:+leg.toFixed(2),box:[x0-X,y0-Y,x1-X,y1-Y]}}}catch(e){console.warn('rideFix',e)}RFXB=0;if(o)RFX.set(key,o);return o}
+// 덮개를 그린 뒤 탄 사람을 다시 그린다 (등을 보이는 방향). 뒤에서 보면 두 다리가 펫의 옆구리에 걸쳐 보이므로 기본은 온몸이다
+function rideTop(c,rf,x,y,dy,psc,man){const pt=V35.rideTop==null?1:V35.rideTop;if(pt>=1)return man();const b=rf.box,h=b[3]-b[1]+1;c.save();c.beginPath();c.rect(x+(b[0]-3)*psc,y+dy+(b[1]-3)*psc,(b[2]-b[0]+7)*psc,(h*pt+3)*psc);c.clip();man();c.restore()}
 
 // 전투 이름표: 우리 편(주인공, 펫, 탄 펫)도 레벨을 적는다. 속성 그림을 끈 자리(막대 왼쪽)에 놓는다
 function lvMine(lv,x,y){const t='Lv'+lv;g.save();g.font='bold 10px '+FONT;g.textAlign='right';g.lineWidth=3;g.strokeStyle='rgba(30,16,8,.85)';g.strokeText(t,x,y);g.fillStyle='#ffe9a8';g.fillText(t,x,y);g.restore()}
 {const b0=bBar;bBar=function(u,b,foe,s){b0(u,b,foe,s);if(foe||!V35.batLv||u.hp<=0)return;const fq=UISK.bar_frame_foe,bh=fq&&UISK.bar_hp?fq.h*46/fq.w:7;lvMine(u.lv,b.x-23-(V35.batEl&&s.el?22:4),b.y+9+bh/2+3.5)}}
 {const r0=bBarRide;bBarRide=function(m,b,y){r0(m,b,y);if(!V35.batLv||m.hp<=0)return;const fq=UISK.bar_frame_foe,bh=fq&&UISK.bar_hp?fq.h*46/fq.w:5;lvMine(m.lv,b.x-23-4,y+bh/2+3.5)}}
+
+// 자동 전투는 기본 공격만 한다 (V35.autoBasic). 전체 기술은 적마다 한 번씩 때려서 혼자 여러 번 치는 것처럼 보였다.
+// 주인공이 HP가 낮을 때 약초를 쓰거나 회복하거나 달아나는 판단은 그대로 둔다. 직접 명령할 때는 기술을 그대로 쓴다
+{const p0=autoPet;autoPet=function(p,al){return V35.autoBasic?{u:p,t:'atk',tg:autoTg(p,al)}:p0(p,al)}}
+{const h0=autoHero;autoHero=function(al){const a=h0(al);return V35.autoBasic&&a&&a.t=='skill'&&!(a.sk&&a.sk.heal)?{t:'atk',tg:autoTg(S.hero,al)}:a}}
 
 /* ---------- 시작 ---------- */
 // 저장된 자리가 지나갈 수 없는 칸이면 (지도가 바뀐 뒤 예전 저장을 열었을 때) 가장 가까운 빈 칸으로 옮긴다
