@@ -114,6 +114,13 @@ window.V35 = {
  // 칭호: 업적을 이루면 그 업적 이름을 칭호로 달 수 있다. 달고 있는 동안의 능력치 (h 체력, a 공격, d 방어, s 순발)
  title: {k50: {h: 5}, k300: {a: 2}, k1000: {a: 4, h: 10}, w10: {s: 1}, w30: {s: 3}, c10: {h: 8}, call: {h: 20}, hall: {d: 2}, e1: {h: 5}, e5: {a: 2, d: 2}, bd: {h: 10}, s1: {s: 2},
   t20: {d: 3}, t40: {a: 5, d: 5}, b4: {a: 3, h: 15}, g4: {a: 6, d: 4, h: 20, s: 2}, fb: {a: 3}, ar6: {d: 2, s: 1}, ar12: {a: 5, s: 3}, eg5: {h: 8}, bk3: {d: 1}},
+ // 시험용 선물: 「이벤트 → 펫 선물」 맨 위에서 한 번 받는다. 이름표(k)를 바꾸면 다시 받을 수 있고, gift 줄을 지우면 사라진다
+ gift: {k: 't2', n: '시험용 선물', rw: {sh: 5000,
+  pet: [['silver_cragdragon', 15], ['ruby_cragdragon', 15], ['lion_gold', 15], ['cerulean_frill', 15]],
+  gear: [['wep', 'flintaxe'], ['wep', 'harpoon'], ['wep', 'fangblade'], ['wep', 'sunspear'], ['wep', 'galespear'], ['wep', 'moonblade'],
+   ['arm', 'vinecoat'], ['arm', 'shellmail'], ['arm', 'drakemail'], ['arm', 'sandplate'], ['arm', 'furcoat'], ['arm', 'galeplate'],
+   ['acc', 'shellcharm'], ['acc', 'embercharm'], ['acc', 'sandanklet'], ['acc', 'tamebell'], ['acc', 'wolffang'], ['acc', 'frostcloak']],
+  item: [['big', 10], ['elixir', 5], ['feather', 3], ['honey', 5], ['lure', 5], ['bk_storm', 1], ['bk_mend', 1]], mat: [['ore', 10]]}},
  // 확률
  shinyRate: .012,  // 야생 싸움 한 번에 빛나는 짐승이 나올 확률
  findRate: .012,   // 한 걸음마다 길에서 무언가를 주울 확률

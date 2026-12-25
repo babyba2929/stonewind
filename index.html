@@ -2758,7 +2758,8 @@ function attR(n,roll){const A=V35.attend||[],r=A[n%A.length]||{};if(n<A.length||
 const attTxt=n=>{const A=V35.attend||[],r=A[n%A.length]||{};return n>=A.length&&r.rand?[rwdTxt(r),`무작위 펫 1마리 Lv${r.rand.lv}`].filter(Boolean).join(', '):rw35Txt(r)};
 const wlCan=()=>S.q>=2&&!S.fl.wl&&V35.welcome,lgCan=()=>(V35.level||[]).some(([l])=>S.hero.lv>=l&&!S.fl['lg'+l]);
 const STG=V35.stages||[],stgCan=G=>S.fl['es_'+G.k]&&!S.fl['er_'+G.k],ppCan=()=>(S.fl.pp||[]).length>0&&petFree()>0;
-const evDot=k=>k=='e'?STG.some(stgCan):k=='a'?attCan():k=='g'?!!(wlCan()||lgCan()||ppCan()):ACH.some(achCan),evAny=()=>evDot('e')||evDot('a')||evDot('g')||evDot('c');
+const giftCan=()=>!!(V35.gift&&V35.gift.rw&&!S.fl['gf_'+V35.gift.k]);
+const evDot=k=>k=='e'?STG.some(stgCan):k=='a'?attCan():k=='g'?!!(wlCan()||lgCan()||ppCan()||giftCan()):ACH.some(achCan),evAny=()=>evDot('e')||evDot('a')||evDot('g')||evDot('c');
 function eventWin(){return new Promise(res=>{let tab=evDot('e')?'e':evDot('a')?'a':evDot('g')?'g':evDot('c')?'c':'e',note='';const shut=a=>{winShut();save();hud();res(a&&a.k?a:null)};
  const take=(r,done)=>{if(!rwOk(r)){note='펫을 둘 자리가 없다. 조련사나 여관에서 보관소를 비운 뒤 다시 받자.';snd('miss');return draw()}done();const t=rwd(r);snd('level');note='얻은 것: '+(t||'없음');save();hud();draw()};
  const draw=()=>{const w=winOpen('이벤트',1,()=>shut()),tb=mkEl('div',null,'tabs');for(const[k,t]of[['e','이벤트 도전'],['a','출석'],['g','펫 선물'],['c','업적']]){const b=btn(t+(evDot(k)?' ●':''),()=>{tab=k;note='';draw()});if(k==tab)b.className='on';tb.append(b)}w.append(tb);
@@ -2772,6 +2773,7 @@ function eventWin(){return new Promise(res=>{let tab=evDot('e')?'e':evDot('a')?'
   else if(tab=='a'){const A=V35.attend||[],n=S.fl.an|0,i0=n%A.length,base=n-i0,can=attCan();box.append(mkEl('p',`하루에 한 번 선물을 받는다. ${A.length}칸을 다 받으면 처음으로 돌아가고, 다음 바퀴의 펫 칸은 무작위 펫이 나온다. (지금까지 ${n}번 받았다)`,'note'));
    A.forEach((_,i)=>{const cur=i==i0;line(`${i+1}일째`,attTxt(base+i),i<i0?'받음':cur?(can?'받기':'내일'):'',cur&&can?()=>{const r=attR(n,1);take(r,()=>{S.fl.ad=today();S.fl.an=n+1})}:null,!(cur&&can),cur&&can)})}
   else if(tab=='g'){const W=V35.welcome,PP=S.fl.pp||[];if(typeof eggLines=='function')eggLines(box);
+   if(giftCan()){const G=V35.gift;line(G.n,rw35Txt(G.rw),'받기',()=>{S.fl['gf_'+G.k]=1;const t=rwd(G.rw);snd('level');note='얻은 것: '+t;save();hud();draw()},false,true)}
    PP.forEach((q,i)=>{if(SP[q[0]])line(`맡겨 둔 펫: ${q[2]?'빛나는 ':''}${SP[q[0]].n} Lv${q[1]}`,'자리가 없어 받지 못한 펫이다.','찾기',()=>{if(petFree()<1){note='펫을 둘 자리가 없다. 조련사나 여관에서 보관소를 비운 뒤 다시 받자.';snd('miss');return draw()}PP.splice(i,1);const g=petGive(q[0],q[1],q[2]);snd('level');note=`${nm(g.m)}${j(nm(g.m),'을','를')} 찾았다.${g.box?' (보관소로 갔다)':''}`;save();hud();draw()},false,true,q[0])});
    if(W){const lv=Math.max(W.lv[0],Math.min(W.lv[1],S.hero.lv));if(S.fl.wl)line('환영 선물','이미 받았다: '+(SP[S.fl.wl]?SP[S.fl.wl].n:''),'받음',null,true);
     else if(S.q<2)line('환영 선물','촌장의 첫 부탁(짐승 길들이기)을 마치면 펫 셋 가운데 하나를 고를 수 있다.','잠김',null,true);
