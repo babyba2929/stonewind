@@ -10,7 +10,7 @@ window.V35 = {
   {item: [['meat', 2], ['lure', 1]]},
   {pet: [['silver_pig', 5]], rand: {ids: ['silver_pig', 'spotted_pig', 'brownboar', 'ember', 'leafcrest'], lv: 8}},
   {sh: 300, item: [['big', 2], ['antidote', 2]]},
-  {mat: [['ore', 3], ['amber', 2]], item: [['feather', 1]]},
+  {mat: [['ore', 3], ['amber', 2]], item: [['big',2]]},
   {sh: 400, item: [['honey', 2], ['elixir', 1]]},
   {sh: 500, pet: [['wavecrest', 8]], rand: {ids: ['wavecrest', 'suncrest', 'flamecrest', 'ashcrest', 'greenboar', 'horned_boar'], lv: 12}}
  ],

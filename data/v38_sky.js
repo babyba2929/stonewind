@@ -10,7 +10,7 @@
  Object.assign(C.fly,{skyhold:{n:'하늘마루',d:'구름 위의 흰 도시. 도시 안은 안전하다 (둘레 권장 Lv54 이상)'}});
  Object.assign(V.night,{goldfield:[['moonear',3],['starhorn',1]],bloomwood:[['moonear',3],['glowtail',2],['moonmane',1]],mirrorlake:[['glowtail',3],['starhorn',2]],skytemple:[['starhorn',3],['moonmane',1]]});
  Object.assign(A.rarity,{cloudsheep:2,bloomhare:3,cloudcrest:3,pearlneck:4,skyfang:4,goldhorn:4,dawnwing:5,sunmane:5});
- A.shop.skyhold={n:'하늘 상인 노을',hi:'구름 위까지 물건 나르느라 힘들었어. 그래도 있을 건 다 있지!',item:['big','elixir','feather','antidote','honey','lure','hotegg']};
+ A.shop.skyhold={n:'하늘 상인 노을',hi:'구름 위까지 물건 나르느라 힘들었어. 그래도 있을 건 다 있지!',item:['big','elixir','antidote','honey','lure','hotegg']};
 
  // ----- 재료, 장비, 제작 -----
  Object.assign(A.mat,{cloudwool:{n:'구름솜',p:130},bloomdew:{n:'꽃이슬',p:150},sungem:{n:'햇살 수정',p:260}});
@@ -25,7 +25,7 @@
  K.list.skyhall={up:1,seed:7600,at:[19,7],boss:'sunmane',ms:2.4,lh:150,bn:'신전의 주인',bp:{sk:[{kind:'atk',w:3},{n:'햇살 쏟아 내리기',kind:'all',m:.9,w:2},{n:'타오르는 발톱',kind:'one',m:1.7,w:2},{n:'해돋이',kind:'all',m:1.8,charge:'갈기가 태양처럼 달아오른다…',w:1}],phase:[{hp:.4,msg:'신전의 주인이 황금빛으로 타오른다!',fx:'up',t:5}]},first:{sh:50000,egg:[3,3],mat:[['sungem',12],['core',4],['hmark',80]]},ore:[['sungem','#ffe27a'],['bloomdew','#ffb0d8'],['core','#ffb0ff']],f:[
   {k:'n',lv:[78,82],th:'marble',t:[['goldhorn',4],['skyfang',3],['cloudcrest',3]],chest:[{sh:7000,mat:[['cloudwool',6]]},{sh:3500,item:[['elixir',4]]}]},
   {k:'h',lv:[80,86],th:'marble',t:[['goldhorn',4],['pearlneck',4],['skyfang',2]],boss:'goldhorn',chest:[{sh:8000,mat:[['hmark',40]]},{sh:4000,egg:[2]}]},
-  {k:'n',lv:[84,89],th:'cloudhall',t:[['bloomhare',4],['pearlneck',3],['dawnwing',2]],chest:[{sh:9000,mat:[['bloomdew',8]]},{sh:4500,item:[['feather',5]]}]},
+  {k:'n',lv:[84,89],th:'cloudhall',t:[['bloomhare',4],['pearlneck',3],['dawnwing',2]],chest:[{sh:9000,mat:[['bloomdew',8]]},{sh:4500,item:[['big',10]]}]},
   {k:'r',th:'cloudhall',chest:[{sh:9000,item:[['elixir',6]]}]},
   {k:'h',lv:[88,95],th:'cloudhall',t:[['skyfang',4],['bloomhare',4],['dawnwing',2]],boss:'dawnwing',chest:[{sh:10000,mat:[['hmark',60]]},{sh:5000,egg:[3]}]},
   {k:'b',lv:[94,100],th:'sunhall',t:[['skyfang',3],['goldhorn',3],['dawnwing',2],['sunmane',1]],chest:[{sh:13000,mat:[['sungem',8]]},{sh:6500,egg:[3]}]}]};

@@ -78,8 +78,8 @@ window.V37 = {
   {out: ['wep', 'staraxe'], need: {starstone: 10, fossil: 8, core: 2}, sh: 16000, lv: 52}, {out: ['arm', 'starmail'], need: {starstone: 10, fossil: 8, core: 2}, sh: 16000, lv: 52}, {out: ['acc', 'starring'], need: {starstone: 8, moonshard: 10, core: 1}, sh: 14000, lv: 52});
  // 거인의 심장으로 다른 거인의 장비도 만들 수 있다
  for (const [k, n, sh, lv] of [['a', 2, 1500, 18], ['b', 4, 5000, 36], ['c', 7, 14000, 52]]) A.craft.push({out: ['arm', 'taesan_' + k], need: {giantheart: n}, sh, lv}, {out: ['wep', 'byeorak_' + k], need: {giantheart: n}, sh, lv}, {out: ['acc', 'geumeum_' + k], need: {giantheart: n}, sh, lv});
- A.shop.isle = {n: '떠돌이 상인 너울', hi: '이 섬까지 오는 손님은 드물지. 가장 좋은 것만 골라 왔어.', item: ['big', 'elixir', 'hotegg', 'antidote', 'feather', 'honey', 'lure'], wep: ['icicle'], arm: ['icemail'], acc: ['snowflake']};
- A.shop.night = {n: '밤장수 어스름', hi: '쉿, 낮에는 볼 수 없는 물건들이야.', item: ['elixir', 'lure', 'honey', 'feather', 'antidote'], acc: ['wolffang', 'snowflake']};
+ A.shop.isle = {n: '떠돌이 상인 너울', hi: '이 섬까지 오는 손님은 드물지. 가장 좋은 것만 골라 왔어.', item: ['big', 'elixir', 'hotegg', 'antidote', 'honey', 'lure'], wep: ['icicle'], arm: ['icemail'], acc: ['snowflake']};
+ A.shop.night = {n: '밤장수 어스름', hi: '쉿, 낮에는 볼 수 없는 물건들이야.', item: ['elixir', 'lure', 'honey', 'antidote'], acc: ['wolffang', 'snowflake']};
  B.bookShop.night = ['bk_sleep', 'bk_poison', 'bk_weak']; B.bookShop.isle = ['bk_mend', 'bk_brk', 'bk_drain'];
  Object.assign(A.drop, {primal: [['wep', 'fossilblade', .004], ['arm', 'fossilmail', .004]], starfall: [['acc', 'fossilfang', .006], ['wep', 'staraxe', .002]], abyss: [['arm', 'starmail', .003], ['acc', 'starring', .004]]});
  Object.assign(A.rarity, {glowtail: 2, moonear: 2, gloombeak: 3, shadefang: 4, starhorn: 4, moonmane: 5, fossilcrest: 3, amberneck: 4, magmahorn: 4, boltfang: 4, primelion: 5});

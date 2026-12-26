@@ -52,8 +52,8 @@ window.V36 = {
   {out: ['arm', 'icemail'], need: {frost: 6, iceshard: 4, scale: 6}, sh: 700, lv: 23}, {out: ['wep', 'glacieraxe'], need: {iceshard: 10, windstone: 6, ore: 8}, sh: 2600, lv: 32}, {out: ['arm', 'glacierplate'], need: {iceshard: 10, warmstone: 6, hide: 10}, sh: 2600, lv: 32},
   {out: ['wep', 'auroraspear'], need: {aurorashard: 10, iceshard: 8, core: 1}, sh: 6000, lv: 40}, {out: ['arm', 'auroramail'], need: {aurorashard: 10, warmstone: 8, core: 1}, sh: 6000, lv: 40});
  // 상점
- A.shop.morak = {n: '상인 곱슬', hi: '눈길 뚫고 잘 왔어! 따뜻한 물건이 많아.', item: ['herb', 'big', 'tonic', 'hotegg', 'antidote', 'feather', 'elixir', 'meat', 'honey', 'lure'], wep: ['frostblade', 'icicle'], arm: ['snowcoat', 'icemail'], acc: ['warmcharm', 'snowflake']};
- A.shop.glacier = {n: '탐험가 고드름', hi: '빙하 앞까지 온 손님이라니! 넉넉히 챙겨 가.', item: ['big', 'hotegg', 'elixir', 'feather', 'antidote', 'honey'], wep: ['icicle'], arm: ['icemail'], acc: ['snowflake']};
+ A.shop.morak = {n: '상인 곱슬', hi: '눈길 뚫고 잘 왔어! 따뜻한 물건이 많아.', item: ['herb', 'big', 'tonic', 'hotegg', 'antidote', 'elixir', 'meat', 'honey', 'lure'], wep: ['frostblade', 'icicle'], arm: ['snowcoat', 'icemail'], acc: ['warmcharm', 'snowflake']};
+ A.shop.glacier = {n: '탐험가 고드름', hi: '빙하 앞까지 온 손님이라니! 넉넉히 챙겨 가.', item: ['big', 'hotegg', 'elixir', 'antidote', 'honey'], wep: ['icicle'], arm: ['icemail'], acc: ['snowflake']};
  B.bookShop.morak = ['bk_mend', 'bk_wall', 'bk_sleep']; B.bookShop.glacier = ['bk_drain', 'bk_brk', 'bk_stun'];
  // 짐승이 가끔 떨어뜨리는 장비 [종류, 키, 전투마다 확률]
  Object.assign(A.drop, {snow: [['arm', 'snowcoat', .02]], pine: [['wep', 'frostblade', .02]], icelake: [['acc', 'warmcharm', .02]], steam: [['acc', 'embercharm', .02]], glacier: [['wep', 'icicle', .015], ['arm', 'icemail', .015]], icecave: [['acc', 'snowflake', .015], ['wep', 'glacieraxe', .005]], aurora: [['arm', 'glacierplate', .005], ['acc', 'glacierring', .006]]});

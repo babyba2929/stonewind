@@ -32,8 +32,8 @@ window.V38={
   noegg:['hyeonmu','baekho','jujak','cheongryong','silver_cragdragon','ruby_cragdragon','jade_cragdragon','river_cragdragon','cerulean_frill','cinder_frill','gold_frill','ruby_frill','fern_frill','tidehorn','jadehorn','emberhorn','silverhorn','lion_green','lion_tawny','lion_red','lion_gold','dino_blue','dino_yellow','dino_brown','dino_red','wyvern','mammoth','primelion','sunmane','moonmane','dawnwing','aurorabird'],
   rare:3}, // 지역 출현표에서 이 퍼센트보다 드문 펫은 「희귀한 짐승」, 발자국, 알, 의뢰로 앞당겨 만날 수 없다
  lv1: {rate:{1:.05,2:.04,3:.03,4:.02,5:.015}, wait:10}, // 1레벨 짐승: 희귀도마다 한 마리가 1레벨일 확률(굴과 사냥터는 0), 자동 사냥이 기다리는 초
- // 마을 복권: 한 장 값, 하루에 살 수 있는 수, 등수마다 [확률, 상]. 1등은 골드레오(1레벨, 성장률 무작위)
- lotto: {price:200, day:10, rank:[
+ // 마을 복권: 한 장 값, 하루에 살 수 있는 수(0 이면 제한 없음), 등수마다 [확률, 상]. 1등은 골드레오(1레벨, 성장률 무작위)
+ lotto: {price:200, day:0, rank:[
   {p:.005,pets:['lion_gold']},
   {p:.012,r:{sh:2000,egg:[2]}},{p:.05,r:{sh:1000}},{p:.2,r:{sh:150,item:[['big',1]]}}]},
  /* ===== 1장 뒷이야기 (Lv5~13) ===== 밀림 퀘스트를 마친 뒤 타오름과 싸우기 전까지. 코드는 v38_story.js
@@ -87,16 +87,19 @@ window.V38={
    c2:['대륙의 이상 현상','타오름이 잠든 뒤에도 대륙 곳곳의 짐승이 사납다. 해안과 마른 들에서 그 까닭을 찾는다.'],c3:['고대 신수의 전설','옛 벽화에 네 신수가 그려져 있다. 땅이 흔들린 까닭이 그들에게 있다고 한다.'],end:['으뜸 사냥꾼','돌바람 대륙에 평화가 돌아왔다. 새 석상을 타고 다른 땅으로 가 보자.'],
    s4:['하얀숨의 온기','눈 덮인 땅의 샘이 얼어붙었다. 온기돌을 찾아 샘을 녹이고, 추위를 몰고 오는 주인을 만난다.'],isle:['태고의 섬','거인과 별똥별이 잠든 오래된 섬이다. 강한 짐승과 거대 보스가 기다린다.'],s5:['가라앉는 하늘','하늘마루를 떠받치던 빛의 깃 셋이 사라졌다. 깃을 되찾고 신전의 주인을 만난다.']},
   // 마을 부탁의 상 (퀘스트 창에 그림으로 보여 준다)
-  side:{herb:{gear:[['acc','fern']],item:[['big',2]]},leaf:{gear:[['acc','plume']],item:[['feather',1]]},swamp:{gear:[['acc','fangs']],sh:120},raise:{gear:[['acc','pipe']],item:[['tonic',3]]},four:{gear:[['acc','bead']]},rock:{gear:[['acc','shield']],item:[['big',3]]}}},
- /* ===== 펫의 성장률 (12-27 정함) ===== 한 레벨에 오르는 공격력+방어력+순발력. 주인공은 3점을 찍는다. 데리고 있는 펫에만 쓰고 야생은 그대로
+  side:{herb:{gear:[['acc','fern']],item:[['big',2]]},leaf:{gear:[['acc','plume']],item:[['big',2]]},swamp:{gear:[['acc','fangs']],sh:120},raise:{gear:[['acc','pipe']],item:[['tonic',3]]},four:{gear:[['acc','bead']]},rock:{gear:[['acc','shield']],item:[['big',3]]}}},
+ /* ===== 펫의 성장률 (12-27 정함) ===== 한 레벨에 오르는 공격력+방어력+순발력. 주인공은 4.2(찍는 3점 + 저절로 1.2). 가장 낮은 일반 S 5.3 에서 가장 높은 사신수 S 7.0 까지로 간격을 좁게 둔다. 데리고 있는 펫에만 쓰고 야생은 그대로
     base 희귀도마다 B급의 총 성장률. 일반이면 D 4.5 · C 4.7 · B 4.9 · A 5.1 · S 5.3 쯤이 된다. pets 는 따로 정한 펫
     step 등급에 따른 차이. 사신수는 flat 이라 등급이 달라도 거의 같다. v0 초기치에 곱하는 값
     순서: 사신수 > 골라노 > 모가라노 > 오가라노·올라노 > 랩터 > 혼 > 나머지 (tests/v38/s118_tier.js) */
- grow:{base:{1:4.9,2:5.1,3:5.5,4:6,5:6.5},step:2.5,flat:{hyeonmu:.8,baekho:.8,jujak:.8,cheongryong:.8},
-  pets:{hyeonmu:9,baekho:9,jujak:9,cheongryong:9,silver_cragdragon:8.1,ruby_cragdragon:7.7,jade_cragdragon:7.3,river_cragdragon:7.3,cerulean_frill:6.8,cinder_frill:6.8,gold_frill:6.8,ruby_frill:6.8,fern_frill:6.8,emberhorn:6.3,tidehorn:6.3,jadehorn:6.3,silverhorn:6.3},
-  v0:{1:1,2:1.05,3:1.1,4:1.15,5:1.15},v0p:{hyeonmu:2.2,baekho:2.2,jujak:2.2,cheongryong:2.2,silver_cragdragon:1.9,ruby_cragdragon:1.75,jade_cragdragon:1.6,river_cragdragon:1.6,cerulean_frill:1.78,cinder_frill:1.78,gold_frill:1.78,ruby_frill:1.78,fern_frill:1.78,emberhorn:1.35,tidehorn:1.35,jadehorn:1.35,silverhorn:1.35}},
+ grow:{base:{1:4.9,2:5.05,3:5.2,4:5.4,5:5.6},step:2.5,flat:{hyeonmu:.8,baekho:.8,jujak:.8,cheongryong:.8},
+  pets:{hyeonmu:6.9,baekho:6.9,jujak:6.9,cheongryong:6.9,silver_cragdragon:6.35,ruby_cragdragon:6.15,jade_cragdragon:5.95,river_cragdragon:5.95,cerulean_frill:5.75,cinder_frill:5.75,gold_frill:5.75,ruby_frill:5.75,fern_frill:5.75,emberhorn:5.55,tidehorn:5.55,jadehorn:5.55,silverhorn:5.55},
+  v0:{1:1,2:1.05,3:1.1,4:1.12,5:1.1},v0p:{hyeonmu:2.2,baekho:2.2,jujak:2.2,cheongryong:2.2,silver_cragdragon:2,ruby_cragdragon:1.84,jade_cragdragon:1.72,river_cragdragon:1.72,cerulean_frill:1.78,cinder_frill:1.78,gold_frill:1.78,ruby_frill:1.78,fern_frill:1.78,emberhorn:1.35,tidehorn:1.35,jadehorn:1.35,silverhorn:1.35}},
  // 조련사에게 펫을 팔 때의 값: 희귀도(1 일반 ~ 6 신수)마다의 바탕 값 × 등급 × (1 + 레벨마다 lv), 빛나는 펫은 shy 배
  sell:{base:[0,40,90,260,900,2500,9000],grade:{S:3,A:1.8,B:1,C:.8,D:.6},lv:.06,shy:4},
+ heroGr: [.55,.4,.25], // 주인공이 한 레벨에 저절로 오르는 공격력, 방어력, 순발력 (합 1.2). 여기에 직접 찍는 3점이 더해진다. 일반 펫 D급(4.5)보다 낮다
+ // 주인공의 기본 성장을 낮춘 만큼 초중반 보스를 덜어 준다: [체력 배수, 공격력 배수]. first 는 1장의 타오름 (tests/v38/s124_boss.js)
+ bossEase: {first:[.82,.92],lord:[.84,.92],wind:[.85,.92],hyeonmu:[.66,.88],jujak:[.9,.95],cheongryong:[.8,.9]},
  gangXp: 1.2, // 합동 공격으로 쓰러뜨린 짐승 한 마리의 경험치 배수
  maps:['assets/maps/real1.webp','assets/maps/real2.webp','assets/maps/real3.webp','assets/maps/real4.webp'], // 지도 창과 작은 지도의 그림 (대륙 넷). 지형이나 건물이 바뀌면 tools/bake_map.js 로 다시 만든다
  /* 돌바람 마을 (v38_vilmap.js 가 터를 다시 쓴다). 자리는 화면에서 본 거리 [u 오른쪽, v 아래]. u 와 v 는 둘 다 짝수이거나 둘 다 홀수
@@ -218,19 +221,19 @@ window.V38={
    windcave:{seed:7300,at:[12,6],boss:'shadefang',ms:2,first:{sh:9000,item:[['bk_up',1]],egg:[2],mat:[['hmark',20],['core',1]]},ore:[['windstone','#bfe8ff'],['ore','#c8b090'],['core','#ffb0ff']],f:[
      {k:'n',lv:[27,31],th:'wind',t:[['dusk',3],['fang',3],['coal',2]],chest:[{sh:1200,item:[['big',5]]},{sh:600,mat:[['windstone',4]]}]},
      {k:'h',lv:[30,35],th:'wind',t:[['fang',4],['gloombeak',4],['shadefang',1]],boss:'gloombeak',chest:[{sh:1400,item:[['elixir',2]]},{sh:700,mat:[['hmark',10]]}]},
-     {k:'n',lv:[34,38],th:'stone',t:[['silverhorn',2],['dusk',3],['rock',3]],chest:[{sh:1600,item:[['feather',3]]},{sh:800,egg:[1]}]},
+     {k:'n',lv:[34,38],th:'stone',t:[['silverhorn',2],['dusk',3],['rock',3]],chest:[{sh:1600,item:[['big',6]]},{sh:800,egg:[1]}]},
      {k:'b',lv:[38,42],th:'wind',t:[['silverhorn',3],['jadehorn',2],['shadefang',3]],chest:[{sh:2200,egg:[2]},{sh:1000,mat:[['core',1]]}]}]},
    icecave:{seed:7400,at:[17,6],boss:'snowtiger',ms:2.1,first:{sh:16000,item:[['bk_weak',1]],egg:[2,2],mat:[['hmark',35],['core',2]]},ore:[['frost','#bfe8ff'],['iceshard','#8fd0ff'],['aurorashard','#b8ffd8']],f:[
      {k:'n',lv:[30,34],th:'ice',t:[['icegator',3],['snowbull',3],['frostmane',3]],chest:[{sh:1500,item:[['big',5]]},{sh:800,mat:[['iceshard',3]]}]},
      {k:'h',lv:[34,39],th:'ice',t:[['snowbull',4],['frostleaf',4],['snowbird',2]],boss:'snowbird',chest:[{sh:1800,item:[['elixir',2]]},{sh:900,mat:[['hmark',12]]}]},
      {k:'r',th:'warm',chest:[{sh:2000,item:[['hotegg',5]]}]},
-     {k:'n',lv:[40,45],th:'deepice',t:[['frosthorn',3],['icegator',3],['frostneck',2]],chest:[{sh:2400,item:[['feather',3]]},{sh:1200,egg:[2]}]},
+     {k:'n',lv:[40,45],th:'deepice',t:[['frosthorn',3],['icegator',3],['frostneck',2]],chest:[{sh:2400,item:[['big',6]]},{sh:1200,egg:[2]}]},
      {k:'h',lv:[45,51],th:'deepice',t:[['icegator',3],['frostmane',4],['snowcrest',3]],boss:'frosthorn',chest:[{sh:2800,item:[['elixir',3]]},{sh:1400,mat:[['hmark',18]]}]},
      {k:'b',lv:[50,56],th:'deepice',t:[['snowtiger',2],['frosthorn',4],['steamback',2]],chest:[{sh:4000,egg:[2]},{sh:2000,mat:[['core',2]]}]}]},
    abyss:{seed:7500,at:[18,7],boss:'primelion',ms:2.6,lh:150,first:{sh:60000,egg:[3,3],mat:[['hmark',120],['core',5],['giantheart',3]]},ore:[['fossil','#ffe2b0'],['starstone','#c79bff'],['core','#ffb0ff']],f:[
      {k:'n',lv:[53,58],th:'ember',t:[['magmahorn',3],['amberneck',3],['rock',2]],chest:[{sh:4000,item:[['elixir',3]]},{sh:2000,mat:[['fossil',4]]}]},
      {k:'h',lv:[57,63],th:'moss',t:[['fossilcrest',5],['gloombeak',3],['boltfang',2]],boss:'fossilcrest',chest:[{sh:4500,mat:[['hmark',20]]},{sh:2200,egg:[2]}]},
-     {k:'n',lv:[62,68],th:'moss',t:[['boltfang',3],['magmahorn',3],['amberneck',3]],chest:[{sh:5000,item:[['feather',5]]},{sh:2500,mat:[['starstone',2]]}]},
+     {k:'n',lv:[62,68],th:'moss',t:[['boltfang',3],['magmahorn',3],['amberneck',3]],chest:[{sh:5000,item:[['big',10]]},{sh:2500,mat:[['starstone',2]]}]},
      {k:'r',th:'garden',chest:[{sh:6000,item:[['elixir',5]]}]},
      {k:'h',lv:[68,75],th:'ember',t:[['magmahorn',3],['emberhorn',3],['coal',4]],boss:'magmahorn',chest:[{sh:6500,mat:[['hmark',30]]},{sh:3000,egg:[2]}]},
      {k:'n',lv:[75,82],th:'star',t:[['starhorn',3],['amberneck',2],['boltfang',3]],chest:[{sh:7500,mat:[['starstone',4]]},{sh:3500,item:[['elixir',5]]}]},
@@ -254,7 +257,7 @@ window.V38={
  // 도전의 돌탑 100층
  B.towerMax=100;const T=B.tower,P=(f,r)=>T[f]=T[f]||r;P(45,{sh:9000,egg:[2]});P(50,{sh:10000,mat:[['starstone',4],['core',1]]});P(55,{sh:11000,mat:[['hmark',30]]});P(60,{sh:14000,pet:[['starhorn',60,1]]});P(65,{sh:14000,mat:[['hmark',50]]});P(70,{sh:16000,egg:[3]});
  P(75,{sh:18000,mat:[['core',3],['starstone',6]]});P(80,{sh:22000,pet:[['magmahorn',80,1]]});P(85,{sh:22000,mat:[['hmark',100]]});P(90,{sh:26000,egg:[3,3]});P(95,{sh:30000,mat:[['core',5],['giantheart',5]]});P(100,{sh:60000,pet:[['primelion',100,1]],mat:[['hmark',200]]});
- A.shop.deep={n:'굴 장수 두더지',hi:'이 깊은 데까지 온 손님은 오랜만이야. 필요한 건 다 있어.',item:['big','elixir','feather','antidote','lure','honey']};
+ A.shop.deep={n:'굴 장수 두더지',hi:'이 깊은 데까지 온 손님은 오랜만이야. 필요한 건 다 있어.',item:['big','elixir','antidote','lure','honey']};
  Object.assign(B.ach,{cvb:{sh:40000,mat:[['hmark',100]],egg:[3]},cvx:{sh:5000,item:[['elixir',5]]},cv10:{sh:15000,egg:[3]}});Object.assign(B.title,{cvb:{a:8,d:8,h:60},cvx:{s:3,h:20},cv10:{a:6,h:50}});
  // 레벨 선물과 업적 보상
  B.level.push([70,{sh:15000,egg:[2,2]}],[80,{sh:20000,mat:[['hmark',40]],egg:[2]}],[90,{sh:26000,egg:[3]}],[100,{sh:40000,pet:[['moonmane',60,1]]}],[110,{sh:50000,mat:[['hmark',120]],egg:[3]}],[120,{sh:100000,egg:[3,3,3]}]);
