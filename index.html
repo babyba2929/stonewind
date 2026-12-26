@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-26 16:04 KST'</script>
+<script>window.__BUILD='2026-12-26 16:14 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -1833,9 +1833,9 @@ async function battle(foes,boss,opt={}){mode='battle';held=null;const hero=S.her
    else if(i==3){if((boss||opt.nc)&&!opt.cap){await msg(opt.nocap||'이 상대는 포획할 수 없다.',800);continue}if(S.pets.length>=5){await msg('펫이 가득 찼다. (최대 5마리)',900);continue}const t=await pickFoe();if(t){ha={t:'cap',tg:t};break}}
    else if(i==4){const r=await pickItem();if(r){ha={t:'item',...r};break}}
    else{ha={t:'run'};break}}
-  if(ha.t=='run'){if(boss&&opt.flee){await msg('뒤로 물러났다.',700);return end('run')}else if(boss)await msg(opt.id?'물러설 틈이 없다. 도망칠 수 없다!':'타오름이 길을 막고 있다. 도망칠 수 없다!',800);else if(Math.random()<.7){await msg('무사히 도망쳤다.',700);return end('run')}else await msg('도망치지 못했다!',700)}
+  if(ha.t=='run'){if(boss&&opt.flee){await fleeRun(true);await msg('뒤로 물러났다.',700);return end('run')}else if(boss)await msg(opt.id?'물러설 틈이 없다. 도망칠 수 없다!':'타오름이 길을 막고 있다. 도망칠 수 없다!',800);else if(Math.random()<.7){await fleeRun(true);await msg('무사히 도망쳤다.',700);return end('run')}else{await fleeRun(false);await msg('도망치지 못했다!',700)}}
   else acts.push({u:hero,...ha});
-  for(const pet of[...B.pets])if(pet.hp>0){for(;;){if(autoOn()){acts.push(autoPet(pet,alive()));break}B.cur=pet;log(`${nm(pet)}에게 무엇을 시킬까?`);const others=S.pets.filter(p=>p.hp>0&&p!=B.rp&&!B.pets.includes(p));
+  for(const pet of[...B.pets])if(pet.hp>0&&ha.t!='run'){for(;;){if(autoOn()){acts.push(autoPet(pet,alive()));break}B.cur=pet;log(`${nm(pet)}에게 무엇을 시킬까?`);const others=S.pets.filter(p=>p.hp>0&&p!=B.rp&&!B.pets.includes(p));
    const i=await choose([{t:'공격',ic:'patk'},SKL?{t:'기술',ic:'pskill',dis:!skAct(pet).length}:{t:pet.lv>=4?'기술':'기술 (Lv4)',ic:'pskill',dis:pet.lv<4},{t:'방어',ic:'pguard'},{t:'교체',ic:'swap',dis:!others.length}],1);if(i<0)continue;
    if(i==0){const t=await pickFoe();if(t){acts.push({u:pet,t:'atk',tg:t});break}}
    else if(i==1){const ks=skills(pet).filter(q=>pet.lv>=q[2]&&!(SKL&&(SKL[q[1].slice(2)]||{}).auto));log('어떤 기술을 쓸까?\n'+ks.map(q=>`${q[0]} · ${KIND[q[1]].d}`).join('\n'));const k=await choose([...ks.map(q=>q[0]),'뒤로']);if(k==ks.length)continue;const q=ks[k],kd=skd(q),t=kd.h||kd.b||kd.all||kd.up||q[1]=='all'||q[1]=='storm'?1:await pickFoe();if(t){acts.push({u:pet,t:'pskill',tg:t===1?0:t,k:q});break}}
@@ -2025,14 +2025,14 @@ function drawBattle(tm){const M=MAPS[B.area];if(!M.bp){M.bp=g.createPattern(IM[M
  batNight37(tm);if(B.opt&&B.opt.giant)giantBg(tm);const up=f=>f.hp>0||(!f.cap&&!(tm-bx(f).dt>=900)),us=[...B.foes.filter(up),S.hero,...B.pets.filter(up),...bExU().filter(up)];us.sort((p,q)=>bx(p).y-bx(q).y);
  for(const u of us){const b=bx(u),lp=(tm-b.lt)/320,q=lp>=0&&lp<1&&!reduce?Math.sin(lp*Math.PI):0,rc=tm-b.fl<240&&!reduce?(1-(tm-b.fl)/240):0,mtd=u==S.hero&&B.rp,bk=(!u.hero||mtd)&&b.at&&tm-b.at<820?tm-b.at:-1,ak=u.hero&&!mtd&&b.at?tm-b.at:-1,qa=bk>=0?(bk<240?bk/240*.86:bk<330?.86-(bk-240)/90*.06:bk<400?.8+(bk-330)/70*.2:bk<500?1-(bk-400)/100*.12:Math.max(0,.88*(1-(bk-500)/320))):ak<0||ak>640?q:ak<190?ak/190:ak<490?1:1-(ak-490)/150,ps=ak>=160&&ak<340?'atk1':ak>=340&&ak<520?'atk2':0,jo=jIn(u,tm),x=b.x+qa*(b.lx||0)+rc*(b.rx||0)+jo[0],y=b.y+qa*(b.ly||0)-rc*3+jo[1],fl=tm-b.fl<260&&Math.floor((tm-b.fl)/65)%2==0,foe=B.foes.includes(u),sc=u.hero?1.5:B.boss&&foe?(B.opt&&B.opt.bz||2.6):1.25,z=u.hero?(u==S.hero&&B.rp?SP[B.rp.id].z:1):SP[u.id].z;
 
-  if(!jo[0]&&!jo[1]&&B.cur==u&&pending&&!B.tg)bRing(b.x,b.y,z,'#8be34f');else if(B.tg&&B.tg.includes(u))bRing(b.x,b.y,z,'#ffd21f');
-  if(u.hero){window.HATK=(ak-160)/360;if(B.won){CA='victory';CAT=tm-B.won}if(mtd){CA=null;rideBat(g,B.rp,x,y,1.3,tm,fl,b,bk)}else if(!fl)person(g,x,y,3,tm,u.pal||PAL,false,HS,false,-1,ps);CA=null}else{const run=jo[2]||bk>=0&&(bk<240||bk>500),hop=bk>=330&&bk<500?Math.sin((bk-330)/170*Math.PI)*16*z:0,sq=bk>=240&&bk<330?1-Math.sin((bk-240)/90*Math.PI/2)*.13:bk>=330&&bk<400?1.07:1,hd=!!(window.PACT&&window.PACT(u.id,'death')),ha=!!(window.PACT&&window.PACT(u.id,'attack')),dd=u.hp<=0?Math.min(1,(tm-b.dt)/900):0;g.save();g.translate(x,y-hop*(ha?.4:.5));if(dd&&hd)g.globalAlpha=dd<.6?1:Math.max(0,1-(dd-.6)/.4);else petMove(g,u,b,bk,tm,foe?1:-1,sc,dd,!!B.won&&!foe);CA=dd?'death':B.won&&!foe?'victory':bk>=240&&bk<500?(b.sk?'skill':'attack'):tm-b.fl<260?'hit':run?'run':null;CAT=dd?tm-b.dt:CA=='victory'?tm-B.won:CA=='hit'?tm-b.fl:bk-240;if(!dd&&!(B.won&&!foe)){if(ha&&bk>=0){CA=b.sk?'skill':'attack';CAT=[32,97,162,227][bk<140?0:bk<300?1:bk<560?2:3]}else if(hd&&tm-b.fl<360){CA='hit';CAT=0}}(u.gh38?gh38:mon)(g,u.id,0,0,sc,foe?1:-1,tm,fl&&!dd,false,!foe,0,run?(jo[2]?tm/260:bk/300):null);CA=null;g.restore();if(dd)continue}
+  g.globalAlpha=jo[5]==null?1:jo[5];if(!jo[0]&&!jo[1]&&B.cur==u&&pending&&!B.tg)bRing(b.x,b.y,z,'#8be34f');else if(B.tg&&B.tg.includes(u))bRing(b.x,b.y,z,'#ffd21f');
+  if(u.hero){window.HATK=(ak-160)/360;if(B.won){CA='victory';CAT=tm-B.won}if(jo[3]){CA=null;mtd?rider(g,B.rp,x,y,1.3,1,0,tm,false,PAL,'se',jo[4]):person(g,x,y,0,tm,u.pal||PAL,jo[4],HS,false,1,void 0,'se')}else if(mtd){CA=null;rideBat(g,B.rp,x,y,1.3,tm,fl,b,bk)}else if(!fl)person(g,x,y,3,tm,u.pal||PAL,false,HS,false,-1,ps);CA=null}else{const run=jo[2]||bk>=0&&(bk<240||bk>500),hop=bk>=330&&bk<500?Math.sin((bk-330)/170*Math.PI)*16*z:0,sq=bk>=240&&bk<330?1-Math.sin((bk-240)/90*Math.PI/2)*.13:bk>=330&&bk<400?1.07:1,hd=!!(window.PACT&&window.PACT(u.id,'death')),ha=!!(window.PACT&&window.PACT(u.id,'attack')),dd=u.hp<=0?Math.min(1,(tm-b.dt)/900):0;g.save();g.translate(x,y-hop*(ha?.4:.5));if(dd&&hd)g.globalAlpha=dd<.6?1:Math.max(0,1-(dd-.6)/.4);else petMove(g,u,b,bk,tm,foe?1:-1,sc,dd,!!B.won&&!foe);CA=dd?'death':B.won&&!foe?'victory':bk>=240&&bk<500?(b.sk?'skill':'attack'):tm-b.fl<260?'hit':run?'run':null;CAT=dd?tm-b.dt:CA=='victory'?tm-B.won:CA=='hit'?tm-b.fl:bk-240;if(!dd&&!(B.won&&!foe)){if(ha&&bk>=0){CA=b.sk?'skill':'attack';CAT=[32,97,162,227][bk<140?0:bk<300?1:bk<560?2:3]}else if(hd&&tm-b.fl<360){CA='hit';CAT=0}}(u.gh38?gh38:mon)(g,u.id,0,0,sc,foe||jo[3]?1:-1,tm,fl&&!dd,false,!foe&&!jo[3],0,run?(jo[4]!=null?jo[4]:jo[2]?tm/260:bk/300):null);CA=null;g.restore();if(dd)continue}
   const s=st(u),bw=44;if(B.boss&&foe&&!B.tg&&!(B.opt&&B.opt.giant))label(g,`${nm(u)} Lv${u.lv}`,b.x,b.y-(u.hero?(B.rp?44*1.3*z+44:84):sc*z*(foe&&B.boss?62:50)*(CUST[u.id]?.o.s||1))-6-5);
   // 체력은 발밑에 한 줄. 다른 그림에 가리지 않게 모두 그린 뒤에 그린다
   if(u.ci!=null&&!jo[0]&&u.hp>0)BARS.push(()=>label(g,u.name,b.x,b.y-74));
   if(!jo[0]&&!jo[1])BARS.push(()=>{bBar(u,b,foe,s);if(foe&&!B.boss&&u.hp>0)lvTag(u,b)});
   if(b.guard&&!uiDraw(g,'guard_ring',b.x-30,b.y-62,60,72)){g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=2;g.beginPath();g.ellipse(b.x,b.y-24,30,36,0,0,7);g.stroke()}}
- for(const f of BARS)f();BARS.length=0;
+ g.globalAlpha=1;for(const f of BARS)f();BARS.length=0;
  if(B.tg)for(const u of B.tg){const b=bx(u),zz=SP[u.id].z,ty=b.y-(B.boss?170:zz*62)-22-(reduce?0:Math.abs(Math.sin(tm/170))*6);if(!uiDraw(g,'arrow_target',b.x-14,ty-20,28,35.7)){g.fillStyle='#ffd21f';g.strokeStyle='#5a3a00';g.lineWidth=1.5;g.beginPath();g.moveTo(b.x,ty+14);g.lineTo(b.x-9,ty);g.lineTo(b.x-3,ty);g.lineTo(b.x-3,ty-9);g.lineTo(b.x+3,ty-9);g.lineTo(b.x+3,ty);g.lineTo(b.x+9,ty);g.closePath();g.fill();g.stroke()}if(B.tg.length<=5)label(g,nm(u),b.x,ty-14)}
  B.fx=B.fx.filter(f=>tm-f.t0<(f.el?620:230));for(const f of B.fx){if(f.el){burst(f,tm);if(tm-f.t0>230)continue}const b=bx(f.u),k=(tm-f.t0)/230,zz=f.u.hero?1:SP[f.u.id].z;if(window.FXHIT&&window.FXHIT(f,b,k,zz))continue;g.strokeStyle=`rgba(255,255,255,${1-k})`;g.lineCap='round';for(let i=-1;i<=1;i++){g.lineWidth=4-Math.abs(i)*1.5;g.beginPath();g.moveTo(b.x-16*zz+i*7+k*10,b.y-44*zz+k*14);g.lineTo(b.x+10*zz+i*7+k*10,b.y-8*zz+k*14);g.stroke()}}
  B.ft=B.ft.filter(f=>tm-f.t0<900);jFt(tm);if(0)for(const f of B.ft){if(f.t[0]=='-')f.c=f.c=='#fff'?'#ff4a3a':f.c;const b=bx(f.u),k=(tm-f.t0)/800;g.font='24px '+FONT;g.textAlign='center';g.lineWidth=4;g.strokeStyle='#2b1a10';g.strokeText(f.t,b.x,b.y-50-k*26+(f.dy||0));g.fillStyle=f.c;g.fillText(f.t,b.x,b.y-50-k*26+(f.dy||0))}if(B.gm&&tm-B.gm.t0<700&&UISK.fx_gang){const b=bx(B.gm.u),k=(tm-B.gm.t0)/700;g.globalAlpha=k<.7?1:Math.max(0,(1-k)/.3);uiDraw(g,'fx_gang',b.x-40,b.y-110-k*8,80,40);g.globalAlpha=1}g.restore()}
@@ -4437,15 +4437,18 @@ const LZMB=90,LZACT=/^(attack|skill|hit|death|victory)$/,lzMB=q=>q&&q.cv?q.cv.wi
 const lzShut=q=>{if(!q)return;q.gc=null;q.lm=null;const c=q.cv;if(c&&c.close&&!q.shared)setTimeout(()=>{try{c.close()}catch(e){}},3000)};
 function lzDrop(k){const q=CUST0[k];delete CUST0[k];delete EXT.items[k];const z=LZ[k];z.p=null;z.fp=null;z.raw=0;lzShut(q)}
 function lzTrim(){if(LZ===null)return;const L=[];let t=0;for(const k in LZ){if(k[1]=='_')continue;const q=CUST0[k];if(!q||!q.ext)continue;t+=lzMB(q);if(LZU.n-(q.u||0)>3)L.push([k,q])}if(t<=LZMB)return;L.sort((a,b)=>LZH.has(a[0])-LZH.has(b[0])||(a[1].u||0)-(b[1].u||0));for(const[k,q]of L){if(t<=LZMB*.8)break;t-=lzMB(q);lzDrop(k)}}
-function lzLite(q){if(!q.cv||!q.fr.some((f,i)=>f&&LZACT.test(q.act[i]||'')))return q;const fr=q.fr.map((f,i)=>f&&LZACT.test(q.act[i]||'')?null:f);if(!fr.some(f=>f)||fr.some(f=>f&&f.cv))return q;const o=lzPack({...q,fr});o.lite=1;if(q.cv.close)try{q.cv.close()}catch(e){}return o}
+function lzLite(q,keep){if(!q.cv||!q.fr.some((f,i)=>f&&LZACT.test(q.act[i]||'')))return q;const fr=q.fr.map((f,i)=>f&&LZACT.test(q.act[i]||'')?null:f);if(!fr.some(f=>f)||fr.some(f=>f&&f.cv))return q;const o=lzPack({...q,fr});o.lite=1;if(!keep&&q.cv.close)try{q.cv.close()}catch(e){}return o}
 // 온전한 그림으로 바꾼다. 칸 번호가 같으므로 걷기 묶음과 꼬리는 그대로 이어 쓴다
-function extFull(k){const z=LZ&&LZ[k],q=CUST0[k];if(!z||!q||!q.lite)return Promise.resolve();if(z.fp)return z.fp;return z.fp=(async()=>{try{const n=await lzGet(k,z);if(CUST0[k]===q&&n){n.def=1;n.ext=1;n.gc=q.gc;n.lm=q.lm;n.u=LZU.n;CUST0[k]=n;EXT.items[k]=n;q.gc=q.lm=null}}catch(e){}z.fp=null})()}
-{const p0=window.PACT;window.PACT=(id,act)=>{const q=CUST0[id];if(q&&q.lite)extFull(id);return p0(id,act)}}
+function extFull(k){const z=LZ&&LZ[k],q=CUST0[k];if(!z||!q||!q.lite)return Promise.resolve();if(z.fp)return z.fp;return z.fp=(async()=>{try{const n=await lzGet(k,z);if(CUST0[k]===q&&n){n.def=1;n.ext=1;n.gc=q.gc;n.lm=q.lm;n.u=n.fu=LZU.n;CUST0[k]=n;EXT.items[k]=n;q.gc=q.lm=null}}catch(e){}z.fp=null})()}
+{const p0=window.PACT;window.PACT=(id,act)=>{const q=CUST0[id];if(q&&LZACT.test(act)){q.fu=LZU.n;if(q.lite)extFull(id)}return p0(id,act)}}
 {const b0=battle;battle=function(foes,...a){for(const id of new Set([...foes.map(f=>f.id),...(S.pets[S.act]?[S.pets[S.act].id]:[])]))if(LZ&&LZ[id])extNeed(id).then(()=>B&&extFull(id));return b0(foes,...a)}}
+// 전투에서 받은 온전한 그림은 지도로 돌아오면 서 있는 칸만 남긴 것으로 되돌린다 (한 번에 하나씩, 데리고 나가는 펫은 그대로 둔다).
+// 두지 않으면 싸울수록 메모리가 차서 지도 그림을 비우고 다시 받는 일이 되풀이되어 느려진다
+function lzBack(){if(LZ===null||B||mode!='map'||!$('win').hidden)return;const own=S&&S.pets&&S.pets[S.act];for(const k in LZ){if(k[1]=='_'||own&&k==own.id)continue;const q=CUST0[k];if(!q||!q.ext||q.lite||q.nl||q.shared||LZ[k].fp||LZ[k].raw||LZU.n-(q.fu||0)<4)continue;const n=lzLite(q,1);if(n===q){q.nl=1;continue}n.u=q.u;n.gc=q.gc;n.lm=q.lm;q.gc=q.lm=null;CUST0[k]=n;EXT.items[k]=n;lzShut(q);return}}
 let LZZ='';function lzTick(){if(LZ===null||!S||!S.pets||B)return;const own=S.pets.map(p=>p.id),key=S.map+'|'+own.join();if(key==LZZ)return;LZZ=key;const want=[...new Set([...own,...lzZone(S.map)])].filter(k=>LZ[k]);
  LZH=new Set(want);lzTrim();
  (async()=>{for(const k of want){if(LZZ!=key)return;if(CUST0[k]||LZ[k].p)continue;await extNeed(k);await LZTX(60)}})()}
-setInterval(()=>{LZU.n++;try{lzTick();if(!B&&LZU.n%4==0)lzTrim()}catch(e){}},1200);
+setInterval(()=>{LZU.n++;try{lzTick();lzBack();if(!B&&LZU.n%4==0)lzTrim()}catch(e){}},1200);
 // 전투: 검은 화면 동안 상대 그림을 받아 둔다 (너무 오래 기다리지는 않는다)
 const lzFoes=(foes,ms)=>LZ===null||!foes.some(f=>lzWait(f.id))?null:Promise.race([Promise.all(foes.map(f=>extNeed(f.id))),LZTX(ms)]);
 {const e0=encIn;encIn=async function(foes,boss,opt){const w=lzFoes(foes,2600),d=await e0(foes,boss,opt);if(w)await w;return d}}
@@ -5942,6 +5945,14 @@ async function startSet(){const h=S.hero;h.n20=1;h.a=[0,0,0,0];h.pts=ST20.n;h.hp
 #win .pc .pb{position:relative;height:26px;margin:7px 0;border-radius:8px;background:rgba(0,0,0,.45);border:1px solid rgba(201,162,94,.5);overflow:hidden;cursor:pointer;touch-action:none}#win .pc .pb i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#ffd566,#d9982a)}#win .pc .pb span{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000}
 #win .p20.ea{grid-template-columns:auto auto 1fr auto}#win .p20.cl{margin-right:46px}#win .g20.ea>div{grid-template-columns:auto 34px auto minmax(0,1fr) auto}#win .g20.ea .dt{grid-template-columns:repeat(10,1fr);gap:4px}#win .g20.ea .dt i.on{background:var(--e);border-color:rgba(255,240,210,.8)}#win .g20.ea .lk{opacity:.38}
 @media(max-height:380px){#win .g20{gap:4px;margin-bottom:6px}#win .g20>div{padding:1px 10px}#win .p20{margin-bottom:5px}}`;document.head.append(e)}
+
+/* ---------- 도망 모션: 우리 편이 돌아서서 오른쪽 아래로 달아난다. 실패하면 몇 걸음 가다 돌아온다 ----------
+   jIn 과 같은 자리 값을 돌려준다: [옮긴 x, y, 달리는 중, 뒤돌았나, 걸음, 진하기] */
+const fleeAt=(u,tm)=>{const F=B&&B.flee;if(!F||B.foes.includes(u))return null;const i=Math.max(0,[S.hero,...B.pets].indexOf(u)),e=Math.max(0,tm-F.t0-i*70);
+ if(F.ok){const k=Math.min(1,e/800);return k?[430*k*k+20*k,235*k*k+11*k,1,1,e/360,1-Math.max(0,k-.6)/.4]:null}
+ const k=Math.min(1,e/950);if(k<=0||k>=1)return null;const go=k<.5,d=go?Math.sin(k/.5*Math.PI/2):1-(k-.5)/.5;return[120*d,62*d,1,go,e/360]};
+{const j0=jIn;jIn=function(u,tm){return fleeAt(u,tm)||j0(u,tm)}}
+async function fleeRun(ok){if(reduce)return;B.flee={t0:now(),ok};snd('miss');try{for(const u of[S.hero,...B.pets])if(u.hp>0)jDust(bx(u),8,1)}catch(e){}await sleep(ok?1050:1100);if(!ok)B.flee=null}
 
 /* ---------- 시작 ---------- */
 // 저장된 자리가 지나갈 수 없는 칸이면 (지도가 바뀐 뒤 예전 저장을 열었을 때) 가장 가까운 빈 칸으로 옮긴다
