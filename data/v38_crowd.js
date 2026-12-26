@@ -4,8 +4,8 @@
  const N='별밤여우 새벽감자 달리는곰 바람개비 라면한그릇 귤까먹는중 은하수길 꼬마하마 느긋한거북 번개토끼 모찌모찌 산너머산 풀잎이슬 감자두알 해솔 두부한모 돌도끼99 밤하늘별 쿵쿵이 호랑나비 연두콩 비오는날 마루밑고양이 구름빵집 졸린수달 초원의바람 불꽃망치 하늘다람쥐 묵묵히간다 곰돌이아빠 단팥둘 파도소리 노을지기 소나기 메아리 도토리묵 겨울잠 새우튀김 반달곰 솔방울'.split(' ');
  const near=[2,-1,0,3,-3,1,-2,4,-4,0,2,-5,1,-1,5,3];
  W.crowd={list:N.map((n,i)=>({n,k:['hero2','hero3','hero4','hero5','hero'][i*7%5],...(i<near.length?{near:near[i]}:{lv:[3,6,9,13,17,22,27,32,38,44,50,56,62,68,75,82,88,94,99,104,109,113,116,118][i-near.length]})})),
-  max:{town:5,field:3,cave:2},party:2,stay:[28,46], // 화면 가까이에 두는 사람 수, 파티에 부를 수 있는 사람 수, 파티에 머무는 전투 수
-  boss:.42,add:1,                                   // 한 사람마다: 보스 체력이 더 늘어나는 비율, 짐승이 더 나오는 수
+  max:{town:5,field:3,cave:2},party:4,stay:[28,46], // 화면 가까이에 두는 사람 수, 파티에 부를 수 있는 사람 수(나까지 다섯), 파티에 머무는 전투 수
+  boss:.42,boss2:.85,add:1,                                   // 한 사람마다: 보스 체력이 더 늘어나는 비율(셋째, 넷째 사람은 boss2), 짐승이 더 나오는 수
   pets:[[1,['leaf','vine','fang','sand','swamp']],[12,['fang','brook','dino_blue','dino_brown','leafcrest','lion_green','tidehorn']],[28,['lion_red','lion_tawny','dino_red','flamecrest','emberhorn','jadehorn','icegator','frostmane']],[48,['snowtiger','silverhorn','frosthorn','aurorabird','shadefang','starhorn','amberneck']],[70,['moonmane','magmahorn','boltfang','primelion','skyfang','goldhorn','cloudcrest']]],
   ride:['lion_green','lion_red','lion_tawny','dino_blue','dino_brown','dino_red','fang','brook','dusk','sand','jadehorn','tidehorn','emberhorn','silverhorn','snowtiger','boltfang','moonmane','primelion'],
   // 혼잣말. {지역} {펫} {나} 가 바뀐다
