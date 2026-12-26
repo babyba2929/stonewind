@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-26 10:07 KST'</script>
+<script>window.__BUILD='2026-12-26 10:50 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -5814,7 +5814,7 @@ function rainDraw(tm){const v=rain38(),dt=Math.min(120,tm-RNT);RNT=tm;RN38+=(v-R
    - 찾기 limbFind: 몸 가운데에서 가장 먼 끝을 잡고, 거기서 안쪽으로 가며 굵기가 갑자기 커지는 자리를 뿌리로 본다. 크기를 반으로 줄여 찾는다
    - LMB[종]: 't' 꼬리, 'd' 땅까지 늘어진 꼬리, 'n' 땅 가까운 것은 다리라 뺀다, 'e' 귀나 머리 깃, 'E' 큰 귀. 없으면 꼬리만. '' 이면 숨만 쉰다
    - 준비는 쉬는 틈에 한 칸씩 한다. 준비 전에는 원래 그림 그대로다. 숨쉬기는 부드럽게 그리는 그림(meta.sm)에만 한다. 또렷한 도트에서는 가로줄이 떨려 보인다. 움직임 줄이기와 화면 품질 「빠르게」에서는 하지 않는다 */
-const LMB={lord:'',rock:'',coal:'',snowtiger:'tn',glowtail:'tn',primelion:'tn',lion_green:'td',lion_red:'td',lion_tawny:'td',lion_gold:'td',flamecrest:'te',suncrest:'te',leafcrest:'te',dino_red:'te',dino_brown:'te',dino_yellow:'te',moonear:'E',bloomhare:'E',frostleaf:'tE',snowcrest:'te',cloudcrest:'te',dawnwing:'te',aurorabird:'te',jujak:'te',emberhorn:'',jadehorn:'',silverhorn:'',tidehorn:'',magmahorn:'',starhorn:'',goldhorn:'',frosthorn:'',gloombeak:'',hyeonmu:'',steamback:'',mammoth:'',taesan:'',taesan2:'',taesan3:''};
+const LMB={fang:'tn',sand:'tn',brook:'tn',dusk:'tn',skyfang:'tn',leaf:'tE',rock:'',coal:'',snowtiger:'tn',glowtail:'tn',primelion:'tn',lion_green:'td',lion_red:'td',lion_tawny:'td',lion_gold:'td',flamecrest:'te',suncrest:'te',leafcrest:'te',dino_red:'te',dino_brown:'te',dino_yellow:'te',moonear:'E',bloomhare:'E',frostleaf:'tE',snowcrest:'te',cloudcrest:'te',dawnwing:'te',aurorabird:'te',jujak:'te',emberhorn:'',jadehorn:'',silverhorn:'',tidehorn:'',magmahorn:'',starhorn:'',goldhorn:'',frosthorn:'',gloombeak:'',hyeonmu:'',steamback:'',mammoth:'',taesan:'',taesan2:'',taesan3:''};
 const LMQ=[],LMC=new Set();let LMR=0,LMX=0; // LMX: 1 탑승(꼬리만), 2 하지 않음
 function limbFind(al,W0,H0,dir,fg='t'){const has=c=>fg.includes(c);const w=W0>>1,h=H0>>1,n=w*h,m=new Uint8Array(n);let x0=w,x1=0,y0=h,y1=0,cnt=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(al[(y*2*W0+x*2)*4+3]>110){m[y*w+x]=1;cnt++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
  if(cnt<200)return[];const HH=y1-y0+1,U=Math.sqrt(cnt),hs=/w/.test(dir)?-1:/e/.test(dir)?1:0,dt=new Float32Array(n);

@@ -149,6 +149,6 @@ window.V38.elems={
   tosil:[0,6,4,0],snowbull:[2,0,0,8],frostleaf:[2,8,0,0],snowcrest:[0,0,3,7],snowbird:[3,7,0,0],frostmane:[0,7,3,0],frostneck:[3,7,0,0],icegator:[2,8,0,0],
   frosthorn:[1,9,0,0],snowtiger:[0,0,1,9],steamback:[0,5,5,0],aurorabird:[0,6,4,0],glowtail:[6,4,0,0],moonear:[0,5,5,0],gloombeak:[0,7,3,0],shadefang:[0,4,6,0],
   starhorn:[2,8,0,0],moonmane:[0,0,3,7],fossilcrest:[7,0,0,3],amberneck:[0,0,6,4],magmahorn:[0,0,10,0],boltfang:[0,0,2,8],primelion:[5,0,0,5],cloudsheep:[0,0,3,7],
-  bloomhare:[0,0,7,3],cloudcrest:[0,0,1,9],pearlneck:[3,7,0,0],skyfang:[2,8,0,0],goldhorn:[4,0,0,6],dawnwing:[0,0,8,2],sunmane:[0,0,4,6],icelord:[1,9,0,0],
+  bloomhare:[0,0,7,3],cloudcrest:[0,0,1,9],pearlneck:[7,3,0,0],skyfang:[2,8,0,0],goldhorn:[4,0,0,6],dawnwing:[0,0,8,2],sunmane:[0,0,4,6],icelord:[1,9,0,0],
   taesan:[9,0,0,1],taesan2:[7,0,0,3],taesan3:[0,0,8,2],byeorak:[2,0,0,8],byeorak2:[2,8,0,0],byeorak3:[0,0,2,8],geumeum:[0,4,6,0],geumeum2:[0,6,4,0],
   geumeum3:[0,0,9,1]};
