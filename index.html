@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-27 00:06 KST'</script>
+<script>window.__BUILD='2026-12-27 00:17 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -2622,7 +2622,7 @@ if(W34.ok){const V=hubAt('start'),near=(k,dx,dy)=>{const h=hubAt(k);return spot(
  const wrap=(name,f)=>{const n=LNPC.find(q=>q.n==name);if(n){const f0=n.f;n.f=()=>f(f0)}};
  wrap('촌장',elder34);wrap('상인',()=>shop34('village'));wrap('해안 상인',async()=>{await shop34('port')});
  wrap('노점 주인',async f0=>{await f0();if(mode!='talk')return;log('노점 주인: 잡화도 보고 갈래?');const i=await choose(['상점','다음에']);if(i==0)await shop34('stall')});
- wrap('조련사',async f0=>{await f0();if(mode!='talk')return;for(;;){log('조련사: 펫을 맡아 주거나 키우는 걸 도와줄 수 있어.');const i=await choose(['펫 보관소','펫 육성 (먹이, 진화)','펫 탑승서','다음에']);if(i==0)await boxWin();else if(i==1){await raiseWin(S.act);mode='talk';ui()}else if(i==2){await licWin('조련사');mode='talk';ui()}else break}});
+ wrap('조련사',async f0=>{await f0();if(mode!='talk')return;for(;;){log('조련사: 펫을 맡아 주거나 키우는 걸 도와줄 수 있어.');const i=await choose(['펫 보관소','펫 육성 (먹이, 진화)','펫 탑승서','펫 팔기','다음에']);if(i==3){await sellWin();mode='talk';ui();continue}if(i==0)await boxWin();else if(i==1){await raiseWin(S.act);mode='talk';ui()}else if(i==2){await licWin('조련사');mode='talk';ui()}else break}});
  wrap('사냥꾼',async f0=>{await f0();if(mode!='talk')return;await hunt34()});
  wrap('어부',async f0=>{if(!await sqTalk('port'))await f0()});
  // 해안 마을, 야영지, 고원, 그 밖의 지역 사람들
@@ -5323,7 +5323,7 @@ const GRD38={S:['최고 성장률! 아주 드물다.','#c2452d'],A:['좋은 성�
 #win .p38 .ac{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}#win .p38 .ac button{min-height:48px;font-size:17px;padding:2px 8px}#win .p38 .say{margin:0;color:#ffe066;font-size:14px;line-height:1.35}
 @media(max-height:380px){#win .ps38.hd{margin:-3px 0 -4px;font-size:11px}#win .p38 .rc>.sc:has(.ps38){gap:3px}#win .p38 .ps38:not(.hd){min-height:30px;padding:0 10px}#win .p38 .ps38 .gr{width:21px;height:21px;font-size:13px}#win .ps38>i{font-size:17px}#win .ps38>b{font-size:15px}#win .ps38.tot>i{font-size:19px}#win .p38 .lc{gap:4px}#win .ea4 div{padding:2px 0 3px}#win .ea4 span{font-size:12px}#win .ea4 b{font-size:19px}#win .p38 .lc .fig canvas.pt{padding:18px 20% 0}#win .p38 .big .gr{width:36px;height:36px;font-size:21px}#win .p38{grid-template-columns:minmax(132px,158px) minmax(136px,168px) minmax(0,1fr);gap:8px}#win .pr38{min-height:50px;grid-template-columns:38px minmax(0,1fr) 24px}#win .pr38 canvas{width:38px!important;height:38px!important}#win .ps38{min-height:39px}#win .ps38>strong{font-size:21px}#win .p38 .ac button{min-height:42px}#win .sl38{min-height:62px;padding:5px 8px}#win .sl38 .uic{width:34px;height:34px}#win .sl38{grid-template-columns:36px minmax(0,1fr)}#win .pr38 b{font-size:13px;letter-spacing:-.4px}#win .pr38 small{font-size:12px;gap:4px}#win .pr38 u{font-size:10.5px;padding:0 4px}#win .pr38 .hpb{height:5px;margin-top:2px}#win .p38 .pr38 .gr{width:22px;height:22px;font-size:14px}#win .pr38{gap:0 5px;padding:3px 5px 3px 3px;grid-template-columns:36px minmax(0,1fr) 22px}#win .p38 .rc{gap:5px}#win .p38 .ph{font-size:11.5px;margin:-3px 4px -6px 0}#win .p38 .rc>.sc{gap:5px}#win .ps38{min-height:37px;padding:1px 10px}#win .p38 .nmr{font-size:15.5px;gap:5px}#win .p38 .nmr b{font-size:14.5px}#win.full .xbtn{width:33px;height:33px;top:3px}}`;document.head.append(e)}
 // 실제로 자란 만큼: 능력치마다 (지금 - 초기치) ÷ 오른 레벨. 순서는 [체력, 공격력, 방어력, 순발력]. 총 성장률은 공격력+방어력+순발력. 레벨 1은 아직 없다(null)
-const grow38=p=>{petFix(p);const k=p.mn&&POW38[p.id]||1,l=p.lv-1,g=p.v.map((x,i)=>l>0?Math.max(0,(x-p.v0[i])*k/l):null);return{v0:p.v0.map(x=>Math.round(x*k)),g,all:l>0?g[1]+g[2]+g[3]:null}};
+const grow38=p=>{petFix(p);if(!petOk(p.v0))p.v0=STK.map(k=>SP[p.id][k]);const o=own38(p),g=p.lv>1?o.gr:[null,null,null,null];return{v0:o.b.map(x=>Math.round(x)),g,all:p.lv>1?g[1]+g[2]+g[3]:null}};
 const GL38=v=>v>=1.1?'S':v>=1.04?'A':v>=.96?'B':v>=.88?'C':'D',gr38=(g,c)=>mkEl('em',g,'gr g38'+g+(c?' '+c:''));
 // 속성: 지 수 화 풍의 크기 (모두 더하면 10). 없는 것은 흐리게
 const EA4C=['#8a6a34','#2f78b8','#b8432a','#3f8f5a'],ea4=ea=>{const d=mkEl('div',null,'ea4');ELK.forEach((k,i)=>{const v=ea&&ea[i]||0,c=mkEl('div',null,v?'':'z'),t=mkEl('span','지수화풍'[i]);c.style.setProperty('--c',EA4C[i]);c.append(t,mkEl('b',''+v));d.append(c)});d.setAttribute('role','img');d.setAttribute('aria-label','속성 '+ELK.map((k,i)=>'지수화풍'[i]+' '+(ea&&ea[i]||0)).join(', '));return d};
@@ -5722,7 +5722,7 @@ if(CRD&&DU38){
  const duS=()=>{let q=S.fl.dl;if(!q){q=S.fl.dl={r:Math.min(N,1+CRD.list.filter((_,i)=>CRW.lvOf(i)>=S.hero.lv-5).length),n:0,d:today(),w:wk()}}if(q.d!==today()){q.d=today();q.n=0}if(q.w!==wk()){if(q.m)q.p=q.r;q.w=wk();q.r=Math.min(N,q.r+DU38.drop);delete q.m}return q},tier=r=>DU38.rw.find(([n])=>r<=n);
  window.duelS=()=>S.fl.dl?duS():null;
  // 결투 한 판
- async function duel(i,rk){const D=CRW.unit(i),q=st({...D.u}),A=DU38.t,h={id:'h38',ci:i,lv:D.lv,g:[1,1,1,1],xp:0,name:D.u.name,v:[q.mhp*A.hp,q.atk*A.atk,q.def,q.spd],v0:[1,1,1,1]},p=mk(D.pet.id,D.pet.lv);p.t={hp:A.php,atk:A.patk};p.hp=st(p).mhp;h.hp=st(h).mhp;p.w=0;await Promise.race([Promise.all([extNeed('h_'+CRW.palOf(i).k),extNeed(p.id)]),new Promise(r=>setTimeout(r,2500))]);healAll();const d=duS();d.n++;save();
+ async function duel(i,rk){const D=CRW.unit(i),q=st({...D.u}),A=DU38.t,h={id:'h38',ci:i,lv:D.lv,g:[1,1,1,1],xp:0,name:D.u.name,v:[q.mhp*A.hp,q.atk*A.atk,q.def,q.spd],v0:[1,1,1,1]},p=mk(D.pet.id,D.pet.lv);p.mn=1;p.t={hp:A.php,atk:A.patk};p.hp=st(p).mhp;h.hp=st(h).mhp;p.w=0;await Promise.race([Promise.all([extNeed('h_'+CRW.palOf(i).k),extNeed(p.id)]),new Promise(r=>setTimeout(r,2500))]);healAll();const d=duS();d.n++;save();
   const r=await battle([p,h],false,{id:'duel',soft:1,nc:1,ex:[],area:TWZ[Math.min(TWZ.length-1,Math.floor(D.lv/4.5))]||'grass',rows:'mixed',nocap:'결투에서는 포획할 수 없다.',intro:`${D.u.name}${j(D.u.name,'과','와')}의 결투!`,title:D.u.name});healAll();delete S.sn.h38;delete S.kc.h38;
   if(r=='win'){const up=rk<d.r;if(up)d.r=rk;d.m=Math.min(d.m||99,d.r);const sh=60+D.lv*DU38.sh;S.sh+=sh;save();CRW.later(1500,()=>CRW.say(i,pick(['와 졌다… 강하시네요!','다음엔 안 질 거예요 ㅋㅋ','좋은 승부였어요!'])));return{ok:1,t:up?`이겼다! ${d.r}위가 되었다.`:'이겼다!',sh}}
   d.m=d.m||d.r;save();if(r=='lose')CRW.later(1500,()=>CRW.say(i,pick(['수고하셨어요~','아슬아슬했네요 ㅎㅎ','다음에 또 해요!'])));return{t:'졌다. 잃은 것은 없다.'}}
@@ -6125,10 +6125,19 @@ async function pkgMeet(){await talk(['커다란 퐁당이가 샘을 막고 앉�
  await talk(['대왕 퐁당이가 물속으로 돌아갔다. 샘이 다시 솟는다!']);e1Up(4,ST38.king)}
 
 /* ---------- 펫 서열과 구하기 ---------- 값은 V38.tier 와 V38.wild (자료 파일에 규칙이 적혀 있다)
-   사신수 > 골라노 > 모가라노 > 오가라노·올라노 > 랩터 > 나머지. 데리고 있는 펫(u.mn)의 능력치에만 pow 를 곱하므로 야생과 보스의 세기는 그대로다 */
-const TR38=V38.tier||{},SEAL38=new Set(TR38.seal&&TR38.seal.pets||[]),NOEGG=new Set(TR38.noegg||[]),POW38=TR38.pow||{};
+   사신수 > 골라노 > 모가라노 > 오가라노·올라노 > 랩터 > 나머지. 데리고 있는 펫(u.mn)만 V38.grow 로 자라므로 야생과 보스의 세기는 그대로다 */
+const TR38=V38.tier||{},SEAL38=new Set(TR38.seal&&TR38.seal.pets||[]),NOEGG=new Set(TR38.noegg||[]);
 const rebN=()=>S&&S.fl&&S.fl.rb?S.fl.rb.n|0:0,sealOK=id=>!SEAL38.has(id)||rebN()>=(TR38.seal.rb||1);
-{const s0=st;st=function(u){const r=s0(u);if(u.mn&&!u.hero){const k=POW38[u.id];if(k){r.mhp=Math.round(r.mhp*k);r.atk=Math.round(r.atk*k);r.def=Math.round(r.def*k);r.spd=Math.round(r.spd*k)}}return r}}
+/* 데리고 있는 펫(u.mn)의 능력치: 쌓인 값(v)을 그대로 쓰지 않고 총 성장률(V38.grow)에 맞춰 다시 잰다. 야생, 보스는 그대로다
+   종마다 능력치가 자라는 비율과 개체마다 다른 성장률(g)은 그대로 비율에 쓰고, 레벨이 오를 때 실제로 오른 값(v)도 조금 섞는다. 야생에서 자란 레벨은 WILDK 배만 쳐 준다
+   체력은 총 성장률의 1.4~1.8배로 자란다(종마다의 차이는 조금만 남긴다). 그래야 서열이 체력 때문에 뒤집히지 않는다 */
+const GW38=V38.grow,GWC=new WeakMap,gwT=id=>GW38.pets[id]||GW38.base[Math.min(5,rar(id))]||4.9;
+function own38(u){const c=GWC.get(u);if(c&&c.v===u.v&&c.v0===u.v0&&c.lv===u.lv&&c.id===u.id&&c.g===u.g&&c.aw===u.aw)return c;const s=SP[u.id],G=s.gr||GR1,l=u.lv-1,k0=GW38.v0p[u.id]||GW38.v0[Math.min(5,rar(u.id))]||1,v0=u.v0.map(x=>x*k0),wf=l>0&&u.wl>1?1-(1-WILDK)*Math.min(l,u.wl-1)/l:1,aw=u.aw?1.12:1,
+ E=STK.map((k,i)=>s[k]*GRB[i]*G[i]),x=E.map((e,i)=>{const g=u.g[i];return l>0?g*.85+.15*Math.max(.4,Math.min(1.7,(u.v[i]-u.v0[i])/l/e/wf/aw)):g}),A=E.map((e,i)=>e*x[i]),R=A[1]+A[2]+A[3],T=(gwT(u.id)+(GW38.flat[u.id]||GW38.step)*((x[0]+x[1]+x[2]+x[3])/4-1)),q=T/R,m=wf*aw,g=[T*1.55*Math.pow(A[0]/R/1.55,.3)*m,A[1]*q*m,A[2]*q*m,A[3]*q*m],
+ o={v:u.v,v0:u.v0,lv:u.lv,id:u.id,g:u.g,aw:u.aw,b:v0,gr:g,out:v0.map((b,i)=>b+g[i]*l)};GWC.set(u,o);return o}
+{const s0=st;st=function(u){if(!u.mn||u.hero||!petOk(u.v)||!petOk(u.v0)||!petOk(u.g))return s0(u);const v=u.v,o=own38(u);u.v=o.out;try{return s0(u)}finally{u.v=v}}}
+// 규칙이 바뀐 뒤 처음 켤 때 한 번 모두 기운을 채운다
+{const b0=boot;boot=function(){const r=b0();if(!S.fl.g49){S.fl.g49=1;for(const p of[...S.pets,...(S.box||[])]){p.mn=1;petFix(p);p.hp=st(p).mhp}hud()}return r}}
 function mineMark(){if(!S)return;for(const p of S.pets)if(!p.mn){const f=p.hp>0&&p.hp>=st(p).mhp;p.mn=1;if(f)p.hp=st(p).mhp}for(const p of S.box||[])if(!p.mn){p.mn=1;p.hp=st(p).mhp}}
 {const h0=hud;hud=function(){mineMark();return h0.apply(this,arguments)}}
 for(const id in TR38.cap||{})if(SP[id])SP[id].cap=TR38.cap[id];
@@ -6192,6 +6201,20 @@ function lottoWin(){dlgOff();return new Promise(res=>{let tk=null,note='',pi=0;c
   LT38.rank.forEach((R,k)=>{const d=mkEl('div',null,k?'':'t1'),t=mkEl('div');if(!k){const q=mkEl('div',null,'pt');for(const id of P.slice(0,5))q.append(petMini(id,true,34));t.append(q,mkEl('small','혼·랩터 가운데 한 마리 (1레벨)'))}else t.append(rwCells(R.r,30));d.append(mkEl('b',`${k+1}등`),t,mkEl('small',(R.p*100).toFixed(1)+'%'));Z.append(d)});
   C.append(T,Z);w.append(C)};draw()})}
 if(LT38&&VL38&&VB38.lotto){PALS.lotto={k:'stall',skin:'#e0a878',fur:'#c9962e',spot:'#fff',hair:'#5a2e1a'};addNpc34('lotto','복권 장수 또또','lotto',vlSpot(['lotto',1,1]),async()=>{await talk(['또또: 돌 셋만 문질러 봐! 같은 그림 셋이면 당첨이야.']);await lottoWin()})}
+
+/* ---------- 조련사에게 펫 팔기 ---------- 값은 V38.sell. 데리고 있는 펫과 보관소의 펫을 판다. 되돌릴 수 없으므로 한 번 더 묻는다
+   전투에 나선 펫, 타고 있는 펫, 하나뿐인 펫은 팔 수 없다 */
+const SL38=window.V38&&V38.sell||null;
+const slCost=p=>Math.max(5,Math.round((SL38.base[rar(p.id)]||SL38.base[1])*(SL38.grade[grade(p)]||1)*(p.shy?SL38.shy:1)*(1+(p.lv-1)*SL38.lv)/5)*5);
+const slNo=p=>S.pets.length+S.box.length<2?'하나뿐인 펫은 팔 수 없다':S.pets.includes(p)&&S.pets.length<2?'데리고 있는 펫이 하나는 있어야 한다':batPet()==p?'전투에 나선 펫이다':S.ride&&S.pets[S.act]==p?'타고 있는 펫이다':'';
+if(SL38){const s=mkEl('style');s.textContent=`#win .sl9{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;height:100%;min-height:0}#win .sl9 .gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:7px;align-content:start;overflow-y:auto;min-height:0;padding:2px}#win .sl9 .gd button{all:unset;box-sizing:border-box;position:relative;display:grid;justify-items:center;gap:1px;padding:6px 3px;border-radius:10px;background:rgba(0,0,0,.28);border:2px solid rgba(201,162,94,.38);cursor:pointer;-webkit-tap-highlight-color:transparent}#win .sl9 .gd button.on{border-color:#ffd34d;background:rgba(255,211,77,.15)}#win .sl9 .gd button.no{opacity:.5}#win .sl9 .gd button:focus-visible{outline:3px solid #ffd34d}#win .sl9 .gd b{font:400 13.5px/1.2 'Jua',sans-serif;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#win .sl9 .gd small{font:400 12px 'Jua',sans-serif;color:#ffe3ae}#win .sl9 .gd .gr{position:absolute;right:4px;top:4px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font:400 13px/1 'Jua',sans-serif;color:#fff;font-style:normal}
+#win .sl9 .dt9{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:7px;justify-items:center;padding:10px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid rgba(201,162,94,.4);min-height:0}#win .sl9 .dt9 h3{margin:0;font:400 18px 'Jua',sans-serif;color:#fff}#win .sl9 .dt9 p{margin:0;text-align:center;font:400 14.5px/1.4 'Jua',sans-serif;color:#ffe3ae}#win .sl9 .dt9 p.w{color:#ff9d84}#win .sl9 .dt9 .pr{font-size:21px;color:#ffe066}#win .sl9 .dt9 .ac{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;width:100%}#win .sl9 .dt9 .ac button{min-height:46px;font-size:16px}`;document.head.append(s)}
+function sellWin(){dlgOff();return new Promise(res=>{let sel=null,ask=0,note='';const shut=()=>{winShut();save();hud();res()},draw=()=>{const L=[...S.pets,...S.box],w=winOpen('펫 팔기',2,shut),C=mkEl('div',null,'sl9'),G=mkEl('div',null,'gd'),D=mkEl('div',null,'dt9');if(!L.includes(sel))sel=null;G.dataset.sk='sell9';
+  for(const p of L){const b=mkEl('button',null,(p==sel?'on':'')+(slNo(p)?' no':''));b.type='button';b.append(petMini(p.id,true,50),mkEl('b',nm(p)),mkEl('small',`Lv ${p.lv}${S.box.includes(p)?' · 보관소':''}`),gr38(grade(p)));b.onclick=()=>{sel=p;ask=0;note='';snd('tap');draw()};G.append(b)}
+  if(!sel)D.append(mkEl('p',note||'팔 펫을 고르자'),mkEl('p',`가진 스톤 ${S.sh.toLocaleString('en-US')}`));
+  else{const no=slNo(sel),g=grow38(sel).all,c=slCost(sel),top=rar(sel.id)>=4||sel.shy||grade(sel)=='S';D.append(petMini(sel.id,true,78),mkEl('h3',`${nm(sel)} Lv ${sel.lv}`));const x=mkEl('div'),pr=mkEl('p',`${c.toLocaleString('en-US')}스톤`,'pr');x.append(mkEl('p',`${RARN[rar(sel.id)]||''} · 등급 ${grade(sel)}${g==null?'':` · 총 성장률 ${g.toFixed(2)}`}`),pr);if(no)x.append(mkEl('p',no,'w'));else if(ask)x.append(mkEl('p',top?'귀한 펫이다! 팔면 되찾을 수 없다.':'팔면 되찾을 수 없다.','w'));D.append(x);const a=mkEl('div',null,'ac');
+   if(ask)a.append(btn('취소',()=>{ask=0;snd('tap');draw()}),btn('정말 팔기',()=>{const i=S.pets.indexOf(sel),k=S.box.indexOf(sel);if(slNo(sel))return;const act=S.pets[S.act];if(i>=0)S.pets.splice(i,1);else if(k>=0)S.box.splice(k,1);else return;S.act=Math.max(0,S.pets.indexOf(act));S.sh+=c;note=`${nm(sel)}${j(nm(sel),'을','를')} ${c.toLocaleString('en-US')}스톤에 팔았다.`;sel=null;ask=0;snd('buy');save();hud();draw()}));else a.append(btn('팔기',()=>{ask=1;snd('tap');draw()},!!no));D.append(a)}
+  C.append(G,D);w.append(C)};draw()})}
 
 /* ---------- 가볍게 ---------- 오래 켜 두면 폰이 느려지던 것을 줄인다. 그림의 모습은 그대로다
    1) 화면은 1초에 60번까지만 그린다 (120Hz 폰은 두 배로 그려서 뜨거워지고, 뜨거워지면 폰이 스스로 느려진다)
