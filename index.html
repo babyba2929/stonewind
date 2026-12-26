@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-27 00:03 KST'</script>
+<script>window.__BUILD='2026-12-27 00:06 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -6053,7 +6053,7 @@ async function petOut(p){if(!p||p.hp<=0||B.pets.includes(p))return;B.pets.push(p
 {const j0=jIn;jIn=function(u,tm){const O=B&&B.out;if(!O||O.u!=u||reduce)return j0(u,tm);const k=Math.min(1,Math.max(0,(tm-O.t0)*(S.bs>1?S.bs:1)/430)),h=bx(S.hero),b=bx(u),v=1-k*k*(3-2*k);return k>=1?j0(u,tm):[(h.x-b.x)*v,(h.y-b.y)*v-Math.sin(k*Math.PI)*22,1,2,k*2,Math.min(1,k*3)]}}
 
 /* ---------- 첫걸음 ----------
-   새 게임은 돌도끼도 펫도 없이 촌장 앞에서 시작한다. 성년식에서 첫 펫(피치피그, 1레벨, 성장률 A)과 돌도끼를 받는다. 값은 ST38
+   새 게임은 돌도끼도 펫도 없이 촌장 앞에서 시작한다. 성년식에서 첫 펫(피치피그, 1레벨, 성장률은 무작위)과 돌도끼를 받는다. 값은 ST38
    1장 첫머리(S.q==1)의 단계 S.fl.e1: 0 첫 사냥(세 번 이기기, S.fl.ew) → 1 열매 도둑 쫓기(S.fl.thf 0~3) → 2 재료를 모아 대장장이에게(부싯돌 도끼) → 3 대왕 퐁당이 → 4 촌장에게
    e1 이 없는 하던 저장은 도둑을 쫓는 단계부터, 이미 도둑과 벗이 되었거나 펫을 포획했으면 촌장에게 가는 단계로 본다
    경험치는 전투와 퀘스트를 끝냈을 때만 받는다. 말을 걸거나 퀘스트를 받는 것만으로는 오르지 않는다 */
@@ -6061,7 +6061,8 @@ const ST38={pet:'apricot_pig',rw:{gear:[['wep','axe']],item:[['herb',3]]},wins:3
 const E1=()=>{const F=S.fl||{};return F.e1!=null?F.e1|0:F.thf>=4||!F.st0&&S.pets.length?4:1},q1ok=()=>E1()>=4;
 // 받은 장비가 지금 것보다 좋으면 바로 장착한다
 const wearUp=r=>{for(const[t,k]of r.gear||[])if(GT[t][k]&&S.hero[t]!=k&&(GT[t][k].v||0)>((GT[t][S.hero[t]]||{}).v||0))S.hero[t]=k;S.hero.hp=st(S.hero).mhp};
-const petA=id=>{let m=mk(id,1);for(let i=0;i<400&&grade(m)!='A';i++)m=mk(id,1);m.bd=10;return m};
+// 첫 펫의 성장률은 정해 두지 않는다. 다른 1레벨 펫과 똑같이 무작위
+const petA=id=>{const m=mk(id,1);m.bd=10;return m};
 // 성년식 선물: 첫 펫 한 마리와 돌도끼. 받은 것을 그림으로 보여 준다
 function starterWin(){dlgOff();return new Promise(res=>{const id=ST38.pet,m=petA(id),box=S.pets.length>=5;if(!S.fl.st0&&S.pets.length)S.fl.thf=4;S.fl.st0=id;S.dex[id]=1;(box?S.box:S.pets).push(m);if(S.pets.length==1)S.act=0;for(const p of S.pets)p.fgt=0;if(!box)m.fgt=1;
  rwd(ST38.rw);wearUp(ST38.rw);save();hud();snd('level');const w=winOpen('성년식 선물',1,()=>{}),x=w.querySelector('.xbtn'),h=mkEl('div');if(x)x.remove();h.style.minHeight='236px';w.append(h);gotBig({pet:[[id,1]],...ST38.rw},()=>{winShut();$('got38')&&$('got38').remove();res()})})}
@@ -6142,7 +6143,7 @@ function tCom(t){if(!t||!t.length)return t;const n=t.reduce((a,e)=>a+e[1],0),o=t
 
 /* ---------- 돌바람 마을: 건물 그림과 간판, 사람 자리, 눌러서 들어가기 ---------- 배치는 v38_vilmap.js, 값은 V38.village
    건물 칸 종류(41~50)마다 전용 그림 o_b_<이름>(ext/buildings/b_<이름>)이 있으면 그것을, 없으면 돌집 그림을 쓴다 */
-if(VL38){let i=0;for(const k in VB38){const b=VB38[k],n='o_'+b.art,f=k=='chief'?'o_house':i++%2?'o_house':'o_house_hide';b.k=k;b.fb=f;AT[n]=AT[n]||AT[f]||AT.o_house;OBJN[n]=b.n;REFH[n]=b.h||140;OBJK[b.t]=n;OBJS[b.t]=1}
+if(VL38){let i=0;for(const k in VB38){const b=VB38[k],n='o_'+b.art,f=b.fb||(k=='chief'?'o_house':i++%2?'o_house':'o_house_hide');b.k=k;b.fb=f;AT[n]=AT[n]||AT[f]||AT.o_house;OBJN[n]=b.n;REFH[n]=b.h||140;OBJK[b.t]=n;OBJS[b.t]=1}
  // 큰 석상: 전용 그림(o_symbol)이 없으면 거인의 돌기둥. 뒤에 서 있으면 비쳐 보인다
  AT.o_symbol=AT.o_symbol||AT.o_pillar_giant||AT.o_statue;OBJN.o_symbol=VL38.sym.n;REFH.o_symbol=VL38.sym.h;OBJK[51]='o_symbol';OBJS[51]=1;
  {const o1=objL;objL=function(c,M,t,x,y,cx,cy,sc){if(t!=51)return o1(c,M,t,x,y,cx,cy,sc);const own=CUST.o_symbol,u=S.x-S.y-(x-y),v=S.x+S.y-(x+y),h=VL38.sym.h/16,back=!window.VLBAKE&&v<0&&v>-h&&Math.abs(u)<4;c.save();c.fillStyle='rgba(30,22,12,.22)';c.beginPath();c.ellipse(cx,cy,104,46,0,0,7);c.fill();if(back)c.globalAlpha=.45;if(own)A(c,'o_symbol',cx,cy+30,sc);else A(c,'o_pillar_giant',cx,cy+30,sc*VL38.sym.h/(REFH.o_pillar_giant||176));c.restore()}}
@@ -6166,6 +6167,31 @@ const vlGo=(wx,wy)=>{const b=window.vlTap&&vlTap(wx,wy);if(!b)return false;const
 const VLWHO=new Set;if(VL38)for(const k in VB38)if(VB38[k].who)VLWHO.add(VB38[k].who);
 const vlOwn=e=>!!VL38&&(e.to?/^b_/.test(e.to)&&!!VB38[e.to.slice(2)]:VLWHO.has(e.n));
 const vlLabs=(at,same,inb,lab)=>{if(VL38)for(const k in VB38){const b=VB38[k],[X,Y]=at(b.x,b.y);if(same(b)&&inb(X,Y))lab(X,Y-34,b.n,'#ffd98a',21)}};
+
+/* ---------- 마을 복권 ---------- 값과 확률은 V38.lotto. 돌바람 마을의 「복권」 가게(건물 칸 52)에서 스톤으로 산다. 하루 day 장
+   산 순간 등수를 정하고 상도 바로 준다(창을 닫아도 잃지 않는다). 돌 셋을 문질러 같은 그림 셋이 나오면 당첨이다
+   저장: S.fl.lt {d 날짜, n 오늘 산 수, w 1등 횟수} */
+const LT38=window.V38&&V38.lotto||null;
+const ltS=()=>{const d=today(),o=S.fl.lt||(S.fl.lt={d,n:0});if(o.d!=d){o.d=d;o.n=0}return o};
+const ltPets=()=>LT38.rank[0].pets.filter(k=>SP[k]);
+// 등수를 뽑는다: 0~3 이면 1~4등, -1 이면 꽝
+function ltRoll(){let r=Math.random();for(let i=0;i<LT38.rank.length;i++){r-=LT38.rank[i].p;if(r<0)return i}return-1}
+if(LT38){const s=mkEl('style');s.textContent=`#win .lt38{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;height:100%;min-height:0}#win .lt38 .tk{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:8px;padding:12px;border-radius:14px;background:linear-gradient(160deg,#7a5426,#4b2f14);border:2px solid #e8b85a;min-height:0}#win .lt38 .tk h3{margin:0;text-align:center;font:400 19px 'Jua',sans-serif;color:#ffe9a8}
+#win .lt38 .cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;min-height:104px}#win .lt38 .cs button{all:unset;box-sizing:border-box;display:grid;place-items:center;border-radius:12px;background:#a99d8a;border:2px solid #5e5343;box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -5px 0 rgba(0,0,0,.25);font:400 34px 'Jua',sans-serif;color:#5e5343;cursor:pointer;-webkit-tap-highlight-color:transparent}#win .lt38 .cs button.op{background:rgba(0,0,0,.35);border-color:#e8b85a;box-shadow:none;cursor:default}#win .lt38 .cs button.wn{background:rgba(255,211,77,.28);border-color:#ffd34d}#win .lt38 .cs button.of{opacity:.45;cursor:default}#win .lt38 .cs button:focus-visible{outline:3px solid #fff}
+#win .lt38 .say{margin:0;text-align:center;min-height:22px;font:400 16px 'Jua',sans-serif;color:#fff3d0}#win .lt38 .by{min-height:48px;font-size:17px}#win .lt38 .pz{display:grid;grid-auto-rows:minmax(0,1fr);gap:6px;min-height:0}#win .lt38 .pz>div{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 10px;border-radius:10px;background:rgba(0,0,0,.28);border:1px solid rgba(201,162,94,.4)}#win .lt38 .pz>div.t1{border:2px solid #ffd34d;background:rgba(255,211,77,.13)}#win .lt38 .pz b{font:400 17px 'Jua',sans-serif;color:#ffe066}#win .lt38 .pz small{font:400 13px 'Jua',sans-serif;color:#cbb896}#win .lt38 .pz .rcs{justify-content:flex-start;gap:8px}#win .lt38 .pt{display:flex;gap:1px;overflow:hidden}`;document.head.append(s)}
+function lottoWin(){dlgOff();return new Promise(res=>{let tk=null,note='',pi=0;const shut=()=>{winShut();save();hud();res()},P=ltPets(),
+ pic=(k,pet)=>k==0?petMini(pet||P[0],true,58):k==1?rwCells({egg:[2]},50).querySelector('.rwc').firstChild:k==2?uiIco('stone_pile','',52):k==3?uiIco(UISK.item_big?'item_big':'item_herb','',50):uiIco('item_material','',50),
+ open=i=>{if(!tk||tk.o[i])return;tk.o[i]=1;snd('tap');if(tk.o.every(v=>v)){if(tk.k<0)note='꽝! 다음 기회에';else{note=`${tk.k+1}등 당첨!`;snd('level')}}draw();if(tk.o.every(v=>v)&&tk.k>=0)gotBig(tk.r)},
+ buy=()=>{const o=ltS();if(S.sh<LT38.price||o.n>=LT38.day)return;S.sh-=LT38.price;o.n++;const k=ltRoll(),R=k<0?null:LT38.rank[k];let r=null,pet=null;if(k==0){pet=pick(P);r={pet:[[pet,1]]};o.w=(o.w|0)+1}else if(R){r={...R.r};if(r.egg&&typeof rwOk=='function'&&!rwOk(r)){delete r.egg;r.sh=(r.sh||0)+1500}}
+  let c;if(k>=0)c=[k,k,k];else{const a=[0,1,2,3].sort(()=>Math.random()-.5);c=Math.random()<.5?[a[0],a[0],a[1]]:[a[0],a[1],a[2]];c.sort(()=>Math.random()-.5)}
+  tk={k,r,pet,c,o:[0,0,0]};note='돌을 문질러 보자';if(r)rwd(r);snd('buy');save();hud();draw()},
+ draw=()=>{const o=ltS(),w=winOpen('복권',2,shut),C=mkEl('div',null,'lt38 ev38'),T=mkEl('div',null,'tk'),cs=mkEl('div',null,'cs'),Z=mkEl('div',null,'pz'),left=LT38.day-o.n,done=!tk||tk.o.every(v=>v);
+  T.append(mkEl('h3','같은 그림 셋이면 당첨'));for(let i=0;i<3;i++){const b=mkEl('button',tk&&tk.o[i]?null:'?');b.type='button';if(tk&&tk.o[i]){b.append(pic(tk.c[i],tk.c[i]==0?tk.pet||P[pi%P.length]:0));b.className='op'+(done&&tk.k>=0?' wn':'')}else if(!tk)b.className='of';b.setAttribute('aria-label',tk&&tk.o[i]?`${i+1}번째 돌, 열림`:`${i+1}번째 돌 문지르기`);b.onclick=()=>open(i);cs.append(b)}
+  const p=mkEl('p',note||`가진 스톤 ${S.sh.toLocaleString('en-US')}`,'say');p.setAttribute('role','status');T.append(cs,p);
+  if(done){const b=btn(left>0?`한 장 사기 (${LT38.price}스톤) · 오늘 ${left}장 남음`:'오늘은 다 샀다. 내일 다시 오자',buy,left<1||S.sh<LT38.price);b.classList.add('by');T.append(b)}else{const b=btn('한 번에 문지르기',()=>{for(let i=0;i<2;i++)if(!tk.o[i])tk.o[i]=1;const j=tk.o.indexOf(0);j<0?draw():open(j)});b.classList.add('by');T.append(b)}
+  LT38.rank.forEach((R,k)=>{const d=mkEl('div',null,k?'':'t1'),t=mkEl('div');if(!k){const q=mkEl('div',null,'pt');for(const id of P.slice(0,5))q.append(petMini(id,true,34));t.append(q,mkEl('small','혼·랩터 가운데 한 마리 (1레벨)'))}else t.append(rwCells(R.r,30));d.append(mkEl('b',`${k+1}등`),t,mkEl('small',(R.p*100).toFixed(1)+'%'));Z.append(d)});
+  C.append(T,Z);w.append(C)};draw()})}
+if(LT38&&VL38&&VB38.lotto){PALS.lotto={k:'stall',skin:'#e0a878',fur:'#c9962e',spot:'#fff',hair:'#5a2e1a'};addNpc34('lotto','복권 장수 또또','lotto',vlSpot(['lotto',1,1]),async()=>{await talk(['또또: 돌 셋만 문질러 봐! 같은 그림 셋이면 당첨이야.']);await lottoWin()})}
 
 /* ---------- 가볍게 ---------- 오래 켜 두면 폰이 느려지던 것을 줄인다. 그림의 모습은 그대로다
    1) 화면은 1초에 60번까지만 그린다 (120Hz 폰은 두 배로 그려서 뜨거워지고, 뜨거워지면 폰이 스스로 느려진다)

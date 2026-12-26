@@ -32,6 +32,10 @@ window.V38={
   noegg:['hyeonmu','baekho','jujak','cheongryong','silver_cragdragon','ruby_cragdragon','jade_cragdragon','river_cragdragon','cerulean_frill','cinder_frill','gold_frill','ruby_frill','fern_frill','tidehorn','jadehorn','emberhorn','silverhorn','lion_green','lion_tawny','lion_red','lion_gold','dino_blue','dino_yellow','dino_brown','dino_red','wyvern','mammoth','primelion','sunmane','moonmane','dawnwing','aurorabird'],
   rare:3}, // 지역 출현표에서 이 퍼센트보다 드문 펫은 「희귀한 짐승」, 발자국, 알, 의뢰로 앞당겨 만날 수 없다
  lv1: {rate:{1:.05,2:.04,3:.03,4:.02,5:.015}, wait:10}, // 1레벨 짐승: 희귀도마다 한 마리가 1레벨일 확률(굴과 사냥터는 0), 자동 사냥이 기다리는 초
+ // 마을 복권: 한 장 값, 하루에 살 수 있는 수, 등수마다 [확률, 상]. 1등은 혼과 랩터 가운데 한 마리(1레벨, 성장률 무작위). 사신수와 라노는 넣지 않는다
+ lotto: {price:200, day:10, rank:[
+  {p:.003,pets:['emberhorn','tidehorn','jadehorn','silverhorn','cerulean_frill','cinder_frill','gold_frill','ruby_frill','fern_frill']},
+  {p:.012,r:{sh:2000,egg:[2]}},{p:.05,r:{sh:1000}},{p:.2,r:{sh:150,item:[['big',1]]}}]},
  gangXp: 1.2, // 합동 공격으로 쓰러뜨린 짐승 한 마리의 경험치 배수
  maps:['assets/maps/real1.webp','assets/maps/real2.webp','assets/maps/real3.webp','assets/maps/real4.webp'], // 지도 창과 작은 지도의 그림 (대륙 넷). 지형이나 건물이 바뀌면 tools/bake_map.js 로 다시 만든다
  /* 돌바람 마을 (v38_vilmap.js 가 터를 다시 쓴다). 자리는 화면에서 본 거리 [u 오른쪽, v 아래]. u 와 v 는 둘 다 짝수이거나 둘 다 홀수
@@ -44,6 +48,7 @@ window.V38={
    smith:{at:[16,-20],t:44,n:'대장간',i:'item_weapon',art:'b_smith',who:'대장장이 무쇠'},
    hospital:{at:[-27,1],t:45,n:'병원',i:'item_herb',art:'b_hospital',who:'약초꾼'},
    skill:{at:[28,0],t:46,n:'펫 기술 상점',i:'item_book',art:'b_skill',who:'펫 기술 상점 두리'},
+   lotto:{at:[-15,5],t:52,n:'복권',i:'stone_pile',art:'b_lotto',fb:'o_tent_market',who:'복권 장수 또또',h:120},
    home:{at:[-25,17],t:47,n:'내 움집',i:'icon_character',art:'b_home'},
    pets:{at:[-14,20],t:48,n:'펫 보관소',i:'icon_pet',art:'b_pets',h:120,who:'조련사'},
    bank:{at:[4,20],t:49,n:'은행',i:'stone_pile',art:'b_bank'},
