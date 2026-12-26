@@ -37,15 +37,15 @@ window.V38={
     who 그 건물에서 일하는 사람을 문 옆에 세운다, npc·post 사람 자리 (건물 이름을 적으면 그 문에서 떨어진 칸), hubs 마을 문, crit 돌아다니는 짐승, deco 장식 [칸 종류, u, v] */
  village:{c:[104,162],r:[34,32],bird:[17,3],sym:{n:'부족의 수호석',h:330}, // bird 새 석상(마을 이동) 자리, sym 광장 한가운데의 큰 석상 (그림 o_symbol)
   b:{inn:{at:[-25,-15],t:41,n:'여관',i:'item_honey',art:'b_inn',who:'여관 주인 다래'},
-   chief:{at:[-14,-20],t:42,n:'족장의 집',i:'mark_quest',art:'b_chief',who:'촌장'},
+   chief:{at:[-14,-20],t:42,n:'족장의 집',i:'mark_quest',art:'b_chief',h:185,who:'촌장'},
    store:{at:[4,-20],t:43,n:'상점',i:'icon_bag',art:'b_store',who:'상인'},
    smith:{at:[16,-20],t:44,n:'대장간',i:'item_weapon',art:'b_smith',who:'대장장이 무쇠'},
    hospital:{at:[-27,1],t:45,n:'병원',i:'item_herb',art:'b_hospital',who:'약초꾼'},
    skill:{at:[28,0],t:46,n:'펫 기술 상점',i:'item_book',art:'b_skill',who:'펫 기술 상점 두리'},
    home:{at:[-25,17],t:47,n:'내 움집',i:'icon_character',art:'b_home'},
-   pets:{at:[-14,20],t:48,n:'펫 보관소',i:'icon_pet',art:'b_pets',who:'조련사'},
+   pets:{at:[-14,20],t:48,n:'펫 보관소',i:'icon_pet',art:'b_pets',h:120,who:'조련사'},
    bank:{at:[4,20],t:49,n:'은행',i:'stone_pile',art:'b_bank'},
-   arena:{at:[17,19],t:50,n:'결투장',i:'icon_attack',art:'b_arena',who:'투기장지기 불끈'}},
+   arena:{at:[17,19],t:50,n:'결투장',i:'icon_attack',art:'b_arena',h:150,who:'투기장지기 불끈'}},
   npc:{elder:['chief',3,0],shop:['store',3,0],healer:['hospital',3,0],trainer:['pets',3,0],stall:[13,-7],hunter:[-12,-4],kid:[-9,7],guard:[26,-10]},
   post:{'대장장이 무쇠':['smith',3,0],'여관 주인 다래':['inn',3,0],'펫 기술 상점 두리':['skill',3,0],'투기장지기 불끈':['arena',3,0],'길잡이 바람이':[12,4],'돌탑지기 한울':[-17,-7],'밤장수 어스름':[17,7]},
   hubs:{start:[-2,8],gate_n:[-6,-28,'마을 북문'],gate_e:[30,-12,'마을 동문'],gate_w:[-5,29,'마을 남문']},

@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-26 22:39 KST'</script>
+<script>window.__BUILD='2026-12-26 23:19 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -2123,10 +2123,11 @@ function wild(M){const A=M.enc,up=shift(S.map),n=ri(A.n[0],A.n[1]),tot=A.t.reduc
   for(let i=0;i<n;i++){let r=Math.random()*tot,id;for(const e of A.t){r-=e[1];if(r<0){id=e[0];break}}if((TIG.includes(id)||SP[id].solo)&&foes.some(f=>TIG.includes(f.id)||SP[f.id].solo))id=0;const f=mk(id||A.t[0][0],Math.random()<(S.pets.length?(A.yg??.3):Math.max(.6,A.yg??0))?1:ri(A.lv[0],A.lv[1])+up);f.w=1;f.t=TOUGH[S.map];f.hp=st(f).mhp;foes.push(f)}return foes}
 function interact(){if(mode!='map'||pending||mv)return;const M=MAPS[S.map];for(const[dx,dy]of D8){const n=npcAt(M,S.x+dx,S.y+dy);if(n)return talkTo(n)}let bn=null,bd=5.5;for(const n of M.npcs){if(n.hide&&n.hide())continue;const d=Math.hypot(n.x-S.x,n.y-S.y);if(d<bd&&route(n.x,n.y,1+(n.big|0))){bd=d;bn=n}}if(bn)return goTo(bn.x,bn.y,bn);log('가까이에 말을 걸 상대가 없다.')}
 let mvEnd=-1e9,wd0=0,fol=null; // 앞 걸음이 끝난 때와 걸은 거리: 다음 걸음이 끊기지 않고 이어진다
-function frame(tm){if(mv&&tm-mv.t0>=mv.dur){mvEnd=mv.t0+mv.dur;wd0=mv.w0+mv.len;mv=null;arrive();if(queued){const f=queued;queued=null;if(mode=='map'&&!pending&&!B)f()}}
+function frame(tm){requestAnimationFrame(frame);if(tm-LG38.l<LG38.hz&&tm>=LG38.l)return;LG38.l=tm;try{frameGo(tm)}catch(e){if(LG38.er++<5)console.error('화면',e)}}
+function frameGo(tm){if(mv&&tm-mv.t0>=mv.dur){mvEnd=mv.t0+mv.dur;wd0=mv.w0+mv.len;mv=null;arrive();if(queued){const f=queued;queued=null;if(mode=='map'&&!pending&&!B)f()}}
  if(mv&&mode=='map'&&!pending&&!path.length){const d=JD||held;if(d&&(d[0]!=mv.d[0]||d[1]!=mv.d[1]))turn(d,tm)}
  if(mode=='map'&&!pending&&!mv){if(path.length){const[x,y]=path.shift();stepTo(x,y,tm)}else if(JD)joyStep(tm);else if(held)stepTo(S.x+held[0],S.y+held[1],tm);else if(window.AQ&&AQ.on)aqStep(tm);else if(AUTO.on)autoStep(tm)}
- frTick(tm);if(B)drawBattle(tm);else drawMap(tm);requestAnimationFrame(frame)}
+ frTick(tm);if(B)drawBattle(tm);else drawMap(tm)}
 
 /* ---------- 입력 ---------- */
 const KD={ArrowDown:[1,1],s:[1,1],ArrowLeft:[-1,1],a:[-1,1],ArrowRight:[1,-1],d:[1,-1],ArrowUp:[-1,-1],w:[-1,-1]};
@@ -4429,7 +4430,7 @@ const lzSig=r=>{const s=JSON.stringify(r);let h=2166136261;for(let i=0;i<s.lengt
 const lzKey=id=>{const m=/^([a-z]+)\/([a-z0-9_]+)$/.exec(String(id||'')),t=m&&CATS[m[1]];return t?(t=='m'?m[2]:t+'_'+m[2]):null};
 const lzFiles=r=>{const o=new Set,add=f=>{if(!extPath(f))return;if(f.includes('{dir}'))for(const d of DIR8)o.add(f.replace('{dir}',d));else o.add(f)};for(const s of Array.isArray(r.sheets)?r.sheets:[])if(s)add(s.file);if(r.ride&&r.ride.front)add(r.ride.front.file);return[...o]};
 // 목록(resource-pack.json)을 읽자마자 부른다. 건물, 자연물, 사람은 바로 받고 짐승과 고르지 않은 주인공은 필요할 때 받는다
-function extLzAll(man){const o={},ver=+man.version||1;for(const r of(Array.isArray(man.resources)?man.resources:[]).slice(0,EXTMAX)){if(!r||typeof r!='object')continue;const k=lzKey(r.id);if(k&&!o[k])o[k]={r,ver,p:null,bad:0,now:k[1]=='_'&&(k[0]=='o'||k[0]=='h')&&!r.lazy}}
+function extLzAll(man){const o={},ver=+man.version||1;for(const r of(Array.isArray(man.resources)?man.resources:[]).slice(0,EXTMAX)){if(!r||typeof r!='object')continue;const k=lzKey(r.id);if(k&&!o[k])o[k]={r,ver,p:null,bad:0,now:k[1]=='_'&&(k[0]=='o'&&(window.BAKE38||window.VLBAKE||lgNow(k))||k[0]=='h')&&!r.lazy}}
  EXT.lz=LZ=o;const hc=S&&S.fl&&S.fl.hc;EXT.eager=Object.keys(o).filter(k=>o[k].now||hc&&k=='h_'+hc);for(const k of EXT.eager)extNeed(k);EXT.mr(1)}
 // 그림판 하나에 줄을 맞춰 다시 담는다. 폭이 2048 을 넘으면 폰의 그래픽 장치가 한 번에 다루지 못해 느려진다
 function lzPack(q){const ix=q.fr.map((f,i)=>f?i:-1).filter(i=>i>=0).sort((a,b)=>q.fr[b][3]-q.fr[a][3]),MX=2048,at={};let x=0,y=0,h=0,w=0;for(const i of ix){const f=q.fr[i];if(x+f[2]>MX){y+=h+2;x=0;h=0}at[i]=[x,y];x+=f[2]+2;h=Math.max(h,f[3]);w=Math.max(w,x)}
@@ -4466,7 +4467,7 @@ const lzWait=id=>LZ!==null&&!CUST0[id]&&LZ[id]&&!LZ[id].bad;let LZM=null;
 function lzZone(k){const M=MAPS[k],o=new Set;if(!M)return o;for(const e of M.enc&&M.enc.t||[])o.add(e[0]);for(const e of(V37&&V37.night||{})[k]||[])o.add(e[0]);for(const n of M.npcs||[])if(n.mon&&(!M.land||zkey(n.x,n.y)==k))o.add(n.mon);for(const a of M.crit||[])if(!M.land||zkey(a[1],a[2])==k)o.add(a[0]);try{const q=typeof hgOf=='function'&&hgOf(k);if(q)for(const e of q.f||q.t||[])o.add(Array.isArray(e)?e[0]:e)}catch(e){}return o}
 /* 메모리: 짐승 그림은 LZMB 를 넘으면 오래 안 그린 것부터 비운다 (CUST 를 읽을 때마다 q.u 에 때를 적는다). 지금 지역과 데리고 있는 펫(LZH)은 나중에, 방금 그린 것은 비우지 않는다
    서 있는 그림만(lite): 공격, 맞기, 쓰러지기, 기뻐하기는 전투에서만 쓰므로 평소에는 서 있는 칸만 남긴다. 전투가 시작되거나 그 동작이 필요하면 extFull 이 온전한 그림으로 바꾼다 */
-const LZMB=90,LZACT=/^(attack|skill|hit|death|victory)$/,lzMB=q=>q&&q.cv?q.cv.width*q.cv.height/262144:0;let LZH=new Set;
+const LZMB=72,LZACT=/^(attack|skill|hit|death|victory)$/,lzMB=q=>q&&q.cv?q.cv.width*q.cv.height/262144:0;let LZH=new Set;
 const lzShut=q=>{if(!q)return;q.gc=null;q.lm=null;const c=q.cv;if(c&&c.close&&!q.shared)setTimeout(()=>{try{c.close()}catch(e){}},3000)};
 function lzDrop(k){const q=CUST0[k];delete CUST0[k];delete EXT.items[k];const z=LZ[k];z.p=null;z.fp=null;z.raw=0;lzShut(q)}
 function lzTrim(){if(LZ===null)return;const L=[];let t=0;for(const k in LZ){if(k[1]=='_')continue;const q=CUST0[k];if(!q||!q.ext)continue;t+=lzMB(q);if(LZU.n-(q.u||0)>3)L.push([k,q])}if(t<=LZMB)return;L.sort((a,b)=>LZH.has(a[0])-LZH.has(b[0])||(a[1].u||0)-(b[1].u||0));for(const[k,q]of L){if(t<=LZMB*.8)break;t-=lzMB(q);lzDrop(k)}}
@@ -5274,12 +5275,12 @@ function wearLook(k,wep,arm,me){let A=null;if(me&&WA38[arm]&&HR38&&LZ){const n=k
   if(WRL.size>5){const old=[...WRL.entries()].find(([,o])=>o!==L&&PAL.k!=o.key&&!(window.wrUsed&&wrUsed(o.key)));if(old){WRL.delete(old[0]);delete CUST0['h_'+old[1].key]}}}
  L.t=now();return L.mask?L.key:k.replace(/_a\d$/,'')}
 // 쉬는 틈에 걷는 칸을 미리 만들어 첫걸음이 끊기지 않게 한다
-function wrWarm(L){const ix=L.q.fr.map((f,i)=>f?i:-1).filter(i=>i>=0);const go=()=>{if(L.dead||![...WRL.values()].includes(L))return;const i=ix.shift();if(i==null)return;if(!L.cv[i])try{L.cv[i]=wrDraw(L,i)}catch(e){}setTimeout(go,mv?90:35)};setTimeout(go,200)}
+function wrWarm(L){const ix=L.q.fr.map((f,i)=>f&&(B||!LZACT.test(L.q.act[i]||''))?i:-1).filter(i=>i>=0);const go=()=>{if(L.dead||![...WRL.values()].includes(L))return;const i=ix.shift();if(i==null)return;if(!L.cv[i])try{L.cv[i]=wrDraw(L,i)}catch(e){}setTimeout(go,mv?90:35)};setTimeout(go,200)}
 const wearOn=()=>!(S&&S.fl&&S.fl.nw);
 // 나루: 장비나 주인공이 바뀌면 모습을 바꾼다
 function wearMe(){if(!S||!S.hero||!HR38)return;const k=heroNow(),b=k=='hero'||CUST0['h_'+k]?k:'hero',n=wearOn()?wearLook(b,S.hero.wep,S.hero.arm,1):b;if(PAL.k!=n){PAL.k=n;actKey='';wrFree()}}
 // 안 입은 갑옷 그림은 메모리에서 비운다
-function wrFree(){const on=[...WRL.values()].find(L=>L.key==PAL.k);if(!on)return;for(const[id,L]of[...WRL])if(L.a&&L!==on&&!(window.wrUsed&&wrUsed(L.key))){WRL.delete(id);delete CUST0['h_'+L.key]}for(const k in LZ||{})if(/^h_\w+_a\d$/.test(k)&&CUST0[k]&&k!='h_'+on.k&&![...WRL.values()].some(L=>L.base===CUST0[k]))lzDrop(k)}
+function wrFree(){const on=[...WRL.values()].find(L=>L.key==PAL.k);if(!on)return;for(const[id,L]of[...WRL])if(L!==on&&!(window.wrUsed&&wrUsed(L.key))){WRL.delete(id);delete CUST0['h_'+L.key]}for(const k in LZ||{})if(/^h_\w+_a\d$/.test(k)&&CUST0[k]&&k!='h_'+on.k&&![...WRL.values()].some(L=>L.base===CUST0[k]))lzDrop(k)}
 if(WR38){setInterval(()=>{try{wearMe()}catch(e){}},400);const h0=hud;hud=function(){try{wearMe()}catch(e){}return h0()};
  // 캐릭터 창의 큰 그림: 외형을 켰으면 입은 모습
  window.wearPic=k=>{const c=mkEl('canvas'),x=c.getContext('2d'),dpr=Math.min(3,window.devicePixelRatio||1);c.width=Math.round(190*dpr);c.height=Math.round(200*dpr);const draw=()=>{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);const q=CUST0['h_'+PAL.k]||CUST0['h_'+k]||CUST0.h_hero;if(!q)return person(x,c.width/2,c.height*.92,0,0,PAL,false,c.height/62);const[f]=frameOf(q,'sw','idle',0),s=c.height*.93/q.H,ax=f[4],ay=f[5];x.imageSmoothingQuality='high';x.drawImage(f.cv||q.cv,f.cv?0:f[0],f.cv?0:f[1],f.cv?f.cv.width:f[2],f.cv?f.cv.height:f[3],c.width*.5-ax*s,c.height*.965-ay*s,f[2]*s,f[3]*s)};draw();let n=0;const t=setInterval(()=>{if(!c.isConnected&&n>2||n++>12)return clearInterval(t);draw()},260);return c};
@@ -6132,7 +6133,7 @@ function tCom(t){if(!t||!t.length)return t;const n=t.reduce((a,e)=>a+e[1],0),o=t
 
 /* ---------- 돌바람 마을: 건물 그림과 간판, 사람 자리, 눌러서 들어가기 ---------- 배치는 v38_vilmap.js, 값은 V38.village
    건물 칸 종류(41~50)마다 전용 그림 o_b_<이름>(ext/buildings/b_<이름>)이 있으면 그것을, 없으면 돌집 그림을 쓴다 */
-if(VL38){let i=0;for(const k in VB38){const b=VB38[k],n='o_'+b.art,f=k=='chief'?'o_house':i++%2?'o_house':'o_house_hide';b.k=k;b.fb=f;AT[n]=AT[n]||AT[f]||AT.o_house;OBJN[n]=b.n;REFH[n]=k=='chief'?150:138;OBJK[b.t]=n;OBJS[b.t]=1}
+if(VL38){let i=0;for(const k in VB38){const b=VB38[k],n='o_'+b.art,f=k=='chief'?'o_house':i++%2?'o_house':'o_house_hide';b.k=k;b.fb=f;AT[n]=AT[n]||AT[f]||AT.o_house;OBJN[n]=b.n;REFH[n]=b.h||140;OBJK[b.t]=n;OBJS[b.t]=1}
  // 큰 석상: 전용 그림(o_symbol)이 없으면 거인의 돌기둥. 뒤에 서 있으면 비쳐 보인다
  AT.o_symbol=AT.o_symbol||AT.o_pillar_giant||AT.o_statue;OBJN.o_symbol=VL38.sym.n;REFH.o_symbol=VL38.sym.h;OBJK[51]='o_symbol';OBJS[51]=1;
  {const o1=objL;objL=function(c,M,t,x,y,cx,cy,sc){if(t!=51)return o1(c,M,t,x,y,cx,cy,sc);const own=CUST.o_symbol,u=S.x-S.y-(x-y),v=S.x+S.y-(x+y),h=VL38.sym.h/16,back=!window.VLBAKE&&v<0&&v>-h&&Math.abs(u)<4;c.save();c.fillStyle='rgba(30,22,12,.22)';c.beginPath();c.ellipse(cx,cy,104,46,0,0,7);c.fill();if(back)c.globalAlpha=.45;if(own)A(c,'o_symbol',cx,cy+30,sc);else A(c,'o_pillar_giant',cx,cy+30,sc*VL38.sym.h/(REFH.o_pillar_giant||176));c.restore()}}
@@ -6156,6 +6157,27 @@ const vlGo=(wx,wy)=>{const b=window.vlTap&&vlTap(wx,wy);if(!b)return false;const
 const VLWHO=new Set;if(VL38)for(const k in VB38)if(VB38[k].who)VLWHO.add(VB38[k].who);
 const vlOwn=e=>!!VL38&&(e.to?/^b_/.test(e.to)&&!!VB38[e.to.slice(2)]:VLWHO.has(e.n));
 const vlLabs=(at,same,inb,lab)=>{if(VL38)for(const k in VB38){const b=VB38[k],[X,Y]=at(b.x,b.y);if(same(b)&&inb(X,Y))lab(X,Y-34,b.n,'#ffd98a',21)}};
+
+/* ---------- 가볍게 ---------- 오래 켜 두면 폰이 느려지던 것을 줄인다. 그림의 모습은 그대로다
+   1) 화면은 1초에 60번까지만 그린다 (120Hz 폰은 두 배로 그려서 뜨거워지고, 뜨거워지면 폰이 스스로 느려진다)
+   2) 자연물과 건물 그림은 지금 있는 대륙 것만 둔다. 다른 대륙 것은 건너갈 때 받고, 떠난 대륙 것은 비운다. 화면에 작게 나오는 것은 절반 크기로 둔다
+   3) 다른 사냥꾼(고르지 않은 주인공)은 공격 그림 없이 둔다. 파티원이나 내 주인공이 되면 온전히 받는다
+   4) 내 주인공의 장비 입은 공격 그림은 전투에서만 만들어 두고, 지도로 돌아오면 비운다 */
+const LG38={hz:10.5,l:0,er:0,h0:/^h_hero\d?$/},lgC=k=>k[0]!='o'?0:/_(snow|ice)$/.test(k)?2:/_star$|^o_(fern_giant|meteor|tree_primal|pillar_giant|boulder_moss)$/.test(k)?3:/_(sky|gold|bloom)$|^o_sky_|^o_tree_(amber|violet|blossom)$/.test(k)?4:/^o_(b_|symbol$)/.test(k)?1:0;
+const lgAt=()=>{try{const y=S&&(typeof contY=='function'?contY():S.y);return contOf(y)}catch(e){return 1}},lgNow=k=>{const c=lgC(k);return!c||c==lgAt()};
+// 받는 중에는 색을 바꾼 임시 그림을 만들지 않는다
+{const a=der36,b=der37,w=n=>LZ&&LZ[n]&&!LZ[n].bad&&!CUST0[n];der36=function(n){return w(n)?null:a(n)};der37=function(n){return w(n)?null:b(n)}}
+const lgMine=k=>k=='h_'+(typeof heroNow=='function'&&S&&S.hero?heroNow():'hero')||S&&S.fl&&typeof crS=='function'&&crOn()&&crS().ps.some(([i])=>'h_'+crKey(i)==k);
+function lgHalf(q){const c=mkC(Math.ceil(q.cv.width/2),Math.ceil(q.cv.height/2)),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(q.cv,0,0,q.cv.width/2,q.cv.height/2);const o={...q,cv:c,H:q.H/2,fr:q.fr.map(f=>f&&f.map(v=>typeof v=='number'?v/2:v)),half:1};if(q.cv.close)try{q.cv.close()}catch(e){}return o}
+{const g0=lzGet;lzGet=async function(k,z){let q=await g0(k,z);if(window.BAKE38||!q)return q;try{if(k[0]=='o'&&k[1]=='_'&&q.H>=200&&refH(k)*(q.o.s||1)<=q.H*.2)q=lgHalf(q);else if(LG38.h0.test(k)&&!z.fp&&!lgMine(k)){q=lzLite(q)}}catch(e){}return q}}
+{const n0=extNeed;extNeed=function(k){const q=CUST0[k];if(q&&q.lite&&LG38.h0.test(k)&&lgMine(k))extFull(k);return n0(k)}}
+// 건너가기 전에 그 대륙의 그림을 받는다 (너무 오래 기다리지는 않는다)
+const lgLoad=c=>LZ===null?null:Promise.race([Promise.all(Object.keys(LZ).filter(k=>lgC(k)==c).map(extNeed)),LZTX(3500)]);
+{const f0=flyTo;flyTo=async function(k,why){const F=T36.fly[k],c=F&&contOf(F.to[1]);if(c&&c!=lgAt()){const p=lgLoad(c);LG38.go=c;try{return await f0(k,why)}finally{LG38.go=0}}return f0(k,why)}}
+// 2초마다: 떠난 대륙의 그림을 비운다. 내 주인공이 가벼운 그림이면 온전한 것으로 바꾼다
+setInterval(()=>{try{if(LZ===null||!S||B||mode!='map'||LG38.go||window.VLBAKE)return;const h='h_'+heroNow();if(CUST0[h]&&CUST0[h].lite)extFull(h);let n=0;for(const k in LZ){const c=lgC(k),q=c&&c!=lgAt()&&CUST0[k];if(q&&q.ext&&LZU.n-(q.u||0)>20&&n++<6)lzDrop(k)}lgWear()}catch(e){}},2000);
+// 내 주인공의 공격 칸은 전투가 끝나면 비운다
+function lgWear(){for(const L of WRL.values())L.q&&L.q.act&&L.cv.forEach((c,i)=>{if(c&&LZACT.test(L.q.act[i]||''))L.cv[i]=void 0})}
 
 /* ---------- 시작 ---------- */
 // 저장된 자리가 지나갈 수 없는 칸이면 (지도가 바뀐 뒤 예전 저장을 열었을 때) 가장 가까운 빈 칸으로 옮긴다
