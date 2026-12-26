@@ -8,22 +8,22 @@ window.V35 = {
  attend: [
   {sh: 100, item: [['herb', 3]]},
   {item: [['meat', 2], ['lure', 1]]},
-  {pet: [['wavecrest', 5]], rand: {ids: ['wavecrest', 'flamecrest', 'suncrest', 'ashcrest', 'leafcrest'], lv: 8}},
+  {pet: [['silver_pig', 5]], rand: {ids: ['silver_pig', 'spotted_pig', 'brownboar', 'ember', 'leafcrest'], lv: 8}},
   {sh: 300, item: [['big', 2], ['antidote', 2]]},
   {mat: [['ore', 3], ['amber', 2]], item: [['feather', 1]]},
   {sh: 400, item: [['honey', 2], ['elixir', 1]]},
-  {sh: 500, pet: [['lion_green', 8]], rand: {ids: ['lion_green', 'lion_red', 'lion_tawny', 'dino_red', 'dino_brown', 'dino_yellow', 'emberhorn', 'jadehorn', 'tidehorn'], lv: 12}}
+  {sh: 500, pet: [['wavecrest', 8]], rand: {ids: ['wavecrest', 'suncrest', 'flamecrest', 'ashcrest', 'greenboar', 'horned_boar'], lv: 12}}
  ],
  // 환영 선물: 촌장의 첫 퀘스트를 마친 뒤 셋 가운데 하나를 한 번만 고른다. 레벨은 나루 레벨 (lv[0]~lv[1] 사이)
- welcome: {ids: ['lion_green', 'dino_blue', 'flamecrest'], lv: [5, 15]},
+ welcome: {ids: ['wavecrest', 'flamecrest', 'ashcrest'], lv: [5, 15]},
  // 나루 레벨 달성 선물
  level: [
   [5, {sh: 200, item: [['big', 3], ['lure', 2]]}],
   [10, {sh: 300, pet: [['leafcrest', 8]]}],
   [15, {sh: 500, item: [['elixir', 2], ['honey', 2]]}],
-  [20, {sh: 800, pet: [['lion_tawny', 16]]}],
-  [30, {sh: 1500, pet: [['tidehorn', 25]]}],
-  [40, {sh: 3000, pet: [['lion_gold', 35, 1]]}]
+  [20, {sh: 800, item: [['elixir', 3]], mat: [['e_wind', 1], ['e_earth', 1]]}],
+  [30, {sh: 1500, pet: [['brook', 25]]}],
+  [40, {sh: 3000, mat: [['core', 1]], egg: [2]}]
  ],
  // 이벤트 도전: 무리를 차례로 물리치고 마지막 우두머리까지 이기면 깬 것이다. 처음 깨면 rw (펫), 다시 깨면 again.
  // lv 는 짐승 레벨(우두머리는 +2), hp 는 우두머리의 체력 배수. 전투 사이에 체력은 돌아오지 않고, 져도 잃는 것은 없다
@@ -37,7 +37,7 @@ window.V35 = {
   {k: 'dino', n: '가시룡의 골짜기', d: '골짜기를 차지한 가시룡 무리를 몰아내자', lv: 20, rec: 'Lv19~22', hp: 4.1, boss: '골짜기의 주인 옐로라키오',
    waves: [['dino_brown', 'dino_red'], ['dino_yellow', 'dino_brown', 'dino_red'], ['dino_yellow']], rw: {sh: 1200, pet: [['dino_yellow', 20]]}, again: {sh: 250}},
   {k: 'horn', n: '뿔 짐승 대행진', d: '고원을 내달리는 뿔 짐승 떼를 멈춰 세우자', lv: 28, rec: 'Lv27~30', hp: 4.5, boss: '선두의 리프혼',
-   waves: [['emberhorn', 'tidehorn'], ['silverhorn', 'emberhorn', 'tidehorn'], ['jadehorn']], rw: {sh: 2000, pet: [['jadehorn', 28]]}, again: {sh: 400}},
+   waves: [['emberhorn', 'tidehorn'], ['silverhorn', 'emberhorn', 'tidehorn'], ['jadehorn']], rw: {sh: 2000, pet: [['dusk', 28]], mat: [['e_earth', 2]]}, again: {sh: 400}},
   {k: 'king', n: '사자왕의 포효', d: '대륙의 사자들을 이끄는 황금 사자왕에게 도전하자', lv: 36, rec: 'Lv35~40', hp: 4.5, boss: '황금 사자왕',
    waves: [['lion_red', 'lion_green', 'lion_tawny'], ['lion_red', 'lion_red', 'lion_green'], ['lion_gold']], rw: {sh: 4000, pet: [['lion_red', 36, 1]]}, again: {sh: 800}}
  ],
@@ -55,9 +55,9 @@ window.V35 = {
   5: {sh: 300, item: [['big', 3], ['lure', 2]]},
   10: {sh: 600, pet: [['suncrest', 12]]},
   15: {sh: 900, mat: [['ore', 6], ['e_earth', 1], ['e_water', 1]]},
-  20: {sh: 1400, pet: [['emberhorn', 22]]},
+  20: {sh: 1400, pet: [['flamecrest', 22]]},
   25: {sh: 2000, mat: [['e_fire', 2], ['e_wind', 2], ['windstone', 3]]},
-  30: {sh: 3000, pet: [['dino_red', 30]]},
+  30: {sh: 3000, pet: [['fang', 30]]},
   35: {sh: 4000, mat: [['core', 2]]},
   40: {sh: 8000, pet: [['dino_blue', 40, 1]], mat: [['core', 2]]}
  },
@@ -68,7 +68,7 @@ window.V35 = {
   c10: {sh: 400, item: [['lure', 3]]}, call: {sh: 1500, mat: [['core', 1]]}, hall: {sh: 1200, item: [['elixir', 3]]},
   e1: {sh: 300, item: [['honey', 2]]}, e5: {sh: 1500, mat: [['e_earth', 1], ['e_water', 1], ['e_fire', 1], ['e_wind', 1]]},
   s1: {sh: 1000, item: [['honey', 3]]}, w10: {sh: 300, item: [['meat', 3]]}, w30: {sh: 1200, item: [['elixir', 2]]},
-  bd: {sh: 500, item: [['honey', 2]]}, b4: {sh: 3000, mat: [['core', 2]]}, g4: {sh: 10000, pet: [['lion_gold', 40, 1]]},
+  bd: {sh: 500, item: [['honey', 2]]}, b4: {sh: 3000, mat: [['core', 2]]}, g4: {sh: 10000, mat: [['core', 4]], egg: [3]},
   t20: {sh: 1000, item: [['elixir', 2]]}, t40: {sh: 5000, mat: [['core', 3]]},
   fb: {sh: 2500, egg: [2]}, ar6: {sh: 1500, item: [['bk_drain', 1]]}, ar12: {sh: 6000, mat: [['core', 3]]}, eg5: {sh: 800, egg: [2]}, bk3: {sh: 600, item: [['honey', 3]]}
  },
@@ -108,7 +108,7 @@ window.V35 = {
   {n: '뿔 조련사 가람', lv: 32, team: ['emberhorn', 'jadehorn', 'tidehorn'], rw: {sh: 2400, item: [['bk_mega', 1]]}},
   {n: '고원의 조련사 설희', lv: 36, team: ['silverhorn', 'lion_gold', 'dino_blue'], rw: {sh: 3000, egg: [2, 2]}},
   {n: '사천왕 온새미', lv: 40, team: ['lion_gold', 'dino_blue', 'silverhorn'], rw: {sh: 4000, item: [['bk_up', 1]], mat: [['core', 2]]}},
-  {n: '투기장의 주인 천둥', lv: 45, team: ['lion_gold', 'dino_blue', 'emberhorn'], rw: {sh: 8000, egg: [3], pet: [['silverhorn', 40, 1]]}}
+  {n: '투기장의 주인 천둥', lv: 45, team: ['lion_gold', 'dino_blue', 'emberhorn'], rw: {sh: 8000, egg: [3], pet: [['dino_blue', 40, 1]]}}
  ],
  // 마을 건물 안으로 들어가기: at 은 그 집이 놓인 대륙 칸. 문 칸은 집 아래쪽의 걸을 수 있는 칸으로 저절로 잡힌다 (door: [x, y] 로 직접 정할 수도 있다)
  // room 은 방의 종류(hospital 병원, store 상점, bank 은행, chief 족장의 집), n 은 이름, shop 은 그 상점이 쓰는 판매 목록, who 는 안에 있는 사람 이름

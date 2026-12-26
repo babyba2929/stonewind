@@ -8,18 +8,87 @@ window.V38={
  /* 부족 명성. pt 한 번에 오르는 명성, ranks 등급 {at 명성, n 이름, d 좋은 점, rw 한 번 받는 선물}, sale 이 등급부터 상점 물건이 off 만큼 싸다 */
  fame:{pt:{win:1,ask:20,hunt:20,boss:50,giant:30,day:30,story:20},sale:{rank:4,off:.1},ranks:[
   {at:0,n:'떠돌이',d:''},
-  {at:50,n:'새내기 사냥꾼',d:'초급 탑승서',rw:{sh:200,item:[['big',2]]}},
-  {at:300,n:'믿음직한 사냥꾼',d:'중급 탑승서',rw:{sh:600,item:[['honey',2]],egg:[1]}},
-  {at:1000,n:'부족의 용사',d:'고급 탑승서',rw:{sh:2000,egg:[2]}},
-  {at:2500,n:'부족의 영웅',d:'상점 물건 10% 싸게',rw:{sh:6000,egg:[2,2]}},
-  {at:5000,n:'돌바람의 전설',d:'온 부족이 우러러본다',rw:{sh:15000,egg:[3]}}]},
- /* 펫 탑승서. n 이름, d 탈 수 있는 무리, rank 받을 수 있는 부족 명성 등급, pets 탈 수 있는 펫 (여기 적힌 것만 탈 수 있다), gift 받을 때 하나 고르는 펫 (레벨 1)
-    more 지역마다 이 펫들이 더 자주 나오게 하는 값 [지역, 펫, 무게] */
+  {at:50,n:'새내기 사냥꾼',d:'초급 탑승서의 조건',rw:{sh:200,item:[['big',2]]}},
+  {at:300,n:'믿음직한 사냥꾼',d:'알 선물',rw:{sh:600,item:[['honey',2]],egg:[1]}},
+  {at:1000,n:'부족의 용사',d:'귀한 알 선물',rw:{sh:2000,egg:[2]}},
+  {at:2500,n:'부족의 영웅',d:'중급 탑승서의 조건 · 상점 10% 싸게',rw:{sh:6000,egg:[2,2]}},
+  {at:5000,n:'돌바람의 전설',d:'고급 탑승서의 조건',rw:{sh:15000,egg:[3]}}]},
+ /* 펫 탑승서. n 이름, d 탈 수 있는 무리, pets 탈 수 있는 펫 (여기 적힌 것만 탈 수 있다. 펫은 주지 않는다. 직접 포획한다)
+    need 조건: lv 레벨, q 이야기 단계(3 밀림 퀘스트를 마침), rank 부족 명성 등급, tok 물리친 사신수 수, rb 환생 횟수, duel 결투장에서 올라 본 순위
+    old 12월 26일 밤 전의 등급표. 그때 받은 탑승서로 타던 펫(타이거, 러너, 와이번)은 계속 탈 수 있다 (S.fl.rl.old) */
  ride:{tiers:[
-  {n:'초급 탑승서',d:'레오 둘, 라키오 둘',rank:1,pets:['lion_green','lion_tawny','dino_blue','dino_yellow'],gift:['lion_green','lion_tawny','dino_blue','dino_yellow']},
-  {n:'중급 탑승서',d:'타이거 둘, 러너 둘',rank:2,pets:['sand','brook','flamecrest','wavecrest'],gift:['sand','brook','flamecrest','wavecrest']},
-  {n:'고급 탑승서',d:'귀한 펫과 사신수',rank:3,pets:['lion_gold','silverhorn','silver_cragdragon','wyvern','cheongryong','baekho','jujak','hyeonmu'],gift:['lion_gold','silverhorn']}],
-  more:[['grass','lion_tawny',3],['grass','dino_yellow',3],['south','lion_tawny',3],['south','dino_yellow',3],['jungle','lion_green',3],['jungle','dino_blue',3],['lake','brook',3],['coast','brook',4],['dry','sand',5],['volcano','flamecrest',4],['jungle','wavecrest',3],['aurora','lion_gold',2],['highland','silverhorn',3]]},
+  {n:'초급 탑승서',d:'레오, 라키오',need:{lv:10,q:3,rank:1},pets:['lion_green','lion_tawny','lion_red','lion_gold','dino_blue','dino_yellow','dino_brown','dino_red']},
+  {n:'중급 탑승서',d:'혼, 라노',need:{lv:60,rank:4,tok:4},pets:['tidehorn','jadehorn','emberhorn','silverhorn','river_cragdragon','jade_cragdragon','ruby_cragdragon','silver_cragdragon']},
+  {n:'고급 탑승서',d:'사신수',need:{lv:120,rank:5,rb:3,duel:1},pets:['hyeonmu','baekho','jujak','cheongryong']}],
+  old:{sand:2,brook:2,flamecrest:2,wavecrest:2,wyvern:3}},
+ /* ===== 펫 서열 (2026-12-26 정함. 새 펫을 만들 때도 지킨다) =====
+    1 사신수 넷: 환생한 뒤에만 포획할 수 있고 언제나 가장 세다. 새로 만드는 펫은 사신수보다 세거나 비슷하게 생기면 안 된다
+    2 라노: 골라노가 가장 세고 가장 구하기 어렵다. 그다음 모가라노, 그다음 오가라노와 올라노
+    3 랩터 다섯. 그 아래가 나머지 모든 펫 (tests/v38/s118_tier.js 가 순서를 확인한다)
+    pow 데리고 있는 펫의 능력치에 곱하는 값 (야생과 보스는 그대로), cap 포획 기본 확률, seal 환생해야 포획할 수 있는 펫, noegg 알과 장터와 선물에서 나오지 않는 펫 */
+ tier:{seal:{pets:['hyeonmu','baekho','jujak','cheongryong'],rb:1},
+  pow:{hyeonmu:1.43,baekho:1.51,jujak:1.55,cheongryong:1.48,silver_cragdragon:1.6,ruby_cragdragon:1.54,jade_cragdragon:1.5,river_cragdragon:1.46,cerulean_frill:1.7,cinder_frill:1.56,gold_frill:1.63,ruby_frill:1.54,fern_frill:1.63},
+  cap:{silver_cragdragon:.03,ruby_cragdragon:.05,jade_cragdragon:.07,river_cragdragon:.07,cerulean_frill:.13,cinder_frill:.12,gold_frill:.13,ruby_frill:.12,fern_frill:.13,tidehorn:.16,jadehorn:.16,emberhorn:.15,silverhorn:.14,wyvern:.12,mammoth:.12},
+  noegg:['hyeonmu','baekho','jujak','cheongryong','silver_cragdragon','ruby_cragdragon','jade_cragdragon','river_cragdragon','cerulean_frill','cinder_frill','gold_frill','ruby_frill','fern_frill','tidehorn','jadehorn','emberhorn','silverhorn','lion_green','lion_tawny','lion_red','lion_gold','dino_blue','dino_yellow','dino_brown','dino_red','wyvern','mammoth','primelion','sunmane','moonmane','dawnwing','aurorabird'],
+  rare:3}, // 지역 출현표에서 이 퍼센트보다 드문 펫은 「희귀한 짐승」, 발자국, 알, 의뢰로 앞당겨 만날 수 없다
+ maps:['assets/maps/real1.webp','assets/maps/real2.webp','assets/maps/real3.webp','assets/maps/real4.webp'], // 지도 창과 작은 지도의 그림 (대륙 넷). 지형이나 건물이 바뀌면 tools/bake_map.js 로 다시 만든다
+ /* 돌바람 마을 (v38_vilmap.js 가 터를 다시 쓴다). 자리는 화면에서 본 거리 [u 오른쪽, v 아래]. u 와 v 는 둘 다 짝수이거나 둘 다 홀수
+    c 광장 가운데 칸, r 터의 크기, b 건물 {at, t 그림 칸 종류, n 간판 글, i 간판 그림, art 전용 그림이 오면 쓰는 이름(ext/buildings/<art>)}
+    who 그 건물에서 일하는 사람을 문 옆에 세운다, npc·post 사람 자리 (건물 이름을 적으면 그 문에서 떨어진 칸), hubs 마을 문, crit 돌아다니는 짐승, deco 장식 [칸 종류, u, v] */
+ village:{c:[104,162],r:[34,32],bird:[17,3],sym:{n:'부족의 수호석',h:330}, // bird 새 석상(마을 이동) 자리, sym 광장 한가운데의 큰 석상 (그림 o_symbol)
+  b:{inn:{at:[-25,-15],t:41,n:'여관',i:'item_honey',art:'b_inn',who:'여관 주인 다래'},
+   chief:{at:[-14,-20],t:42,n:'족장의 집',i:'mark_quest',art:'b_chief',who:'촌장'},
+   store:{at:[4,-20],t:43,n:'상점',i:'icon_bag',art:'b_store',who:'상인'},
+   smith:{at:[16,-20],t:44,n:'대장간',i:'item_weapon',art:'b_smith',who:'대장장이 무쇠'},
+   hospital:{at:[-27,1],t:45,n:'병원',i:'item_herb',art:'b_hospital',who:'약초꾼'},
+   skill:{at:[28,0],t:46,n:'펫 기술 상점',i:'item_book',art:'b_skill',who:'펫 기술 상점 두리'},
+   home:{at:[-25,17],t:47,n:'내 움집',i:'icon_character',art:'b_home'},
+   pets:{at:[-14,20],t:48,n:'펫 보관소',i:'icon_pet',art:'b_pets',who:'조련사'},
+   bank:{at:[4,20],t:49,n:'은행',i:'stone_pile',art:'b_bank'},
+   arena:{at:[17,19],t:50,n:'결투장',i:'icon_attack',art:'b_arena',who:'투기장지기 불끈'}},
+  npc:{elder:['chief',3,0],shop:['store',3,0],healer:['hospital',3,0],trainer:['pets',3,0],stall:[13,-7],hunter:[-12,-4],kid:[-9,7],guard:[26,-10]},
+  post:{'대장장이 무쇠':['smith',3,0],'여관 주인 다래':['inn',3,0],'펫 기술 상점 두리':['skill',3,0],'투기장지기 불끈':['arena',3,0],'길잡이 바람이':[12,4],'돌탑지기 한울':[-17,-7],'밤장수 어스름':[17,7]},
+  hubs:{start:[-2,8],gate_n:[-6,-28,'마을 북문'],gate_e:[30,-12,'마을 동문'],gate_w:[-5,29,'마을 남문']},
+  crit:[[-13,9],[15,9],[-30,10],[31,13],[-15,29],[17,-29]],
+  patch:[[-17,-1,3.2],[17,1,3.2],[-3,-13,2],[9,-13,2],[-5,13,2],[10,14,2.4],[27,11,3],[-33,8,3],[25,-19,3],[-31,-23,3]], // 풀밭 [u, v, 반지름]
+  deco:[[14,-13,1],[10,16,-8],[12,20,-8],[12,16,-4],[10,-16,8],[15,[-12,12],-10],[15,[-12,12],10],[16,[-9,-3,9],-27],[16,[-9,-1],25],[16,[11,23],25],[16,[-19,21],-9],[16,[-19,21],9],[13,[-19,-15],-3],[13,[15,19],3],[13,[-4,-2],-12],[13,[8,10],-12],[13,[-6,-4],12],[13,[9,11],13],[8,[-9,8,21],-16],[8,[-19,9,22],23],
+   [1,[-18,-16],0],[1,[17,19],1],[1,[26,28],10],[1,[27,29],13],[1,[-34,-32],8],[1,-33,5],[1,[24,26],-20],[1,[-32,-30],-22],[1,[-34,34],-8],[1,[-34,34],16],[1,[-32,32],26],[1,[-18,18],-30],[1,[-20,20],30],[5,[-34,33],-16],[11,[-32,31],24],[7,[-22,-21,-20,-19],29],[7,[22,23,24,25],29],[7,[21,22,23,24],-27]]},
+ /* 야생 출현표 (빈도의 합이 100). 초반에는 흔한 펫만, 귀한 펫은 0.3~2. 여기 없는 지역은 balance.js 와 지역 표 그대로 */
+ wild:{
+  grass:{ppul:34,leaf:34,pond:18,leafcrest:7,brownboar:5,suncrest:2},
+  lake:{pond:42,leaf:22,ppul:16,silver_pig:10,swamp:8,brook:1.2,tongtong:.8},
+  south:{ppul:28,leaf:22,suncrest:20,brownboar:16,apricot_pig:9,vine:3,sand:1.2,ppangppang:.8},
+  jungle:{swamp:34,ember:22,leafcrest:14,greenboar:12,wavecrest:8,vine:6,fang:1.5,lion_green:1,dino_blue:.8,mallang:.7},
+  coast:{pond:30,swamp:26,spotted_pig:16,wavecrest:14,brook:8,sand:4.2,dino_yellow:1,tosil:.8},
+  volcano:{ember:38,coal:32,rock:16,flamecrest:9,dusk:4,dino_red:1},
+  cave:{rock:32,coal:32,ember:24,horned_boar:6,dusk:4,dino_brown:1.2,lion_red:.8},
+  dry:{sand:26,ashcrest:20,coal:19,rock:16,goldboar:12,fang:4,lion_tawny:1.2,dino_yellow:1,ttungtti:.8},
+  sandcave:{rock:32,coal:24,sand:20,horned_boar:12,goldboar:6,dusk:4.6,dino_brown:1.4},
+  highland:{fang:27,dusk:26,rock:26,brook:18,lion_green:1.5,lion_tawny:1.5},
+  windcave:{rock:32,dusk:26,fang:20,coal:20,lion_red:1.5,lion_gold:.5},
+  icelake:{icegator:30,frostneck:22,snowcrest:22,pond:14,brook:12},
+  steam:{ember:34,vine:20,swamp:22,flamecrest:16,steamback:8},
+  glacier:{frostmane:24,icegator:23,snowbird:23,frosthorn:15,snowtiger:7,rock:7,mammoth:1},
+  aurora:{snowcrest:20,snowbird:20,frosthorn:20,snowtiger:20,frostneck:19.2,lion_gold:.8},
+  icecave:{icegator:28,frostneck:27,frosthorn:18,rock:18,snowtiger:9},
+  primal:{fossilcrest:42,amberneck:32,vine:16,boltfang:8.4,jadehorn:.8,fern_frill:.8},
+  starfall:{magmahorn:33,boltfang:25,fossilcrest:20,amberneck:19,primelion:1.4,emberhorn:.8,cinder_frill:.8},
+  abyss:{magmahorn:40,amberneck:33,boltfang:24,primelion:1.5,emberhorn:1.5},
+  goldfield:{cloudsheep:38,cloudcrest:30,suncrest:15,goldhorn:15,silverhorn:.8,gold_frill:.7,lion_gold:.5},
+  bloomwood:{bloomhare:40,cloudsheep:25,leafcrest:17,skyfang:15.8,dawnwing:1.5,ruby_frill:.7},
+  mirrorlake:{pearlneck:32,cloudcrest:23,icegator:14,skyfang:14,bloomhare:14.5,tidehorn:1.5,cerulean_frill:.7,river_cragdragon:.3},
+  skytemple:{goldhorn:33,skyfang:26,pearlneck:25,bloomhare:12.7,dawnwing:2,sunmane:1,jade_cragdragon:.3},
+  cave_3:{rock:42,coal:33,dusk:23.5,lion_red:1.5},
+  sandcave_4:{rock:40,sand:40,horned_boar:18,dino_brown:2},
+  windcave_4:{dusk:40,rock:38,shadefang:20.5,silverhorn:1.5},
+  windcave_5:{shadefang:42,dusk:30,fang:25,silverhorn:1.5,jadehorn:1.5},
+  icecave_7:{frosthorn:49,snowtiger:25,steamback:24.5,tidehorn:1.5},
+  abyss_6:{magmahorn:34,coal:40,gloombeak:24,emberhorn:2},
+  abyss_7:{starhorn:38,amberneck:25,boltfang:36.5,wyvern:.5},
+  abyss_9:{starhorn:42,boltfang:54.4,moonmane:3,river_cragdragon:.3,jade_cragdragon:.3},
+  abyss_10:{starhorn:30,magmahorn:38,boltfang:29.6,primelion:2,ruby_cragdragon:.3,silver_cragdragon:.1},
+  skyhall_6:{skyfang:42,bloomhare:41,dawnwing:17},
+  skyhall_7:{skyfang:36,goldhorn:36,dawnwing:25,sunmane:3}},
  /* 펫 기술. 모든 펫은 공격과 방어를 할 줄 알고, 나머지는 여기 있는 공통 기술을 배운다. n 이름, d 한 줄 설명, p 값, bk 기술서의 물건 이름표, auto 저절로 되는 기술, q 상점에서 열리는 퀘스트 {t 글, f 세는 것, n 수}
     k: m 위력, x 때리는 횟수, all 적 모두, miss 빗나갈 확률, h 회복, fx 상태 이상, up 다음 공격이 몇 배, p 저절로 될 확률. max 한 마리가 더 배우는 수(공격, 방어를 빼고), gift 예전부터 키우던 펫이 있으면 주는 기술서 */
  skills:{max:2,gift:['double','sweep','deadly','guard'],list:{

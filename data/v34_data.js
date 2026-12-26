@@ -48,9 +48,9 @@ window.V34={v:1,
  /* ----- 진화 -----  from → to. lv 레벨, bond 친밀도, item {재료: 개수}, ch 줄거리 단계(8 = 2장을 끝냄), chn 그 조건의 설명
   표에 없는 종은 각성(같은 모습, 능력치 12% 오름: Lv24, 친밀도 60, 대표 속성 결정 3개)을 할 수 있다. 새 모습이 필요한 진화형은 docs 의 그래픽 요청서에 있다 */
  evo:[{from:'apricot_pig',to:'brownboar',lv:12,bond:20,item:{e_earth:1}},{from:'brownboar',to:'greenboar',lv:22,bond:40,item:{e_earth:2}},{from:'spotted_pig',to:'horned_boar',lv:16,bond:30,item:{e_wind:2}},
-  {from:'fang',to:'lion_green',lv:16,bond:30,item:{e_earth:2}},{from:'dusk',to:'lion_red',lv:18,bond:30,item:{e_fire:2}},{from:'sand',to:'lion_tawny',lv:14,bond:30,item:{e_wind:2}},{from:'lion_tawny',to:'lion_gold',lv:26,bond:60,item:{e_wind:3,core:1}},
-  {from:'cerulean_frill',to:'river_cragdragon',lv:18,bond:40,item:{e_water:2},ch:8,chn:'2장을 끝낸다'},{from:'ruby_frill',to:'ruby_cragdragon',lv:20,bond:40,item:{e_fire:2},ch:8,chn:'2장을 끝낸다'},
-  {from:'fern_frill',to:'jade_cragdragon',lv:22,bond:40,item:{e_earth:3},ch:8,chn:'2장을 끝낸다'},{from:'gold_frill',to:'silver_cragdragon',lv:24,bond:50,item:{e_wind:3},ch:8,chn:'2장을 끝낸다'}],
+  {from:'fang',to:'lion_green',lv:35,bond:70,item:{e_earth:8,core:1}},{from:'dusk',to:'lion_red',lv:40,bond:70,item:{e_fire:8,core:1}},{from:'sand',to:'lion_tawny',lv:35,bond:70,item:{e_wind:8,core:1}},{from:'lion_tawny',to:'lion_gold',lv:60,bond:90,item:{e_wind:15,core:5}},
+  {from:'cerulean_frill',to:'river_cragdragon',lv:85,bond:100,item:{e_water:30,core:15},ch:12,chn:'3장을 끝낸다'},{from:'fern_frill',to:'jade_cragdragon',lv:85,bond:100,item:{e_earth:30,core:15},ch:12,chn:'3장을 끝낸다'},
+  {from:'ruby_frill',to:'ruby_cragdragon',lv:95,bond:100,item:{e_fire:40,core:20},rb:1},{from:'gold_frill',to:'silver_cragdragon',lv:110,bond:100,item:{e_wind:50,core:30,giantheart:10},rb:2}],
  // 도감 수집 보상 [포획한 종 수, 보상], 탐험 보상 [찾은 곳 수, 보상]
  dexReward:[[5,{sh:200,item:[['honey',2]]}],[10,{sh:400,mat:[['e_earth',1],['e_water',1],['e_fire',1],['e_wind',1]]}],[20,{sh:800,gear:[['acc','tamebell']]}],[30,{sh:1500,item:[['elixir',5]],mat:[['core',1]]}],[40,{sh:3000,mat:[['core',2]]}],[52,{sh:8000,mat:[['core',3]]}],[57,{sh:10000,mat:[['core',3]]}]],
  exploreReward:[[8,{sh:200,item:[['lure',3]]}],[16,{sh:500,mat:[['ore',5]],item:[['elixir',1]]}],[26,{sh:1000,mat:[['e_earth',1],['e_water',1],['e_fire',1],['e_wind',1]]}],[36,{sh:2500,mat:[['core',1]]}]]

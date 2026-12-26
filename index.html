@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-26 16:52 KST'</script>
+<script>window.__BUILD='2026-12-26 22:37 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -588,6 +588,38 @@ cave:{n:'붉은 산 동굴',m:gen(22,14,5,{grass:0,water:4,wall:.12,path:[[0,7],
 const WD=(()=>{const w=window.WORLD;return w&&Array.isArray(w.T)&&Array.isArray(w.F)&&Array.isArray(w.Z)&&w.T.length==w.h&&Array.isArray(w.zones)&&w.start?w:null})();
 const LAND=WD?(()=>{const dec=r=>r.replace(/(\D)(\d+)/g,(m,c,n)=>c.repeat(+n)),TC={'.':0,T:1,g:2,w:3,'=':4,H:5,c:6,F:7,J:8,M:9,S:10,h:11,m:12,p:13,W:14,O:15,o:16,l:17,K:18,D:4,x:22};
  return{m:WD.T.map(r=>[...dec(r)].map(c=>TC[c]??0)),F:WD.F.map(dec),Z:WD.Z.map(dec),w:WD.w,h:WD.h,K:WD.K,ox:WD.ox,oy:WD.oy,px:(WD.ox-WD.oy)*32,py:(WD.ox+WD.oy)*16}})():null;
+/* ---------- 돌바람 마을 새 배치 (12-26 밤) ---------- 값은 V38.village. LAND 를 읽은 바로 뒤, 사람과 문을 놓기 전에 마을 터의 칸만 다시 쓴다
+   화면 좌표로 생각한다: u = x-y (오른쪽으로 32px), v = x+y (아래로 16px). at:[u,v] 는 광장 가운데(c)에서 떨어진 거리
+   집 한 채: 기준 칸(ax,ay)에 그림, 둘레 칸은 막고, 문은 바로 앞 칸(ax,ay+1). 문 앞 여섯 칸은 언제나 비워 둔다 */
+const VL38=LAND&&window.V38&&V38.village||null,VB38={};
+function vlCell(u,v){const[cx,cy]=VL38.c;return[cx+(u+v)/2,cy+(v-u)/2]}
+if(VL38){const[cx,cy]=VL38.c,[RU,RV]=VL38.r,m=LAND.m,F=LAND.F.map(r=>null),fg=(x,y,c)=>{(F[y]||(F[y]=LAND.F[y].split('')))[x]=c},Z=LAND.Z,vz=String.fromCharCode(97+WD.zones.indexOf('village')),
+  hs=(x,y,s)=>{let n=(Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(s,2246822519))|0;n=Math.imul(n^n>>>13,1274126177);return((n^n>>>16)>>>0)/4294967296},keep=new Set(),K=(x,y)=>y*LAND.w+x;
+ // 터: 모서리가 둥근 네모(화면에서). 가장자리 바깥 네 칸은 풀밭
+ for(let y=cy-40;y<=cy+40;y++)for(let x=cx-40;x<=cx+40;x++){const u=x-y-(cx-cy),v=x+y-(cx+cy),a=Math.abs(u)/RU,b=Math.abs(v)/RV,d=Math.pow(a**4+b**4,.25)+(hs(x>>1,y>>1,3)-.5)*.07;if(d>1.12)continue;
+  const zr=Z[y];if(d<=1.06&&zr[x])Z[y]=zr.slice(0,x)+vz+zr.slice(x+1);const road=d>.95&&m[y][x]==4;m[y][x]=road||d<=.93?4:d<1.03&&hs(x,y,5)<.05?2:0;fg(x,y,d<=.93?'n':road?'p':'g')}
+ for(const[u,v,q]of VL38.patch||[]){const[x0,y0]=vlCell(u,v).map(Math.round);for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++)if(Math.hypot(x,y)<=q+(hs(x0+x,y0+y,9)-.5)*.8&&m[y0+y][x0+x]==4){fg(x0+x,y0+y,'g');m[y0+y][x0+x]=hs(x0+x,y0+y,7)<.18?2:0}}
+ const pave=(x,y)=>{if(m[y]&&F[y]){fg(x,y,'P');keep.add(K(x,y))}},line=(p,q)=>{let[x,y]=p;for(let i=0;i<90&&(x!=q[0]||y!=q[1]);i++){pave(x,y);const dx=q[0]-x,dy=q[1]-y;if(Math.abs(dx)>=Math.abs(dy))x+=Math.sign(dx);else y+=Math.sign(dy);}pave(x,y)};
+ // 광장: 한가운데에 마을을 상징하는 큰 석상(칸 51), 그 옆에 마을 이동용 새 석상(칸 9). 둘레를 돌로 깐다
+ for(let y=-7;y<=7;y++)for(let x=-7;x<=7;x++)if(Math.hypot(x,y)<=6.6)pave(cx+x,cy+y);for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)if(Math.abs(x)+Math.abs(y)<4)m[cy+y][cx+x]=22;m[cy][cx]=51;
+ if(VL38.bird){const[x,y]=vlCell(...VL38.bird);for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++)pave(x+a,y+b);m[y][x]=9;m[y-1][x]=m[y][x-1]=22}
+ for(const k in VL38.b){const b=VL38.b[k],[ax,ay]=vlCell(...b.at);VB38[k]={...b,x:ax,y:ay,d:[ax,ay+1]};for(const[a,c]of[[-1,0],[-2,0],[-2,1],[-1,1],[-1,-1],[0,-1],[1,-1],[0,-2],[1,-2]])m[ay+c][ax+a]=22;m[ay][ax]=b.t;
+  for(let c=1;c<=4;c++)for(let a=-1;a<=1;a++)if(m[ay+c][ax+a]!=22){m[ay+c][ax+a]=4;keep.add(K(ax+a,ay+c))}for(const[a,c]of[[1,0],[2,0],[2,1],[1,1],[2,2],[1,3],[-1,3]])keep.add(K(ax+a,ay+c));line([ax,ay+2],[cx+Math.sign(ax-cx)*4,cy+Math.sign(ay+2-cy)*4])}
+ // 장식 [종류, u, v]. 길과 문 앞은 비켜 간다. 좌우로 하나씩 놓으려면 u 를 배열로
+ for(const[t,us,v]of VL38.deco)for(const u of Array.isArray(us)?us:[us]){const[x,y]=vlCell(u,v);if(!Number.isInteger(x)||!m[y]||m[y][x]>4||keep.has(K(x,y)))continue;m[y][x]=t}
+ for(const y in F)if(F[y])LAND.F[y]=F[y].join('');
+ // 이름표와 자리들
+ const V35=window.V35,B=V35.bld||{};for(const k of['chief','hospital','store','bank'])if(VB38[k]&&B[k]){B[k].at=[VB38[k].x,VB38[k].y];B[k].door=VB38[k].d}if(V35.home&&VB38.home){V35.home.at=[VB38.home.x,VB38.home.y];V35.home.door=VB38.home.d}
+ for(const k in VL38.hubs){const h=WD.hubs[k],[u,v,n]=VL38.hubs[k],[x,y]=vlCell(u,v);if(h){h.x=x;h.y=y;h.n=n||h.n}}// 지도 그림은 tools/bake_map.js 가 실제 지형으로 만든다
+ WD.start.x=cx+3;WD.start.y=cy+5;
+ for(const k in VL38.npc)WD.npc[k]=vlSpot(VL38.npc[k]);
+ WD.crit=(WD.crit||[]).map((p,i)=>{const u=p[0]-p[1]-(cx-cy),v=p[0]+p[1]-(cx+cy);if(Math.abs(u)>RU+4||Math.abs(v)>RV+4)return p;const q=VL38.crit[i%VL38.crit.length],[x,y]=vlCell(...q);return[x,y,...p.slice(2)]})}
+// 사람 자리: [건물, dx, dy] 는 그 건물의 문에서, [u, v] 는 광장에서
+function vlSpot(p){if(typeof p[0]=='string'){const b=VB38[p[0]];return[b.d[0]+p[1],b.d[1]+p[2]]}return vlCell(...p)}
+
+// 지도 그림은 실제 지형을 줄여 그린 것을 쓴다 (V38.maps, tools/bake_map.js)
+if(WD&&window.V38&&V38.maps)[['c2',1],['c3',2],['c4',3]].forEach(([k,i])=>{if(WD[k]&&V38.maps[i])WD[k].img=V38.maps[i]});
+
 // 두 번째 대륙(data/world2.js)은 같은 칸 배열의 아래쪽에 이어 붙어 있다. LC(y) 는 그 줄이 속한 대륙의 지도 그림 정보 (v3.6)
 const C2=WD&&WD.c2||null,C2Y=C2?C2.y0:1e9,C3=WD&&WD.c3||null,C3Y=C3?C3.y0:1e9,C4=WD&&WD.c4||null,C4Y=C4?C4.y0:1e9,isC4=y=>y>=C4Y,isC3=y=>y>=C3Y&&y<C4Y,isC2=y=>y>=C2Y&&y<C3Y,LCA=LAND&&{K:LAND.K,ox:LAND.ox,oy:LAND.oy,px:LAND.px,py:LAND.py,pic:WD.pic,im:'world',sea:'#2f7fcf',n:'돌바람 대륙'},LCB=C2&&{K:C2.K,ox:C2.ox,oy:C2.oy,px:(C2.ox-C2.oy)*32,py:(C2.ox+C2.oy)*16,pic:C2.pic,im:'world2',sea:'#2a6aa8',n:'하얀숨 대륙'},LCC=C3&&{K:C3.K,ox:C3.ox,oy:C3.oy,px:(C3.ox-C3.oy)*32,py:(C3.ox+C3.oy)*16,pic:C3.pic,im:'world3',sea:'#216ca3',n:'태고의 섬'},LCD=C4&&{K:C4.K,ox:C4.ox,oy:C4.oy,px:(C4.ox-C4.oy)*32,py:(C4.ox+C4.oy)*16,pic:C4.pic,im:'world4',sea:'#a9cdf2',n:'하늘마루'},LC=y=>isC4(y)?LCD:isC3(y)?LCC:isC2(y)?LCB:LCA;
 // 지금 있는 대륙 (굴이나 집 안이면 나가는 문이 있는 쪽)
@@ -638,7 +670,7 @@ if(LAND){
  // 태고의 섬의 땅속 깊은 굴
  if(D.abyss_d&&(o=door('abyss_d','abyss',1,8)))MAPS.abyss={n:'땅속 깊은 굴',m:gen(32,17,83,{grass:0,water:.05,wall:.08,path:[[0,8],[7,8],[7,13],[15,13],[15,4],[23,4],[23,11],[29,11]]}),...CV,npcs:[],gr:'#4a3a3c',gr2:'#5a4644',pc:'#7a5a4a',tx:['volcanic','stone','cpath','lava'],vig:'30,6,0',c3:1,exits:[{x:0,y:8,to:'starfall',tx:o[0],ty:o[1]}],enc:E([['magmahorn',3]],[47,53],[2,4],['front','mixed','back'])};
  (WD.crit||[]).forEach((p,i)=>LCRIT.push([['vine','leaf','pond','ppul','fang'][i%5],p[0],p[1],i%5]));
- if(window.RES&&window.RES.textures&&!window.RES.textures.world)window.RES.textures.world=WD.img||'assets/maps/world.jpg'}
+ if(window.RES&&window.RES.textures&&!window.RES.textures.world)window.RES.textures.world=WD.img||'assets/maps/world.jpg';if(window.V38&&V38.maps&&window.RES&&window.RES.textures)window.RES.textures.world=V38.maps[0]}
 // 지도 창에 적는 지역 목록과 갈 수 있는지
 const LWAY=()=>Object.keys(MAPS).filter(k=>MAPS[k].land||MAPS[k].cave&&!MAPS[k].base38).map(k=>{const M=MAPS[k],t=TOUGH[k];return[k,M.enc?`권장 Lv${M.enc.lv[0]}~${M.enc.lv[1]}`:'쉬고 물건을 살 수 있다']});
 const lopen=()=>{const o={};for(const k in MAPS){const M=MAPS[k],e=LANDX.find(e=>e.to==k);o[k]=!zshut(M)&&!(e&&e.need&&S.q<e.need)}return o};
@@ -678,7 +710,7 @@ function landHeal(){if(inC4())return landNear(...C4.start);if(inC3())return land
 // 다음에 갈 곳 (노란 화살표)
 function landGuide(){const M=MAPS[S.map],home=S.q==0||(S.q==1&&q1ok())||(S.q==2&&S.kills>=6)||(S.q==3&&S.boss);if(S.q>=4)return null;
  if(!M.land){if(S.map=='cave'&&S.q==3&&!S.boss)return M.npcs[0];return M.exits[0]||null}
- if(home)return LNPC.find(p=>p.n=='촌장')||null;if(S.q==1)return THF.n&&!THF.run?THF.n:zonePt('grass');if(S.q==2)return S.map=='jungle'?null:zonePt('jungle');return LANDX.find(e=>e.to=='cave')||null}
+ if(home)return LNPC.find(p=>p.n=='촌장')||null;if(S.q==1)return e1Guide();if(S.q==2)return S.map=='jungle'?null:zonePt('jungle');return LANDX.find(e=>e.to=='cave')||null}
 
 /* ----- 바닥: 화면의 1/9쯤 되는 조각으로 나눠 필요할 때 굽는다 (대륙 전체를 한 장으로 구우면 휴대폰이 못 버틴다).
  한 프레임에 한 조각만 구워 걷는 동안 끊기지 않게 한다 ----- */
@@ -778,7 +810,7 @@ function landPen(x,w){return{lab(X,Y,t,col='#fff',sz=20){x.font=sz+'px '+FONT;x.
 function landWorld(c){const C=LC(MCY),PW=C.pic[0],PH=C.pic[1],w=836,h=Math.round(w*PH/PW),x=c.getContext('2d'),q=w/PW,im=landIm(MCY),M=MAPS[S.map],same=n=>contOf(n.y)==contOf(MCY);c.width=w;c.height=h;x.fillStyle=C.sea;x.fillRect(0,0,w,h);if(im)x.drawImage(im,0,0,w,h);
  const{lab,dot}=landPen(x,w),at=(gx,gy)=>{const[u,v]=g2p(gx,gy);return[u*q,v*q]};
  for(const id in WD.hubs){const hb=WD.hubs[id],[X,Y]=at(hb.x,hb.y),seen=S.seen&&S.seen[id];const small=/^m?gate_|^cross$|^dock$/.test(id)||!!WD.doors[id];if(WD.doors[id]||!same(hb))continue;dot(X,Y,seen?'#ffe066':'rgba(255,255,255,.6)',small?4:seen?7:5);if(!small)lab(X,Y-12,seen?hb.n:'?',seen?'#fff':'#efe6d2',seen?19:17)}
- for(const e of LANDX){if(!same(e))continue;const[X,Y]=at(e.x,e.y),ok=!(e.need&&S.q<e.need);dot(X,Y,ok?'#6fe6ff':'#8a8f96',7);if(S.seen&&S.seen['d_'+e.to])lab(X,Y+27,MAPS[e.to].n,'#c8f4ff',17)}
+ for(const e of LANDX){if(!same(e)||vlOwn(e))continue;const[X,Y]=at(e.x,e.y),ok=!(e.need&&S.q<e.need);dot(X,Y,ok?'#6fe6ff':'#8a8f96',7);if(S.seen&&S.seen['d_'+e.to])lab(X,Y+27,MAPS[e.to].n,'#c8f4ff',17)}
  let px=S.x,py=S.y;if(!M.land){const e=LANDX.find(e=>e.to==S.map);if(e){px=e.x;py=e.y}}if(contOf(py)==contOf(MCY)){const[X,Y]=at(px,py);dot(X,Y,'#fff',10);dot(X,Y,'#e2452c',7);lab(X,Y-16,'나','#ffe066',22)}
  c.setAttribute('role','img');c.setAttribute('aria-label',`${C.n} 지도. 지금 있는 곳은 ${M.n}.`)}
 // 이 지역 지도: 지금 자리 둘레를 크게
@@ -786,8 +818,8 @@ function landArea(c){const M=MAPS[S.map],w=660,h=450,x=c.getContext('2d'),[pu0,p
  const{lab,dot}=landPen(x,w),at=(gx,gy)=>{const[u,v]=g2p(gx,gy);return[(u-pu+RW)*q,(v-pv+RH)*q]},inb=(X,Y)=>X>-20&&Y>-20&&X<w+20&&Y<h+20;
  for(const id in WD.hubs){const hb=WD.hubs[id],[X,Y]=at(hb.x,hb.y);if(same(hb)&&inb(X,Y)&&S.seen&&S.seen[id]){dot(X,Y,'#fff3c2',6);lab(X,Y-12,hb.n,'#fff',19)}}
  spots(S.map).forEach((p,i)=>{if(grown(S.map,i)){const[X,Y]=at(p[0],p[1]);if(inb(X,Y))dot(X,Y,'#ff9ed2',6)}});
- for(const e of LANDX){const[X,Y]=at(e.x,e.y);if(same(e)&&inb(X,Y)){dot(X,Y,'#6fe6ff',8);lab(X,Y+28,MAPS[e.to].n,'#c8f4ff',19)}}
- for(const n of LNPC){if(n.ob||!same(n)||(n.hide&&n.hide()))continue;const[X,Y]=at(n.x,n.y);if(inb(X,Y)){dot(X,Y,'#ffe066',7);lab(X,Y-12,n.n,'#fff',18)}}
+ for(const e of LANDX){const[X,Y]=at(e.x,e.y);if(same(e)&&inb(X,Y)){dot(X,Y,'#6fe6ff',8);if(!vlOwn(e))lab(X,Y+28,MAPS[e.to].n,'#c8f4ff',19)}}vlLabs(at,same,inb,lab);
+ for(const n of LNPC){if(n.ob||!same(n)||(n.hide&&n.hide()))continue;const[X,Y]=at(n.x,n.y);if(inb(X,Y)){dot(X,Y,'#ffe066',7);if(!vlOwn(n))lab(X,Y-12,n.n,'#fff',18)}}
  {const X=(pu0-pu+RW)*q,Y=(pv0-pv+RH)*q;if(inb(X,Y)){dot(X,Y,'#fff',10);dot(X,Y,'#e2452c',7);lab(X,Y+30,'나','#ffe066',22)}}
  c.setAttribute('role','img');c.setAttribute('aria-label',`${M.n} 둘레 지도. 지금 동 ${S.x} 남 ${S.y}`)}
 const DX=[0,-1,1,0],DY=[1,0,0,-1];
@@ -830,7 +862,7 @@ let chRes=null,chTop=false;
 function choose(opts,top){return new Promise(res=>{const b=$('btns');if(skipT&&!(opts.length==1&&/^다음/.test(opts[0]))){skipT=false;if(skipL)log(skipL);skipL=''}b.textContent='';b.className=(opts.some(o=>o.ic)?'cmd':'')+(B&&B.tg?' tgm':'')+(opts.some(o=>o.ic=='patk')?UISK.icon_pet_attack?' petg':' petc':'');opts.forEach((o,i)=>{const e=document.createElement('button');if(o.ic){e.append(uiIco(UIIC[o.ic],ICON[o.ic],28),mkEl('span',o.t))}else e.textContent=(opts.length>1?(i+1)+'. ':'')+(o.t||o);if(o.dis)e.disabled=true;e.onclick=()=>{snd('tap');chRes=null;b.textContent='';pending=null;ui();res(i)};b.append(e)});chRes=()=>{chRes=null;b.textContent='';pending=null;ui();res(-1)};chTop=!!top;pending=b;ui()})}
 async function talk(lines){for(const l of lines){log(l);if(skipT)continue;await choose(['다음 ▸'])}}
 async function msg(t,ms=750){log(t);hud();await sleep(B&&autoOn()?ms*.6:ms)}
-function goal(){return['마을 북서쪽 큰 돌집 앞에 있는 촌장을 눌러 말을 걸어 보자.',q1ok()?'촌장에게 돌아가자.':`초원에서 열매 도둑을 쫓아가자. (${Math.min(3,S.fl.thf|0)}/3)`,`동북쪽 안개 밀림에서 짐승을 물리치자. (${Math.min(S.kills,6)}/6) 다 하면 촌장에게.`,S.boss?'촌장에게 돌아가 소식을 전하자.':'마을 북쪽 붉은 산 동굴 깊은 곳의 주인을 쓰러뜨리자.','부족에 평화가 찾아왔다. 자유롭게 펫을 모으고 키워 보자.'][S.q]}
+function goal(){return['마을 북서쪽 큰 돌집 앞에 있는 촌장을 눌러 말을 걸어 보자.',e1Goal(),`동북쪽 안개 밀림에서 짐승을 물리치자. (${Math.min(S.kills,6)}/6) 다 하면 촌장에게.`,S.boss?'촌장에게 돌아가 소식을 전하자.':'마을 북쪽 붉은 산 동굴 깊은 곳의 주인을 쓰러뜨리자.','부족에 평화가 찾아왔다. 자유롭게 펫을 모으고 키워 보자.'][S.q]}
 function idle(){$('goal').textContent='퀘스트 · '+goal();hud();ui();if(S.map=='grass'&&S.q>0)tip('wild');else if(S.hero.pts>0)tip('level');else if(S.hero.hp<st(S.hero).mhp*.35)tip('low');else{const p=activePet();if(p&&rideOK(p.id)&&!S.ride)tip('ride');else if(MAPS[S.map].enc&&S.bw>=3&&!AUTO.on)tip('auto')}}
 function hud(){if(S.ride){const p=activePet();if(!p||!rideOK(p.id))S.ride=false}const h=S.hero,L=sideLines();locSet(MAPS[S.map]);$('loc').title=`동 ${S.x} 남 ${S.y}`;$('sh').textContent='스톤 '+S.sh.toLocaleString('en-US');$('qi').textContent=L.length?'퀘스트 · '+L[0]:'';$('qi').hidden=!L.length;$('b0').classList.toggle('low',h.hp<st(h).mhp*.35);actKey='';actUI();miniKey=''}
 function gain(u,x){u.xp+=x;const out=[];while(u.xp>=need(u.lv)&&u.lv<LVMAX){u.xp-=need(u.lv);const o=st(u);if(!u.hero)petGrow(u);u.lv++;const n=st(u);u.hp+=n.mhp-o.mhp;let t=`${nm(u)}의 레벨이 ${u.lv}${j(''+u.lv,'으로','로')} 올랐다!`;
@@ -1162,9 +1194,9 @@ function guide(){if(LAND)return landGuide();const M=MAPS[S.map],back={village:0,
 
 /* ---------- 마을 사람들 ---------- */
 async function elder(){
- if(S.q==0){await talk(['촌장: 나루야, 이제 너도 부족의 사냥꾼이 될 나이구나.','촌장: 그런데 간밤에 곳간의 열매를 훔쳐 달아난 녀석이 있단다. 발이 아주 빠르더구나.','촌장: 초원으로 달아났으니 벗과 함께 쫓아가 보거라. 세 번만 몰면 지쳐서 멈출 게다.']);rwd(ST38.q0);wearUp(ST38.q0);S.q=1;tip('mark')}
- else if(S.q==1){if(!q1ok())await talk(['촌장: 열매 도둑은 아직 초원에 있단다. 세 번만 몰면 지쳐서 멈출 게다.']);else{await talk([S.fl.thf>=4?'촌장: 허허, 그 도둑이 벗이 되었다고? 배가 고팠던 게로구나. 잘했다.':'촌장: 벗이 생겼구나! 훌륭하다.','촌장: 요즘 동북쪽 안개 밀림의 짐승들이 사나워졌단다. 여섯 마리만 물리쳐 기세를 꺾어 다오.','촌장: 동문을 나서 호숫가 길을 따라가다 다리를 건너면 밀림이란다.','안개 밀림으로 가는 길이 열렸다.']);rwd(ST38.q1);S.q=2;S.kills=0;save()}}
- else if(S.q==2){if(S.kills<6)await talk([`촌장: 밀림의 짐승을 여섯 마리 물리쳐 다오. 지금까지 ${S.kills}마리로구나.`]);else{await talk(['촌장: 수고했다. 그런데 짐승들이 사나워진 까닭을 알아냈단다.','촌장: 붉은 산 동굴의 주인 타오름이 깨어나 온 숲을 달구고 있어. 네가 가서 잠재워 다오.','촌장: 이 뼈창을 가져가거라. 화 속성 짐승에게는 수 속성의 벗이 힘이 될 게다.','뼈창을 받았다! 마을 북쪽 붉은 산 동굴로 가는 길이 열렸다.']);if(WEP[S.hero.wep].v<WEP.spear.v)S.hero.wep='spear';rwd(ST38.q2);S.q=3}}
+ if(S.q==0){await talk(['촌장: 왔구나, 나루야. 오늘은 네 성년식이란다.','촌장: 부족의 사냥꾼은 평생을 함께할 벗과 길을 떠나지. 네 벗을 고르거라.']);if(!S.fl.st0)await starterWin();mode='talk';ui();await talk(['촌장: 좋은 눈빛이구나. 이 돌도끼도 가져가거라.','촌장: 먼저 마을 밖 초원에서 벗과 손발을 맞춰 보거라. 세 번만 이기면 감이 올 게다.']);S.q=1;S.fl.e1=0;S.fl.ew=0;tip('mark')}
+ else if(S.q==1){if(!q1ok())await talk([['촌장: 초원에서 짐승과 세 번 겨뤄 이겨 보거라.','촌장: 간밤에 곳간의 열매가 사라졌는데, 초원으로 달아난 녀석을 보았다더구나.','촌장: 대장장이 무쇠가 재료만 있으면 좋은 도끼를 만들어 준단다.','촌장: 물빛 호숫가에 대왕 퐁당이가 눌러앉아 물을 못 긷는구나.'][E1()]]);else{await talk(['촌장: 벌써 이만큼 해냈구나! 훌륭하다.','촌장: 요즘 동북쪽 안개 밀림의 짐승들이 사나워졌단다. 여섯 마리만 물리쳐 기세를 꺾어 다오.','촌장: 동문을 나서 호숫가 길을 따라가다 다리를 건너면 밀림이란다.','안개 밀림으로 가는 길이 열렸다.']);rwd({...ST38.q1,xp:qXp()});S.q=2;S.kills=0;save()}}
+ else if(S.q==2){if(S.kills<6)await talk([`촌장: 밀림의 짐승을 여섯 마리 물리쳐 다오. 지금까지 ${S.kills}마리로구나.`]);else{await talk(['촌장: 수고했다. 그런데 짐승들이 사나워진 까닭을 알아냈단다.','촌장: 붉은 산 동굴의 주인 타오름이 깨어나 온 숲을 달구고 있어. 네가 가서 잠재워 다오.','촌장: 이 뼈창을 가져가거라. 화 속성 짐승에게는 수 속성의 벗이 힘이 될 게다.','뼈창을 받았다! 마을 북쪽 붉은 산 동굴로 가는 길이 열렸다.']);if(WEP[S.hero.wep].v<WEP.spear.v)S.hero.wep='spear';rwd({...ST38.q2,xp:qXp()});S.q=3}}
  else if(S.q==3){if(!S.boss)await talk(['촌장: 타오름은 마을 북쪽 붉은 산 기슭의 동굴 가장 깊은 곳에 있단다.','촌장: 서두르지 말거라. Lv12쯤 자란 뒤에 수 속성의 벗을 데리고, 약초를 넉넉히 챙겨 가야 한다. 화가 나면 불길이 더 거세지니 끝까지 마음을 놓지 말고.']);else{await talk(['촌장: 산의 열기가 가라앉았구나! 네가 해냈어, 나루야.','촌장: 오늘부터 너는 돌바람 부족의 으뜸 사냥꾼이다.','비늘갑옷과 스톤 300개를 받았다!\n이야기는 여기까지. 이제 자유롭게 펫을 모으고 키워 보자.']);if(ARM[S.hero.arm].v<ARM.scale.v)S.hero.arm='scale';S.sh+=300;S.q=4}}
  else await talk(['촌장: 으뜸 사냥꾼 나루야, 오늘도 벗들과 좋은 하루 보내거라.']);
  save()}
@@ -2003,7 +2035,7 @@ function drawMap(tm){const M=MAPS[S.map],mw=M.m[0].length,mh=M.m.length,k=mv?Mat
  spots(S.map).forEach(([x,y],i)=>{if(!grown(S.map,i))return;const[cx,cy]=iso(x,y);if(vis(cx,cy))L.push({d:x+y,f:()=>{A(g,'o_tuft',cx,cy+4,1);for(let n=0;n<4;n++){const a=n*1.7+x,h=8+n%2*7;g.fillStyle='#ff8cc6';el(g,cx+Math.cos(a)*9,cy-h,3,3);g.fillStyle='#fff3a8';el(g,cx+Math.cos(a)*9,cy-h,1.2,1.2)}const w=reduce?.7:Math.abs(Math.sin(tm/420+i));g.globalAlpha=w;g.fillStyle='#fff';const X=cx+7,Y=cy-24;g.beginPath();g.moveTo(X,Y-7);g.lineTo(X+2,Y-2);g.lineTo(X+7,Y);g.lineTo(X+2,Y+2);g.lineTo(X,Y+7);g.lineTo(X-2,Y+2);g.lineTo(X-7,Y);g.lineTo(X-2,Y-2);g.closePath();g.fill();g.globalAlpha=1}})});
  const gd=mode=='map'?guide():null;
  L.push({d:fx+fy+.01,f:()=>{if(rd)return rider(g,pet,px,py+4,1,S.hd||1,S.dir,tm,false,PAL,S.d8,mv?wd/2.6:null);if(rest){CA='sit';CAT=tm-mvEnd-5000}person(g,px,py+3,S.dir,tm,PAL,mv?wd/1.6:false,1.25,false,S.hd||1,0,S.d8);CA=null}});
- for(const e of M.exits){const[cx,cy]=iso(e.x,e.y);if(vis(cx,cy))L.push({d:e.x+e.y+.02,f:()=>{if(e.st38)hole38(g,cx,cy,e.st38);const a=reduce?.5:.42+Math.sin(tm/260)*.12,gr=g.createLinearGradient(0,cy-84,0,cy);gr.addColorStop(0,'rgba(120,220,255,0)');gr.addColorStop(1,`rgba(120,220,255,${a})`);g.fillStyle=gr;g.fillRect(cx-15,cy-84,30,84);g.fillStyle=`rgba(200,245,255,${a+.2})`;el(g,cx,cy,20,8);label(g,MAPS[e.to].n,cx,cy-90)}})}
+ for(const e of M.exits){const[cx,cy]=iso(e.x,e.y);if(vis(cx,cy))L.push({d:e.x+e.y+.02,f:()=>{if(e.st38)hole38(g,cx,cy,e.st38);const a=reduce?.5:.42+Math.sin(tm/260)*.12,gr=g.createLinearGradient(0,cy-84,0,cy);gr.addColorStop(0,'rgba(120,220,255,0)');gr.addColorStop(1,`rgba(120,220,255,${a})`);g.fillStyle=gr;g.fillRect(cx-15,cy-84,30,84);g.fillStyle=`rgba(200,245,255,${a+.2})`;el(g,cx,cy,20,8);if(!(VL38&&S.map=='village'&&VB38[e.to.slice(2)]))label(g,MAPS[e.to].n,cx,cy-90)}})}
  mapNight37(tm,()=>L.sort((a,b)=>a.d-b.d).forEach(o=>o.f()));
  // 머리 위 느낌표(부탁)와 노란 화살표(다음에 갈 곳)
  const hy=n=>n.ob?n.hy||64:n.mon?(n.lh?n.lh+16:112):Math.max(54,AT['h_'+n.p.k+'_stand_sw'][5]/2.6*1.25+8)+18;
@@ -2148,7 +2180,7 @@ function local(e,el){const r=el.getBoundingClientRect();return ROT()?[e.clientY-
 cv.addEventListener('pointerdown',e=>{if(e.button>0)return;if(resShut)return resShut();const[lx,ly,lw,lh]=local(e,cv),sc=Math.min(lw/W,lh/H),x=(lx-(lw-W*sc)/2)/sc,y=(ly-(lh-H*sc)/2)/sc;
  if(pending){if(B&&B.tg){let bi=-1,bd=48;B.tg.forEach((f,i)=>{const b=bx(f),d=Math.hypot((x-bX())/bZ()+360-b.x,(y-bY())/bZ()+250-(b.y-22));if(d<bd){bd=d;bi=i}});if(bi>=0)pending.children[bi].click()}else if(pending.children.length==1)pending.children[0].click();return}
  if(mode!='map')return;autoSet(0);const M=MAPS[S.map],wx=x/ZM-cam.x,wy=y/ZM-cam.y,n=M.npcs.find(n=>{if(n.hide&&n.hide())return false;const[cx,cy]=iso(n.x,n.y);return Math.abs(wx-cx)<26&&wy-cy<14&&wy-cy>-(n.tall||(n.mon?100:60))});
- if(n)return goTo(n.x,n.y,n);if(CRW.tap&&CRW.tap(wx,wy))return;goTo(Math.round((wx/32+wy/16)/2),Math.round((wy/16-wx/32)/2))});
+ if(n)return goTo(n.x,n.y,n);if(CRW.tap&&CRW.tap(wx,wy))return;if(vlGo(wx,wy))return;goTo(Math.round((wx/32+wy/16)/2),Math.round((wy/16-wx/32)/2))});
 // 길게 누르기 메뉴, 두 손가락 확대, 화면 끌림을 막는다. 창 안의 목록은 그대로 끌 수 있다
 stage.addEventListener('contextmenu',e=>{if(!e.target.closest('input,select'))e.preventDefault()});
 stage.addEventListener('touchmove',e=>{if(!e.target.closest('#win,#art,#log'))e.preventDefault()},{passive:false});
@@ -2398,7 +2430,7 @@ const GRT=['체력','공격','방어','순발력'],spGrow=id=>{const G=SP[id].gr
  표에 없는 종은 각성한다 (같은 모습, 능력치 12% 오름): Lv24, 친밀도 60, 대표 속성 결정 3개. 사신수는 Lv38, 신수의 정수 3개. 보스는 못 한다 */
 const EVO=(V34.evo||[]).filter(e=>SP[e.from]&&SP[e.to]),EST={땅:'e_earth',물:'e_water',불:'e_fire',바람:'e_wind'};
 function evoOf(p){const e=EVO.find(e=>e.from==p.id);if(e)return e;if(p.aw||p.id=='lord')return null;return SACRED.includes(p.id)?{aw:1,lv:38,bond:80,item:{core:3}}:{aw:1,lv:24,bond:60,item:{[EST[SP[p.id].el]]:3}}}
-const evoConds=(p,e)=>[[`Lv${e.lv} 이상`,p.lv>=e.lv],[`친밀도 ${e.bond||0} 이상 (지금 ${p.bd||0})`,(p.bd||0)>=(e.bond||0)],...Object.keys(e.item||{}).map(k=>[`${MAT[k]?MAT[k].n:k} ${matN(k)}/${e.item[k]}`,matN(k)>=e.item[k]]),...(e.ch?[[e.chn||'줄거리를 더 진행한다',S.ch>=e.ch]]:[])];
+const evoConds=(p,e)=>[[`Lv${e.lv} 이상`,p.lv>=e.lv],[`친밀도 ${e.bond||0} 이상 (지금 ${p.bd||0})`,(p.bd||0)>=(e.bond||0)],...Object.keys(e.item||{}).map(k=>[`${MAT[k]?MAT[k].n:k} ${matN(k)}/${e.item[k]}`,matN(k)>=e.item[k]]),...(e.ch?[[e.chn||'줄거리를 더 진행한다',S.ch>=e.ch]]:[]),...(e.rb?[[`환생 ${e.rb}번 (지금 ${rebN()}번)`,rebN()>=e.rb]]:[])];
 function evoApply(p,e){petFix(p);const a=SP[p.id];if(e.aw){p.v=p.v.map(x=>+(x*1.12).toFixed(3));p.aw=1;p.name='각성 '+SP[p.id].n}
  else{const b=SP[e.to];p.v=p.v.map((x,i)=>+Math.max(x,x*b[STK[i]]/a[STK[i]]).toFixed(3));if(petOk(p.v0))p.v0=p.v0.map((x,i)=>Math.max(1,Math.round(x*b[STK[i]]/a[STK[i]])));p.id=e.to;delete p.name;S.dex[e.to]=1;S.sn[e.to]=1}p.hp=st(p).mhp;return p}
 const evoName=(p,e)=>e.aw?'각성 '+SP[p.id].n:SP[e.to].n;
@@ -2508,10 +2540,10 @@ for(const k in BOSS)if(!SP[BOSS[k].sp])delete BOSS[k];
 const bLv36=(D,w)=>Math.min(LVMAX,D.lv+Math.min(6,w*2)+(D.up?Math.max(0,Math.min(D.up,S.hero.lv-D.lv-3)):0));
 const bwN=id=>S.fl['bw_'+id]|0,tokN=()=>SACRED.filter(k=>S.fl['tk_'+k]).length;
 async function bossFight(id){const D=BOSS[id],w=bwN(id),b=mk(D.sp,bLv36(D,w));b.g=[1,1,1,1];b.t=D.t;b.name=D.n;b.hp=st(b).mhp;S.fl['bs_'+id]=1;let won=false;
- const cap=!!(D.cap&&w>0);await battle([b],true,{id,intro:D.intro,bp:D.bp,bz:D.bz,cap,nocap:D.cap?'신수는 증표를 얻은 뒤의 재도전에서만 포획할 수 있다.':'이 상대는 포획할 수 없다.',onWin:async()=>{won=true}});
+ const cap=!!(D.cap&&w>0&&sealOK(D.sp));await battle([b],true,{id,intro:D.intro,bp:D.bp,bz:D.bz,cap,nocap:D.cap?SEAL38.has(D.sp)?'사신수는 환생한 사람만 주인으로 받아들인다.':'한 번 이긴 뒤의 재도전에서만 포획할 수 있다.':'이 상대는 포획할 수 없다.',onWin:async()=>{won=true}});
  if(!won)return false;if(b.cap){await talk([`${D.n}${j(D.n,'이','가')} 나루를 주인으로 받아들였다!`,'신수를 펫으로 맞이했다. 「도감」에 기록되었다.']);save();return true}
  S.fl['bw_'+id]=w+1;let t='';if(!w){t=rwd(D.first);if(D.cap)S.fl['tk_'+id]=1}else if(Math.random()<D.again[0])t=rwd(D.again[1]);
- await talk([w?`${D.n}${j(D.n,'을','를')} 다시 물리쳤다. (${w+1}번째)`:`${D.n}${j(D.n,'을','를')} 물리쳤다!`,t?`얻은 것: ${t}`:'이번에는 따로 얻은 것이 없다.',...(D.cap&&!w?[`${D.n}의 증표를 얻었다. 이제 다시 도전하면 전투 중에 「포획」으로 포획할 수 있다. 체력을 많이 깎고, 재우거나 독을 걸면 더 잘 된다.`]:[])]);
+ await talk([w?`${D.n}${j(D.n,'을','를')} 다시 물리쳤다. (${w+1}번째)`:`${D.n}${j(D.n,'을','를')} 물리쳤다!`,t?`얻은 것: ${t}`:'이번에는 따로 얻은 것이 없다.',...(D.cap&&!w?[`${D.n}의 증표를 얻었다. `+(sealOK(D.sp)?'다시 도전하면 「포획」할 수 있다. 체력을 많이 깎고, 재우거나 독을 걸면 더 잘 된다.':'환생한 뒤에 다시 도전하면 포획할 수 있다.')]:[])]);
  if(typeof chHook=='function')await chHook('boss',id);save();return true}
 async function bossTalk34(id){const D=BOSS[id],w=bwN(id);await talk([w?`${D.n}${j(D.n,'이','가')} 다시 기운을 차리고 있다. (물리친 횟수 ${w})`:`${D.where}. 거대한 기척이 느껴진다.`,`권장 ${D.rec}${w?` · 지금 상대 Lv${bLv36(D,w)}`:''}\n${S.fl['bs_'+id]?D.hint:'아직 싸워 보지 않아 어떤 상대인지 모른다.'}`]);
  const i=await choose([w?'다시 도전한다':'전투하기','취소']);if(i==0)await bossFight(id)}
@@ -2569,7 +2601,7 @@ async function hideFind(n){const first=!S.fl[n.v34];S.fl[n.v34]=1;const L=[...n.
 const exploreN=()=>Object.keys(S.seen||{}).length+Object.keys(S.fl).filter(k=>k.startsWith('c_')||k.startsWith('h_')).length;
 
 /* ----- 희귀한 짐승: 가끔 그 지역에서 가장 귀한 종이 조금 높은 레벨로 나온다 ----- */
-{const w0=wild;wild=function(M){const fs=w0(M),t=M.enc&&M.enc.t;if(t&&Math.random()<(M.cave?.07:.045)){const top=Math.max(...t.map(e=>rar(e[0]))),ids=t.filter(e=>rar(e[0])==top&&top>=3).map(e=>e[0]);if(ids.length){const f=mk(pick(ids),Math.min(LVMAX,M.enc.lv[1]+2));f.w=1;f.t=TOUGH[S.map];f.hp=st(f).mhp;f.rare=1;fs[0]=f;setTimeout(()=>toast('희귀한 짐승이 나타났다!',2200),300)}}return fs}}
+{const w0=wild;wild=function(M){const fs=w0(M),t=M.enc&&tCom(M.enc.t);if(t&&Math.random()<(M.cave?.07:.045)){const top=Math.max(...t.map(e=>rar(e[0]))),ids=t.filter(e=>rar(e[0])==top&&top>=3).map(e=>e[0]);if(ids.length){const f=mk(pick(ids),Math.min(LVMAX,M.enc.lv[1]+2));f.w=1;f.t=TOUGH[S.map];f.hp=st(f).mhp;f.rare=1;fs[0]=f;setTimeout(()=>toast('희귀한 짐승이 나타났다!',2200),300)}}return fs}}
 
 /* ----- 전투에서 이긴 뒤: 친밀도, 장비, 부탁과 줄거리의 수 세기. 사냥 결과 창에 줄을 더한다 ----- */
 function winExtra(o){const ex=[],area=B?B.area:S.map,n=o.foes.filter(f=>!f.cap).length;if(B&&!B.test){const ps=[...B.pets,...bRp()].filter(p=>S.pets.includes(p));for(const p of ps)bondAdd(p,B.boss?3:1);if(ps.length)ex.push(['친밀도',ps.map(p=>`${nm(p)} ${p.bd||0}`).join(' · ')]);
@@ -2740,7 +2772,7 @@ const rwOk=r=>petFree()>=((r&&r.pet)||[]).length;
   g.beginPath();g.moveTo(x,y-q*2);g.lineTo(x+q*.55,y-q*.55);g.lineTo(x+q*2,y);g.lineTo(x+q*.55,y+q*.55);g.lineTo(x,y+q*2);g.lineTo(x-q*.55,y+q*.55);g.lineTo(x-q*2,y);g.lineTo(x-q*.55,y-q*.55);g.fill()}g.restore()}}
 // 야생 무리 만들기: 수상한 발자국을 본 뒤의 첫 전투에는 그 지역의 가장 귀한 종이 나오고, 드물게 빛나는 개체가 섞인다
 {const w0=wild;wild=function(M){const fs=w0(M);try{const A=M.enc;
-  if(S.fl.trk&&A){delete S.fl.trk;const top=Math.max(...A.t.map(e=>rar(e[0]))),id=pick(A.t.filter(e=>rar(e[0])==top).map(e=>e[0])),lv=Math.min(LVMAX,A.lv[1]+2),f=Math.random()<.2?mkShy(id,lv):mk(id,lv);f.w=1;f.t=TOUGH[S.map];f.hp=st(f).mhp;f.rare=1;fs[0]=f;setTimeout(()=>toast('발자국의 주인이 나타났다!',2200),300)}
+  if(S.fl.trk&&A){delete S.fl.trk;const top=Math.max(...tCom(A.t).map(e=>rar(e[0]))),id=pick(tCom(A.t).filter(e=>rar(e[0])==top).map(e=>e[0])),lv=Math.min(LVMAX,A.lv[1]+2),f=Math.random()<.2?mkShy(id,lv):mk(id,lv);f.w=1;f.t=TOUGH[S.map];f.hp=st(f).mhp;f.rare=1;fs[0]=f;setTimeout(()=>toast('발자국의 주인이 나타났다!',2200),300)}
   if(!fs.some(f=>f.shy)&&Math.random()<(V35.shinyRate||0)){const i=ri(0,fs.length-1),o=fs[i],f=mkShy(o.id,o.lv);f.w=1;f.t=o.t;f.hp=st(f).mhp;fs[i]=f}
   if(fs.some(f=>f.shy))setTimeout(()=>{toast('✦ 빛나는 짐승이 나타났다! 포획하면 빛나는 개체 그대로 펫이 된다.',3400);snd('level')},350)}catch(e){}return fs}}
 // 자동 전투 중에도 빛나는 짐승을 만나면 이번 전투는 직접 한다
@@ -2901,7 +2933,7 @@ const EGG=V35.egg||{max:3,steps:[0,300,500,800],shiny:[0,.08,.15,1],drop:0,rare:
 const eggs=()=>Array.isArray(S.fl.eggs)?S.fl.eggs:(S.fl.eggs=[]),eggZone=()=>MAPS[S.map]&&MAPS[S.map].enc?S.map:(TWZ[Math.min(TWZ.length-1,Math.floor(S.hero.lv/4.5))]||TWZ[0]);
 // 알을 하나 얻는다. 자리가 없으면 스톤으로 바꿔 준다. 알림에 쓸 글을 돌려준다
 function eggAdd(r=1){r=Math.max(1,Math.min(3,r|0));const E=eggs();if(E.length>=EGG.max){const v=r*150;S.sh+=v;return`${EGGN[r]} (품을 자리가 없어 스톤 ${v}개로 바꿨다)`}E.push({r,n:EGG.steps[r],z:eggZone()});return`${EGGN[r]} (${EGG.steps[r]}걸음 품으면 부화한다)`}
-function eggHatch(e){const A=(MAPS[e.z]&&MAPS[e.z].enc||MAPS[TWZ[0]].enc).t.map(q=>q[0]).filter(k=>SP[k]&&k!='lord'),top=Math.max(...A.map(rar)),P=e.r>=2?A.filter(k=>rar(k)==top):A,id=pick(P.length?P:A),lv=1,q=petGive(id,lv,Math.random()<EGG.shiny[e.r]);
+function eggHatch(e){const A=tCom((MAPS[e.z]&&MAPS[e.z].enc||MAPS[TWZ[0]].enc).t).map(q=>q[0]).filter(k=>SP[k]&&k!='lord'),top=Math.max(...A.map(rar)),P=e.r>=2?A.filter(k=>rar(k)==top):A,id=pick(P.length?P:A),lv=1,q=petGive(id,lv,Math.random()<EGG.shiny[e.r]);
  if(q){S.fl.egn=(S.fl.egn|0)+1;snd('catch');toast(`알이 부화했다! ${nm(q.m)} Lv${lv}${j(nm(q.m),'이','가')} 태어났다.${q.box?' (보관소로 갔다)':''}`,4200)}return!!q}
 // 한 걸음마다: 맨 앞의 알부터 품는다. 다 품었는데 펫 자리가 없으면 기다린다
 function eggStep(){const E=eggs();if(!E.length||B)return;const e=E[0];if(e.n>0){e.n--;if(e.n>0)return}if(petFree()<1){if(!e.w){e.w=1;toast('알이 부화하려 한다! 펫을 둘 자리를 비워 주자. (조련사나 여관의 보관소)',3600)}return}if(eggHatch(e)){E.shift();save()}}
@@ -3436,7 +3468,7 @@ const aqNpc=n=>LNPC.find(p=>p.n==n&&!(p.hide&&p.hide())),aqOpen=z=>MAPS[z]&&MAPS
 function aqZone(){const lv=S.hero.lv,pn=S.pets.filter(p=>p.lv>=lv*.5).length,mg=(pn>=3?2:pn==2?1:0)-(AQ.easy|0),c=Object.keys(MAPS).filter(z=>aqOpen(z)&&contOf(mapY(z))==contOf(contY())&&MAPS[z].enc.lv[1]<=lv+mg).sort((a,b)=>MAPS[b].enc.lv[1]-MAPS[a].enc.lv[1]);return c.includes(S.map)&&MAPS[S.map].enc.lv[1]>=lv-3+Math.min(0,mg)?S.map:c[0]||'grass'}
 const aqLv=(n,why)=>{if(n>1)n+=(AQ.easy|0)*2;return S.hero.lv<n?{hunt:aqZone(),txt:`${why} 전에 레벨 올리기 (Lv${S.hero.lv}/${n})`}:null},aqRec=id=>(+(/\d+/.exec((BOSS[id]||{}).rec||'')||[1])[0])+1;
 function aqMain(){const eld=aqNpc('촌장'),E={to:eld,txt:'촌장에게 가기'},q=S.q;
- if(q<4){if(q==0||(q==1&&q1ok())||(q==2&&S.kills>=6)||(q==3&&S.boss))return E;if(q==1)return THF.n&&!THF.run?{to:THF.n,txt:'열매 도둑 쫓기'}:{zone:'grass',txt:'열매 도둑 쫓기'};
+ if(q<4){if(q==0||(q==1&&q1ok())||(q==2&&S.kills>=6)||(q==3&&S.boss))return E;if(q==1){const p=e1Plan();if(p)return p}
   if(q==2)return{hunt:'jungle',txt:`밀림의 짐승 물리치기 (${Math.min(6,S.kills)}/6)`};
   return aqLv(13,'타오름과 싸우기')||{to:MAPS.cave.npcs.find(n=>n.mon=='lord'&&!(n.hide&&n.hide())),boss:1,txt:'동굴의 주인 타오름에게 가기'}}
  const c=S.ch;if(c>=12)return{stop:'줄거리를 모두 끝냈다. 퀘스트는 아래 가운데 줄을 눌러 시킬 수 있다.'};if(c==2&&(S.fl.ck|0)<8)return{hunt:'coast',txt:`동쪽 해안의 짐승 물리치기 (${S.fl.ck|0}/8)`};
@@ -4676,22 +4708,25 @@ if(C4){const Z4=['goldfield','bloomwood','mirrorlake','skytemple'],gl=()=>{const
  {const z0=aqZone;aqZone=function(){if(!inC4())return z0();const lv=S.hero.lv;return Object.keys(MAPS).filter(k=>aqOpen(k)&&contOf(mapY(k))==4&&MAPS[k].enc.lv[0]<=lv+1).sort((a,b)=>MAPS[b].enc.lv[1]-MAPS[a].enc.lv[1])[0]||'goldfield'}}}
 
 /* ---------- v3.8 펫 탑승서 ----------
-   탑승서가 있어야 펫을 탈 수 있다. 세 등급(V38.ride.tiers)이 있고 등급마다 탈 수 있는 펫이 넷씩 늘어난다. 표에 없는 펫은 타지 못하고 전투에만 나간다.
-   탑승서를 받으면 그 등급의 펫 하나를 골라 받는다 (레벨 1). 탑승서 창에서 펫을 누르면 나오는 곳이 보이고 그리로 데려다준다.
-   부족 명성(v38_fame.js)이 등급에 이르면 마을의 조련사(돌바람 마을, 모락 마을, 태고의 섬 선착장)가 준다. 화면의 「탑승서」 단추나 펫 창의 「탑승」을 누르면 무엇이 필요한지 창으로 보여 주고, 받을 수 있으면 조련사에게 데려다준다.
+   탑승서가 있어야 펫을 탈 수 있다. 세 등급(V38.ride.tiers): 초급 레오와 라키오, 중급 혼과 라노, 고급 사신수. 표에 없는 펫은 타지 못하고 전투에만 나간다.
+   탑승서는 펫을 주지 않는다. 직접 포획해야 한다. 조건(need)을 모두 갖추면 마을의 조련사가 준다. 탑승서 창에서 펫을 누르면 나오는 곳이 보인다.
    - 탈 수 있는 모습이 있는지는 예전처럼 canRide 가, 탑승서까지 있는지는 rideOK 가 본다
    - 저장: S.fl.rl {g 받은 등급(0~3), t 알려 준 등급, p 선물 펫을 고른 등급}. 전부터 하던 저장은 지금까지 한 일로 명성이 정해져 있어 조련사를 한 번 만나면 차례로 받는다
    - V38.ride 를 지우면 예전처럼 탑승서 없이 탄다 */
 const RD38=window.V38&&V38.ride,LIC38={};if(RD38)RD38.tiers.forEach((t,i)=>{if(Array.isArray(t.pets))for(const id of t.pets)LIC38[id]=i+1});
 function licOf(id){return RD38?LIC38[id]||9:0}
-if(RD38){const c0=canRide;canRide=function(id,q){return!!LIC38[id]&&c0(id,q)};for(const[z,id,w]of RD38.more||[]){if(!SP[id]||!MAPS[z]||!MAPS[z].enc)continue;for(const T of[MAPS[z].enc.t,ENC0[z]]){const e=T&&T.find(e=>e[0]==id);if(e)e[1]=Math.max(e[1],w)}}}
+if(RD38){const c0=canRide;canRide=function(id,q){return(!!LIC38[id]||licOld(id))&&c0(id,q)}}
+// 예전 등급표로 받은 탑승서: 그때 탈 수 있던 펫은 계속 탄다. 이 판이 나오기 전의 저장이면 받은 등급을 old 에 적어 둔다
+function licOld(id){const o=RD38&&RD38.old&&RD38.old[id];return!!(o&&S&&S.fl&&S.fl.rl&&(S.fl.rl.old|0)>=o)}
 // 그 펫이 나오는 곳 [지역 이름표들], 레벨이 낮은 곳부터
 const licZone=id=>Object.keys(MAPS).filter(z=>MAPS[z].enc&&!MAPS[z].hg&&!MAPS[z].base38&&MAPS[z].enc.t.some(e=>e[0]==id)).sort((a,b)=>MAPS[a].enc.lv[0]-MAPS[b].enc.lv[0]);
-function licS(){const F=S.fl||(S.fl={});return F.rl||(F.rl={g:0})}
-function rideOK(id){return canRide(id)&&(!RD38||licS().g>=licOf(id))}
+function licS(){const F=S.fl||(S.fl={}),r=F.rl||(F.rl={g:0,v:2});if(r.v!=2){r.v=2;r.old=r.g|0}return r}
+function rideOK(id){return canRide(id)&&(!RD38||licS().g>=licOf(id)||licOld(id))}
 const licNm=i=>RD38.tiers[i-1].n;
 // 등급의 조건 {t 글, ok}
-function licCond(i){const T=RD38.tiers[i],q=FM38&&FM38.ranks[T.rank],v=fame();return q?[{t:`부족 명성 ${q.at.toLocaleString('en-US')}`+(v<q.at?` (지금 ${v.toLocaleString('en-US')})`:''),ok:v>=q.at}]:[]}
+function licCond(i){const N=RD38.tiers[i].need||{},o=[],n=x=>x.toLocaleString('en-US'),add=(t,v,g)=>o.push({t:t+(v<g?` (지금 ${n(v)})`:''),ok:v>=g});
+ if(N.lv)add(`Lv ${N.lv}`,rebN()&&S.fl.rb.mx>S.hero.lv&&i<2?S.fl.rb.mx:S.hero.lv,N.lv);if(N.q)o.push({t:'촌장의 밀림 퀘스트 끝내기',ok:S.q>=N.q});const q=FM38&&FM38.ranks[N.rank];if(q)add(`부족 명성 ${n(q.at)}`,fame(),q.at);
+ if(N.tok)add(`사신수 ${N.tok}마리 이기기`,tokN(),N.tok);if(N.rb)add(`환생 ${N.rb}번`,rebN(),N.rb);if(N.duel){const m=S.fl.dl&&S.fl.dl.m|0;o.push({t:`결투장 ${N.duel}위`+(m&&m<=N.duel?'':m?` (최고 ${m}위)`:''),ok:!!m&&m<=N.duel})}return o}
 function licReady(){if(!RD38||!S||!S.hero)return false;const g=licS().g;return g<RD38.tiers.length&&licCond(g).every(c=>c.ok)}
 const licWho=()=>['','조련사','조련사 눈결','조련사 버들'][contOf(contY())]||'조련사',licLast=w=>w.split(' ').pop();
 function licLine(){return`${licWho()}: 「${licNm(licS().g+1)}」 받기 (받을 수 있다)`}
@@ -4703,12 +4738,12 @@ if(RD38){const s=mkEl('style');s.textContent=`#win .lic{display:grid;grid-templa
 #win .licc button{width:100%;min-height:38px}#a2.lock span{font-size:12px}`;document.head.append(s)}
 // 탑승서 창. who: 앞에 있는 조련사 (없으면 멀리서 연 것이라 받기 대신 데려다주기)
 function licWin(who){dlgOff();return new Promise(res=>{let note='',go=false,fnd=null;const shut=()=>{winShut();save();hud();res(go);if(go)setTimeout(()=>{if(mode!='map'||pending||B)return;if(go=='f')sys(fameOpen);else if(go=='g')sys(licGift);else aqStart(go=='z'?'licz':'lic38')},60)};
- const draw=()=>{const r=licS(),w=winOpen('펫 탑승서',1,shut),n=mkEl('p',note||(who?`${licLast(who)}: 부족이 믿는 사람에게만 짐승의 등을 내준단다. 명성을 쌓아 오면 탑승서를 줄게.`:licReady()?'탑승서를 받을 수 있다! 조련사에게 가자.':r.g>=RD38.tiers.length?'탑승서를 모두 받았다. 펫을 누르면 나오는 곳이 보인다.':'탑승서가 있어야 탈 수 있다. 부족 명성이 오르면 조련사가 준다. 펫을 누르면 나오는 곳이 보인다.'),'note'),L=mkEl('div',null,'lic');n.style.margin='0 46px 7px 0';n.setAttribute('role','status');if(note)n.style.color='#ffe066';w.append(n);
-  if(fnd){const z=licZone(fnd),has=[...S.pets,...S.box].some(p=>p.id==fnd),q=z.find(k=>aqOpen(k)&&contOf(mapY(k))==contOf(contY())),t=mkEl('div',null,'pt38');t.append(petMini(fnd,true,40),mkEl('span',`${SP[fnd].n}: ${has?'데리고 있다. ':''}${z.length?z.slice(0,2).map(k=>`${MAPS[k].n} (Lv ${MAPS[k].enc.lv[0]}~${MAPS[k].enc.lv[1]})`).join(', ')+'에서 나온다':'신수를 이기면 만난다'}`));if(q)t.append(btn('가기',()=>{LICZ=q;go='z';shut()}));w.append(t);t.style.marginBottom='7px'}
+ const draw=()=>{const r=licS(),w=winOpen('펫 탑승서',1,shut),n=mkEl('p',note||(who?`${licLast(who)}: 부족이 믿는 사람에게만 짐승의 등을 내준단다. 조건을 채워 오면 탑승서를 줄게.`:licReady()?'탑승서를 받을 수 있다! 조련사에게 가자.':r.g>=RD38.tiers.length?'탑승서를 모두 받았다. 펫을 누르면 나오는 곳이 보인다.':'조건을 채우면 조련사가 탑승서를 준다. 펫은 직접 포획해야 한다. 펫을 누르면 나오는 곳이 보인다.'),'note'),L=mkEl('div',null,'lic');n.style.margin='0 46px 7px 0';n.setAttribute('role','status');if(note)n.style.color='#ffe066';w.append(n);
+  if(fnd){const z=licZone(fnd),has=[...S.pets,...S.box].some(p=>p.id==fnd),q=z.find(k=>aqOpen(k)&&contOf(mapY(k))==contOf(contY())),t=mkEl('div',null,'pt38');t.append(petMini(fnd,true,40),mkEl('span',`${SP[fnd].n}: ${has?'데리고 있다. ':''}${SEAL38.has(fnd)?'환생한 뒤 신수에게 다시 도전하면 포획할 수 있다':z.length?z.slice(0,2).map(k=>`${MAPS[k].n} (Lv ${MAPS[k].enc.lv[0]}~${MAPS[k].enc.lv[1]})`).join(', ')+'에서 나온다':'신수를 이기면 만난다'}`));if(q)t.append(btn('가기',()=>{LICZ=q;go='z';shut()}));w.append(t);t.style.marginBottom='7px'}
   RD38.tiers.forEach((T,i)=>{const got=r.g>i,now=r.g==i,c=mkEl('div',null,'licc'+(got||now?'':' no')),pp=mkEl('div',null,'pp'),A=T.pets.filter(id=>SP[id]&&(canRide(id)||!CUST0[id]));
    for(const id of A){const m=mkEl('button');m.type='button';m.className='lp'+(fnd==id?' on':'');m.append(petMini(id,true,46));m.setAttribute('aria-label',SP[id].n+' 나오는 곳');m.onclick=()=>{snd('tap');fnd=id;draw()};pp.append(m)}c.append(mkEl('h3',T.n),mkEl('div',T.d,'who'),pp);
    if(got)c.append(mkEl('span','받음','stamp'),Object.assign(mkEl('div','탈 수 있다','who'),{style:'color:#2c6a1e'}));
-   else{const u=mkEl('ul');if(!now)u.append(mkEl('li',`· ${licNm(i)}를 먼저 받기`));for(const q of licCond(i)){const l=mkEl('li',(q.ok?'✓ ':'· ')+q.t);if(q.ok)l.className='ok';u.append(l)}const f=mkEl('div');f.append(u);if(now&&who){const b=btn('받기',()=>{r.g=i+1;r.t=i+1;snd('level');save();hud();go='g';shut()},!licReady());if(licReady())b.className='go';f.append(b)}c.append(f)}
+   else{const u=mkEl('ul');if(!now)u.append(mkEl('li',`· ${licNm(i)}를 먼저 받기`));for(const q of licCond(i)){const l=mkEl('li',(q.ok?'✓ ':'· ')+q.t);if(q.ok)l.className='ok';u.append(l)}const f=mkEl('div');f.append(u);if(now&&who){const b=btn('받기',()=>{r.g=i+1;r.t=i+1;snd('level');save();hud();shut();setTimeout(()=>toast(`「${licNm(i+1)}」를 받았다! 이제 ${RD38.tiers[i].d}를 탈 수 있다.`,3600),200)},!licReady());if(licReady())b.className='go';f.append(b)}c.append(f)}
    L.append(c)});w.append(L);const ac=mkEl('div',null,'acts');ac.style.marginTop='9px';if(!who&&licReady()){const b=btn('조련사에게 가기 (자동)',()=>{go=true;shut()});b.className='go';ac.append(b)}if(licOwe()){const b=btn('선물 펫 고르기',()=>{go='g';shut()});b.className='go';ac.append(b)}if(!licReady()&&r.g<RD38.tiers.length&&FM38)ac.append(btn('명성 올리는 법',()=>{go='f';shut()}));ac.append(btn('닫기',shut));w.append(ac)};draw()})}
 // 조련사들: 받을 것이 있으면 먼저 내주고, 메뉴에도 「펫 탑승서」가 있다
 if(RD38&&window.LNPC!==null)for(const who of['조련사','조련사 눈결','조련사 버들']){const n=typeof LNPC!='undefined'&&LNPC.find(q=>q.n==who);if(!n)continue;const f0=n.f;n.f=async function(){if(AQ.on&&AQ.job=='lic38'){aqStop(`${who}에게 왔다.`);await licWin(who);return}if(licReady()){await talk([`${licLast(who)}: 마침 잘 왔어! 이제 「${licNm(licS().g+1)}」를 줘도 되겠는걸.`]);await licWin(who);return}return f0.apply(this,arguments)}}
@@ -4721,7 +4756,7 @@ let LICZ=null;{const j0=aqJobs;aqJobs=function(){const o=j0();if(AQ.on&&AQ.job==
 {const b0=boot;boot=function(){const was=S.ride,p=S.pets[S.act]||S.pets[0],r=b0();if(RD38&&was&&p&&canRide(p.id)&&!rideOK(p.id)){S.ride=false;save();hud();const say=()=>{if(mode!='map'||pending||B)return setTimeout(say,1200);toast(`이제 펫을 타려면 「펫 탑승서」가 있어야 한다.\n${licReady()?'지금 받을 수 있다! 오른쪽의 「탑승서」 단추를 눌러 보자.':'오른쪽의 「탑승서」 단추를 누르면 조건을 볼 수 있다.'}`,6000)};licS().t=licS().g+1;setTimeout(say,8200)}return r}}
 
 /* ----- 탑승서 선물: 그 등급의 펫 하나를 고른다 (레벨 1) ----- */
-const licOwe=()=>RD38&&S&&S.fl?Math.max(0,licS().g-(licS().p|0)):0;
+const licOwe=()=>0; // 탑승서가 펫을 주던 것은 뺐다
 function licGift(){dlgOff();return new Promise(res=>{const r=licS(),T=RD38.tiers[r.p|0];if(!T||!licOwe())return res();const ids=(T.gift||T.pets).filter(id=>SP[id]);let pk=null;const shut=()=>{winShut();save();hud();res()};
  const draw=()=>{const w=winOpen(`「${T.n}」 선물`,1,shut),G=mkEl('div');w.append(mkEl('p',petFree()<1?'펫을 둘 자리가 없다. 보관소를 비우고 다시 열어 보자.':'이제 바로 탈 수 있는 펫을 하나 고르자. (레벨 1)','note'));G.style.cssText=`display:grid;grid-template-columns:repeat(${ids.length},minmax(0,1fr));gap:9px`;
   for(const id of ids){const b=mkEl('button',null,'tt38'+(pk==id?' on':''));b.type='button';b.append(petPic(id,96),mkEl('b',SP[id].n),mkEl('span',[...S.pets,...S.box].some(p=>p.id==id)?'이미 데리고 있다':'탈 수 있다'));b.onclick=()=>{snd('tap');pk=id;draw()};G.append(b)}w.append(G);
@@ -4951,9 +4986,12 @@ if(CV38)ACH.push(['cvb','굴 정복자','굴 주인을 모두 쓰러뜨리기',(
 {const e=document.createElement('style');e.textContent=`
 #win.full{left:50%;right:auto;top:50%;transform:translate(-50%,-50%);width:min(940px,calc(100% - var(--sl) - var(--sr) - 14px));height:calc(var(--H) - 12px);max-height:none;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);padding:9px 14px 11px}
 #win.full[hidden]{display:none}#win.full .xbtn{width:36px;height:36px;right:7px;top:5px}#win.full h2{margin:0 124px 7px;font-size:18px;padding:3px 12px}
-#win .c38{display:grid;grid-template-columns:minmax(168px,226px) minmax(0,1fr);gap:12px;min-height:0;height:100%}
-#win .lc{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:5px;min-height:0;justify-items:stretch;padding:7px 9px 8px;border-radius:10px;background:radial-gradient(circle at 50% 42%,rgba(255,214,130,.24),rgba(0,0,0,.3) 72%);border:1px solid rgba(201,162,94,.45)}
+#win .c38{display:grid;grid-template-columns:minmax(236px,37%) minmax(0,1fr);gap:12px;min-height:0;height:100%}
+#win .lc{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:5px;min-height:0;justify-items:stretch;padding:7px 9px 8px;border-radius:10px;background:radial-gradient(circle at 50% 42%,rgba(255,214,130,.24),rgba(0,0,0,.3) 72%);border:1px solid rgba(201,162,94,.45)}
 #win .lc .fig{position:relative;min-height:0;overflow:hidden}#win .lc .fig img{position:absolute;left:50%;bottom:0;height:100%;transform:translateX(-50%);filter:drop-shadow(0 4px 3px rgba(0,0,0,.45));pointer-events:none}#win .lc .fig canvas{position:absolute;left:50%;bottom:0;height:100%!important;width:auto!important;transform:translateX(-50%);background:none!important;border:0!important}
+#win .lc .fgw{display:grid;grid-template-columns:clamp(58px,8.4vw,92px) minmax(0,1fr) clamp(58px,8.4vw,92px);gap:6px;min-height:0}#win .lc .eqs{display:grid;grid-auto-rows:minmax(0,1fr);gap:6px;min-height:0;align-content:stretch}
+#win .lc .eq1{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;min-height:0;padding:3px 2px 2px;border-radius:9px;background:rgba(0,0,0,.36);border:2px solid rgba(201,162,94,.55);cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:hidden}#win .lc .eq1:active{background:rgba(255,214,130,.2)}#win .lc .eq1:focus-visible{outline:2px solid #ffe066}
+#win .lc .eq1 .ic{position:relative;width:100%;height:100%;min-height:0}#win .lc .eq1 .ic>*{position:absolute!important;inset:0;margin:auto!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;aspect-ratio:1;object-fit:contain;background-size:contain!important}#win .lc .eq1 b{max-width:100%;font:400 12.5px/1.15 'Jua',sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#win .lc .eq1.hc{border-color:rgba(201,162,94,.4);background:rgba(90,46,20,.5)}#win .lc .eq1.hc b{white-space:normal;word-break:keep-all;text-align:center;font-size:12px;color:#ffe3ae}#win .lc .rb38{min-height:30px;padding-top:1px;padding-bottom:1px}#win .lc .eq1.no{border-style:dashed;opacity:.75}#win .lc .eq1.no .ic{opacity:.35}
 #win .lc .nmr{display:flex;align-items:baseline;justify-content:center;gap:8px;font:400 19px/1.2 'Jua',sans-serif;color:#fff3d8;white-space:nowrap}#win .lc .nmr b{font-weight:400;color:#ffd34d;font-size:17px}#win .lc .nmr em{font-style:normal;color:#ffe066;font-size:15px}
 #win .lc .bar{display:grid;grid-template-columns:44px 1fr;gap:3px 7px;align-items:center;font-size:12.5px;color:var(--dim)}#win .lc .bar .hpb{height:17px;width:100%}#win .lc .bar .gauge{height:15px}
 #win .lc .sm{min-height:36px;padding:2px 8px;font-size:14px;width:100%}
@@ -4987,7 +5025,7 @@ if(CV38)ACH.push(['cvb','굴 정복자','굴 주인을 모두 쓰러뜨리기',(
 #win .dt38 p{margin:0;font-size:14.5px;line-height:1.45;color:#f0e3c8;word-break:keep-all}#win .dt38 .cm{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;font-size:14.5px}#win .dt38 .cm b{font:400 15px 'Jua',sans-serif;text-align:right;color:#fff}#win .dt38 .cm i{font-style:normal;font:400 14px 'Jua',sans-serif;min-width:44px;text-align:right}
 #win .dt38 .ac{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:7px}#win .dt38 .ac button{min-height:48px;font-size:17px;padding:2px 8px}#win .dt38 .say{color:#ffe066}
 #win .st0{position:absolute;left:16px;top:12px;font:400 15px 'Jua',sans-serif;color:#ffe3ae}
-@media(max-height:380px){#win.full{padding:6px 11px 8px}#win.full h2{margin-bottom:5px;font-size:16px;padding:1px 12px}#win .rc .tabs button,#win .b38 .l .tabs button{min-height:38px;font-size:14.5px}#win .st38{padding:3px 9px}#win .st38 .v{font-size:19px}#win .st38 .pm button{width:40px;height:40px}#win .rb38{min-height:40px}.rb38 .md{width:40px;height:40px}#win .lc .nmr{font-size:17px}#win .b38{grid-template-columns:minmax(0,1fr) minmax(206px,240px)}#win .c38{grid-template-columns:minmax(150px,182px) minmax(0,1fr)}#win .dt38 .hd .uic{width:50px;height:50px}#win .dt38 .hd{grid-template-columns:52px minmax(0,1fr)}}`;document.head.append(e)}
+@media(max-height:380px){#win.full{padding:6px 11px 8px}#win.full h2{margin-bottom:5px;font-size:16px;padding:1px 12px}#win .rc .tabs button,#win .b38 .l .tabs button{min-height:38px;font-size:14.5px}#win .st38{padding:3px 9px}#win .st38 .v{font-size:19px}#win .st38 .pm button{width:40px;height:40px}#win .rb38{min-height:40px}.rb38 .md{width:40px;height:40px}#win .lc .nmr{font-size:17px}#win .b38{grid-template-columns:minmax(0,1fr) minmax(206px,240px)}#win .c38{grid-template-columns:minmax(232px,36%) minmax(0,1fr)}#win .dt38 .hd .uic{width:50px;height:50px}#win .dt38 .hd{grid-template-columns:52px minmax(0,1fr)}}`;document.head.append(e)}
 
 /* ----- 보던 자리 지키기 ----- */
 const SCK={m:{},k:{}};
@@ -5031,7 +5069,7 @@ function charWin(tab0){if(mode!='map'||mv||pending)return;mode='menu';path=[];de
   const fg=mkEl('div',null,'fig'),hk=heroNow();if(window.wearPic){fg.append(wearPic(hk))}else if(heroHas()&&!UI.noext){const i=document.createElement('img');i.src=heroImg(hk);i.alt='';i.onerror=()=>{i.remove();fg.append(heroPic(100))};fg.append(i)}else fg.append(heroPic(100));
   const nr=mkEl('div',null,'nmr');nr.append(mkEl('span','나루'),mkEl('b','Lv '+h.lv));if(S.fl.rb)nr.append(mkEl('em','★'+(S.fl.rb.n>1?S.fl.rb.n:'')));
   const br=mkEl('div',null,'bar'),xb=gaugeEl(h.lv>=LVMAX?1:h.xp/need(h.lv),h.lv>=LVMAX?'최고 레벨':`${h.xp.toLocaleString('en-US')} / ${need(h.lv).toLocaleString('en-US')}`);br.append(mkEl('span','체력'),hpBar(h),mkEl('span','경험치'),xb);const lb=mkEl('div');lb.style.cssText='display:grid;gap:5px';lb.append(nr,br);
-  L.append(titleRibbon(tl&&tl.k,()=>{tab='tt';draw()}),fg,lb);{const e=h.ea?ea4(h.ea):btn('속성 정하기',async()=>{snd('tap');winShut();await eaWin(false);draw()});if(!h.ea)e.className='sm';else e.classList.add('hea');lb.append(e)}if(heroHas()){const b=btn('주인공 바꾸기',async()=>{snd('tap');winShut();await heroPick();draw()});b.className='sm';L.append(b)}
+  const fw=mkEl('div',null,'fgw'),sl=(t,n)=>{const k=t=='acc'?h.acc:h[t],has=k&&GT[t][k]&&!(t=='arm'&&k=='none'),b=mkEl('button',null,'eq1'+(has?'':' no')),c=mkEl('div',null,'ic'),x=mkEl('b',has?gName(t,k):n);b.type='button';c.append(has?gearIc(t,k,64):uiIco('item_'+(t=='wep'?'weapon':t=='arm'?'armor':'acc'),PIC[t],64));if(has){x.style.color=GRC[gGr(t,k)]||'#fff';b.style.borderColor=GRC[gGr(t,k)]||''}b.append(c,x);b.setAttribute('aria-label',`${n} ${has?gName(t,k)+' '+gDesc(t,k):'없음'}. 눌러서 바꾸기`);b.onclick=async()=>{snd('tap');winShut();await bagWin(t);draw()};return b},e1=mkEl('div',null,'eqs'),e2=mkEl('div',null,'eqs');e1.append(sl('wep','무기'));e2.append(sl('arm','방어구'),sl('acc','장신구'));if(heroHas()){const b=mkEl('button',null,'eq1 hc'),c=mkEl('div',null,'ic');b.type='button';c.append(uiIco('icon_character',PIC.arm,64));b.append(c,mkEl('b','주인공 바꾸기'));b.onclick=async()=>{snd('tap');winShut();await heroPick();draw()};e1.append(b)}fw.append(e1,fg,e2);L.append(titleRibbon(tl&&tl.k,()=>{tab='tt';draw()}),fw,lb);{const e=h.ea?ea4(h.ea):btn('속성 정하기',async()=>{snd('tap');winShut();await eaWin(false);draw()});if(!h.ea)e.className='sm';else e.classList.add('hea');lb.append(e)}
   // 오른쪽: 탭
   const tb=mkEl('div',null,'tabs');tb.setAttribute('role','tablist');for(const[k,t]of TB){const b=btn(t+(k=='st'&&h.pts>0?' ●':''),()=>{snd('tap');tab=k;draw()});b.setAttribute('role','tab');b.setAttribute('aria-selected',k==tab);if(k==tab)b.className='on';tb.append(b)}
   const box=mkEl('div',null,'sc');R.append(tb,box);
@@ -6006,10 +6044,12 @@ async function petOut(p){if(!p||p.hp<=0||B.pets.includes(p))return;B.pets.push(p
 {const j0=jIn;jIn=function(u,tm){const O=B&&B.out;if(!O||O.u!=u||reduce)return j0(u,tm);const k=Math.min(1,Math.max(0,(tm-O.t0)*(S.bs>1?S.bs:1)/430)),h=bx(S.hero),b=bx(u),v=1-k*k*(3-2*k);return k>=1?j0(u,tm):[(h.x-b.x)*v,(h.y-b.y)*v-Math.sin(k*Math.PI)*22,1,2,k*2,Math.min(1,k*3)]}}
 
 /* ---------- 첫걸음 ----------
-   새 게임: 주인공, 속성, 능력치를 고른 뒤 첫 펫을 네 속성 가운데 한 마리 고르고(1레벨, 성장률 A) 돌도끼를 받아 장착한 채 시작한다. 값은 ST38.
-   촌장의 첫 퀘스트는 열매 도둑 쫓기: S.fl.thf 0~3 몰아붙인 횟수, 4 벗이 됨. 첫 펫(S.fl.st0)을 받기 전의 저장은 예전처럼 펫이 있으면 끝난다 */
-const ST38={pets:['leaf','pond','ppul','suncrest'],rw:{gear:[['wep','axe']]},q0:{xp:18,gear:[['arm','hide']],item:[['herb',3]]},q1:{xp:90,sh:100,item:[['herb',3],['tonic',1]]},q2:{xp:170,sh:100,item:[['big',2]]},fast:3,low:5};
-const q1ok=()=>!!(S.fl&&S.fl.st0?S.fl.thf>=4:S.pets.length);
+   새 게임은 돌도끼도 펫도 없이 촌장 앞에서 시작한다. 성년식에서 첫 펫(흔한 펫 넷 중 하나, 1레벨, 성장률 A)과 돌도끼를 받는다. 값은 ST38
+   1장 첫머리(S.q==1)의 단계 S.fl.e1: 0 첫 사냥(세 번 이기기, S.fl.ew) → 1 열매 도둑 쫓기(S.fl.thf 0~3) → 2 재료를 모아 대장장이에게(부싯돌 도끼) → 3 대왕 퐁당이 → 4 촌장에게
+   e1 이 없는 하던 저장은 도둑을 쫓는 단계부터, 이미 도둑과 벗이 되었거나 펫을 포획했으면 촌장에게 가는 단계로 본다
+   경험치는 전투와 퀘스트를 끝냈을 때만 받는다. 말을 걸거나 퀘스트를 받는 것만으로는 오르지 않는다 */
+const ST38={pets:['leaf','pond','ppul','suncrest'],rw:{gear:[['wep','axe']],item:[['herb',3]]},wins:3,e0:{item:[['herb',3]]},thief:{gear:[['arm','hide']],sh:60},need:{horn:3,frond:3},smith:{gear:[['wep','flintaxe']]},king:{sh:150,item:[['big',2]],gear:[['acc','fern']]},q1:{sh:100,item:[['herb',3],['tonic',1]]},q2:{sh:100,item:[['big',2]]},fast:1,low:5};
+const E1=()=>{const F=S.fl||{};return F.e1!=null?F.e1|0:F.thf>=4||!F.st0&&S.pets.length?4:1},q1ok=()=>E1()>=4;
 {const s=mkEl('style');s.textContent=`#win .st4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px}#win .st4 button{display:grid;justify-items:center;align-content:center;gap:4px;min-height:150px;padding:8px 4px}#win .st4 b{font:400 17px 'Jua',sans-serif}#win .st4 span{font-size:14px;color:#ffe3ae}@media(max-height:350px){#win .st4 button{min-height:128px}}`;document.head.append(s)}
 // 받은 장비가 지금 것보다 좋으면 바로 장착한다
 const wearUp=r=>{for(const[t,k]of r.gear||[])if(GT[t][k]&&S.hero[t]!=k&&(GT[t][k].v||0)>((GT[t][S.hero[t]]||{}).v||0))S.hero[t]=k;S.hero.hp=st(S.hero).mhp};
@@ -6017,13 +6057,12 @@ const petA=id=>{let m=mk(id,1);for(let i=0;i<400&&grade(m)!='A';i++)m=mk(id,1);m
 function starterWin(){dlgOff();return new Promise(res=>{const w=winOpen('첫 펫을 고르자',1,()=>{}),x=w.querySelector('.xbtn'),g=mkEl('div',null,'st4');if(x)x.remove();
  for(const id of ST38.pets){const b=mkEl('button');b.append(petMini(id,true,92),mkEl('b',SP[id].n),mkEl('span',eaTxt(eaOf(id))));b.onclick=()=>{snd('level');const m=petA(id),box=S.pets.length>=5;if(!S.fl.st0&&S.pets.length)S.fl.thf=4;S.fl.st0=id;S.dex[id]=1;(box?S.box:S.pets).push(m);if(S.pets.length==1)S.act=0;for(const p of S.pets)p.fgt=0;if(!box)m.fgt=1;
    rwd(ST38.rw);wearUp(ST38.rw);save();hud();g.style.minHeight='236px';gotBig({pet:[[id,1]],...ST38.rw},()=>{winShut();$('got38')&&$('got38').remove();res()})};g.append(b)}w.append(g)})}
-{const s0=startSet;startSet=async function(){await s0();mode='talk';ui();await starterWin();mode='map';ui();hud()}}
-// 이 판이 나오기 전에 막 시작한 저장(20점 규칙, 5레벨까지)에도 한 번 준다
-{const b0=boot;boot=function(){const nw=!S.intro,r=b0(),h=S.hero;if(!nw&&!window.HERO_OFF&&!S.fl.st0&&h.n20&&!S.fl.rb&&h.lv<=5&&S.q<=2){let n=0;const go=()=>{if(n++>300||S.fl.st0)return;if(mode!='map'||pending||B||!$('win').hidden||mv||AUTO.on||AQ.on||!h.ea||h.pts>=ST20.n&&!h.a.some(v=>v))return setTimeout(go,700);sys(starterWin)};setTimeout(go,1500)}return r}}
+// 성년식 없이 시작한 저장(20점 규칙, 5레벨까지)에는 켤 때 한 번 준다
+{const b0=boot;boot=function(){const nw=!S.intro,r=b0(),h=S.hero;if(!nw&&!window.HERO_OFF&&!S.fl.st0&&h.n20&&!S.fl.rb&&h.lv<=5&&S.q>=1&&S.q<=2){let n=0;const go=()=>{if(n++>300||S.fl.st0)return;if(mode!='map'||pending||B||!$('win').hidden||mv||AUTO.on||AQ.on||!h.ea||h.pts>=ST20.n&&!h.a.some(v=>v))return setTimeout(go,700);sys(starterWin)};setTimeout(go,1500)}return r}}
 
-/* ----- 열매 도둑 ----- 초원의 네 자리. 다가가면 열매를 흘리고 다음 자리로 달아난다. 세 번 몰면 멈춰서 싸우고, 이기면 1레벨 펫으로 따라온다. 져도 다시 할 수 있다 */
-const THF={sp:'wavecrest',n:null,run:0,at:[],drop:[{xp:18,item:[['herb',1]]},{xp:18,sh:40},{xp:20,item:[['tonic',1]]}]};
-const thfOn=()=>S&&S.fl&&S.q==1&&!q1ok();
+/* ----- 열매 도둑 ----- 초원의 네 자리. 다가가면 열매를 흘리고 다음 자리로 달아난다. 세 번 몰면 멈춰서 싸우고, 이기면 가죽옷을 두고 간다. 져도 다시 할 수 있다 */
+const THF={sp:'wavecrest',n:null,run:0,at:[],drop:[{item:[['herb',1]]},{sh:40},{item:[['tonic',1]]}]};
+const thfOn=()=>S&&S.fl&&S.q==1&&E1()==1;
 // 마을에서 초원으로 나서는 자리(zonePt) 가까이에서, 앞 자리에서 아홉~열세 걸음 떨어진 트인 땅을 차례로 고른다
 function thfSpots(){const A=zonePt('grass');if(!A)return[];const w=LAND.w,ok=(x,y)=>{const t=LAND.m[y]?.[x];return(t===0||t===2)&&zkey(x,y)=='grass'},open=(x,y)=>{for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++)if(!ok(x+a,y+b))return false;return!LANDX.some(e=>Math.hypot(e.x-x,e.y-y)<6)&&!LNPC.some(n=>Math.hypot(n.x-x,n.y-y)<4)},P=[];
  let s=[A.x,A.y];for(let i=0;i<4;i++){const lo=i?9:5,hi=i?13:9,D=new Map([[s[1]*w+s[0],0]]),q=[s];let best=null,bv=-1;for(let k=0;k<q.length;k++){const[x,y]=q[k],d=D.get(y*w+x);if(d>=lo&&open(x,y)&&P.every(p=>Math.hypot(p[0]-x,p[1]-y)>=7)){const v=hash(x*3+i,y);if(v>bv){bv=v;best=[x,y]}}if(d<hi)for(const[a,b]of D8){const X=x+a,Y=y+b,n=Y*w+X;if(!D.has(n)&&ok(X,Y)){D.set(n,d+1);q.push([X,Y])}}}if(!best)return[];P.push(best);s=best}return P}
@@ -6036,21 +6075,87 @@ async function thfMeet(){if(!thfOn()||THF.run)return;if((S.fl.thf|0)<3)return th
  await talk(['지친 도둑이 열매를 품에 안고 돌아섰다!']);const b=mk(THF.sp,Math.max(1,Math.min(3,S.hero.lv)));b.g=[1,1,1,1];b.t={hp:2.4,atk:.8};b.name='열매 도둑';b.hp=st(b).mhp;let won=false;
  await battle([b],true,{id:'thf38',title:'열매 도둑',soft:1,flee:1,nc:1,area:'grass',bz:1.5,intro:'열매 도둑이 덤벼든다!',nocap:'먼저 싸워 이기자.',onWin:async()=>{won=true}});mode='talk';ui();
  if(!won){await talk(['열매 도둑이 숨을 고르고 있다. 다시 도전하자.']);return}
- S.fl.thf=4;const m=petA(THF.sp),box=S.pets.length>=5;S.dex[m.id]=1;(box?S.box:S.pets).push(m);snd('catch');save();hud();
- await talk(['도둑은 새끼들에게 줄 열매를 모으고 있었다. 나루는 열매를 돌려주었다.',`${SP[m.id].n}${j(SP[m.id].n,'이','가')} 벗이 되고 싶어 한다! (Lv1 · 성장률 A)`]);gotBar({pet:[[m.id,1]]});rwXp(40)}
+ S.fl.thf=4;await talk(['도둑은 새끼들에게 줄 열매를 모으고 있었다. 나루는 열매를 나누어 주었다.','고마운 듯 둥지에 숨겨 둔 가죽옷을 물어다 놓고 떠났다.']);e1Up(2,ST38.thief)}
 // 가까이 가면 놀라서 달아난다
 setInterval(()=>{try{if(!THF.n||!thfOn())return;thfPut();if(mode!='map'||B||pending||THF.run||(S.fl.thf|0)>2||!MAPS[S.map].land)return;if(Math.hypot(THF.n.x-S.x,THF.n.y-S.y)<3.3)thfFlee()}catch(e){}},200);
 
-/* ----- 초반은 빠르게 (ST38.low 레벨까지) ----- 보상에 xp 를 적으면 주인공과 데리고 있는 펫 모두가 받는다. 전투 경험치는 fast 배. 부탁을 끝내면 지금 레벨에 맞는 경험치를 더 준다 */
+/* ----- 초반 (ST38.low 레벨까지) ----- 보상에 xp 를 적으면 주인공과 데리고 있는 펫 모두가 받는다. 전투 경험치는 fast 배. 부탁을 끝내면 지금 레벨에 맞는 경험치를 더 준다 */
 function rwXp(x){const h=S.hero,l0=h.lv;for(const u of[h,...S.pets])if(u==h||u.hp>0)gain(u,x);if(h.lv>l0&&mode=='map'&&!B&&!pending)idle();hud()}
 {const r0=rwd;rwd=function(r){const t=r0(r);if(r&&r.xp)rwXp(r.xp);return t}}
 {const c0=rwCells;rwCells=function(r,sz=40,nm0){const o=c0(r,sz,nm0);if(r&&r.xp){const d=mkEl('div',null,'rwc'),b=mkEl('b','EXP');b.style.cssText=`display:grid;place-items:center;width:${sz}px;height:${sz}px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b6f28a,#3f8f3a);color:#fff;font-size:${Math.round(sz*.34)}px;border:2px solid #e9ffd8`;d.setAttribute('role','img');d.setAttribute('aria-label',`경험치 ${r.xp}`);d.append(b,mkEl('i','+'+r.xp));if(nm0)d.append(mkEl('b','경험치'));o.prepend(d)}return o}}
 {const x0=xpShare;xpShare=function(){const r=x0();return S.fl&&!S.fl.rb&&!B.test?r.map(([u,x])=>u.lv<ST38.low?[u,Math.round(x*ST38.fast)]:[u,x]):r}}
-const qXp=()=>{const l=S.hero.lv;return Math.round(need(l)*(l<ST38.low?.6:l<15?.3:.15))};
+const qXp=()=>{const l=S.hero.lv;return Math.round(need(l)*(l<15?.3:.15))};
 for(const k in SQ)if(SQ[k].rw)Object.defineProperty(SQ[k].rw,'xp',{get:qXp,enumerable:true});
 {const s0=side;side=async function(k){const a=S.side[k]&&S.side[k].s,r=await s0(k);if(a!=2&&S.side[k]&&S.side[k].s==2){const x=qXp();gotBar({xp:x});rwXp(x);save()}return r}}
 // 밀림에 처음 갈 때: 두 마리까지, 나보다 한 레벨 넘게 높지 않다
 {const w0=wild;wild=function(M){const fs=w0(M);if(S.q!=2||S.map!='jungle'||S.hero.lv>6||S.fl.rb)return fs;const L=fs.slice(0,2);for(const f of L)if(f.lv>S.hero.lv+1){const i=L.indexOf(f),m=mk(f.id,S.hero.lv+1);m.w=1;m.hp=st(m).mhp;L[i]=m}return L}}
+
+/* ----- 1장 첫머리의 단계 ----- */
+// 다음 단계로: 보상은 그림으로, 경험치는 지금 레벨의 30%
+function e1Up(n,r){S.fl.e1=n;const x=qXp(),w={...r,xp:x};rwd(w);wearUp(w);snd('level');save();hud();try{aqUI()}catch(e){}}
+const e1Mat=()=>Object.keys(ST38.need).map(m=>[m,Math.min(ST38.need[m],matN(m)),ST38.need[m]]),e1Has=()=>e1Mat().every(q=>q[1]>=q[2]);
+// 재료 단계에서는 초원에서 이길 때마다 모자란 재료가 적어도 하나 나온다
+{const d0=dropRoll;dropRoll=function(f){const g=d0(f);if(S.q==1&&S.map=='grass'&&E1()==2){const L=e1Mat().filter(q=>q[1]<q[2]).sort((a,b)=>a[1]/a[2]-b[1]/b[2]);if(L.length&&!Object.keys(ST38.need).some(k=>g[k])){const k=L[0][0];g[k]=1;S.mat[k]=matN(k)+1}}return g}}
+const e1Smith=()=>LNPC.find(n=>n.n=='대장장이 무쇠');
+function e1Goal(){const e=E1();return e==0?`초원에서 짐승과 싸워 이기자. (${Math.min(ST38.wins,S.fl.ew|0)}/${ST38.wins})`:e==1?`초원에서 열매 도둑을 쫓아가자. (${Math.min(3,S.fl.thf|0)}/3)`:e==2?e1Has()?'재료를 다 모았다. 대장장이 무쇠에게 가자.':`초원에서 재료를 모으자. (${e1Mat().map(([m,a,b])=>`${MAT[m].n} ${a}/${b}`).join(', ')})`:e==3?'물빛 호숫가의 대왕 퐁당이를 물리치자.':'촌장에게 돌아가자.'}
+// 화살표가 가리키는 곳, 자동 진행이 할 일
+function e1Guide(){const e=E1();return e==1&&THF.n&&!THF.run?THF.n:e==2&&e1Has()&&e1Smith()?e1Smith():e==3&&PKG.n?PKG.n:S.map=='grass'&&e!=1?null:zonePt('grass')}
+function e1Plan(){const e=E1(),txt=e1Goal();return e==0?{hunt:'grass',txt}:e==1?THF.n&&!THF.run?{to:THF.n,txt:'열매 도둑 쫓기'}:{zone:'grass',txt:'열매 도둑 쫓기'}:e==2?e1Has()&&e1Smith()?{to:e1Smith(),txt:'대장장이에게 가기'}:{hunt:'grass',txt}:PKG.n?{to:PKG.n,boss:1,txt:'대왕 퐁당이에게 가기'}:null}
+// 첫 사냥: 이긴 전투를 센다
+{const b0=battle;battle=async function(f,boss,opt){const at=S.map,r=await b0(f,boss,opt);if(r=='win'&&S.q==1&&S.fl.e1===0&&!(opt&&opt.id)&&MAPS[at]&&MAPS[at].enc){S.fl.ew=(S.fl.ew|0)+1;if(S.fl.ew>=ST38.wins){setTimeout(()=>{if(S.fl.e1!==0)return;e1Up(1,ST38.e0);toast('풀밭에 열매가 흩어져 있다. 곳간의 열매를 훔친 도둑의 흔적이다!',3600)},700)}}return r}}
+// 대장장이: 굽은 뿔과 잎사귀(손잡이 끈)를 가져가면 부싯돌 도끼
+{const n=e1Smith();if(n){const f0=n.f;n.f=async function(){if(S.q==1&&E1()==2){if(!e1Has()){await talk([`무쇠: 네 도끼는 무디구나. 초원 짐승에게서 ${Object.keys(ST38.need).map(m=>`${MAT[m].n} ${ST38.need[m]}개`).join(', ')}를 구해 오면 제대로 된 걸 만들어 주지.`]);return}
+  for(const m in ST38.need)S.mat[m]=matN(m)-ST38.need[m];await talk(['무쇠: 좋은 재료야. 잠깐만 기다려라.','땅, 땅, 땅… 단단한 부싯돌 도끼가 완성되었다!','무쇠: 호숫가에 덩치 큰 퐁당이가 눌러앉아 물을 못 긷는다더라. 새 도끼를 시험해 봐라.']);e1Up(3,ST38.smith);return}return f0.apply(this,arguments)}}}
+// 대왕 퐁당이: 물빛 호숫가에 있다. 져도 다시 할 수 있다
+const PKG={n:null};{const p=W34.ok&&typeof zspot=='function'&&zspot('lake',.35);if(p&&SP.pond){PKG.n={x:p[0],y:p[1],n:'대왕 퐁당이',mon:'pond',ms:2.5,lh:86,f:()=>pkgMeet(),hide:()=>!(S&&S.fl&&S.q==1&&E1()==3),v34:'pkg38'};LNPC.push(PKG.n);W34.npc.pkg38=PKG.n}}
+async function pkgMeet(){await talk(['커다란 퐁당이가 샘을 막고 앉아 꿈쩍도 하지 않는다.']);const b=mk('pond',Math.max(4,Math.min(6,S.hero.lv+1)));b.g=[1,1,1,1];b.t={hp:2.6,atk:1};b.name='대왕 퐁당이';b.hp=st(b).mhp;let won=false;
+ await battle([b],true,{id:'pkg38',title:'대왕 퐁당이',soft:1,flee:1,nc:1,area:'lake',bz:2.1,intro:'대왕 퐁당이가 배를 부풀렸다!',nocap:'너무 커서 포획할 수 없다.',bp:{sk:[{kind:'atk',w:3},{n:'물벼락',kind:'all',m:.7,w:1},{n:'배로 누르기',kind:'one',m:1.4,charge:'배를 크게 부풀린다…',w:1}]},onWin:async()=>{won=true}});mode='talk';ui();
+ if(!won){await talk(['대왕 퐁당이가 하품을 한다. 체력을 채우고 다시 오자.']);return}
+ await talk(['대왕 퐁당이가 물속으로 돌아갔다. 샘이 다시 솟는다!']);e1Up(4,ST38.king)}
+
+/* ---------- 펫 서열과 구하기 ---------- 값은 V38.tier 와 V38.wild (자료 파일에 규칙이 적혀 있다)
+   사신수 > 골라노 > 모가라노 > 오가라노·올라노 > 랩터 > 나머지. 데리고 있는 펫(u.mn)의 능력치에만 pow 를 곱하므로 야생과 보스의 세기는 그대로다 */
+const TR38=V38.tier||{},SEAL38=new Set(TR38.seal&&TR38.seal.pets||[]),NOEGG=new Set(TR38.noegg||[]),POW38=TR38.pow||{};
+const rebN=()=>S&&S.fl&&S.fl.rb?S.fl.rb.n|0:0,sealOK=id=>!SEAL38.has(id)||rebN()>=(TR38.seal.rb||1);
+{const s0=st;st=function(u){const r=s0(u);if(u.mn&&!u.hero){const k=POW38[u.id];if(k){r.mhp=Math.round(r.mhp*k);r.atk=Math.round(r.atk*k);r.def=Math.round(r.def*k);r.spd=Math.round(r.spd*k)}}return r}}
+function mineMark(){if(!S)return;for(const p of S.pets)if(!p.mn){const f=p.hp>0&&p.hp>=st(p).mhp;p.mn=1;if(f)p.hp=st(p).mhp}for(const p of S.box||[])if(!p.mn){p.mn=1;p.hp=st(p).mhp}}
+{const h0=hud;hud=function(){mineMark();return h0.apply(this,arguments)}}
+for(const id in TR38.cap||{})if(SP[id])SP[id].cap=TR38.cap[id];
+// 필드 보스의 종은 출현표를 바꾸기 전에 정해 둔 그대로
+{const F={};for(const z in MAPS)if(MAPS[z].enc&&MAPS[z].enc.t.length)F[z]=fbMake(z).id;const f0=fbMake;fbMake=function(z){const r=f0(z);return F[z]?{...r,id:F[z]}:r}}
+for(const z in V38.wild||{})if(MAPS[z]&&MAPS[z].enc){const t=Object.entries(V38.wild[z]).filter(([k,w])=>SP[k]&&w>0);if(!t.length)continue;ENC0[z]=t.map(e=>[...e]);MAPS[z].enc.t=t.map(e=>[...e])}
+// 그 지역에서 흔히 나오는 짐승만 (「희귀한 짐승」, 발자국, 알에 쓴다)
+function tCom(t){if(!t||!t.length)return t;const n=t.reduce((a,e)=>a+e[1],0),o=t.filter(e=>e[1]/n*100>=(TR38.rare||3)&&!NOEGG.has(e[0]));return o.length?o:t}
+{const p0=petOnMarket;petOnMarket=function(k){return!NOEGG.has(k)&&p0(k)}}
+// 사냥터에서는 탈 수 있는 귀한 펫이 떼로 나오므로 포획이 훨씬 어렵다
+{const c0=capMod;capMod=function(t){return c0(t)*(B&&B.opt&&B.opt.hgx&&LIC38[t.id]?.12:1)}}
+
+/* ---------- 돌바람 마을: 건물 그림과 간판, 사람 자리, 눌러서 들어가기 ---------- 배치는 v38_vilmap.js, 값은 V38.village
+   건물 칸 종류(41~50)마다 전용 그림 o_b_<이름>(ext/buildings/b_<이름>)이 있으면 그것을, 없으면 돌집 그림을 쓴다 */
+if(VL38){let i=0;for(const k in VB38){const b=VB38[k],n='o_'+b.art,f=k=='chief'?'o_house':i++%2?'o_house':'o_house_hide';b.k=k;b.fb=f;AT[n]=AT[n]||AT[f]||AT.o_house;OBJN[n]=b.n;REFH[n]=k=='chief'?150:138;OBJK[b.t]=n;OBJS[b.t]=1}
+ // 큰 석상: 전용 그림(o_symbol)이 없으면 거인의 돌기둥. 뒤에 서 있으면 비쳐 보인다
+ AT.o_symbol=AT.o_symbol||AT.o_pillar_giant||AT.o_statue;OBJN.o_symbol=VL38.sym.n;REFH.o_symbol=VL38.sym.h;OBJK[51]='o_symbol';OBJS[51]=1;
+ {const o1=objL;objL=function(c,M,t,x,y,cx,cy,sc){if(t!=51)return o1(c,M,t,x,y,cx,cy,sc);const own=CUST.o_symbol,u=S.x-S.y-(x-y),v=S.x+S.y-(x+y),h=VL38.sym.h/16,back=!window.VLBAKE&&v<0&&v>-h&&Math.abs(u)<4;c.save();c.fillStyle='rgba(30,22,12,.22)';c.beginPath();c.ellipse(cx,cy,104,46,0,0,7);c.fill();if(back)c.globalAlpha=.45;if(own)A(c,'o_symbol',cx,cy+30,sc);else A(c,'o_pillar_giant',cx,cy+30,sc*VL38.sym.h/(REFH.o_pillar_giant||176));c.restore()}}
+ const byT={};for(const k in VB38)byT[VB38[k].t]=VB38[k];
+ const o0=objL;objL=function(c,M,t,x,y,cx,cy,sc){const b=byT[t];if(!b||isC2(y)||isC3(y)||isC4(y))return o0(c,M,t,x,y,cx,cy,sc);const own=CUST[OBJK[t]],big=b.k=='chief'?1.55:1.32;if(own)A(c,OBJK[t],cx,cy,sc);else A(c,b.fb,cx,cy,sc*big);if(!window.VLBAKE)vlSign(c,b,cx,cy-(own?REFH[OBJK[t]]*sc:big*sc*(b.fb=='o_house_hide'?113:104))-8)};
+ // 간판: 그림과 글씨를 나무판에. 한 번 그려 두고 쓴다
+ const SG=new Map;function vlSign(c,b,x,y){const ic=UISK[b.i],q=SG.get(b.k);let s=q&&q.ic===ic?q:null;if(!s){const R=3,m=mkC(8,8),t=m.getContext('2d');t.font='19px '+FONT;const w=Math.ceil(t.measureText(b.n).width)+(ic?34:10)+16,h=32;m.width=w*R;m.height=(h+8)*R;t.scale(R,R);t.font='19px '+FONT;
+   t.lineWidth=2;t.strokeStyle='#2b1608';t.fillStyle='#5a3417';t.beginPath();t.roundRect(1.5,1.5,w-3,h-3,8);t.fill();t.stroke();t.strokeStyle='#e8b85a';t.lineWidth=1.6;t.beginPath();t.roundRect(4,4,w-8,h-8,6);t.stroke();t.fillStyle='#2b1608';t.beginPath();t.moveTo(w/2-7,h-2);t.lineTo(w/2+7,h-2);t.lineTo(w/2,h+7);t.closePath();t.fill();
+   if(ic)uiDraw(t,b.i,8,4,24,24);t.textAlign='left';t.textBaseline='middle';t.fillStyle='#fff3d0';t.fillText(b.n,ic?36:13,h/2+1);s={c:m,w,h:h+8,ic};SG.set(b.k,s)}c.drawImage(s.c,Math.round(x-s.w/2),Math.round(y-s.h),s.w,s.h)}
+ // 사람 자리
+ for(const n in VL38.post){const q=LNPC.find(p=>p.n==n);if(q){const p=vlSpot(VL38.post[n]);q.x=p[0];q.y=p[1]}}
+ // 집에서 나오면 문에서 두 칸 앞에 선다
+ for(const k in VB38){const M=MAPS['b_'+k],b=VB38[k];if(M&&M.exits[0]){M.exits[0].tx=b.d[0];M.exits[0].ty=b.d[1]+2}}
+ // 집을 누르면 문으로 (문이 없는 곳은 그 사람에게) 걸어간다
+ window.vlTap=(wx,wy)=>{if(!MAPS[S.map].land||S.map!='village')return null;let best=null;for(const k in VB38){const b=VB38[k],[cx,cy]=iso(b.x,b.y);if(Math.abs(wx-cx)<96&&wy-cy<14&&wy-cy>-190&&(!best||b.x+b.y>best.x+best.y))best=b}return best}}
+const vlGo=(wx,wy)=>{const b=window.vlTap&&vlTap(wx,wy);if(!b)return false;const id='b_'+b.k;if(LANDX.some(e=>e.to==id)){goTo(b.d[0],b.d[1]);return true}const n=LNPC.find(q=>q.n==b.who&&!(q.hide&&q.hide()));if(n){goTo(n.x,n.y,n);return true}return false};
+// 저장된 자리가 집이나 사람에 막히면 가까운 빈 땅으로
+{const b0=boot;boot=function(){if(S&&LAND&&MAPS[S.map]&&MAPS[S.map].land&&(!lwalk(S.x,S.y)||LANDX.some(e=>e.x==S.x&&e.y==S.y)||LNPC.some(n=>n.x==S.x&&n.y==S.y&&!(n.hide&&n.hide())))){const p=landNear(S.x,S.y);S.x=S.fx=p[0];S.y=S.fy=p[1]}return b0()}}
+
+// 지도 창: 건물 이름표. 건물에 딸린 문과 사람은 이름을 따로 적지 않는다
+const VLWHO=new Set;if(VL38)for(const k in VB38)if(VB38[k].who)VLWHO.add(VB38[k].who);
+const vlOwn=e=>!!VL38&&(e.to?/^b_/.test(e.to)&&!!VB38[e.to.slice(2)]:VLWHO.has(e.n));
+const vlLabs=(at,same,inb,lab)=>{if(VL38)for(const k in VB38){const b=VB38[k],[X,Y]=at(b.x,b.y);if(same(b)&&inb(X,Y))lab(X,Y-34,b.n,'#ffd98a',21)}};
 
 /* ---------- 시작 ---------- */
 // 저장된 자리가 지나갈 수 없는 칸이면 (지도가 바뀐 뒤 예전 저장을 열었을 때) 가장 가까운 빈 칸으로 옮긴다
