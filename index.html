@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-26 16:22 KST'</script>
+<script>window.__BUILD='2026-12-26 16:27 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -1107,7 +1107,7 @@ function autoSet(v,why){if(!v==!AUTO.on)return;
  AUTO.on=false;S.ao.mv=0;save();AUTO.go=0;if(!B){path=[];dest=null}
  const t=AUTO.n?`\n전투 ${AUTO.n}번 · 경험 ${AUTO.xp} · 스톤 ${AUTO.sh}`+(AUTO.mt?` · 재료 ${AUTO.mt}개`:''):'';toast((why||'자동 이동을 멈췄다.')+t,why||t?5200:2000);ui()}
 // 「자동」 단추. 직접 싸우느라 잠깐 멈춘 전투에서 누르면 다시 알아서 싸운다
-function autoTap(){audio();snd('tap');if(B){if(S.ao.bt&&B.man){B.man=0;ui();toast('다시 알아서 싸운다.',1500);autoKick();return}S.ao.bt=S.ao.bt?0:1;B.man=0;save();ui();toast(S.ao.bt?'자동 전투를 켰다. 알아서 전투한다.':'자동 전투를 껐다. 직접 명령한다.',1800);if(S.ao.bt)autoKick();return}autoSet(!AUTO.on)}
+function autoTap(){if(window.apTap&&apTap())return;audio();snd('tap');if(B){if(S.ao.bt&&B.man){B.man=0;ui();toast('다시 알아서 싸운다.',1500);autoKick();return}S.ao.bt=S.ao.bt?0:1;B.man=0;save();ui();toast(S.ao.bt?'자동 전투를 켰다. 알아서 전투한다.':'자동 전투를 껐다. 직접 명령한다.',1800);if(S.ao.bt)autoKick();return}autoSet(!AUTO.on)}
 // 전투에서 명령을 고르던 중에 자동이 켜지면 그 고르기를 닫는다. 맨 위 명령 고르기(chTop)는 -1로 끝내고, 그 아래 고르기는 「뒤로」를 눌러 맨 위로 돌아가게 한다
 function autoKick(){if(!B||!pending||!autoOn())return;if(chTop&&chRes)chRes();else if(pending.children.length>1)backOpt()?.click()}
 // 누구를 노릴까: 남은 체력이 적고 속성 상성이 좋은 상대
@@ -1867,7 +1867,7 @@ async function battle(foes,boss,opt={}){mode='battle';held=null;const hero=S.her
      snd('catch');await msg(`${SP[m.id].n}${j(SP[m.id].n,'이','가')} 다가와 손에 머리를 비볐다!\n새 펫이 되었다. (Lv${m.lv} · 성장률 ${grade(m)})`,1500);await msg(m.wl?'야생에서 자란 짐승이라 Lv1부터 키운 것보다는 약하다.':'처음 능력치 · '+v0Txt(m),1500);tip('pet')}
     else{snd('miss');await msg('아직 경계하고 있다… 조금 더 약하게 만든 뒤 다시 해 보자.',1000)}}}
   if(boss&&!opt.id&&!foes[0].rage&&foes[0].hp>0&&foes[0].hp<st(foes[0]).mhp/2){foes[0].rage=1;snd('roar',1.6);await msg('타오름의 몸에서 불길이 솟구친다! 공격이 더 거세졌다. 방어와 약초를 아끼지 말자.',1500)}
-  B.capT=null;await bRoundEnd(foes);[hero,...S.pets,...foes,...bExU()].forEach(u=>bx(u).guard=0);
+  await bRoundEnd(foes);B.capT=null;[hero,...S.pets,...foes,...bExU()].forEach(u=>bx(u).guard=0);
   if(hero.hp<=0)return end('lose');if(!alive().length)return end('win');B.round++;$('round').textContent='ROUND '+B.round}}
 
 /* ---------- 그리기 ---------- */
@@ -2229,7 +2229,7 @@ async function bFx(u,t,k){const E=SFX[k];if(!E||!t||t.hp<=0||E.good)return;const
 async function bBuff(u,name,k){const E=SFX[k],team=B.foes.includes(u)?B.foes.filter(f=>f.hp>0):[...bAl(),...bRp()];for(const m of team){sfx(m)[k]=E.t+1;B.ft.push({u:m,t:E.n,t0:now(),c:E.c,dy:-18})}snd('heal');await msg(`${nm(u)}의 ${name}! ${B.foes.includes(u)?'상대':'우리 편'} 모두의 ${k=='up'?'공격력':'방어력'}이 올랐다.`,800)}
 // 한 차례가 끝날 때: 독 피해, 남은 차례 줄이기
 async function bRoundEnd(foes){const all=[S.hero,...B.pets,...bRp(),...bExU(),...foes].filter(u=>u.hp>0);
- for(const u of all){const f=sfx(u);if(f.poison&&u.hp>0){const boss=B.boss&&foes.includes(u),d=Math.max(1,Math.round(st(u).mhp*(boss?.03:.07)));u.hp=Math.max(0,u.hp-d);B.ft.push({u,t:'-'+d,t0:now(),c:'#c79bf0'});
+ for(const u of all){const f=sfx(u);if(f.poison&&u.hp>0){const boss=B.boss&&foes.includes(u),d=Math.max(1,Math.round(st(u).mhp*(boss?.03:.07)));u.hp=Math.max(bMercy(u),u.hp-d);B.ft.push({u,t:'-'+d,t0:now(),c:'#c79bf0'});
    if(u.hp<=0){if(foes.includes(u))bKill([S.hero],u);if(u==B.rp)rideOff(u);bx(u).dt=now();snd('faint');await msg(`${nm(u)}${j(nm(u),'은','는')} 독을 이기지 못하고 쓰러졌다.`,650)}else await msg(`${nm(u)}${j(nm(u),'은','는')} 독으로 ${d}의 피해를 입었다.`,420)}
   for(const k in f)if(k!='stun'&&--f[k]<=0)delete f[k]}}
 // 상태 표시: 체력 막대 위에 작은 딱지 (독3 처럼 남은 차례를 적는다)
@@ -5955,8 +5955,29 @@ const fleeAt=(u,tm)=>{const F=B&&B.flee;if(!F||B.foes.includes(u))return null;co
 async function fleeRun(ok){if(reduce)return;B.flee={t0:now(),ok};snd('miss');try{for(const u of[S.hero,...B.pets])if(u.hp>0)jDust(bx(u),8,1)}catch(e){}await sleep(ok?1050:1100);if(!ok)B.flee=null}
 /* ---------- 포획할 짐승은 쓰러지지 않게 ----------
    첫 벗을 만나기 전(촌장의 첫 퀘스트)에는 아무리 세게 쳐도 체력 1 이 남는다. 그 뒤에는 포획을 고른 차례에만 그 짐승에게 1 이 남는다. 첫 포획 전에는 자동 전투도 멈춘다 */
-const bMercy=t=>B&&!B.boss&&!B.test&&B.foes.includes(t)&&(B.capT==t||S.q==1&&!S.pets.length)?1:0;
-{const a0=autoMeet;autoMeet=async function(foes,boss){if(!boss&&!B.test&&S.ao.bt&&!AQ.on&&S.q==1&&!S.pets.length){B.man=1;ui();await msg('첫 벗을 만날 차례다. 이번 전투는 직접 한다.\n「포획」을 눌러 손을 내밀어 보자.',1800);return}return a0(foes,boss)}}
+const bMercy=t=>B&&!B.boss&&!B.test&&B.foes.includes(t)&&(B.capT==t||S.q<2&&!S.pets.length)?1:0;
+{const a0=autoMeet;autoMeet=async function(foes,boss){if(!boss&&!B.test&&S.ao.bt&&!AQ.on&&S.q<2&&!S.pets.length){B.man=1;ui();await msg('첫 벗을 만날 차례다. 이번 전투는 직접 한다.\n「포획」을 눌러 손을 내밀어 보자.',1800);return}return a0(foes,boss)}}
+
+/* ---------- 자동 두 가지 (S.ao.cap) ----------
+   사냥용(0): 공격만 한다. 포획용(1): 1레벨 짐승이나 빛나는 짐승이 나오면 주인공이 포획을 시도하고, 펫은 다른 상대를 먼저 친다.
+   남은 상대가 포획할 짐승뿐이면 펫도 그 짐승을 치는데, 포획을 고른 차례에는 체력 1 이 남는다(bMercy). 약, 회복, 도망은 전과 같이 먼저 한다.
+   「자동」 단추로 켤 때마다 고른다. 퀘스트 자동 진행(AQ)에는 쓰지 않는다 */
+const capOn=()=>!!(S&&S.ao&&S.ao.cap)&&!AQ.on;
+const capAim=al=>{if(!B||!capOn()||B.test||(B.boss||B.opt.nc)&&!B.opt.cap||S.pets.length>=5)return null;return al.filter(f=>f.hp>0&&(f.lv==1||f.shy||!S.pets.length)).sort((a,b)=>!!b.shy-!!a.shy||(b==B.aim)-(a==B.aim)||capRate(b)-capRate(a))[0]||null};
+{const h0=autoHero;autoHero=function(al){const t=capAim(al),a=h0(al);B.aim=t;return!t||a&&(a.t=='run'||a.t=='item'||a.t=='skill'&&a.sk&&a.sk.heal)?a:{t:'cap',tg:t}}}
+{const p0=autoPet;autoPet=function(p,al){const t=capAim(al),o=t?al.filter(f=>f!=t):al;return p0(p,o.length?o:al)}}
+{const e0=exAct;exAct=function(u,al){const t=B&&B.capT||B&&B.aim,o=t?al.filter(f=>f!=t):al;return e0(u,o.length?o:al)}}
+// 포획용이면 빛나는 짐승도 멈추지 않고 포획한다. 펫이 가득 찼으면 전처럼 직접 고르게 멈춘다
+{const a0=autoMeet;autoMeet=async function(foes,boss){if(capAim(foes))return;return a0(foes,boss)}}
+{const u0=autoUI;autoUI=function(){u0();const e=$('auto');if(B?S.ao.bt&&!B.man:AUTO.on&&S.ao.bt)e.textContent=capOn()?'자동 포획 중':'자동 사냥 중'}}
+const capNote=()=>toast(S.ao.cap?S.pets.length>=5?'펫 5마리가 가득 차서 사냥만 한다.':'포획용 자동을 켰다.':'사냥용 자동을 켰다.',1800);
+{const s=mkEl('style');s.textContent=`#win .au2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 2px}#win .au2 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:104px;padding:10px 8px}#win .au2 b{font-weight:400;font-size:18px}#win .au2 span{font-size:13px;opacity:.85;word-break:keep-all}`;document.head.append(s)}
+function autoPick(){dlgOff();return new Promise(res=>{const shut=v=>{winShut();res(v==null?-1:v)},w=winOpen('자동',0,()=>shut()),g=mkEl('div',null,'au2');
+ for(const[v,ic,n,t]of[[0,['icon_attack',ICON.atk],'사냥용','공격만 한다'],[1,['icon_capture',ICON.cap],'포획용','1레벨이 나오면 포획한다']]){const b=mkEl('button');b.append(uiIco(ic[0],ic[1],44));b.append(mkEl('b',n),mkEl('span',t));if((S.ao.cap|0)==v)b.classList.add('on');b.onclick=()=>{snd('tap');shut(v)};g.append(b)}w.append(g)})}
+// 「자동」 단추: 켤 때만 고른다. 고르는 일을 맡았으면 true (autoTap 맨 앞에서 부른다)
+let APK=0;window.apTap=()=>{if(APK)return true;const set=v=>{S.ao.cap=v;S.ao.bt=1};
+ if(B){if(S.ao.bt||!$('win').hidden)return false;const b=B;APK=1;audio();snd('tap');autoPick().then(v=>{APK=0;if(v<0||B!=b)return;set(v);B.man=0;save();ui();capNote();autoKick()});return true}
+ if(AUTO.on||!MAPS[S.map].enc||mode!='map'||pending)return false;audio();snd('tap');later(()=>{let v=-1;APK=1;sys(async()=>{v=await autoPick()}).then(()=>{APK=0;if(v<0||mode!='map'||B)return;set(v);save();autoSet(1);if(AUTO.on)capNote()})});return true};
 
 /* ---------- 시작 ---------- */
 // 저장된 자리가 지나갈 수 없는 칸이면 (지도가 바뀐 뒤 예전 저장을 열었을 때) 가장 가까운 빈 칸으로 옮긴다
