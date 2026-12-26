@@ -46,7 +46,7 @@ window.V36 = {
  // 도구: 온천 달걀은 상태 이상을 풀고 체력 150 을 채운다
  Object.assign(A.item, {hotegg: {n: '온천 달걀', d: '독·수면·기절·약화를 풀고 체력 150 회복', p: 90, cure: 150, pic: 'big'}});
  // 특수템: calm 장착하면 짐승이 덤비지 않는다, fly 어디서든 마을로 간다, keep 써도 없어지지 않고 버릴 수 없다, nb 전투 중에는 쓸 수 없다
- A.acc.calm = {n: '고요의 목걸이', d: '장착하면 걸어 다녀도 짐승이 덤비지 않는다 (자동 이동과 보스는 그대로)', calm: 1, g: 5, lv: 1};
+ A.acc.calm = {n: '고요의 목걸이', d: '장착하면 걸어 다녀도 짐승이 덤비지 않는다 (퀘스트 자동 진행과 보스는 그대로)', calm: 1, g: 5, lv: 1};
  A.item.windhorn = {n: '바람 뿔피리', d: '어디서든 불면 하얀 바람이 고른 마을로 데려다준다. 써도 없어지지 않는다', fly: 1, keep: 1, nb: 1, p: 0, pic: 'feather'};
  A.craft.push({out: ['item', 'hotegg'], need: {warmstone: 1, snowbloom: 1}, sh: 20, lv: 10}, {out: ['acc', 'warmcharm'], need: {snowbloom: 6, hide: 5}, sh: 150, lv: 12}, {out: ['wep', 'icicle'], need: {frost: 6, iceshard: 4, bone: 6}, sh: 700, lv: 23},
   {out: ['arm', 'icemail'], need: {frost: 6, iceshard: 4, scale: 6}, sh: 700, lv: 23}, {out: ['wep', 'glacieraxe'], need: {iceshard: 10, windstone: 6, ore: 8}, sh: 2600, lv: 32}, {out: ['arm', 'glacierplate'], need: {iceshard: 10, warmstone: 6, hide: 10}, sh: 2600, lv: 32},

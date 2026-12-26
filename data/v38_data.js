@@ -31,6 +31,7 @@ window.V38={
   cap:{silver_cragdragon:.03,ruby_cragdragon:.05,jade_cragdragon:.07,river_cragdragon:.07,cerulean_frill:.13,cinder_frill:.12,gold_frill:.13,ruby_frill:.12,fern_frill:.13,tidehorn:.16,jadehorn:.16,emberhorn:.15,silverhorn:.14,wyvern:.12,mammoth:.12},
   noegg:['hyeonmu','baekho','jujak','cheongryong','silver_cragdragon','ruby_cragdragon','jade_cragdragon','river_cragdragon','cerulean_frill','cinder_frill','gold_frill','ruby_frill','fern_frill','tidehorn','jadehorn','emberhorn','silverhorn','lion_green','lion_tawny','lion_red','lion_gold','dino_blue','dino_yellow','dino_brown','dino_red','wyvern','mammoth','primelion','sunmane','moonmane','dawnwing','aurorabird'],
   rare:3}, // 지역 출현표에서 이 퍼센트보다 드문 펫은 「희귀한 짐승」, 발자국, 알, 의뢰로 앞당겨 만날 수 없다
+ lv1: {rate:{1:.05,2:.04,3:.03,4:.02,5:.015}, wait:3.5}, // 1레벨 짐승: 희귀도마다 한 마리가 1레벨일 확률(굴과 사냥터는 0), 자동 사냥이 기다리는 초
  gangXp: 1.2, // 합동 공격으로 쓰러뜨린 짐승 한 마리의 경험치 배수
  maps:['assets/maps/real1.webp','assets/maps/real2.webp','assets/maps/real3.webp','assets/maps/real4.webp'], // 지도 창과 작은 지도의 그림 (대륙 넷). 지형이나 건물이 바뀌면 tools/bake_map.js 로 다시 만든다
  /* 돌바람 마을 (v38_vilmap.js 가 터를 다시 쓴다). 자리는 화면에서 본 거리 [u 오른쪽, v 아래]. u 와 v 는 둘 다 짝수이거나 둘 다 홀수
@@ -61,9 +62,9 @@ window.V38={
   south:{ppul:28,leaf:22,suncrest:20,brownboar:16,apricot_pig:9,vine:3,sand:1.2,ppangppang:.8},
   jungle:{swamp:34,ember:22,leafcrest:14,greenboar:12,wavecrest:8,vine:6,fang:1.5,lion_green:1,dino_blue:.8,mallang:.7},
   coast:{pond:30,swamp:26,spotted_pig:16,wavecrest:14,brook:8,sand:4.2,dino_yellow:1,tosil:.8},
-  volcano:{ember:38,coal:32,rock:16,flamecrest:9,dusk:4,dino_red:1},
+  volcano:{ember:38,coal:32,rock:16,flamecrest:9,dusk:4,dino_red:1,lion_red:.8},
   cave:{rock:32,coal:32,ember:24,horned_boar:6,dusk:4,dino_brown:1.2,lion_red:.8},
-  dry:{sand:26,ashcrest:20,coal:19,rock:16,goldboar:12,fang:4,lion_tawny:1.2,dino_yellow:1,ttungtti:.8},
+  dry:{sand:26,ashcrest:20,coal:19,rock:16,goldboar:12,fang:4,lion_tawny:1.2,dino_yellow:1,ttungtti:.8,dino_brown:.8,horned_boar:3},
   sandcave:{rock:32,coal:24,sand:20,horned_boar:12,goldboar:6,dusk:4.6,dino_brown:1.4},
   highland:{fang:27,dusk:26,rock:26,brook:18,lion_green:1.5,lion_tawny:1.5},
   windcave:{rock:32,dusk:26,fang:20,coal:20,lion_red:1.5,lion_gold:.5},
