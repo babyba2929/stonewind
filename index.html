@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-26 23:29 KST'</script>
+<script>window.__BUILD='2026-12-26 23:35 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -467,7 +467,7 @@ function tamed(t){const src=petOk(t.v0)&&petOk(t.v)?t:mk(t.id,t.lv),m={id:t.id,l
  적을 쓰러뜨린 쪽에 그 적의 경험치를 적어 두었다가(B.kx) 전투에서 이긴 뒤에 준다. 합동 공격으로 쓰러뜨리면 함께한 모두가 그만큼씩 받는다.
  탄 펫은 나루가 잡은 만큼 함께 받는다 (같이 싸우고 같이 맞으므로). 전투에 나서지 않은 펫은 받지 못한다.
  쓰러진 펫도 쓰러지기 전에 잡은 몫은 받는다 (레벨이 올라도 쓰러진 채다). */
-const foeXp=f=>Math.round(SP[f.id].xp*(1+.35*(f.lv-1)));
+const foeXp=f=>Math.round(SP[f.id].xp*(1+.35*(f.lv-1))*(f.gk?(window.V38&&V38.gangXp)||1:1));
 function bKill(us,t){if(!B||!B.foes.includes(t))return;B.kx||(B.kx=new Map());const x=foeXp(t);for(const u of us)if(!B.foes.includes(u))B.kx.set(u,(B.kx.get(u)||0)+x);if(us.includes(S.hero)&&B.rp)B.kx.set(B.rp,(B.kx.get(B.rp)||0)+x)}
 // 이긴 뒤 나눌 경험치 [받는 쪽, 경험치]. 나루, 전투에 나선 펫, 탄 펫을 적는다
 function xpShare(){const kx=B.kx||new Map(),h=S.hero,out=[[h,kx.get(h)||0]];for(const p of S.pets){const x=kx.get(p)||0;if(x||(p.hp>0&&(B.pets.includes(p)||p==B.rp)))out.push([p,x])}return out}
@@ -489,7 +489,7 @@ async function gang(us,t){const d=st(t),gd=bx(t).guard,ps=us.map(u=>{const a=st(
   if(!reduce){b.at=now();b.sk=false;b.big=false;const dx=bx(t).x-b.x,dy=bx(t).y-b.y,L=Math.hypot(dx,dy)||1,gap=hs?0:Math.min(.6,(26+18*zz)/L),f=hs?.74:1-gap;b.lx=dx*f;b.ly=dy*f+(hs?10:4);run=1}
   else{b.lt=now();b.lx=(bx(t).x-b.x)*.5;b.ly=(bx(t).y-b.y)*.5}}
  await sleep(run?380:170);
- t.hp=Math.max(bMercy(t),t.hp-sum);if(t.hp<=0)bKill(us,t);bx(t).fl=now();bx(t).rx=Math.sign(bx(t).x-bx(us[0]).x)*16;B.gm={u:t,t0:now()};B.fx.push({u:t,t0:now(),el:0,cr,ko:t.hp<=0,gang:1});snd(gd?'guard':cr?'crit':'hit');B.ft.push({u:t,t:'-'+sum,t0:now(),c:e>=EGOOD?'#ffe066':e<=EBAD?'#bcd':'#fff'});hud();
+ t.hp=Math.max(bMercy(t),t.hp-sum);if(t.hp<=0){t.gk=1;bKill(us,t);if(B.foes.includes(t)&&window.V38&&V38.gangXp>1)B.ft.push({u:t,t:`경험치 ×${V38.gangXp}`,t0:now()+260,c:'#b6f28a',dy:24})}bx(t).fl=now();bx(t).rx=Math.sign(bx(t).x-bx(us[0]).x)*16;B.gm={u:t,t0:now()};B.fx.push({u:t,t0:now(),el:0,cr,ko:t.hp<=0,gang:1});snd(gd?'guard':cr?'crit':'hit');B.ft.push({u:t,t:'-'+sum,t0:now(),c:e>=EGOOD?'#ffe066':e<=EBAD?'#bcd':'#fff'});hud();
  log(`합동 공격! ${nm(t)}에게 ${sum}의 피해 (${ps.map(p=>p.dm).join(' + ')}).${cr?' 제대로 들어갔다!':''}${!V35.batEl?'':e>=EGOOD?' 속성 상성이 좋다!':e<=EBAD?' 속성 상성이 나쁘다…':''}`);await sleep(700);
  if(t.hp<=0){bx(t).dt=now();snd('faint');await msg(`${nm(t)}${j(nm(t),'이','가')} 쓰러졌다.`,600)}}
 
@@ -5152,7 +5152,7 @@ const rbB=d=>[d[0]*5,d[1],d[2],d[3]];
 window.rbSh=()=>1+rbG('s')*(RB38?RB38.gifts.s[2]:0);window.rbCp=()=>1+rbG('c')*(RB38?RB38.gifts.c[2]:0);
 if(RB38){
  {const s0=st;st=function(u){const s=s0(u);if(u===S.hero&&!u.vp&&S.fl&&S.fl.rb){const b=S.fl.rb.b;s.mhp+=b[0];s.atk+=b[1];s.def+=b[2];s.spd+=b[3]}return s}}
- {const x0=xpShare;xpShare=function(){const r=x0();if(!B||!S.fl||!S.fl.rb)return r;const h=S.hero,R=S.fl.rb,fs=B.foes.filter(f=>!f.cap),a=fs.reduce((s,f)=>s+foeXp(f),0),c=fs.reduce((s,f)=>s+foeXp(f.lv>h.lv+RB38.over?{id:f.id,lv:h.lv+RB38.over}:f),0),k=(a?c/a:1)*(h.lv<(R.mx|0)?RB38.xpMul:1)*(1+rbG('x')*RB38.gifts.x[2]);return r.map(([u,x])=>u===h?[u,Math.max(1,Math.round(x*k))]:[u,x])}}
+ {const x0=xpShare;xpShare=function(){const r=x0();if(!B||!S.fl||!S.fl.rb)return r;const h=S.hero,R=S.fl.rb,fs=B.foes.filter(f=>!f.cap),a=fs.reduce((s,f)=>s+foeXp(f),0),c=fs.reduce((s,f)=>s+foeXp(f.lv>h.lv+RB38.over?{id:f.id,lv:h.lv+RB38.over,gk:f.gk}:f),0),k=(a?c/a:1)*(h.lv<(R.mx|0)?RB38.xpMul:1)*(1+rbG('x')*RB38.gifts.x[2]);return r.map(([u,x])=>u===h?[u,Math.max(1,Math.round(x*k))]:[u,x])}}
  // 방 만들기
  const m=gen(20,15,9100,{grass:0,water:0,wall:0,path:[[3,7],[16,7]]});for(let y=1;y<14;y++)for(let x=1;x<19;x++){const d=Math.hypot((x-10)/8.6,(y-7)/6.2);m[y][x]=d>1?1:d>.9&&(x+y)%3?1:m[y][x]==1?0:m[y][x]}
  const T=CV38.theme.star,M=MAPS.rebirth={n:'환생의 방',m,gr:T.gr,gr2:T.gr2,pc:'#cbb8ff',mix:1.1,tx:T.tx,cave:1,vig:'18,8,60',bgm:BGM.starfall?'starfall':'cave',npcs:[],exits:[],base38:'abyss',dk38:['o_crystal_star','o_crag_star','o_crystal_star']},Z=MAPS.abyss_10,BS=Z.npcs.find(n=>n.v34=='cvb_abyss'),dr=BS&&(cvSpot(Z,BS.x-2,BS.y+4,{path:0,gap:3})||cvSpot(Z,BS.x-4,BS.y,{path:0,gap:2}));
