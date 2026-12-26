@@ -16,7 +16,7 @@ window.V38={
  /* 펫 탑승서. n 이름, d 탈 수 있는 무리, rank 받을 수 있는 부족 명성 등급, pets 탈 수 있는 펫 (여기 적힌 것만 탈 수 있다), gift 받을 때 하나 고르는 펫 (레벨 1)
     more 지역마다 이 펫들이 더 자주 나오게 하는 값 [지역, 펫, 무게] */
  ride:{tiers:[
-  {n:'초급 탑승서',d:'사자 둘, 공룡 둘',rank:1,pets:['lion_green','lion_tawny','dino_blue','dino_yellow'],gift:['lion_green','lion_tawny','dino_blue','dino_yellow']},
+  {n:'초급 탑승서',d:'레오 둘, 라키오 둘',rank:1,pets:['lion_green','lion_tawny','dino_blue','dino_yellow'],gift:['lion_green','lion_tawny','dino_blue','dino_yellow']},
   {n:'중급 탑승서',d:'타이거 둘, 러너 둘',rank:2,pets:['sand','brook','flamecrest','wavecrest'],gift:['sand','brook','flamecrest','wavecrest']},
   {n:'고급 탑승서',d:'귀한 펫과 사신수',rank:3,pets:['lion_gold','silverhorn','silver_cragdragon','wyvern','cheongryong','baekho','jujak','hyeonmu'],gift:['lion_gold','silverhorn']}],
   more:[['grass','lion_tawny',3],['grass','dino_yellow',3],['south','lion_tawny',3],['south','dino_yellow',3],['jungle','lion_green',3],['jungle','dino_blue',3],['lake','brook',3],['coast','brook',4],['dry','sand',5],['volcano','flamecrest',4],['jungle','wavecrest',3],['aurora','lion_gold',2],['highland','silverhorn',3]]},

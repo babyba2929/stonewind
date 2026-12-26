@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-26 08:55 KST'</script>
+<script>window.__BUILD='2026-12-26 09:04 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -389,7 +389,7 @@ const RAGE=1.2; // 타오름은 체력이 반 아래면 공격이 세진다
 const HSK=[{lv:3,n:'돌팔매',tgt:1,m:1.6},{lv:6,n:'휩쓸기',all:1,m:.9},{lv:9,n:'숨 고르기',heal:.35}];
 const WEP={club:{n:'나무 몽둥이',v:2},axe:{n:'돌도끼',v:6},spear:{n:'뼈창',v:11},blade:{n:'흑요석 칼',v:18}};
 const ARM={none:{n:'맨몸',v:0},hide:{n:'가죽옷',v:3},bone:{n:'뼈갑옷',v:8},scale:{n:'비늘갑옷',v:14}};
-const ITEM={herb:{n:'약초',d:'체력 40 회복',p:15},big:{n:'큰 약초',d:'체력 120 회복',p:45},tonic:{n:'기력수',d:'체력 80 회복',p:30},feather:{n:'깨움 깃털',d:'쓰러진 펫을 깨운다',p:80}};
+const ITEM={herb:{n:'약초',d:'체력 40 회복',p:15},big:{n:'큰 약초',d:'체력 120 회복',p:45},tonic:{n:'체력수',d:'체력 80 회복',p:30},feather:{n:'깨움 깃털',d:'쓰러진 펫을 깨운다',p:80}};
 const need=l=>Math.round(18*l**1.6*(1+Math.max(0,l-12)*.035));
 function st(u){const l=u.lv-1;
  if(u.hero){const m=!u.vp&&S.ride&&activePet(),q=m?st(m):null,sp=Math.round(8+.6*l)+u.a[3]+(ACC[u.acc]?.s||0);const c=ACC[u.acc]||{};return{mhp:44+5*l+5*u.a[0]+(c.h||0),atk:Math.round(10+1.3*l)+u.a[1]+wepV(u.wep)+(c.a||0)+(q?Math.round(q.atk*RIDE.atk):0),def:Math.round(7+.9*l)+u.a[2]+armV(u.arm)+(c.d2||0)+(q?Math.round(q.def*RIDE.def):0),spd:q?Math.max(sp,q.spd)+RIDE.spd:sp,el:q?q.el:null,ea:q?q.ea:null}}
@@ -1024,7 +1024,7 @@ const SIDE={
  herb:{who:'약초꾼',t:'향긋풀 5포기 모으기',q:1,ask:['약초꾼: 약초탕에 넣을 향긋풀이 다 떨어졌어. 초원이나 밀림에서 반짝이는 풀을 밟으면 캘 수 있단다.','약초꾼: 다섯 포기만 모아다 줄래?'],prog:()=>[Math.min(5,S.fern),5],end:['약초꾼: 향이 참 좋구나! 이 목걸이는 내가 직접 엮은 거야.','풀잎 목걸이와 큰 약초 2개를 받았다!'],give(){S.fern-=5;S.inv.big+=2;return'fern'}},
  leaf:{who:'아이',t:'리프래빗 보여 주기',q:1,ask:['아이: 있잖아, 귀가 잎사귀처럼 생긴 리프래빗을 꼭 한번 만져 보고 싶어!','아이: 초원에서 포획해서 데려와 주면 안 돼?'],prog:()=>[S.pets.some(p=>p.id=='leaf')?1:0,1],end:['아이: 우아, 진짜 리프래빗이다! 귀가 보들보들해!','아이: 이건 내 보물인데 너한테 줄게. 리프래빗은 계속 같이 다녀도 돼.','바람깃 장식과 깨움 깃털 1개를 받았다!'],give(){S.inv.feather++;return'plume'}},
  swamp:{who:'사냥꾼',t:'머드크록 3마리 물리치기',q:2,k:'swamp',ask:['사냥꾼: 밀림의 머드크록들이 사냥길을 막고 있어.','사냥꾼: 세 마리만 물리쳐 줘. 풍은 지에, 지는 수에 강하다는 걸 잊지 말고.'],prog:()=>[Math.min(3,kc('swamp')-S.side.swamp.b),3],end:['사냥꾼: 덕분에 길이 트였군. 내 사냥 이빨을 엮어 만든 목걸이다.','이빨 목걸이와 스톤 120개를 받았다!'],give(){S.sh+=120;return'fangs'}},
- raise:{who:'조련사',t:'펫 하나를 Lv8까지 키우기',q:2,ask:['조련사: 어린 짐승을 끝까지 돌보는 사람은 드물어.','조련사: 펫 하나를 Lv8까지 키워서 보여 줘. 그러면 내 피리를 물려줄게.'],prog:()=>[Math.min(8,Math.max(0,...S.pets.map(p=>p.wl&&p.lv<=p.wl?0:p.lv))),8],end:['조련사: 눈빛이 아주 좋아. 사랑받고 자란 짐승이야.','조련 피리와 기력수 3개를 받았다!'],give(){S.inv.tonic+=3;return'pipe'}},
+ raise:{who:'조련사',t:'펫 하나를 Lv8까지 키우기',q:2,ask:['조련사: 어린 짐승을 끝까지 돌보는 사람은 드물어.','조련사: 펫 하나를 Lv8까지 키워서 보여 줘. 그러면 내 피리를 물려줄게.'],prog:()=>[Math.min(8,Math.max(0,...S.pets.map(p=>p.wl&&p.lv<=p.wl?0:p.lv))),8],end:['조련사: 눈빛이 아주 좋아. 사랑받고 자란 짐승이야.','조련 피리와 체력수 3개를 받았다!'],give(){S.inv.tonic+=3;return'pipe'}},
  four:{who:'노점 주인',t:'네 속성의 짐승을 모두 포획하기',q:2,ask:['노점 주인: 지, 수, 화, 풍. 네 속성의 짐승과 모두 벗이 된 사람이 있다던데, 정말일까?','노점 주인: 네가 해내면 귀한 구슬을 줄게. 포획한 뒤에 조련사에게 맡겨 두어도 괜찮아.'],prog:()=>{const d=Object.keys(S.dex).filter(k=>SP[k]);return[ELK.filter((e,i)=>d.some(k=>eaOf(k)[i]>0||EL0[k]==e)).length,4]},end:['노점 주인: 정말 해냈구나! 약속한 구슬이야.','네 속성 구슬과 스톤 200개를 받았다!'],give(){S.sh+=200;return'bead'}},
  rock:{who:'문지기',t:'록터틀 3마리 물리치기',q:3,k:'rock',ask:['문지기: 붉은 산 동굴에 간다고? 거기 록터틀은 등이 돌처럼 단단하지.','문지기: 세 마리를 물리치면 그 등껍질로 방패를 만들어 주마.'],prog:()=>[Math.min(3,kc('rock')-S.side.rock.b),3],end:['문지기: 이 정도 껍질이면 충분하다. 자, 받아라.','바위 방패와 큰 약초 3개를 받았다!'],give(){S.inv.big+=3;return'shield'}}};
 const sideOf=k=>{const d=SIDE[k],s=S.side[k];if(!s)return S.q>=d.q?'new':'';if(s.s==2)return'done';const[a,b]=d.prog();return a>=b?'ready':'on'};
@@ -1112,7 +1112,7 @@ function autoTap(){audio();snd('tap');if(B){if(S.ao.bt&&B.man){B.man=0;ui();toas
 function autoKick(){if(!B||!pending||!autoOn())return;if(chTop&&chRes)chRes();else if(pending.children.length>1)backOpt()?.click()}
 // 누구를 노릴까: 남은 체력이 적고 속성 상성이 좋은 상대
 const autoTg=(u,al)=>{let b=null,bv=1e18;for(const f of al){const p=bx(f),v=Math.round(p.y)*1e5+p.x;if(v<bv){bv=v;b=f}}return b};
-// 회복약 고르기: 다친 만큼에 맞는 것부터 (110 넘게 큰 약초, 70 넘게 기력수, 그 아래 약초). 없으면 다음 것
+// 회복약 고르기: 다친 만큼에 맞는 것부터 (110 넘게 큰 약초, 70 넘게 체력수, 그 아래 약초). 없으면 다음 것
 const autoHerb=u=>{const d=st(u).mhp-u.hp;return(d>=110?['big','tonic','herb']:d>=70?['tonic','big','herb']:['herb','tonic','big']).find(k=>S.inv[k]>0)||''};
 // 나루의 차례. al: 살아 있는 적들. 전투 코드의 ha 와 같은 꼴을 돌려준다
 function autoHero(al){const h=S.hero,s=st(h),o=S.ao;
@@ -1132,7 +1132,7 @@ async function autoMeet(foes,boss){if(!S.ao.bt||boss||!S.ao.tame||S.pets.length>
 // 지도에서 전투 사이에 숨을 돌린다. 계속해도 되면 true, 멈췄으면 false
 function autoMend(){const h=S.hero,o=S.ao,low=u=>u.hp<st(u).mhp*.5;let used=0;
  if(o.herb)for(const u of[h,...S.pets.filter(p=>p.hp>0)])while(low(u)&&autoHerb(u)&&(u.hero||(S.inv.herb||0)+(S.inv.tonic||0)+(S.inv.big||0)>2)){useItem(autoHerb(u),u);used++}
- if(used){hud();toast(`잠깐 쉬며 기운을 차렸다. (남은 약초 ${S.inv.herb||0}, 기력수 ${S.inv.tonic||0}, 큰 약초 ${S.inv.big||0})`,1800)}
+ if(used){hud();toast(`잠깐 쉬며 기운을 차렸다. (남은 약초 ${S.inv.herb||0}, 체력수 ${S.inv.tonic||0}, 큰 약초 ${S.inv.big||0})`,1800)}
  if(h.hp<st(h).mhp*.45){autoSet(0,'체력이 낮아 자동 사냥을 멈췄다. 약초를 쓰거나 마을 약초꾼에게 가자.');return false}
  if(S.pets.length&&!S.pets.some(p=>p.hp>0)){autoSet(0,'펫이 모두 쓰러져 자동 사냥을 멈췄다. 마을 약초꾼에게 가자.');return false}
  return true}
@@ -5788,7 +5788,7 @@ function giftRun(atBoot){if(!S.gf||typeof S.gf!='object')S.gf={};const got=[],wa
    const m=mk(id,Math.max(5,S.hero.lv));S.pets.push(m);S.dex[id]=1;d.push(id);got.push(`${SP[id].n} Lv${m.lv}`)}
   if(GIFTS[k].every(id=>d.includes(id)||!SP[id]))S.gf[k]=1}
  if(got.length){save();if(!atBoot)hud()}
- const t=[got.length?`시험용 펫을 받았다: ${got.join(', ')}. 오른쪽 아래 「펫」에서 앞장세우고 탈 수 있다.`:'',wait.length&&(atBoot||got.length)?`자리가 모자라 아직 못 받은 펫: ${wait.join(', ')}. 「펫」에서 한 마리를 놓아주면 들어온다. (최대 5마리)`:''].filter(Boolean).join(' ');
+ const t=[got.length?`시험용 펫을 받았다: ${got.join(', ')}. 오른쪽 아래 「펫」에서 앞장세우고 탈 수 있다.`:'',wait.length&&(atBoot||got.length)?`자리가 모자라 아직 못 받은 펫: ${wait.join(', ')}. 여관에서 한 마리를 맡기면 들어온다. (최대 5마리)`:''].filter(Boolean).join(' ');
  if(t)setTimeout(()=>toast(t,8000),atBoot?900:0);return got.length}
 function giftBoot(){if(!S.intro){S.gf={};for(const k in GIFTS)S.gf[k]=1;return}giftRun(1)}
 function boot(){fixPets();fixGrow();fixHunt();landFix();fixPos();giftBoot();encApply();$('win').hidden=true;mode='map';B=null;mv=null;path=[];dest=null;idle();if(!S.intro){S.intro=true;heroFirst().then(()=>say(['해가 뜨는 돌바람 마을. 오늘은 나루가 처음으로 사냥꾼의 길에 나서는 날이다.','먼저 마을 북서쪽 큰 돌집 앞에 서 있는 촌장을 찾아가 보자. 왼쪽 아래 둥근 패드를 밀거나 땅을 누르면 걸어간다.'])).then(()=>tip('move'))}else if(S.q>0)tip('mark')}
