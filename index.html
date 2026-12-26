@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-26 10:53 KST'</script>
+<script>window.__BUILD='2026-12-26 12:47 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -1215,7 +1215,7 @@ let CA=null,CAT=0; // 전투에서 지금 그리는 짐승의 동작과, 그 동
 function drawCust(c,q,id,d,x,y,k,ph,act,ti){const want=act||CA||(ph!=null?'walk':'idle'),F=q.fps||{},n0=frameOf(q,d,want,0),cnt=n0[2],a=n0[3];let t=0;
  if(cnt>1)t=ti!=null?Math.min(cnt-1,ti):(a=='walk'||a=='run')&&ph!=null?((ph%1+1)%1)*cnt:CA&&a=='victory'?CAT*(F[a]||8)/1000:CA&&a!='idle'?Math.min(cnt-1,F[a]?CAT*F[a]/1000:CAT/(a=='death'?560:260)*cnt):performance.now()*(F[a]||(a=='idle'?3:8))/1000;
  const[f,fl,,,fi]=cnt>1?frameOf(q,d,want,t):n0;if(!f)return;
- const at=q.map[fi]||'sw',G=ph==null||a!='idle'?null:gait('c'+fi+at,f.cv||q.cv,f.cv?[0,0,...f.slice(2)]:f,at,id[0]=='h'&&id[1]=='_',q.gc||(q.gc=new Map())),u=refH(id)/q.H*q.o.s;c.save();c.translate(x+q.o.dx*k*.5,y+q.o.dy*k*.5);c.scale(fl?-k*u:k*u,k*u);c.imageSmoothingEnabled=!!(q.meta&&q.meta.sm);const LO=a=='idle'&&cnt==1&&limbOn(c,id)?limbOf(q,fi,id):null,LT=performance.now(),LH=LO?lh(fi,id.length*7+id.charCodeAt(0)+(x/96|0)*13+(y/96|0)*31,5)*97|0:0;if(a=='idle'&&!G&&!LMX&&c.imageSmoothingEnabled&&limbOn(c,id))c.scale(1,1+.009*Math.sin(LT/950+id.length));if(LO&&G){const G2=gait('l'+fi+at,LO.b,[0,0,LO.b.width,LO.b.height,f[4],f[5]],at,false,q.gc);if(G2){c.drawImage(G2.cv[gf(ph)],-G2.ax,-G2.ay);limbDraw(c,LO,f,LT,LH,ph,G2.bob[gf(ph)])}else c.drawImage(G.cv[gf(ph)],-G.ax,-G.ay)}else if(G)c.drawImage(G.cv[gf(ph)],-G.ax,-G.ay);else if(LO){c.drawImage(LO.b,-f[4],-f[5]);limbDraw(c,LO,f,LT,LH)}else c.drawImage(f.cv||q.cv,f.cv?0:f[0],f.cv?0:f[1],f.cv?f.cv.width:f[2],f.cv?f.cv.height:f[3],-f[4],-f[5],f[2],f[3]);c.restore()}
+ const at=q.map[fi]||'sw',LO=a=='idle'&&cnt==1&&limbOn(c,id)?limbOf(q,fi,id):null,G=ph==null||a!='idle'||LO&&!(q.gc&&q.gc.get('l'+fi+at)===null)?null:gait('c'+fi+at,f.cv||q.cv,f.cv?[0,0,...f.slice(2)]:f,at,id[0]=='h'&&id[1]=='_',q.gc||(q.gc=new Map())),u=refH(id)/q.H*q.o.s;c.save();c.translate(x+q.o.dx*k*.5,y+q.o.dy*k*.5);c.scale(fl?-k*u:k*u,k*u);c.imageSmoothingEnabled=!!(q.meta&&q.meta.sm);const LT=performance.now(),LH=LO?lh(fi,id.length*7+id.charCodeAt(0)+(x/96|0)*13+(y/96|0)*31,5)*97|0:0;if(a=='idle'&&!G&&!LMX&&c.imageSmoothingEnabled&&limbOn(c,id))c.scale(1,1+.009*Math.sin(LT/950+id.length));if(LO&&ph!=null){const G2=gait('l'+fi+at,LO.b,[0,0,LO.w,LO.h,f[4],f[5]],at,false,q.gc);if(G2){q.gc.delete('c'+fi+at);c.drawImage(G2.cv[gf(ph)],-G2.ax,-G2.ay);limbDraw(c,LO,f,LT,LH,ph,G2.bob[gf(ph)])}else if(G)c.drawImage(G.cv[gf(ph)],-G.ax,-G.ay);else c.drawImage(LO.b,0,0,LO.w,LO.h,-f[4],-f[5],LO.w,LO.h),limbDraw(c,LO,f,LT,LH)}else if(G)c.drawImage(G.cv[gf(ph)],-G.ax,-G.ay);else if(LO){c.drawImage(LO.b,0,0,LO.w,LO.h,-f[4],-f[5],LO.w,LO.h);limbDraw(c,LO,f,LT,LH)}else c.drawImage(f.cv||q.cv,f.cv?0:f[0],f.cv?0:f[1],f.cv?f.cv.width:f[2],f.cv?f.cv.height:f[3],-f[4],-f[5],f[2],f[3]);c.restore()}
 
 const artErr=t=>Object.assign(new Error(t),{say:1});
 /* 분홍 배경 지우기, 칸 나누기, 크기와 발 위치 맞추기 */
@@ -1661,7 +1661,7 @@ async function extFetch(){
   try{man=JSON.parse(t)}catch(e){console.warn('ext: resource-pack.json 을 읽지 못했다. JSON 문법을 확인하자. ('+e.message+')');return null}}catch(e){return null}
  if(!man||typeof man!='object'||man.format!='stonewind-pack'){console.warn('ext: resource-pack.json 의 format 이 "stonewind-pack" 이 아니어서 외부 그래픽을 쓰지 않는다.');return null}
  try{const r2=await fetch(EXTD+'resource-pack.user.json',extOpt());if(r2.ok){const t2=(await r2.text()).replace(/^\uFEFF/,'').trim();if(t2[0]=='{'){const m2=JSON.parse(t2),have=new Set((Array.isArray(man.resources)?man.resources:[]).map(r=>r&&r.id));if(m2&&Array.isArray(m2.resources))man.resources=[...(Array.isArray(man.resources)?man.resources:[]),...m2.resources.filter(r=>r&&!have.has(r.id)&&EXT.usr.add(r.id))];if(m2&&m2.ui&&Array.isArray(m2.ui.items)){if(!man.ui||typeof man.ui!='object')man.ui={density:m2.ui.density||2,pixelated:!!m2.ui.pixelated,items:[]};if(!Array.isArray(man.ui.items))man.ui.items=[];const ids=new Set(m2.ui.items.map(i=>i&&i.id));man.ui.items=[...man.ui.items.filter(i=>i&&!ids.has(i.id)),...m2.ui.items.filter(i=>i&&i.id)]}if(m2&&m2.textures&&typeof m2.textures=='object')man.textures={...(man.textures||{}),...m2.textures}}}}catch(e){}
- if(!window.BAKE38)try{const b=await bk0;if(b&&b.items)EXT.bk=b.items}catch(e){}
+ if(!window.BAKE38)try{const b=await bk0;if(b&&b.items){EXT.bk=b.items;EXT.mini=b.mini}}catch(e){}
  extLzAll(man);const want=new Set(),add=f=>{if(!extPath(f))return;if(f.includes('{dir}'))for(const d of DIR8)want.add(f.replace('{dir}',d));else want.add(f)};
  if(man.ui&&Array.isArray(man.ui.items))for(const it of man.ui.items)if(it&&typeof it=='object')for(const k of['file',...UIST])add(it[k]);
  if(man.textures&&typeof man.textures=='object')for(const k in man.textures)add(man.textures[k]);
@@ -1882,7 +1882,7 @@ const SC=new Map(),IM={},RES=window.RES||{sheets:{},textures:{},units:{},sprites
 const sheetOf=a=>IM[a[7]||'atlas'];
 function A(c,n,x,y,k,flip){const cq=n[0]=='o'&&(CUST[n]||der36(n)||der37(n));if(cq){c.save();c.translate(x,y);if(flip)c.scale(-1,1);const ca=CA;CA=null;drawCust(c,cq,n,'sw',0,0,k);CA=ca;c.restore();return}const a=AT[n],u=a[6];c.save();c.translate(x,y);c.scale(flip?-k:k,k);c.imageSmoothingEnabled=false;c.drawImage(sheetOf(a),a[0],a[1],a[2],a[3],-a[4]/u,-a[5]/u,a[2]/u,a[3]/u);c.restore()}
 let ZM=1.35;const BZ=1.15;
-let LZ=null;const CUST0={},CUST=new Proxy(CUST0,{get(t,k){const v=t[k];if(v===void 0&&LZ!==null&&typeof k=='string'){const z=LZ[k];if(z&&!z.p&&!z.bad)extNeed(k)}return v}});
+let LZ=null;const CUST0={},LZU={n:1},CUST=new Proxy(CUST0,{get(t,k){const v=t[k];if(LZ!==null&&typeof k=='string'){if(v===void 0){const z=LZ[k];if(z&&!z.p&&!z.bad)extNeed(k)}else if(v&&v.ext)v.u=LZU.n}return v}});
 const OBJ2={...{"o_cave_mouth":["o_boulder","붉은산굴",90],"o_cave_mouth_sand":["o_boulder","모래굴",90],"o_cave_mouth_wind":["o_boulder","바람굴",90],"o_gate":["o_boulder","마을문",110],"o_bridge_ne":["o_boulder","동북다리",48],"o_waterfall":["o_boulder","폭포",140],"o_dock_post":["o_boulder","나루말뚝",40],"o_boat":["o_boulder","나룻배",60],"o_cliff_a":["o_boulder","이끼절벽",75],"o_cliff_b":["o_boulder","돌절벽",75],"o_rock_lava":["o_boulder","용암석",40],"o_rock_shore":["o_boulder","조개바위",30],"o_palm":["o_boulder","야자수",85],"o_tree_dry":["o_boulder","마른나무",70],"o_shrub_dry":["o_boulder","선인장",30],"o_tree_pine":["o_boulder","고원솔",85],"o_bridge_nw":["o_boulder","서북다리",48]},o_house_hide:['o_house','가죽 집',113],o_tent_market:['o_stall','시장 천막',100],o_pot_flower:['o_jar','화분',40],o_well:['o_jar','우물',75],o_totem:['o_statue','돌기둥',100],o_torch:['o_jar','횃불',70],o_wall_low:['o_fence','돌담',42],o_flower:['o_tuft','들꽃',20],o_grass_tall:['o_tuft','긴 풀',30],o_rock_small:['o_boulder','작은 돌',20]};
 for(const k in OBJ2){if(!AT[k]&&AT[OBJ2[k][0]])AT[k]=AT[OBJ2[k][0]];if(!OBJN[k])OBJN[k]=OBJ2[k][1];REFH[k]=OBJ2[k][2]}
 function mon(c,id,x,y,s,dir,t,white,noSh,back,d8,ph){const k=s*SP[id].z*1.1,b=(back?'n':'s')+(dir<0?'w':'e');if(white)c.globalAlpha=.45;
@@ -1904,7 +1904,7 @@ function findLegs(m,w,h,man,side){let top=h,bot=0;const low=new Int32Array(w).fi
   else if(v-val>=H*.04&&cur.y-val>=H*.04&&v>=lim){pk.push(cur);cur={x,y:v,a:x,b:x,l:cur.vx};val=-1}if(v<0){if(!pk.includes(cur))pk.push(cur);cur=null;val=-1}}
  const legs=pk.map((p,i)=>{const t=Math.round(p.y-L);let a=p.x,b=p.x;while(a>0&&low[a-1]>t&&(p.l==null||a>p.l))a--;const r=pk[i+1]?.l??w;while(b<w-1&&low[b+1]>t&&b+1<r)b++;return{a,b,t,f:p.y}}).filter(l=>l.b-l.a>H*.05);
  return{H,top,bot,legs}}
-function gait(key,src,r,dir,man,M=GC){let G=M.get(key);if(G!==undefined)return G;M.set(key,null);
+function gait(key,src,r,dir,man,M=GC){let G=M.get(key);if(G!==undefined){if(G)G.u=LZU.n;return G}M.set(key,null);LZU.gm=[M,key];
  try{const[sx,sy,w,h,ax,ay]=r,P=Math.ceil(h*.14),c0=document.createElement('canvas');c0.width=w;c0.height=h;const x0=c0.getContext('2d',{willReadFrequently:true});x0.drawImage(src,sx,sy,w,h,0,0,w,h);const s=new Uint32Array(x0.getImageData(0,0,w,h).data.buffer),m=new Uint8Array(w*h);for(let i=0;i<s.length;i++)m[i]=s[i]>>>24>200?1:0;
   const q=findLegs(m,w,h,man,man&&!VEC[dir][1]),H=q.H;let legs=q.legs;const no=LEGX[key];if(no)legs=legs.filter((l,i)=>!no.includes(i));if(!legs.length)return null;
   const ph=legs.length==4?[0,.5,.5,0]:legs.map((l,i)=>i%2*.5),own=new Uint8Array(w*h),D=2,rd=v=>Math.round(v/D)*D,v=VEC[dir],Am=H*(man?.12:.085),Lf=H*(man?.07:.06),sh=0x600c1216;
@@ -4412,10 +4412,12 @@ async function lzRaw(k,z){const r=z.r,files={},size=[];await Promise.all(lzFiles
   if(!window.BAKE38)try{q.cv.toBlob(b=>{if(b)cutTx('readwrite',s=>s.put({s:lzSig(r),z:size,b,p:artPack(q)},r.id)).catch(()=>{})},'image/png')}catch(e){}return q})}
 // 원본 파일이 바뀌었는지 크기로 견준다. 한가할 때 하나씩, 켤 때마다 키 하나에 한 번
 const LZCK=[];let LZCT=0;function lzCheck(k,list,drop){LZCK.push([k,list,drop]);if(LZCT)return;const go=async()=>{const e=LZCK.shift();if(!e){LZCT=0;return}try{for(const[f,n]of e[1]){const r=await fetch(EXTD+f,{method:'HEAD',cache:'no-cache'}),l=+r.headers.get('content-length');if(r.ok&&l&&!r.headers.get('content-encoding')&&l!=n){if(e[2])await e[2]();const z=LZ[e[0]];if(z){z.raw=1;z.p=null;extNeed(e[0])}break}}}catch(x){}LZCT=setTimeout(go,900)};LZCT=setTimeout(go,window.LZCHK0||15000)}
-function extNeed(k){const z=LZ&&LZ[k];if(!z)return Promise.resolve(!!CUST0[k]);if(z.p)return z.p;return z.p=(async()=>{const r=z.r;try{let q=null;const b=!z.raw&&!window.BAKE38&&EXT.bk&&EXT.bk[r.id];
-   if(b&&b.s==lzSig(r))q=await lzSlot(async()=>{const a=await fetch(`${EXTD}baked/${b.f}?h=${b.h}`,(()=>{const o=extOpt();o.cache='default';return o})());if(!a.ok)return null;const c=await lzImg(await a.blob());lzCheck(k,b.z);return lzRec(b.p,c)}).catch(()=>null);
-   if(!q&&!z.raw&&!window.BAKE38){let c=null;try{c=await cutTx('readonly',s=>s.get(r.id))}catch(e){}if(c&&c.s==lzSig(r)&&c.b)try{q=lzRec(c.p,await lzImg(c.b));lzCheck(k,c.z,()=>cutTx('readwrite',s=>s.delete(r.id)))}catch(e){q=null}}
-   if(!q)q=await lzRaw(k,z);q.def=1;q.ext=1;if(z.raw&&CUST0[k]&&CUST0[k].ext)delete CUST0[k];EXT.items[k]=q;const c=CUST0[k];if(c&&c.der36)delete CUST0[k];if(!CUST0[k]||CUST0[k].def&&!CUST0[k].ext)CUST0[k]=q;return true}
+async function lzGet(k,z){const r=z.r;let q=null;const b=!z.raw&&!window.BAKE38&&EXT.bk&&EXT.bk[r.id];
+   if(b&&b.s==lzSig(r))q=await lzSlot(async()=>{const a=await fetch(`${EXTD}baked/${b.f}?h=${b.h}`,(()=>{const o=extOpt();o.cache='default';return o})());if(!a.ok)return null;const c=await lzImg(await a.blob());if(!z.ck){z.ck=1;lzCheck(k,b.z)}return lzRec(b.p,c)}).catch(()=>null);
+   if(!q&&!z.raw&&!window.BAKE38){let c=null;try{c=await cutTx('readonly',s=>s.get(r.id))}catch(e){}if(c&&c.s==lzSig(r)&&c.b)try{q=lzRec(c.p,await lzImg(c.b));if(!z.ck){z.ck=1;lzCheck(k,c.z,()=>cutTx('readwrite',s=>s.delete(r.id)))}}catch(e){q=null}}
+   return q||await lzRaw(k,z)}
+function extNeed(k){const z=LZ&&LZ[k];if(!z)return Promise.resolve(!!CUST0[k]);if(z.p)return z.p;return z.p=(async()=>{const r=z.r;try{let q=await lzGet(k,z);
+   if(k[1]!='_'&&!window.BAKE38)q=lzLite(q);q.def=1;q.ext=1;q.u=LZU.n;if(z.raw&&CUST0[k]&&CUST0[k].ext)delete CUST0[k];EXT.items[k]=q;const c=CUST0[k];if(c&&c.der36)delete CUST0[k];if(!CUST0[k]||CUST0[k].def&&!CUST0[k].ext)CUST0[k]=q;if(k[1]!='_')lzTrim();return true}
   catch(e){extWarn(`${r.id}: ${String(e&&e.message||e).slice(0,260)} → 건너뛴다`);z.bad=1;try{await artDefault(k)}catch(x){}setTimeout(()=>{z.bad=0;z.p=null},6e4);return false}})()}
 // 시작할 때: 바로 쓸 것(건물, 자연물, 사람, 고른 주인공)을 다 받을 때까지 기다린다
 extArt=async function(){let P=null,n=0;try{P=await extGo();if(P&&EXT.eager)n=(await Promise.all(EXT.eager.map(extNeed))).filter(x=>x).length;if(n)extFresh()}catch(e){try{console.warn('ext: 리소스를 읽다 멈췄다. '+(e&&e.message||e))}catch(x){}}extEnd(P);return n};
@@ -4424,14 +4426,26 @@ const lzWait=id=>LZ!==null&&!CUST0[id]&&LZ[id]&&!LZ[id].bad;let LZM=null;
 {const m0=mon;mon=function(c,id,x,y,s,dir,t,white,noSh,back,d8,ph){if(!lzWait(id))return m0(c,id,x,y,s,dir,t,white,noSh,back,d8,ph);const p=extNeed(id);if(LZM){LZM.push(p);return}const r=17*s*SP[id].z;
   if(c===g){if(!noSh){c.fillStyle='rgba(0,0,0,.24)';el(c,x,y,r,r*.42)}return}const T=c.getTransform();p.then(ok=>{c.save();c.setTransform(T);m0(c,id,x,y,s,dir,t,white,noSh,back,d8,ph);c.restore()})}}
 {const f0=fitDraw;fitDraw=function(x,W,H,draw,pad){const o=LZM;LZM=[];let r=false,m;try{r=f0(x,W,H,draw,pad)}finally{m=LZM;LZM=o}if(!m.length)return r;const tk=x.canvas.lz38=(x.canvas.lz38||0)+1;Promise.all(m).then(()=>{if(x.canvas.lz38!=tk)return;x.save();x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,x.canvas.width,x.canvas.height);x.restore();fitDraw(x,W,H,draw,pad)});return true}}
-{const p0=pet36;pet36=function(id){if(lzWait(id)){extNeed(id);return}const s=PET36[id]&&PET36[id].src;if(s&&!CUST0[id]&&lzWait(s)){extNeed(s);return}return p0(id)}}
+// 제 그림이 따로 있는 종은 여기서 아무것도 하지 않는다. hud() 가 부를 때마다 모든 종의 그림을 불러와 메모리가 가득 차던 곳이다
+{const p0=pet36;pet36=function(id){if(LZ!==null&&LZ[id]&&!LZ[id].bad)return;const s=PET36[id]&&PET36[id].src;if(s&&!CUST0[id]&&lzWait(s)){extNeed(s);return}return p0(id)}}
 {const c0=canRide;canRide=function(id,q){if(q===void 0){q=CUST0[id];if(!q&&LZ&&LZ[id]){const R=LZ[id].r.ride;if(R&&R.enabled!=null)return!!R.enabled}}return c0(id,q||null)}}
 // 지금 지역에 나오는 짐승을 미리 받고, 오래 안 쓴 것은 비운다
 function lzZone(k){const M=MAPS[k],o=new Set;if(!M)return o;for(const e of M.enc&&M.enc.t||[])o.add(e[0]);for(const e of(V37&&V37.night||{})[k]||[])o.add(e[0]);for(const n of M.npcs||[])if(n.mon&&(!M.land||zkey(n.x,n.y)==k))o.add(n.mon);for(const a of M.crit||[])if(!M.land||zkey(a[1],a[2])==k)o.add(a[0]);try{const q=typeof hgOf=='function'&&hgOf(k);if(q)for(const e of q.f||q.t||[])o.add(Array.isArray(e)?e[0]:e)}catch(e){}return o}
+/* 메모리: 짐승 그림은 LZMB 를 넘으면 오래 안 그린 것부터 비운다 (CUST 를 읽을 때마다 q.u 에 때를 적는다). 지금 지역과 데리고 있는 펫(LZH)은 나중에, 방금 그린 것은 비우지 않는다
+   서 있는 그림만(lite): 공격, 맞기, 쓰러지기, 기뻐하기는 전투에서만 쓰므로 평소에는 서 있는 칸만 남긴다. 전투가 시작되거나 그 동작이 필요하면 extFull 이 온전한 그림으로 바꾼다 */
+const LZMB=90,LZACT=/^(attack|skill|hit|death|victory)$/,lzMB=q=>q&&q.cv?q.cv.width*q.cv.height/262144:0;let LZH=new Set;
+const lzShut=q=>{if(!q)return;q.gc=null;q.lm=null;const c=q.cv;if(c&&c.close&&!q.shared)setTimeout(()=>{try{c.close()}catch(e){}},3000)};
+function lzDrop(k){const q=CUST0[k];delete CUST0[k];delete EXT.items[k];const z=LZ[k];z.p=null;z.fp=null;z.raw=0;lzShut(q)}
+function lzTrim(){if(LZ===null)return;const L=[];let t=0;for(const k in LZ){if(k[1]=='_')continue;const q=CUST0[k];if(!q||!q.ext)continue;t+=lzMB(q);if(LZU.n-(q.u||0)>3)L.push([k,q])}if(t<=LZMB)return;L.sort((a,b)=>LZH.has(a[0])-LZH.has(b[0])||(a[1].u||0)-(b[1].u||0));for(const[k,q]of L){if(t<=LZMB*.8)break;t-=lzMB(q);lzDrop(k)}}
+function lzLite(q){if(!q.cv||!q.fr.some((f,i)=>f&&LZACT.test(q.act[i]||'')))return q;const fr=q.fr.map((f,i)=>f&&LZACT.test(q.act[i]||'')?null:f);if(!fr.some(f=>f)||fr.some(f=>f&&f.cv))return q;const o=lzPack({...q,fr});o.lite=1;if(q.cv.close)try{q.cv.close()}catch(e){}return o}
+// 온전한 그림으로 바꾼다. 칸 번호가 같으므로 걷기 묶음과 꼬리는 그대로 이어 쓴다
+function extFull(k){const z=LZ&&LZ[k],q=CUST0[k];if(!z||!q||!q.lite)return Promise.resolve();if(z.fp)return z.fp;return z.fp=(async()=>{try{const n=await lzGet(k,z);if(CUST0[k]===q&&n){n.def=1;n.ext=1;n.gc=q.gc;n.lm=q.lm;n.u=LZU.n;CUST0[k]=n;EXT.items[k]=n;q.gc=q.lm=null}}catch(e){}z.fp=null})()}
+{const p0=window.PACT;window.PACT=(id,act)=>{const q=CUST0[id];if(q&&q.lite)extFull(id);return p0(id,act)}}
+{const b0=battle;battle=function(foes,...a){for(const id of new Set([...foes.map(f=>f.id),...(S.pets[S.act]?[S.pets[S.act].id]:[])]))if(LZ&&LZ[id])extNeed(id).then(()=>B&&extFull(id));return b0(foes,...a)}}
 let LZZ='';function lzTick(){if(LZ===null||!S||!S.pets||B)return;const own=S.pets.map(p=>p.id),key=S.map+'|'+own.join();if(key==LZZ)return;LZZ=key;const want=[...new Set([...own,...lzZone(S.map)])].filter(k=>LZ[k]);
- const hold=new Set([...want,...(S.box||[]).slice(0,6).map(p=>p.id)]),on=Object.keys(LZ).filter(k=>k[1]!='_'&&CUST0[k]&&CUST0[k].ext);if(on.length>34)for(const k of on){if(hold.has(k))continue;delete CUST0[k];delete EXT.items[k];LZ[k].p=null;LZ[k].raw=0}
+ LZH=new Set(want);lzTrim();
  (async()=>{for(const k of want){if(LZZ!=key)return;if(CUST0[k]||LZ[k].p)continue;await extNeed(k);await LZTX(60)}})()}
-setInterval(()=>{try{lzTick()}catch(e){}},1200);
+setInterval(()=>{LZU.n++;try{lzTick();if(!B&&LZU.n%4==0)lzTrim()}catch(e){}},1200);
 // 전투: 검은 화면 동안 상대 그림을 받아 둔다 (너무 오래 기다리지는 않는다)
 const lzFoes=(foes,ms)=>LZ===null||!foes.some(f=>lzWait(f.id))?null:Promise.race([Promise.all(foes.map(f=>extNeed(f.id))),LZTX(ms)]);
 {const e0=encIn;encIn=async function(foes,boss,opt){const w=lzFoes(foes,2600),d=await e0(foes,boss,opt);if(w)await w;return d}}
@@ -4441,6 +4455,15 @@ let LZID=0;setInterval(async()=>{if(LZID||LZ===null||!S||mode!='map'||mv||B||pat
 /* ----- 화면이 느리면 그림판의 점 수를 줄인다 ----- 걷는 동안 한 장에 걸린 시간을 재서, 느리면 한 단계 내리고 기억해 둔다 (UI.q: 0 또렷하게, 1, 2). 설정의 「화면 품질」에서 바꿀 수 있다 */
 const PXQ=[2.2e6,1.35e6,.85e6];const FR38={n:0,s:0,l:0};
 function frTick(tm){const d=tm-FR38.l;FR38.l=tm;if(mode!='map'||!mv||d>250||d<=0||document.hidden||UI.qm||window.FR_OFF)return;FR38.s+=d;if(++FR38.n<150)return;const a=FR38.s/FR38.n;FR38.n=FR38.s=0;if(a>25&&(UI.q|0)<2){UI.q=(UI.q|0)+1;saveUI();fit()}}
+
+/* ----- 작은 그림 모음 ----- ext/baked/mini.webp: 미리 다듬은 짐승의 얼굴 그림(한 칸 112). 도감, 가방, 보상 칸은 이것만 쓰고 큰 그림을 받지 않는다. tools/bake_ext.js 가 만든다. 직접 넣은 그림은 여기에 없다 */
+const MN38={im:null,p:null,ix:null};
+const mini38=id=>{const m=EXT.bk&&EXT.mini,z=LZ&&LZ[id];if(!m||!z||z.raw||EXT.usr&&EXT.usr.has(z.r.id))return-1;const i=m.k.indexOf(id);if(i<0||!EXT.bk[z.r.id]||EXT.bk[z.r.id].s!=lzSig(z.r))return-1;if(!MN38.p)MN38.p=(async()=>{const o=extOpt();o.cache='default';const a=await fetch(`${EXTD}baked/${m.f}?h=${m.h}`,o);MN38.im=await lzImg(await a.blob())})().catch(()=>{MN38.im=0});return MN38.im===0?-1:i};
+const mini38To=(c,i,W,after)=>{const go=()=>{if(!MN38.im)return;const x=c.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,W);x.imageSmoothingQuality='high';x.drawImage(MN38.im,i%12*112,(i/12|0)*112,112,112,0,0,W,W);if(after)after(x);x.restore()};if(MN38.im)go();else MN38.p.then(go)};
+{const p0=petMini;petMini=function(id,known=true,px=48){const i=SP[id]?mini38(id):-1;if(i<0)return p0(id,known,px);const c=mkEl('canvas');c.width=c.height=96;mini38To(c,i,96,known?null:x=>{x.globalCompositeOperation='source-in';x.fillStyle='#1a120c';x.fillRect(0,0,96,96)});c.style.width=c.style.height=px+'px';return c}}
+
+// 걷기 묶음(한 방향 여덟 장)은 GTMB 까지만 두고, 오래 안 쓴 것부터 버린다. 다시 걸으면 새로 만든다
+const GTMB=48,GTL=[];let GTS=0;{const g0=gait;gait=function(key,...a){LZU.gm=null;const G=g0(key,...a);if(!G||!LZU.gm)return G;const mb=G.cv.reduce((s,c)=>s+c.width*c.height/262144,0);G.u=LZU.n;GTL.push([LZU.gm[0],key,G,mb]);GTS+=mb;LZU.gm=null;if(GTS>GTMB){GTL.sort((x,y)=>x[2].u-y[2].u);while(GTL.length&&GTS>GTMB*.8&&GTL[0][2].u<LZU.n-1){const[M,k,o,m]=GTL.shift();if(M.get(k)===o)M.delete(k);GTS-=m}}return G}}
 
 /* ---------- v3.8 돌아다니는 화면 키우기, 줄이기 ----------
    지도 위에서 두 손가락을 벌리면 크게, 오므리면 넓게 보인다 (마우스는 휠). 설정의 「화면 크기」에서도 바꾼다. 이 기기에 기억한다: UI.z 배율(1이 처음 크기), UI.qm 화면 품질을 손으로 정함
@@ -5288,9 +5311,9 @@ const capBoss=id=>Object.keys(BOSS).find(k=>BOSS[k].sp==id&&BOSS[k].cap);
 
 /* ----- 작은 그림 ----- */
 const DXT=new Map,DXQ=[];let DXR=0;
-async function dxRun(){if(DXR)return;DXR=1;while(DXQ.length){const[id,c]=DXQ.shift();if(!c.isConnected)continue;try{let t=DXT.get(id);if(!t){const own=!LZ||!LZ[id]||!!CUST0[id];if(LZ&&LZ[id])await Promise.race([extNeed(id),LZTX(6000)]);t=mkEl('canvas');t.width=t.height=112;const x=t.getContext('2d');if(!lzWait(id)||LZ[id].bad){if(!monFit(x,id,112,112)){x.scale(2,2);mon(x,id,28,46,.84/Math.max(1,SP[id].z),1,0,false,true)}DXT.set(id,t)}if(!own&&!B&&CUST0[id]&&!S.pets.some(p=>p.id==id)&&!lzZone(S.map).has(id)){delete CUST0[id];delete EXT.items[id];LZ[id].p=null;LZ[id].raw=0}}c.getContext('2d').drawImage(t,0,0)}catch(e){}await LZTX(0)}DXR=0}
+async function dxRun(){if(DXR)return;DXR=1;while(DXQ.length){const[id,c]=DXQ.shift();if(!c.isConnected)continue;try{let t=DXT.get(id);if(!t){const own=!LZ||!LZ[id]||!!CUST0[id];if(LZ&&LZ[id])await Promise.race([extNeed(id),LZTX(6000)]);t=mkEl('canvas');t.width=t.height=112;const x=t.getContext('2d');if(!lzWait(id)||LZ[id].bad){if(!monFit(x,id,112,112)){x.scale(2,2);mon(x,id,28,46,.84/Math.max(1,SP[id].z),1,0,false,true)}DXT.set(id,t)}if(!own&&!B&&CUST0[id]&&!S.pets.some(p=>p.id==id)&&!lzZone(S.map).has(id))lzDrop(id)}c.getContext('2d').drawImage(t,0,0)}catch(e){}await LZTX(0)}DXR=0}
 const dxIO=typeof IntersectionObserver=='function'?new IntersectionObserver(L=>{for(const e of L)if(e.isIntersecting){dxIO.unobserve(e.target);DXQ.push([e.target.dataset.id,e.target]);dxRun()}},{rootMargin:'80px'}):null;
-function dexMini(id){const c=mkEl('canvas');c.width=c.height=112;c.dataset.id=id;const t=DXT.get(id);if(t)c.getContext('2d').drawImage(t,0,0);else if(dxIO)dxIO.observe(c);else{DXQ.push([id,c]);setTimeout(dxRun)}return c}
+function dexMini(id){const c=mkEl('canvas');c.width=c.height=112;c.dataset.id=id;const t=DXT.get(id);const mi=t?-1:mini38(id);if(t)c.getContext('2d').drawImage(t,0,0);else if(mi>=0)mini38To(c,mi,112);else if(dxIO)dxIO.observe(c);else{DXQ.push([id,c]);setTimeout(dxRun)}return c}
 
 /* ----- 지도 ----- */
 const baseZ=z=>MAPS[z].base38||z,zAt=z=>{const b=baseZ(z);if(MAPS[b].land)return zonePt(b);const e=LANDX.find(e=>e.to==b);return e?{x:e.x,y:e.y}:null};
@@ -5586,7 +5609,7 @@ UIT.stone=['c',96,96];UIT.stone_pile=['c',96,96];
 #win .gotb{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(10,6,3,.72);border-radius:9px}#win .gotb>div{display:grid;justify-items:center;gap:12px;padding:16px 26px 14px;border-radius:14px;background:var(--lea);border:2.5px solid #ffd34d;max-width:88%;animation:gb38 .3s cubic-bezier(.2,1.5,.5,1)}@keyframes gb38{from{opacity:0;transform:scale(.8)}}#win .gotb h3{margin:0;font:400 19px 'Jua',sans-serif;color:#ffd34d}#win .gotb .rcs{justify-content:center;gap:10px 20px}#win .gotb .rwc i{font-size:18px}#win .gotb button{min-width:150px;min-height:44px}
 @media(max-height:380px){#win .ev38{max-height:calc(var(--H) - 104px)}#win .ad{grid-template-rows:auto minmax(58px,1fr) 34px;padding:3px}#win .ad button{min-height:34px}#win .er{min-height:52px;padding:3px 8px;margin-bottom:4px}#win .er>.pic{width:44px;height:44px}}`;document.head.append(e)}
 // 아직 받지 않은 짐승 그림은 받는 대로 다시 그린다
-{const p0=petMini;petMini=function(id,known=true,px=48){const c=p0(id,known,px);try{if(SP[id]&&lzWait(id))extNeed(id).then(()=>{const n=p0(id,known,px),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.drawImage(n,0,0)})}catch(e){}return c}}
+{const p0=petMini;petMini=function(id,known=true,px=48){const c=p0(id,known,px);try{if(SP[id]&&lzWait(id)&&mini38(id)<0)extNeed(id).then(()=>{const n=p0(id,known,px),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.drawImage(n,0,0)})}catch(e){}return c}}
 // ----- 보상 그림 -----
 function rwCells(r,sz=40,nm0){const o=mkEl('div',null,'rcs'),add=(ic,n,t,c)=>{const d=mkEl('div',null,'rwc'+(c||''));d.title=t;d.setAttribute('role','img');d.setAttribute('aria-label',`${t} ${n}`.trim());d.append(ic);if(n)d.append(mkEl('i',n));if(nm0)d.append(mkEl('b',t));o.append(d)};if(!r)return o;
  if(r.sh)add(uiIco(r.sh>=300&&UISK.stone_pile?'stone_pile':'stone',ICON.item,sz),(+r.sh).toLocaleString('en-US'),'스톤');
@@ -5834,7 +5857,8 @@ function limbFind(al,W0,H0,dir,fg='t'){const has=c=>fg.includes(c);const w=W0>>1
 
 // 한 칸 준비: b 꼬리와 귀를 뗀 몸, P 조각들 {x,y,fr:[-3..3]}. 조각의 뿌리는 몸에도 조금 남겨 이음매가 보이지 않는다
 const LMF=7,limbKey=(q,i)=>i+'l';
-function limbMake(q,i,id){const f=q.fr[i],w=f[2]|0,h=f[3]|0,c=mkEl('canvas'),x=c.getContext('2d',{willReadFrequently:true});c.width=w;c.height=h;x.drawImage(f.cv||q.cv,f.cv?0:f[0],f.cv?0:f[1],f.cv?f.cv.width:f[2],f.cv?f.cv.height:f[3],0,0,w,h);const im=x.getImageData(0,0,w,h),d0=new Uint8ClampedArray(im.data),L=limbFind(d0,w,h,q.map[i]||'sw',LMB[id]??'t');if(!L.length)return{P:[]};
+// 한 번에 다 하면 폰에서 화면이 멈칫하므로 조각마다 쉬어 간다 (yield)
+function*limbMake(q,i,id){const f=q.fr[i],w=f[2]|0,h=f[3]|0,c=mkEl('canvas'),x=c.getContext('2d',{willReadFrequently:true});c.width=w;c.height=h;x.drawImage(f.cv||q.cv,f.cv?0:f[0],f.cv?0:f[1],f.cv?f.cv.width:f[2],f.cv?f.cv.height:f[3],0,0,w,h);const im=x.getImageData(0,0,w,h),d0=new Uint8ClampedArray(im.data),L=limbFind(d0,w,h,q.map[i]||'sw',LMB[id]??'t');yield;if(!L.length)return{P:[]};
  const P=[];for(const o of L){const A=o.U*2*(o.kind=='t'?.06:.035)*Math.min(1,.45+o.L/o.U*.55),R=o.L*5,pw=o.w,ph=o.h,wt=new Float32Array(pw*ph);let ax=1e9,ay=1e9,bx=-1,by=-1;
   for(let k=0;k<wt.length;k++)if(o.d[k]<=R){wt[k]=Math.pow(1-o.d[k]/R,1.35)||1e-4;const X=k%pw,Y=k/pw|0;if(X<ax)ax=X;if(X>bx)bx=X;if(Y<ay)ay=Y;if(Y>by)by=Y}
   // 테두리의 흐린 점까지 품도록 무게를 두 겹 넓힌다. 몸 쪽(o.d 가 R 보다 큰 자리)으로는 넓히지 않는다
@@ -5842,25 +5866,27 @@ function limbMake(q,i,id){const f=q.fr[i],w=f[2]|0,h=f[3]|0,c=mkEl('canvas'),x=c
   const pad=Math.ceil(A)+6,X0=Math.max(0,ax*2-pad),Y0=Math.max(0,ay*2-pad),X1=Math.min(w,bx*2+2+pad),Y1=Math.min(h,by*2+2+pad),W=X1-X0,H=Y1-Y0,wa=(X,Y)=>{X=X/2-.25;Y=Y/2-.25;const u=Math.max(0,Math.min(pw-2,X|0)),v=Math.max(0,Math.min(ph-2,Y|0)),a=Math.min(1,Math.max(0,X-u)),b=Math.min(1,Math.max(0,Y-v)),k=v*pw+u;return(wt[k]*(1-a)+wt[k+1]*a)*(1-b)+(wt[k+pw]*(1-a)+wt[k+pw+1]*a)*b},nx=wt.slice();
   // 뗀 조각의 바깥에서도 당겨 올 수 있게, 무게를 둘레로 한 번 더 번지게 한다 (읽을 때만 쓴다)
   for(let z=0;z<Math.ceil(A/2)+2;z++){const c0=nx.slice();for(let Y=Math.max(1,(Y0>>1));Y<Math.min(ph-1,(Y1>>1)+1);Y++)for(let X=Math.max(1,X0>>1);X<Math.min(pw-1,(X1>>1)+1);X++){const k=Y*pw+X;if(!c0[k])nx[k]=Math.max(c0[k-1],c0[k+1],c0[k-pw],c0[k+pw])}}
-  const ux=-o.vy*A,uy=o.vx*A,fr=[];for(let q1=0;q1<LMF;q1++){const s=(q1-(LMF-1)/2)/((LMF-1)/2),C=mkEl('canvas'),g2=C.getContext('2d'),I=new ImageData(W,H),D=I.data;C.width=W;C.height=H;
+  const ux=-o.vy*A,uy=o.vx*A,fr=[];for(let q1=0;q1<LMF;q1++){yield;const s=(q1-(LMF-1)/2)/((LMF-1)/2),I=new ImageData(W,H),D=I.data;
    for(let y=0;y<H;y++)for(let xx=0;xx<W;xx++){const PX=X0+xx,PY=Y0+y,k0=Math.min(ph-1,PY>>1)*pw+Math.min(pw-1,PX>>1);if(!nx[k0])continue;let W1=nx[k0],SX=PX-ux*s*W1,SY=PY-uy*s*W1;for(let z=0;z<2;z++){const k=Math.max(0,Math.min(ph-1,SY>>1))*pw+Math.max(0,Math.min(pw-1,SX>>1));if(!nx[k])break;W1=(W1+wa(SX,SY))/2||W1;SX=PX-ux*s*W1;SY=PY-uy*s*W1}
     const u=Math.floor(SX),v=Math.floor(SY),a=SX-u,b=SY-v;let r=0,g1=0,bl=0,al=0;for(const[du,dv,m]of[[0,0,(1-a)*(1-b)],[1,0,a*(1-b)],[0,1,(1-a)*b],[1,1,a*b]]){const e=u+du,t=v+dv;if(m<.002||e<0||t<0||e>=w||t>=h||!wt[Math.min(ph-1,t>>1)*pw+Math.min(pw-1,e>>1)])continue;const j=(t*w+e)*4,z=d0[j+3]*m;al+=z;r+=d0[j]*z;g1+=d0[j+1]*z;bl+=d0[j+2]*z}
-    if(al>1){const j=(y*W+xx)*4;D[j]=r/al;D[j+1]=g1/al;D[j+2]=bl/al;D[j+3]=al}}g2.putImageData(I,0,0);fr.push(C)}
+    if(al>1){const j=(y*W+xx)*4;D[j]=r/al;D[j+1]=g1/al;D[j+2]=bl/al;D[j+3]=al}}fr.push(I)}
   for(let y=Y0;y<Y1;y++)for(let xx=X0;xx<X1;xx++)if(wt[Math.min(ph-1,y>>1)*pw+Math.min(pw-1,xx>>1)]&&wa(xx,y)>.12){const j=(y*w+xx)*4;if(d0[j+3]>40||wt[(y>>1)*pw+(xx>>1)]>.2)im.data[j+3]=0}
-  P.push({x:X0,y:Y0,k:o.kind,fr})}
- x.putImageData(im,0,0);return{b:c,P}}
+  P.push({x:X0,y:Y0,k:o.kind,w:W,h:H,fr})}
+ yield;// 몸과 조각을 그림판 하나에 담는다: 위에 몸, 아래에 조각들
+ const C=mkEl('canvas'),g2=C.getContext('2d');C.width=Math.max(w,...P.map(p=>Math.ceil(p.w+1)*LMF));C.height=h+P.reduce((a,p)=>a+p.h+1,0);g2.putImageData(im,0,0);let Y=h+1;for(const p of P){p.fr.forEach((I,k)=>g2.putImageData(I,k*(p.w+1),Y));p.v=Y;delete p.fr;Y+=p.h+1}return{b:C,w,h,P}}
 function limbOf(q,i,id){const M=q.lm||(q.lm=new Map()),v=M.get(i);if(v){v.t=performance.now();return v.P&&v.P.length?v:null}if(!M.has(i)){M.set(i,0);LMQ.push([q,i,id]);if(!LMR){LMR=1;setTimeout(limbRun,60)}}return null}
-function limbRun(){const j=LMQ.shift();if(!j){LMR=0;return}const[q,i,id]=j,go=()=>{try{const v=limbMake(q,i,id);v.t=performance.now();q.lm.set(i,v);if(v.P.length)LMC.add([q,i]);if(LMC.size>28){let o=null;for(const e of LMC){const t=e[0].lm.get(e[1]);if(!t){LMC.delete(e);continue}if(!o||t.t<o[1])o=[e,t.t]}if(o){o[0][0].lm.delete(o[0][1]);LMC.delete(o[0])}}}catch(e){q.lm.set(i,{P:[]})}setTimeout(limbRun,40)};window.requestIdleCallback?requestIdleCallback(go,{timeout:900}):go()}
+function limbRun(){const j=LMQ.shift();if(!j){LMR=0;return}const[q,i,id]=j,it=limbMake(q,i,id),go=()=>{try{if(!q.lm){setTimeout(limbRun,40);return}const n=it.next();if(!n.done){setTimeout(go,18);return}const v=n.value;v.t=performance.now();q.lm.set(i,v);if(v.P.length)LMC.add([q,i]);if(LMC.size>14){let o=null;for(const e of LMC){const t=e[0].lm&&e[0].lm.get(e[1]);if(!t){LMC.delete(e);continue}if(!o||t.t<o[1])o=[e,t.t]}if(o){o[0][0].lm.delete(o[0][1]);LMC.delete(o[0])}}}catch(e){if(q.lm)q.lm.set(i,{P:[]})}setTimeout(limbRun,40)};window.requestIdleCallback?requestIdleCallback(go,{timeout:900}):go()}
 // 지금 휘는 정도 -1..1. 꼬리는 잔잔히 흔들리다 가끔 한 번 살랑이고, 귀는 가끔 쫑긋한다
 const limbAt=(kd,t,h,wk)=>{if(kd=='t'){const T=7e3+h%5*900,u=(t+h*977)%T,s=Math.sin(t/1150+h)*.34;return s+(u<1500?Math.sin(u/1500*Math.PI)*Math.sin(u/1500*Math.PI*4)*.55:0)+(wk!=null?Math.sin(wk*2*Math.PI)*.25:0)}const T=5200+h%7*700,u=(t+h*613)%T;return u<520?Math.sin(u/520*Math.PI)*Math.sin(u/520*Math.PI*3)*.9:0};
-const limbOn=(c,id)=>c===g&&!reduce&&!(UI.q>1)&&LMX<2&&id[1]!='_'&&(!CA||CA=='idle');
-function limbDraw(c,V,f,t,h,wk,dy=0){for(const p of V.P){if(LMX==1&&p.k!='t')continue;const a=Math.max(-1,Math.min(1,limbAt(p.k,t,h,wk))),i=Math.round((a+1)/2*(LMF-1));c.drawImage(p.fr[i],p.x-f[4],p.y-f[5]-dy)}}
+// 지도에서는 내 펫만 움직인다. 다른 사냥꾼의 펫까지 하면 무거워진다
+const limbOn=(c,id)=>c===g&&(B||S.pets.some(p=>p.id==id))&&!reduce&&!(UI.q>1)&&LMX<2&&id[1]!='_'&&(!CA||CA=='idle');
+function limbDraw(c,V,f,t,h,wk,dy=0){for(const p of V.P){if(LMX==1&&p.k!='t')continue;const a=Math.max(-1,Math.min(1,limbAt(p.k,t,h,wk))),i=Math.round((a+1)/2*(LMF-1));c.drawImage(V.b,i*(p.w+1),p.v,p.w,p.h,p.x-f[4],p.y-f[5]-dy,p.w,p.h)}}
 {const r0=rider;rider=function(...a){const o=LMX;LMX=1;try{return r0(...a)}finally{LMX=o}}}
 
 // 큰 그림(atlas)에 든 처음 13종: 칸 하나를 drawCust 와 같은 꼴로 싸서 같은 방법으로 그린다
 const LMA={},limbA=(n,id)=>{const a=AT[n],q=LMA[n]||(LMA[n]={cv:sheetOf(a),fr:[a.slice(0,6)],map:[n.slice(n.lastIndexOf('_')+1)],gc:new Map()}),V=limbOf(q,0,id);return V&&[q,V]};
-function limbMon(c,n,id,x,y,k,ph){if(!limbOn(c,id))return false;const r=limbA(n,id);if(!r)return false;const[q,V]=r,f=q.fr[0],u=AT[n][6],t=performance.now(),h=lh(id.charCodeAt(0)+(x/96|0)*13+(y/96|0)*31,id.length,5)*97|0,G=ph==null?null:gait('l'+n,V.b,[0,0,V.b.width,V.b.height,f[4],f[5]],q.map[0],false,q.gc);if(ph!=null&&!G)return false;
- c.save();c.translate(x,y);c.scale(k/u,k/u);c.imageSmoothingEnabled=false;if(G)c.drawImage(G.cv[gf(ph)],-G.ax,-G.ay);else c.drawImage(V.b,-f[4],-f[5]);limbDraw(c,V,f,t,h,ph,G?G.bob[gf(ph)]:0);c.restore();return true}
+function limbMon(c,n,id,x,y,k,ph){if(!limbOn(c,id))return false;const r=limbA(n,id);if(!r)return false;const[q,V]=r,f=q.fr[0],u=AT[n][6],t=performance.now(),h=lh(id.charCodeAt(0)+(x/96|0)*13+(y/96|0)*31,id.length,5)*97|0,G=ph==null?null:gait('l'+n,V.b,[0,0,V.w,V.h,f[4],f[5]],q.map[0],false,q.gc);if(ph!=null&&!G)return false;
+ c.save();c.translate(x,y);c.scale(k/u,k/u);c.imageSmoothingEnabled=false;if(G)c.drawImage(G.cv[gf(ph)],-G.ax,-G.ay);else c.drawImage(V.b,0,0,V.w,V.h,-f[4],-f[5],V.w,V.h);limbDraw(c,V,f,t,h,ph,G?G.bob[gf(ph)]:0);c.restore();return true}
 
 /* ---------- v3.8 캐릭터 속성과 처음 능력치 ----------
    새 게임: 주인공을 고른 뒤 속성을 정하고, 능력치 20점을 나누고 시작한다. 환생하면 속성은 그대로이고(바꿀 수도 있다) 능력치는 rbSplit 에서 퍼센트로 다시 나눈다.
