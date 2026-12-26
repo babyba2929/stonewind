@@ -33,9 +33,9 @@ window.V35 = {
   {k: 'bro', n: '뚱띠 오형제의 도전장', d: '다섯 형제가 힘을 겨뤄 보자며 찾아왔다', lv: 9, rec: 'Lv10~12', hp: 3.2, boss: '맏형 뚱띠', pic: 'banner_brothers',
    waves: [['mallang', 'tosil'], ['ppangppang', 'tongtong'], ['ttungtti']], rw: {sh: 500, pet: [['ttungtti', 10]]}, again: {sh: 110}},
   {k: 'lion', n: '사자 떼의 습격', d: '초원에 나타난 사자 떼를 막아 내자', lv: 13, rec: 'Lv12~15', hp: 3.8, boss: '갈기왕 레드레오',
-   waves: [['lion_tawny', 'lion_tawny'], ['lion_green', 'lion_tawny'], ['lion_red']], rw: {sh: 700, pet: [['lion_red', 13]]}, again: {sh: 150}},
+   waves: [['lion_tawny', 'lion_tawny'], ['lion_green', 'lion_tawny'], ['lion_red']], rw: {sh: 1500, item: [['big', 3], ['tonic', 3]]}, again: {sh: 150}},
   {k: 'dino', n: '가시룡의 골짜기', d: '골짜기를 차지한 가시룡 무리를 몰아내자', lv: 20, rec: 'Lv19~22', hp: 4.1, boss: '골짜기의 주인 옐로라키오',
-   waves: [['dino_brown', 'dino_red'], ['dino_yellow', 'dino_brown', 'dino_red'], ['dino_yellow']], rw: {sh: 1200, pet: [['dino_yellow', 20]]}, again: {sh: 250}},
+   waves: [['dino_brown', 'dino_red'], ['dino_yellow', 'dino_brown', 'dino_red'], ['dino_yellow']], rw: {sh: 2500, item: [['big', 5]], mat: [['e_earth', 2]]}, again: {sh: 250}},
   {k: 'horn', n: '뿔 짐승 대행진', d: '고원을 내달리는 뿔 짐승 떼를 멈춰 세우자', lv: 28, rec: 'Lv27~30', hp: 4.5, boss: '선두의 리프혼',
    waves: [['emberhorn', 'tidehorn'], ['silverhorn', 'emberhorn', 'tidehorn'], ['jadehorn']], rw: {sh: 2000, pet: [['dusk', 28]], mat: [['e_earth', 2]]}, again: {sh: 400}},
   {k: 'king', n: '사자왕의 포효', d: '대륙의 사자들을 이끄는 황금 사자왕에게 도전하자', lv: 36, rec: 'Lv35~40', hp: 4.5, boss: '황금 사자왕',
@@ -43,8 +43,8 @@ window.V35 = {
  ],
  // 이벤트 도전의 무리(hp, atk)와 우두머리 공격력(batk) 배수
  stageT: {hp: 1.5, atk: 1.12, batk: 1.25},
- // 보스를 처음 물리쳤을 때 함께 받는 펫 (보스 이름표: [펫 ID, 레벨])
- bossPet: {sand: ['dino_brown', 18], wind: ['silverhorn', 26]},
+ // 보스를 처음 물리쳤을 때 함께 받는 펫 (보스 이름표: [펫 ID, 레벨]). 탑승 펫(레오, 라키오, 혼)은 쉽게 주지 않기로 해서 비웠다
+ bossPet: {},
  // 전투에 펫이 한 마리만 나서게 되면서 보스의 체력을 이만큼 곱해 낮춘다 (v3.4 의 값은 펫 둘 기준이었다)
  bossHp: .72,
  // 신수의 공격력 배수: 줄거리를 처음부터 끝까지 돌려 보니 자동 전투(기본 공격)로 백호와 주작을 권장 레벨에서 자주 져서 조금 낮췄다
