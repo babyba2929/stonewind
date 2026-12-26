@@ -31,7 +31,7 @@ window.V38={
   cap:{silver_cragdragon:.03,ruby_cragdragon:.05,jade_cragdragon:.07,river_cragdragon:.07,cerulean_frill:.13,cinder_frill:.12,gold_frill:.13,ruby_frill:.12,fern_frill:.13,tidehorn:.16,jadehorn:.16,emberhorn:.15,silverhorn:.14,wyvern:.12,mammoth:.12},
   noegg:['hyeonmu','baekho','jujak','cheongryong','silver_cragdragon','ruby_cragdragon','jade_cragdragon','river_cragdragon','cerulean_frill','cinder_frill','gold_frill','ruby_frill','fern_frill','tidehorn','jadehorn','emberhorn','silverhorn','lion_green','lion_tawny','lion_red','lion_gold','dino_blue','dino_yellow','dino_brown','dino_red','wyvern','mammoth','primelion','sunmane','moonmane','dawnwing','aurorabird'],
   rare:3}, // 지역 출현표에서 이 퍼센트보다 드문 펫은 「희귀한 짐승」, 발자국, 알, 의뢰로 앞당겨 만날 수 없다
- lv1: {rate:{1:.05,2:.04,3:.03,4:.02,5:.015}, wait:3.5}, // 1레벨 짐승: 희귀도마다 한 마리가 1레벨일 확률(굴과 사냥터는 0), 자동 사냥이 기다리는 초
+ lv1: {rate:{1:.05,2:.04,3:.03,4:.02,5:.015}, wait:10}, // 1레벨 짐승: 희귀도마다 한 마리가 1레벨일 확률(굴과 사냥터는 0), 자동 사냥이 기다리는 초
  gangXp: 1.2, // 합동 공격으로 쓰러뜨린 짐승 한 마리의 경험치 배수
  maps:['assets/maps/real1.webp','assets/maps/real2.webp','assets/maps/real3.webp','assets/maps/real4.webp'], // 지도 창과 작은 지도의 그림 (대륙 넷). 지형이나 건물이 바뀌면 tools/bake_map.js 로 다시 만든다
  /* 돌바람 마을 (v38_vilmap.js 가 터를 다시 쓴다). 자리는 화면에서 본 거리 [u 오른쪽, v 아래]. u 와 v 는 둘 다 짝수이거나 둘 다 홀수
