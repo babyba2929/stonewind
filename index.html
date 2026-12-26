@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-26 16:45 KST'</script>
+<script>window.__BUILD='2026-12-26 16:52 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -1164,7 +1164,7 @@ function guide(){if(LAND)return landGuide();const M=MAPS[S.map],back={village:0,
 async function elder(){
  if(S.q==0){await talk(['촌장: 나루야, 이제 너도 부족의 사냥꾼이 될 나이구나.','촌장: 그런데 간밤에 곳간의 열매를 훔쳐 달아난 녀석이 있단다. 발이 아주 빠르더구나.','촌장: 초원으로 달아났으니 벗과 함께 쫓아가 보거라. 세 번만 몰면 지쳐서 멈출 게다.']);rwd(ST38.q0);wearUp(ST38.q0);S.q=1;tip('mark')}
  else if(S.q==1){if(!q1ok())await talk(['촌장: 열매 도둑은 아직 초원에 있단다. 세 번만 몰면 지쳐서 멈출 게다.']);else{await talk([S.fl.thf>=4?'촌장: 허허, 그 도둑이 벗이 되었다고? 배가 고팠던 게로구나. 잘했다.':'촌장: 벗이 생겼구나! 훌륭하다.','촌장: 요즘 동북쪽 안개 밀림의 짐승들이 사나워졌단다. 여섯 마리만 물리쳐 기세를 꺾어 다오.','촌장: 동문을 나서 호숫가 길을 따라가다 다리를 건너면 밀림이란다.','안개 밀림으로 가는 길이 열렸다.']);rwd(ST38.q1);S.q=2;S.kills=0;save()}}
- else if(S.q==2){if(S.kills<6)await talk([`촌장: 밀림의 짐승을 여섯 마리 물리쳐 다오. 지금까지 ${S.kills}마리로구나.`]);else{await talk(['촌장: 수고했다. 그런데 짐승들이 사나워진 까닭을 알아냈단다.','촌장: 붉은 산 동굴의 주인 타오름이 깨어나 온 숲을 달구고 있어. 네가 가서 잠재워 다오.','촌장: 이 뼈창을 가져가거라. 화 속성 짐승에게는 수 속성의 벗이 힘이 될 게다.','뼈창을 받았다! 마을 북쪽 붉은 산 동굴로 가는 길이 열렸다.']);if(WEP[S.hero.wep].v<WEP.spear.v)S.hero.wep='spear';S.q=3}}
+ else if(S.q==2){if(S.kills<6)await talk([`촌장: 밀림의 짐승을 여섯 마리 물리쳐 다오. 지금까지 ${S.kills}마리로구나.`]);else{await talk(['촌장: 수고했다. 그런데 짐승들이 사나워진 까닭을 알아냈단다.','촌장: 붉은 산 동굴의 주인 타오름이 깨어나 온 숲을 달구고 있어. 네가 가서 잠재워 다오.','촌장: 이 뼈창을 가져가거라. 화 속성 짐승에게는 수 속성의 벗이 힘이 될 게다.','뼈창을 받았다! 마을 북쪽 붉은 산 동굴로 가는 길이 열렸다.']);if(WEP[S.hero.wep].v<WEP.spear.v)S.hero.wep='spear';rwd(ST38.q2);S.q=3}}
  else if(S.q==3){if(!S.boss)await talk(['촌장: 타오름은 마을 북쪽 붉은 산 기슭의 동굴 가장 깊은 곳에 있단다.','촌장: 서두르지 말거라. Lv12쯤 자란 뒤에 수 속성의 벗을 데리고, 약초를 넉넉히 챙겨 가야 한다. 화가 나면 불길이 더 거세지니 끝까지 마음을 놓지 말고.']);else{await talk(['촌장: 산의 열기가 가라앉았구나! 네가 해냈어, 나루야.','촌장: 오늘부터 너는 돌바람 부족의 으뜸 사냥꾼이다.','비늘갑옷과 스톤 300개를 받았다!\n이야기는 여기까지. 이제 자유롭게 펫을 모으고 키워 보자.']);if(ARM[S.hero.arm].v<ARM.scale.v)S.hero.arm='scale';S.sh+=300;S.q=4}}
  else await talk(['촌장: 으뜸 사냥꾼 나루야, 오늘도 벗들과 좋은 하루 보내거라.']);
  save()}
@@ -3437,7 +3437,7 @@ function aqZone(){const lv=S.hero.lv,pn=S.pets.filter(p=>p.lv>=lv*.5).length,mg=
 const aqLv=(n,why)=>{if(n>1)n+=(AQ.easy|0)*2;return S.hero.lv<n?{hunt:aqZone(),txt:`${why} 전에 레벨 올리기 (Lv${S.hero.lv}/${n})`}:null},aqRec=id=>(+(/\d+/.exec((BOSS[id]||{}).rec||'')||[1])[0])+1;
 function aqMain(){const eld=aqNpc('촌장'),E={to:eld,txt:'촌장에게 가기'},q=S.q;
  if(q<4){if(q==0||(q==1&&q1ok())||(q==2&&S.kills>=6)||(q==3&&S.boss))return E;if(q==1)return THF.n&&!THF.run?{to:THF.n,txt:'열매 도둑 쫓기'}:{zone:'grass',txt:'열매 도둑 쫓기'};
-  if(q==2)return aqLv(4,'안개 밀림에 가기')||{hunt:'jungle',txt:`밀림의 짐승 물리치기 (${Math.min(6,S.kills)}/6)`};
+  if(q==2)return{hunt:'jungle',txt:`밀림의 짐승 물리치기 (${Math.min(6,S.kills)}/6)`};
   return aqLv(13,'타오름과 싸우기')||{to:MAPS.cave.npcs.find(n=>n.mon=='lord'&&!(n.hide&&n.hide())),boss:1,txt:'동굴의 주인 타오름에게 가기'}}
  const c=S.ch;if(c>=12)return{stop:'줄거리를 모두 끝냈다. 퀘스트는 아래 가운데 줄을 눌러 시킬 수 있다.'};if(c==2&&(S.fl.ck|0)<8)return{hunt:'coast',txt:`동쪽 해안의 짐승 물리치기 (${S.fl.ck|0}/8)`};
  const t=chTarget();if(!t)return{stop:'다음에 갈 곳을 찾지 못했다.'};const id=t.v34&&t.v34.startsWith('b_')?t.v34.slice(2):'';
@@ -5642,7 +5642,7 @@ function rwCells(r,sz=40,nm0){const o=mkEl('div',null,'rcs'),add=(ic,n,t,c)=>{co
  for(const[k,n]of r.item||[])if(ITEM[k])add(icoOf('item',k,sz),'×'+n,ITEM[k].n);for(const[k,n]of r.mat||[])if(MAT[k])add(icoOf('mat',k,sz),'×'+n,MAT[k].n);return o}
 // 큰 그림으로 「받았다」: 열려 있는 창 위에 덮는다
 function gotBig(r,after){$('got38')&&$('got38').remove();const w=$('win'),g0=mkEl('div',null,'gotb'),b=mkEl('div'),x=btn('확인',()=>{snd('tap');g0.remove();after&&after()});b.append(mkEl('h3','받았다!'),rwCells(r,66,1),x);g0.append(b);g0.onclick=e=>{if(e.target==g0)x.click()};w.scrollTop=0;w.append(g0);x.focus({preventScroll:true})}
-let GOTT=0,GOTQ=null;function gotBar(r){const w=$('win');if(!w.hidden&&w.querySelector('.ev38')||!(r.sh||r.pet||r.egg||r.item||r.mat||r.gear))return;$('got38')&&$('got38').remove();const d=rwCells(r,38,1);d.id='got38';d.classList.remove('rcs');$('ui').append(d);clearTimeout(GOTT);GOTT=setTimeout(()=>d.remove(),4200)}
+let GOTT=0,GOTQ=null;function gotBar(r){const w=$('win');if(!w.hidden&&w.querySelector('.ev38')||!(r.sh||r.xp||r.pet||r.egg||r.item||r.mat||r.gear))return;$('got38')&&$('got38').remove();const d=rwCells(r,38,1);d.id='got38';d.classList.remove('rcs');$('ui').append(d);clearTimeout(GOTT);GOTT=setTimeout(()=>d.remove(),4200)}
 {const r0=rwd;rwd=function(r){const t=r0(r);try{if(r)gotBar(r)}catch(e){}return t}}
 // ----- 스톤 글자를 그림으로 -----
 const STRE=/(?:가진 |맡긴 )?스톤 ?([+-]?\d[\d,]*)개?|([+-]?\d[\d,]*) ?스톤/,STHV=/ ?\(가진 스톤 (\d[\d,]*)\)/;
@@ -6008,7 +6008,7 @@ async function petOut(p){if(!p||p.hp<=0||B.pets.includes(p))return;B.pets.push(p
 /* ---------- 첫걸음 ----------
    새 게임: 주인공, 속성, 능력치를 고른 뒤 첫 펫을 네 속성 가운데 한 마리 고르고(1레벨, 성장률 A) 돌도끼를 받아 장착한 채 시작한다. 값은 ST38.
    촌장의 첫 퀘스트는 열매 도둑 쫓기: S.fl.thf 0~3 몰아붙인 횟수, 4 벗이 됨. 첫 펫(S.fl.st0)을 받기 전의 저장은 예전처럼 펫이 있으면 끝난다 */
-const ST38={pets:['leaf','pond','ppul','suncrest'],rw:{gear:[['wep','axe']]},q0:{gear:[['arm','hide']],item:[['herb',3]]},q1:{sh:100,item:[['herb',3]]}};
+const ST38={pets:['leaf','pond','ppul','suncrest'],rw:{gear:[['wep','axe']]},q0:{xp:18,gear:[['arm','hide']],item:[['herb',3]]},q1:{xp:90,sh:100,item:[['herb',3],['tonic',1]]},q2:{xp:170,sh:100,item:[['big',2]]},fast:3,low:5};
 const q1ok=()=>!!(S.fl&&S.fl.st0?S.fl.thf>=4:S.pets.length);
 {const s=mkEl('style');s.textContent=`#win .st4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px}#win .st4 button{display:grid;justify-items:center;align-content:center;gap:4px;min-height:150px;padding:8px 4px}#win .st4 b{font:400 17px 'Jua',sans-serif}#win .st4 span{font-size:14px;color:#ffe3ae}@media(max-height:350px){#win .st4 button{min-height:128px}}`;document.head.append(s)}
 // 받은 장비가 지금 것보다 좋으면 바로 장착한다
@@ -6022,14 +6022,14 @@ function starterWin(){dlgOff();return new Promise(res=>{const w=winOpen('첫 펫
 {const b0=boot;boot=function(){const nw=!S.intro,r=b0(),h=S.hero;if(!nw&&!window.HERO_OFF&&!S.fl.st0&&h.n20&&!S.fl.rb&&h.lv<=5&&S.q<=2){let n=0;const go=()=>{if(n++>300||S.fl.st0)return;if(mode!='map'||pending||B||!$('win').hidden||mv||AUTO.on||AQ.on||!h.ea||h.pts>=ST20.n&&!h.a.some(v=>v))return setTimeout(go,700);sys(starterWin)};setTimeout(go,1500)}return r}}
 
 /* ----- 열매 도둑 ----- 초원의 네 자리. 다가가면 열매를 흘리고 다음 자리로 달아난다. 세 번 몰면 멈춰서 싸우고, 이기면 1레벨 펫으로 따라온다. 져도 다시 할 수 있다 */
-const THF={sp:'wavecrest',n:null,run:0,at:[],drop:[{item:[['herb',1]]},{sh:40},{item:[['tonic',1]]}]};
+const THF={sp:'wavecrest',n:null,run:0,at:[],drop:[{xp:18,item:[['herb',1]]},{xp:18,sh:40},{xp:20,item:[['tonic',1]]}]};
 const thfOn=()=>S&&S.fl&&S.q==1&&!q1ok();
 // 마을에서 초원으로 나서는 자리(zonePt) 가까이에서, 앞 자리에서 아홉~열세 걸음 떨어진 트인 땅을 차례로 고른다
 function thfSpots(){const A=zonePt('grass');if(!A)return[];const w=LAND.w,ok=(x,y)=>{const t=LAND.m[y]?.[x];return(t===0||t===2)&&zkey(x,y)=='grass'},open=(x,y)=>{for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++)if(!ok(x+a,y+b))return false;return!LANDX.some(e=>Math.hypot(e.x-x,e.y-y)<6)&&!LNPC.some(n=>Math.hypot(n.x-x,n.y-y)<4)},P=[];
  let s=[A.x,A.y];for(let i=0;i<4;i++){const lo=i?9:5,hi=i?13:9,D=new Map([[s[1]*w+s[0],0]]),q=[s];let best=null,bv=-1;for(let k=0;k<q.length;k++){const[x,y]=q[k],d=D.get(y*w+x);if(d>=lo&&open(x,y)&&P.every(p=>Math.hypot(p[0]-x,p[1]-y)>=7)){const v=hash(x*3+i,y);if(v>bv){bv=v;best=[x,y]}}if(d<hi)for(const[a,b]of D8){const X=x+a,Y=y+b,n=Y*w+X;if(!D.has(n)&&ok(X,Y)){D.set(n,d+1);q.push([X,Y])}}}if(!best)return[];P.push(best);s=best}return P}
 if(W34.ok&&typeof LAND!='undefined'&&LAND&&SP[THF.sp]){THF.at=thfSpots();if(THF.at.length==4){const n=THF.n={x:THF.at[0][0],y:THF.at[0][1],n:'열매 도둑',mon:THF.sp,ms:1.5,lh:70,f:()=>thfMeet(),hide:()=>!thfOn(),v34:'thf38'};LNPC.push(n);W34.npc.thf38=n}else THF.n=null}
 const thfPut=()=>{if(!THF.n||THF.run)return;const p=THF.at[Math.min(3,S.fl.thf|0)];THF.n.x=p[0];THF.n.y=p[1]};
-function thfFlee(){const n=THF.n,i=S.fl.thf|0,to=THF.at[i+1];if(THF.run||i>2)return;THF.run=1;S.fl.thf=i+1;S.safe=Math.max(S.safe|0,14);snd('miss');rwd(THF.drop[i]);save();hud();{const g=$('got38');if(g){const b=mkEl('b',`열매 도둑이 달아났다! (${i+1}/3)`);b.style.cssText='width:100%;text-align:center;font-size:15px';g.prepend(b)}}
+function thfFlee(){const n=THF.n,i=S.fl.thf|0,to=THF.at[i+1];if(THF.run||i>2)return;THF.run=1;S.fl.thf=i+1;S.safe=Math.max(S.safe|0,14);snd('miss');rwd(THF.drop[i]);save();hud();{const g=$('got38');if(g){g.textContent='';const b=mkEl('b',`열매 도둑이 달아났다! (${i+1}/3)`),c=rwCells(THF.drop[i],26);b.style.fontSize='15px';c.style.cssText='flex-wrap:nowrap;align-items:center';g.style.cssText='top:auto;bottom:calc(var(--sb) + 64px);flex-wrap:nowrap;align-items:center;padding:5px 14px;gap:10px';g.append(b,c)}aqUI()}
  const x0=n.x,y0=n.y,L=Math.hypot(to[0]-x0,to[1]-y0)||1,k0=Math.min(1,9/L),t0=performance.now();n.run=1;n.fc=(to[0]-to[1])-(x0-y0)>=0?1:-1;
  const go=()=>{const k=Math.min(1,(performance.now()-t0)/1100);n.x=x0+(to[0]-x0)*k0*k;n.y=y0+(to[1]-y0)*k0*k;if(k<1&&thfOn())return requestAnimationFrame(go);n.run=0;n.fc=0;THF.run=0;thfPut();try{hud();aqUI()}catch(e){}};go()}
 async function thfMeet(){if(!thfOn()||THF.run)return;if((S.fl.thf|0)<3)return thfFlee();
@@ -6037,9 +6037,20 @@ async function thfMeet(){if(!thfOn()||THF.run)return;if((S.fl.thf|0)<3)return th
  await battle([b],true,{id:'thf38',title:'열매 도둑',soft:1,flee:1,nc:1,area:'grass',bz:1.5,intro:'열매 도둑이 덤벼든다!',nocap:'먼저 싸워 이기자.',onWin:async()=>{won=true}});mode='talk';ui();
  if(!won){await talk(['열매 도둑이 숨을 고르고 있다. 다시 도전하자.']);return}
  S.fl.thf=4;const m=petA(THF.sp),box=S.pets.length>=5;S.dex[m.id]=1;(box?S.box:S.pets).push(m);snd('catch');save();hud();
- await talk(['도둑은 새끼들에게 줄 열매를 모으고 있었다. 나루는 열매를 돌려주었다.',`${SP[m.id].n}${j(SP[m.id].n,'이','가')} 벗이 되고 싶어 한다! (Lv1 · 성장률 A)`]);gotBar({pet:[[m.id,1]]})}
+ await talk(['도둑은 새끼들에게 줄 열매를 모으고 있었다. 나루는 열매를 돌려주었다.',`${SP[m.id].n}${j(SP[m.id].n,'이','가')} 벗이 되고 싶어 한다! (Lv1 · 성장률 A)`]);gotBar({pet:[[m.id,1]]});rwXp(40)}
 // 가까이 가면 놀라서 달아난다
 setInterval(()=>{try{if(!THF.n||!thfOn())return;thfPut();if(mode!='map'||B||pending||THF.run||(S.fl.thf|0)>2||!MAPS[S.map].land)return;if(Math.hypot(THF.n.x-S.x,THF.n.y-S.y)<3.3)thfFlee()}catch(e){}},200);
+
+/* ----- 초반은 빠르게 (ST38.low 레벨까지) ----- 보상에 xp 를 적으면 주인공과 데리고 있는 펫 모두가 받는다. 전투 경험치는 fast 배. 부탁을 끝내면 지금 레벨에 맞는 경험치를 더 준다 */
+function rwXp(x){const h=S.hero,l0=h.lv;for(const u of[h,...S.pets])if(u==h||u.hp>0)gain(u,x);if(h.lv>l0&&mode=='map'&&!B&&!pending)idle();hud()}
+{const r0=rwd;rwd=function(r){const t=r0(r);if(r&&r.xp)rwXp(r.xp);return t}}
+{const c0=rwCells;rwCells=function(r,sz=40,nm0){const o=c0(r,sz,nm0);if(r&&r.xp){const d=mkEl('div',null,'rwc'),b=mkEl('b','EXP');b.style.cssText=`display:grid;place-items:center;width:${sz}px;height:${sz}px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b6f28a,#3f8f3a);color:#fff;font-size:${Math.round(sz*.34)}px;border:2px solid #e9ffd8`;d.setAttribute('role','img');d.setAttribute('aria-label',`경험치 ${r.xp}`);d.append(b,mkEl('i','+'+r.xp));if(nm0)d.append(mkEl('b','경험치'));o.prepend(d)}return o}}
+{const x0=xpShare;xpShare=function(){const r=x0();return S.fl&&!S.fl.rb&&!B.test?r.map(([u,x])=>u.lv<ST38.low?[u,Math.round(x*ST38.fast)]:[u,x]):r}}
+const qXp=()=>{const l=S.hero.lv;return Math.round(need(l)*(l<ST38.low?.6:l<15?.3:.15))};
+for(const k in SQ)if(SQ[k].rw)Object.defineProperty(SQ[k].rw,'xp',{get:qXp,enumerable:true});
+{const s0=side;side=async function(k){const a=S.side[k]&&S.side[k].s,r=await s0(k);if(a!=2&&S.side[k]&&S.side[k].s==2){const x=qXp();gotBar({xp:x});rwXp(x);save()}return r}}
+// 밀림에 처음 갈 때: 두 마리까지, 나보다 한 레벨 넘게 높지 않다
+{const w0=wild;wild=function(M){const fs=w0(M);if(S.q!=2||S.map!='jungle'||S.hero.lv>6||S.fl.rb)return fs;const L=fs.slice(0,2);for(const f of L)if(f.lv>S.hero.lv+1){const i=L.indexOf(f),m=mk(f.id,S.hero.lv+1);m.w=1;m.hp=st(m).mhp;L[i]=m}return L}}
 
 /* ---------- 시작 ---------- */
 // 저장된 자리가 지나갈 수 없는 칸이면 (지도가 바뀐 뒤 예전 저장을 열었을 때) 가장 가까운 빈 칸으로 옮긴다
