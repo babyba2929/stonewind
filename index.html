@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-28 01:20 KST'</script>
+<script>window.__BUILD='2026-12-28 01:25 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -478,9 +478,10 @@ function xpShare(){const kx=B.kx||new Map(),h=S.hero,out=[[h,kx.get(h)||0]];for(
  무리에서 가장 먼저 차례가 온 쪽이 움직일 때 살아 있는 무리 모두가 함께 달려들고, 각자의 피해를 더해 한 번에 준다.
  그 사이에 노리던 적이 쓰러졌으면 묶음은 풀리고 저마다 제 차례에 다른 적을 친다. 기술, 방어, 적의 공격은 묶이지 않는다. */
 const GANG={r:.3,d:3,far:.8,min:.15}; // 순발력 차이가 빠른 쪽의 30% 안이거나 3 이하면 반드시 함께 치고, 벌어질수록 확률이 줄어든다 (v3.5)
+const spdRoll=u=>Math.log(Math.max(1,st(u).spd))*(window.V38&&V38.spdK||3)-Math.log(-Math.log(Math.random()||1e-9));
 const gangP=(a,b)=>{const x=st(a).spd,y=st(b).spd,d=Math.abs(x-y),r=d/Math.max(1,x,y);return d<=GANG.d||r<=GANG.r?1:Math.max(GANG.min,1-(r-GANG.r)/(GANG.far-GANG.r)*(1-GANG.min))};
 const gangNear=(a,b)=>!!syGk()||Math.random()<gangP(a,b);
-function gangPlan(acts){for(let i=0;i<acts.length;i++){const a=acts[i];if(a.foe||a.t!='atk'||!a.tg||a.grp)continue;const m=[a];for(let k=i+1;k<acts.length;k++){const b=acts[k];if(!b.foe&&b.t=='atk'&&b.tg==a.tg&&!b.grp&&gangNear(a.u,b.u))m.push(b)}if(m.length>1)for(const b of m)b.grp=m}}
+function gangPlan(acts){for(let i=0;i<acts.length;i++){const a=acts[i];if(a.foe||a.t!='atk'||!a.tg||a.grp)continue;const m=[a];for(let k=i+1;k<acts.length;k++){const b=acts[k];if(b.foe)break;if(b.t=='atk'&&b.tg==a.tg&&!b.grp&&gangNear(a.u,b.u))m.push(b)}if(m.length>1)for(const b of m)b.grp=m}}
 // 차례가 온 행동 a 가 무리에 들어 있으면 함께 칠 수 있는 행동들을 돌려준다 (둘 이상일 때만)
 function gangNow(a){if(!a.grp||!a.tg||a.tg.hp<=0)return null;const m=a.grp.filter(b=>b.u.hp>0&&!b.used);return m.length>1&&m.includes(a)?m:null}
 async function gang(us,t){const d=st(t),gd=bx(t).guard,ps=us.map(u=>{const a=st(u),e=a.ea&&d.ea?emul2(a.ea,d.ea):1;let dm=Math.max(1,Math.round((a.atk*e-d.def*.4)*rnd(.9,1.1)*(1+((window.V35||{}).gangBonus||0)*(us.length-1))));const cr=Math.random()<.08;if(cr)dm=Math.round(dm*1.5);if(gd)dm=Math.ceil(dm/2);return{u,dm,e,cr}}),
@@ -1885,11 +1886,11 @@ async function battle(foes,boss,opt={}){mode='battle';held=null;const hero=S.her
    else{log('누구와 교체할까?');const k=await choose([...others.map(p=>`${nm(p)} Lv${p.lv} [${eaTxt(eaOf(p.id))}]`),'뒤로']);if(others[k]){acts.push({u:pet,t:'swap',to:others[k]});break}}}}
   B.cur=null;for(const p of B.ex){if(p.u.hp>0)acts.push(exAct(p.u,alive()));if(p.pet&&p.pet.hp>0)acts.push(exAct(p.pet,alive()))}
   alive().forEach(f=>acts.push({u:f,foe:1,t:(f.lv>=4&&Math.random()<(boss?.4:.25))?'skill':'atk'}));
-  acts.forEach(a=>{a.s=st(a.u).spd*rnd(.85,1.15);if(a.t=='guard'){bx(a.u).guard=1;a.s=1e9}if(a.t=='swap'||a.t=='out')a.s=1e8;if(a.t=='cap'){a.s=2e8;B.capT=a.tg}});acts.sort((a,b)=>b.s-a.s);gangPlan(acts);
+  acts.forEach(a=>{a.s=spdRoll(a.u);if(a.t=='guard'){bx(a.u).guard=1;a.s=1e9}if(a.t=='swap'||a.t=='out')a.s=1e8;if(a.t=='cap'){a.s=2e8;B.capT=a.tg}});acts.sort((a,b)=>b.s-a.s);gangPlan(acts);
   for(const a of acts){const u=a.u;if(u.hp<=0||hero.hp<=0||!alive().length)continue;if(await bSkip(u))continue;
    if(a.used)continue;{const gm=gangNow(a);if(gm){for(const b of gm)b.used=1;await gang(gm.map(b=>b.u),a.tg);continue}}
    const tf=()=>a.tg&&a.tg.hp>0?a.tg:pick(alive());
-   if(a.foe&&opt.pack){await pack38(acts.filter(b=>b.foe&&!b.used));continue}
+   if(a.foe&&opt.pack){await pack38([a]);continue}
    if(a.foe){const al=bAl();
     await foeAct(u,a,al,boss,opt)}
    else if(a.t=='atk')await hit(u,tf(),SKL&&sfx(u).cg?chg38(u):1);
@@ -4904,7 +4905,7 @@ async function pack38(fs){const L=[],sm=new Map;for(const f of fs)f.used=1;for(c
  if(!L.length)return;for(const[u,t]of L){const b=bx(u),q=bx(t),dx=q.x-b.x,dy=q.y-b.y,D=Math.hypot(dx,dy)||1;if(!reduce){b.at=now();b.sk=0;b.big=0;const k=1-Math.min(.6,(30+18*SP[u.id].z)/D);b.lx=dx*k+rnd(-10,10);b.ly=dy*k+4+rnd(-6,6)}else{b.lt=now();b.lx=dx*.5;b.ly=dy*.5}}
  log(L.length>1?'짐승들이 한꺼번에 덤벼든다!':`${nm(L[0][0])}의 공격!`);snd('swing');await sleep(reduce?170:390);let mt=0,fell=null;const bk=[];
  for(const[u,t]of L){if(t.hp<=0)continue;const a=bSt(u),d=bSt(t);if(bDodge(u,t,a,d))continue;const e=a.ea&&d.ea?emul2(a.ea,d.ea):1,cr=Math.random()<bCrit(a,d);let dm=Math.max(1,Math.round((a.atk*e-d.def*.4)*rnd(.9,1.1)*([.9,.85,.78,.7,.62][B.foes.length-1]||.6)));if(cr)dm=Math.round(dm*1.5);if(bx(t).guard)dm=Math.ceil(dm/2);const rs=rideSplit(u,t,a,1,e,cr,dm);dm=rs[0];t.hp=Math.max(bMercy(t),t.hp-dm);bWake(t);sm.set(t,sm.get(t)+dm);B.fx.push({u:t,t0:now()+bk.length*50,el:0,by:u,cr,ko:t.hp<=0});bk.push([u,t]);if(rs[2]){rs[2].hp=Math.max(0,rs[2].hp-rs[1]);mt+=rs[1];if(rs[2].hp<=0){fell=rs[2];rideOff(rs[2])}}}
- for(const[t,v]of sm){const b=bx(t);if(v){b.fl=now();b.rx=reduce?8:13;B.ft.push({u:t,t:'-'+v,t0:now(),c:'#fff'})}else B.ft.push({u:t,t:'모두 피했다!',t0:now(),c:'#cfe3ff'})}if(mt)B.ft.push({u:S.hero,t:'-'+mt,t0:now(),c:'#ffc680',dy:24});snd(bk.length?'hit':'miss');hud();await sleep(600);
+ for(const[t,v]of sm){const b=bx(t);if(v){b.fl=now();b.rx=reduce?8:13;B.ft.push({u:t,t:'-'+v,t0:now(),c:'#fff'})}else B.ft.push({u:t,t:L.length>1?'모두 피했다!':'피했다!',t0:now(),c:'#cfe3ff'})}if(mt)B.ft.push({u:S.hero,t:'-'+mt,t0:now(),c:'#ffc680',dy:24});snd(bk.length?'hit':'miss');hud();await sleep(L.length>1?600:420);
  if(fell&&S.hero.hp>0){snd('faint');await msg(`${nm(fell)}${j(nm(fell),'이','가')} 쓰러졌다. 나루는 땅으로 내려섰다.`,900)}for(const t of sm.keys())if(t.hp<=0){bx(t).dt=now();snd('faint');await msg(`${nm(t)}${j(nm(t),'이','가')} 쓰러졌다.`,600)}
  if(SKL)for(const[u,t]of bk)if(t!==S.hero&&t.hp>0&&u.hp>0&&skHas(t,'counter')&&Math.random()<SKL.counter.k.p*.7){await hit(t,u,SKL.counter.k.m,'반격');break}}
 
@@ -5072,7 +5073,7 @@ function titleGrid(box,draw){const cur=titleOf(),L=ACH.map((a,i)=>({a,i,ok:achDo
 
 /* ----- 캐릭터 창 ----- */
 const HSD=k=>k.heal?`체력을 ${Math.round(k.heal*100)}% 회복한다`:k.buff=='up'?'다음 몇 차례 동안 공격력이 오른다':k.buff=='wall'?'다음 몇 차례 동안 방어력이 오른다':`${k.all?'적 모두에게':'적 하나에게'} ${Math.round(k.m*100)}% 피해${k.fx=='stun'?', 가끔 기절시킨다':k.fx=='brk'?', 방어력을 깎는다':''}`;
-const STN38=[['체력','mhp','오래 버틴다. 성장 점수 1점에 5'],['공격력','atk','주는 피해가 커진다'],['방어력','def','받는 피해가 줄어든다'],['순발력','spd','먼저 공격하고, 더 잘 맞히고, 더 잘 피한다. 치명타도 는다']];
+const STN38=[['체력','mhp','오래 버틴다. 성장 점수 1점에 5'],['공격력','atk','주는 피해가 커진다'],['방어력','def','받는 피해가 줄어든다'],['순발력','spd','먼저 움직일 확률이 높고, 더 잘 맞히고, 더 잘 피한다. 치명타도 는다']];
 // 보여 주는 차례: 공격력, 방어력, 순발력, 체력
 const STO38=[1,2,3,0].map(i=>STN38[i]);
 const gearIc=(t,k,sz=52)=>t=='acc'?uiIco(UISK['acc_'+k]?'acc_'+k:'item_acc',PIC.acc,sz):icoOf(t,k,sz);
