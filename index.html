@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-28 02:02 KST'</script>
+<script>window.__BUILD='2026-12-28 02:12 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -5572,7 +5572,7 @@ function hunterWin(i){return new Promise(res=>{const h=CRD.list[i],lv=crLv(i),sh
 const crPal=i=>({...PAL,k:(CRW.lk&&CRW.lk[i])||crKey(i)}),CRU=new Map;
 // 전투에 나설 능력. 레벨이 바뀌면 새로 만든다
 function crU(i){const lv=crLv(i),o=CRU.get(i);if(o&&o.lv==lv)return o;const h=CRD.list[i],p=(lv-1)*3,u={hero:1,vp:1,ci:i,name:h.n,lv,a:[Math.round(p*.3),Math.round(p*.36),Math.round(p*.3),Math.round(p*.04)],wep:crGear('wep',lv),arm:crGear('arm',lv),acc:null};Object.defineProperty(u,'pal',{enumerable:false,get:()=>crPal(i)});u.hp=st(u).mhp;const pet=mk(crPet(i),Math.max(1,lv-1));const q={lv,u,pet};CRU.set(i,q);return q}
-function crInvite(i){if(crIn(i)||crS().ps.length>=CRD.party)return;const d=Math.abs(crLv(i)-S.hero.lv);if(d>10)return crLater(1200,()=>crSay(i,crP(CRD.far)));if(CRW.no==i||Math.random()<.1&&CRW.no==null){CRW.no=i;return crLater(1200,()=>{crSay(i,crP(CRD.busy));setTimeout(()=>{CRW.no=null},20000)})}crLater(900+Math.random()*900,()=>{if(crIn(i)||crS().ps.length>=CRD.party)return;crS().ps.push([i,0,ri(...CRD.stay)]);extNeed('h_'+crKey(i));extNeed(crPet(i));save();snd('level');crSay(i,crP(CRD.yes),{k:'pt'});toast(`${CRD.list[i].n} 님이 파티에 들어왔다.`,2200);const a=CRW.at(i);if(a){a.fol=1;a.path=null}crStrip();if(CRW.draw2)CRW.draw2()})}
+function crInvite(i){if(crIn(i)||crS().ps.length>=CRD.party)return;const d=Math.abs(crLv(i)-S.hero.lv);if(d>10)return crLater(1200,()=>crSay(i,crP(CRD.far)));if(CRW.no==i||Math.random()<.1&&CRW.no==null){CRW.no=i;return crLater(1200,()=>{crSay(i,crP(CRD.busy));setTimeout(()=>{CRW.no=null},20000)})}crLater(900+Math.random()*900,()=>{if(crIn(i)||crS().ps.length>=CRD.party)return;{const a=CRW.at(i),m=a?a.ride||0:crRide(i)||0;if(m)extNeed(m);crS().ps.push([i,0,ri(...CRD.stay),m,ri(...PY38.ch)])}extNeed('h_'+crKey(i));extNeed(crPet(i));save();snd('level');crSay(i,crP(CRD.yes),{k:'pt'});toast(`${CRD.list[i].n} 님이 파티에 들어왔다.`,2200);const a=CRW.at(i);if(a){a.fol=1;a.path=null}crStrip();if(CRW.draw2)CRW.draw2()})}
 function crLeave(i,by){const P=crS().ps,k=P.findIndex(p=>p[0]==i);if(k<0)return;P.splice(k,1);save();const a=CRW.at(i);if(a){a.fol=0;a.st='idle';a.u=0}crSay(i,by?crP(['네 다음에 또 해요!','수고하셨어요~']):crP(CRD.bye));crStrip()}
 {const b0=battle;battle=async function(foes,boss,opt={}){const P=S.fl?crS().ps:[],on=crOn()&&P.length&&!opt.test&&!opt.ex&&(!opt.nc||opt.id)&&opt.id!='rb_ghost',lv0=S.hero.lv,n0=S.pets.length;if(on){opt={...opt,ex:P.map(p=>{const q=crU(p[0]);q.u.hp=st(q.u).mhp;q.pet.hp=st(q.pet).mhp;return pySync(q,p[0])})};if(boss)for(const f of foes){f.t={...(f.t||{}),hp:((f.t&&f.t.hp)||1)*(1+CRD.boss*Math.min(2,P.length)+(CRD.boss2||CRD.boss)*Math.max(0,P.length-2))};f.hp=st(f).mhp}else for(let k=0;k<CRD.add*P.length&&foes.length<5&&!opt.id;k++){const f=mk(crP(foes).id,Math.max(1,Math.max(...foes.map(q=>q.lv))-ri(0,1)));if(SP[f.id].solo)break;f.w=1;f.t=foes[0].t;f.hp=st(f).mhp;foes.push(f)}}
  const r=await b0(foes,boss,opt);try{if(on){if(r=='win'&&(boss||Math.random()<.22))crLater(700,()=>crSay(crP(P)?crP(P)[0]:0,crP(boss?CRD.bosswin:CRD.win),{k:'pt'}));if(r=='lose')crLater(700,()=>P[0]&&crSay(P[0][0],crP(CRD.lose),{k:'pt'}));for(const p of[...P])if(++p[1]>=p[2]&&!boss)crLater(2500,()=>crLeave(p[0]))}
@@ -5590,8 +5590,8 @@ function crTick(tm){if(tm<CRW.tk)return;CRW.tk=tm+90;const b=crBase();if(CRW.b!=
  for(let k=CRW.Q.length-1;k>=0;k--)if(CRW.Q[k][0]<tm){const f=CRW.Q.splice(k,1)[0][1];try{f()}catch(e){console.warn('crowd',e)}}
  if(CRW.nx<tm){if(CRW.nx&&crOn()&&!document.hidden){if(!S.fl.crt){S.fl.crt=1;crSys('사냥꾼을 누르면 파티에 초대할 수 있다. 넷까지 함께 다니며 같이 싸운다.')}else crIdle()}CRW.nx=tm+13000+Math.random()*24000}
  // 파티원: 걸어온 자취를 따라온다
- const T=CRW.tr,l=T[T.length-1];if(!l||l[0]!=S.x||l[1]!=S.y){if(l&&Math.max(Math.abs(l[0]-S.x),Math.abs(l[1]-S.y))>2)T.length=0;T.push([S.x,S.y]);if(T.length>9)T.shift();const o=S.ride||!activePet()?1:2;crOn()&&crS().ps.forEach(([i],n)=>{let a=CRW.at(i);const g=T[T.length-1-o-n]||T[0];if(!a){a={i,x:g[0],y:g[1],fx:g[0],fy:g[1],t0:0,dur:0,d:S.d8||'s',hd:1,wd:0,ride:S.ride?crRide(i)||pyMount(i):0,pet:0,st:'idle',u:0,fol:1};CRW.act.push(a)}a.fol=1;a.pet=0;if(Math.hypot(a.x-g[0],a.y-g[1])>4){a.x=a.fx=g[0];a.y=a.fy=g[1];a.dur=0}else if(a.x!=g[0]||a.y!=g[1])crStep(a,mv?mv.t0:tm,g[0],g[1],mv?mv.dur:225)})}
- for(const a of CRW.act)if(a.fol){const r=S.ride&&activePet()?crRide(a.i)||'lion_green':0;if(a.ride!=r){a.ride=r;if(r)extNeed(r)}}
+ const T=CRW.tr,l=T[T.length-1];if(!l||l[0]!=S.x||l[1]!=S.y){if(l&&Math.max(Math.abs(l[0]-S.x),Math.abs(l[1]-S.y))>2)T.length=0;T.push([S.x,S.y]);if(T.length>9)T.shift();const o=S.ride||!activePet()?1:2;crOn()&&crS().ps.forEach(([i],n)=>{let a=CRW.at(i);const g=T[T.length-1-o-n]||T[0];if(!a){a={i,x:g[0],y:g[1],fx:g[0],fy:g[1],t0:0,dur:0,d:S.d8||'s',hd:1,wd:0,ride:pyRideOf(i),pet:0,st:'idle',u:0,fol:1};CRW.act.push(a)}a.fol=1;a.pet=0;if(Math.hypot(a.x-g[0],a.y-g[1])>4){a.x=a.fx=g[0];a.y=a.fy=g[1];a.dur=0}else if(a.x!=g[0]||a.y!=g[1])crStep(a,mv?mv.t0:tm,g[0],g[1],mv?mv.dur:225)})}
+ for(const a of CRW.act)if(a.fol){const r=pyRideOf(a.i);if(a.ride!=r){a.ride=r;if(r)extNeed(r)}}
  if(CRW.sx<tm){CRW.sx=tm+1700;CRW.act=CRW.act.filter(a=>a.fol?crIn(a.i)&&crOn():crOn()&&Math.hypot(a.x-S.x,a.y-S.y)<19);if(CRW.act.filter(a=>!a.fol).length<crMax())crSpawn(0);
   // 파티원은 가진 장비가 보인다 (넷까지)
   CRW.lk={};if(window.WR38!==undefined||typeof wearLook=='function')for(const[i]of crS().ps){const q=crU(i),k=crKey(i);if(CUST0['h_'+k])CRW.lk[i]=wearLook(k,q.u.wep,q.u.arm)}}
@@ -5610,7 +5610,7 @@ window.wrUsed=(f0=>k=>f0&&f0(k)||Object.values(CRW.lk||{}).includes(k))(window.w
 {const b0=boot;boot=function(){const r=b0();CRW.act=[];CRW.b='';CRW.tk=0;CRW.nx=0;CRU.clear();setTimeout(crStrip,900);return r}}
 MENU38.push({id:'chat',o:45,t:'채팅·파티',ic:'icon_talk',f:()=>sys(chatWin),on:crOn});
 CRW.pic=(i,cw,ch)=>{const c=mkEl('canvas'),D=crU(i),dpr=Math.min(3,window.devicePixelRatio||1);c.width=cw*dpr;c.height=ch*dpr;c.style.cssText=`width:${cw}px;height:${ch}px`;const x=c.getContext('2d'),draw=()=>{const z=ch/70;x.setTransform(dpr*z,0,0,dpr*z,0,0);x.clearRect(0,0,cw/z,ch/z);mon(x,D.pet.id,cw/z*.68,62,.8/Math.max(1,Math.sqrt(SP[D.pet.id].z)),-1,0,false,false,false,'sw');person(x,cw/z*.27,63,0,0,crPal(i),false,.98,false,1,0,'s')};draw();Promise.all([extNeed('h_'+crKey(i)),extNeed(D.pet.id)]).then(draw,draw);return c};
-Object.assign(CRW,{lvOf:crLv,petOf:crPet,say:crSay,sys:crSys,later:crLater,strip:crStrip,unit:crU,palOf:crPal,free:crFree,on:crOn,reset(){CRW.b='';crStrip()}})}
+Object.assign(CRW,{lvOf:crLv,rideOf:crRide,petOf:crPet,say:crSay,sys:crSys,later:crLater,strip:crStrip,unit:crU,palOf:crPal,free:crFree,on:crOn,reset(){CRW.b='';crStrip()}})}
 
 /* ---------- v3.8 타격감과 연출 ----------
    전투: 달려와 등장하고(보스는 떨어져 내린다), 맞으면 화면이 흔들리고 잠깐 멈칫하며 불꽃이 튄다. 치명타는 숫자가 크게 튀어나오고 화면이 번쩍한다. 쓰러지면 연기와 빛이 피어오른다
@@ -6720,16 +6720,25 @@ function lt39Pack(k,e){let p=LT39.P.get(k);if(p){LT39.P.delete(k);LT39.P.set(k,p
  lt39Pack(pk,e).then(bl=>createImageBitmap(bl.slice(o,o+len,'image/webp'))).then(im=>{if(ver!=LW38.ver){im.close();return}LW38.run.delete(k);LT39.hit++;const q=LCHUNK.get(k);if(q)lwClose(q);LCHUNK.set(k,{c:im,t:LTICK})}).catch(()=>{LT39.P.delete(pk);LT39.no.set(pk,performance.now()+6e4);if(ver==LW38.ver)LW38.run.delete(k)})}}
 
 /* ---------- 파티: 탄 채로 싸우기, 순발력 맞추기, 순발력 보기 (12-28) ----------
-   - 내가 타고 있으면 파티원도 지도에서 타던 펫을 탄 채로 전투에 나온다(u.rm). 모습만이고 능력치는 바뀌지 않는다. 가벼운 묶음(서 있기, 걷기)만 쓴다
+   - 파티원은 지도에서 탄 모습 그대로 전투에 나온다(u.rm). 모습만이고 능력치는 바뀌지 않는다. 가벼운 묶음(서 있기, 걷기)만 쓴다
    - 파티원은 능력치를 순발력에 거의 찍지 않아 합동 공격(다굴) 기준에 들지 못했다. 파티로 싸우는 동안은 나와 호흡을 맞춰 내 순발력의 74~100% 로 움직인다(제 순발력이 더 높으면 그대로). 값은 u.xs 에 더해 둔다
    - 합동 공격은 묶인 사람 가운데 순발력이 가장 비슷한 사람과 견준다(gangPlan). 내가 노린 적을 파티원도 노린다(B.mt)
    - 전투 화면에서 누구든 누르면 모두의 순발력이 잠깐 보인다. 노란 것이 나와 다굴이 잘 맞는 쪽이다 */
-const PY38={r:[.94,.8,1,.86,.76,.9,.74],mt:['lion_green','lion_tawny','dino_yellow','fang','dino_brown','sand','brook','lion_red']};
+const PY38={ch:[4,9],r:[.94,.8,1,.86,.76,.9,.74],mt:['lion_green','dino_yellow','lion_tawny','dino_brown','lion_red','dino_blue','dino_red','tidehorn','jadehorn','emberhorn','silverhorn']};
 const pyRate=(i,k)=>PY38.r[(i*3+k*2)%7];
-function pyMount(i){const a=CRW.at&&CRW.at(i);if(a&&a.fol&&a.ride)return a.ride;const L=PY38.mt.filter(k=>SP[k]);return L[(i*5+1)%L.length]}
+/* 파티원은 저마다 타거나 걷는다. 부를 때 모습 그대로 다니고(필드와 전투가 같다) 전투를 몇 번 하면 스스로 타거나, 내리거나, 제 다른 펫으로 바꿔 탄다
+   파티 칸 p = [번호, 싸운 수, 머무는 수, 탄 펫 또는 0, 바꾸기까지 남은 전투 수] (S.fl.cr.ps). 한 번에 한 사람만 바꾼다 */
+const pyP=i=>S.fl.cr&&S.fl.cr.ps.find(p=>p[0]==i);
+function pyRideOf(i){const p=pyP(i);if(!p)return 0;if(p[3]===undefined){p[3]=CRW.rideOf(i)||0;p[4]=ri(...PY38.ch)}return p[3]&&SP[p[3]]?p[3]:0}
+// 그 사람이 가진 탈것 셋. 레벨에 맞는 탑승서로 탈 수 있는 것만
+function pyPool(i){const lv=CRW.lvOf(i),T=(V38.ride&&V38.ride.tiers||[]).filter(t=>t.need.lv<=lv),L=PY38.mt.filter(k=>SP[k]&&k!=CRW.petOf(i)&&T.some(t=>t.pets.includes(k)));return L.length?[0,1,2].map(k=>L[(i*5+1+k*3)%L.length]):[]}
+function pyNext(i,c){const L=pyPool(i).filter(k=>k!=c),r=Math.random();return!c?(L.length&&r<.65?pick(L):0):L.length&&r<.6?pick(L):r<.88?0:c}
+function pyTurn(){let one=0;for(const p of S.fl.cr.ps){const c=pyRideOf(p[0]);if(--p[4]>0||one)continue;p[4]=ri(...PY38.ch);const n=pyNext(p[0],c);if(n==c)continue;one=1;if(n)extNeed(n);
+ CRW.later(1500+Math.random()*2500,()=>{if(pyP(p[0])!=p)return;p[3]=n;const a=CRW.at(p[0]);if(a)a.ride=n;save();if(Math.random()<.5)CRW.say(p[0],pick(!n?['좀 걸을게요','내려서 갈게요~']:c?['펫 바꿔 탔어요','이번엔 이거 탈래요']:['저도 탈게요!','타고 갈게요~']))})}}
+{const b0=battle;battle=async function(f,boss,opt){const r=await b0(f,boss,opt);try{if(S.fl.cr&&S.fl.cr.ps.length&&CRW.on()&&!(opt&&opt.test))pyTurn()}catch(e){console.warn('party',e)}return r}}
 // 파티로 싸울 때의 순발력 [사람, 펫]
 function pySpd(q,i){const H=st(S.hero).spd,x=[q.u.xs,q.pet.xs];q.u.xs=q.pet.xs=0;const a=st(q.u).spd,b=st(q.pet).spd;[q.u.xs,q.pet.xs]=x;return[[a,Math.max(a,Math.round(H*pyRate(i,0)))],[b,Math.max(b,Math.round(H*pyRate(i,1)))]]}
-function pySync(q,i){const[a,b]=pySpd(q,i);q.u.xs=a[1]-a[0];q.pet.xs=b[1]-b[0];q.u.rm=S.ride&&S.pets[S.act]?{id:pyMount(i)}:null;if(q.u.rm)extNeed(q.u.rm.id);return{u:q.u,pet:q.pet}}
+function pySync(q,i){const[a,b]=pySpd(q,i);q.u.xs=a[1]-a[0];q.pet.xs=b[1]-b[0];{const m=pyRideOf(i);q.u.rm=m?{id:m}:null}if(q.u.rm)extNeed(q.u.rm.id);return{u:q.u,pet:q.pet}}
 {const s0=st;st=function(u){const s=s0(u);if(u.xs)s.spd+=u.xs;return s}}
 // 내가 노린 적부터 같이 치되, 이미 쓰러뜨릴 만큼 모였으면 나머지는 다음 적을 같이 노린다 (B.pl = 적마다 모인 예상 피해)
 const pyHit=(u,t)=>{const a=st(u),d=st(t);return Math.max(1,a.atk*(a.ea&&d.ea?emul2(a.ea,d.ea):1)-d.def*.4)};
