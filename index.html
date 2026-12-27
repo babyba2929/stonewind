@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-27 16:35 KST'</script>
+<script>window.__BUILD='2026-12-27 21:51 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -1755,7 +1755,7 @@ async function extUi(){let P=null,n=0;
  바뀌면 TEXV 를 올리고, 질감으로 구워 둔 바닥(M.bk)과 전투 바닥 무늬(M.bp)를 지워 다시 만들게 한다. 작은 지도는 질감을 쓰지 않아 그대로 둔다 */
 async function extTex(){let P=null,n=0;
  try{P=await extGo();const T=P&&P.man.textures;if(!T||typeof T!='object'||Array.isArray(T)){extEnd(P);return 0}
-  for(const name of Object.keys(T).slice(0,40)){const f=T[name],bad=t=>extWarn(`textures/${name}: ${t} → 건너뛴다`);
+  for(const name of Object.keys(T).slice(0,90)){const f=T[name],bad=t=>extWarn(`textures/${name}: ${t} → 건너뛴다`);
    try{if(!/^[a-z][a-z0-9_]{0,23}$/.test(name)||name=='ph'||RES.sheets[name]){bad('질감 이름은 영어 소문자, 숫자, 밑줄만 쓰고, 그림판 이름(atlas 등)과 겹치면 안 된다.');continue}
     const u=P.files[f];if(!u){bad(`그림 파일(${f})이 ext 폴더에 없다.`);continue}const tp=extKind(u);if(!tp){bad(`${f}: JPG, PNG, WebP 그림이 아니다.`);continue}
     const im=await uiImg(URL.createObjectURL(new Blob([u],{type:tp})));if(!im){bad(`${f}: 그림을 읽지 못했다.`);continue}
@@ -2033,7 +2033,7 @@ function drawMap(tm){const M=MAPS[S.map],mw=M.m[0].length,mh=M.m.length,k=mv?Mat
  const VW=W/ZM,VH=H/ZM,rz=DK*ZM,wd=mv?mv.w0+mv.len*k:null,cx0=VW/2-(HP37.x=px),cy0=VH/2+20-(HP37.y=py)+camUp37(),ca=reduce?1:1-Math.exp(-Math.min(100,tm-(cam.t||0))/70);if(cam.m!=(M.land?'land':S.map)||cam.vw!=VW||Math.hypot(cx0-cam.fx,cy0-cam.fy)>150){cam.fx=cx0;cam.fy=cy0}else{cam.fx+=(cx0-cam.fx)*ca;cam.fy+=(cy0-cam.fy)*ca}cam.m=M.land?'land':S.map;cam.vw=VW;cam.t=tm;cam.x=Math.round(cam.fx*rz)/rz;cam.y=Math.round(cam.fy*rz)/rz;if(!M.land||!landAll(VW,VH)){g.fillStyle=M.cave?'#140c0a':M.land?'#2f7fcf':'#1c2a18';g.fillRect(0,0,W,H)}g.save();g.scale(ZM,ZM);g.translate(cam.x,cam.y);
  const L=[],vm=M.land?[130,190]:[110,150],vis=(cx,cy)=>cx+cam.x>-vm[0]&&cx+cam.x<VW+vm[0]&&cy+cam.y>-40&&cy+cam.y<VH+vm[1];
  if(M.land)landFloor(VW,VH);else{if(!M.bk)M.bk=bake(M);g.drawImage(M.bk.c,-M.bk.ox,-M.bk.oy,M.bk.w,M.bk.h)}const[vx0,vx1,vy0,vy1]=M.land?landRange(VW,VH):[-PAD,mw+PAD,-PAD,mh+PAD];
- for(let y=vy0;y<vy1;y++)for(let x=vx0;x<vx1;x++){const[cx,cy]=iso(x,y);if(!vis(cx,cy))continue;if(M.land){landTile(L,M,x,y,cx,cy,tm);continue}const od=Math.max(-x,x-mw+1,-y,y-mh+1),t=M.m[y]?.[x]??(hash(x*3+1,y*5+2)>(M==MAPS.village?(hash((x+40>>1)*3+1,(y+40>>1)*5+2)>.45?.5:.9):od<=2?.32:.62)?1:0);
+ for(let y=vy0;y<vy1;y++)for(let x=vx0;x<vx1;x++){const[cx,cy]=iso(x,y);if(!vis(cx,cy))continue;if(M.land){landTile(L,M,x,y,cx,cy,tm);continue}const od=Math.max(-x,x-mw+1,-y,y-mh+1),t=M.m[y]?.[x]??(M.cv39?0:hash(x*3+1,y*5+2)>(M==MAPS.village?(hash((x+40>>1)*3+1,(y+40>>1)*5+2)>.45?.5:.9):od<=2?.32:.62)?1:0);
   if(t==3&&!reduce){g.fillStyle=M.cave?'rgba(255,220,90,.55)':'rgba(255,255,255,.5)';const w=Math.sin(tm/600+x*2+y)*4;g.fillRect(cx-12+w,cy-4,9,1.5);g.fillRect(cx+2-w,cy+4,8,1.5)}
   if(t==2){if(hash(x,y)>.35)L.push({d:x+y,f:()=>A(g,'o_tuft',cx+(hash(y,x)-.5)*20,cy+(hash(x,x+y)-.5)*8,1.1,hash(x,y)>.7)})}else if(SH[t]){const jx=t==1?(hash(x+5,y)-.5)*26:0,jy=t==1?(hash(x,y+5)-.5)*12:0;L.push({d:x+y,f:()=>obj(g,M,t,x,y,cx+jx,cy+jy,1.3)})}}
  if(dest&&!dest.npc&&(path.length||mv)){const[cx,cy]=iso(dest.x,dest.y),b=reduce?0:Math.abs(Math.sin(tm/160))*6;g.fillStyle='rgba(0,0,0,.3)';el(g,cx,cy,9,4);if(!(UISK.arrow_dest?uiDraw(g,'arrow_dest',cx-9,cy-28-b,18,24):uiDraw(g,'arrow_target',cx-9,cy-27-b,18,23))){g.fillStyle='#ffd21f';g.strokeStyle='#5a3a00';g.lineWidth=1.5;g.beginPath();g.moveTo(cx,cy-4-b);g.lineTo(cx-9,cy-18-b);g.lineTo(cx-3,cy-18-b);g.lineTo(cx-3,cy-28-b);g.lineTo(cx+3,cy-28-b);g.lineTo(cx+3,cy-18-b);g.lineTo(cx+9,cy-18-b);g.closePath();g.fill();g.stroke()}}
@@ -6455,7 +6455,7 @@ function landAll(VW,VH){if(LTV!=TEXV)return false;const l=-cam.x,t=-cam.y,i1=Mat
    3) 화면에 안 나오는 다른 주인공의 그림은 비운다. 나오면 다시 받는다
    5) 화면에는 큰 묶음 그림(수 MB)을 그대로 그리지 않고, 쓰는 칸 하나만 잘라 둔 조각을 그린다. 큰 묶음은 처리 장치 쪽에만 두므로 폰의 그래픽 메모리가 차지 않는다
    4) 내 주인공의 장비 입은 공격 그림은 전투에서만 만들어 두고, 지도로 돌아오면 비운다 */
-const LG38={hz:10.5,l:0,er:0,h0:/^h_hero\d?$/},lgC=k=>k[0]!='o'?0:/_(snow|ice)$/.test(k)?2:/_star$|^o_(fern_giant|meteor|tree_primal|pillar_giant|boulder_moss)$/.test(k)?3:/_(sky|gold|bloom)$|^o_sky_|^o_tree_(amber|violet|blossom)$/.test(k)?4:/^o_(b_|symbol$)/.test(k)?1:0;
+const LG38={hz:10.5,l:0,er:0,h0:/^h_hero\d?$/},lgC=k=>k[0]!='o'?0:/_(snow|ice)$/.test(k)?2:/_star$|^o_(fern_giant|meteor|tree_primal|pillar_giant|boulder_moss)$/.test(k)?3:/_(sky|gold|bloom)$|^o_sky_|^o_tree_(amber|violet|blossom)$/.test(k)?4:/^o_(b_|symbol$|cl_|dc_|pt_)/.test(k)?1:0;
 const lgAt=()=>{try{const y=S&&(typeof contY=='function'?contY():S.y);return contOf(y)}catch(e){return 1}},lgNow=k=>{const c=lgC(k);return!c||c==lgAt()};
 // 받는 중에는 색을 바꾼 임시 그림을 만들지 않는다
 {const a=der36,b=der37,w=n=>LZ&&LZ[n]&&!LZ[n].bad&&!CUST0[n];der36=function(n){return w(n)?null:a(n)};der37=function(n){return w(n)?null:b(n)}}
@@ -6571,8 +6571,8 @@ eggOK=function(){return false};
 /* ---------- 기술 모션 ---------- 기술을 쓰면 무엇을 하는지 보이게 한다
    1) 발밑에 문양이 돌고 머리 위에 기술 이름이 크게 뜬다 (cast38) 2) 맞은 자리에 속성마다 다른 효과가 터진다 3) 회복, 강화, 약화, 독, 수면, 기절, 기 모으기, 흡수는 받은 쪽에 저마다의 효과가 나온다
    회복과 상태는 숫자나 글(B.ft)이 뜨는 것을 보고 나오므로 물약, 적의 기술, 보스의 회복에도 똑같이 나온다. 값과 규칙은 바꾸지 않는다. 움직임 줄이기에서는 하지 않는다
-   그림: ext/ui/fx2_<이름>.png (1024×512, 256 칸이 가로 4 세로 2, 여덟 장)이 있으면 코드로 그리는 대신 그 그림을 쓴다. 이름은 MGN */
-const MGN=['cast','fire','water','earth','wind','slash','heal','up','wall','weak','brk','poison','sleep','stun','charge','drain'];for(const k of MGN)UIT['fx2_'+k]=['i',1024,512];
+   그림: ext/ui/fx2_<이름>.webp (1024×512, 256 칸이 가로 4 세로 2, 여덟 장)을 전투에서 처음 쓸 때 받는다. 여덟 가지까지만 들고 있고, 아직 안 왔으면 코드로 그린다. 이름은 MGN */
+const MGN=['cast','fire','water','earth','wind','slash','heal','up','wall','weak','brk','poison','sleep','stun','charge','drain'];
 const MGE={땅:'earth',물:'water',불:'fire',바람:'wind'},MGC={earth:'#e8b45a',water:'#4ab8ff',fire:'#ff7a2a',wind:'#86f0b4',slash:'#ffe6a0',heal:'#7dff9a',up:'#ffae3a',wall:'#79c2ff',charge:'#ffd84a',weak:'#c08aff',brk:'#d08a6a',poison:'#b06be0',sleep:'#9ad0ff',stun:'#ffe066',drain:'#ff6a7a'};
 const MGD={cast:950,name:1150,fire:760,water:760,earth:820,wind:760,slash:460,heal:1150,up:1000,wall:1100,weak:950,brk:900,poison:950,sleep:1300,stun:1300,charge:950,drain:800,sweep:430};
 const MG={L:[],seen:new WeakSet,at:null,key:'',kt:0,gl:new Map};
@@ -6586,7 +6586,7 @@ async function cast38(u,n,k){if(!B||reduce||!mgOk(u))return;const key=[u.id||u.n
  const s0=sweep38;sweep38=async function(u,T,mult,label){if(!B)return s0(u,T,mult,label);const k=mgEl(u,label),a0=MG.at,L=T.filter(t=>t.hp>0);await cast38(u,label,k);MG.at={u,k,m:1.2};if(L.length>1)mgAdd('sweep',u,{dl:300/Math.max(1,S.bs||1),T:L,c:MGC[k]});try{return await s0(u,T,mult,label)}finally{MG.at=a0}};
  const b0=bBuff;bBuff=async function(u,n,k){await cast38(u,n,k);return b0(u,n,k)};
  const p0=petSk38;petSk38=async function(u,a,tf){const D=SKL[a.k[1].slice(2)];if(D.k.h)await cast38(u,D.n,'heal');else if(D.k.up)await cast38(u,D.n,'charge');return p0(u,a,tf)}}
-{const b0=battle;battle=async function(...a){MG.L.length=0;MG.at=MG.lt=null;MG.key='';return b0(...a)}}
+{const b0=battle;battle=async function(...a){MG.L.length=0;MG.at=MG.lt=null;MG.key='';setTimeout(()=>{if(!B||reduce)return;mgImg('cast');for(const u of[S.hero,...B.pets.slice(0,1),...B.foes.slice(0,1)])mgImg(mgEl(u,''));if(B.pets[0]&&(B.pets[0].ls||[]).some(k=>SKL[k]&&SKL[k].k.h))mgImg('heal')},600);return b0(...a)}}
 // 새로 뜬 숫자와 글, 맞은 자리를 보고 효과를 붙인다
 function mgScan(){for(const f of B.fx)if(!MG.seen.has(f)){MG.seen.add(f);const A=MG.at;if(A&&!f.gang&&f.u!==A.u)mgAdd(A.k,f.u,{big:A.m>1.8?1.35:1})}
  for(const f of B.ft)if(!MG.seen.has(f)){MG.seen.add(f);const t=String(f.t);if(/^\+\d/.test(t)&&f.c=='#9f9'){const l=MG.lt;if(l&&l.u===f.u&&now()-l.at<900&&t!='+0')mgAdd('drain',f.u,{from:l.t});mgAdd('heal',f.u)}
@@ -6596,7 +6596,8 @@ const mgGlow=c=>{let i=MG.gl.get(c);if(!i){i=mkC(64,64);const x=i.getContext('2d
 // 가장자리가 부드러운 빛 기둥, 물든 기운
 const mgBeam=c=>{const k='b'+c;let i=MG.gl.get(k);if(!i){i=mkC(64,128);const x=i.getContext('2d'),r=x.createLinearGradient(0,0,64,0);r.addColorStop(0,c+'00');r.addColorStop(.28,c+'b0');r.addColorStop(.5,'#f6fff0');r.addColorStop(.72,c+'b0');r.addColorStop(1,c+'00');x.fillStyle=r;x.fillRect(0,0,64,128);x.globalCompositeOperation='destination-in';const v=x.createLinearGradient(0,0,0,128);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(.45,'rgba(0,0,0,.7)');v.addColorStop(1,'#000');x.fillStyle=v;x.fillRect(0,0,64,128);MG.gl.set(k,i)}return i},mgSoft=c=>{const k='s'+c;let i=MG.gl.get(k);if(!i){i=mkC(64,64);const x=i.getContext('2d'),r=x.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,c);r.addColorStop(.55,c+'b0');r.addColorStop(1,c+'00');x.fillStyle=r;x.fillRect(0,0,64,64);MG.gl.set(k,i)}return i},mgMist=(c,x,y,rx,ry)=>g.drawImage(mgSoft(c),x-rx,y-ry,rx*2,ry*2);
 const mgDot=(c,x,y,r)=>g.drawImage(mgGlow(c),x-r,y-r,r*2,r*2),mgH=(s,i,n=0)=>{const v=Math.sin(s*12.9898+i*78.233+n*37.719)*43758.5453;return v-Math.floor(v)},mgIO=(k,a=.15,b=.3)=>Math.min(1,k/a,(1-k)/b);
-const mgSheet=(k,x,y,s,q)=>{const u=UISK['fx2_'+k];if(!u||q<0||q>=1)return false;const im=u.im,w=(im.naturalWidth||im.width)/4,h=(im.naturalHeight||im.height)/2,i=Math.min(7,q*8|0);g.drawImage(im,i%4*w,(i/4|0)*h,w,h,x-s/2,y-s*.82,s,s);return true};
+const MGI=new Map;function mgImg(k){let e=MGI.get(k);if(!e){MGI.set(k,e={im:null,t:0});uiImg(`${EXTD}ui/fx2_${k}.webp`).then(im=>{e.im=im;if(!im)console.warn('효과 그림 없음',k)}).catch(()=>{});if(MGI.size>8){let o=null;for(const[n,v]of MGI)if(n!=k&&(!o||v.t<o[1]))o=[n,v.t];if(o)MGI.delete(o[0])}}e.t=now();return e.im}
+const mgSheet=(k,x,y,s,q,ax=.82)=>{const im=!window.MGCODE&&mgImg(k);if(!im||q<0||q>=1)return false;const w=im.naturalWidth/4,h=im.naturalHeight/2,i=Math.min(7,q*8|0);g.drawImage(im,i%4*w,(i/4|0)*h,w,h,x-s/2,y-s*ax,s,s);return true};
 const MGF={
  fire(x,y,z,k,e){g.globalAlpha=(1-k)*.8;mgMist('#b8280a',x,y-14*z,52*z*(.6+k*.5),44*z);for(let i=0;i<22;i++){const p=k*1.7-mgH(e.s,i)*.7;if(p<0||p>1)continue;const a=(mgH(e.s,i,1)-.5)*76*z*(1-p*.5),w=(15-p*9)*z,h=(27-p*13)*z,X=x+a+Math.sin(p*9+i)*5*z,Y=y+4*z-p*(58+mgH(e.s,i,2)*44)*z;g.globalAlpha=p<.7?1:(1-p)/.3;for(const[c,m]of[['#a81c06',1.22],['#ff6a14',1],['#ffd23a',.58]]){if(p>.55&&c=='#ffd23a')continue;g.fillStyle=c;g.beginPath();g.moveTo(X,Y-h*m);g.quadraticCurveTo(X+w*m,Y-h*.1*m,X+w*.62*m,Y+h*.42*m);g.quadraticCurveTo(X,Y+h*.72*m,X-w*.62*m,Y+h*.42*m);g.quadraticCurveTo(X-w*m,Y-h*.1*m,X,Y-h*m);g.fill()}}},
  water(x,y,z,k,e){for(let j=0;j<3;j++){const p=k*1.35-j*.16;if(p<=0||p>=1)continue;g.globalAlpha=(1-p)*.9;g.strokeStyle=j%2?'#eafaff':'#58c0ff';g.lineWidth=(5-p*4)*z;g.beginPath();g.ellipse(x,y,(10+p*56)*z,(4+p*21)*z,0,0,7);g.stroke()}
@@ -6622,10 +6623,60 @@ function mgArrow(x,y,z,k,a,dr,c,o){g.lineJoin='round';for(let i=0;i<3;i++){const
 // 발밑 문양: 돌에 새긴 듯한 고리와 네 속성 점이 돈다
 function mgCast(x,y,z,k,c){const a=mgIO(k,.18,.35),R=44*z*(k<.2?jE(k/.2):1);g.save();g.translate(x,y+2);g.scale(1,.42);g.globalAlpha=a*.85;mgMist(c,0,0,R*1.35,R*1.35);g.globalAlpha=a;g.strokeStyle=c;g.lineWidth=4;g.beginPath();g.arc(0,0,R,0,7);g.stroke();g.lineWidth=2;g.beginPath();g.arc(0,0,R*.78,0,7);g.stroke();g.rotate(k*2.6);g.strokeStyle='#fff';g.lineWidth=2.4;g.beginPath();for(let i=0;i<4;i++){const t=i*1.5708;g.moveTo(Math.cos(t)*R*.78,Math.sin(t)*R*.78);g.lineTo(Math.cos(t+1.5708)*R*.78,Math.sin(t+1.5708)*R*.78)}g.stroke();for(let i=0;i<8;i++){const t=i*.7854;g.fillStyle=i%2?c:'#fff';el(g,Math.cos(t)*R*.89,Math.sin(t)*R*.89,3.4,3.4)}g.restore()}
 const mgRun=(tm,f)=>{for(const e of MG.L){const k=(tm-e.t0)/e.d;if(k<0||k>=1)continue;const b=mgOk(e.u);if(!b)continue;g.save();try{f(e,k,b,mgZ(e.u))}catch(x){}g.restore()}};
-function mgUnder(tm){if(!B)return;mgScan();if(!MG.L.length)return;MG.L=MG.L.filter(e=>tm-e.t0<e.d);mgRun(tm,(e,k,b,z)=>{if(e.k=='cast'){if(!mgSheet('cast',b.x,b.y+34*z,120*z,k))mgCast(b.x,b.y,z,k,e.c)}else if(e.k=='heal')mgCast(b.x,b.y,z*.8,k,'#6dff98')})}
+function mgUnder(tm){if(!B)return;mgScan();if(!MG.L.length)return;MG.L=MG.L.filter(e=>tm-e.t0<e.d);mgRun(tm,(e,k,b,z)=>{if(e.k=='cast'){if(!mgSheet('cast',b.x,b.y+4*z,142*z,k,.8))mgCast(b.x,b.y,z,k,e.c)}else if(e.k=='heal'&&!mgImg('heal'))mgCast(b.x,b.y,z*.8,k,'#6dff98')})}
 function mgOver(tm){if(!B||!MG.L.length)return;mgRun(tm,(e,k,b,z)=>{if(e.k=='cast'){for(let i=0;i<10;i++){const p=(k*1.5+mgH(e.s,i))%1;g.globalAlpha=mgIO(k)*(1-p);mgDot(e.c,b.x+(mgH(e.s,i,1)-.5)*70*z,b.y-p*76*z,5*z)}return}
   if(e.k=='name'){const q=k<.1?.5+k*6:k<.16?1.1-(k-.1)*1.7:1,y=b.y-(74+k*8)*Math.min(1.7,z)-14;g.globalAlpha=k>.78?(1-k)/.22:1;g.translate(Math.max(80,Math.min(640,b.x)),Math.max(64,y));g.scale(q,q);g.textAlign='center';g.lineJoin='round';g.font='400 25px Jua,sans-serif';g.lineWidth=8;g.strokeStyle='#22120a';g.strokeText(e.t,0,0);g.fillStyle=e.c;g.fillText(e.t,0,0);return}
-  const s=(e.big||1)*z;if(mgSheet(e.k,b.x,b.y+10*z,132*s,k))return;const f=MGF[e.k];f&&f(b.x,b.y,s,k,e)})}
+  const s=(e.big||1)*z;if(e.k!='sweep'&&(e.k=='drain'&&MGF.drain(b.x,b.y,s,k,e),g.globalAlpha=1,mgSheet(e.k,b.x,b.y+(e.k=='stun'?12:e.k=='slash'||e.k=='charge'||e.k=='brk'||e.k=='drain'?26:8)*z,(e.k=='stun'?118:138)*s,k)))return;const f=MGF[e.k];f&&f(b.x,b.y,s,k,e)})}
+
+/* ---------- 돌바람 대륙과 동굴 새 단장 (GPT 그림 v9) ----------
+   절벽(칸 6)과 굴의 벽은 마름모 한 칸짜리 덩어리 그림이라 틈 없이 이어 놓는다. 뒤에 걸을 수 있는 땅이 있으면 낮은 그림(_l)을 써서 사람이 가려지지 않게 한다
+   굴: 다섯 곳마다 벽, 기둥, 볼거리, 바닥이 다르다. 바닥 그림은 그 굴에 가까이 가거나 들어갈 때 받는다. 그림이 없으면 예전 모습 그대로
+   큰 볼거리(lm_*)는 막힌 칸 22 를 깔고 놓는다. 나머지 꾸밈은 밟고 지나가거나 원래 막힌 칸의 그림만 바꾼다. 지도 칸, 길, 짐승, 저장은 그대로 */
+{const N={wall:['굴 벽',66],};const R=(k,n,h)=>{const o='o_'+k;AT[o]=AT.o_boulder;OBJN[o]=n;REFH[o]=h};
+ for(const c of['fire','sand','wind','ice','abyss']){for(const i of[1,2,3]){R(`cv_${c}_wall${i}`,'굴 벽',75.5);R(`cv_${c}_wall${i}_l`,'굴 벽',52.2)}R(`cv_${c}_pillar`,'굴 기둥',88);R(`cv_${c}_spike`,'굴 바위',50);for(const i of[1,2,3,4])R(`cv_${c}_deco${i}`,'굴 볼거리',62)}
+ for(const c of['high','red','moss','sand'])for(const i of[1,2,3]){R(`cl_${c}_${i}`,'절벽',75.5);R(`cl_${c}_${i}_l`,'절벽',55)}
+ for(const c of['meadow','jungle','lake','coast','south','dry','high','volcano','port'])R('lm_'+c,'볼거리',c=='coast'?150:c=='lake'||c=='dry'?190:c=='port'?200:225);
+ const D={flowers1:24,flowers2:24,log:30,stump:38,mushroom:34,reeds:50,lily:26,shells:18,driftwood:32,cactus:44,skullsmall:28,rocks_moss:40,lavarock:44,vent:50,campfire:36,tent:92,signpost:60,totem_small:62,fence_vine:42,hay:58};for(const k in D)R('dc_'+k,'꾸밈',D[k]);
+ for(const k of['petals','leaves','pebbles','puddle','roots','cracks','tracks','tallgrass'])R('pt_'+k,'바닥 얼룩',k=='tallgrass'||k=='roots'?34:30)}
+const WL39={on:!!(LAND&&WD.zones),HM:y=>y<C2Y,tx:{},NR:[[-1,0],[0,-1],[-1,-1]]};
+// 벽 그림 고르기: 뒤(위쪽 세 칸)에 걸을 수 있는 땅이 있으면 낮은 것
+const wlWall=(b,x,y,ok)=>{const i=1+Math.floor(lh(x,y,81)*2.9999),lo=WL39.NR.some(([a,c])=>ok(x+a,y+c)),n=b+(b.startsWith('o_cl')?'_':'')+i+(lo?'_l':'');return CUST[n]?n:wlOr(b+(b.startsWith('o_cl')?'_':''),lo,n)};
+// 아직 받는 중이면 먼저 온 다른 조각을 쓰고, 하나도 없으면 비워 둔다(''). 그림이 아예 없는 판이면 null (예전 바위)
+const wlWait=n=>LZ!==null&&LZ[n]&&!LZ[n].bad?'':null,wlOr=(b,lo,n)=>{for(const i of[1,2,3]){const q=b+i+(lo?'_l':'');if(CUST0[q])return q}return wlWait(n)};
+/* ----- 대륙: 절벽 ----- */
+const wlCliff=(x,y)=>{const z=zkey(x,y),f=lfl(x,y);return z=='volcano'||z=='volcave'||f=='v'||f=='l'?'red':z=='jungle'||f=='j'?'moss':z=='dry'||f=='d'?'sand':'high'};
+{const o0=objL;objL=function(c,M,t,x,y,cx,cy,sc){if(t==6&&!B&&WL39.HM(y)){const n=wlWall('o_cl_'+wlCliff(x,y),x,y,lwalk);if(n==='')return;if(n){const[X,Y]=iso(x,y);return A(c,n,X,Y,1)}}return o0(c,M,t,x,y,cx,cy,sc)}}
+/* ----- 대륙: 막힌 칸의 바위와 나무 사이에 새 꾸밈을 섞는다 ----- */
+{const k0=lkind;lkind=function(x,y){const n=k0(x,y);if(!WL39.HM(y))return n;const r=lh(x,y,82),f=lfl(x,y),z=zkey(x,y),L=z=='village'?[[.05,'hay'],[.08,'totem_small'],[.11,'fence_vine'],[.15,'stump']]:f=='j'?[[.05,'log'],[.09,'mushroom'],[.15,'rocks_moss']]:f=='d'?[[.16,'cactus'],[.2,'skullsmall']]:f=='v'||f=='l'?[[.2,'lavarock'],[.27,'vent']]:f=='b'?[[.12,'driftwood'],[.2,'shells']]:f=='r'?[[.12,'rocks_moss']]:[[.035,'log'],[.07,'stump'],[.12,'rocks_moss'],[.127,'tent'],[.135,'campfire']];
+  if(r<.3&&f!='j'&&f!='v'&&f!='l'&&LAND.m[y+1]?.[x]===4&&lh(x,y,83)<.09)return CUST.o_dc_signpost?'o_dc_signpost':n;for(const[p,k]of L)if(r<p){const o='o_dc_'+k;return CUST[o]?o:n}return n}}
+/* ----- 대륙: 걷는 땅의 꽃, 낙엽, 잔돌, 물가의 갈대 ----- */
+const WLD={g:[[.018,'pt_tallgrass'],[.03,'pt_petals'],[.04,'dc_flowers1'],[.049,'dc_flowers2'],[.054,'pt_pebbles'],[.057,'pt_puddle']],j:[[.035,'pt_leaves'],[.055,'pt_roots'],[.066,'dc_mushroom']],d:[[.03,'pt_cracks'],[.038,'pt_pebbles'],[.043,'dc_skullsmall']],v:[[.035,'pt_cracks'],[.05,'pt_pebbles']],r:[[.05,'pt_pebbles'],[.07,'pt_tallgrass']],b:[[.022,'dc_shells'],[.03,'pt_pebbles']],p:[[.012,'pt_tracks'],[.02,'pt_pebbles']]};
+const LM39=[['meadow',79,145],['jungle',126,88],['lake',122,102],['coast',174,130],['south',171,182],['dry',116,191],['high',81,88],['volcano',71,118]],LMK39=new Map;
+if(WL39.on){for(const[k,x,y]of LM39){if(LAND.m[y]?.[x]==null)continue;for(let b=-3;b<=0;b++)for(let a=-3;a<=0;a++){if((a==-3||a==0)&&(b==-3||b==0)&&!(a==0&&b==0))continue;const t=LAND.m[y+b][x+a];if(t===0||t===1||t===2||t===6)LAND.m[y+b][x+a]=22}LMK39.set(y*LAND.w+x,k)}LMK39.set(107*LAND.w+181,'port');ZCELL=LREACH=ZPT=null}
+{const t0=landTile;landTile=function(L,M,x,y,cx,cy,tm){if(!WL39.HM(y))return t0(L,M,x,y,cx,cy,tm);const K=y*LAND.w+x,lm=LMK39.get(K);
+  if(lm){const n='o_lm_'+lm,q=lm=='port';if(CUST[n])L.push({d:x+y-(q?0:.6),f:()=>{const b=q&&!reduce&&!window.VLBAKE?Math.sin(tm/900)*2:0,u=S.x-S.y-(x-y),v=S.x+S.y-(x+y),hid=!window.VLBAKE&&v<-1&&v>-13&&Math.abs(u)<4;if(hid)g.globalAlpha=.5;A(g,n,cx,cy-(q?0:22)+b,1);g.globalAlpha=1}});if(q)t0(L,M,x,y,cx,cy,tm);return}
+  t0(L,M,x,y,cx,cy,tm);const t=LAND.m[y]?.[x],f=lfl(x,y);if(DOORAT.has(K))return;
+  if(t===3&&f=='w'){const r=lh(x,y,84),e=lwalk(x+1,y)||lwalk(x-1,y)||lwalk(x,y+1)||lwalk(x,y-1);if(e?r<.3:r<.05)L.push({d:x+y-.2,f:()=>A(g,e?'o_dc_reeds':'o_dc_lily',cx+(lh(x,y,12)-.5)*18,cy+4,1,r<.15)});return}
+  if(t!==0&&t!==4||zkey(x,y)=='village'&&f!='g')return;const T=WLD[t===4?'p':f];if(!T)return;const r=lh(x,y,85);for(const[p,k]of T)if(r<p){const n='o_'+k,fl=k[0]=='p';if(CUST[n])L.push({d:x+y-(fl?1.4:.3),f:()=>A(g,n,cx+(lh(x,y,12)-.5)*18,cy+(lh(x,y,13)-.5)*8,1,lh(x,y,14)>.5)});return}}}
+// 풀밭에 들꽃이 모여 핀 자리: 한 가지 무늬가 되풀이되어 보이지 않게 한다
+{const o0=landOps,vn=(i,j)=>{const a=Math.floor(i/6),b=Math.floor(j/6),u=i/6-a,v=j/6-b,s=q=>q*q*(3-2*q),U=s(u),V=s(v),h=(p,q)=>lh(p,q,86);return(h(a,b)*(1-U)+h(a+1,b)*U)*(1-V)+(h(a,b+1)*(1-U)+h(a+1,b+1)*U)*V};
+ landOps=function(ci,cj){const D=o0(ci,cj);if(!IM.dl_grass2||!WL39.HM(D.b1))return D;const i=D.ops.findIndex(o=>o[0]=='l'&&o[4]=='@grass');if(i>=0){const C=D.ops[i][1],G=[];for(let n=0;n<C.length;n+=2)if(vn(C[n],C[n+1])>.6)G.push(C[n],C[n+1]);if(G.length)D.ops.splice(i+1,0,['l',G,1.25,null,'@dl_grass2',1])}return D}}
+/* ----- 굴 ----- */
+const CV39={cave:'fire',sandcave:'sand',windcave:'wind',icecave:'ice',abyss:'abyss'},CVT39={fire:['lava','44,10,0','#4a2a28','#5a3430','#8a4a3a'],sand:['cv_quicksand','44,26,6','#c08a4a','#cf9c5c','#dcb074'],wind:['water','6,18,22','#5e7274','#6a7c58','#7a706a'],ice:['water','4,14,44','#2c6a94','#8fb6d8','#8fbcd8'],abyss:['cv_abysswater','16,6,44','#342c50','#3a3038','#66546e']},CVS39=new Set(['stone','volcanic','dryland','rock','icefloor','glacier','primaldeep']);
+for(const k in MAPS){const M=MAPS[k],c=CV39[M.base38||k];if(!c||!M.cave||M.land||k.startsWith('b_'))continue;M.cv39=c;M.cs39=!!M.tx&&CVS39.has(M.tx[0]);if(M.cs39){M.vig=CVT39[c][1];if(M.water==null){M.gr=CVT39[c][2];M.gr2=CVT39[c][3];M.pc=CVT39[c][4]}}}
+// 바닥 그림을 받아 그 굴의 모든 층에 깐다. 짝수 층은 두 바닥을 맞바꾼다
+function cvTex39(c){if(WL39.tx[c])return WL39.tx[c];if(LZ!==null)for(const k in LZ)if(k.startsWith(`o_cv_${c}_`)&&!CUST0[k])extNeed(k);const L=[`cv_${c}1`,`cv_${c}2`,`cv_${c}p`,...(CVT39[c][0].startsWith('cv_')?[CVT39[c][0]]:[])];return WL39.tx[c]=Promise.all(L.map(n=>IM[n]?1:uiImg(`${EXTD}textures/${n}.jpg`).then(im=>{if(!im)throw n;IM[n]=im}))).then(()=>{for(const k in MAPS){const M=MAPS[k];if(M.cv39!=c||!M.cs39)continue;const e=(M.fl38||1)%2==0;M.tx=[e?L[1]:L[0],e?L[0]:L[1],L[2],CVT39[c][0]];M.mix=e?.66:.62;M.bk=M.bp=null}return true}).catch(e=>{console.warn('굴 바닥',e);WL39.tx[c]=null;return false})}
+setInterval(()=>{try{if(!S||!S.map||!LAND)return;const M=MAPS[S.map];if(M.cv39){if(M.cs39)cvTex39(M.cv39);return}if(M.land)for(const e of LANDX){const c=CV39[e.to];if(c&&!WL39.tx[c]&&Math.abs(e.x-S.x)+Math.abs(e.y-S.y)<26){cvTex39(c);break}}}catch(e){}},700);
+{const b0=bake;bake=function(M){const r=b0(M);if(M.cv39){const x=r.c.getContext('2d'),q=1.5,w=M.m[0].length,h=M.m.length,P=PAD+2;x.setTransform(32*q,16*q,-32*q,16*q,r.ox*q,r.oy*q);x.globalCompositeOperation='source-over';x.fillStyle='#09070b';for(const a of[[-P,-P,w+2*P,P-.4],[-P,h-.6,w+2*P,P],[-P,-P,P-.4,h+2*P],[w-.6,-P,P,h+2*P]])x.fillRect(...a);x.setTransform(1,0,0,1,0,0)}return r}}
+{const o0=obj;obj=function(c,M,t,x,y,cx,cy,sc){const v=M.cv39;if(t!=1||!v)return o0(c,M,t,x,y,cx,cy,sc);const w=M.m[0].length,h=M.m.length,b='o_cv_'+v+'_';
+  if(B){const n=b+['spike','pillar','deco1','spike','deco2','deco3','spike','pillar','deco4'][x%9];return CUST[n]?A(c,n,cx,cy,sc*.9,y%2>0):o0(c,M,t,x,y,cx,cy,sc)}
+  const at=(a,e)=>M.m[e]?.[a],wl=(a,e)=>{const q=at(a,e);return q===1||q==null},ok=(a,e)=>{const q=at(a,e);return q===0||q===2||q===4},[X,Y]=iso(x,y);if(x<0||y<0||x>=w||y>=h)return;
+  if(!x||!y||x==w-1||y==h-1||[[1,0],[-1,0],[0,1],[0,-1]].filter(([a,e])=>wl(x+a,y+e)).length>1){const n=wlWall(b+'wall',x,y,ok);return n?A(c,n,X,Y,1):n===''?void 0:o0(c,M,t,x,y,cx,cy,sc)}
+  if(!M.cs39)return o0(c,M,t,x,y,cx,cy,sc);const nr=(M.ex39||(M.ex39=new Set([...M.exits,...M.npcs].flatMap(e=>[[1,1],[1,0],[0,1],[2,2],[1,2],[2,1]].map(([a,b])=>(e.y+b)*99+e.x+a))))).has(y*99+x);if(nr&&CUST[b+'spike'])return A(c,b+'spike',X,Y+4,.66);const r=lh(x,y,87),n=b+(r<.4?'spike':r<.58?'pillar':'deco'+(1+Math.floor(lh(x,y,88)*3.9999)));return CUST[n]?A(c,n,X,Y+4,1.12,lh(x,y,89)<.4&&!/deco/.test(n)):wlWait(n)===''?void 0:o0(c,M,t,x,y,cx,cy,sc)}}
+// 굴과 큰 볼거리 그림은 한동안(40초쯤) 화면에 없으면 비운다. 다시 가면 그때 받는다
+setInterval(()=>{try{if(LZ===null||!S||B||mode!='map'||window.VLBAKE||window.BAKE38)return;let n=0;for(const k in LZ){if(!/^o_(cv|lm)_/.test(k))continue;const q=CUST0[k];if(q&&q.ext&&LZU.n-(q.u||0)>34&&n++<6)lzDrop(k)}}catch(e){}},2300);
+// 새로 막힌 자리(큰 볼거리)에 서 있던 저장은 가까운 땅으로 옮긴다
+{const b0=boot;boot=function(){const r=b0.apply(this,arguments);try{if(WL39.on&&MAPS[S.map]&&MAPS[S.map].land&&LAND.m[S.y]?.[S.x]===22){const[x,y]=landNear(S.x,S.y);S.x=S.fx=x;S.y=S.fy=y;save()}}catch(e){}return r}}
 
 /* ---------- 화면 속도 기록 ---------- 폰에서 느려지는지 숫자로 보려고 지도에서 걷는 동안의 속도를 적어 둔다 (저장하지 않는다). 설정 창 맨 아래에 한 줄로 나온다
    a 켜고 처음 20초, z 가장 최근 20초: 초당 장 수 / 한 장을 그리는 데 걸린 시간(ms) / 50ms 넘게 멈춘 비율(%) */
