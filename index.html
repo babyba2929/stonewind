@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-27 23:59 KST'</script>
+<script>window.__BUILD='2026-12-28 00:27 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -347,7 +347,7 @@ let portOK=false;
 function fit(){const cw=stage.clientWidth||720,ch=stage.clientHeight||440,q=Math.max(.4,Math.min(2.2,ch/cw)),w=q>.8?520:Math.min(1000,Math.max(720,Math.round(430/q))),h=Math.round(w*q);
  const k=Math.min(Math.min(window.devicePixelRatio||1,3)*cw/w,1920/w,Math.sqrt([2.2e6,1.35e6,.85e6][UI.q|0]/(w*h))),bw=Math.round(w*k),bh=Math.round(h*k);
  stage.style.setProperty('--H',ch+'px');stage.style.setProperty('--k',Math.max(.8,Math.min(1.15,Math.min(ch/400,cw/560))).toFixed(3));
- if(w==W&&h==H&&cv.width==bw&&cv.height==bh)return;W=w;H=h;DK=bw/w;cv.width=bw;cv.height=bh;g.setTransform(DK,0,0,DK,0,0);g.imageSmoothingQuality='high'}
+ if(w==W&&h==H&&cv.width==bw&&cv.height==bh)return;W=w;H=h;DK=bw/w;cv.width=bw;cv.height=bh;g.setTransform(DK,0,0,DK,0,0);g.imageSmoothingQuality='low'}
 // 세로로 든 휴대폰: 돌려 달라고 안내하고, 돌릴 수 없으면 무대를 돌려 보여 준다
 function orient(){const need=coarse&&innerHeight>innerWidth;document.documentElement.classList.toggle('rot',need&&!!UI.rot&&!portOK);$('rot').hidden=!(need&&!UI.rot&&!portOK);fit()}
 const goFull=async()=>{try{await document.documentElement.requestFullscreen({navigationUI:'hide'})}catch(e){return false}try{await screen.orientation.lock('landscape')}catch(e){}return true};
@@ -6696,7 +6696,7 @@ const RC38={l:0,n:0,s:0,j:0,b:0,a:null,z:null,k:0};
 {const f0=frameGo;frameGo=function(tm){const t=performance.now(),on=mode=='map'&&!B&&!!mv&&!document.hidden;f0(tm);const R=RC38,e=performance.now();if(on&&R.l&&tm-R.l<1000){const d=tm-R.l;R.n++;R.s+=d;R.j+=e-t;if(d>50)R.b++;if(R.s>2e4){const o=[Math.round(R.n*1000/R.s),+(R.j/R.n).toFixed(1),+(100*R.b/R.n).toFixed(1)];if(!R.a)R.a=o;R.z=o;R.n=R.s=R.j=R.b=0}}R.l=on?tm:0}}
 {const b0=battle;battle=function(){RC38.k++;return b0.apply(this,arguments)}}
 const recTxt=()=>{const R=RC38,f=o=>o?`${o[0]}장 ${o[1]}ms ${o[2]}%`:'–';let m=0;try{for(const k in CUST0)m+=lzMB(CUST0[k])}catch(e){}return`속도 처음 ${f(R.a)} · 지금 ${f(R.z)} · 전투 ${R.k} · 그림 ${Math.round(m+PCS+LCHUNK.size*.29)}MB · ${cv.width}×${cv.height}${LW38.off?' · 땅 직접':''}`};
-{const w0=winOpen;winOpen=function(t){const w=w0.apply(this,arguments);if(t=='설정')queueMicrotask(()=>{if(w.hidden||w.querySelector('.rec38'))return;const p=mkEl('p',recTxt(),'note rec38');p.style.cssText='font-size:12px;opacity:.75;margin:8px 0 0;text-align:center';w.append(p)});return w}}
+{const w0=winOpen;winOpen=function(t){const w=w0.apply(this,arguments);if(t=='설정')queueMicrotask(()=>{if(w.hidden||w.querySelector('.rec38'))return;const p=mkEl('p',recTxt(),'note rec38');p.style.cssText='font-size:12px;opacity:.75;margin:8px 0 0;text-align:center';w.append(p);try{navigator.storage.estimate().then(e=>{p.textContent+=` · 저장 ${Math.round(e.usage/1048576)}MB`}).catch(()=>{})}catch(e){}});return w}}
 
 /* ---------- 시작 ---------- */
 // 저장된 자리가 지나갈 수 없는 칸이면 (지도가 바뀐 뒤 예전 저장을 열었을 때) 가장 가까운 빈 칸으로 옮긴다
