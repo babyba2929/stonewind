@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-27 21:51 KST'</script>
+<script>window.__BUILD='2026-12-27 21:52 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -1701,7 +1701,7 @@ async function extFetch(){
  try{const r=await fetch(EXTD+EXTF,extOpt());if(!r.ok)return null;const t=(await r.text()).replace(/^\uFEFF/,'').trim();if(t[0]!='{')return null; // 없는 주소에 HTML 을 돌려주는 서버
   try{man=JSON.parse(t)}catch(e){console.warn('ext: resource-pack.json 을 읽지 못했다. JSON 문법을 확인하자. ('+e.message+')');return null}}catch(e){return null}
  if(!man||typeof man!='object'||man.format!='stonewind-pack'){console.warn('ext: resource-pack.json 의 format 이 "stonewind-pack" 이 아니어서 외부 그래픽을 쓰지 않는다.');return null}
- try{const r2=await fetch(EXTD+'resource-pack.user.json',extOpt());if(r2.ok){const t2=(await r2.text()).replace(/^\uFEFF/,'').trim();if(t2[0]=='{'){const m2=JSON.parse(t2),have=new Set((Array.isArray(man.resources)?man.resources:[]).map(r=>r&&r.id));if(m2&&Array.isArray(m2.resources))man.resources=[...(Array.isArray(man.resources)?man.resources:[]),...m2.resources.filter(r=>r&&!have.has(r.id)&&EXT.usr.add(r.id))];if(m2&&m2.ui&&Array.isArray(m2.ui.items)){if(!man.ui||typeof man.ui!='object')man.ui={density:m2.ui.density||2,pixelated:!!m2.ui.pixelated,items:[]};if(!Array.isArray(man.ui.items))man.ui.items=[];const ids=new Set(m2.ui.items.map(i=>i&&i.id));man.ui.items=[...man.ui.items.filter(i=>i&&!ids.has(i.id)),...m2.ui.items.filter(i=>i&&i.id)]}if(m2&&m2.textures&&typeof m2.textures=='object')man.textures={...(man.textures||{}),...m2.textures}}}}catch(e){}
+ try{const r2=await fetch(EXTD+'resource-pack.user.json',extOpt());if(r2.ok){const t2=(await r2.text()).replace(/^\uFEFF/,'').trim();if(t2[0]=='{'){const m2=JSON.parse(t2),have=new Set((Array.isArray(man.resources)?man.resources:[]).map(r=>r&&r.id));if(m2&&Array.isArray(m2.resources))man.resources=[...(Array.isArray(man.resources)?man.resources:[]),...m2.resources.filter(r=>r&&!have.has(r.id)&&EXT.usr.add(r.id))];if(m2&&m2.ui&&Array.isArray(m2.ui.items)){if(!man.ui||typeof man.ui!='object')man.ui={density:m2.ui.density||2,pixelated:!!m2.ui.pixelated,items:[]};if(!Array.isArray(man.ui.items))man.ui.items=[];const ids=new Set(m2.ui.items.map(i=>i&&i.id));man.ui.items=[...man.ui.items.filter(i=>i&&!ids.has(i.id)),...m2.ui.items.filter(i=>i&&i.id)]}if(m2&&m2.textures&&typeof m2.textures=='object'){const T=man.textures||{};man.textures={...T,...Object.fromEntries(Object.entries(m2.textures).filter(([k,f])=>!T[k]||!new RegExp('^textures/'+k+'[.](jpe?g|png|webp)$').test(String(f))))}}}}}catch(e){}
  if(!window.BAKE38)try{const b=await bk0;if(b&&b.items){EXT.bk=b.items;EXT.mini=b.mini}}catch(e){}
  extLzAll(man);const want=new Set(),add=f=>{if(!extPath(f))return;if(f.includes('{dir}'))for(const d of DIR8)want.add(f.replace('{dir}',d));else want.add(f)};
  if(man.ui&&Array.isArray(man.ui.items))for(const it of man.ui.items)if(it&&typeof it=='object')for(const k of['file',...UIST])add(it[k]);
