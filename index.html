@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-27 16:06 KST'</script>
+<script>window.__BUILD='2026-12-27 16:24 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -355,7 +355,7 @@ $('rotgo').onclick=async()=>{await goFull();setTimeout(()=>{if(innerHeight>inner
 $('rotno').onclick=()=>{portOK=true;orient()};
 orient();new ResizeObserver(fit).observe(stage);addEventListener('resize',orient);addEventListener('orientationchange',()=>setTimeout(orient,250));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const sleep=ms=>new Promise(r=>setTimeout(r,(reduce?Math.min(ms,150):ms)/(B&&S.bs>1?S.bs:1))).then(()=>window.LK38&&window.LK38.p);
+const sleep=ms=>new Promise(r=>setTimeout(r,(reduce?Math.min(ms,150):ms)/(B&&S.bs>1?S.bs:1)));
 const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
 const j=(w,a,b)=>{const c=w.charCodeAt(w.length-1),f=c>=0xAC00&&c<=0xD7A3?(c-0xAC00)%28:{48:21,49:8,51:16,54:1,55:8,56:8}[c]|0;return f>0&&!(f==8&&a=='으로')?a:b};
 const FONT="'Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif";
@@ -837,7 +837,7 @@ const DX=[0,-1,1,0],DY=[1,0,0,-1];
 const KEY='stonewind-tribe-save-1';
 const fresh=()=>({map:'village',x:10,y:8,fx:10,fy:8,dir:0,hero:{hero:1,lv:1,xp:0,hp:44,wep:'club',arm:'none',a:[0,0,0,0],pts:0},pets:[],act:0,inv:{herb:3,big:0,tonic:0,bait:0,feather:0},sh:50,q:0,kills:0,boss:false,intro:false,bl:0,side:{},kc:{},dex:{},accs:[],fern:0,ga:{},steps:0,tips:{},fb:{},mat:{},rq:{a:[],h:{},c:{},d:{},p:0},ao:{sk:1,herb:1,tame:0},bw:0});
 let S=fresh(),mode='map',pending=null,held=null,mv=null,B=null,path=[],dest=null,cam={x:0,y:0};
-function save(){if(noSave||window.LK38)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){if(noSave||window.LK38&&!window.LK38.sv)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function activePet(){let p=S.pets[S.act];if(!p||p.hp<=0){const i=S.pets.findIndex(p=>p.hp>0);if(i<0)return null;S.act=i;p=S.pets[i]}return p}
 
 /* ---------- UI ----------
@@ -1854,13 +1854,14 @@ async function battle(foes,boss,opt={}){mode='battle';held=null;const hero=S.her
  const pickFoe=async(a=alive())=>{if(a.length==1)return a[0];log('노릴 상대를 누르자.');B.tg=a;const i=await choose([...a.map(f=>`${nm(f)} Lv${f.lv}`),'뒤로']);B.tg=null;return a[i]||null};
  cryMeet(foes,boss);await msg(boss||opt.intro?(opt.intro||'붉은 산의 주인 타오름이 덤벼든다!'):`야생의 ${nm(foes[0])}${foes.length>1?' 무리가':j(nm(foes[0]),'이','가')} 나타났다!`,1000);await autoMeet(foes,boss);
  const end=async r=>{
+  if(r!='win')await lookEnd(r);
   if(B.test)await msg(r=='win'?'시험 전투에서 이겼다.':r=='lose'?'시험 전투에서 졌다.':'시험 전투를 그만두었다.',700);
   if(r=='win'&&!B.test){B.won=now();snd('win');let xp=0,sh=0;foes.forEach(f=>{if(!f.cap){S.kc[f.id]=kc(f.id)+1;xp+=Math.round(SP[f.id].xp*(1+.35*(f.lv-1)));sh+=Math.round(SP[f.id].sh*(1+.3*(f.lv-1))*(window.rbSh?rbSh():1));if(S.map=='jungle'&&S.q==2)S.kills++}});
    if(xp){S.sh+=sh;S.bw++;const got=dropRoll(foes),herb=Math.random()<.18;if(herb)S.inv.herb++;if(AUTO.on){AUTO.n++;AUTO.xp+=(B.kx&&B.kx.get(hero))||0;AUTO.sh+=sh;for(const k in got)AUTO.mt+=got[k]}await msg('전투에서 이겼다!',700);
     const xs=xpShare(),ups=[];for(const[u,x]of xs){const dn=u.hp<=0;ups.push(...gain(u,x));if(dn)u.hp=0}if(ups.length)snd('level');hud();await resultWin({foes,xp,sh,got,herb,ups,xs:xs.map(([u,x])=>[nm(u),x])})}
    if(boss){if(opt.onWin)await opt.onWin();else{S.boss=true;await talk(['타오름은 불길을 거두고 깊은 잠에 빠져들었다.','동굴의 열기가 서서히 식어 간다. 촌장에게 돌아가자.'])}}}
   if(r=='lose'&&!B.test&&opt.soft){snd('lose');healAll()}else if(r=='lose'&&!B.test){snd('lose');await talk(['눈앞이 캄캄해졌다…',inC4()?'정신을 차려 보니 하늘마루의 분수 곁이었다. 스톤을 조금 잃어버렸다.':inC3()?'정신을 차려 보니 태고의 섬 선착장의 천막이었다. 스톤을 조금 잃어버렸다.':inC2()?'정신을 차려 보니 모락 마을의 따뜻한 온천가였다. 스톤을 조금 잃어버렸다.':'정신을 차려 보니 마을 약초꾼의 움막이었다. 스톤을 조금 잃어버렸다.']);if(boss&&!opt.id){S.bl=(S.bl||0)+1;await talk(['약초꾼: 타오름과 싸웠구나. 수 속성의 벗을 앞세우고 큰 약초를 넉넉히 챙겨 가렴. 불길이 거세지면 방어로 버티는 것도 방법이야.','약초꾼: 그래도 헛된 전투는 아니었어. 타오름도 상처를 입어 다음에는 체력이 줄어 있을 거야.'])}S.sh=Math.round(S.sh*.8);{const c2=inC2(),c3=inC3(),p=LAND?landHeal():[4,10];S.map=c3?'isle':c2?'morak':'village';[S.x,S.y]=p}S.fx=S.x;S.fy=S.y;S.dir=0;healAll();autoSet(0,'전투에서 져서 자동 사냥을 멈췄다.')}
-  foes.forEach(f=>delete f.nick);B=null;AUTO.nx=now()+450;hideTip('fight');hideTip('tame');mode='map';save();idle();return r};
+  await lookEnd(r);foes.forEach(f=>delete f.nick);B=null;AUTO.nx=now()+450;hideTip('fight');hideTip('tame');mode='map';save();idle();return r};
  for(;;){
   for(let i=B.pets.length-1;i>=0;i--)if(B.pets[i].hp<=0)B.pets.splice(i,1);B.aim=null;activePet();
   const acts=[];let ha;tip('fight');if(!S.pets.length&&!boss&&S.tips.fight&&tipNow!='fight')tip('tame');
@@ -6043,7 +6044,7 @@ function lv1Wait(f){const b=B;let left=LV1W.wait*1000,l=0,done=0;b.man=1;b.lv1=1
  const end=go=>{if(done)return;done=1;clearInterval(iv);removeEventListener('pointerdown',tap,true);removeEventListener('keydown',tap,true);d.remove();if(go&&B==b&&b.man){b.man=0;ui();autoKick()}},
  tap=e=>{if(window.LK38||e.target&&e.target.closest&&e.target.closest('#lkb38'))return;end(0)},
  // 명령을 고를 수 있게 된 때부터 센다
- iv=setInterval(()=>{if(B!=b||!b.man)return end(0);const t=performance.now();if(!pending||document.hidden||window.LK38){l=0;return}if(l)left-=t-l;l=t;n.textContent=Math.max(1,Math.ceil(left/1000));if(left<=0)end(1)},100);
+ iv=setInterval(()=>{if(B!=b||!b.man)return end(0);const t=performance.now();if(!pending||document.hidden){l=0;return}if(l)left-=t-l;l=t;n.textContent=Math.max(1,Math.ceil(left/1000));if(left<=0)end(1)},100);
  n.textContent=Math.ceil(left/1000);addEventListener('pointerdown',tap,true);addEventListener('keydown',tap,true)}
 {const a0=autoMeet;autoMeet=async function(foes,boss){const f=!boss&&!B.test&&!S.ao.nw1&&autoOn()&&S.pets.length<5&&!foes.some(f=>f.shy)&&foes.filter(f=>f.lv==1).sort((a,b)=>rar(b.id)-rar(a.id))[0];if(f)return lv1Wait(f);return a0(foes,boss)}}
 
@@ -6363,7 +6364,8 @@ function rdUp(){const p=B?B.rp:S.ride&&S.pets[S.act];if(!p)return null;const a=s
 {const f0=bFit;bFit=function(){const r=f0.apply(this,arguments);if(B&&B.ex&&B.ex.length>=3&&B.box)B.box[3]+=20;return r}}
 
 /* ---------- 전투 중에 창 보기 ---------- 전투 화면 왼쪽 위의 캐릭터, 펫, 가방, 도감 단추. 지도에서 보는 창을 그대로 띄우되 보기만 한다
-   window.LK38 = {p 닫힐 때 풀리는 약속, end 닫기}. 이것이 있는 동안: 전투는 다음 sleep 에서 멈춰 기다리고, 저장과 선물 받기를 하지 않고, 바꾸는 단추는 숨긴다
+   window.LK38 = {p 닫힐 때 풀리는 약속, end 닫기}. 이것이 있는 동안에도 전투는 그대로 진행되고(창 속 체력도 따라 바뀐다) 저장과 선물 받기를 하지 않고, 바꾸는 단추는 숨긴다
+   전투가 끝나면 창을 닫을 때까지 기다렸다가 결과를 보여 준다. 이긴 전투의 경험치와 재료는 그 전에 저장한다(sv)
    (장비, 성장 점수, 전투 펫, 탑승, 소모품을 창에서 바꾸면 싸우고 있는 값과 어긋난다. 소모품은 전투 명령의 「소모품」으로 쓴다) */
 const LKOK='.xbtn,.tabs button,.pr38,.i38,.dc38,.cx button,.fd38 *';
 {const s=mkEl('style');s.textContent=`/* 전투 화면의 단추: 지도와 같은 자리, 같은 크기 (#act 와 같은 틀). 상호작용 자리에 자동, 탑승 자리에 빠르기 */
@@ -6372,15 +6374,22 @@ const LKOK='.xbtn,.tabs button,.pr38,.i38,.dc38,.cx button,.fd38 *';
 #ui.bt #lkb38 #auto.run{background:#2f7a35;color:#c9ff9a;outline:3px solid #b8f58a;outline-offset:-1px;border-radius:12px;box-shadow:0 0 0 2px #b8f58a,0 0 14px 3px rgba(150,240,110,.75)}#lkb38 #auto.run .uic{animation:au38 2.4s linear infinite}#lkb38 #auto.run.man .uic{animation:none}#ui.bt #lkb38 #auto.run.man{background:#8a5a16;color:#ffe066;outline-color:#ffd257;box-shadow:0 0 0 2px #ffd257}@keyframes au38{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){#lkb38 #auto.run .uic{animation:none}}
 /* 설명 칸: 왼쪽 아래. 단추 줄과 겹치지 않는다 */
 #ui.bt #dlg{left:calc(var(--sl) + 10px);transform:none;width:calc(100% - var(--sl) - var(--sr) - 36px - 296px*var(--k));bottom:calc(var(--sb) + 10px);min-height:calc(54px*var(--k));display:grid;align-items:center;padding:4px 16px;background:rgba(30,17,9,.86);border:2px solid #a9814a;border-radius:12px;box-sizing:border-box}#ui.bt #dlg[hidden]{display:none}#dlg38{display:none}#ui.bt #dlg{isolation:isolate;border-image:none!important;border-color:transparent!important;background:none!important}#ui.bt #dlg38{display:block;position:absolute;inset:-2px;z-index:-1;border:2px solid #a9814a;border-radius:12px;background:rgba(30,17,9,.9)}#ui.bt #log{font-size:16px;line-height:1.35;max-height:2.7em;color:#fff6e0;text-align:left}#ui.bt.nar #dlg{width:calc(100% - var(--sl) - var(--sr) - 30px - 62px*var(--k));bottom:calc(var(--sb) + 18px + 54px*var(--k))}
-#lks38{position:absolute;inset:0;z-index:3;background:rgba(10,6,3,.45);touch-action:none}#lks38~#win{z-index:4}
+#lks38{position:absolute;inset:0;z-index:3;background:rgba(10,6,3,.45);touch-action:none}#lks38~#win{z-index:4}#lkm38{position:absolute;left:50%;top:14%;transform:translateX(-50%);z-index:6;padding:7px 18px;border-radius:12px;background:rgba(43,24,12,.96);border:2px solid #ffd257;color:#ffe9a8;font:400 17px/1.3 'Jua',sans-serif;white-space:nowrap;pointer-events:none}#lkm38[hidden]{display:none}
 #win.look .ac,#win.look .pt38,#win.look .pm,#win.look .mr38,#win.look .g38 .go,#win.look .nmr button,#win.look .sl38 .bs,#win.look .sl38.none,#win.look .fd,#win.look .rc>.ac,#win.look .d38 .sc>.go,#win.look .d38 .l>.go{display:none!important}`;document.head.append(s)}
-function lookOpen(k){if(!B||window.LK38||!$('win').hidden)return;const sh=mkEl('div');sh.id='lks38';let res;const L={p:new Promise(r=>{res=r}),end(){if(window.LK38!==L)return;window.LK38=null;sh.remove();$('win').classList.remove('look');res();if(B){ui();hud()}}};window.LK38=L;snd('tap');$('win').before(sh);
+function lookOpen(k){if(!B||window.LK38||!$('win').hidden)return;const sh=mkEl('div');sh.id='lks38';let res;const L={hp:[],p:new Promise(r=>{res=r}),end(){if(window.LK38!==L)return;clearInterval(L.iv);$('lkm38')&&($('lkm38').hidden=true);window.LK38=null;sh.remove();$('win').classList.remove('look');res();if(B){ui();hud()}}};window.LK38=L;L.iv=setInterval(lookTick,200);snd('tap');$('win').before(sh);
  try{if(k=='char')charWin();else if(k=='pet')petWin(Math.max(0,S.pets.indexOf(B.pets.find(p=>S.pets.includes(p))||S.pets[0]))).then(L.end);else if(k=='bag')bagWin().then(L.end);else dexWin().then(L.end)}catch(e){console.warn('look',e);winShut();L.end()}}
 {const w0=winOpen;winOpen=function(){const w=w0.apply(this,arguments);w.classList.toggle('look',!!window.LK38);return w}}
 {const g0=giftRun;giftRun=function(){if(window.LK38)return;return g0.apply(this,arguments)}}
-{const r0=resultWin;resultWin=function(o){return window.LK38?window.LK38.p.then(()=>r0(o)):r0(o)}}
+{const r0=resultWin;resultWin=function(o){const L=window.LK38;if(!L)return r0(o);L.sv=1;save();lookSay('전투에서 이겼다! 창을 닫으면 결과가 나온다.');return L.p.then(()=>r0(o))}}
+// 전투의 나머지 끝(지거나 달아나거나 모두 포획)도 창을 닫은 뒤에 이어 간다
+const lookEnd=r=>{const L=window.LK38;if(!L)return null;if(!L.sv)lookSay(r=='win'?'전투에서 이겼다!':r=='lose'?'전투에서 졌다.':'전투가 끝났다.');return L.p};
+// 보통 알림은 창에 가려지므로 창 위에 따로 띄운다
+let lkT=0;const lookSay=t=>{let e=$('lkm38');if(!e){e=mkEl('div');e.id='lkm38';e.setAttribute('role','status');$('ui').append(e)}e.textContent=t;e.hidden=false;clearTimeout(lkT);lkT=setTimeout(()=>{e.hidden=true},2400)};
+// 창에 보이는 체력 막대를 지금 값으로 고친다
+{const h0=hpBar;hpBar=function(u,...a){const e=h0(u,...a);if(window.LK38)window.LK38.hp.push({e,u,a,v:u.hp+'/'+st(u).mhp});return e}
+ var lookTick=()=>{const L=window.LK38;if(!L)return;L.hp=L.hp.filter(o=>o.e.isConnected);for(const o of L.hp){const v=o.u.hp+'/'+st(o.u).mhp;if(v==o.v)continue;o.v=v;const n=h0(o.u,...o.a);o.e.replaceWith(n);o.e=n}}}
 // 보기만 하는 창에서 바꾸는 단추를 누르면 알려 준다
-$('win').addEventListener('click',e=>{if(!window.LK38||!e.target.closest)return;const b=e.target.closest('button,.fig');if(!b||b.closest(LKOK))return;e.stopPropagation();e.preventDefault();if(b.tagName=='BUTTON')toast('전투가 끝나면 바꿀 수 있다.',1500)},true);
+$('win').addEventListener('click',e=>{if(!window.LK38||!e.target.closest)return;const b=e.target.closest('button,.fig');if(!b||b.closest(LKOK))return;e.stopPropagation();e.preventDefault();if(b.tagName=='BUTTON')lookSay('전투가 끝나면 바꿀 수 있다.')},true);
 addEventListener('keydown',e=>{if(!window.LK38)return;if(e.key=='Escape'){e.preventDefault();e.stopImmediatePropagation();const x=$('win').querySelector('.xbtn');x&&x.click()}else if(!(e.target.closest&&e.target.closest('#win'))){if(e.key!='Tab')e.preventDefault();e.stopImmediatePropagation()}else if(e.key!='Tab'&&!/^(INPUT|SELECT)$/.test(e.target.tagName))e.stopImmediatePropagation()},true);
 {const r=mkEl('div');r.id='lkb38';for(const[k,t,ic]of[['char','캐릭터','icon_character'],['pet','펫','icon_pet'],['bag','가방','icon_bag'],['dex','도감','icon_dex']]){const b=mkEl('button',null,'hbtn');b.type='button';b.setAttribute('aria-label',t+' 보기');b.dataset.ic=ic;b.append(t);b.style.right=({char:180,pet:60,bag:120,dex:240})[k]+'px';b.onclick=e=>{e.stopPropagation();lookOpen(k)};r.append(b)}$('ui').append(r);
  // 자동 전투와 빠르기 단추도 같은 틀에 담는다. 글은 다른 코드가 고쳐 쓰므로 그때마다 모양을 다시 입힌다
