@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-28 00:27 KST'</script>
+<script>window.__BUILD='2026-12-28 00:47 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -2218,7 +2218,7 @@ function fix34(){const d={sn:{},zw:{},eq:{wep:[],arm:[]},enh:{},box:[],ch:0,fl:{
  if(!S.eq.wep.includes(S.hero.wep))S.eq.wep.push(S.hero.wep);if(!S.eq.arm.includes(S.hero.arm))S.eq.arm.push(S.hero.arm);
  if(!WEP[S.hero.wep])S.hero.wep='club';if(!ARM[S.hero.arm])S.hero.arm='none';
  for(const k in S.dex)S.sn[k]=1;for(const p of[...S.pets,...S.box]){S.sn[p.id]=1;S.dex[p.id]=1;if(typeof p.bd!='number')p.bd=0}
- S.box=S.box.filter(p=>p&&SP[p.id]);if(S.ao.hp==null)S.ao.hp=35;if(typeof S.bs!='number'||!(S.bs>=1&&S.bs<=3))S.bs=1}
+ S.box=S.box.filter(p=>p&&SP[p.id]);if(S.ao.hp==null)S.ao.hp=35;S.bs=1}
 {const b0=boot;boot=function(){fix34();b0();if(typeof post34=='function')post34()}}
 
 /* ----- 경험치: 전투에 나선 모두가 받는다 -----
@@ -2323,10 +2323,10 @@ async function bossAct(u,al,P){const m=st(u).mhp,r=u.hp/m;
  const t=foeTg(al);await hit(u,t,s.m,s.n,1);if(s.fx&&t.hp>0)await bFx(u,t,s.fx)}
 
 /* ----- 전투 시작과 끝에 끼워 넣기: 만난 종 기록, 상태 지우기, 보스 패턴 ----- */
-{const b0=battle;battle=function(foes,boss,opt={}){for(const f of foes)if(SP[f.id])S.sn[f.id]=1;bClear([S.hero,...S.pets,...foes]);const p=b0(foes,boss,opt);if(B){B.bp=opt.bp||null;B.opt=opt;$('bsp').textContent='빠르기 ×'+S.bs}return p}}
+{const b0=battle;battle=function(foes,boss,opt={}){for(const f of foes)if(SP[f.id])S.sn[f.id]=1;bClear([S.hero,...S.pets,...foes]);const p=b0(foes,boss,opt);if(B){B.bp=opt.bp||null;B.opt=opt;}return p}}
 
 /* ----- 전투 빠르기 (1, 1.5, 2, 3배). 전투 화면 왼쪽 위의 단추와 메뉴의 「자동 사냥」에서 바꾼다 ----- */
-{const e=mkEl('button','빠르기 ×1');e.id='bsp';e.style.cssText='position:absolute;left:calc(8px + var(--sl,0px));top:8px;z-index:3;font:400 13px Jua,sans-serif;padding:5px 10px;border-radius:14px;border:2px solid #6b4a30;background:rgba(40,24,14,.82);color:#ffe9a8;display:none';
+if(0){const e=mkEl('button','빠르기 ×1');e.id='bsp';e.style.cssText='position:absolute;left:calc(8px + var(--sl,0px));top:8px;z-index:3;font:400 13px Jua,sans-serif;padding:5px 10px;border-radius:14px;border:2px solid #6b4a30;background:rgba(40,24,14,.82);color:#ffe9a8;display:none';
  e.onclick=ev=>{ev.stopPropagation();const L=[1,1.5,2,3];S.bs=L[(L.indexOf(S.bs)+1)%L.length];e.textContent='빠르기 ×'+S.bs;snd('tap');save()};$('ui').append(e);
  const u0=ui;ui=function(){u0();e.style.display=B?'block':'none'}}
 
@@ -5581,7 +5581,7 @@ window.ph38=async function(u,a,tf){if(a.hit)return hit(u,tf(),1.5,'힘껏 치기
 // ----- 지도 위의 사냥꾼 -----
 const crOK=(x,y)=>okT(MAPS[S.map],x,y)&&!(x==S.x&&y==S.y),crKind=()=>{const M=MAPS[S.map];return M.cave||M.base38?'cave':M.enc?'field':'town'},crMax=()=>{if(!crOn()||/^b_|home|rebirth/.test(S.map)||MAPS[S.map].hg)return 0;const n=CRD.max[crKind()]||0;return UI.q?Math.min(n,2):n};
 function crSpawn(near){const M=MAPS[S.map],E=M.enc,want=i=>!CRW.at(i)&&!crIn(i)&&(!E||!E.lv||crLv(i)>=E.lv[0]-3&&crLv(i)<=E.lv[1]+14);let C=[...CRD.list.keys()].filter(want);if(!C.length)C=[...CRD.list.keys()].filter(i=>!CRW.at(i)&&!crIn(i)&&CRD.list[i].near!=null);const ks=CRW.act.map(a=>crKey(a.i)),D=C.filter(i=>!ks.includes(crKey(i)));C=D.length?D:C;if(!C.length)return;const i=pick(C);
- for(let t=0;t<30;t++){const r=near?3+Math.random()*8:11+Math.random()*4,a=Math.random()*6.283,x=Math.round(S.x+Math.cos(a)*r),y=Math.round(S.y+Math.sin(a)*r);if(!crOK(x,y)||CRW.act.some(q=>q.x==x&&q.y==y)||M.exits.some(e=>Math.abs(e.x-x)<2&&Math.abs(e.y-y)<2))continue;const rd=MAPS[S.map].cave?0:crRide(i);extNeed('h_'+crKey(i));if(rd)extNeed(rd);const a0={i,x,y,fx:x,fy:y,t0:0,dur:0,d:pick(['sw','se','s','w','e']),hd:1,wd:0,ride:rd,st:'idle',u:crT(near?Math.random()*3000:0),pet:!rd&&i%2?crPet(i):0,pq:null};if(a0.pet)extNeed(a0.pet);CRW.act.push(a0);return}}
+ for(let t=0;t<30;t++){const r=near?3+Math.random()*8:11+Math.random()*4,a=Math.random()*6.283,x=Math.round(S.x+Math.cos(a)*r),y=Math.round(S.y+Math.sin(a)*r);if(!crOK(x,y)||CRW.act.some(q=>q.x==x&&q.y==y)||M.exits.some(e=>Math.abs(e.x-x)<2&&Math.abs(e.y-y)<2))continue;const rd=MAPS[S.map].cave?0:crRide(i);extNeed('h_'+crKey(i));if(rd)extNeed(rd);const a0={i,x,y,fx:x,fy:y,t0:0,dur:0,d:pick(['sw','se','s','w','e']),hd:1,wd:0,ride:rd,st:'idle',u:crT(near?Math.random()*3000:0),pet:0,pq:null};if(a0.pet)extNeed(a0.pet);CRW.act.push(a0);return}}
 // 한 칸 걷기. 목표 쪽으로 가되 왔던 칸으로는 돌아가지 않는다
 function crStep(a,tm,nx,ny,dur){a.px=a.x;a.py=a.y;a.fx=a.x;a.fy=a.y;const L=Math.hypot(nx-a.x,ny-a.y);a.wd+=a.len||0;a.len=L;a.t0=tm;a.dur=dur||L*255*(a.ride?.72:1);a.d=d8of(nx-a.x,ny-a.y);if(a.d.includes('w'))a.hd=-1;else if(a.d.includes('e'))a.hd=1;if(a.pet){a.pq={fx:a.pq?a.pq.x:a.x,fy:a.pq?a.pq.y:a.y,x:a.x,y:a.y};const e=a.pq,q=d8of(e.x-e.fx,e.y-e.fy);if(e.x!=e.fx||e.y!=e.fy)a.pd=q}a.x=nx;a.y=ny}
 function crTick(tm){if(tm<CRW.tk)return;CRW.tk=tm+90;const b=crBase();if(CRW.b!=b){CRW.b=b;CRW.act=[];CRW.tr=[];CRW.sx=0;for(let k=crMax();k>0;k--)crSpawn(1)}
@@ -6037,9 +6037,9 @@ async function capRun(t,ok){if(reduce)return sleep(900);const h=bx(S.hero),sp=S.
 {const u0=autoUI;autoUI=function(){u0();if(!B)$('auto').hidden=true}}
 {const a0=autoSet;autoSet=function(v,why){if(!v)return a0(v,why)}}
 {const f0=fixHunt;fixHunt=function(){f0();AUTO.on=false;S.ao.mv=0}}
-autoMenu=async function(){for(;;){const o=S.ao,L=[25,35,50,65],Z=[1,1.5,2,3];log('자동 전투\n전투 화면의 「자동 전투」를 켜면 알아서 공격한다. 다음 전투에도 이어진다.');
- const i=await choose([`자동 전투 ${o.bt?'끄기':'켜기'}`,`약초 ${o.herb?'쓰지 않기':'알아서 쓰기'}`,`회복 기준 바꾸기 (${o.hp||35}%)`,`전투 빠르기 바꾸기 (×${S.bs})`,'닫기']);if(i==4||i<0)return;
- if(i==0)o.bt=o.bt?0:1;else if(i==1)o.herb=o.herb?0:1;else if(i==2)o.hp=L[(L.indexOf(o.hp||35)+1)%L.length];else S.bs=Z[(Z.indexOf(S.bs)+1)%Z.length];save()}};
+autoMenu=async function(){for(;;){const o=S.ao,L=[25,35,50,65];log('자동 전투\n전투 화면의 「자동 전투」를 켜면 알아서 공격한다. 다음 전투에도 이어진다.');
+ const i=await choose([`자동 전투 ${o.bt?'끄기':'켜기'}`,`약초 ${o.herb?'쓰지 않기':'알아서 쓰기'}`,`회복 기준 바꾸기 (${o.hp||35}%)`,'닫기']);if(i==3||i<0)return;
+ if(i==0)o.bt=o.bt?0:1;else if(i==1)o.herb=o.herb?0:1;else o.hp=L[(L.indexOf(o.hp||35)+1)%L.length];save()}};
 {const s=mkEl('style');s.textContent=`#lv138{position:absolute;left:50%;top:calc(var(--st) + 46px);transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;padding:6px 16px 6px 8px;border-radius:14px;background:rgba(43,24,12,.93);border:2px solid #ffd257;color:#fff3d8;pointer-events:none;white-space:nowrap}#lv138 b{display:block;font:400 18px/1.25 'Jua',sans-serif;color:#ffe066}#lv138 span{font-size:14px}#lv138 i{font:400 30px/1 'Jua',sans-serif;color:#ffe066;min-width:22px;text-align:center}`;document.head.append(s)}
 const LV1W=window.V38&&V38.lv1||{rate:{1:.05},wait:3.5};
 function lv1Wait(f){const b=B;let left=LV1W.wait*1000,l=0,done=0;b.man=1;b.lv1=1;ui();snd('level');$('lv138')&&$('lv138').remove();
@@ -6373,9 +6373,9 @@ function rdUp(){const p=B?B.rp:S.ride&&S.pets[S.act];if(!p)return null;const a=s
    전투가 끝나면 창을 닫을 때까지 기다렸다가 결과를 보여 준다. 이긴 전투의 경험치와 재료는 그 전에 저장한다(sv)
    (장비, 성장 점수, 전투 펫, 탑승, 소모품을 창에서 바꾸면 싸우고 있는 값과 어긋난다. 소모품은 전투 명령의 「소모품」으로 쓴다) */
 const LKOK='.xbtn,.tabs button,.pr38,.i38,.dc38,.cx button,.fd38 *';
-{const s=mkEl('style');s.textContent=`/* 전투 화면의 단추: 지도와 같은 자리, 같은 크기 (#act 와 같은 틀). 상호작용 자리에 자동, 탑승 자리에 빠르기 */
+{const s=mkEl('style');s.textContent=`/* 전투 화면의 단추: 지도와 같은 자리, 같은 크기 (#act 와 같은 틀). 상호작용 자리에 자동 */
 #lkb38{position:absolute;right:calc(var(--sr) + 12px);bottom:calc(var(--sb) + 10px);width:300px;height:128px;transform:scale(var(--k));transform-origin:100% 100%;pointer-events:none!important;z-index:3;display:none}#ui.bt #lkb38{display:block}#lkb38 button{pointer-events:auto;position:absolute;bottom:0;touch-action:none}#lkb38 button:active{transform:scale(.92)}
-#ui.bt #lkb38 #auto,#ui.bt.nar #lkb38 #auto{left:auto;top:auto;right:0;bottom:0;width:54px;height:54px;min-height:0;padding:2px 0 3px;white-space:nowrap;font-size:11.5px;overflow:visible}#lkb38 #auto .uic{width:35px;height:35px;margin:-3px 0 -1px}#lkb38 #bsp{left:auto!important;top:auto!important;right:0;bottom:62px!important;width:54px;height:54px;padding:2px 0 3px!important;border-radius:inherit}#ui.bt #lkb38 #bsp{display:grid!important;place-items:center;align-content:center;gap:2px;font:400 11.5px/1 'Jua',sans-serif!important}#lkb38 #bsp b{font:400 20px/1.1 'Jua',sans-serif;color:#ffe066}
+#ui.bt #lkb38 #auto,#ui.bt.nar #lkb38 #auto{left:auto;top:auto;right:0;bottom:0;width:54px;height:54px;min-height:0;padding:2px 0 3px;white-space:nowrap;font-size:11.5px;overflow:visible}#lkb38 #auto .uic{width:35px;height:35px;margin:-3px 0 -1px}
 #ui.bt #lkb38 #auto.run{background:#2f7a35;color:#c9ff9a;outline:3px solid #b8f58a;outline-offset:-1px;border-radius:12px;box-shadow:0 0 0 2px #b8f58a,0 0 14px 3px rgba(150,240,110,.75)}#lkb38 #auto.run .uic{animation:au38 2.4s linear infinite}#lkb38 #auto.run.man .uic{animation:none}#ui.bt #lkb38 #auto.run.man{background:#8a5a16;color:#ffe066;outline-color:#ffd257;box-shadow:0 0 0 2px #ffd257}@keyframes au38{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){#lkb38 #auto.run .uic{animation:none}}
 /* 설명 칸: 왼쪽 아래. 단추 줄과 겹치지 않는다 */
 #ui.bt #dlg{left:calc(var(--sl) + 10px);transform:none;width:calc(100% - var(--sl) - var(--sr) - 36px - 296px*var(--k));bottom:calc(var(--sb) + 10px);min-height:calc(54px*var(--k));display:grid;align-items:center;padding:4px 16px;background:rgba(30,17,9,.86);border:2px solid #a9814a;border-radius:12px;box-sizing:border-box}#ui.bt #dlg[hidden]{display:none}#dlg38{display:none}#ui.bt #dlg{isolation:isolate;border-image:none!important;border-color:transparent!important;background:none!important}#ui.bt #dlg38{display:block;position:absolute;inset:-2px;z-index:-1;border:2px solid #a9814a;border-radius:12px;background:rgba(30,17,9,.9)}#ui.bt #log{font-size:16px;line-height:1.35;max-height:2.7em;color:#fff6e0;text-align:left}#ui.bt.nar #dlg{width:calc(100% - var(--sl) - var(--sr) - 30px - 62px*var(--k));bottom:calc(var(--sb) + 18px + 54px*var(--k))}
@@ -6397,15 +6397,15 @@ let lkT=0;const lookSay=t=>{let e=$('lkm38');if(!e){e=mkEl('div');e.id='lkm38';e
 $('win').addEventListener('click',e=>{if(!window.LK38||!e.target.closest)return;const b=e.target.closest('button,.fig');if(!b||b.closest(LKOK))return;e.stopPropagation();e.preventDefault();if(b.tagName=='BUTTON')lookSay('전투가 끝나면 바꿀 수 있다.')},true);
 addEventListener('keydown',e=>{if(!window.LK38)return;if(e.key=='Escape'){e.preventDefault();e.stopImmediatePropagation();const x=$('win').querySelector('.xbtn');x&&x.click()}else if(!(e.target.closest&&e.target.closest('#win'))){if(e.key!='Tab')e.preventDefault();e.stopImmediatePropagation()}else if(e.key!='Tab'&&!/^(INPUT|SELECT)$/.test(e.target.tagName))e.stopImmediatePropagation()},true);
 {const r=mkEl('div');r.id='lkb38';for(const[k,t,ic]of[['char','캐릭터','icon_character'],['pet','펫','icon_pet'],['bag','가방','icon_bag'],['dex','도감','icon_dex']]){const b=mkEl('button',null,'hbtn');b.type='button';b.setAttribute('aria-label',t+' 보기');b.dataset.ic=ic;b.append(t);b.style.right=({char:180,pet:60,bag:120,dex:240})[k]+'px';b.onclick=e=>{e.stopPropagation();lookOpen(k)};r.append(b)}$('ui').append(r);
- // 자동 전투와 빠르기 단추도 같은 틀에 담는다. 글은 다른 코드가 고쳐 쓰므로 그때마다 모양을 다시 입힌다
- for(const id of['auto','bsp']){$(id).classList.add('hbtn');r.append($(id))}
+ // 자동 전투 단추도 같은 틀에 담는다. 글은 다른 코드가 고쳐 쓰므로 그때마다 모양을 다시 입힌다
+ for(const id of['auto']){$(id).classList.add('hbtn');r.append($(id))}
  // 틀 그림은 다른 단추와 알림 칸의 것을 빌려 온다 (받은 그림이 바뀌어도 따라간다)
- let skn=-1;const skin=()=>{const n=Object.keys(UISK).length;if(n==skn||!B)return;skn=n;const cp=(e,o,w)=>{const c=getComputedStyle(o);if(!/url/.test(c.borderImageSource))return;for(const k of['border-image-source','border-image-slice','border-image-width','border-image-outset','border-image-repeat'])e.style.setProperty(k,c.getPropertyValue(k),'important');e.style.setProperty('border-width',c.borderTopWidth,'important')};for(const id of['auto','bsp'])cp($(id),r.firstChild);cp($('dlg38'),$('toast'))};
+ let skn=-1;const skin=()=>{const n=Object.keys(UISK).length;if(n==skn||!B)return;skn=n;const cp=(e,o,w)=>{const c=getComputedStyle(o);if(!/url/.test(c.borderImageSource))return;for(const k of['border-image-source','border-image-slice','border-image-width','border-image-outset','border-image-repeat'])e.style.setProperty(k,c.getPropertyValue(k),'important');e.style.setProperty('border-width',c.borderTopWidth,'important')};for(const id of['auto'])cp($(id),r.firstChild);cp($('dlg38'),$('toast'))};
  // 설명 칸의 틀은 전투에서만 쓰는 뒤판으로 깐다 (대화 창의 틀은 그대로 두려고)
  {const d=mkEl('div');d.id='dlg38';$('dlg').prepend(d)}
  // 다른 코드가 textContent 로 글을 바꿔 쓰면 그림이 매번 사라지고 새로 받느라 깜빡인다. 그래서 글만 받아 두고 속의 그림과 글자는 그대로 둔다
- const own=(e,L,set)=>{e.textContent='';e.append(...L);let t='';Object.defineProperty(e,'textContent',{configurable:true,get:()=>t,set:v=>{t=String(v);set(t)}})},al=mkEl('span','자동'),sb=mkEl('b','×1');
- own($('auto'),[al],()=>{});own($('bsp'),[sb,mkEl('span','빠르기')],v=>{const m=/×[\d.]+/.exec(v);if(m){sb.textContent=m[0];$('bsp').setAttribute('aria-label','전투 빠르기 '+m[0])}});
+ const own=(e,L,set)=>{e.textContent='';e.append(...L);let t='';Object.defineProperty(e,'textContent',{configurable:true,get:()=>t,set:v=>{t=String(v);set(t)}})},al=mkEl('span','자동');
+ own($('auto'),[al],()=>{});
  const dress=()=>{if(!B)return;skin();const a=$('auto'),on=a.classList.contains('run'),mn=!!(B.man&&on),v=!on?'자동':mn?'멈춤':'자동 중';if(UISK.icon_swap&&!a.querySelector('.uic'))a.prepend(uiIco('icon_swap','',35));a.classList.toggle('man',mn);if(al.textContent!=v){al.textContent=v;a.setAttribute('aria-label','자동 전투 '+(on?mn?'멈춤':'켜짐':'꺼짐'))}};
  {const a0=autoUI;autoUI=function(){const x=a0.apply(this,arguments);dress();return x}}
  const u0=ui;ui=function(){const x=u0.apply(this,arguments);if(B)for(const b of r.children){const k=b.dataset.ic;if(!k)continue;if(b.dataset.on!=(UISK[k]?1:0)){b.dataset.on=UISK[k]?1:0;b.querySelector('.uic')&&b.querySelector('.uic').remove();if(UISK[k])b.prepend(uiIco(k,'',28))}if(k=='icon_pet')b.disabled=!S.pets.length}return x}}
