@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-27 10:42 KST'</script>
+<script>window.__BUILD='2026-12-27 11:27 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -335,7 +335,7 @@ button.hbtn .mdot{position:absolute;right:-3px;top:-3px}
 <script>
 {
 const $=id=>document.getElementById(id);
-const cv=$('cv'),g=cv.getContext('2d'),stage=$('stage');
+const cv=$('cv'),g=cv.getContext('2d',{alpha:false}),stage=$('stage');
 /* ---------- 화면 맞추기 ----------
  보이는 넓이(W, H)는 화면 비율을 따른다. 가로로 넓은 화면일수록 좌우로 더 많이 보이고 캐릭터 크기는 그대로다.
  그림판 픽셀은 기기 픽셀에 맞춰(너무 크면 줄여서) 잡아, 브라우저가 다시 늘리며 흐려지는 일을 줄인다. */
@@ -721,28 +721,36 @@ function tintIm(im,col,a){const c=document.createElement('canvas');c.width=im.wi
 function landPat(z,k){if(LPAT[k])return LPAT[k];const im=({sea:IM.sea,dry:IM.dryland,volc:IM.volcanic,rock:IM.rock})[k]||(k=='sea'?tintIm(IM.water,'#1668c8',.4):k=='dry'?tintIm(IM.sand,'#c8962c',.36):k=='volc'?tintIm(IM.stone,'#8a3f22',.46):k=='rock'?tintIm(IM.stone,'#b9b4a8',.38):k=='pave'?(IM.pave||IM.cpath):k=='plaza'?IM.sand:IM[k]),p=z.createPattern(im,'repeat');p.setTransform(new DOMMatrix().scale(1/44));return LPAT[k]=p}
 // 아래에서 위로 덮는 차례: [바닥 종류, 무늬, 번지는 정도]
 const LLAY=[['b','sand',1.2],['g','grass',1.05],['j','jungle',1.05],['d','dry',1.05],['v','volc',1.05],['r','rock',1.05],['p','dirt',.95],['n','plaza',1],['P','pave',.92]];
-function landChunk(ci,cj){const W0=Math.round((LCW+LOV)*LQ),H0=Math.round((LCH+LOV)*LQ),c=document.createElement('canvas');c.width=W0;c.height=H0;const x=c.getContext('2d'),X0=ci*LCW,Y0=cj*LCH;
- if(!LSCR){LSCR=document.createElement('canvas');LSCR.width=W0;LSCR.height=H0;LBLOB=document.createElement('canvas');LBLOB.width=LBLOB.height=48;const q=LBLOB.getContext('2d'),gr=q.createRadialGradient(24,24,0,24,24,24);gr.addColorStop(0,'#000');gr.addColorStop(.6,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=gr;q.fillRect(0,0,48,48)}const z=LSCR.getContext('2d');
- const TX=(wx,wy)=>(wx/32+wy/16)/2,TY=(wx,wy)=>(wy/16-wx/32)/2,a0=Math.floor(TX(X0,Y0))-4,a1=Math.ceil(TX(X0+LCW,Y0+LCH))+4,b0=Math.floor(TY(X0+LCW,Y0))-4,b1=Math.ceil(TY(X0,Y0+LCH))+4,
-  tr=q=>q.setTransform(32*LQ,16*LQ,-32*LQ,16*LQ,-X0*LQ,-Y0*LQ),full=q=>q.fillRect(a0-1,b0-1,a1-a0+3,b1-b0+3);
+/* 땅 조각 하나에 그릴 것의 목록. 무늬는 이름('@이름')으로, 색은 그대로 적는다. 하늘마루의 절벽(cliff)만 워커에서 못 그린다 */
+function landOps(ci,cj){const X0=ci*LCW,Y0=cj*LCH,TX=(wx,wy)=>(wx/32+wy/16)/2,TY=(wx,wy)=>(wy/16-wx/32)/2,a0=Math.floor(TX(X0,Y0))-4,a1=Math.ceil(TX(X0+LCW,Y0+LCH))+4,b0=Math.floor(TY(X0+LCW,Y0))-4,b1=Math.ceil(TY(X0,Y0+LCH))+4;
  // 조각에 걸치는 칸을 바닥 종류별로 모은다
- const by={},land=[];for(let j=b0;j<=b1;j++)for(let i=a0;i<=a1;i++){const wx=(i-j)*32-X0,wy=(i+j)*16-Y0;if(wx<-150||wx>LCW+150||wy<-90||wy>LCH+90)continue;const f=lfl(i,j);(by[f]||(by[f]=[])).push(i,j);if(f!='s')land.push(i,j)}
- const sky4=isC4(b1);if(by.s){tr(x);x.fillStyle=landPat(x,sky4&&IM.cloudsea?'cloudsea':'sea');full(x);if(sky4)skyCliff(x,by.s,X0,Y0)}
- const layer=(C,soft,hard,paint,al)=>{z.setTransform(1,0,0,1,0,0);z.globalCompositeOperation='source-over';z.clearRect(0,0,W0,H0);tr(z);
+ const by={},land=[],ops=[];for(let j=b0;j<=b1;j++)for(let i=a0;i<=a1;i++){const wx=(i-j)*32-X0,wy=(i+j)*16-Y0;if(wx<-150||wx>LCW+150||wy<-90||wy>LCH+90)continue;const f=lfl(i,j);(by[f]||(by[f]=[])).push(i,j);if(f!='s')land.push(i,j)}
+ const sky4=isC4(b1),cold=isC2(b0),L=(C,soft,hard,p,al)=>ops.push(['l',C,soft,hard,p,al||1]);let cliff=null;
+ if(by.s){ops.push(['f',sky4&&IM.cloudsea?'@cloudsea':'@sea']);if(sky4){cliff=by.s;ops.push(['c'])}}
+ if(by.s&&land.length)L(land,sky4?1.2:cold?2:2.6,null,sky4?'#ffffff':cold?'#cfe9f8':IM.shallow?'@shallow':'#9be4ee',sky4?.5:cold?.72:.6); // 바닷가의 얕은 물빛
+ for(const[f,k,soft]of LLAY)if(by[f])L(by[f],soft,.03,'@'+k);
+ if(by.O){L(by.O,1.35,null,'rgb(94,80,64)',.62);L(by.O,.84,0,'@hotspring')}
+ if(by.w){L(by.w,1.2,null,sky4?'rgb(120,130,190)':cold?'rgb(96,140,186)':'rgb(60,40,20)',.45);L(by.w,.8,0,sky4&&IM.skylake?'@skylake':'@water')}
+ if(by.l){L(by.l,1.2,null,'rgb(40,18,8)',.6);L(by.l,.8,0,'@lava')}
+ if(by.B){L(by.B,0,.03,IM.plank?'@plank':'#a87a45');ops.push(['b',by.B])}
+ return{X0,Y0,a0,a1,b0,b1,ops,cliff}}
+// 목록대로 그린다. 워커에서도 이 글을 그대로 쓰므로 바깥의 이름은 인자 E 로만 받는다: x 그릴 곳, z 덧그릴 판, scr 그 판, blob 번진 점, pat(이름) 무늬, lh, LCW LCH LQ LOV, cliff
+function landPaint(D,E){const{x,z,scr,blob,pat,lh,LCW,LCH,LQ,LOV}=E,{X0,Y0,a0,a1,b0,b1}=D,W0=Math.round((LCW+LOV)*LQ),H0=Math.round((LCH+LOV)*LQ),tr=q=>q.setTransform(32*LQ,16*LQ,-32*LQ,16*LQ,-X0*LQ,-Y0*LQ),full=q=>q.fillRect(a0-1,b0-1,a1-a0+3,b1-b0+3),col=(q,p)=>p[0]=='@'?pat(q,p.slice(1)):p;
+ for(const o of D.ops){if(o[0]=='f'){tr(x);x.fillStyle=col(x,o[1]);full(x);continue}if(o[0]=='c'){E.cliff(x);continue}
+  if(o[0]=='b'){tr(x);const C=o[1];for(let n=0;n<C.length;n+=2){const i=C[n],j=C[n+1];x.fillStyle='rgba(60,36,18,.5)';for(let q=0;q<4;q++)x.fillRect(i-.5+q*.25,j-.5,.035,1);x.fillStyle='rgba(255,236,190,.22)';x.fillRect(i-.5,j-.5,1,.06)}continue}
+  const[,C,soft,hard,p,al]=o;z.setTransform(1,0,0,1,0,0);z.globalCompositeOperation='source-over';z.clearRect(0,0,W0,H0);tr(z);
   for(let n=0;n<C.length;n+=2){const i=C[n],j=C[n+1];if(hard!=null){z.fillStyle='#000';z.fillRect(i-.5-hard,j-.5-hard,1+2*hard,1+2*hard)}
-   if(soft){const jx=i+(lh(i,j,1)-.5)*.3,jy=j+(lh(i,j,2)-.5)*.3;z.drawImage(LBLOB,jx-soft,jy-soft,2*soft,2*soft)}}
-  z.globalCompositeOperation='source-in';z.fillStyle=paint;full(z);x.setTransform(1,0,0,1,0,0);x.globalAlpha=al||1;x.drawImage(LSCR,0,0);x.globalAlpha=1};
- const cold=isC2(b0);if(by.s&&land.length)layer(land,sky4?1.2:cold?2:2.6,null,sky4?'#ffffff':cold?'#cfe9f8':IM.shallow?landPat(z,'shallow'):'#9be4ee',sky4?.5:cold?.72:.6); // 바닷가의 얕은 물빛
- for(const[f,k,soft]of LLAY)if(by[f])layer(by[f],soft,.03,landPat(z,k));
- if(by.O){layer(by.O,1.35,null,'rgb(94,80,64)',.62);layer(by.O,.84,0,landPat(z,'hotspring'))}
- if(by.w){layer(by.w,1.2,null,sky4?'rgb(120,130,190)':cold?'rgb(96,140,186)':'rgb(60,40,20)',.45);layer(by.w,.8,0,landPat(z,sky4&&IM.skylake?'skylake':'water'))}
- if(by.l){layer(by.l,1.2,null,'rgb(40,18,8)',.6);layer(by.l,.8,0,landPat(z,'lava'))}
- if(by.B){layer(by.B,0,.03,IM.plank?landPat(z,'plank'):'#a87a45');tr(x);const C=by.B;for(let n=0;n<C.length;n+=2){const i=C[n],j=C[n+1];x.fillStyle='rgba(60,36,18,.5)';for(let q=0;q<4;q++)x.fillRect(i-.5+q*.25,j-.5,.035,1);x.fillStyle='rgba(255,236,190,.22)';x.fillRect(i-.5,j-.5,1,.06)}}
- return c}
+   if(soft){const jx=i+(lh(i,j,1)-.5)*.3,jy=j+(lh(i,j,2)-.5)*.3;z.drawImage(blob,jx-soft,jy-soft,2*soft,2*soft)}}
+  z.globalCompositeOperation='source-in';z.fillStyle=col(z,p);full(z);x.setTransform(1,0,0,1,0,0);x.globalAlpha=al;x.drawImage(scr,0,0);x.globalAlpha=1}}
+function landBlob(b){const q=b.getContext('2d'),gr=q.createRadialGradient(24,24,0,24,24,24);gr.addColorStop(0,'#000');gr.addColorStop(.6,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=gr;q.fillRect(0,0,48,48);return b}
+// 이 자리에서 바로 만든다 (워커를 못 쓰는 브라우저, 지도 굽기, 하늘마루의 절벽)
+function landChunk(ci,cj,D){D=D||landOps(ci,cj);const W0=Math.round((LCW+LOV)*LQ),H0=Math.round((LCH+LOV)*LQ),c=document.createElement('canvas');c.width=W0;c.height=H0;const x=c.getContext('2d');
+ if(!LSCR){LSCR=document.createElement('canvas');LSCR.width=W0;LSCR.height=H0;LBLOB=document.createElement('canvas');LBLOB.width=LBLOB.height=48;landBlob(LBLOB)}
+ landPaint(D,{x,z:LSCR.getContext('2d'),scr:LSCR,blob:LBLOB,pat:landPat,lh,LCW,LCH,LQ,LOV,cliff:q=>{q.setTransform(32*LQ,16*LQ,-32*LQ,16*LQ,-D.X0*LQ,-D.Y0*LQ);skyCliff(q,D.cliff,D.X0,D.Y0)}});return c}
 // 아직 굽지 못한 조각 자리에 지도 그림을 늘려 깐다 (잠깐 흐리게 보였다가 곧 바뀐다)
 function landRough(i,j){const C=LC(S.y),im=IM[C.im];if(!im||!im.width)return;const s=im.width/C.pic[0],K=C.K;g.drawImage(im,(i*LCW-C.px)/K*s,(j*LCH-C.py)/K*s,LCW/K*s,LCH/K*s,i*LCW,j*LCH,LCW,LCH)}
 function landFloor(VW,VH){if(LTV!=TEXV){LTV=TEXV;LCHUNK.clear();LPAT={}}
- const l=-cam.x,t=-cam.y,i0=Math.floor(l/LCW),i1=Math.floor((l+VW)/LCW),j0=Math.floor(t/LCH),j1=Math.floor((t+VH)/LCH),cap=LCHUNK.size<2?99:1;let made=0;LTICK++;
+ const l=-cam.x,t=-cam.y,i0=Math.floor(l/LCW),i1=Math.floor((l+VW)/LCW),j0=Math.floor(t/LCH),j1=Math.floor((t+VH)/LCH),cap=LCHUNK.size<2?99:1;let made=0;LTICK++;if(landWk(i0,i1,j0,j1))return;
  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const k=i+','+j;let e=LCHUNK.get(k);if(!e&&made<cap){e={c:landChunk(i,j),t:0};LCHUNK.set(k,e);made++}if(e){e.t=LTICK;g.drawImage(e.c,i*LCW,j*LCH,LCW+LOV,LCH+LOV)}else landRough(i,j)}
  // 한가한 틈에 화면 둘레의 조각을 하나씩 미리 구워 둔다
  if(!made&&LTICK%3==0)out:for(let j=j0-1;j<=j1+1;j++)for(let i=i0-1;i<=i1+1;i++){const k=i+','+j,e=LCHUNK.get(k);if(e)e.t=Math.max(e.t,LTICK-1);else{LCHUNK.set(k,{c:landChunk(i,j),t:LTICK-1});break out}}
@@ -2021,7 +2029,7 @@ let miniKey='';
 // 작은 지도는 조작 화면 쪽의 따로 된 그림판에, 바뀔 때만 다시 그린다
 function miniDraw(mm,M,tm){const c=$('mini'),bl=reduce||tm%600<400?1:0,key=[S.map,S.x,S.y,bl,S.nomap?1:0,S.q,M.npcs.filter(n=>n.hide&&n.hide()).length].join();if(key==miniKey)return;miniKey=key;c.hidden=!!S.nomap;if(S.nomap)return;if(c.width!=mm.width||c.height!=mm.height){c.width=mm.width;c.height=mm.height}const x=c.getContext('2d');x.drawImage(mm,0,0);for(const n of M.npcs)if(!n.hpet&&!(n.hide&&n.hide())){x.fillStyle=n.ob?'#9fe8ff':'#ffe066';x.fillRect(n.x*3,n.y*3,3,3)}if(bl){x.fillStyle='#fff';x.fillRect(S.x*3-2,S.y*3-2,7,7);x.fillStyle='#e2452c';x.fillRect(S.x*3-1,S.y*3-1,5,5)}}
 function drawMap(tm){const M=MAPS[S.map],mw=M.m[0].length,mh=M.m.length,k=mv?Math.min(1,(tm-mv.t0)/mv.dur):1,fx=mv?mv.fx+(S.x-mv.fx)*k:S.x,fy=mv?mv.fy+(S.y-mv.fy)*k:S.y,[px,py]=iso(fx,fy);
- const VW=W/ZM,VH=H/ZM,rz=DK*ZM,wd=mv?mv.w0+mv.len*k:null,cx0=VW/2-(HP37.x=px),cy0=VH/2+20-(HP37.y=py)+camUp37(),ca=reduce?1:1-Math.exp(-Math.min(100,tm-(cam.t||0))/70);if(cam.m!=(M.land?'land':S.map)||cam.vw!=VW||Math.hypot(cx0-cam.fx,cy0-cam.fy)>150){cam.fx=cx0;cam.fy=cy0}else{cam.fx+=(cx0-cam.fx)*ca;cam.fy+=(cy0-cam.fy)*ca}cam.m=M.land?'land':S.map;cam.vw=VW;cam.t=tm;cam.x=Math.round(cam.fx*rz)/rz;cam.y=Math.round(cam.fy*rz)/rz;g.fillStyle=M.cave?'#140c0a':M.land?'#2f7fcf':'#1c2a18';g.fillRect(0,0,W,H);g.save();g.scale(ZM,ZM);g.translate(cam.x,cam.y);
+ const VW=W/ZM,VH=H/ZM,rz=DK*ZM,wd=mv?mv.w0+mv.len*k:null,cx0=VW/2-(HP37.x=px),cy0=VH/2+20-(HP37.y=py)+camUp37(),ca=reduce?1:1-Math.exp(-Math.min(100,tm-(cam.t||0))/70);if(cam.m!=(M.land?'land':S.map)||cam.vw!=VW||Math.hypot(cx0-cam.fx,cy0-cam.fy)>150){cam.fx=cx0;cam.fy=cy0}else{cam.fx+=(cx0-cam.fx)*ca;cam.fy+=(cy0-cam.fy)*ca}cam.m=M.land?'land':S.map;cam.vw=VW;cam.t=tm;cam.x=Math.round(cam.fx*rz)/rz;cam.y=Math.round(cam.fy*rz)/rz;if(!M.land||!landAll(VW,VH)){g.fillStyle=M.cave?'#140c0a':M.land?'#2f7fcf':'#1c2a18';g.fillRect(0,0,W,H)}g.save();g.scale(ZM,ZM);g.translate(cam.x,cam.y);
  const L=[],vm=M.land?[130,190]:[110,150],vis=(cx,cy)=>cx+cam.x>-vm[0]&&cx+cam.x<VW+vm[0]&&cy+cam.y>-40&&cy+cam.y<VH+vm[1];
  if(M.land)landFloor(VW,VH);else{if(!M.bk)M.bk=bake(M);g.drawImage(M.bk.c,-M.bk.ox,-M.bk.oy,M.bk.w,M.bk.h)}const[vx0,vx1,vy0,vy1]=M.land?landRange(VW,VH):[-PAD,mw+PAD,-PAD,mh+PAD];
  for(let y=vy0;y<vy1;y++)for(let x=vx0;x<vx1;x++){const[cx,cy]=iso(x,y);if(!vis(cx,cy))continue;if(M.land){landTile(L,M,x,y,cx,cy,tm);continue}const od=Math.max(-x,x-mw+1,-y,y-mh+1),t=M.m[y]?.[x]??(hash(x*3+1,y*5+2)>(M==MAPS.village?(hash((x+40>>1)*3+1,(y+40>>1)*5+2)>.45?.5:.9):od<=2?.32:.62)?1:0);
@@ -2042,10 +2050,10 @@ function drawMap(tm){const M=MAPS[S.map],mw=M.m[0].length,mh=M.m.length,k=mv?Mat
  const hy=n=>n.ob?n.hy||64:n.mon?(n.lh?n.lh+16:112):Math.max(54,AT['h_'+n.p.k+'_stand_sw'][5]/2.6*1.25+8)+18;
  if(S.map=='village'||M.land)for(const[who,s]of marks()){const n=M.npcs.find(q=>q.n==who);if(!n)continue;const[cx,cy]=iso(n.x,n.y),Y=cy-hy(n)-8;if(uiDraw(g,s=='ready'?'mark_quest_done':'mark_quest',cx-11,Y-11,22,22))continue;g.fillStyle=s=='ready'?'#4fbf5a':'#ffd21f';g.strokeStyle='#3a2416';g.lineWidth=2;g.beginPath();g.arc(cx,Y,10,0,7);g.fill();g.stroke();g.font='17px '+FONT;g.textAlign='center';g.fillStyle='#3a2416';g.fillText('!',cx,Y+6)}
  if(gd&&!(gd.n&&Math.max(Math.abs(gd.x-S.x),Math.abs(gd.y-S.y))<2)){const[cx,cy]=iso(gd.x,gd.y),b=reduce?0:Math.abs(Math.sin(tm/260))*7,mx=W<600?78:34,my=W<600?128:60,mb=W<600?74:34;let X=cx+cam.x,Y=cy+cam.y-(gd.n?hy(gd):110)-b,off=X<mx||X>VW-mx||Y<my||Y>VH-mb,an=Math.PI/2;if(off){const ox=VW/2,oy=VH/2,ax=cx+cam.x-ox,ay=cy+cam.y-30-oy,q=Math.min((VW/2-mx)/Math.abs(ax||1e-6),(VH/2-(ay<0?my:mb))/Math.abs(ay||1e-6),1);X=ox+ax*q;Y=oy+ay*q;an=Math.atan2(ay,ax)}g.save();g.translate(X-cam.x,Y-cam.y);g.rotate(an);if(!uiDraw(g,'arrow_guide',-13,-11,26,22)){g.fillStyle='#ffd21f';g.strokeStyle='#5a3a00';g.lineWidth=2;g.beginPath();g.moveTo(12,0);g.lineTo(-3,-11);g.lineTo(-3,-5);g.lineTo(-14,-5);g.lineTo(-14,5);g.lineTo(-3,5);g.lineTo(-3,11);g.closePath();g.fill();g.stroke()}g.restore()}
- g.restore();const fd=g.createRadialGradient(W/2,H/2,Math.max(W,H)*.34,W/2,H/2,Math.max(W,H)*.64);fd.addColorStop(0,'rgba(0,0,0,0)');fd.addColorStop(1,'rgba(10,8,4,.2)');g.fillStyle=fd;g.fillRect(0,0,W,H);
+ g.restore();veil38(M.cave?'c'+(M.vig||'20,6,2'):'m');
  if(M.land)landMini(tm);else{let mm=SC.get('mm'+S.map);if(!mm){mm=document.createElement('canvas');mm.width=mw*3;mm.height=mh*3;const x=mm.getContext('2d');for(let y=0;y<mh;y++)for(let i=0;i<mw;i++){const t=M.m[y][i];x.fillStyle=t==1?(M.cave?'#3a3330':'#2f5a2c'):t==3?(M.cave?'#e2521c':'#3f9ad6'):t==4?M.pc:t>=5?'#d6d1c4':gsel(M,i,y)?M.gr2:M.gr;x.fillRect(i*3,y*3,3,3)}for(const e of M.exits){x.fillStyle='#6fe6ff';x.fillRect(e.x*3-1,e.y*3-1,5,5)}SC.set('mm'+S.map,mm)}
  miniDraw(mm,M,tm)}
- if(M.cave){const r=g.createRadialGradient(W/2,H/2,90,W/2,H/2,420);r.addColorStop(0,`rgba(${M.vig||'20,6,2'},0)`);r.addColorStop(1,`rgba(${M.vig||'20,6,2'},.65)`);g.fillStyle=r;g.fillRect(0,0,W,H)}}
+ }
 // 기술이 맞을 때 기운마다 다른 조각이 튄다
 function burst(f,tm){const b=bx(f.u),k=(tm-f.t0)/620,z=f.u.hero?1:SP[f.u.id].z,c={땅:['#9a7a4a','#d9c08a'],물:['#2f8fd0','#c8ecff'],불:['#e2552d','#ffd23f'],바람:['#3fa07c','#d8ffd0']}[f.el],y0=b.y-26*z;g.save();g.globalAlpha=1-k*k;
  for(let i=0;i<16;i++){const a=hash(i,f.t0|0)*6.28,d=(18+hash(i,7)*46)*z*Math.sqrt(k),r=(2.5+hash(i,3)*5)*(1-k*.6);let x=b.x+Math.cos(a)*d,y=y0+Math.sin(a)*d*.6;if(f.el=='땅'||f.el=='물')y+=k*k*44-k*20;else if(f.el=='불')y-=k*40;else{x+=Math.cos(a+k*5)*16;y+=Math.sin(a+k*5)*10}g.fillStyle=c[i%2];if(f.el=='땅')g.fillRect(x-r,y-r,r*2,r*2);else if(f.el=='바람'){g.strokeStyle=c[i%2];g.lineWidth=2;g.beginPath();g.arc(x,y,r*1.8,a,a+2.2);g.stroke()}else el(g,x,y,r,r)}g.restore()}
@@ -2055,7 +2063,7 @@ const bSafe=()=>{const t=H*.05,bt=H*(W<600?.3:.14);return{x:W*.03,y:t,w:W*.94,h:
 function drawBattle(tm){const M=MAPS[B.area];if(!M.bp){M.bp=g.createPattern(IM[M.tx[0]],'repeat');M.bp.setTransform(new DOMMatrix([.72,.36,-.72,.36,0,0]))}g.fillStyle=M.bp;g.fillRect(0,0,W,H);g.fillStyle='rgba(20,14,8,.06)';g.fillRect(0,0,W,H);const bz=bZ(),qx=W*1.15/bz/720,qy=H*1.15/bz/440;g.save();g.translate(bX(),bY());g.scale(bz,bz);g.translate(-360,-250);
  for(let i=0;i<34;i++){const x=360+(hash(i,11)*720-360)*qx,y=250+(hash(i,12)*440-250)*qy,r=2+hash(i,13)*4;g.fillStyle='rgba(0,0,0,.3)';el(g,x+2,y+1.5,r,r*.6);g.fillStyle=M.cave?'#a39a92':'#d9d2bd';el(g,x,y,r,r*.6)}
  for(let i=0;i<9;i++){obj(g,M,1,i,i,360+([30,110,600,690,20,660,560,150,700][i]-360)*qx,250+([70,40,60,110,330,400,30,410,330][i]-250)*qy,1.5)}
- g.restore();{const v=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.36,W/2,H/2,Math.hypot(W,H)*.56);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,M.cave?'rgba(20,6,2,.6)':'rgba(20,30,10,.18)');g.fillStyle=v;g.fillRect(0,0,W,H)}g.save();g.translate(bX(),bY());g.scale(bz,bz);g.translate(-360,-250);
+ g.restore();veil38(M.cave?'bc':'b');g.save();g.translate(bX(),bY());g.scale(bz,bz);g.translate(-360,-250);
  batNight37(tm);if(B.opt&&B.opt.giant)giantBg(tm);const up=f=>f.hp>0||cmOf(f)||(!f.cap&&!(tm-bx(f).dt>=900)),us=[...B.foes.filter(up),S.hero,...B.pets.filter(up),...bExU().filter(up)];us.sort((p,q)=>bx(p).y-bx(q).y);
  for(const u of us){const b=bx(u),lp=(tm-b.lt)/320,q=lp>=0&&lp<1&&!reduce?Math.sin(lp*Math.PI):0,rc=tm-b.fl<240&&!reduce?(1-(tm-b.fl)/240):0,mtd=u==S.hero&&B.rp,bk=(!u.hero||mtd)&&b.at&&tm>=b.at&&(tm-b.at)*(b.av||1)<820?(tm-b.at)*(b.av||1):-1,ak=u.hero&&!mtd&&b.at?(tm-b.at)*(b.av||1):-1,qa=bk>=0?(bk<240?bk/240*.86:bk<330?.86-(bk-240)/90*.06:bk<400?.8+(bk-330)/70*.2:bk<500?1-(bk-400)/100*.12:Math.max(0,.88*(1-(bk-500)/320))):ak<0||ak>640?q:ak<190?ak/190:ak<490?1:1-(ak-490)/150,ps=ak>=160&&ak<340?'atk1':ak>=340&&ak<520?'atk2':0,jo=jIn(u,tm),x=b.x+qa*(b.lx||0)+rc*(b.rx||0)+jo[0],y=b.y+qa*(b.ly||0)-rc*3+jo[1],fl=tm-b.fl<260&&Math.floor((tm-b.fl)/65)%2==0,foe=B.foes.includes(u),sc=u.hero?1.5:B.boss&&foe?(B.opt&&B.opt.bz||2.6):1.25,z=u.hero?(u==S.hero&&B.rp?SP[B.rp.id].z:1):SP[u.id].z;
 
@@ -2792,7 +2800,7 @@ function find35(){const M=MAPS[S.map];if(!M.enc||B||Math.random()>=(V35.findRate
  if(r<.5){const n=ri(4,10)+lv*2;S.sh+=n;toast(`${inC2()&&S.map!='steam'?'눈 속':'풀숲'}에서 스톤 ${n}개를 주웠다.`);hud()}
  else if(r<.72){S.inv.herb=(S.inv.herb||0)+1;toast('쓸 만한 약초를 한 포기 주웠다.')}
  else if(r<.88){const k=lv<8?'shell':lv<15?'amber':'ore';if(!MAT[k])return;S.mat[k]=matN(k)+1;toast(`${MAT[k].n}${j(MAT[k].n,'을','를')} 주웠다.`)}
- else if(r<.94&&typeof eggAdd=='function'){toast((inC2()&&S.map!='steam'?'눈 속':'풀숲')+'에서 알을 주웠다! '+eggAdd(1),3400)}
+ else if(r<.94&&typeof eggAdd=='function'&&eggOK()){toast((inC2()&&S.map!='steam'?'눈 속':'풀숲')+'에서 알을 주웠다! '+eggAdd(1),3400)}
  else{if(S.fl.trk)return;S.fl.trk=1;toast('수상한 발자국을 발견했다. 근처에 귀한 짐승이 있는 것 같다!',3400)}
  snd('heal')}
 {const g0=gather;gather=function(){g0();try{find35()}catch(e){}}}
@@ -2944,7 +2952,7 @@ function eggStep(){const E=eggs();if(!E.length||B)return;const e=E[0];if(e.n>0){
 {const r0=rwd;rwd=function(r){const t=r0(r),out=t?[t]:[];for(const g of(r&&r.egg)||[])out.push(eggAdd(g));return out.join(', ')}}
 const rw36Txt=r=>rw35Txt(r);
 // 전투에서 이기면 가끔 알이 나온다 (돌탑, 이벤트, 투기장 제외)
-{const w0=winExtra;winExtra=function(o){const ex=w0(o);try{if(B&&!B.test&&!B.opt.soft&&Math.random()<(EGG.drop||0)*(B.boss?4:1))ex.push(['알',eggAdd(Math.random()<EGG.rare?2:1)])}catch(e){}return ex}}
+{const w0=winExtra;winExtra=function(o){const ex=w0(o);try{if(B&&!B.test&&!B.opt.soft&&eggOK()&&Math.random()<(EGG.drop||0)*(B.boss?4:1))ex.push(['알',eggAdd(Math.random()<EGG.rare?2:1)])}catch(e){}return ex}}
 
 /* ----- 필드 보스 -----
  지역마다 그 지역의 가장 귀한 종이 크게 나타나 한자리에 서 있다 (지도에 이름이 보인다). 물리치면 한동안 사라졌다가 다시 나타난다 */
@@ -6358,7 +6366,13 @@ function rdUp(){const p=B?B.rp:S.ride&&S.pets[S.act];if(!p)return null;const a=s
    window.LK38 = {p 닫힐 때 풀리는 약속, end 닫기}. 이것이 있는 동안: 전투는 다음 sleep 에서 멈춰 기다리고, 저장과 선물 받기를 하지 않고, 바꾸는 단추는 숨긴다
    (장비, 성장 점수, 전투 펫, 탑승, 소모품을 창에서 바꾸면 싸우고 있는 값과 어긋난다. 소모품은 전투 명령의 「소모품」으로 쓴다) */
 const LKOK='.xbtn,.tabs button,.pr38,.i38,.dc38,.cx button,.fd38 *';
-{const s=mkEl('style');s.textContent=`#lkb38{position:absolute;left:calc(var(--sl) + 92px);top:calc(var(--st) + 5px);z-index:3;display:none;gap:5px}#ui.bt #lkb38{display:flex}#lkb38 button.hbtn{position:static;width:46px;height:46px;font-size:10.5px}#lkb38 button.hbtn .uic{width:28px;height:28px;margin:-2px 0 -1px}#lks38{position:absolute;inset:0;z-index:3;background:rgba(10,6,3,.45);touch-action:none}#lks38~#win{z-index:4}
+{const s=mkEl('style');s.textContent=`/* 전투 화면의 단추: 지도와 같은 자리, 같은 크기 (#act 와 같은 틀). 상호작용 자리에 자동, 탑승 자리에 빠르기 */
+#lkb38{position:absolute;right:calc(var(--sr) + 12px);bottom:calc(var(--sb) + 10px);width:300px;height:128px;transform:scale(var(--k));transform-origin:100% 100%;pointer-events:none!important;z-index:3;display:none}#ui.bt #lkb38{display:block}#lkb38 button{pointer-events:auto;position:absolute;bottom:0;touch-action:none}#lkb38 button:active{transform:scale(.92)}
+#ui.bt #lkb38 #auto,#ui.bt.nar #lkb38 #auto{left:auto;top:auto;right:0;bottom:0;width:54px;height:54px;min-height:0;padding:2px 0 3px;white-space:nowrap;font-size:11.5px;overflow:visible}#lkb38 #auto .uic{width:35px;height:35px;margin:-3px 0 -1px}#lkb38 #bsp{left:auto!important;top:auto!important;right:0;bottom:62px!important;width:54px;height:54px;padding:2px 0 3px!important;border-radius:inherit}#ui.bt #lkb38 #bsp{display:grid!important;place-items:center;align-content:center;gap:2px;font:400 11.5px/1 'Jua',sans-serif!important}#lkb38 #bsp b{font:400 20px/1.1 'Jua',sans-serif;color:#ffe066}
+#ui.bt #lkb38 #auto.run{background:#2f7a35;color:#c9ff9a;outline:3px solid #b8f58a;outline-offset:-1px;border-radius:12px;box-shadow:0 0 0 2px #b8f58a,0 0 14px 3px rgba(150,240,110,.75)}#lkb38 #auto.run .uic{animation:au38 2.4s linear infinite}#lkb38 #auto.run.man .uic{animation:none}#ui.bt #lkb38 #auto.run.man{background:#8a5a16;color:#ffe066;outline-color:#ffd257;box-shadow:0 0 0 2px #ffd257}@keyframes au38{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){#lkb38 #auto.run .uic{animation:none}}
+/* 설명 칸: 왼쪽 아래. 단추 줄과 겹치지 않는다 */
+#ui.bt #dlg{left:calc(var(--sl) + 10px);transform:none;width:calc(100% - var(--sl) - var(--sr) - 36px - 296px*var(--k));bottom:calc(var(--sb) + 10px);min-height:calc(54px*var(--k));display:grid;align-items:center;padding:4px 16px;background:rgba(30,17,9,.86);border:2px solid #a9814a;border-radius:12px;box-sizing:border-box}#ui.bt #dlg[hidden]{display:none}#dlg38{display:none}#ui.bt #dlg{isolation:isolate;border-image:none!important;border-color:transparent!important;background:none!important}#ui.bt #dlg38{display:block;position:absolute;inset:-2px;z-index:-1;border:2px solid #a9814a;border-radius:12px;background:rgba(30,17,9,.9)}#ui.bt #log{font-size:16px;line-height:1.35;max-height:2.7em;color:#fff6e0;text-align:left}#ui.bt.nar #dlg{width:calc(100% - var(--sl) - var(--sr) - 30px - 62px*var(--k));bottom:calc(var(--sb) + 18px + 54px*var(--k))}
+#lks38{position:absolute;inset:0;z-index:3;background:rgba(10,6,3,.45);touch-action:none}#lks38~#win{z-index:4}
 #win.look .ac,#win.look .pt38,#win.look .pm,#win.look .mr38,#win.look .g38 .go,#win.look .nmr button,#win.look .sl38 .bs,#win.look .sl38.none,#win.look .fd,#win.look .rc>.ac,#win.look .d38 .sc>.go,#win.look .d38 .l>.go{display:none!important}`;document.head.append(s)}
 function lookOpen(k){if(!B||window.LK38||!$('win').hidden)return;const sh=mkEl('div');sh.id='lks38';let res;const L={p:new Promise(r=>{res=r}),end(){if(window.LK38!==L)return;window.LK38=null;sh.remove();$('win').classList.remove('look');res();if(B){ui();hud()}}};window.LK38=L;snd('tap');$('win').before(sh);
  try{if(k=='char')charWin();else if(k=='pet')petWin(Math.max(0,S.pets.indexOf(B.pets.find(p=>S.pets.includes(p))||S.pets[0]))).then(L.end);else if(k=='bag')bagWin().then(L.end);else dexWin().then(L.end)}catch(e){console.warn('look',e);winShut();L.end()}}
@@ -6368,8 +6382,64 @@ function lookOpen(k){if(!B||window.LK38||!$('win').hidden)return;const sh=mkEl('
 // 보기만 하는 창에서 바꾸는 단추를 누르면 알려 준다
 $('win').addEventListener('click',e=>{if(!window.LK38||!e.target.closest)return;const b=e.target.closest('button,.fig');if(!b||b.closest(LKOK))return;e.stopPropagation();e.preventDefault();if(b.tagName=='BUTTON')toast('전투가 끝나면 바꿀 수 있다.',1500)},true);
 addEventListener('keydown',e=>{if(!window.LK38)return;if(e.key=='Escape'){e.preventDefault();e.stopImmediatePropagation();const x=$('win').querySelector('.xbtn');x&&x.click()}else if(!(e.target.closest&&e.target.closest('#win'))){if(e.key!='Tab')e.preventDefault();e.stopImmediatePropagation()}else if(e.key!='Tab'&&!/^(INPUT|SELECT)$/.test(e.target.tagName))e.stopImmediatePropagation()},true);
-{const r=mkEl('div');r.id='lkb38';for(const[k,t,ic]of[['char','캐릭터','icon_character'],['pet','펫','icon_pet'],['bag','가방','icon_bag'],['dex','도감','icon_dex']]){const b=mkEl('button',null,'hbtn');b.type='button';b.setAttribute('aria-label',t+' 보기');b.dataset.ic=ic;b.append(t);b.onclick=e=>{e.stopPropagation();lookOpen(k)};r.append(b)}$('ui').append(r);
- const u0=ui;ui=function(){const x=u0.apply(this,arguments);if(B)for(const b of r.children){const k=b.dataset.ic;if(b.dataset.on!=(UISK[k]?1:0)){b.dataset.on=UISK[k]?1:0;b.querySelector('.uic')&&b.querySelector('.uic').remove();if(UISK[k])b.prepend(uiIco(k,'',28))}if(k=='icon_pet')b.disabled=!S.pets.length}return x}}
+{const r=mkEl('div');r.id='lkb38';for(const[k,t,ic]of[['char','캐릭터','icon_character'],['pet','펫','icon_pet'],['bag','가방','icon_bag'],['dex','도감','icon_dex']]){const b=mkEl('button',null,'hbtn');b.type='button';b.setAttribute('aria-label',t+' 보기');b.dataset.ic=ic;b.append(t);b.style.right=({char:180,pet:60,bag:120,dex:240})[k]+'px';b.onclick=e=>{e.stopPropagation();lookOpen(k)};r.append(b)}$('ui').append(r);
+ // 자동 전투와 빠르기 단추도 같은 틀에 담는다. 글은 다른 코드가 고쳐 쓰므로 그때마다 모양을 다시 입힌다
+ for(const id of['auto','bsp']){$(id).classList.add('hbtn');r.append($(id))}
+ // 틀 그림은 다른 단추와 알림 칸의 것을 빌려 온다 (받은 그림이 바뀌어도 따라간다)
+ let skn=-1;const skin=()=>{const n=Object.keys(UISK).length;if(n==skn||!B)return;skn=n;const cp=(e,o,w)=>{const c=getComputedStyle(o);if(!/url/.test(c.borderImageSource))return;for(const k of['border-image-source','border-image-slice','border-image-width','border-image-outset','border-image-repeat'])e.style.setProperty(k,c.getPropertyValue(k),'important');e.style.setProperty('border-width',c.borderTopWidth,'important')};for(const id of['auto','bsp'])cp($(id),r.firstChild);cp($('dlg38'),$('toast'))};
+ // 설명 칸의 틀은 전투에서만 쓰는 뒤판으로 깐다 (대화 창의 틀은 그대로 두려고)
+ {const d=mkEl('div');d.id='dlg38';$('dlg').prepend(d)}
+ // 다른 코드가 textContent 로 글을 바꿔 쓰면 그림이 매번 사라지고 새로 받느라 깜빡인다. 그래서 글만 받아 두고 속의 그림과 글자는 그대로 둔다
+ const own=(e,L,set)=>{e.textContent='';e.append(...L);let t='';Object.defineProperty(e,'textContent',{configurable:true,get:()=>t,set:v=>{t=String(v);set(t)}})},al=mkEl('span','자동'),sb=mkEl('b','×1');
+ own($('auto'),[al],()=>{});own($('bsp'),[sb,mkEl('span','빠르기')],v=>{const m=/×[\d.]+/.exec(v);if(m){sb.textContent=m[0];$('bsp').setAttribute('aria-label','전투 빠르기 '+m[0])}});
+ const dress=()=>{if(!B)return;skin();const a=$('auto'),on=a.classList.contains('run'),mn=!!(B.man&&on),v=!on?'자동':mn?'멈춤':'자동 중';if(UISK.icon_swap&&!a.querySelector('.uic'))a.prepend(uiIco('icon_swap','',35));a.classList.toggle('man',mn);if(al.textContent!=v){al.textContent=v;a.setAttribute('aria-label','자동 전투 '+(on?mn?'멈춤':'켜짐':'꺼짐'))}};
+ {const a0=autoUI;autoUI=function(){const x=a0.apply(this,arguments);dress();return x}}
+ const u0=ui;ui=function(){const x=u0.apply(this,arguments);if(B)for(const b of r.children){const k=b.dataset.ic;if(!k)continue;if(b.dataset.on!=(UISK[k]?1:0)){b.dataset.on=UISK[k]?1:0;b.querySelector('.uic')&&b.querySelector('.uic').remove();if(UISK[k])b.prepend(uiIco(k,'',28))}if(k=='icon_pet')b.disabled=!S.pets.length}return x}}
+
+/* ---------- 초반 알 ---------- 1장(타오름)을 마치기 전에는 전투와 길에서 알이 나오지 않는다. 흔한 펫(리프러너, 브라운보어 따위)이 저절로 들어와 자리를 채우던 것을 막는다
+   그 전에 이미 품고 있던 알은 스톤 300으로 바꾼다 */
+function eggOK(){return S.q>=4}
+/* ---------- 스톤 지급 ---------- 한 번만. 새로 시작한 저장에는 주지 않는다. S.fl.gs[이름] */
+const GS38={d1227:20000};
+{const b0=boot;boot=function(){const old=S.intro;const r=b0.apply(this,arguments);let n=0,e=0;const G=S.fl.gs||(S.fl.gs={});for(const k in GS38)if(!G[k]){G[k]=1;if(old)n+=GS38[k]}
+ if(!eggOK()&&Array.isArray(S.fl.eggs)&&S.fl.eggs.length){e=S.fl.eggs.length;S.fl.eggs=[];S.sh+=e*300}S.sh+=n;save();if(n||e){hud();setTimeout(()=>toast([n?`스톤 ${n.toLocaleString('en-US')}을 받았다!`:'',e?`알 ${e}개는 스톤 ${e*300}으로 바뀌었다.`:''].filter(Boolean).join('\\n'),4000),1600)}return r}}
+
+/* ---------- 땅 조각을 워커에서 만들기 ----------
+   걸으면 앞쪽의 땅 조각(256×128)을 1초에 대여섯 개씩 새로 만든다. 하나에 PC 에서도 16ms(많으면 49ms) 걸려, 화면을 그리는 쪽에서 하면 폰에서는 걷는 내내 끊긴다.
+   그래서 무엇을 그릴지(landOps)만 여기서 정하고 그리는 일(landPaint)은 워커에 맡긴다. 다 된 조각은 ImageBitmap 으로 돌아온다. 아직 없는 자리는 지도 그림을 늘려 깐다(landRough).
+   화면에 보이는 것부터, 그다음 걷는 쪽 둘레를 미리 부탁한다. 한 번에 LW38.max 개까지만 맡겨 순서를 바로 바꿀 수 있게 한다
+   워커나 OffscreenCanvas 가 없거나 탈이 나면(off) 예전처럼 그 자리에서 만든다 */
+const LW38={w:null,off:typeof Worker!='function'||typeof OffscreenCanvas!='function'||typeof createImageBitmap!='function',ver:1,tex:new Map,run:new Map,max:3,made:0,lx:0,ly:0,dx:0,dy:0,ms:0};
+const lwClose=e=>{if(e&&e.c&&e.c.close)try{e.c.close()}catch(x){}};
+LCHUNK.clear=function(){for(const e of this.values())lwClose(e);LW38.ver++;LW38.run.clear();Map.prototype.clear.call(this)};
+function lwInit(){const src=`const lh=${lh.toString()};${landPaint.toString()};${landBlob.toString()};const LCW=${LCW},LCH=${LCH},LQ=${LQ},LOV=${LOV},W0=Math.round((LCW+LOV)*LQ),H0=Math.round((LCH+LOV)*LQ),T={};let out,scr,blob,x,z;
+onmessage=e=>{const m=e.data;try{if(m.tex){T[m.tex]={im:m.im};return}const t0=performance.now();if(!out){out=new OffscreenCanvas(W0,H0);scr=new OffscreenCanvas(W0,H0);blob=landBlob(new OffscreenCanvas(48,48));x=out.getContext('2d');z=scr.getContext('2d')}
+x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.clearRect(0,0,W0,H0);landPaint(m.D,{x,z,scr,blob,pat:(q,k)=>{const t=T[k];if(!t.p){t.p=q.createPattern(t.im,'repeat');t.p.setTransform(new DOMMatrix().scale(1/44))}return t.p},lh,LCW,LCH,LQ,LOV});const im=out.transferToImageBitmap();postMessage({k:m.k,ver:m.ver,im,ms:performance.now()-t0},[im])}catch(err){postMessage({k:m.k,ver:m.ver,err:String(err&&err.message||err)})}}`;
+ const w=LW38.w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));w.onerror=e=>{LW38.off=true;LW38.run.clear();console.warn('땅 워커',e.message)};
+ w.onmessage=e=>{const m=e.data;if(m.err){LW38.off=true;LW38.run.clear();console.warn('땅 워커',m.err);return}if(m.ver!=LW38.ver){m.im.close();return}LW38.run.delete(m.k);LW38.made++;LW38.ms+=m.ms;const o=LCHUNK.get(m.k);if(o)lwClose(o);LCHUNK.set(m.k,{c:m.im,t:LTICK})}}
+// 무늬 그림을 한 번만 보낸다. 바닥 그림을 바꾸면(TEXV) 이름에 판 번호가 붙어 새로 보낸다
+function lwTex(k){const n=k+'#'+LTV;let p=LW38.tex.get(n);if(!p){p=createImageBitmap(landIm0(k)).then(im=>{LW38.w.postMessage({tex:n,im},[im])});LW38.tex.set(n,p)}return p}
+const landIm0=k=>({sea:IM.sea,dry:IM.dryland,volc:IM.volcanic,rock:IM.rock})[k]||(k=='sea'?tintIm(IM.water,'#1668c8',.4):k=='dry'?tintIm(IM.sand,'#c8962c',.36):k=='volc'?tintIm(IM.stone,'#8a3f22',.46):k=='rock'?tintIm(IM.stone,'#b9b4a8',.38):k=='pave'?(IM.pave||IM.cpath):k=='plaza'?IM.sand:IM[k]);
+function lwAsk(i,j){const k=i+','+j,ver=LW38.ver;if(LW38.run.has(k))return;const D=landOps(i,j);if(D.cliff){LCHUNK.set(k,{c:landChunk(i,j,D),t:LTICK});LW38.sync=LTICK;return}
+ LW38.run.set(k,1);const need=new Set;for(const o of D.ops)for(let n=1;n<o.length;n++)if(typeof o[n]=='string'&&o[n][0]=='@'){need.add(o[n].slice(1));o[n]+='#'+LTV}
+ Promise.all([...need].map(lwTex)).then(()=>{if(ver==LW38.ver)LW38.w.postMessage({k,ver,D})}).catch(e=>{LW38.off=true;LW38.run.clear();console.warn('땅 무늬',e)})}
+// 보이는 조각을 깔고 모자란 것을 부탁한다. 워커를 못 쓰면 false (예전 방식으로)
+function landWk(i0,i1,j0,j1){const Q=LW38;if(Q.off||window.VLBAKE||window.BAKE38)return false;if(!Q.w)try{lwInit()}catch(e){Q.off=true;return false}
+ const dx=cam.x-Q.lx,dy=cam.y-Q.ly;Q.lx=cam.x;Q.ly=cam.y;if(Math.abs(dx)+Math.abs(dy)>.3){Q.dx=Math.sign(Math.round(-dx*4));Q.dy=Math.sign(Math.round(-dy*4))}
+ const miss=[];for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const e=LCHUNK.get(i+','+j);if(e){e.t=LTICK;g.drawImage(e.c,i*LCW,j*LCH,LCW+LOV,LCH+LOV)}else{landRough(i,j);miss.push([i,j])}}
+ const ci=(i0+i1)/2,cj=(j0+j1)/2;miss.sort((a,b)=>Math.abs(a[0]-ci)+Math.abs(a[1]-cj)-Math.abs(b[0]-ci)-Math.abs(b[1]-cj));for(const[i,j]of miss){if(Q.run.size>=Q.max||Q.sync==LTICK)break;lwAsk(i,j)}
+ if(!miss.length&&Q.run.size<Q.max&&Q.sync!=LTICK){const c=[];for(let r=1;r<=2;r++)for(let j=j0-r;j<=j1+r;j++)for(let i=i0-r;i<=i1+r;i++){const e=LCHUNK.get(i+','+j);if(e){if(r==1)e.t=Math.max(e.t,LTICK-1);continue}if(i>=i0&&i<=i1&&j>=j0&&j<=j1)continue;const f=(i>i1&&Q.dx>0||i<i0&&Q.dx<0)||(j>j1&&Q.dy>0||j<j0&&Q.dy<0);if(r==2&&!f)continue;c.push([(f?0:4)+r,i,j])}
+  c.sort((a,b)=>a[0]-b[0]);for(const[,i,j]of c){if(Q.run.size>=Q.max||Q.sync==LTICK)break;lwAsk(i,j)}}
+ while(LCHUNK.size>LMAX){let bk=null,bt=1e18;for(const[k,e]of LCHUNK)if(e.t<bt){bt=e.t;bk=k}lwClose(LCHUNK.get(bk));LCHUNK.delete(bk)}return true}
+/* ----- 화면 둘레의 어둠 ----- 화면만 한 그러데이션을 매 장 칠하면 폰의 그래픽 장치가 한 장에 한 겹을 더 칠한다. 캔버스 바로 위에 요소 하나를 얹고 곳이 바뀔 때만 고친다 */
+let VEIL38=null,VEILK='';
+function veil38(k){const n=k+W+'x'+H;if(n==VEILK)return;VEILK=n;if(!VEIL38){VEIL38=mkEl('div');VEIL38.id='veil38';VEIL38.setAttribute('aria-hidden','true');VEIL38.style.cssText='position:absolute;pointer-events:none';cv.after(VEIL38)}
+ // 캔버스는 object-fit:contain 이라 실제로 그림이 놓인 자리에 맞춘다
+ const cw=cv.clientWidth,ch=cv.clientHeight,s=Math.min(cw/W,ch/H),w=W*s,h=H*s,rad=(r0,r1,c,a)=>`radial-gradient(circle at 50% 50%,rgba(${c},0) ${r0*s}px,rgba(${c},${a}) ${r1*s}px)`,M=Math.max(W,H),L=k[0]=='b'?[k=='bc'?rad(Math.min(W,H)*.36,Math.hypot(W,H)*.56,'20,6,2',.6):rad(Math.min(W,H)*.36,Math.hypot(W,H)*.56,'20,30,10',.18)]:[rad(M*.34,M*.64,'10,8,4',.2)];
+ if(k[0]=='c')L.unshift(rad(90,420,k.slice(1),.65));Object.assign(VEIL38.style,{left:(cw-w)/2+'px',top:(ch-h)/2+'px',width:w+'px',height:h+'px',background:L.join(',')})}
+addEventListener('resize',()=>{VEILK=''});
+// 화면에 보이는 땅 조각이 모두 있는지
+function landAll(VW,VH){if(LTV!=TEXV)return false;const l=-cam.x,t=-cam.y,i1=Math.floor((l+VW)/LCW),j1=Math.floor((t+VH)/LCH);for(let j=Math.floor(t/LCH);j<=j1;j++)for(let i=Math.floor(l/LCW);i<=i1;i++)if(!LCHUNK.has(i+','+j))return false;return true}
 
 /* ---------- 가볍게 ---------- 오래 켜 두면 폰이 느려지던 것을 줄인다. 그림의 모습은 그대로다
    1) 화면은 1초에 60번까지만 그린다 (120Hz 폰은 두 배로 그려서 뜨거워지고, 뜨거워지면 폰이 스스로 느려진다)
@@ -6411,6 +6481,14 @@ function pcF(q,f){const M=q.pc&&q.pc.q===q?q.pc:(q.pc=Object.assign(new Map,{q})
 setInterval(()=>{if(PCS<=PCMB)return;const L=[...PCL].filter(p=>LZU.n-p.t>2).sort((a,b)=>a.t-b.t),F=[];for(const p of L){if(PCS<=PCMB*.7)break;PCL.delete(p);PCS-=p.mb;if(p.own.get(p.key)===p)p.own.delete(p.key);F.push(p.im)}bmFree(F)},2500);
 // 폰이 그림판을 잃었다가 되찾으면 화면 맞추기부터 다시 한다
 cv.addEventListener('contextrestored',()=>{W=0;fit();LCHUNK.clear()});
+
+/* ---------- 화면 속도 기록 ---------- 폰에서 느려지는지 숫자로 보려고 지도에서 걷는 동안의 속도를 적어 둔다 (저장하지 않는다). 설정 창 맨 아래에 한 줄로 나온다
+   a 켜고 처음 20초, z 가장 최근 20초: 초당 장 수 / 한 장을 그리는 데 걸린 시간(ms) / 50ms 넘게 멈춘 비율(%) */
+const RC38={l:0,n:0,s:0,j:0,b:0,a:null,z:null,k:0};
+{const f0=frameGo;frameGo=function(tm){const t=performance.now(),on=mode=='map'&&!B&&!!mv&&!document.hidden;f0(tm);const R=RC38,e=performance.now();if(on&&R.l&&tm-R.l<1000){const d=tm-R.l;R.n++;R.s+=d;R.j+=e-t;if(d>50)R.b++;if(R.s>2e4){const o=[Math.round(R.n*1000/R.s),+(R.j/R.n).toFixed(1),+(100*R.b/R.n).toFixed(1)];if(!R.a)R.a=o;R.z=o;R.n=R.s=R.j=R.b=0}}R.l=on?tm:0}}
+{const b0=battle;battle=function(){RC38.k++;return b0.apply(this,arguments)}}
+const recTxt=()=>{const R=RC38,f=o=>o?`${o[0]}장 ${o[1]}ms ${o[2]}%`:'–';let m=0;try{for(const k in CUST0)m+=lzMB(CUST0[k])}catch(e){}return`속도 처음 ${f(R.a)} · 지금 ${f(R.z)} · 전투 ${R.k} · 그림 ${Math.round(m+PCS+LCHUNK.size*.29)}MB · ${cv.width}×${cv.height}${LW38.off?' · 땅 직접':''}`};
+{const w0=winOpen;winOpen=function(t){const w=w0.apply(this,arguments);if(t=='설정')queueMicrotask(()=>{if(w.hidden||w.querySelector('.rec38'))return;const p=mkEl('p',recTxt(),'note rec38');p.style.cssText='font-size:12px;opacity:.75;margin:8px 0 0;text-align:center';w.append(p)});return w}}
 
 /* ---------- 시작 ---------- */
 // 저장된 자리가 지나갈 수 없는 칸이면 (지도가 바뀐 뒤 예전 저장을 열었을 때) 가장 가까운 빈 칸으로 옮긴다

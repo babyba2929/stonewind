@@ -19,7 +19,7 @@ window.V35 = {
  // 나루 레벨 달성 선물
  level: [
   [5, {sh: 200, item: [['big', 3], ['lure', 2]]}],
-  [10, {sh: 300, pet: [['leafcrest', 8]]}],
+  [10, {sh: 600, item: [['honey', 2], ['big', 3]]}],
   [15, {sh: 500, item: [['elixir', 2], ['honey', 2]]}],
   [20, {sh: 800, item: [['elixir', 3]], mat: [['e_wind', 1], ['e_earth', 1]]}],
   [30, {sh: 1500, pet: [['brook', 25]]}],
