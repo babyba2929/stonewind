@@ -26,6 +26,8 @@ window.V38={
     2 라노: 골라노가 가장 세고 가장 구하기 어렵다. 그다음 모가라노, 그다음 오가라노와 올라노
     3 랩터 다섯. 그 아래가 나머지 모든 펫 (tests/v38/s118_tier.js 가 순서를 확인한다)
     pow 데리고 있는 펫의 능력치에 곱하는 값 (야생과 보스는 그대로), cap 포획 기본 확률, seal 환생해야 포획할 수 있는 펫, noegg 알과 장터와 선물에서 나오지 않는 펫 */
+ /* 화면에 그리는 크기만 바꾼다(능력치와 그림 파일은 그대로). z 종 크기, ride 탈 때 곱하는 값, bz 보스로 나올 때 곱하는 값 */
+ size:{z:{hyeonmu:1.72,lion_gold:1.12,lion_red:1.1,lion_green:1.1,lion_tawny:1.1},ride:{lion_gold:.92,lion_red:.92,lion_green:.92,lion_tawny:.92},bz:{hyeonmu:1.9}},
  tier:{seal:{pets:['hyeonmu','baekho','jujak','cheongryong'],rb:1},
   pow:{hyeonmu:1.43,baekho:1.51,jujak:1.55,cheongryong:1.48,silver_cragdragon:1.6,ruby_cragdragon:1.54,jade_cragdragon:1.5,river_cragdragon:1.46,cerulean_frill:1.78,cinder_frill:1.56,gold_frill:1.63,ruby_frill:1.54,fern_frill:1.63},
   cap:{silver_cragdragon:.03,ruby_cragdragon:.05,jade_cragdragon:.07,river_cragdragon:.07,cerulean_frill:.13,cinder_frill:.12,gold_frill:.13,ruby_frill:.12,fern_frill:.13,tidehorn:.16,jadehorn:.16,emberhorn:.15,silverhorn:.14,wyvern:.12,mammoth:.12},

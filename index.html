@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-27 22:15 KST'</script>
+<script>window.__BUILD='2026-12-27 22:24 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -6138,6 +6138,7 @@ async function pkgMeet(){await talk(['커다란 퐁당이가 샘을 막고 앉�
 
 /* ---------- 펫 서열과 구하기 ---------- 값은 V38.tier 와 V38.wild (자료 파일에 규칙이 적혀 있다)
    사신수 > 골라노 > 모가라노 > 오가라노·올라노 > 랩터 > 나머지. 데리고 있는 펫(u.mn)만 V38.grow 로 자라므로 야생과 보스의 세기는 그대로다 */
+if(V38.size){const Z=V38.size;for(const k in Z.z)if(SP[k])SP[k].z=Z.z[k];Object.assign(RIDE_S,Z.ride||{})}
 const TR38=V38.tier||{},SEAL38=new Set(TR38.seal&&TR38.seal.pets||[]),NOEGG=new Set(TR38.noegg||[]);
 const rebN=()=>S&&S.fl&&S.fl.rb?S.fl.rb.n|0:0,sealOK=id=>!SEAL38.has(id)||rebN()>=(TR38.seal.rb||1);
 /* 데리고 있는 펫(u.mn)의 능력치: 쌓인 값(v)을 그대로 쓰지 않고 총 성장률(V38.grow)에 맞춰 다시 잰다. 야생, 보스는 그대로다
@@ -6346,6 +6347,7 @@ function revUp(){if(!S||B)return 0;let n=0;for(const u of[S.hero,...S.pets,...(S
  const m=S.fl&&S.fl.mk;if(m&&Array.isArray(m.L))m.L=m.L.filter(o=>o.k!='feather');return n}
 {const h0=hud;hud=function(){revUp();return h0.apply(this,arguments)}}
 {const b0=battle;battle=async function(){const r=await b0.apply(this,arguments);if(revUp()){hud();save()}return r}}
+for(const id in V38.size&&V38.size.bz||{})if(BOSS[id])BOSS[id].bz=V38.size.bz[id];
 for(const id in V38.bossEase||{})if(BOSS[id]){const D=BOSS[id],e=V38.bossEase[id],o=D.t||{};D.t={...o,hp:+((o.hp||1)*e[0]).toFixed(3),atk:+((o.atk||1)*e[1]).toFixed(3)}}
 /* ---------- 탑승한 펫과 전투 펫 ---------- 둘은 언제나 다른 펫이다. 전투 펫을 타면 전투에는 다른 펫이 나선다(기운이 있는 펫 가운데 레벨이 가장 높은 펫). 펫 창에서 바꿀 수 있다 */
 function rideFix(){if(!S||B||!S.ride)return;const r=S.pets[S.act];if(!r||!rideOK(r.id))return;const was=r.fgt;delete r.fgt;if(S.pets.some(p=>p.fgt))return;const L=S.pets.filter(p=>p!=r);if(!L.length)return;const ok=p=>p.hp>st(p).mhp*.2?1:0;L.sort((a,b)=>ok(b)-ok(a)||b.lv-a.lv)[0].fgt=1;if(was)setTimeout(()=>{const p=batPet();if(p&&S.ride)toast(`전투에는 ${nm(p)}${j(nm(p),'이','가')} 나선다.`,2200)},1700)}
@@ -6551,10 +6553,10 @@ async function awAsk(src,x,y,w,h,o){if(!AW38.w)awInit();const im=await createIma
 {const d0=lzDrop;lzDrop=function(k){const z=LZ[k],q=CUST0[k];if(z&&q&&k[1]!='_')z.kp=[q.gc,q.lm];d0(k)};const g0=lzGet;lzGet=async function(k,z){const q=await g0(k,z);if(q&&z.kp&&!q.gc&&!z.raw){q.gc=z.kp[0];q.lm=z.kp[1]}z.kp=null;return q}}
 
 /* ---------- 탄 자리 맞추기 ---------- 다른 사냥꾼이 처음 보는 펫을 타고 나오면 자리를 재느라(rideFix) 폰에서 0.1초 넘게 멈췄다. 가만히 서 있을 때 하나씩 재고, 잰 값은 이 기기에 적어 두어 다시 재지 않는다 */
-const RF38={v:1,at:0,t:0,on:0};
+const RF38={v:2,at:0,t:0,on:0};
 const rfWait=m=>{if(B||mode!='map'||window.BAKE38||!RF38.on||S&&S.pets&&S.pets.includes(m))return false;const t=performance.now();if(mv||t-RF38.at<700)return true;RF38.at=t;return false};
 const rfSave=()=>{if(RF38.t||window.BAKE38)return;RF38.t=setTimeout(()=>{RF38.t=0;const L=[...RFX].slice(-1500);cutTx('readwrite',s=>s.put({v:RF38.v,L},'_rfx')).catch(()=>{})},4000)};
-cutTx('readonly',s=>s.get('_rfx')).then(d=>{if(d&&d.v==RF38.v)for(const[k,o]of d.L)if(!RFX.has(k))RFX.set(k,o)}).catch(()=>{}).finally(()=>{RF38.on=1});
+cutTx('readonly',s=>s.get('_rfx')).then(d=>{if(d&&(d.v==RF38.v||d.v==1))for(const[k,o]of d.L)if(!RFX.has(k)&&!(d.v==1&&V38.size&&V38.size.z[k.split('|')[0]]))RFX.set(k,o)}).catch(()=>{}).finally(()=>{RF38.on=1});
 
 /* ---------- 자동 진행의 길 찾기 ---------- 예전과 같은 셈(같은 길이의 길)이다. 칸마다 여덟 번씩 되묻던 것을 한 번만 묻고, 줄 세우기를 숫자 배열로 해서 몇 배 빠르다 */
 {const p0=aqPath,NB=[];for(const[a,b]of D8)NB.push([a,b,a&&b?1.42:1]);aqPath=function(M,tx,ty,adj){const m=M.m,w=m[0].length,h=m.length,N=w*h,D=new Float64Array(N).fill(1e9),P=new Int32Array(N).fill(-1),C=new Float32Array(N).fill(-2),s=S.y*w+S.x,g=ty*w+tx;
