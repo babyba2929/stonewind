@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-27 23:52 KST'</script>
+<script>window.__BUILD='2026-12-27 23:59 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -6556,10 +6556,10 @@ async function awAsk(src,x,y,w,h,o){if(!AW38.w)awInit();const im=await createIma
 {const d0=lzDrop;lzDrop=function(k){const z=LZ[k],q=CUST0[k];if(z&&q&&k[1]!='_')z.kp=[q.gc,q.lm];d0(k)};const g0=lzGet;lzGet=async function(k,z){const q=await g0(k,z);if(q&&z.kp&&!q.gc&&!z.raw){q.gc=z.kp[0];q.lm=z.kp[1]}z.kp=null;return q}}
 
 /* ---------- 탄 자리 맞추기 ---------- 다른 사냥꾼이 처음 보는 펫을 타고 나오면 자리를 재느라(rideFix) 폰에서 0.1초 넘게 멈췄다. 가만히 서 있을 때 하나씩 재고, 잰 값은 이 기기에 적어 두어 다시 재지 않는다 */
-const RF38={v:2,at:0,t:0,on:0};
+const RF38={v:3,at:0,t:0,on:0};
 const rfWait=m=>{if(B||mode!='map'||window.BAKE38||!RF38.on||S&&S.pets&&S.pets.includes(m))return false;const t=performance.now();if(mv||t-RF38.at<700)return true;RF38.at=t;return false};
 const rfSave=()=>{if(RF38.t||window.BAKE38)return;RF38.t=setTimeout(()=>{RF38.t=0;const L=[...RFX].slice(-1500);cutTx('readwrite',s=>s.put({v:RF38.v,L},'_rfx')).catch(()=>{})},4000)};
-cutTx('readonly',s=>s.get('_rfx')).then(d=>{if(d&&(d.v==RF38.v||d.v==1))for(const[k,o]of d.L)if(!RFX.has(k)&&!(d.v==1&&V38.size&&V38.size.z[k.split('|')[0]]))RFX.set(k,o)}).catch(()=>{}).finally(()=>{RF38.on=1});
+cutTx('readonly',s=>s.get('_rfx')).then(d=>{if(d&&(d.v==RF38.v||d.v<3))for(const[k,o]of d.L)if(!RFX.has(k)&&!(d.v<3&&V38.size&&V38.size.z[k.split('|')[0]]))RFX.set(k,o)}).catch(()=>{}).finally(()=>{RF38.on=1});
 
 /* ---------- 자동 진행의 길 찾기 ---------- 예전과 같은 셈(같은 길이의 길)이다. 칸마다 여덟 번씩 되묻던 것을 한 번만 묻고, 줄 세우기를 숫자 배열로 해서 몇 배 빠르다 */
 {const p0=aqPath,NB=[];for(const[a,b]of D8)NB.push([a,b,a&&b?1.42:1]);aqPath=function(M,tx,ty,adj){const m=M.m,w=m[0].length,h=m.length,N=w*h,D=new Float64Array(N).fill(1e9),P=new Int32Array(N).fill(-1),C=new Float32Array(N).fill(-2),s=S.y*w+S.x,g=ty*w+tx;

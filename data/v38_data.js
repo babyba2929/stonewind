@@ -30,7 +30,7 @@ window.V38={
  form:{low:1,sx:[76,76],sy:27,far:[118,.33],gap:[114,.36],
   big:{sx:[84,82],sy:23,far:[142,.27],gap:[104,.55]}}, // big 은 파티가 넷 이상일 때
  /* 화면에 그리는 크기만 바꾼다(능력치와 그림 파일은 그대로). z 종 크기, ride 탈 때 곱하는 값, bz 보스로 나올 때 곱하는 값 */
- size:{z:{hyeonmu:1.72,lion_gold:1.12,lion_red:1.1,lion_green:1.1,lion_tawny:1.1},ride:{lion_gold:.92,lion_red:.92,lion_green:.92,lion_tawny:.92},bz:{hyeonmu:1.9}},
+ size:{z:{hyeonmu:1.72,lion_gold:.95,lion_red:.93,lion_green:.93,lion_tawny:.93},ride:{lion_gold:.98,lion_red:.98,lion_green:.98,lion_tawny:.98},bz:{hyeonmu:1.9}},
  tier:{seal:{pets:['hyeonmu','baekho','jujak','cheongryong'],rb:1},
   pow:{hyeonmu:1.43,baekho:1.51,jujak:1.55,cheongryong:1.48,silver_cragdragon:1.6,ruby_cragdragon:1.54,jade_cragdragon:1.5,river_cragdragon:1.46,cerulean_frill:1.78,cinder_frill:1.56,gold_frill:1.63,ruby_frill:1.54,fern_frill:1.63},
   cap:{silver_cragdragon:.03,ruby_cragdragon:.05,jade_cragdragon:.07,river_cragdragon:.07,cerulean_frill:.13,cinder_frill:.12,gold_frill:.13,ruby_frill:.12,fern_frill:.13,tidehorn:.16,jadehorn:.16,emberhorn:.15,silverhorn:.14,wyvern:.12,mammoth:.12},
