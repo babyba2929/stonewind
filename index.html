@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-28 01:36 KST'</script>
+<script>window.__BUILD='2026-12-28 01:47 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -2775,7 +2775,7 @@ function mkShy(id,lv){const m={id,lv:1,g:[0,0,0,0].map(()=>+rnd(1.12,1.2).toFixe
 function petGive(id,lv,shy){lv=1;if(!SP[id]||petFree()<1)return null;const m=shy?mkShy(id,lv):mk(id,lv);m.bd=10;S.dex[id]=1;S.sn[id]=1;if(SP[id].custom)S.fb[id]=SP[id].custom;const box=S.pets.length>=5;(box?S.box:S.pets).push(m);if(shy)S.fl.shn=(S.fl.shn|0)+1;return{m,box}}
 // 자리가 없어 못 준 펫은 S.fl.pp 에 맡겨 두고 「이벤트 → 펫 선물」에서 찾는다
 {const r0=rwd;rwd=function(r){const t=r0(r),out=t?[t]:[];for(const[id,lv,shy]of(r&&r.pet)||[]){if(!SP[id])continue;const q=petGive(id,lv,shy);if(q)out.push(`${nm(q.m)} Lv${lv}${q.box?' (보관소로 갔다)':''}`);else{(S.fl.pp||(S.fl.pp=[])).push([id,lv,shy?1:0]);out.push(`${SP[id].n} Lv${lv} (자리가 없어 맡겨 두었다. 메뉴 → 이벤트 → 펫 선물에서 찾는다)`)}}return out.join(', ')}}
-const rw35Txt=r=>[rwdTxt(r||{}),...((r&&r.pet)||[]).map(([id,lv,shy])=>SP[id]?`펫 ${shy?'빛나는 ':''}${SP[id].n} Lv1`:''),...((r&&r.egg)||[]).map(g=>['','알','귀한 알','빛나는 알'][g]||'알')].filter(Boolean).join(', ');
+const rw35Txt=r=>[rwdTxt(r||{}),...((r&&r.pet)||[]).map(([id,lv,shy])=>SP[id]?`펫 ${shy?'S급 ':''}${SP[id].n} Lv1`:''),...((r&&r.egg)||[]).map(g=>['','알','귀한 알','빛나는 알'][g]||'알')].filter(Boolean).join(', ');
 const rwOk=r=>petFree()>=((r&&r.pet)||[]).length;
 
 /* ----- 빛나는 짐승 -----
@@ -2857,7 +2857,7 @@ function eventWin(){return new Promise(res=>{let tab=evDot('d')?'d':evDot('e')?'
    A.forEach((_,i)=>{const cur=i==i0;line(`${i+1}일째`,attTxt(base+i),i<i0?'받음':cur?(can?'받기':'내일'):'',cur&&can?()=>{const r=attR(n,1);take(r,()=>{S.fl.ad=today();S.fl.an=n+1})}:null,!(cur&&can),cur&&can)})}
   else if(tab=='g'){const W=V35.welcome,PP=S.fl.pp||[];if(typeof eggLines=='function')eggLines(box);
    if(giftCan()){const G=V35.gift;evPic(box,G.pic);line(G.n,rw35Txt(G.rw),'받기',()=>{S.fl['gf_'+G.k]=1;const t=rwd(G.rw);snd('level');note='얻은 것: '+t;save();hud();draw()},false,true)}
-   PP.forEach((q,i)=>{if(SP[q[0]])line(`맡겨 둔 펫: ${q[2]?'빛나는 ':''}${SP[q[0]].n} Lv${q[1]}`,'자리가 없어 받지 못한 펫이다.','찾기',()=>{if(petFree()<1){note='펫을 둘 자리가 없다. 조련사나 여관에서 보관소를 비운 뒤 다시 받자.';snd('miss');return draw()}PP.splice(i,1);const g=petGive(q[0],q[1],q[2]);snd('level');note=`${nm(g.m)}${j(nm(g.m),'을','를')} 찾았다.${g.box?' (보관소로 갔다)':''}`;save();hud();draw()},false,true,q[0])});
+   PP.forEach((q,i)=>{if(SP[q[0]])line(`맡겨 둔 펫: ${q[2]?'S급 ':''}${SP[q[0]].n} Lv${q[1]}`,'자리가 없어 받지 못한 펫이다.','찾기',()=>{if(petFree()<1){note='펫을 둘 자리가 없다. 조련사나 여관에서 보관소를 비운 뒤 다시 받자.';snd('miss');return draw()}PP.splice(i,1);const g=petGive(q[0],q[1],q[2]);snd('level');note=`${nm(g.m)}${j(nm(g.m),'을','를')} 찾았다.${g.box?' (보관소로 갔다)':''}`;save();hud();draw()},false,true,q[0])});
    if(W){const lv=1;if(S.fl.wl)line('환영 선물','이미 받았다: '+(SP[S.fl.wl]?SP[S.fl.wl].n:''),'받음',null,true);
     else if(S.q<2)line('환영 선물','촌장의 첫 퀘스트(짐승 포획)을 마치면 펫 셋 가운데 하나를 고를 수 있다.','잠김',null,true);
     else{box.append(mkEl('p',`환영 선물: 아래 셋 가운데 한 마리를 고른다. (Lv${lv}, 한 번만)`,'note'));for(const id of W.ids)if(SP[id])line(SP[id].n,`[${eaTxt(eaOf(id))}] · ${RARN[rar(id)]||''}`,'고르기',()=>take({pet:[[id,lv]]},()=>{S.fl.wl=id}),false,true,id)}}
@@ -5543,7 +5543,7 @@ function crReply(txt){const i=crFree(),w=1300+Math.random()*1800;if(/파티|같�
 function crIdle(){const h=new Date().getHours(),r=Math.random(),T=h>=22||h<5?CRD.night:h<10?CRD.morning:h>=11&&h<14?CRD.noon:null;
  if(r<.1&&T)return crSay(crFree(),crP(T));if(r<.34){const q=crP(CRD.talk),a=crFree(),b=crOther(a);q.forEach((t,k)=>crLater(k*2600,()=>crSay(k==1?b:a,t)));return}
  if(r<.5){const Z=Object.keys(MAPS).filter(z=>MAPS[z].enc&&!MAPS[z].hg&&!MAPS[z].base38&&aqOpen(z)),id=crP(MAPS[crP(Z.length?Z:['grass'])].enc.t)[0],a=crFree(),b=crOther(a),l1=Math.random()<.5,q=`${SP[id].n} ${l1?'레벨 1 ':''}어디서 나와요?`,f=crFact(q);if(f){crSay(a,q);crLater(2700,()=>crSay(b,f));crLater(5200,()=>crSay(a,crP(['감사합니다!','오 고마워요','바로 가 볼게요'])));return}}
- if(r<.56){const i=crFree(i=>crLv(i)>=20),n=CRD.list[i].n,B=['taesan','byeorak','geumeum'].filter(k=>SP[k]).map(k=>SP[k].n);return crSys(crP([()=>`${n} 님이 빛나는 ${SP[crPet(i)].n}${j(SP[crPet(i)].n,'을','를')} 얻었습니다!`,()=>`${n} 님이 Lv${crLv(i)}${j(''+crLv(i),'을','를')} 달성했습니다!`,()=>`${n} 님이 거대 보스 ${crP(B)}${j(B[0]||'이','을','를')} 쓰러뜨렸습니다!`])())}
+ if(r<.56){const i=crFree(i=>crLv(i)>=20),n=CRD.list[i].n,B=['taesan','byeorak','geumeum'].filter(k=>SP[k]).map(k=>SP[k].n);return crSys(crP([()=>`${n} 님이 S급 ${SP[crPet(i)].n}${j(SP[crPet(i)].n,'을','를')} 얻었습니다!`,()=>`${n} 님이 Lv${crLv(i)}${j(''+crLv(i),'을','를')} 달성했습니다!`,()=>`${n} 님이 거대 보스 ${crP(B)}${j(B[0]||'이','을','를')} 쓰러뜨렸습니다!`])())}
  crSay(crFree(),crFill(crP(CRD.solo)))}
 // 화면 왼쪽 위의 채팅 칸: 마지막 네 줄. 위의 줄을 누르면 숨기고(UI.ch 0) 글을 누르면 채팅 창이 열린다
 const CRE=mkEl('div');CRE.id='cr38';$('ui').append(CRE);
@@ -5696,7 +5696,7 @@ UIT.stone=['c',96,96];UIT.stone_pile=['c',96,96];
 // ----- 보상 그림 -----
 function rwCells(r,sz=40,nm0){const o=mkEl('div',null,'rcs'),add=(ic,n,t,c)=>{const d=mkEl('div',null,'rwc'+(c||''));d.title=t;d.setAttribute('role','img');d.setAttribute('aria-label',`${t} ${n}`.trim());d.append(ic);if(n)d.append(mkEl('i',n));if(nm0)d.append(mkEl('b',t));o.append(d)};if(!r)return o;
  if(r.sh)add(uiIco(r.sh>=300&&UISK.stone_pile?'stone_pile':'stone',ICON.item,sz),(+r.sh).toLocaleString('en-US'),'스톤');
- for(const[id,,shy]of r.pet||[])if(SP[id])add(petMini(id,true,sz*1.22),'Lv1',(shy?'빛나는 ':'')+SP[id].n,shy?' shy':'');if(r.rand&&!r.pet){const c=petMini(r.rand.ids[0],false,sz*1.22);add(c,'?','무작위 펫')}
+ for(const[id,,shy]of r.pet||[])if(SP[id])add(petMini(id,true,sz*1.22),'Lv1',(shy?'S급 ':'')+SP[id].n,shy?' shy':'');if(r.rand&&!r.pet){const c=petMini(r.rand.ids[0],false,sz*1.22);add(c,'?','무작위 펫')}
  for(const[T,k]of r.gear||[])if(GT[T]&&GT[T][k])add(icoOf(T,k,sz),'',GT[T][k].n);for(const g of r.egg||[]){const i=uiIco('item_hotegg',ICON.item,sz);if(g>1)i.classList.add('e'+g);add(i,'',EGGN[g]||'알')}
  for(const[k,n]of r.item||[])if(ITEM[k])add(icoOf('item',k,sz),'×'+n,ITEM[k].n);for(const[k,n]of r.mat||[])if(MAT[k])add(icoOf('mat',k,sz),'×'+n,MAT[k].n);return o}
 // 큰 그림으로 「받았다」: 열려 있는 창 위에 덮는다
@@ -6581,6 +6581,18 @@ const NEV=[0,300,1000,3000],neOf=r=>{if(!r||!Array.isArray(r.egg))return r;const
 {const a=rwd,b=rwCells,c=gotBig,d=gotBar;rwd=function(r,...z){return a(neOf(r),...z)};rwCells=function(r,...z){return b(neOf(r),...z)};gotBig=function(r,...z){return c(neOf(r),...z)};gotBar=function(r,...z){return d(neOf(r),...z)}}
 eggOK=function(){return false};
 {const b0=boot;boot=function(){let n=0,t=[];try{const E=S.fl.eggs;if(Array.isArray(E)&&E.length){n=E.reduce((a,e)=>a+(NEV[e.r]||300),0);t.push(`알 ${E.length}개가 스톤 ${n.toLocaleString('en-US')}으로 바뀌었다.`)}delete S.fl.eggs;const H=S.fl.hm;if(H&&'nest'in H){if(H.nest>0){n+=2500;t.push('알 둥지는 산 값 스톤 2,500을 돌려받았다.')}delete H.nest}S.sh+=n}catch(e){}const r=b0.apply(this,arguments);if(t.length){save();hud();setTimeout(()=>toast(t.join('\n'),4200),6200)}return r}}
+
+/* ---------- 빛나는 펫 없애기, 1레벨 펫의 등급 (12-28) ----------
+   야생에서 빛나는 짐승이 나오지 않는다. 전에 잡은 빛나는 펫은 능력치와 성장률을 그대로 두고 이름만 보통으로 바꾼다. 상으로 주던 빛나는 펫(보상 표의 셋째 값 1)은 S급이 확정된 보통 펫이다
+   레벨 1에서 얻는 펫(야생, 상, 복권)의 등급은 V38.gr1 의 비율로 뽑는다. 레벨 2 이상의 야생은 전과 같다 */
+V35.shinyRate=0;mkShy=function(id,lv){return mk(id,lv)};
+{const i=ACH.findIndex(a=>a[0]=='s1');if(i>=0)ACH.splice(i,1)}
+const LV1G=V38.gr1||{S:4,A:14,B:32,C:30,D:20},LV1A={S:[1.105,1.16],A:[1.045,1.095],B:[.965,1.035],C:[.885,.955],D:[.79,.875]};
+function lv1Roll(m,fix){let k=fix;if(!k){let r=Math.random()*Object.values(LV1G).reduce((a,b)=>a+b,0);for(const q in LV1G){k=q;r-=LV1G[q];if(r<0)break}}const t=rnd(...LV1A[k]);
+ for(let n=0;n<6;n++){const a=m.g.reduce((x,y)=>x+y)/4;m.g=m.g.map(x=>+Math.max(.7,Math.min(1.28,x+t-a)).toFixed(2));if(grade(m)==k)break}m.hp=st(m).mhp;return m}
+{const g0=petGive;petGive=function(id,lv,top){const r=g0(id,lv,0);if(r)lv1Roll(r.m,top?'S':0);return r}}
+{const t0=tamed;tamed=function(t){const m=t0(t);return m&&(t.lv|0)<=1?lv1Roll(m):m}}
+{const b0=boot;boot=function(){try{for(const p of[...S.pets,...(S.box||[])])if(p.shy){delete p.shy;const n=String(p.name||'').replace(/^빛나는 /,'');if(!n||n==SP[p.id].n)delete p.name;else p.name=n}}catch(e){}return b0.apply(this,arguments)}}
 
 /* ---------- 기술 모션 ---------- 기술을 쓰면 무엇을 하는지 보이게 한다
    1) 발밑에 문양이 돌고 머리 위에 기술 이름이 크게 뜬다 (cast38) 2) 맞은 자리에 속성마다 다른 효과가 터진다 3) 회복, 강화, 약화, 독, 수면, 기절, 기 모으기, 흡수는 받은 쪽에 저마다의 효과가 나온다
