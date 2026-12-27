@@ -9,8 +9,8 @@ window.V38={
  fame:{pt:{win:1,ask:20,hunt:20,boss:50,giant:30,day:30,story:20},sale:{rank:4,off:.1},ranks:[
   {at:0,n:'떠돌이',d:''},
   {at:50,n:'새내기 사냥꾼',d:'초급 탑승서의 조건',rw:{sh:200,item:[['big',2]]}},
-  {at:300,n:'믿음직한 사냥꾼',d:'알 선물',rw:{sh:600,item:[['honey',2]],egg:[1]}},
-  {at:1000,n:'부족의 용사',d:'귀한 알 선물',rw:{sh:2000,egg:[2]}},
+  {at:300,n:'믿음직한 사냥꾼',d:'스톤 선물',rw:{sh:600,item:[['honey',2]],egg:[1]}},
+  {at:1000,n:'부족의 용사',d:'스톤 선물',rw:{sh:2000,egg:[2]}},
   {at:2500,n:'부족의 영웅',d:'중급 탑승서의 조건 · 상점 10% 싸게',rw:{sh:6000,egg:[2,2]}},
   {at:5000,n:'돌바람의 전설',d:'고급 탑승서의 조건',rw:{sh:15000,egg:[3]}}]},
  /* 펫 탑승서. n 이름, d 탈 수 있는 무리, pets 탈 수 있는 펫 (여기 적힌 것만 탈 수 있다. 펫은 주지 않는다. 직접 포획한다)
@@ -32,10 +32,10 @@ window.V38={
   noegg:['hyeonmu','baekho','jujak','cheongryong','silver_cragdragon','ruby_cragdragon','jade_cragdragon','river_cragdragon','cerulean_frill','cinder_frill','gold_frill','ruby_frill','fern_frill','tidehorn','jadehorn','emberhorn','silverhorn','lion_green','lion_tawny','lion_red','lion_gold','dino_blue','dino_yellow','dino_brown','dino_red','wyvern','mammoth','primelion','sunmane','moonmane','dawnwing','aurorabird'],
   rare:3}, // 지역 출현표에서 이 퍼센트보다 드문 펫은 「희귀한 짐승」, 발자국, 알, 의뢰로 앞당겨 만날 수 없다
  lv1: {rate:{1:.05,2:.04,3:.03,4:.02,5:.015}, wait:10}, // 1레벨 짐승: 희귀도마다 한 마리가 1레벨일 확률(굴과 사냥터는 0), 자동 사냥이 기다리는 초
- // 마을 복권: 한 장 값, 하루에 살 수 있는 수(0 이면 제한 없음), 등수마다 [확률, 상]. 1등은 골드레오(1레벨, 성장률 무작위)
+ // 마을 복권: 한 장 값, 하루에 살 수 있는 수(0 이면 제한 없음), 등수마다 [확률, 상]. 1등은 골드레오, 2등은 희귀 펫(영웅 등급 아래) 가운데 하나 (1레벨, 성장률 무작위)
  lotto: {price:200, day:0, rank:[
-  {p:.005,pets:['lion_gold']},
-  {p:.012,r:{sh:2000,egg:[2]}},{p:.05,r:{sh:1000}},{p:.2,r:{sh:150,item:[['big',1]]}}]},
+  {p:.003,pets:['lion_gold']},{p:.01,pets:['dusk','brook','sand','fang','flamecrest']},
+  {p:.03,r:{sh:2000}},{p:.07,r:{sh:600}},{p:.18,r:{sh:150,item:[['big',1]]}}]},
  /* ===== 1장 뒷이야기 (Lv5~13) ===== 밀림 퀘스트를 마친 뒤 타오름과 싸우기 전까지. 코드는 v38_story.js
     who 맡기는 사람, t 제목, d 퀘스트 창의 설명, ask 맡길 때, g 할 일, end 끝낼 때, rw 상, back:0 이면 돌아가지 않고 그 자리에서 끝난다
     ty 종류: spots 자리 찾기(at: 지역, 자리 0~1, 글, 덤비는 짐승), track 발자국을 차례로, gang 합동 공격으로 잡기, boss 우두머리, mat 재료, waves 이어지는 전투, calm 짐승 달래기, talks 여러 사람 만나기
@@ -189,7 +189,7 @@ window.V38={
    {id:'hg10',n:'레오 언덕',lv:[95,104],xp:2,mark:4,seed:410,tx:['dirt','sand','grass','water'],gr:'#d9b26a',gr2:'#e2cf98',dk:['o_crag','o_tree_v','o_boulder','o_tree_dry'],bgm:'grass',t:[['lion_green',3],['lion_tawny',4],['lion_red',2],['lion_gold',1]],boss:'lion_gold'},
    {id:'hg11',n:'얼음 왕국',lv:[105,114],xp:2,mark:4,seed:421,tx:['glacier','ice','snow','water'],gr:'#b8dcf0',gr2:'#9cc8e8',pc:'#eaf6ff',dk:['o_crag_ice','o_boulder_ice','o_tree_pine_snow'],bgm:'aurora',t:[['icegator',3],['frosthorn',3],['frostneck',2],['snowtiger',2]],boss:'steamback'},
    {id:'hg12',n:'별밤 끝',lv:[115,120],xp:1.8,mark:5,water:0,seed:432,tx:['stardust','starglass','stardust','water'],gr:'#3c2c5c',gr2:'#4c3a70',pc:'#5c4a80',dk:['o_crystal_star','o_boulder_star','o_crag_star'],bgm:'starfall',t:[['starhorn',3],['shadefang',3],['boltfang',3],['moonmane',1]],boss:'primelion'}],
-  trade:[[3,{item:[['big',3]],d:'체력 120 회복 약 세 개'}],[25,{egg:[2],d:'품고 걸으면 귀한 펫이 나온다'}],[120,{egg:[3],d:'품고 걸으면 빛나는 펫이 나온다'}],
+  trade:[[3,{item:[['big',3]],d:'체력 120 회복 약 세 개'}],[25,{item:[['elixir',3]],d:'체력을 모두 회복하는 약 세 개'}],
    [45,{gear:[['wep','g65']]}],[45,{gear:[['arm','g65']]}],[45,{gear:[['acc','g65']]}],[90,{gear:[['wep','g80']]}],[90,{gear:[['arm','g80']]}],[90,{gear:[['acc','g80']]}],
    [150,{gear:[['wep','g95']]}],[150,{gear:[['arm','g95']]}],[150,{gear:[['acc','g95']]}],[240,{gear:[['wep','g110']]}],[240,{gear:[['arm','g110']]}],[240,{gear:[['acc','g110']]}]]},
  /* 여러 층으로 된 굴. list 의 f 는 2층부터 차례로 {k 종류(n 보통, h 레벨업 명당, r 쉼터, b 맨 아래층), lv 레벨, th 모습(theme), t 나오는 짐승, chest 상자 둘, boss 명당의 우두머리}

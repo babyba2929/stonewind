@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-27 15:13 KST'</script>
+<script>window.__BUILD='2026-12-27 16:06 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -1964,7 +1964,7 @@ function gait(key,src,r,dir,man,M=GC){let G=M.get(key);if(G!==undefined){if(G)G.
     const tp=Math.min(...legs.map(l=>l.t))+P,bt=Math.round(Math.max(...legs.map(l=>l.t+(l.f-l.t)*.62)))+P,al=v=>v>>>24>200;for(let y=tp;y<bt;y++){let a=-1;for(let x=0;x<W;x++)if(al(o[y*W+x])){if(a>=0&&x-a>1&&x-a<=H*.09)for(let u=a+1;u<x;u++){const i=(y-P)*w+u-P;if(m[i])o[y*W+u]=s[i]}a=x}}}
    cv.push(bmOf(new ImageData(new Uint8ClampedArray(o.buffer),W,HH)));bb.push(bob)}
   G={cv,ax:ax+P,ay:ay+P,n:legs.length,bob:bb};M.set(key,G);return G}catch(e){return null}}
-const gf=ph=>Math.floor((ph%1+1)%1*GF);
+const GAIT0=gait,gf=ph=>Math.floor((ph%1+1)%1*GF);
 function drawG(c,G,ph,u,x,y,k){const i=G.cv[gf(ph)];c.save();c.translate(x,y);c.scale(k,k);c.imageSmoothingEnabled=false;c.drawImage(i,-G.ax/u,-G.ay/u,i.width/u,i.height/u);c.restore()}
 const artOf=(id,d,b)=>`m_${id}_${d&&AT[`m_${id}_${d}`]?d:b}`,gaitA=n=>gait(n,sheetOf(AT[n]),AT[n],n.slice(n.lastIndexOf('_')+1),n[0]=='h');
 // 걷는 그림을 쉬는 틈에 미리 만들어 두어, 처음 걸을 때 끊기지 않게 한다
@@ -3148,7 +3148,7 @@ const BACKRE=/^(취소|뒤로|닫기|나가기|나간다|다음에|아니오|물
 const RFX=new Map;let RFXB=0,RFXC=null;
 function rideFix(m,hd,dir,pal,d8){if(RFXB||!V35.rideFix)return null;const cq=CUST[m.id],f=cq?frameOf(cq,d8||(dir==3?'n':'s')+(hd<0?'w':'e'),'idle',0)[0]:null,key=m.id+'|'+(d8||dir)+'|'+hd+'|'+(pal&&pal.k),
   sig=cq?[cq.fr.length,cq.o.s,cq.o.dx,cq.o.dy,cq.o.seat,f?f[8]:'',f?f[9]:'',f?f[10]:'',CUST['h_'+(pal&&pal.k)]?1:0].join():'-';
- const v=RFX.get(key);if(v&&v.sig==sig)return v;
+ const k2=key+'~'+sig+(f?'~'+f.slice(2,6).join():''),v=RFX.get(k2);if(v)return v;if(rfWait(m))return null;
  RFXB=1;let o=null;try{const Z=320,X=160,Y=270,cv=RFXC||(RFXC=document.createElement('canvas'));cv.width=cv.height=Z;const c=cv.getContext('2d',{willReadFrequently:true});
   const grab=k=>{c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.clearRect(0,0,Z,Z);window.RNO=k;try{rider(c,m,X,Y,1,hd,dir,0,false,pal,d8,null)}finally{window.RNO=0}return c.getImageData(0,0,Z,Z).data};
   const M=grab('m'),C=grab('c');let x0=Z,y0=Z,x1=-1,y1=-1,n=0;for(let y=0;y<Z;y++)for(let x=0;x<Z;x++)if(M[(y*Z+x)*4+3]>40){n++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
@@ -3159,7 +3159,7 @@ function rideFix(m,hd,dir,pal,d8){if(RFXB||!V35.rideFix)return null;const cq=CUS
    const leg=la?lb/la:0;
    if(back)top=!beh&&(hid(.62,0)>.08||leg>(V35.rideLeg==null?.45:V35.rideLeg))?1:0;else{const mx=Math.round(h*.7);while(lift<mx&&hid(.42,lift)>.25)lift++;if(lift)lift+=1}
    const ft=rideFit(c,Z,M,C,[x0,y0,x1,y1],lift,back,m,hd,d8||(dir==3?'n':'s')+(hd<0?'w':'e'),beh);
-   o={sig,lift:lift-ft[1],dx:ft[0],top,leg:+leg.toFixed(2),box:[x0-X+ft[0],y0-Y,x1-X+ft[0],y1-Y],fit:ft}}}catch(e){console.warn('rideFix',e)}RFXB=0;if(o)RFX.set(key,o);return o}
+   o={sig,lift:lift-ft[1],dx:ft[0],top,leg:+leg.toFixed(2),box:[x0-X+ft[0],y0-Y,x1-X+ft[0],y1-Y],fit:ft}}}catch(e){console.warn('rideFix',e)}RFXB=0;if(o){RFX.set(k2,o);rfSave()}return o}
 /* 몸에 붙여 앉히기: 탄 사람의 다리(아래 38%)가 펫 몸과 겹치는 비율이 V35.rideHug 에 못 미치면, 겹칠 때까지 몸 쪽으로(가로) 그리고 등 쪽으로(아래로) 가장 조금만 옮긴다.
    윗몸이 펫 몸을 새로 많이 가리거나(머리를 덮는 것), 앞 덮개에 얼굴이 가리는 자리는 피한다. 앞뒤 모습(s, n)은 몸의 가운데에 앉힌다. 돌려주는 값: [가로, 아래로, 전 비율, 뒤 비율] (배율 1의 픽셀) */
 function rideFit(c,Z,M,C,bx4,lift,back,m,hd,d,beh){const no=[0,0],T=V35.rideHug==null?.88:V35.rideHug;if(!T||beh)return no;const[x0,y0,x1,y1]=bx4,h=y1-y0+1;
@@ -4224,7 +4224,7 @@ if(C3&&W34.ok){const H=k=>[C3.hubs[k].x,C3.hubs[k].y],[bx,by]=C3.start,rest=asyn
  art('i_meteor','별똥돌',[mx,my],{art:'o_meteor',s:1.6,hy:150,glow:'rgba(150,130,255,.9)'},async function(){const t0=today();if(S.fl.met===t0)return talk(['별똥돌이 낮게 웅웅거린다. 오늘은 더 떨어질 조각이 없어 보인다. 내일 다시 오자.']);S.fl.met=t0;const n=ri(1,3);snd('level');await talk(['하늘에서 떨어진 커다란 돌이다. 가만히 두드리자 맑은 소리가 나며 조각이 떨어졌다.','얻은 것: '+rwd({mat:[['starstone',n]]})]);save();hud()});
  art('h_ribs','커다란 갈비뼈',at36(ox+1,oy+1),{art:'o_bone_ribs',s:1.45,hy:124,rw:{mat:[['fossil',5]]},say:['바닷가에 산만 한 짐승의 갈비뼈가 솟아 있다.','뼈 사이에 들어가 보니 배 속만큼이나 넓다.']},function(){return hideFind(this)});
  art('h_skull','고대 짐승의 머리뼈',at36(gx+1,gy+1),{art:'o_bone_skull',s:1.35,hy:78,rw:{sh:2000,mat:[['core',1]]},say:['태초의 숲 한가운데 머리뼈가 누워 있다. 눈구멍에서 꽃이 자란다.','이빨 하나가 아직도 날카롭게 빛난다.']},function(){return hideFind(this)});
- for(const[k,at,o]of[['h_wave',zspot('isle',.06),{rw:{sh:900,mat:[['shell',5]]},say:['모래톱에 먼 바다에서 떠내려온 통나무배가 묻혀 있다.','배 바닥에 조개껍데기로 만든 돈이 그대로 있다.']}],['h_giantfoot',zspot('primal',.55),{heal:1,rw:{mat:[['giantheart',1]]},say:['거인의 발자국이다! 빗물이 고여 작은 연못이 되었다.']}],['h_wish',zspot('starfall',.93),{rw:{egg:[3]},say:['별똥별이 떨어진 자리마다 돌이 둥글게 놓여 있다. 누군가 소원을 빈 모양이다.','돌 한가운데에 반짝이는 알이 놓여 있다.']}]])addOb(k,'spot','',at,function(){return hideFind(this)},{...o,c3:1});
+ for(const[k,at,o]of[['h_wave',zspot('isle',.06),{rw:{sh:900,mat:[['shell',5]]},say:['모래톱에 먼 바다에서 떠내려온 통나무배가 묻혀 있다.','배 바닥에 조개껍데기로 만든 돈이 그대로 있다.']}],['h_giantfoot',zspot('primal',.55),{heal:1,rw:{mat:[['giantheart',1]]},say:['거인의 발자국이다! 빗물이 고여 작은 연못이 되었다.']}],['h_wish',zspot('starfall',.93),{rw:{egg:[3]},say:['별똥별이 떨어진 자리마다 돌이 둥글게 놓여 있다. 누군가 소원을 빈 모양이다.','돌 한가운데에 스톤이 수북이 쌓여 있다.']}]])addOb(k,'spot','',at,function(){return hideFind(this)},{...o,c3:1});
  for(const[k,z,fr,rw]of[['c_isle0','isle',.35,{sh:1500,item:[['elixir',2]]}],['c_primal0','primal',.22,{sh:2200,mat:[['fossil',4]]}],['c_primal1','primal',.8,{sh:2000,item:[['elixir',3]],mat:[['starstone',1]]}],['c_starfall0','starfall',.3,{sh:3000,mat:[['starstone',4]]}],['c_starfall1','starfall',.7,{sh:3000,mat:[['core',1],['moonshard',4]]}]])addOb(k,'chest','보물상자',zspot(z,fr),function(){return chestOpen(this)},{c3:1,rw,hide(){return!!S.fl[this.v34]}});
  if(MAPS.abyss){const M=MAPS.abyss;addOb('c_abyss','chest','보물상자',cspot(M,29,11),function(){return chestOpen(this)},{c3:1,M,rw:{sh:6000,mat:[['starstone',6],['core',2]],gear:[['arm','starmail']]},hide(){return!!S.fl[this.v34]}});
   [['starstone','#c79bff',8,12],['fossil','#ffe2b0',15,5],['starstone','#c79bff',23,10],['fossil','#ffe2b0',26,12]].forEach(([m,c,x,y],i)=>addOb('g_abyss'+i,'node','',cspot(M,x,y),function(){return nodeTake(this)},{c3:1,M,m,c,z:'abyss',hide(){return!nodeOn(this)}}))}
@@ -5380,7 +5380,7 @@ const lv1How=p=>p>=.008?'잘 나옴':p>=.002?'보통':'드묾';
 // 레벨 1을 얻는 다른 길
 function lv1Etc(id){const o=[],has=r=>((r&&r.pet)||[]).some(p=>p[0]==id);for(const q of V35.stages||[])if(has(q.rw))o.push(`이벤트 「${q.n}」 처음 깨기`);for(const f in V35.tower||{})if(has(V35.tower[f]))o.push(`도전의 돌탑 ${f}층`);for(const[l,r]of V35.level||[])if(has(r))o.push(`레벨 ${l} 선물`);
  for(const k in V35.ach||{})if(has(V35.ach[k])){const a=ACH.find(a=>a[0]==k);if(a)o.push(`업적 「${a[1]}」`)}for(const k in V35.bossPet||{})if(V35.bossPet[k][0]==id&&BOSS[k])o.push(`${BOSS[k].n} 처음 이기기`);(V35.attend||[]).forEach((r,i)=>{if(has(r))o.push(`출석 ${i+1}번째`)});if(RD38)for(const T of RD38.tiers)if((T.gift||[]).includes(id))o.push(`${T.n} 선물로 고르기`);
- const hg=Object.keys(MAPS).filter(z=>MAPS[z].hg&&!MAPS[z].base38&&MAPS[z].enc&&MAPS[z].enc.t.some(e=>e[0]==id)).map(z=>MAPS[z].n),wild=lv1Zones(id).some(q=>!q.night)||spZid(id).some(z=>MAPS[z].enc&&!MAPS[z].hg);if(wild)o.push('나오는 지역에서 얻은 알');else if(hg.length)o.push(`사냥터 「${hg[0]}」에서 얻은 알`);return o}
+ const hg=Object.keys(MAPS).filter(z=>MAPS[z].hg&&!MAPS[z].base38&&MAPS[z].enc&&MAPS[z].enc.t.some(e=>e[0]==id)).map(z=>MAPS[z].n),wild=lv1Zones(id).some(q=>!q.night)||spZid(id).some(z=>MAPS[z].enc&&!MAPS[z].hg);if(window.V38&&V38.lotto)V38.lotto.rank.forEach((r,i)=>{if((r.pets||[]).includes(id))o.push(`마을 복권 ${i+1}등`)});return o}
 const capBoss=id=>Object.keys(BOSS).find(k=>BOSS[k].sp==id&&BOSS[k].cap);
 {const t0=tamed;tamed=function(t){const g=[...t.g],m=t0(t);if(m&&!t.shy&&capBoss(t.id))m.g=g;return m}}
 
@@ -6193,12 +6193,12 @@ const vlLabs=(at,same,inb,lab)=>{if(VL38)for(const k in VB38){const b=VB38[k],[X
    저장: S.fl.lt {d 날짜, n 오늘 산 수, w 1등 횟수} */
 const LT38=window.V38&&V38.lotto||null;
 const ltS=()=>{const d=today(),o=S.fl.lt||(S.fl.lt={d,n:0});if(o.d!=d){o.d=d;o.n=0}return o};
-const ltPets=()=>LT38.rank[0].pets.filter(k=>SP[k]);
-// 등수를 뽑는다: 0~3 이면 1~4등, -1 이면 꽝
+const ltPets=(k=0)=>(LT38.rank[k].pets||[]).filter(k=>SP[k]);
+// 등수를 뽑는다: 0~4 이면 1~5등, -1 이면 꽝
 function ltRoll(){let r=Math.random();for(let i=0;i<LT38.rank.length;i++){r-=LT38.rank[i].p;if(r<0)return i}return-1}
 if(LT38){const s=mkEl('style');s.textContent=`#win .lt38{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;height:100%;min-height:0}#win .lt38 .tk{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:8px;padding:12px;border-radius:14px;background:linear-gradient(160deg,#7a5426,#4b2f14);border:2px solid #e8b85a;min-height:0}#win .lt38 .tk h3{margin:0;text-align:center;font:400 19px 'Jua',sans-serif;color:#ffe9a8}
 #win .lt38 .cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;min-height:104px}#win .lt38 .cs button{all:unset;box-sizing:border-box;display:grid;place-items:center;border-radius:12px;background:#a99d8a;border:2px solid #5e5343;box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -5px 0 rgba(0,0,0,.25);font:400 34px 'Jua',sans-serif;color:#5e5343;cursor:pointer;-webkit-tap-highlight-color:transparent}#win .lt38 .cs button.op{background:rgba(0,0,0,.35);border-color:#e8b85a;box-shadow:none;cursor:default}#win .lt38 .cs button.wn{background:rgba(255,211,77,.28);border-color:#ffd34d}#win .lt38 .cs button.of{opacity:.45;cursor:default}#win .lt38 .cs button:focus-visible{outline:3px solid #fff}
-#win .lt38 .say{margin:0;text-align:center;min-height:22px;font:400 16px 'Jua',sans-serif;color:#fff3d0}#win .lt38 .by{min-height:48px;font-size:17px}#win .lt38 .pz{display:grid;grid-auto-rows:minmax(0,1fr);gap:6px;min-height:0}#win .lt38 .pz>div{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 10px;border-radius:10px;background:rgba(0,0,0,.28);border:1px solid rgba(201,162,94,.4)}#win .lt38 .pz>div.t1{border:2px solid #ffd34d;background:rgba(255,211,77,.13)}#win .lt38 .pz b{font:400 17px 'Jua',sans-serif;color:#ffe066}#win .lt38 .pz small{font:400 13px 'Jua',sans-serif;color:#cbb896}#win .lt38 .pz .rcs{justify-content:flex-start;gap:8px}#win .lt38 .pt{display:flex;gap:1px;overflow:hidden}#win .lt38 .t1>div:nth-child(2){display:flex;align-items:center;gap:9px}#win .lt38 .t1 small{font-size:15px;color:#fff}`;document.head.append(s)}
+#win .lt38 .say{margin:0;text-align:center;min-height:22px;font:400 16px 'Jua',sans-serif;color:#fff3d0}#win .lt38 .by{min-height:48px;font-size:17px}#win .lt38 .pz{display:grid;grid-auto-rows:minmax(0,1fr);gap:6px;min-height:0}#win .lt38 .pz>div{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 10px;border-radius:10px;background:rgba(0,0,0,.28);border:1px solid rgba(201,162,94,.4)}#win .lt38 .pz>div.t1{border:2px solid #ffd34d;background:rgba(255,211,77,.13)}#win .lt38 .pz b{font:400 17px 'Jua',sans-serif;color:#ffe066}#win .lt38 .pz small{font:400 13px 'Jua',sans-serif;color:#cbb896}#win .lt38 .pz .rcs{justify-content:flex-start;gap:14px}#win .lt38 .pz .rwc{display:flex;align-items:center;gap:5px}#win .lt38 .pz .rwc i{position:static;font-size:16px}#win .lt38 .pt{display:flex;gap:1px;overflow:hidden}#win .lt38 .t1>div:nth-child(2){display:flex;align-items:center;gap:9px}#win .lt38 .t1 small{font-size:15px;color:#fff}`;document.head.append(s)}
 /* 1등 축하: 화면 전체를 덮는다. 빛줄기, 색종이, 스톤이 쏟아지고 여러 나라 말로 축하한다
    복권을 연달아 누르다 지나치지 않게 LTJ 밀리초 동안은 무엇을 눌러도 닫히지 않고, 그 뒤에 나오는 「확인」으로만 닫힌다 */
 const LTJ=3200,LTW=['축하합니다!','Congratulations!','おめでとう!','恭喜中奖!','¡Felicidades!','Félicitations !','Glückwunsch!','Parabéns!','Поздравляем!','Chúc mừng!','Congratulazioni!','مبروك!'];
@@ -6213,17 +6213,17 @@ function ltJack(pet,box){const o=mkEl('div'),ry=mkEl('div',null,'ry'),cv=mkEl('c
  let l=performance.now(),run=1;const step=()=>{if(!run)return;const t=performance.now(),d=Math.min(.05,(t-l)/1000);l=t;x.clearRect(0,0,W0,H0);for(const p of P){p.y+=p.v*d;p.a+=p.s*d;p.x+=Math.sin(p.a)*22*d;if(p.y>H0+20){p.y=-20;p.x=Math.random()*W0}x.save();x.translate(p.x,p.y);if(p.k)uiDraw(x,'stone',-11,-11,22,22);else{x.rotate(p.a);x.scale(1,Math.abs(Math.cos(p.a*1.6))*.9+.1);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.w/3,p.w,p.w*.66)}x.restore()}requestAnimationFrame(step)};if(!reduce)step();
  const T=[['win',0],['catch',900],['level',1700],['win',2500]].map(([s,t])=>setTimeout(()=>snd(s),t));
  setTimeout(()=>{const b=btn('확인',()=>{run=0;T.forEach(clearTimeout);removeEventListener('keydown',keys,true);snd('tap');o.remove()});ok.append(b);b.focus({preventScroll:true})},LTJ)}
-function lottoWin(){dlgOff();return new Promise(res=>{let tk=null,note='',pi=0;const shut=()=>{if(tk&&!tk.o.every(v=>v)&&tk.k>=0){tk.o=[1,1,0];return open(2)}winShut();save();hud();res()},P=ltPets(),
- pic=(k,pet)=>k==0?petMini(pet||P[0],true,58):k==1?rwCells({egg:[2]},50).querySelector('.rwc').firstChild:k==2?uiIco('stone_pile','',52):k==3?uiIco(UISK.item_big?'item_big':'item_herb','',50):uiIco('item_material','',50),
+function lottoWin(){dlgOff();return new Promise(res=>{let tk=null,note='',pi=0;const shut=()=>{if(tk&&!tk.o.every(v=>v)&&tk.k>=0){tk.o=[1,1,0];return open(2)}winShut();save();hud();res()},P=ltPets(),P2=ltPets(1),
+ pic=(k,pet)=>k==0?petMini(pet||P[0],true,58):k==1?petMini(pet||P2[0],true,58):k==2?uiIco('stone_pile','',52):k==3?uiIco('stone','',48):uiIco(UISK.item_big?'item_big':'item_herb','',50),
  open=i=>{if(!tk||tk.o[i])return;tk.o[i]=1;snd('tap');if(tk.o.every(v=>v)){if(tk.k<0)note='꽝! 다음 기회에';else{note=`${tk.k+1}등 당첨!`;if(tk.k)snd('level')}}draw();if(tk.o.every(v=>v)&&tk.k>=0){if(!tk.k)return ltJack(tk.pet,tk.at);gotBig(tk.r);const g0=$('win').querySelector('.gotb');if(g0){g0.querySelector('h3').textContent=note;g0.style.pointerEvents='none';setTimeout(()=>{g0.style.pointerEvents=''},700)}}},
- buy=()=>{const o=ltS();if(S.sh<LT38.price||LT38.day&&o.n>=LT38.day)return;S.sh-=LT38.price;o.n++;const k=ltRoll(),R=k<0?null:LT38.rank[k];let r=null,pet=null;if(k==0){pet=pick(P);r={pet:[[pet,1]]};o.w=(o.w|0)+1}else if(R){r={...R.r};if(r.egg&&typeof rwOk=='function'&&!rwOk(r)){delete r.egg;r.sh=(r.sh||0)+1500}}
-  let c;if(k>=0)c=[k,k,k];else{const a=[0,1,2,3].sort(()=>Math.random()-.5);c=Math.random()<.5?[a[0],a[0],a[1]]:[a[0],a[1],a[2]];c.sort(()=>Math.random()-.5)}
+ buy=()=>{const o=ltS();if(S.sh<LT38.price||LT38.day&&o.n>=LT38.day)return;S.sh-=LT38.price;o.n++;const k=ltRoll(),R=k<0?null:LT38.rank[k];let r=null,pet=null;if(R&&R.pets){pet=pick(ltPets(k));r={pet:[[pet,1]]};if(!k)o.w=(o.w|0)+1}else if(R)r={...R.r};
+  let c;if(k>=0)c=[k,k,k];else{const a=[0,1,2,3,4].sort(()=>Math.random()-.5);c=Math.random()<.5?[a[0],a[0],a[1]]:[a[0],a[1],a[2]];c.sort(()=>Math.random()-.5)}
   tk={k,r,pet,c,o:[0,0,0]};note='돌을 문질러 보자';const n0=S.pets.length;if(r)rwd(r);tk.at=S.pets.length>n0?0:1;snd('buy');save();hud();draw()},
  draw=()=>{const o=ltS(),w=winOpen('복권',2,shut),C=mkEl('div',null,'lt38 ev38'),T=mkEl('div',null,'tk'),cs=mkEl('div',null,'cs'),Z=mkEl('div',null,'pz'),left=LT38.day?LT38.day-o.n:Infinity,done=!tk||tk.o.every(v=>v);
-  T.append(mkEl('h3','같은 그림 셋이면 당첨'));for(let i=0;i<3;i++){const b=mkEl('button',tk&&tk.o[i]?null:'?');b.type='button';if(tk&&tk.o[i]){b.append(pic(tk.c[i],tk.c[i]==0?tk.pet||P[pi%P.length]:0));b.className='op'+(done&&tk.k>=0?' wn':'')}else if(!tk)b.className='of';b.setAttribute('aria-label',tk&&tk.o[i]?`${i+1}번째 돌, 열림`:`${i+1}번째 돌 문지르기`);b.onclick=()=>open(i);cs.append(b)}
+  T.append(mkEl('h3','같은 그림 셋이면 당첨'));for(let i=0;i<3;i++){const b=mkEl('button',tk&&tk.o[i]?null:'?');b.type='button';if(tk&&tk.o[i]){b.append(pic(tk.c[i],tk.c[i]==tk.k?tk.pet:0));b.className='op'+(done&&tk.k>=0?' wn':'')}else if(!tk)b.className='of';b.setAttribute('aria-label',tk&&tk.o[i]?`${i+1}번째 돌, 열림`:`${i+1}번째 돌 문지르기`);b.onclick=()=>open(i);cs.append(b)}
   const p=mkEl('p',note||'돌 셋을 문질러 보자','say');p.setAttribute('role','status');T.append(cs,p);
   if(done){const b=btn(left>0?`한 장 사기 (${LT38.price}스톤)${LT38.day?` · 오늘 ${left}장 남음`:''}`:'오늘은 다 샀다. 내일 다시 오자',buy,left<1||S.sh<LT38.price);b.classList.add('by');T.append(b)}else{const b=btn('한 번에 문지르기',()=>{for(let i=0;i<2;i++)if(!tk.o[i])tk.o[i]=1;const j=tk.o.indexOf(0);j<0?draw():open(j)});b.classList.add('by');T.append(b)}
-  LT38.rank.forEach((R,k)=>{const d=mkEl('div',null,k?'':'t1'),t=mkEl('div');if(!k){const q=mkEl('div',null,'pt');for(const id of P.slice(0,5))q.append(petMini(id,true,34));t.append(q,mkEl('small',P.length>1?'이 가운데 한 마리 (1레벨)':`${SP[P[0]].n} (1레벨)`))}else t.append(rwCells(R.r,30));d.append(mkEl('b',`${k+1}등`),t,mkEl('small',(R.p*100).toFixed(1)+'%'));Z.append(d)});
+  LT38.rank.forEach((R,k)=>{const d=mkEl('div',null,k?'':'t1'),t=mkEl('div');if(R.pets){const L=ltPets(k),q=mkEl('div',null,'pt');for(const id of L.slice(0,5))q.append(petMini(id,true,34));t.append(q);if(L.length<2)t.append(mkEl('small',SP[L[0]].n))}else t.append(rwCells(R.r,30));d.append(mkEl('b',`${k+1}등`),t,mkEl('small',(R.p*100).toFixed(1)+'%'));Z.append(d)});
   C.append(T,Z);w.append(C)};draw()})}
 if(LT38&&VL38&&VB38.lotto){PALS.lotto={k:'stall',skin:'#e0a878',fur:'#c9962e',spot:'#fff',hair:'#5a2e1a'};addNpc34('lotto','복권 장수 또또','lotto',vlSpot(['lotto',1,1]),async()=>{await talk(['또또: 돌 셋만 문질러 봐! 같은 그림 셋이면 당첨이야.']);await lottoWin()})}
 
@@ -6396,13 +6396,12 @@ addEventListener('keydown',e=>{if(!window.LK38)return;if(e.key=='Escape'){e.prev
  {const a0=autoUI;autoUI=function(){const x=a0.apply(this,arguments);dress();return x}}
  const u0=ui;ui=function(){const x=u0.apply(this,arguments);if(B)for(const b of r.children){const k=b.dataset.ic;if(!k)continue;if(b.dataset.on!=(UISK[k]?1:0)){b.dataset.on=UISK[k]?1:0;b.querySelector('.uic')&&b.querySelector('.uic').remove();if(UISK[k])b.prepend(uiIco(k,'',28))}if(k=='icon_pet')b.disabled=!S.pets.length}return x}}
 
-/* ---------- 초반 알 ---------- 1장(타오름)을 마치기 전에는 전투와 길에서 알이 나오지 않는다. 흔한 펫(리프러너, 브라운보어 따위)이 저절로 들어와 자리를 채우던 것을 막는다
-   그 전에 이미 품고 있던 알은 스톤 300으로 바꾼다. 이 판을 처음 켤 때 한 번만 한다(그 뒤에 복권 2등이나 투기장에서 받은 알까지 바꾸면 안 된다) */
-function eggOK(){return S.q>=4}
+// 알은 없앴다 (v38_noegg.js)
+function eggOK(){return false}
 /* ---------- 스톤 지급 ---------- 한 번만. 새로 시작한 저장에는 주지 않는다. S.fl.gs[이름] */
 const GS38={d1227:20000};
-{const b0=boot;boot=function(){const old=S.intro;const r=b0.apply(this,arguments);let n=0,e=0;const G=S.fl.gs||(S.fl.gs={});const first=!G.d1227;for(const k in GS38)if(!G[k]){G[k]=1;if(old)n+=GS38[k]}
- if(first&&!eggOK()&&Array.isArray(S.fl.eggs)&&S.fl.eggs.length){e=S.fl.eggs.length;S.fl.eggs=[];S.sh+=e*300}S.sh+=n;save();if(n||e){hud();setTimeout(()=>toast([n?`스톤 ${n.toLocaleString('en-US')}을 받았다!`:'',e?`알 ${e}개는 스톤 ${e*300}으로 바뀌었다.`:''].filter(Boolean).join('\\n'),4000),1600)}return r}}
+{const b0=boot;boot=function(){const old=S.intro;const r=b0.apply(this,arguments);let n=0;const G=S.fl.gs||(S.fl.gs={});for(const k in GS38)if(!G[k]){G[k]=1;if(old)n+=GS38[k]}
+ S.sh+=n;save();if(n){hud();setTimeout(()=>toast([n?`스톤 ${n.toLocaleString('en-US')}을 받았다!`:''].filter(Boolean).join('\\n'),4000),1600)}return r}}
 
 /* ---------- 땅 조각을 워커에서 만들기 ----------
    걸으면 앞쪽의 땅 조각(256×128)을 1초에 대여섯 개씩 새로 만든다. 하나에 PC 에서도 16ms(많으면 49ms) 걸려, 화면을 그리는 쪽에서 하면 폰에서는 걷는 내내 끊긴다.
@@ -6481,6 +6480,84 @@ function pcF(q,f){const M=q.pc&&q.pc.q===q?q.pc:(q.pc=Object.assign(new Map,{q})
 setInterval(()=>{if(PCS<=PCMB)return;const L=[...PCL].filter(p=>LZU.n-p.t>2).sort((a,b)=>a.t-b.t),F=[];for(const p of L){if(PCS<=PCMB*.7)break;PCL.delete(p);PCS-=p.mb;if(p.own.get(p.key)===p)p.own.delete(p.key);F.push(p.im)}bmFree(F)},2500);
 // 폰이 그림판을 잃었다가 되찾으면 화면 맞추기부터 다시 한다
 cv.addEventListener('contextrestored',()=>{W=0;fit();LCHUNK.clear()});
+
+/* ---------- 필드에서 오래 놀면 끊기던 것 ----------
+   까닭: 펫 한 종의 묶음 그림은 8MB쯤인데, 그 가운데 다섯에 넷은 전투 동작(공격, 맞기, 쓰러지기, 기뻐하기)이다. 필드에는 야생, 내 펫, 다른 사냥꾼의 펫까지 스무 종 넘게 나와서
+   묶음을 두는 한도(LZMB 80MB, 아홉 종)를 넘고, 그때부터 비우고 다시 받아 푸는 일이 1분에 백 번 넘게 되풀이됐다. 전투에는 몇 종만 나오니 끊기지 않았다
+   고침: 필드에서는 서 있기와 걷기 칸만 담은 묶음(한 종 2MB쯤)을 쓴다. 칸을 고르는 일은 워커가 한다. 전투가 시작되면 온전한 묶음을 받고, 끝나면 받아 두었던 필드 묶음으로 돌아간다. 그림은 같다 */
+const FL38={w:null,off:typeof Worker!='function'||typeof OffscreenCanvas!='function'||typeof createImageBitmap!='function'||!OffscreenCanvas.prototype.transferToImageBitmap,n:0,Q:new Map,made:0,full:0};
+function flInit(){const w=FL38.w=new Worker(URL.createObjectURL(new Blob([`onmessage=async e=>{const m=e.data;try{const im=await createImageBitmap(m.b),o=new OffscreenCanvas(m.w,m.h),x=o.getContext('2d',{willReadFrequently:true});for(const[a,b,c,d,p,q]of m.L)x.drawImage(im,a,b,c,d,p,q,c,d);im.close();const r=o.transferToImageBitmap();postMessage({n:m.n,r},[r])}catch(x){postMessage({n:m.n,e:String(x&&x.message||x)})}}`],{type:'text/javascript'})));
+ const fail=t=>{FL38.off=true;console.warn('그림 워커',t);for(const f of FL38.Q.values())f(null);FL38.Q.clear()};w.onerror=e=>fail(e.message);w.onmessage=e=>{const m=e.data,f=FL38.Q.get(m.n);FL38.Q.delete(m.n);if(m.e)console.warn('그림 워커',m.e);f&&f(m.r||null)}}
+// 묶음 정보 p 에서 전투 칸을 뺀 새 자리를 정한다. 뺄 것이 없으면 null
+function flPlan(p){const A=p.act||[],K=p.fr.map((f,i)=>f&&!LZACT.test(A[i]||'')?i:-1).filter(i=>i>=0);if(!K.length||K.length>=p.fr.filter(f=>f).length||p.fr.some(f=>f&&f.cv))return null;
+ K.sort((a,b)=>p.fr[b][3]-p.fr[a][3]);const fr=p.fr.map(()=>null),L=[];let x=0,y=0,h=0,w=0;for(const i of K){const f=p.fr[i];if(x+f[2]>2048){y+=h+2;x=0;h=0}fr[i]=[x,y,...f.slice(2)];L.push([f[0],f[1],f[2],f[3],x,y]);x+=f[2]+2;h=Math.max(h,f[3]);w=Math.max(w,x)}return{fr,L,w:Math.ceil(w),h:Math.ceil(y+h)}}
+const flCut=(b,P)=>new Promise(r=>{if(FL38.off)return r(null);try{if(!FL38.w)flInit();const n=++FL38.n;FL38.Q.set(n,r);FL38.w.postMessage({n,b,L:P.L,w:P.w,h:P.h})}catch(e){FL38.off=true;r(null)}});
+// 다른 사냥꾼으로 나오는 주인공 그림(한 벌 10MB)도 같다. 내 주인공과 파티는 온전한 묶음을 쓴다(v38_light.js 의 lgMine 이 바꾼다)
+// 필드 묶음을 받는다. 못 받으면 null (그러면 예전처럼 온전한 묶음)
+async function flGet(k,z){const r=z.r;let p=null,b=null,ck=null;const e=!z.raw&&EXT.bk&&EXT.bk[r.id];
+ if(e&&e.s==lzSig(r)){p=e.p;if(!flPlan(p))return null;b=await lzSlot(async()=>{const o=extOpt();o.cache='default';const a=await fetch(`${EXTD}baked/${e.f}?h=${e.h}`,o);return a.ok?a.blob():null});ck=[e.z]}
+ else if(!z.raw){const c=await cutTx('readonly',s=>s.get(r.id)).catch(()=>null);if(c&&c.s==lzSig(r)&&c.b){p=c.p;b=c.b;ck=[c.z,()=>cutTx('readwrite',s=>s.delete(r.id))]}}
+ const P=p&&b&&flPlan(p);if(!P)return null;const im=await flCut(b,P);if(!im)return null;if(!z.ck){z.ck=1;lzCheck(k,...ck)}FL38.made++;const q=lzRec({...p,fr:P.fr},im);q.lite=1;return q}
+{const g0=lzGet;lzGet=async function(k,z){if(z.wl){z.wl=0;if(!FL38.off&&!window.BAKE38)try{const q=await flGet(k,z);if(q){if(z.lt&&z.lt!==q)lzShut(z.lt);z.lt=q;return q}}catch(e){}}FL38.full++;return g0(k,z)};
+ const n0=extNeed;extNeed=function(k){const z=LZ&&LZ[k];if(z&&!z.p&&(k[1]!='_'||LG38.h0.test(k)&&!lgMine(k)))z.wl=1;try{return n0(k)}finally{if(z)z.wl=0}};
+ const d0=lzDrop;lzDrop=function(k){const z=LZ[k],t=z&&z.lt,q=CUST0[k];if(z)z.lt=null;d0(k);if(t&&t!==q)lzShut(t)}}
+// 전투에서 받은 온전한 묶음은 필드로 돌아온 뒤 받아 두었던 필드 묶음으로 되돌린다. 데리고 나가는 펫은 그대로 둔다
+{const b0=lzBack;lzBack=function(){if(LZ===null||B||mode!='map'||!$('win').hidden)return;const own=S&&S.pets&&S.pets[S.act];for(const k in LZ){const z=LZ[k],q=CUST0[k];if(!z.lt||!q||q===z.lt||!q.ext||own&&k==own.id||z.fp||z.raw||LZU.n-(q.fu||0)<4)continue;const t=z.lt;t.u=q.u;t.gc=q.gc;t.lm=q.lm;q.gc=q.lm=null;CUST0[k]=t;EXT.items[k]=t;lzShut(q);return}return b0()}}
+// 데리고 나가는 펫은 미리 온전한 묶음으로 둔다
+setInterval(()=>{try{if(LZ===null||!S||!S.pets||B||mode!='map'||mv)return;const o=S.pets[S.act],q=o&&CUST0[o.id];if(q&&q.lite){q.fu=LZU.n;extFull(o.id)}}catch(e){}},1500);
+// 전투로 들어가는 검은 화면 동안 온전한 묶음도 조금 기다린다
+{const e0=encIn;encIn=async function(foes,boss,opt){const ids=LZ===null?[]:[...new Set(foes.map(f=>f.id))].filter(k=>LZ[k]),w=Promise.race([Promise.all(ids.map(k=>extNeed(k).then(()=>extFull(k)))),LZTX(900)]).catch(()=>{});const d=await e0(foes,boss,opt);await w;return d}}
+
+/* ---------- 걷는 그림과 꼬리 그림을 워커에서 만들기 ----------
+   펫이나 사람이 처음 보는 방향으로 걸으면 여덟 장(gait)을 만드는데 PC 에서도 15ms, 폰에서는 60ms 넘게 걸려 그 순간 멈칫했다. 둘 수 있는 양(GTMB 32MB)도 열일곱 방향뿐이라
+   필드를 10분쯤 다니면 가득 차서, 그때부터 방향을 틀 때마다 버리고 새로 만들었다. 이제 워커가 만들고(다 될 때까지 0.1초쯤은 서 있는 그림), 빈 둘레를 잘라 크기도 줄인다. 그림은 같다 */
+const AW38={w:null,off:FL38.off,n:0,Q:new Map,S:0,MB:64,L:[],lj:0,gn:0,ln:0};
+function awInit(){const src=`const document={createElement:()=>new OffscreenCanvas(1,1)},mkEl=()=>new OffscreenCanvas(1,1),LZU={n:0},GC=new Map,GF=${GF},VEC=${JSON.stringify(VEC)},LEGX={},bmOf=I=>I,LMF=${LMF},LMB={};let LG=null;
+${findLegs.toString()};${GAIT0.toString()};${limbFind.toString()};${limbMake.toString()};
+const cut=(I,x0,y0,w,h)=>{const o=new OffscreenCanvas(w,h);o.getContext('2d',{willReadFrequently:true}).putImageData(I,-x0,-y0);return o.transferToImageBitmap()};
+onmessage=e=>{const m=e.data;try{if(m.t=='g'){if(m.no)LEGX.k=m.no;else delete LEGX.k;const G=gait('k',m.im,[0,0,m.w,m.h,m.ax,m.ay],m.d,m.man,new Map);m.im.close();if(!G)return postMessage({n:m.n,r:null});
+ const W=G.cv[0].width,H=G.cv[0].height;let x0=W,y0=H,x1=-1,y1=-1;for(const I of G.cv){const s=new Uint32Array(I.data.buffer);for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++)if(s[i]>>>24){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+ if(x1<0){x0=y0=0;x1=y1=0}x0=Math.max(0,x0-1);y0=Math.max(0,y0-1);x1=Math.min(W-1,x1+1);y1=Math.min(H-1,y1+1);const cv=G.cv.map(I=>cut(I,x0,y0,x1-x0+1,y1-y0+1));postMessage({n:m.n,r:{cv,ax:G.ax-x0,ay:G.ay-y0,n:G.n,bob:G.bob}},cv)}
+ else{LMB.k=m.fg;const it=limbMake({fr:[[0,0,m.w,m.h,m.ax,m.ay]],cv:m.im,map:[m.d]},0,'k');let q;do q=it.next();while(!q.done);m.im.close();const v=q.value;if(v.b)v.b=v.b.transferToImageBitmap();postMessage({n:m.n,r:v},v.b?[v.b]:[])}}catch(x){postMessage({n:m.n,e:String(x&&x.message||x)})}}`;
+ const w=AW38.w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'}))),fail=t=>{AW38.off=true;console.warn('걷기 워커',t);for(const f of AW38.Q.values())f({e:t});AW38.Q.clear()};w.onerror=e=>fail(e.message);
+ w.onmessage=e=>{const m=e.data,f=AW38.Q.get(m.n);AW38.Q.delete(m.n);if(m.e)console.warn('걷기 워커',m.e);f&&f(m)}}
+// 한 칸을 떼어 워커에 보낸다
+async function awAsk(src,x,y,w,h,o){if(!AW38.w)awInit();const im=await createImageBitmap(src,x,y,w,h);return new Promise(r=>{const n=++AW38.n;AW38.Q.set(n,r);AW38.w.postMessage({...o,n,im,w,h},[im])})}
+{const g0=gait;gait=function(key,src,r,dir,man,M=GC){const v=M.get(key);if(v!==undefined){if(v)v.u=LZU.n;return v}if(AW38.off||window.BAKE38||!src||!(src.width>0))return g0(key,src,r,dir,man,M);
+  M.set(key,0);const bad=()=>{if(M.get(key)===0)M.delete(key);if(++AW38.er>3)AW38.off=true};AW38.er=AW38.er|0;
+  awAsk(src,r[0],r[1],r[2],r[3],{t:'g',ax:r[4],ay:r[5],d:dir,man:!!man,no:LEGX[key]||null}).then(m=>{if(m.e)return bad();const G=m.r;AW38.gn++;if(M.get(key)!==0){if(G)bmFree(G.cv);return}M.set(key,G);if(!G)return;const mb=G.cv.reduce((s,c)=>s+c.width*c.height/262144,0);G.u=LZU.n;AW38.L.push([M,key,G,mb]);AW38.S+=mb;
+   if(AW38.S>AW38.MB){AW38.L.sort((a,b)=>a[2].u-b[2].u);while(AW38.L.length&&AW38.S>AW38.MB*.85&&AW38.L[0][2].u<LZU.n-2){const[N,k,o,b]=AW38.L.shift();if(N.get(k)===o)N.delete(k);AW38.S-=b;bmFree(o.cv)}}}).catch(bad);return 0}}
+// 꼬리와 귀: 한 번에 하나씩 워커에 맡긴다. 스물네 칸까지 둔다(펫 셋이 여덟 방향)
+{const l0=limbRun;limbRun=function(){if(AW38.off)return l0();const j=LMQ.shift();if(!j){LMR=0;return}const[q,i,id]=j,M=q.lm,f=q.fr[i],nx=()=>setTimeout(limbRun,30);if(!M||!f||!q.cv||!(q.cv.width>0))return nx();
+  const c=f.cv;awAsk(c||q.cv,c?0:f[0],c?0:f[1],c?c.width:f[2]|0,c?c.height:f[3]|0,{t:'l',ax:f[4],ay:f[5],d:q.map[i]||'sw',fg:LMB[id]??'t'}).then(m=>{const v=m.e?{P:[]}:m.r;v.t=performance.now();AW38.ln++;if(M.get(i)!==0){if(v.b)bmFree([v.b]);return}M.set(i,v);if(v.P.length)LMC.add([{lm:M},i]);
+   if(LMC.size>24){let o=null;for(const e of LMC){const t=e[0].lm.get(e[1]);if(!t){LMC.delete(e);continue}if(!o||t.t<o[1])o=[e,t.t,t]}if(o){o[0][0].lm.delete(o[0][1]);LMC.delete(o[0]);if(o[2].b&&o[2].b.close)bmFree([o[2].b])}}}).catch(()=>{if(M.get(i)===0)M.set(i,{P:[]})}).finally(nx)}}
+// 묶음을 비웠다가 다시 받아도 만들어 둔 걷는 그림은 그대로 이어 쓴다
+{const d0=lzDrop;lzDrop=function(k){const z=LZ[k],q=CUST0[k];if(z&&q&&k[1]!='_')z.kp=[q.gc,q.lm];d0(k)};const g0=lzGet;lzGet=async function(k,z){const q=await g0(k,z);if(q&&z.kp&&!q.gc&&!z.raw){q.gc=z.kp[0];q.lm=z.kp[1]}z.kp=null;return q}}
+
+/* ---------- 탄 자리 맞추기 ---------- 다른 사냥꾼이 처음 보는 펫을 타고 나오면 자리를 재느라(rideFix) 폰에서 0.1초 넘게 멈췄다. 가만히 서 있을 때 하나씩 재고, 잰 값은 이 기기에 적어 두어 다시 재지 않는다 */
+const RF38={v:1,at:0,t:0,on:0};
+const rfWait=m=>{if(B||mode!='map'||window.BAKE38||!RF38.on||S&&S.pets&&S.pets.includes(m))return false;const t=performance.now();if(mv||t-RF38.at<700)return true;RF38.at=t;return false};
+const rfSave=()=>{if(RF38.t||window.BAKE38)return;RF38.t=setTimeout(()=>{RF38.t=0;const L=[...RFX].slice(-1500);cutTx('readwrite',s=>s.put({v:RF38.v,L},'_rfx')).catch(()=>{})},4000)};
+cutTx('readonly',s=>s.get('_rfx')).then(d=>{if(d&&d.v==RF38.v)for(const[k,o]of d.L)if(!RFX.has(k))RFX.set(k,o)}).catch(()=>{}).finally(()=>{RF38.on=1});
+
+/* ---------- 자동 진행의 길 찾기 ---------- 예전과 같은 셈(같은 길이의 길)이다. 칸마다 여덟 번씩 되묻던 것을 한 번만 묻고, 줄 세우기를 숫자 배열로 해서 몇 배 빠르다 */
+{const p0=aqPath,NB=[];for(const[a,b]of D8)NB.push([a,b,a&&b?1.42:1]);aqPath=function(M,tx,ty,adj){const m=M.m,w=m[0].length,h=m.length,N=w*h,D=new Float64Array(N).fill(1e9),P=new Int32Array(N).fill(-1),C=new Float32Array(N).fill(-2),s=S.y*w+S.x,g=ty*w+tx;
+ for(const n of M.npcs)if(!(n.hide&&n.hide())){const r=n.big|0;for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++)if(n.x+a>=0&&n.x+a<w&&n.y+b>=0&&n.y+b<h)C[(n.y+b)*w+n.x+a]=-1}for(const e of M.exits){const k=e.y*w+e.x;if(k!=g)C[k]=-1}
+ const zc=new Map,co=(x,y)=>{const k=y*w+x;let v=C[k];if(v!=-2)return v;const t=m[y][x];if(t!==0&&t!==2&&t!==4)v=-1;else if(!M.land)v=0;else{const z=zkey(x,y);v=zc.get(z);if(v==null){v=z&&zshut(MAPS[z])?-1:zHigh(z)?6:0;zc.set(z,v)}}return C[k]=v};
+ let HK=new Int32Array(4096),HC=new Float64Array(4096),n=0;const push=(c,k)=>{if(n==HK.length){const a=new Int32Array(n*2),b=new Float64Array(n*2);a.set(HK);b.set(HC);HK=a;HC=b}let i=n++;while(i){const p=i-1>>1;if(HC[p]<=c)break;HC[i]=HC[p];HK[i]=HK[p];i=p}HC[i]=c;HK[i]=k};
+ D[s]=0;push(0,s);let end=-1;while(n){const c=HC[0],k=HK[0];n--;if(n){const lc=HC[n],lk=HK[n];let i=0;for(;;){let a=i*2+1;if(a>=n)break;if(a+1<n&&HC[a+1]<HC[a])a++;if(lc<=HC[a])break;HC[i]=HC[a];HK[i]=HK[a];i=a}HC[i]=lc;HK[i]=lk}
+  if(c>D[k])continue;const x=k%w,y=k/w|0;if(adj?Math.max(Math.abs(x-tx),Math.abs(y-ty))==+adj:k==g){end=k;break}
+  for(const[a,b,l]of NB){const X=x+a,Y=y+b;if(X<0||Y<0||X>=w||Y>=h)continue;const q=co(X,Y);if(q<0||a&&b&&(co(X,y)<0||co(x,Y)<0))continue;const j=Y*w+X,v=c+l*(M.land&&m[Y][X]!=4?1.3:1)+q;if(v<D[j]){D[j]=v;P[j]=k;push(v,j)}}}
+ if(end<0)return null;const o=[];for(let k=end;k!=s;k=P[k])o.push([k%w,k/w|0]);return o.reverse()};window.AQP0=p0}
+
+/* ---------- 알 없애기 (12-27) ---------- 알은 어디서도 나오지 않는다. 상에 들어 있던 알은 스톤으로 준다: 보통 300, 귀한 알 1,000, 빛나는 알 3,000
+   저장에 남아 있던 알도 켤 때 같은 값의 스톤으로 바꾸고, 쓸모가 없어진 가구 「알 둥지」는 산 값을 돌려준다. 저장의 다른 것은 건드리지 않는다 */
+const NEV=[0,300,1000,3000],neOf=r=>{if(!r||!Array.isArray(r.egg))return r;const o={...r,sh:(r.sh||0)+r.egg.reduce((a,g)=>a+(NEV[g]||300),0)};delete o.egg;return o};
+{const seen=new Set,go=o=>{if(!o||typeof o!='object'||seen.has(o)||o instanceof Node)return;seen.add(o);if(Array.isArray(o.egg)&&o.egg.every(g=>g>0&&g<4)){o.sh=(o.sh||0)+o.egg.reduce((a,g)=>a+NEV[g],0);delete o.egg}for(const k in o){try{go(o[k])}catch(e){}}};
+ for(const k of['V34','V35','V36','V37','V38'])go(window[k]);if(V35.fboss)V35.fboss.egg=0;if(V35.egg)V35.egg.drop=0;if(HF.nest)delete HF.nest;const i=ACH.findIndex(a=>a[0]=='eg5');if(i>=0)ACH.splice(i,1)}
+{const a=rwd,b=rwCells,c=gotBig,d=gotBar;rwd=function(r,...z){return a(neOf(r),...z)};rwCells=function(r,...z){return b(neOf(r),...z)};gotBig=function(r,...z){return c(neOf(r),...z)};gotBar=function(r,...z){return d(neOf(r),...z)}}
+eggOK=function(){return false};
+{const b0=boot;boot=function(){let n=0,t=[];try{const E=S.fl.eggs;if(Array.isArray(E)&&E.length){n=E.reduce((a,e)=>a+(NEV[e.r]||300),0);t.push(`알 ${E.length}개가 스톤 ${n.toLocaleString('en-US')}으로 바뀌었다.`)}delete S.fl.eggs;const H=S.fl.hm;if(H&&'nest'in H){if(H.nest>0){n+=2500;t.push('알 둥지는 산 값 스톤 2,500을 돌려받았다.')}delete H.nest}S.sh+=n}catch(e){}const r=b0.apply(this,arguments);if(t.length){save();hud();setTimeout(()=>toast(t.join('\n'),4200),6200)}return r}}
 
 /* ---------- 화면 속도 기록 ---------- 폰에서 느려지는지 숫자로 보려고 지도에서 걷는 동안의 속도를 적어 둔다 (저장하지 않는다). 설정 창 맨 아래에 한 줄로 나온다
    a 켜고 처음 20초, z 가장 최근 20초: 초당 장 수 / 한 장을 그리는 데 걸린 시간(ms) / 50ms 넘게 멈춘 비율(%) */

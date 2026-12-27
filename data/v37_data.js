@@ -13,7 +13,7 @@ window.V37 = {
   snow: [['moonear', 3], ['shadefang', 1]], pine: [['gloombeak', 3], ['shadefang', 2]], icelake: [['glowtail', 3], ['starhorn', 1]], steam: [['glowtail', 3], ['gloombeak', 2]],
   glacier: [['starhorn', 2], ['shadefang', 2]], aurora: [['starhorn', 3], ['shadefang', 2]], primal: [['shadefang', 3], ['gloombeak', 2]], starfall: [['starhorn', 3], ['shadefang', 2]]},
  // 밤장수: 밤에만 돌바람 마을과 모락 마을에 온다. 달빛 조각과 바꿔 주는 것 [달빛 조각 수, 보상, 글]
- trade: [[3, {item: [['lure', 5]]}, '향긋한 미끼 5개'], [6, {egg: [2]}, '귀한 알'], [10, {gear: [['acc', 'moonlamp']]}, '달빛 등불 (장신구)'], [20, {egg: [3]}, '빛나는 알']],
+ trade: [[3, {item: [['lure', 5]]}, '향긋한 미끼 5개'], [6, {item: [['honey', 5]]}, '꿀 열매 5개'], [10, {gear: [['acc', 'moonlamp']]}, '달빛 등불 (장신구)'], [20, {mat: [['core', 2]]}, '신수의 정수 2개']],
 
  /* ----- 음악 ----- 자리마다 n 이름, d 어디인지, maps 마을(그 집 안까지), file 기본 곡, tn 곡 이름, ls 초부터 len 초를 되풀이한다. bgm: 기본 곡이 나올 가락 이름 (field 는 지역의 bgm, battle 은 battle·boss·giant), fight: 전투 음악
     rms: 고른 음악의 크기를 맞출 값. 마을을 옮기려면 maps 와 d 를 고친다 */
