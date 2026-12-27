@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-27 23:09 KST'</script>
+<script>window.__BUILD='2026-12-27 23:52 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -1806,12 +1806,12 @@ const BX=new WeakMap(),bx=u=>{let b=BX.get(u);if(!b){b={x:0,y:0,lt:-1e9,ld:0,fl:
 const BORD=[2,1,3,0,4],BF38=window.V38&&V38.form||{sx:[74,74],sy:27,far:[92,.42],gap:[66,.42]},BSX=BF38.sx[1],BSY=BF38.sy,HS=1.25;
 const bSlot=(team,row,col)=>{const k=col-2,d=team?1:-1,Q=B&&B.ex&&(B.ex.length>=3?BF38.big:!B.boss&&!B.ex.length&&B.foes.length<=3&&BF38.solo)||BF38,F=Q.far,G=Q.gap;return{x:360+d*(F[0]+row*G[0])+k*Q.sx[team?1:0],y:250+d*(F[0]*F[1]+row*G[0]*G[1])-k*Q.sy}};
 const bRows=boss=>boss?'front':pick(MAPS[S.map].enc?.rows||['front']);
-function bForm(n,fm){const nf=fm=='pair'?1:Math.min(n,5),a=[];for(let i=0;i<n;i++)a.push(i<nf?[0,BORD[i%5]]:[1,BORD[(i-nf)%5]]);return a}
+function bForm(n,fm){const nf=fm=='pair'?1:Math.min(n,5),a=[];const h0=nf%2?0:.5,h1=(n-nf)%2?0:.5;for(let i=0;i<n;i++)a.push(i<nf?[0,BORD[i%5]+h0]:[1,BORD[(i-nf)%5]+h1]);return a}
 const bExU=()=>B.ex.flatMap(p=>p.pet?[p.u,p.pet]:[p.u]),bAl=()=>[S.hero,...B.pets,...bExU()].filter(u=>u.hp>0);
 function place(){const fm=bForm(B.foes.length,B.fm);B.foes.forEach((f,i)=>{const b=bx(f),p=bSlot(0,fm[i][0],fm[i][1]);b.x=p.x;b.y=p.y;b.row=fm[i][0];b.col=fm[i][1]});
  const used=[new Set,new Set],put=(u,row,col)=>{const b=bx(u),p=bSlot(1,row,col);b.x=p.x;b.y=p.y;b.row=row;b.col=col;used[row].add(col)},free=row=>BORD.find(c=>!used[row].has(c));
  const pl=[{u:S.hero,pets:B.pets},...B.ex.map(e=>({u:e.u,pets:e.pet?[e.pet]:[]}))];
- pl.forEach((p,i)=>{const c=BORD[i%5];put(p.u,1,c);if(p.pets[0])put(p.pets[0],0,c)});
+ pl.forEach((p,i)=>{const c=BORD[i%5]+(pl.length%2||B.pmax>1?0:.5);put(p.u,1,c);if(p.pets[0])put(p.pets[0],0,c)});
  pl.forEach(p=>p.pets.slice(1).forEach(q=>{let c=free(0);if(c!=null)return put(q,0,c);c=free(1);put(q,1,c==null?2:c)}));
  bFit()}
 // 진형이 차지하는 범위. 화면 배율과 가운데는 이 범위가 다 보이게 정한다 (그림을 찌그러뜨리지 않고 전체를 같은 배율로 줄인다)
@@ -2061,7 +2061,7 @@ function burst(f,tm){const b=bx(f.u),k=(tm-f.t0)/620,z=f.u.hero?1:SP[f.u.id].z,c
 // 전투 배율: 좁은 화면에서는 뒷줄까지 들어오게 줄인다
 // 진형(B.box)이 다 보이게 배율과 가운데를 정한다. 위는 이름판, 아래는 안내 글 자리를 비운다
 let BHK=null,BHV=0;
-function bHide(x0,z){if(W<600)return 0;if(BHK&&BHK[0]==B.box&&BHK[1]==W&&BHK[2]==H)return BHV;const PL=W-240,PB=Math.min(142,H*.4),y0=bY();let m=0;for(const u of[S.hero,...B.pets,...bExU()]){const b=bx(u),q=u.hero?1.2:SP[u.id].z*(CUST[u.id]?.o.s||1),top=y0+(b.y-q*52-250)*z,r=x0+(b.x+q*34-360)*z;if(top<PB&&r>PL)m=Math.max(m,r-PL)}
+function bHide(x0,z){if(W<600)return 0;if(BHK&&BHK[0]==B.box&&BHK[1]==W&&BHK[2]==H)return BHV;const PL=W-240,PB=Math.min(142,H*.4),y0=bY();let m=0;for(const u of[S.hero,...B.pets,...bExU()]){const b=bx(u),q=u.hero?1.2:SP[u.id].z*(CUST[u.id]?.o.s||1),top=y0+(b.y-q*62-250)*z,r=x0+(b.x+q*60-360)*z;if(top<PB&&r>PL)m=Math.max(m,r-PL)}
  BHK=[B.box,W,H];return BHV=Math.max(0,Math.min(m,x0+(B.box[0]-360)*z-6))}
 const bSafe=()=>{const t=H*(W<600?.05:.065),bt=H*(W<600?.3:.165);return{x:W*.03,y:t,w:W*.94,h:H-t-bt}},bZ=()=>{if(!B||!B.box)return BZ;const q=B.box,a=bSafe();return Math.min(BZ,a.w/(q[2]-q[0]),a.h/(q[3]-q[1]))},bX=()=>{if(!B||!B.box)return W/2;const a=bSafe(),z=bZ(),x0=a.x+a.w/2-((B.box[0]+B.box[2])/2-360)*z;return x0-bHide(x0,z)},bY=()=>{if(!B||!B.box)return H/2;const a=bSafe(),z=bZ();return a.y+a.h/2-((B.box[1]+B.box[3])/2-250)*z+(W<600?0:Math.max(0,a.h-(B.box[3]-B.box[1])*z)/2*(BF38.low||0))},BARS=[];
 function drawBattle(tm){const M=MAPS[B.area];if(!M.bp){M.bp=g.createPattern(IM[M.tx[0]],'repeat');M.bp.setTransform(new DOMMatrix([.72,.36,-.72,.36,0,0]))}g.fillStyle=M.bp;g.fillRect(0,0,W,H);g.fillStyle='rgba(20,14,8,.06)';g.fillRect(0,0,W,H);const bz=bZ(),qx=W*1.15/bz/720,qy=H*1.15/bz/440;g.save();g.translate(bX(),bY());g.scale(bz,bz);g.translate(-360,-250);
