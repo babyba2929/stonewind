@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-28 00:47 KST'</script>
+<script>window.__BUILD='2026-12-28 01:20 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -4504,7 +4504,7 @@ let LZID=0;setInterval(async()=>{if(LZID||LZ===null||!S||mode!='map'||mv||B||pat
 
 /* ----- 화면이 느리면 그림판의 점 수를 줄인다 ----- 걷는 동안 한 장에 걸린 시간을 재서, 느리면 한 단계 내리고 기억해 둔다 (UI.q: 0 또렷하게, 1, 2). 설정의 「화면 품질」에서 바꿀 수 있다 */
 const PXQ=[2.2e6,1.35e6,.85e6];const FR38={n:0,s:0,l:0};
-function frTick(tm){const d=tm-FR38.l;FR38.l=tm;if(mode!='map'||!mv||d>250||d<=0||document.hidden||UI.qm||window.FR_OFF)return;FR38.s+=d;if(++FR38.n<150)return;const a=FR38.s/FR38.n;FR38.n=FR38.s=0;if(a>25&&(UI.q|0)<2){UI.q=(UI.q|0)+1;saveUI();fit()}}
+function frTick(tm){const d=tm-FR38.l;FR38.l=tm;if(mode!='map'||!mv||d>250||d<=0||document.hidden||UI.qm||window.FR_OFF)return;FR38.s+=d;if(++FR38.n<150)return;const a=FR38.s/FR38.n;FR38.n=FR38.s=0;if(a>21&&(UI.q|0)<2){UI.q=(UI.q|0)+1;saveUI();fit()}}
 
 /* ----- 작은 그림 모음 ----- ext/baked/mini.webp: 미리 다듬은 짐승의 얼굴 그림(한 칸 112). 도감, 가방, 보상 칸은 이것만 쓰고 큰 그림을 받지 않는다. tools/bake_ext.js 가 만든다. 직접 넣은 그림은 여기에 없다 */
 const MN38={im:null,p:null,ix:null};
@@ -6433,7 +6433,7 @@ const LW38={w:null,off:typeof Worker!='function'||typeof OffscreenCanvas!='funct
 const lwClose=e=>{if(e&&e.c&&e.c.close)try{e.c.close()}catch(x){}};
 LCHUNK.clear=function(){for(const e of this.values())lwClose(e);LW38.ver++;LW38.run.clear();Map.prototype.clear.call(this)};
 function lwInit(){const src=`const lh=${lh.toString()};${landPaint.toString()};${landBlob.toString()};const LCW=${LCW},LCH=${LCH},LQ=${LQ},LOV=${LOV},W0=Math.round((LCW+LOV)*LQ),H0=Math.round((LCH+LOV)*LQ),T={};let out,scr,blob,x,z;
-onmessage=e=>{const m=e.data;try{if(m.tex){T[m.tex]={im:m.im};return}const t0=performance.now();if(!out){out=new OffscreenCanvas(W0,H0);scr=new OffscreenCanvas(W0,H0);blob=landBlob(new OffscreenCanvas(48,48));x=out.getContext('2d');z=scr.getContext('2d')}
+onmessage=e=>{const m=e.data;try{if(m.tex){T[m.tex]={im:m.im};return}const t0=performance.now();if(!out){out=new OffscreenCanvas(W0,H0);scr=new OffscreenCanvas(W0,H0);blob=landBlob(new OffscreenCanvas(48,48));const c={willReadFrequently:true};x=out.getContext('2d',c);z=scr.getContext('2d',c)}
 x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.clearRect(0,0,W0,H0);landPaint(m.D,{x,z,scr,blob,pat:(q,k)=>{const t=T[k];if(!t.p){t.p=q.createPattern(t.im,'repeat');t.p.setTransform(new DOMMatrix().scale(1/44))}return t.p},lh,LCW,LCH,LQ,LOV});const im=out.transferToImageBitmap();postMessage({k:m.k,ver:m.ver,im,ms:performance.now()-t0},[im])}catch(err){postMessage({k:m.k,ver:m.ver,err:String(err&&err.message||err)})}}`;
  const w=LW38.w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));w.onerror=e=>{LW38.off=true;LW38.run.clear();console.warn('땅 워커',e.message)};
  w.onmessage=e=>{const m=e.data;if(m.err){LW38.off=true;LW38.run.clear();console.warn('땅 워커',m.err);return}if(m.ver!=LW38.ver){m.im.close();return}LW38.run.delete(m.k);LW38.made++;LW38.ms+=m.ms;const o=LCHUNK.get(m.k);if(o)lwClose(o);LCHUNK.set(m.k,{c:m.im,t:LTICK})}}
@@ -6689,6 +6689,21 @@ setInterval(()=>{try{if(!S||!S.map||!LAND)return;const M=MAPS[S.map];if(M.cv39){
 setInterval(()=>{try{if(LZ===null||!S||B||mode!='map'||window.VLBAKE||window.BAKE38)return;let n=0;for(const k in LZ){if(!/^o_(cv|lm)_/.test(k))continue;const q=CUST0[k];if(q&&q.ext&&LZU.n-(q.u||0)>34&&n++<6)lzDrop(k)}}catch(e){}},2300);
 // 새로 막힌 자리(큰 볼거리)에 서 있던 저장은 가까운 땅으로 옮긴다
 {const b0=boot;boot=function(){const r=b0.apply(this,arguments);try{if(WL39.on&&MAPS[S.map]&&MAPS[S.map].land&&LAND.m[S.y]?.[S.x]===22){const[x,y]=landNear(S.x,S.y);S.x=S.fx=x;S.y=S.fy=y;save()}}catch(e){}return r}}
+
+/* ---------- 땅 조각을 미리 그려 둔 그림으로 ----------
+   들판을 걷는 동안 땅 조각(256×128)을 1초에 열 장쯤 새로 칠했다. 한 장에 번진 점을 수백 번 찍는 일이라, 폰에서는 이 일이 그래픽 칩을 화면 그리기와 나눠 쓰며 계속 돌았다(동굴과 전투에는 없는 일이다).
+   이제 네 대륙의 조각을 모두 미리 그려 assets/land/ 에 두고(tools/bake_land.js), 필요할 때 풀기만 한다. 4×4 조각이 한 파일이다. 조각의 자리와 비우는 규칙은 그대로다
+   - index.json: {sig 지형과 무늬의 표, packs {"a,b": {h 내용표, l [조각 열여섯의 길이]}}}. 지형이나 무늬가 바뀌어 sig 가 다르면 쓰지 않고 예전처럼 칠한다. 바닥을 바꾸면 bake_land.js 를 다시 돌린다
+   - 바다뿐인 조각(길이 0)과 파일을 못 받은 조각은 예전처럼 워커가 칠한다. 이때도 그래픽 칩을 쓰지 않는다(willReadFrequently) */
+const LT39={ix:null,ok:false,sv:-1,F:'',P:new Map,no:new Map,hit:0};
+const lt39H=(s,h=2166136261)=>{for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+function lt39Sig(){if(!LT39.F){let h=2166136261;for(const r of LAND.F)h=lt39H(typeof r=='string'?r:r.join(''),h);LT39.F=h.toString(36)}return LT39.F+'.'+lt39H(JSON.stringify([LCW,LCH,LQ,LOV,LLAY,Object.keys(EXT.tex).sort().map(k=>[k,EXT.tex[k]])])).toString(36)}
+function lt39OK(){if(!LT39.ix||window.LT39OFF)return false;if(LT39.sv!=TEXV){LT39.sv=TEXV;LT39.ok=lt39Sig()==LT39.ix.sig;LW38.max=LT39.ok?6:3}return LT39.ok}
+if(!window.BAKE38&&!window.VLBAKE&&typeof createImageBitmap=='function')fetch('assets/land/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{LT39.ix=j}).catch(()=>{});
+function lt39Pack(k,e){let p=LT39.P.get(k);if(p){LT39.P.delete(k);LT39.P.set(k,p);return p}p=fetch(`assets/land/${k.replace(',','_')}.bin?h=${e.h}`).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()});p.catch(()=>{});LT39.P.set(k,p);if(LT39.P.size>40)LT39.P.delete(LT39.P.keys().next().value);return p}
+{const l0=lwAsk;lwAsk=function(i,j){if(!lt39OK())return l0(i,j);const a=Math.floor(i/4),b=Math.floor(j/4),pk=a+','+b,e=LT39.ix.packs[pk],n=(j-b*4)*4+i-a*4,len=e&&e.l[n];if(!len||LT39.no.get(pk)>performance.now())return l0(i,j);
+ const k=i+','+j,ver=LW38.ver;if(LW38.run.has(k))return;LW38.run.set(k,1);let o=0;for(let q=0;q<n;q++)o+=e.l[q];
+ lt39Pack(pk,e).then(bl=>createImageBitmap(bl.slice(o,o+len,'image/webp'))).then(im=>{if(ver!=LW38.ver){im.close();return}LW38.run.delete(k);LT39.hit++;const q=LCHUNK.get(k);if(q)lwClose(q);LCHUNK.set(k,{c:im,t:LTICK})}).catch(()=>{LT39.P.delete(pk);LT39.no.set(pk,performance.now()+6e4);if(ver==LW38.ver)LW38.run.delete(k)})}}
 
 /* ---------- 화면 속도 기록 ---------- 폰에서 느려지는지 숫자로 보려고 지도에서 걷는 동안의 속도를 적어 둔다 (저장하지 않는다). 설정 창 맨 아래에 한 줄로 나온다
    a 켜고 처음 20초, z 가장 최근 20초: 초당 장 수 / 한 장을 그리는 데 걸린 시간(ms) / 50ms 넘게 멈춘 비율(%) */
