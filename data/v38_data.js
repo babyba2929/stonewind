@@ -26,6 +26,9 @@ window.V38={
     2 라노: 골라노가 가장 세고 가장 구하기 어렵다. 그다음 모가라노, 그다음 오가라노와 올라노
     3 랩터 다섯. 그 아래가 나머지 모든 펫 (tests/v38/s118_tier.js 가 순서를 확인한다)
     pow 데리고 있는 펫의 능력치에 곱하는 값 (야생과 보스는 그대로), cap 포획 기본 확률, seal 환생해야 포획할 수 있는 펫, noegg 알과 장터와 선물에서 나오지 않는 펫 */
+ /* 전투 진형: sx 옆 사람과의 간격 [짐승 쪽, 우리 쪽], sy 줄이 기우는 정도, far 가운데에서 앞줄까지 [거리, 아래로 내려가는 비율], gap 앞줄과 뒷줄 사이(펫과 주인) [거리, 비율] */
+ form:{sx:[88,78],sy:24,far:[120,.2],gap:[102,.5],
+  big:{sx:[88,86],sy:20,far:[156,.25],gap:[104,.62]}}, // big 은 파티가 넷 이상일 때
  /* 화면에 그리는 크기만 바꾼다(능력치와 그림 파일은 그대로). z 종 크기, ride 탈 때 곱하는 값, bz 보스로 나올 때 곱하는 값 */
  size:{z:{hyeonmu:1.72,lion_gold:1.12,lion_red:1.1,lion_green:1.1,lion_tawny:1.1},ride:{lion_gold:.92,lion_red:.92,lion_green:.92,lion_tawny:.92},bz:{hyeonmu:1.9}},
  tier:{seal:{pets:['hyeonmu','baekho','jujak','cheongryong'],rb:1},
