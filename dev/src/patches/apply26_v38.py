@@ -312,7 +312,7 @@ rep("return aqLv(13,'타오름과 싸우기')||", "return aqLv(12,'타오름과 
 # ---- 새 구획 ----
 MARK = '/* ---------- 시작 ---------- */'
 assert s.count(MARK) == 1
-MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_party.js', 'v38_life.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
+MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_dodge.js', 'v38_party.js', 'v38_life.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
 s = s.replace(MARK, '\n\n'.join(open(os.path.join(HERE, f), encoding='utf8').read().rstrip('\n') for f in MODS) + '\n\n' + MARK)
 _k = s.count('t.hp=Math.max(0,t.hp-'); assert _k >= 4, _k; s = s.replace('t.hp=Math.max(0,t.hp-', 't.hp=Math.max(bMercy(t),t.hp-'); print('포획 보호 자리', _k)
 # ---- 펫 이름과 용어 통일: 만들어진 글 전체에 마지막으로 (tools/text/words38.py) ----
@@ -465,6 +465,11 @@ one("gangBonus||0)*(us.length-1))));", "gangBonus||0)*(us.length-1))*ggPow(us,a.
 one("snd(gd?'guard':cr?'crit':'hit');B.ft.push({u:t,t:'-'+sum,t0:now(),c:e>=EGOOD?'#ffe066':e<=EBAD?'#bcd':'#fff'});hud();\n log(`합동 공격!", "snd(gd?'guard':cr?'crit':'hit');ggShow(us,t,ps,sum)||B.ft.push({u:t,t:'-'+sum,t0:now(),c:e>=EGOOD?'#ffe066':e<=EBAD?'#bcd':'#fff'});hud();\n log(`합동 공격!")
 one("await sleep(700);\n if(t.hp<=0){bx(t).dt=now();snd('faint');", "await sleep(GG38&&us.length>2?620:700);\n if(t.hp<=0){bx(t).dt=now();snd('faint');")
 one("acts.sort((a,b)=>b.s-a.s);gangPlan(acts);", "acts.sort((a,b)=>b.s-a.s);gangPlan(acts);ggSort(acts);")
+# 피하면 살짝 뒤로 물러난다 (v38_dodge.js)
+one("x=b.x+qa*(b.lx||0)+rc*(b.rx||0)+jo[0],y=b.y+qa*(b.ly||0)-rc*3+jo[1],", "x=b.x+qa*(b.lx||0)+rc*(b.rx||0)+jo[0]+dgX(b,tm),y=b.y+qa*(b.ly||0)-rc*3+jo[1]+dgY(b,tm),")
+one("if(bDodge(u,t,a,d)){B.ft.push({u:t,t:'빗나감'", "if(bDodge(u,t,a,d)){dgGo(u,t);B.ft.push({u:t,t:'빗나감'")
+one("else B.ft.push({u:t,t:L.length>1?'모두 피했다!'", "else{const k=L.find(q=>q[1]==t);if(k)dgGo(k[0],t);B.ft.push({u:t,t:L.length>1?'모두 피했다!'")
+one("'피했다!',t0:now(),c:'#cfe3ff'})}if(mt)B.ft.push(", "'피했다!',t0:now(),c:'#cfe3ff'})}}if(mt)B.ft.push(")
 # 탄 펫의 체력 막대 한 줄을 더 비운다
 one("B.box=[x0,y0,x1,y1]}", "B.box=[x0,y0,x1,y1+(B.rp?13:0)]}")
 one("const t=H*.05,bt=H*(W<600?.3:.14)", "const t=H*(W<600?.05:.065),bt=H*(W<600?.3:.165)")

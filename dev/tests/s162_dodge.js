@@ -1,0 +1,7 @@
+// 피하는 모션: 짐승이 피할 때, 내가(탄 채로) 피할 때, 내 펫이 피할 때를 60ms 마다 찍어 한 줄로 붙인다. 끝나면 제자리로 돌아오는지
+module.exports=async(ev,p,W)=>{await ev(()=>{for(const k in{mu38:1,hcs:1,rlg:1,crt:1,hea:1,eas:1})S.fl[k]=1;S.fl.st0='x';UI.cl=0;S.fl.rl={g:3,t:9,p:3};S.q=9;S.ch=5;S.hero.lv=30;S.hero.wep='moonblade';S.pets=[mk('lion_gold',30),mk('jujak',30)];S.pets.forEach(p=>p.mn=1);S.act=0;S.pets[1].fgt=1;S.ride=true;S.safe=1e6;S.ao.bt=0;healAll();toast=()=>{};const x=document.querySelector('#win .xbtn');x&&x.click();idle();S.map='highland';battle([mk('fang',28),mk('rock',28)],false,{id:'tt',soft:1})});
+ for(let i=0;i<80;i++){await W(100);if(await ev(()=>!!pending))break}await W(500);
+ for(const[nm,f]of[['foe',()=>bMiss(S.hero,B.foes[0])],['me',()=>bMiss(B.foes[0],S.hero)],['pet',()=>bMiss(B.foes[1],B.pets[0])]]){
+  await ev(()=>{window.__fz=0;const o=performance.now.bind(performance);if(!window.__pn){window.__pn=o}});
+  await ev(k=>{window.__q=0;const f={foe:()=>bMiss(S.hero,B.foes[0]),me:()=>bMiss(B.foes[0],S.hero),pet:()=>bMiss(B.foes[1],B.pets[0])}[k];f().then(()=>__q=1);window.__mv=[];const t=k=='foe'?B.foes[0]:k=='me'?S.hero:B.pets[0],t0=now(),id=setInterval(()=>{const b=bx(t);__mv.push([Math.round(now()-t0),Math.round(dgX(b,now())),Math.round(dgY(b,now()))]);if(now()-t0>950)clearInterval(id)},50)},nm);
+  for(let i=0;i<5;i++){await p.screenshot({path:`/tmp/sw/dg_${nm}${i}.png`});await W(40)}await W(1200);console.log(nm,JSON.stringify(await ev(()=>__mv.filter((v,i)=>i%2==0))),'제자리',await ev(()=>[...B.foes,S.hero,...B.pets].every(u=>!bx(u).dg)))}}
