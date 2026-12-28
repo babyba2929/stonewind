@@ -11,4 +11,5 @@ if any(k in f for f in os.listdir(R + '/ext/baked') for k in HOLD): bad.append('
 if any(r['id'] in ['pets/' + k for k in HOLD] for r in json.load(open(R + '/ext/resource-pack.json', encoding='utf8'))['resources']): bad.append('ext/resource-pack.json 에 18종이 들어갔다')
 m = [k for k, h in json.load(open(R + '/assets/land/files.json')).items() if not os.path.exists(f'{R}/ext/{k}') or hashlib.md5(open(f'{R}/ext/{k}', 'rb').read()).hexdigest()[:8] != h]
 if m: bad.append('바닥 무늬가 바뀌었다. node dev/tools/bake_land.js http://localhost:8790/ . .8 를 다시 돌린다: ' + ', '.join(m))
+if '\n  test:1,' in open(R + '/data/v38_crowd.js', encoding='utf8').read(): print('** 시험용 켜짐: 파티원이 안 나가고 초대를 무조건 수락한다. 시험이 끝났으면 data/v38_crowd.js 의 test 를 0 으로 되돌린다 **')
 print('\n'.join(bad) if bad else '18종 그대로'); sys.exit(1 if bad else 0)
