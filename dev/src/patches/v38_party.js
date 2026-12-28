@@ -21,7 +21,7 @@ function pySync(q,i){const[a,b]=pySpd(q,i);q.u.xs=a[1]-a[0];q.pet.xs=b[1]-b[0];{
 {const s0=st;st=function(u){const s=s0(u);if(u.xs)s.spd+=u.xs;return s}}
 // 내가 노린 적부터 같이 치되, 이미 쓰러뜨릴 만큼 모였으면 나머지는 다음 적을 같이 노린다 (B.pl = 적마다 모인 예상 피해)
 const pyHit=(u,t)=>{const a=st(u),d=st(t);return Math.max(1,a.atk*(a.ea&&d.ea?emul2(a.ea,d.ea):1)-d.def*.4)};
-function pyPlan(acts,ha){ggTurn();{const L=B.foes.filter(f=>f.hp>0);B.tp=L.length?autoTg(S.hero,L):null}B.mt=ha&&ha.t!='cap'&&ha.tg&&B.foes.includes(ha.tg)?ha.tg:null;B.pl=new Map();for(const a of acts)if(a.t=='atk'&&a.tg)B.pl.set(a.tg,(B.pl.get(a.tg)||0)+pyHit(a.u,a.tg))}
+function pyPlan(acts,ha){ggTurn();{const L=B.foes.filter(f=>f.hp>0);B.tp=L.length?autoTg(S.hero,L):null}B.mt=ha&&ha.t!='cap'&&ha.tg&&B.foes.includes(ha.tg)?ha.tg:null;B.pl=new Map();for(const a of acts)if(a.t=='atk'&&a.tg)B.pl.set(a.tg,(B.pl.get(a.tg)||0)+pyHit(a.u,a.tg));ggAll(acts)}
 {const e0=exAct;exAct=function(u,al){const a=e0(u,al);if(a&&a.t=='atk'&&B&&B.pl&&B.mt){const f=q=>!(B.fu&&q==B.mt)&&(B.pl.get(q)||0)>=q.hp*(GG38&&GG38.over||1.1);let t=B.mt.hp>0?B.mt:null,L=al.filter(q=>q.hp>0);if(!t||f(t)){L=L.filter(q=>!f(q));t=L.length?autoTg(u,L):t||a.tg}a.tg=t;B.pl.set(t,(B.pl.get(t)||0)+pyHit(u,t))}return a}}
 // 파티원만으로 쓰러뜨린 짐승의 경험치를 B.kp 에 모은다. 나와 펫이 V38.partyXp 만큼 받는다 (아예 못 받으면 5인 파티에서 경험치가 열에 하나로 줄어 파티할 까닭이 없어진다)
 {const b0=bKill;bKill=function(us,t){if(B&&B.foes.includes(t)&&B.ex&&B.ex.length&&us.length&&us.every(u=>B.ex.some(e=>e.u==u||e.pet==u)))B.kp=(B.kp||0)+foeXp(t);return b0(us,t)}}
