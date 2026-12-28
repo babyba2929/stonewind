@@ -1,0 +1,11 @@
+// 포획용 자동은 1레벨만 안 친다. 펫이 쓰러지면 주인공이 꺼낸다 (직접, 자동)
+module.exports=async(ev,p,W)=>{await ev(()=>{S.fl.mu38=1;S.fl.hcs=1;S.fl.rlg=1;S.fl.crt=1;S.fl.hea=1;S.fl.eas=1;S.fl.hmt=1;S.q=2;S.hero.lv=12;S.map='grass';S.hero.a=[20,20,20,10];
+  window.__L=[];const h=autoHero,q=autoPet;autoHero=al=>{const a=h(al);__L.push('주'+a.t+' '+(a.tg&&a.tg.id||a.to&&a.to.id||'')+'['+al.map(f=>f.id+f.hp)+']');return a};autoPet=(x,al)=>{const a=q(x,al);__L.push('펫'+a.t+' '+(a.tg&&a.tg.id||''));return a}});
+ const start=(ids,lv,pets,ao)=>ev(([ids,lv,pets,ao])=>{__L.length=0;S.pets=pets.map(([k,l,hp])=>{const m=mk(k,l);if(hp!=null)m.hp=hp;return m});S.act=0;S.ride=false;S.hero.hp=st(S.hero).mhp;Object.assign(S.ao,ao);S.bs=ao.bt?3:1;window.__r=0;const f=window.__f=ids.map((k,i)=>mk(k,lv[i]));(async()=>{__r=await battle(f,false,{noenc:1})})()},[ids,lv,pets,ao]);
+ const end=async()=>{for(let i=0;i<240&&!(await ev(()=>__r&&!B));i++){await W(200);await ev(()=>{const x=document.querySelector('#win button');if(x&&!$('win').hidden)x.click()})}};
+ await start(['pond','ppul','leaf'],[1,9,8],[['leaf',12],['sand',12]],{bt:1,cap:1});await end();console.log('포획용:',await ev(()=>__L.join(' / ')+' → '+__r+' '+S.pets.map(q=>q.id+q.lv)));
+ await start(['ppul','leaf'],[12,12],[['leaf',3,1],['sand',12]],{bt:1,cap:0});await end();console.log('자동 꺼내기:',await ev(()=>__L.join(' / ')+' → '+__r));
+ await start(['ppul'],[14],[['leaf',12],['sand',12],['pond',5]],{bt:0,cap:0});for(let i=0;i<50&&!(await ev(()=>!!pending));i++)await W(200);
+ await ev(()=>{B.pets[0].hp=0;[...pending.children].find(b=>b.textContent.includes('방어')).click()});for(let i=0;i<60;i++){await W(200);if(await ev(()=>B.round>1&&!!pending))break}await W(500);await p.screenshot({path:'/tmp/sw/o0.png'});console.log('명령',await ev(()=>[...pending.children].map(b=>b.textContent).join()+' 앞 '+B.pets.length));
+ await ev(()=>pending.children[6].click());await W(500);await p.screenshot({path:'/tmp/sw/o1.png'});console.log('고르기',await ev(()=>pending&&[...pending.children].map(b=>b.textContent).join()));await ev(()=>pending.children[0].click());
+ for(let i=0;i<60;i++){if(await ev(()=>!!B.out))break;await W(30)}await W(170);await p.screenshot({path:'/tmp/sw/o2.png'});await W(900);await p.screenshot({path:'/tmp/sw/o3.png'});console.log('꺼낸 뒤',await ev(()=>B.pets.map(q=>q.id).join()))};

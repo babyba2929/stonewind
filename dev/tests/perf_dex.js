@@ -1,0 +1,5 @@
+// 도감 여는 시간과 펫 하나 고르는 시간 (폰 흉내: CPU 4배 느리게). 여는 순간부터 다음 화면이 그려질 때까지
+module.exports=async(ev,p,W)=>{await ev(()=>{for(const k in{mu38:1,hcs:1,rlg:1,crt:1,hea:1,eas:1})S.fl[k]=1;S.fl.st0='x';S.fl.dxa=1;S.pets=[mk('ppul',3)];S.act=0;const x=document.querySelector('#win .xbtn');x&&x.click()});await W(1500);const c=await p.context().newCDPSession(p);await c.send('Emulation.setCPUThrottlingRate',{rate:4});
+const T=f=>p.evaluate(async f=>{const t=performance.now();(0,eval)(f);const s=performance.now()-t;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return[Math.round(s),Math.round(performance.now()-t)]},f);
+const o=[];for(let i=0;i<4;i++){o.push(await T('dexWin()'));await W(700);await ev(()=>document.querySelector('#win .xbtn').click());await W(300)}await ev(()=>{dexWin()});await W(800);const q=[];for(const i of[3,9,14,20,6])q.push(await T(`document.querySelectorAll('#win .dc38')[${i}%document.querySelectorAll('#win .dc38').length].click()`)),await W(400);
+console.log((process.env.U||'지금').slice(-5),'칸',await ev(()=>document.querySelectorAll('#win .dc38').length),'열기 [코드, 화면까지]ms',JSON.stringify(o),'고르기',JSON.stringify(q))}

@@ -1,0 +1,5 @@
+// 사냥 의뢰 맡기·끝내기, 명성 선물, 징표 바꾸기가 실제로 되는지
+module.exports=async(ev,p,W)=>{const C=t=>ev(t=>{const b=[...document.querySelectorAll('#win button')].find(b=>b.textContent.includes(t)&&!b.disabled);b&&b.click();return!!b},t),X=()=>ev(()=>document.querySelector('#win .xbtn').click());await ev(()=>{S.fl.mu38=1;S.fl.hcs=1;S.fl.rlg=1;S.fl.crt=1;S.q=6;S.ch=12;S.bw=300;S.hero.lv=30;S.sh=0;S.mat.hmark=30;S.pets=[mk('lion_green',30)];healAll();idle()});await W(300);
+ await ev(()=>{sys(hunt34)});await W(400);console.log('맡기',await C('맡기'),await ev(()=>S.hq&&[S.hq.id,S.hq.n]));await W(300);await ev(()=>{S.kc[S.hq.id]=(S.kc[S.hq.id]||0)+5});await ev(()=>{sys(hunt34)});await W(400);console.log('받기',await C('받기'),await ev(()=>[S.sh,S.fl.hqn,S.hq]));await W(300);await C('확인');await X();await W(300);
+ await ev(()=>{window.QTAB='f';sys(questWin)});await W(400);const a=await ev(()=>S.sh);console.log('명성',await C('받기'),await ev(()=>S.sh)-a);await W(200);await C('확인');await X();await W(300);
+ await ev(()=>{sys(markWin)});await W(400);console.log('징표',await C('징표 3'),await ev(()=>[S.mat.hmark,S.inv.big]));await C('확인');await X();await W(200);console.log(await ev(()=>mode))};

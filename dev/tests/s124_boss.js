@@ -1,0 +1,10 @@
+// 보스마다 권장 레벨의 가운데에서 만들 수 있는 장비와 B급 펫 한 마리(능력치는 모두 찍은 상태)로 몇 번 이기는지. N=판 수, IDS=보스, HG=1.3,.9,.6 예전 주인공 성장. 맨 앞은 1장의 타오름(Lv14, 이야기 상 장비)
+module.exports=async(ev,p,W)=>{const N=+process.env.N||4;if(process.env.HG)await ev(h=>{h.split(',').forEach((v,i)=>HGR38[i]=+v)},process.env.HG);
+ await ev(()=>{for(const k in{mu38:1,hcs:1,rlg:1,crt:1,hea:1,eas:1})S.fl[k]=1;S.q=6;S.ch=12;toast=()=>{};talk=async()=>{};S.ao.bt=1;S.bs=3});
+ const ids=process.env.IDS?process.env.IDS.split(','):await ev(()=>['first',...Object.keys(BOSS)]);
+ for(const id of ids)console.log(await ev(async([id,N])=>{const D=id=='first'?null:BOSS[id],r=D?(D.rec.match(/\d+/g)||[D.lv]).map(Number):[14,14],lv=Math.round((r[0]+(r[1]||r[0]))/2);
+  const best=(T,e)=>{let b=null,v=-1;for(const k in GT[T]){const g=GT[T][k];if(g.lv&&g.lv<=lv&&(g.g||1)<=4&&!/_[abcd]$/.test(k)){const q=T=='acc'?(g.a||0)*2+(g.h||0)/3:g.v;if(q>v){v=q;b=k}}}return b};let win=0,rd=0,left=0;
+  for(let i=0;i<N;i++){let q;for(let t=0;t<30;t++){q=mk(!D?'apricot_pig':lv<20?'fang':lv<40?'lion_green':lv<80?'starhorn':'primelion',Math.max(1,lv-1));if(grade(q)=='B')break}q.mn=1;S.pets=D?[q]:[q,mk('wavecrest',11)];q.fgt=1;const h=S.hero;h.n20=1;h.lv=lv;const pt=20+3*(lv-1);h.a=[pt*.3|0,pt*.35|0,pt*.25|0,pt*.1|0];h.pts=0;h.wep=D?best('wep')||'spear':'harpoon';h.arm=D?best('arm')||'hide':'bone';h.acc=D?best('acc'):'embercharm';eqSync();S.inv={herb:5,big:8,tonic:3};healAll();
+   let f;if(D){f=mk(D.sp,D.lv);f.g=[1,1,1,1];f.t=D.t;f.hp=st(f).mhp}else{S.bl=0;f=mkBoss()}
+   let last=null;const iv=setInterval(()=>{if(B)last=B;if(pending&&pending.children.length==1)pending.children[0].click()},200),x=await battle([f],true,{id:id=='first'?'fst':id,title:'t',bp:D?D.bp:undefined,test:1,area:D&&MAPS[D.area]?D.area:'volcano',onWin:async()=>{}});clearInterval(iv);win+=x=='win';rd+=last?last.round:0;left+=x=='win'?0:f.hp/st(f).mhp}
+  return`${id} ${D?D.n:'타오름(1장)'} Lv${lv} 상대${D?D.lv:14} [${S.hero.wep}/${S.hero.arm}/${S.hero.acc}] 승${win}/${N} ${(rd/N).toFixed(1)}턴${win<N?` 졌을 때 남은 체력 ${Math.round(100*left/(N-win))}%`:''}`},[id,N]))};

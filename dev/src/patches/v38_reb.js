@@ -1,0 +1,59 @@
+/* ---------- v3.8 환생 ----------
+   땅속 깊은 굴 10층의 굴 주인을 이기면 그 뒤에 문이 열리고 「환생의 방」으로 들어간다. 레벨이 V38.rebirth.lv 이상이면 제단에서 환생한다.
+   - 나루만 레벨 1로 돌아간다. 레벨과 성장 점수로 올린 능력치의 rate(5분의 1)만큼을 점수로 영원히 물려받고, 할 때마다 쌓인다. 환생한 뒤 퍼센트로 다시 나눈다 (rbSplit). 펫, 장비, 스톤, 이야기, 명성은 그대로다
+   - 할 때마다 선물 셋(경험치, 스톤, 포획) 가운데 하나를 고른다. 고른 만큼 쌓인다
+   - 전에 가 본 레벨까지는 경험치를 xpMul 배로 받는다. 대신 자기보다 over 레벨 넘게 높은 짐승의 경험치는 over 레벨 높은 만큼만 쳐 준다 (한 번에 끝까지 오르지 않게)
+   - 두 번째부터는 먼저 「전생의 나」(지난번 환생할 때의 모습, 능력치, 펫)를 이겨야 한다. 져도 잃는 것이 없다
+   저장: S.fl.rb {n 횟수, b [체력, 공격력, 방어력, 순발력], g {x, s, c 고른 선물 수}, mx 지난 최고 레벨, ps 전생의 나}, S.fl.rbk 이번 생에 굴 주인을 이김, S.fl.rbg 이번 생에 전생의 나를 이김 */
+const RB38=window.V38&&V38.rebirth&&CV38&&MAPS.abyss_10?V38.rebirth:null;
+const rbN=()=>S.fl&&S.fl.rb?S.fl.rb.n|0:0,rbG=k=>S.fl&&S.fl.rb&&S.fl.rb.g?S.fl.rb.g[k]|0:0,rbOpen=()=>!!S.fl&&(!!S.fl.rbk||!S.fl.rb&&((S.fl.cb||{}).abyss|0)>0);
+/* 물려받는 능력치는 점수로 모아 퍼센트로 나눈다 (체력은 1점에 5).
+   점수 = 처음 20점 + 전에 물려받은 점수 + (레벨로 오른 만큼 + 찍은 성장 점수) × rate. 나눈 것은 S.fl.rb.b 에 모두 들어간다. S.fl.rb.p20: 그 안에 처음 20점도 들어 있다. S.fl.rb.q: 아직 나누는 창을 마치지 않았다 */
+const rbPts=b=>b?b[0]/5+b[1]+b[2]+b[3]:0,rbSum=()=>{const h=S.hero,R=S.fl.rb,p=R&&R.p20,ra=h.a.reduce((x,y)=>x+y,0)-(h.n20&&!p?20:0);return Math.round((p?0:20)+rbPts(R&&R.b)+(3.8*(h.lv-1)+Math.max(0,ra))*RB38.rate)};
+// 퍼센트(합 100)대로 점수를 나눈다. 우수리는 큰 쪽부터
+const rbDiv=(n,pc)=>{const f=pc.map(v=>n*v/100),d=f.map(Math.floor);let l=Math.round(n-d.reduce((x,y)=>x+y,0));for(const i of[0,1,2,3].sort((x,y)=>f[y]-d[y]-f[x]+d[x])){if(l<=0)break;d[i]++;l--}return d};
+// 처음 보이는 퍼센트: 지금까지 찍은 비율
+const rbPc=()=>{const R=S.fl.rb,w=S.hero.a.map((v,i)=>v+(R?i?R.b[i]:R.b[0]/5:0)),t=w.reduce((x,y)=>x+y,0);return t>0?rbDiv(100,w.map(v=>v/t*100)):[25,25,25,25]};
+// 환생하면 물려받는 능력치
+const rbB=d=>[d[0]*5,d[1],d[2],d[3]];
+window.rbSh=()=>1+rbG('s')*(RB38?RB38.gifts.s[2]:0);window.rbCp=()=>1+rbG('c')*(RB38?RB38.gifts.c[2]:0);
+if(RB38){
+ {const s0=st;st=function(u){const s=s0(u);if(u===S.hero&&!u.vp&&S.fl&&S.fl.rb){const b=S.fl.rb.b;s.mhp+=b[0];s.atk+=b[1];s.def+=b[2];s.spd+=b[3]}return s}}
+ {const x0=xpShare;xpShare=function(){const r=x0();if(!B||!S.fl||!S.fl.rb)return r;const h=S.hero,R=S.fl.rb,fs=B.foes.filter(f=>!f.cap),a=fs.reduce((s,f)=>s+foeXp(f),0),c=fs.reduce((s,f)=>s+foeXp(f.lv>h.lv+RB38.over?{id:f.id,lv:h.lv+RB38.over,gk:f.gk}:f),0),k=(a?c/a:1)*(h.lv<(R.mx|0)?RB38.xpMul:1)*(1+rbG('x')*RB38.gifts.x[2]);return r.map(([u,x])=>u===h?[u,x>0?Math.max(1,Math.round(x*k)):0]:[u,x])}}
+ // 방 만들기
+ const m=gen(20,15,9100,{grass:0,water:0,wall:0,path:[[3,7],[16,7]]});for(let y=1;y<14;y++)for(let x=1;x<19;x++){const d=Math.hypot((x-10)/8.6,(y-7)/6.2);m[y][x]=d>1?1:d>.9&&(x+y)%3?1:m[y][x]==1?0:m[y][x]}
+ const T=CV38.theme.star,M=MAPS.rebirth={n:'환생의 방',m,gr:T.gr,gr2:T.gr2,pc:'#cbb8ff',mix:1.1,tx:T.tx,cave:1,vig:'18,8,60',bgm:BGM.starfall?'starfall':'cave',npcs:[],exits:[],base38:'abyss',dk38:['o_crystal_star','o_crag_star','o_crystal_star']},Z=MAPS.abyss_10,BS=Z.npcs.find(n=>n.v34=='cvb_abyss'),dr=BS&&(cvSpot(Z,BS.x-2,BS.y+4,{path:0,gap:3})||cvSpot(Z,BS.x-4,BS.y,{path:0,gap:2}));
+ if(dr){const a=cvSide(Z,dr[0],dr[1]);M.exits.push({x:3,y:7,to:'abyss_10',tx:a[0],ty:a[1],st38:1});
+  Z.npcs.push({x:dr[0],y:dr[1],n:'환생의 방',ob:'door38',v34:'rb_door',tall:96,hy:104,f:async()=>{hgMove('rebirth',5,7);save();hud();idle();toast('환생의 방\n별빛이 조용히 숨 쉬는 방이다.',3000)},hide:()=>!rbOpen()});
+  M.npcs.push({x:13,y:7,n:'환생의 제단',ob:'altar38',v34:'rb_altar',tall:90,hy:104,f:()=>rbAltar()});
+  M.npcs.push({x:9,y:5,n:'첫 사냥꾼',p:{k:'elder',skin:'#d9b090',fur:'#8a78d0',spot:'#fff',hair:'#eee'},f:()=>talk(['첫 사냥꾼: 여기까지 온 아이는 참으로 오랜만이구나.',`첫 사냥꾼: 환생하면 레벨 1로 돌아가지만, 그동안 쌓은 힘의 ${Math.round(1/RB38.rate)}분의 1은 영원히 네 것이 된다. 높이 올라가서 할수록 많이 남지.`,'첫 사냥꾼: 펫과 장비, 스톤은 그대로란다. 걸어 본 길은 두 배로 빨리 걸을 수 있고.',rbN()?'첫 사냥꾼: 다시 환생하려면 지난 생의 너를 넘어야 한다. 저 그림자가 그 아이야.':'첫 사냥꾼: 준비가 되면 제단에 손을 얹어 보렴.'])});
+  M.npcs.push({x:10,y:10,n:'전생의 나',ob:'ghost38',v34:'rb_ghost',tall:80,hy:92,f:()=>rbGhost(),hide:()=>!S.fl.rb||!S.fl.rb.ps||!!S.fl.rbg})}
+ {const c0=cvBoss;cvBoss=async function(k,id){const a=(S.fl.cb||{})[k]|0;await c0(k,id);if(k=='abyss'&&((S.fl.cb||{})[k]|0)>a&&!S.fl.rbk){S.fl.rbk=1;save();snd('level');await talk(['굴 주인이 서 있던 자리 뒤에서 돌문이 천천히 열린다…','「환생의 방」으로 가는 문이 열렸다! 푸른 빛이 새어 나오는 문을 눌러 보자.'])}}}
+ {const o0=obDraw;obDraw=function(c,n,x,y,tm){const a=reduce?.6:.5+.5*Math.sin(tm/700);
+  if(n.ob=='door38'){c.save();c.translate(x,y);c.fillStyle='rgba(0,0,0,.3)';el(c,0,3,34,13);c.fillStyle='#4b4270';c.strokeStyle='#1c1530';c.lineWidth=3;c.beginPath();c.moveTo(-31,4);c.lineTo(-31,-46);c.quadraticCurveTo(-30,-88,0,-90);c.quadraticCurveTo(30,-88,31,-46);c.lineTo(31,4);c.closePath();c.fill();c.stroke();const q=c.createLinearGradient(0,-78,0,4);q.addColorStop(0,'#f4f0ff');q.addColorStop(.5,'#a9b8ff');q.addColorStop(1,'#5a49c8');c.fillStyle=q;c.globalAlpha=.75+.25*a;c.beginPath();c.moveTo(-20,4);c.lineTo(-20,-42);c.quadraticCurveTo(-19,-75,0,-77);c.quadraticCurveTo(19,-75,20,-42);c.lineTo(20,4);c.closePath();c.fill();c.globalCompositeOperation='lighter';c.globalAlpha=.35+.3*a;c.drawImage(glowOf('150,150,255'),-62,-96,124,124);c.restore();return label(c,n.n,x,y-98)}
+  if(n.ob=='altar38'){c.save();c.globalCompositeOperation='lighter';const g0=c.createLinearGradient(0,y-190,0,y);g0.addColorStop(0,'rgba(170,150,255,0)');g0.addColorStop(1,`rgba(200,190,255,${.30+.22*a})`);c.fillStyle=g0;c.fillRect(x-34,y-190,68,186);c.globalAlpha=.5+.3*a;c.drawImage(glowOf('190,160,255'),x-80,y-84,160,120);c.restore();A(c,'o_altar',x,y+6,1.5);return label(c,n.n,x,y-88)}
+  if(n.ob=='ghost38'){const P=S.fl.rb&&S.fl.rb.ps||{},k=P.hc||'hero';c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.4+.2*a;c.drawImage(glowOf('120,190,255'),x-58,y-92,116,116);c.restore();c.save();c.globalAlpha=.62;person(c,x,y+3-(reduce?0:Math.sin(tm/600)*3+3),0,tm,{...PAL,k},false,1.35,false,-1);c.restore();return label(c,n.n,x,y-86)}
+  return o0(c,n,x,y,tm)}}
+ ACH.push(['rb1','다시 태어난 자','환생 1번 하기',rbN,1],['rb3','세 번 산 사냥꾼','환생 3번 하기',rbN,3],['rb7','돌바람의 전설','환생 7번 하기',rbN,7]);Object.assign(TP38,{rb1:['u:mat_starstone|mat_core',3,'#3a2a8a'],rb3:['u:acc_starring|mat_core',3,'#5a2a8a'],rb7:['u:mat_starstone|mat_core',4,'#2a1a6a']})}
+// 싸움터의 전생의 나: 지난번에 가장 셌던 펫을 탄 푸른 그림자
+function gh38(c,id,x,y,sc,dir,tm,fl,noSh,back,d8,ph){const P=S.fl.rb&&S.fl.rb.ps||{};c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.5;c.drawImage(glowOf('110,170,255'),x-130,y-200,260,240);c.restore();c.save();c.globalAlpha=fl?.35:.78;try{rider(c,{id},x,y,sc,dir,0,tm,fl,{...PAL,k:P.hc||'hero'},0,ph)}catch(e){mon(c,id,x,y,sc,dir,tm,fl,noSh,back,d8,ph)}c.restore()}
+async function rbGhost(){const P=S.fl.rb.ps,n=`전생의 ${P.nm||'나루'}`;await talk([`푸른 그림자가 고개를 든다. 지난 생의 나다. (Lv ${P.lv})`,'이겨야 다시 환생할 수 있다. 져도 잃는 것은 없다.']);if(await choose(['겨룬다','물러난다'])!=0)return;
+ const id=SP[P.pet]&&canRide(P.pet)?P.pet:'lion_green',b=mk(id,P.lv);b.v=[Math.round(P.s[0]*RB38.ghost.hp),Math.round(P.s[1]*RB38.ghost.atk),P.s[2],P.s[3]];b.t={hp:1,atk:1};b.name=n;b.gh38=1;b.hp=st(b).mhp;let won=false;
+ await battle([b],true,{id:'rb_ghost',title:n,soft:1,flee:1,nc:1,area:'rebirth',bz:1.7,bp:RB38.ghost.bp,intro:`${n}: 넘어 봐. 지난 생의 너를!`,nocap:'나 자신은 포획할 수 없다.',onWin:async()=>{won=true}});mode='talk';ui();
+ if(!won)return void await talk(['그림자가 손을 내밀어 일으켜 준다. 「조금만 더.」 (잃은 것은 없다)']);S.fl.rbg=1;save();snd('level');await talk([`${n}${j(n,'이','가')} 환하게 웃으며 빛으로 흩어진다.`,'이제 제단에서 환생할 수 있다!'])}
+// 제단
+async function rbAltar(){if(S.hero.lv<RB38.lv)return talk([`제단이 희미하게 빛난다. 레벨 ${RB38.lv}부터 환생할 수 있다. (지금 Lv ${S.hero.lv})`]);if(S.fl.rb&&S.fl.rb.ps&&!S.fl.rbg)return talk(['제단이 고개를 젓듯 깜빡인다. 먼저 전생의 나를 이겨야 한다.']);const g=await rbWin();if(g)await rbDo(g)}
+function rbWin(){dlgOff();return new Promise(res=>{let pk=null,ask=false;const shut=v=>{winShut();res(v||null)},ic={x:'item_book',s:'mat_amber',c:'acc_tamebell'};
+ const draw=()=>{const w=winOpen('환생',2,()=>shut()),C=mkEl('div',null,'c38'),L=mkEl('div',null,'lc'),R=mkEl('div',null,'rc'),N=rbSum(),fg=mkEl('div',null,'fig');const i=document.createElement('img');i.src=heroImg(heroNow());i.alt='';i.onerror=()=>{i.remove();fg.append(heroPic(100))};i.style.filter='drop-shadow(0 0 12px rgba(180,160,255,.95))';fg.append(i);
+  const n=mkEl('div',null,'nmr');n.append(mkEl('b',`Lv ${S.hero.lv}`),mkEl('span','→'),mkEl('b','Lv 1'),mkEl('em','★'+(rbN()+1>1?rbN()+1:'')));L.style.gridTemplateRows='minmax(0,1fr) auto auto';L.append(fg,n,mkEl('div','펫, 장비, 스톤, 이야기, 명성은 그대로','note'));L.lastChild.style.textAlign='center';
+  const box=mkEl('div',null,'sc');const p=mkEl('div',null,'ck38');for(const[t,v]of[['물려받는 능력치',N+'점'],['나누기','환생한 뒤 퍼센트로']]){const d=mkEl('div',t);d.append(mkEl('b',v));d.lastChild.style.color='#b6f28a';p.append(d)}box.append(p,mkEl('p',S.hero.lv<LVMAX?'레벨이 높을 때 할수록 더 많이 물려받는다.':'가장 많이 물려받을 수 있는 레벨이다!','note'),mkEl('p','선물 하나를 고른다'));box.lastChild.style.cssText="margin:2px 0 0;font:400 16px Jua,sans-serif;color:#ffe3ae";
+  for(const k in RB38.gifts){const[t,d]=RB38.gifts[k],e=mkEl('button',null,'g38'),x=mkEl('div',null,'t');e.type='button';x.append(mkEl('b',t),mkEl('span',d+(rbG(k)?` (지금까지 ${rbG(k)}번 골랐다)`:'')));e.append(uiIco(ic[k],ICON.item,52),x,mkEl('span',pk==k?'골랐다':'고르기','go'));if(pk==k){e.style.borderColor='#ffd34d';e.style.background='rgba(255,211,77,.16)'}e.onclick=()=>{snd('tap');pk=k;ask=false;draw()};box.append(e)}
+  const ac=mkEl('div',null,'acts');ac.style.marginTop='0';if(ask){const t=mkEl('span','정말 레벨 1로 돌아갈까?');t.style.cssText="flex:2 1 160px;align-self:center;font:400 16px Jua,sans-serif;color:#ffe066";ac.append(t,btn('아니오',()=>{ask=false;draw()}),btn('환생한다',()=>shut(pk)))}else ac.append(btn('다음에',()=>shut()),btn(pk?'환생하기':'선물을 먼저 고르자',()=>{ask=true;draw()},!pk));
+  R.append(box,ac);R.style.gridTemplateRows='minmax(0,1fr) auto';C.append(L,R);w.append(C)};draw()})}
+// 환생하는 장면과 처리
+async function rbDo(g){const h=S.hero,N=rbSum(),pc=rbPc(),R=S.fl.rb||(S.fl.rb={n:0,b:[0,0,0,0],g:{},mx:0}),top=[...S.pets].sort((a,b)=>st(b).atk-st(a).atk)[0];
+ const rd=S.ride;S.ride=false;const s=st(h);R.ps={lv:h.lv,s:[s.mhp,s.atk,s.def,s.spd],hc:heroNow(),nm:HR38?HR38[heroNow()].n:'나루',pet:top?top.id:'lion_green'};R.n++;R.b=rbB(rbDiv(N,pc));R.p20=1;R.q=pc;R.g[g]=(R.g[g]|0)+1;R.mx=Math.max(R.mx|0,h.lv);
+ h.lv=1;h.xp=0;h.a=[0,0,0,0];h.pts=0;h.n20=1;h.hp=st(h).mhp;delete S.fl.rbk;delete S.fl.rbg;S.ride=false;healAll();save();
+ mode='talk';ui();const d=mkEl('div'),i=document.createElement('img'),t=mkEl('p');d.style.cssText='position:absolute;inset:0;z-index:59;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,#fff 0,#d9ccff 30%,#5a49c8 70%,#150c38 100%);opacity:0;transition:opacity .9s';i.src=heroImg(R.ps.hc);i.alt='';i.style.cssText='position:absolute;left:50%;bottom:16%;height:62%;transform:translateX(-50%);transform-origin:50% 100%;transition:transform 2.6s cubic-bezier(.5,0,.3,1),filter 1.6s';i.onerror=()=>i.remove();t.style.cssText="position:absolute;left:0;right:0;bottom:5%;margin:0;text-align:center;font:400 clamp(17px,5.4vh,26px)/1.3 Jua,sans-serif;color:#fff;text-shadow:0 0 8px #2a1670,0 2px 0 #2a1670";d.append(i,t);stage.append(d);
+ const say=(x,ms)=>{t.textContent=hnm(x);return new Promise(r=>setTimeout(r,reduce?Math.min(ms,900):ms))};void d.offsetWidth;d.style.opacity=1;snd('heal');await say('별빛이 온몸을 감싼다…',1700);i.style.filter='brightness(3) saturate(.2)';i.style.transform='translateX(-50%) scale(.34)';snd('level');await say('걸어온 길이 하나씩 빛이 되어 스며든다…',2700);snd('level');await say(`나루가 ${['','첫','두','세','네','다섯','여섯','일곱','여덟','아홉','열'][R.n]||R.n} 번째로 다시 태어났다!`,1900);
+ const w=wpt(WD.start);hgMove('village',w[0],w[1]);d.style.opacity=0;setTimeout(()=>d.remove(),950);mode='map';hud();idle();const L=[`다시 태어났다! 그동안 쌓은 힘 ${N}점을 나눌 수 있다.`,`선물 「${RB38.gifts[g][0]}」: ${RB38.gifts[g][1]}`,`레벨 ${R.mx}까지는 경험치를 ${RB38.xpMul}배로 받는다. 힘을 내자!`];for(const a of achNew())L.push(`업적 「${a[1]}」 달성! 칭호를 얻었다.`);await sleep(500);mode='talk';ui();await talk(L);await rbSplit();mode='map';ui();idle();save()}

@@ -1,0 +1,4 @@
+// 빛나는 펫이 안 나오는지, 전에 잡은 것은 이름만 바뀌는지, 1레벨 등급 비율, 상으로 받는 S급 확정
+module.exports=async(ev,p,W)=>{console.log(await ev(()=>JSON.stringify({가진:[...S.pets,...S.box].map(p=>[nm(p),p.shy|0,grade(p)]),업적:ACH.some(a=>a[0]=='s1'),확률:V35.shinyRate})));
+console.log(await ev(()=>{const c={},N=20000;for(let i=0;i<N;i++){const g=grade(tamed(mk('leaf',1)));c[g]=(c[g]|0)+1}const d={},b=S.pets,x=S.box;S.pets=[];S.box=[];for(let i=0;i<4000;i++){S.pets=[];const g=grade(petGive('leaf',1).m);d[g]=(d[g]|0)+1}const e={};for(let i=0;i<500;i++){S.pets=[];const m=petGive('dino_blue',40,1).m;const g=grade(m)+(m.shy?'!':'')+nm(m);e[g]=(e[g]|0)+1}S.pets=b;S.box=x;const h={};for(let i=0;i<3000;i++){const g=grade(tamed(mk('leaf',7)));h[g]=(h[g]|0)+1}const P=o=>Object.entries(o).sort().map(([k,v])=>k+' '+v).join(' ');return`야생 1레벨(2만) ${P(c)}\n선물(4천) ${P(d)}\nS 확정 상 ${P(e)}\n야생 7레벨 ${P(h)}`}));
+console.log(await ev(()=>rw35Txt({pet:[['dino_blue',40,1]]})))}

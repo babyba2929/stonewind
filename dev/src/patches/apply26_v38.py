@@ -1,0 +1,478 @@
+"""2026-12-26 v3.8: 싸움에 들어가는 장면, 펫 탑승서, 쉬운 펫 이름, GPT 그림 172장의 자리.
+쓰는 법: python3 apply26_v38.py <고치기 전 index.html> <고친 뒤 index.html>   (apply25_v37.py 다음 단계)
+- 새 코드는 v38_enc.js(싸움에 들어가는 장면), v38_ride.js(펫 탑승서), 표로 고치는 숫자와 글은 game/data/v38_data.js 에 있다
+- 기존 코드는 "원래 글자 -> 새 글자" 바꾸기로만 고친다. 바꿀 자리를 정확히 n번 찾지 못하면 멈춘다."""
+import os, sys
+src, dst = sys.argv[1], sys.argv[2]
+HERE = os.path.dirname(os.path.abspath(__file__))
+s = open(src, encoding='utf8').read()
+
+
+def rep(a, b, n=1):
+    global s
+    assert s.count(a) == n, (a[:90], s.count(a))
+    s = s.replace(a, b)
+
+
+# ---- 자료 파일 ----
+rep('<script src="data/v37_data.js"></script>', '<script src="data/v37_data.js"></script>\n<script src="data/v38_data.js"></script>\n<script src="data/v38_sky.js"></script>\n<script src="data/v38_fam.js"></script>\n<script src="data/v38_crowd.js"></script>\n<script src="data/v38_life.js"></script>')
+
+# ---- 싸움에 들어가는 장면 (v38_enc.js) ----
+# 마주친 순간부터 마을 밖 음악을 멈춘다. 싸움 음악은 싸움터가 드러날 때 나온다
+rep("TRK.hush=!!(k&&B&&B.won&&!TRK.pre);", "TRK.hush=!!(window.ENC38&&ENC38.on&&!TRK.pre||k&&B&&B.won&&!TRK.pre);")
+rep("if(T.src&&!on)trkStop(T,TRK.hush?.6:", "if(T.src&&!on)trkStop(T,TRK.hush?(B?.6:.3):")
+# 거대 보스의 처음 상태는 싸움이 만들어진 직후에 넣는다 (전에는 setTimeout 0)
+rep("if(f.fx)setTimeout(()=>{if(B&&B.foes[0]==u)sfx(u)[f.fx]=99},0);", "")
+rep("const r=await battle([u],true,{id:'g_'+id,giant:G,", "const r=await battle([u],true,{onStart:()=>{if(f.fx)sfx(u)[f.fx]=99},title:G.n,id:'g_'+id,giant:G,")
+
+# ---- 부족 명성 (v38_fame.js) ----
+rep("questWin=function(){return new Promise(r=>{let tab='q';", "questWin=function(){return new Promise(r=>{let tab=window.QTAB||'q';")
+rep("for(const[k,t]of[['q','목표와 부탁'],['b','보스 정보'],['e','탐험 기록']])", "for(const[k,t]of[['q','목표와 부탁'],...(FM38?[['f','부족 명성']]:[]),['b','보스 정보'],['e','탐험 기록']])")
+rep("else if(tab=='b'){row('타오름',", "else if(tab=='f')fameTab(box,draw);else if(tab=='b'){row('타오름',")
+rep("map(k=>({T,k,n:GT[T][k].n,p:GT[T][k].p||0,", "map(k=>({T,k,n:GT[T][k].n,p:famePrice(GT[T][k].p||0),")
+rep("else await talk([c>=12?'촌장: 대륙의 지킴이 나루야, 오늘도 벗들과 좋은 하루 보내거라.':'촌장: '+chGoal().replace(/^\\[\\d장\\] /,'')]);", "else await talk([c>=12?'촌장: 대륙의 지킴이 나루야, 오늘도 벗들과 좋은 하루 보내거라.':'촌장: '+chGoal().replace(/^\\[\\d장\\] /,''),...(FM38?[`촌장: 부족 사람들이 너를 「${fameName()}」${j(fameName(),'이라고','라고')} 부르더구나. (부족 명성 ${fame()})`]:[])]);")
+
+# ---- 펫 탑승서 (v38_ride.js) ----
+# 타고 있는데 탑승서가 모자라면 내린다. 단추에는 「탑승서」라고 적는다
+rep("if(S.ride){const p=activePet();if(!p||!canRide(p.id))S.ride=false}const h=S.hero,L=sideLines();", "if(S.ride){const p=activePet();if(!p||!rideOK(p.id))S.ride=false}const h=S.hero,L=sideLines();")
+rep("key=[S.ride?1:0,rd?1:0,enc?1:0,", "lk=!S.ride&&p&&canRide(p.id)&&!rideOK(p.id),key=[S.ride?1:0,rd?1:0,lk?1:0,enc?1:0,")
+rep("t=id=='a2'&&S.ride?'내리기':t0;e.textContent='';", "t=id=='a2'&&S.ride?'내리기':id=='a2'&&lk?'탑승서':t0;if(id=='a2')e.classList.toggle('lock',!!lk);e.textContent='';")
+rep("if(p&&canRide(p.id)&&p.lv>=5&&!S.ride)tip('ride')", "if(p&&rideOK(p.id)&&p.lv>=5&&!S.ride)tip('ride')")
+rep("['탑승',!canRide(p.id)?'못 탐':", "['탑승',!canRide(p.id)?'못 탐':!rideOK(p.id)?licNm(licOf(p.id)):")
+rep("can=canRide(p.id)&&p.lv>=5&&p.hp>0,isB=", "lk=canRide(p.id)&&!rideOK(p.id),can=lk||canRide(p.id)&&p.lv>=5&&p.hp>0,isB=")
+rep("b1=btn(riding?'내리기':'탑승',()=>{if(S.ride&&!lead)", "b1=btn(riding?'내리기':lk?'탑승서':'탑승',()=>{if(lk)return fin('lic');if(S.ride&&!lead)")
+rep("if(r.a=='ride'){await rideToggle();return}if(r.a=='art')", "if(r.a=='ride'){await rideToggle();return}if(r.a=='lic'){if(await licWin(''))return;continue}if(r.a=='art')")
+rep("row('탑승',canRide(sel)?'탈 수 있다 (Lv5부터)':'탈 수 없다')", "row('탑승',canRide(sel)?window.V38&&V38.ride?`${licNm(licOf(sel))}가 있으면 탈 수 있다 (Lv5부터)`:'탈 수 있다 (Lv5부터)':'탈 수 없다')")
+rep("const sideLines=()=>sideL0().concat(reqLines(),window.V34W?q34Lines():[]),", "const sideLines=()=>(licReady()?[licLine()]:[]).concat(sideL0(),reqLines(),window.V34W?q34Lines():[]),")
+rep("ride:'이 동료는 이제 탈 수 있습니다. 메뉴의 「동료」 창에서 「탑승」을 눌러 보세요.", "ride:'이 동료는 이제 탈 수 있습니다. 화면 오른쪽의 「탑승」을 눌러 보세요.")
+# 조련사들의 메뉴
+rep("const i=await choose(['펫을 맡기거나 데려간다','펫 육성 (먹이, 진화)','다음에']);if(i==0)await boxWin();else if(i==1){await raiseWin(S.act);mode='talk';ui()}else break}", "const i=await choose(['펫을 맡기거나 데려간다','펫 육성 (먹이, 진화)','펫 탑승서','다음에']);if(i==0)await boxWin();else if(i==1){await raiseWin(S.act);mode='talk';ui()}else if(i==2){await licWin('조련사');mode='talk';ui()}else break}")
+rep("'눈 나라 짐승 이야기','나간다']);if(i==0)await boxWin('눈결');", "'펫 탑승서','눈 나라 짐승 이야기','나간다']);if(i==2){await licWin('조련사 눈결');mode='talk';ui();continue}if(i>2)i--;if(i==0)await boxWin('눈결');")
+rep("'섬 이야기를 듣는다','나간다']);if(i==0)await boxWin('버들');", "'펫 탑승서','섬 이야기를 듣는다','나간다']);if(i==2){await licWin('조련사 버들');mode='talk';ui();continue}if(i>2)i--;if(i==0)await boxWin('버들');")
+rep("log('눈결: 눈 나라 짐승은 처음엔 낯을 가려도 금방 친해져. 무엇을 도와줄까?');const i=", "log('눈결: 눈 나라 짐승은 처음엔 낯을 가려도 금방 친해져. 무엇을 도와줄까?');let i=")
+rep("log('버들: 여기 짐승들은 덩치가 커서 정도 크단다. 무엇을 도와줄까?');const i=", "log('버들: 여기 짐승들은 덩치가 커서 정도 크단다. 무엇을 도와줄까?');let i=")
+
+# ---- 단순한 펫 기술 (v38_skill.js) ----
+rep("const KIND={one:{m:1.6,", "const SKL=window.V38&&V38.skills?V38.skills.list:null;\nconst KIND={...(SKL?Object.fromEntries(Object.entries(SKL).map(([k,s])=>['s_'+k,{...s.k,d:s.d}])):{}),one:{m:1.6,")
+rep("const skills0=p=>{const s=SP[p.id];return[[s.sk,", "const skills0=p=>{if(SKL&&window.V34ON)return(p.ls||[]).filter(k=>SKL[k]).map(k=>[SKL[k].n,'s_'+k,1]);const s=SP[p.id];return[[s.sk,")
+# 싸움의 명령: 눌러서 쓰는 기술이 있을 때만 「기술」
+rep("{t:pet.lv>=4?'기술':'기술 (Lv4)',ic:'pskill',dis:pet.lv<4}", "SKL?{t:'기술',ic:'pskill',dis:!skAct(pet).length}:{t:pet.lv>=4?'기술':'기술 (Lv4)',ic:'pskill',dis:pet.lv<4}")
+rep("const ks=skills(pet).filter(q=>pet.lv>=q[2]);log(", "const ks=skills(pet).filter(q=>pet.lv>=q[2]&&!(SKL&&(SKL[q[1].slice(2)]||{}).auto));log(")
+rep("t=kd.h||kd.b||q[1]=='all'||q[1]=='storm'?1:await pickFoe();if(t){acts.push({u:pet,t:'pskill'", "t=kd.h||kd.b||kd.all||kd.up||q[1]=='all'||q[1]=='storm'?1:await pickFoe();if(t){acts.push({u:pet,t:'pskill'")
+rep("else if(a.t=='atk')await hit(u,tf(),1);\n", "else if(a.t=='atk')await hit(u,tf(),SKL&&sfx(u).cg?chg38(u):1);\n   else if(a.t=='pskill'&&SKL&&a.k[1].startsWith('s_'))await petSk38(u,a,tf);\n")
+# 나루의 전체 공격도 한 번에 함께 맞힌다
+rep("else if(s.all){for(const t of alive())await hit(u,t,s.m,s.n)}else{const t=tf();await hit(u,t,s.m,s.n);", "else if(s.all)await sweep38(u,alive(),s.m,s.n);else{const t=tf();await hit(u,t,s.m,s.n);")
+# 야생 짐승: 보통 공격과 「힘껏 덮치기」만
+rep("q=ks.length?pick(ks):null;if(!q)return hit(u,pick(al),1.5,SP[u.id].sk);", "q=ks.length?pick(ks):null;if(!q)return SKL?hit(u,foeTg(al),1.45,'힘껏 덮치기',1):hit(u,pick(al),1.5,SP[u.id].sk);")
+# 펫 창, 도감, 진화 창, 가방
+rep("  else{const sl=mkEl('ul',null,'sks');for(const[n,k,l]of skills(p)){", "  else if(SKL)skTab38(R,p,draw,fin);else{const sl=mkEl('ul',null,'sks');for(const[n,k,l]of skills(p)){")
+rep("if(r.a=='lic'){if(await licWin(''))return;continue}", "if(r.a=='lic'){if(await licWin(''))return;continue}if(r.a=='sk38'){setTimeout(()=>{if(mode=='map'&&!pending&&!B)aqStart('sk38')},60);return}")
+rep("row('성장',spGrow(sel));row('기술',skills({id:sel}).map(q=>`${q[0]} (Lv${q[2]})`).join(', '))}", "row('성장',spGrow(sel));if(!SKL)row('기술',skills({id:sel}).map(q=>`${q[0]} (Lv${q[2]})`).join(', '))}")
+rep("'길들이면 능력치, 성장, 기술을 알 수 있다'", "'길들이면 능력치와 성장을 알 수 있다'")
+rep("mkEl('p','기술: '+skills({id:e.to}).map(x=>x[0]).join(', '),", "mkEl('p',SKL?'배운 기술은 그대로 이어진다.':'기술: '+skills({id:e.to}).map(x=>x[0]).join(', '),")
+rep("Object.keys(ITEM).filter(k=>!ITEM[k].keep||S.inv[k]>0).map(", "Object.keys(ITEM).filter(k=>!ITEM[k].keep&&!(SKL&&ITEM[k].book)||S.inv[k]>0).map(")
+rep("pet:'새 동료입니다! 오른쪽 아래 「펫」에서 자질과 기술을 볼 수 있습니다. 함께 싸우면 자랍니다.'", "pet:'새 동료입니다! 오른쪽 아래 「펫」에서 살펴볼 수 있습니다. 함께 싸우면 자랍니다. 기술은 마을의 「펫 기술 상점」에서 가르칩니다.'")
+
+# ---- 레벨업 사냥터와 만렙 120 (v38_ground.js) ----
+# 다섯 마리는 한꺼번에 덤벼든다
+rep("   if(a.foe){const al=bAl();\n", "   if(a.foe&&opt.pack){await pack38(acts.filter(b=>b.foe&&!b.used));continue}\n   if(a.foe){const al=bAl();\n")
+# 자동 사냥: 사냥터에서는 가까운 곳만 돈다. 줄거리 자동 진행, 의뢰, 재료 모으기는 사냥터를 고르지 않는다
+rep("for(let i=0;i<40;i++){const x=S.x+ri(-6,6),y=S.y+ri(-6,6),", "const AR=M.hg?3:6;for(let i=0;i<40;i++){const x=S.x+ri(-AR,AR),y=S.y+ri(-AR,AR),")
+rep("aqOpen=z=>MAPS[z]&&MAPS[z].enc&&", "aqOpen=z=>MAPS[z]&&MAPS[z].enc&&!MAPS[z].hg&&!MAPS[z].base38&&")
+rep("const zs=Object.keys(MAPS).filter(k=>MAPS[k].enc&&contOf(", "const zs=Object.keys(MAPS).filter(k=>MAPS[k].enc&&!MAPS[k].hg&&!MAPS[k].base38&&contOf(")
+# 레벨 한도가 올라도 예전 업적은 60 그대로
+rep("ACH.push(['lv60','끝까지 자란 자','나루의 레벨을 '+LVMAX+'까지 올리기',()=>S.hero.lv,LVMAX],", "ACH.push(['lv60','예순 고개','나루의 레벨을 60까지 올리기',()=>S.hero.lv,60],")
+# 돌탑 100층: 40층까지는 예전과 같은 짐승, 그 위는 하얀숨과 태고의 섬
+rep("const twZone=f=>TWZ[Math.min(TWZ.length-1,Math.floor((f-1)*TWZ.length/TWMAX))],", "const TWZ2=['steam','glacier','icecave','aurora','primal','starfall','abyss'].filter(k=>MAPS[k]&&MAPS[k].enc),twZone=f=>f>40&&TWZ2.length?TWZ2[Math.min(TWZ2.length-1,Math.floor((f-41)*TWZ2.length/Math.max(1,TWMAX-40)))]:TWZ[Math.min(TWZ.length-1,Math.floor((f-1)*TWZ.length/40))],")
+rep("b.t={hp:2+f*.05,atk:1.1+f*.004};", "b.t={hp:2+Math.min(40,f)*.05+Math.max(0,f-40)*.02,atk:1.1+Math.min(40,f)*.004+Math.max(0,f-40)*.001};")
+rep("m.t={hp:1.05+f*.012,atk:1+f*.004};", "m.t={hp:1.05+Math.min(40,f)*.012,atk:1+Math.min(40,f)*.004};")
+# 상태 창: 성장 점수를 알아서 나누기
+rep("sv.className='ptbtn';b0.id='ptundo';b1.id='ptsave';sv.append(b0,b1);bx.append(sv)}", "sv.className='ptbtn';b0.id='ptundo';b1.id='ptsave';sv.append(b0,b1);bx.append(sv);if(!used&&h.pts>=3){const b2=btn(`${h.pts}점 알아서 나누기`,()=>{ptAuto(PD,h.pts);snd('tap');draw()});b2.style.cssText='width:100%;margin-top:5px';bx.append(b2)}}")
+
+# ---- 경험치는 싸움에 나선 쪽만 받는다 (쉬고 있던 펫이 절반을 받던 것을 없앤다) ----
+rep(" 쉬고 있던 펫은 절반을 받는다. 상대보다 레벨이 많이 높으면", " 쉬고 있던 펫은 받지 않는다(v3.8). 상대보다 레벨이 많이 높으면")
+rep("const inb=B.pets.includes(p)||p==B.rp||kx.has(p),up=", "const inb=B.pets.includes(p)||p==B.rp||kx.has(p)||!!(B.in38&&B.in38.has(p));if(!inb)continue;const up=")
+
+# ---- 여러 층으로 된 굴 (v38_cave.js) ----
+# 아래층은 1층이 있는 땅에 딸린 것으로 본다. 세계 지도의 지역 목록에는 1층만 나온다. 계단을 그린다
+rep("const mapY=k=>{const M=MAPS[k];return M.land?", "const mapY=k=>{const M=MAPS[k];if(M.base38)return mapY(M.base38);return M.land?")
+rep("filter(k=>MAPS[k].land||MAPS[k].cave).map(k=>{const M=MAPS[k],t=TOUGH[k];", "filter(k=>MAPS[k].land||MAPS[k].cave&&!MAPS[k].base38).map(k=>{const M=MAPS[k],t=TOUGH[k];")
+rep("f:()=>{const a=reduce?.5:.42+Math.sin(tm/260)*.12,gr=g.createLinearGradient(0,cy-84,0,cy);", "f:()=>{if(e.st38)hole38(g,cx,cy,e.st38);const a=reduce?.5:.42+Math.sin(tm/260)*.12,gr=g.createLinearGradient(0,cy-84,0,cy);")
+
+# ---- 빠르게 켜기 (v38_fast.js) ----
+rep("const CUST={};", "let LZ=null;const CUST0={},LZU={n:1},CUST=new Proxy(CUST0,{get(t,k){const v=t[k];if(LZ!==null&&typeof k=='string'){if(v===void 0){const z=LZ[k];if(z&&!z.p&&!z.bad)extNeed(k)}else if(v&&v.ext)v.u=LZU.n}return v}});")
+rep("tex:{},skip:0};", "tex:{},skip:0,usr:new Set,bk:null};")
+rep("...m2.resources.filter(r=>r&&!have.has(r.id))]", "...m2.resources.filter(r=>r&&!have.has(r.id)&&EXT.usr.add(r.id))]")
+rep(" const want=new Set(),add=f=>{if(!extPath(f))return;if(f.includes('{dir}'))for(const d of DIR8)want.add(f.replace('{dir}',d));else want.add(f)};\n for(const r of(Array.isArray(man.resources)?man.resources:[]).slice(0,EXTMAX)){if(!r||typeof r!='object')continue;for(const s of Array.isArray(r.sheets)?r.sheets:[])if(s)add(s.file);if(r.ride&&r.ride.front)add(r.ride.front.file)}\n",
+    " if(!window.BAKE38)try{const b=await bk0;if(b&&b.items){EXT.bk=b.items;EXT.mini=b.mini}}catch(e){}\n extLzAll(man);const want=new Set(),add=f=>{if(!extPath(f))return;if(f.includes('{dir}'))for(const d of DIR8)want.add(f.replace('{dir}',d));else want.add(f)};\n")
+rep(" let man=null;\n try{const r=await fetch(EXTD+EXTF,extOpt());", " let man=null;const bk0=fetch(EXTD+'baked/index.json',extOpt()).then(r=>r.ok?r.json():null).catch(()=>null);\n try{const r=await fetch(EXTD+EXTF,extOpt());")
+rep("async function artDefault(only){if(only&&extPut(only))return 1;const I=window.ART_DEFAULT&&window.ART_DEFAULT.items;if(!I)return 0;let n=0;", "async function artDefault(only){if(only&&extPut(only))return 1;const I=window.ART_DEFAULT&&window.ART_DEFAULT.items;if(!I)return 0;let n=0;if(!only)await Promise.race([EXT.mp,extGo()]);")
+rep("const v=I[k];if(!v||CUST[k]||typeof v.file!='string'||!Array.isArray(v.fr))return;", "const v=I[k];if(!v||CUST0[k]||!only&&LZ&&LZ[k]&&!LZ[k].bad||typeof v.file!='string'||!Array.isArray(v.fr))return;")
+rep("async function artSave(id,q){delete q.def;delete q.ext;", "async function artSave(id,q){delete q.def;delete q.ext;if(!q.cv.toDataURL){const c=document.createElement('canvas');c.width=q.cv.width;c.height=q.cv.height;c.getContext('2d').drawImage(q.cv,0,0);q.cv=c}")
+rep("boot();warm();requestAnimationFrame(frame);", "boot();warm();return Promise.race([Promise.all(LZ?S.pets.map(p=>extNeed(p.id)):[]),new Promise(r=>setTimeout(r,2500))])}).then(()=>{requestAnimationFrame(frame);")
+rep("Math.sqrt(2.2e6/(w*h))", "Math.sqrt([2.2e6,1.35e6,.85e6][UI.q|0]/(w*h))")
+rep(" if(B)drawBattle(tm);else drawMap(tm);requestAnimationFrame(frame)}", " frTick(tm);if(B)drawBattle(tm);else drawMap(tm);requestAnimationFrame(frame)}")
+rep(" if(!made)out:for(let j=j0-1;", " if(!made&&LTICK%3==0)out:for(let j=j0-1;")
+
+rep("const ZM=1.35,BZ=1.15;", "let ZM=1.35;const BZ=1.15;")
+rep("LOV=2,LMAX=64,", "LOV=2,LMAX=84,")
+rep("['저장','소리','진행 백업과 복구','도움말','처음부터','닫기']", "['저장','소리','진행 백업과 복구','도움말','처음부터','화면 크기','닫기']")
+rep("else if(i==1)await sndMenu();else if(i==2)await codeWin();", "else if(i==1)await sndMenu();else if(i==5)await zoomWin();else if(i==2)await codeWin();")
+# ---- 캐릭터 창과 가방 창 (v38_win.js) ----
+rep("function winOpen(title,wide,onClose){const w=$('win');w.hidden=false;w.textContent='';w.scrollTop=0;w.classList.toggle('wide',!!wide);", "function winOpen(title,wide,onClose){const w=$('win');scKeep(w,title);w.hidden=false;w.textContent='';w.scrollTop=0;w.classList.toggle('wide',!!wide);w.classList.toggle('full',wide===2);")
+rep("w.hidden=true;w.classList.remove('wide')};", "w.hidden=true;w.classList.remove('wide','full');scEnd()};")
+rep("function openWin(){if(mode!='map'||mv||pending)return;", "function openWin(){if(window.charWin)return charWin();if(mode!='map'||mv||pending)return;")
+rep("['상태',()=>openWin()]", "['캐릭터',()=>openWin()]")
+rep("!ok?'':!got?'받기':on?'칭호 떼기':'칭호 달기',!ok?null:!got?()=>take(r,()=>{S.fl['a_'+a[0]]=1}):()=>{snd('tap');titleSet(a[0]);note=S.fl.ttl==a[0]?`칭호 [${a[1]}]${j(a[1],'을','를')} 달았다.`:'칭호를 뗐다.';draw()},!ok,ok&&!got||on)}}",
+    "!ok?'':!got?'받기':'받음',ok&&!got?()=>take(r,()=>{S.fl['a_'+a[0]]=1}):null,!ok||!!got,ok&&!got,'t:'+a[0])}}")
+rep("`업적을 이루면 보상을 받고, 그 이름을 칭호로 달 수 있다. 칭호를 달면 나루의 능력치가 조금 오른다.${T?` 지금 칭호: [${T.n}] (${titleBonus(T.k)||'효과 없음'})`:' 지금은 단 칭호가 없다.'}`", "`업적을 이루면 보상과 칭호를 받는다. 칭호는 캐릭터 창의 「칭호」에서 바꾼다.${T?` 지금 칭호: ${T.n} (${titleBonus(T.k)||'능력치 없음'})`:''}`")
+rep("line(a[1]+(on?' (다는 중)':''),", "line(a[1]+(on?' (장착 중)':''),")
+rep("if(ic)try{const c=petMini(ic,true,40);", "if(ic&&ic.startsWith&&ic.startsWith('t:'))r.append(titleMedal(ic.slice(2),46));else if(ic)try{const c=petMini(ic,true,40);")
+
+# ---- 장비는 레벨과 상관없이 장착한다 (좋은 것은 구하기 어렵다). 표의 lv 는 좋은 정도를 견줄 때만 쓴다 ----
+rep("gLv=(t,k)=>GT[t][k].lv||1,", "gLv=()=>1,gTr=(t,k)=>GT[t][k].lv||1,")
+
+# 상점 글 줄이기: 등급과 레벨 글자를 빼고, 「장착」으로 말을 맞춘다
+rep("cur.T=='item'?`가진 수 ${cur.c}`:`${GRN[gGr(cur.T,cur.k)]} · Lv${cur.lv}부터${cur.own?' · 가지고 있다':''}`,", "cur.T=='item'?`가진 수 ${cur.c}개`:cur.own?'가지고 있다':shopCmp(cur.T,cur.k),")
+rep("note=on?`${o.n}${j(o.n,'을','를')} 사서 바로 들었다.`:S.hero.lv<o.lv?`${o.n}${j(o.n,'을','를')} 샀다. Lv${o.lv}부터 쓸 수 있다.`:`${o.n}${j(o.n,'을','를')} 샀다. 메뉴의 「장비」에서 바꿔 든다.`}", "note=on?`${o.n}${j(o.n,'을','를')} 사서 바로 장착했다.`:`${o.n}${j(o.n,'을','를')} 샀다. 가방에서 장착할 수 있다.`}")
+rep("const buy=n=>{const o=cur;if(S.sh<o.p*n)return;", "const shopCmp=(t,k)=>{if(t=='item')return'';const o=t=='acc'?S.hero.acc:S.hero[t],h=S.hero,a=st(h);if(t=='acc')h.acc=k;else h[t]=k;const z=st(h);if(t=='acc')h.acc=o;else h[t]=o;return STN38.map(([n,q])=>z[q]!=a[q]?`${n} ${a[q]} → ${z[q]}`:'').filter(Boolean).join(', ')},buy=n=>{const o=cur;if(S.sh<o.p*n)return;")
+# ---- 환생 (v38_reb.js) ----
+rep("sh+=Math.round(SP[f.id].sh*(1+.3*(f.lv-1)));if(S.map=='jungle'", "sh+=Math.round(SP[f.id].sh*(1+.3*(f.lv-1))*(window.rbSh?rbSh():1));if(S.map=='jungle'")
+rep("const capRate=t=>Math.min(.95,capMod(t)*", "const capRate=t=>Math.min(.95,(window.rbCp?rbCp():1)*capMod(t)*")
+rep("hd&&tm-b.fl<360){CA='hit';CAT=0}}mon(g,u.id,0,0,sc,", "hd&&tm-b.fl<360){CA='hit';CAT=0}}(u.gh38?gh38:mon)(g,u.id,0,0,sc,")
+# ---- 장비 외형 (v38_wear.js) ----
+rep('<script src="data/v38_data.js"></script>', '<script src="data/v38_data.js"></script>\n<script src="data/wear.js"></script>')
+rep("c.drawImage(q.cv,r[0],r[1]+cut,r[2],r[3]-cut,-r[4],-r[5]+cut,r[2],r[3]-cut);", "const rc=r.cv||q.cv,rx=r.cv?0:r[0],ry=r.cv?0:r[1],ac=a.cv||q.cv,ax=a.cv?0:a[0],ay=a.cv?0:a[1];c.drawImage(rc,rx,ry+cut,r[2],r[3]-cut,-r[4],-r[5]+cut,r[2],r[3]-cut);")
+rep("c.drawImage(q.cv,a[0],a[1],a[2],top,-a[8],-a[9],a[2],top);", "c.drawImage(ac,ax,ay,a[2],top,-a[8],-a[9],a[2],top);")
+rep("if(w>0&&h>0)c.drawImage(q.cv,a[0],a[1]+top,w,h,", "if(w>0&&h>0)c.drawImage(ac,ax,ay+top,w,h,")
+# 위험한 곳에 들어갈 때 묻는 글 (사용자 요청: 「돌아간다」와 「들어간다」가 헷갈린다)
+rep("log(`이 앞은 ${M.n} (${zLv(z)}).\\n지금 나루는 Lv${S.hero.lv}이라 짐승들이 훨씬 세다. 들어갈까?`);const i=await choose(['돌아간다','들어간다']);", "log(`${M.n}: 권장 레벨 ${M.enc.lv[0]}~${M.enc.lv[1]}, 지금 레벨 ${S.hero.lv}\\n짐승이 훨씬 세서 위험하다.`);const i=await choose(['취소','들어가기']);")
+rep("const BACKRE=/^(뒤로|닫기|", "const BACKRE=/^(취소|뒤로|닫기|")
+# ---- 주는 펫은 모두 레벨 1, 탑승은 레벨과 상관없이 (사용자 요청) ----
+rep("function petGive(id,lv,shy){if(", "function petGive(id,lv,shy){lv=1;if(")
+rep("${SP[id].n} Lv${lv}`:'')", "${SP[id].n} Lv1`:'')")
+rep("rideOK(p.id)&&p.lv>=5&&!S.ride", "rideOK(p.id)&&!S.ride")
+rep(":p.lv>=5?'탈 수 있음':'Lv5부터']]", ":'탈 수 있음']]")
+rep("can=lk||canRide(p.id)&&p.lv>=5&&p.hp>0", "can=lk||canRide(p.id)&&p.hp>0")
+rep("if(p.lv<5)return msg(`${nm(p)}${j(nm(p),'은','는')} 아직 어리다. Lv5 이상인 동료만 탈 수 있다.`,1200);", "")
+rep("${j(nm(p),'은','는')} 몸집이 작아 탈 수 없다. 덩치 큰 동료를 맨 앞에 세우자.`,1400)", "${j(nm(p),'은','는')} 탈 수 없는 펫이다. 「탑승서」에서 탈 수 있는 펫을 볼 수 있다.`,1400)")
+rep("`${licNm(licOf(sel))}가 있으면 탈 수 있다 (Lv5부터)`:'탈 수 있다 (Lv5부터)'", "`${licNm(licOf(sel))}가 있으면 탈 수 있다`:'탈 수 있다'")
+rep("lv=Math.max(3,Math.round(S.hero.lv*.6)),q=petGive(", "lv=1,q=petGive(")
+rep("if(W){const lv=Math.max(W.lv[0],Math.min(W.lv[1],S.hero.lv));", "if(W){const lv=1;")
+rep("`무작위 펫 1마리 Lv${r.rand.lv}`", "`무작위 펫 1마리 Lv1`")
+rep("사냥꾼: 동료가 Lv5까지 자라면 등에 탈 수 있어.", "사냥꾼: 탑승서가 있으면 펫의 등에 탈 수 있어.")
+# ---- 성장률 등급에 D 를 더한다 (v38_pet.js) ----
+rep("a>=1.04?'A':a>=.96?'B':'C'};", "a>=1.04?'A':a>=.96?'B':a>=.88?'C':'D'};")
+rep("{S:'으뜸 자질! 아주 드물다.',A:'좋은 자질이다.',B:'보통 자질이다.',C:'조금 느리게 자란다.'}[gr]", "(p.wl>1?`야생 Lv${p.wl}에서 만났다. 레벨 1부터 키운 펫보다 조금 약하다. `:'')+GRD38[gr][0]")
+# ---- 큰 보스 그림: 항목의 cap 으로 몸 높이 상한을 올리고 smooth 면 부드럽게 줄여 그린다 ----
+rep("act=='ride'),tp=='o'?OC:180)}catch", "act=='ride'),tp=='o'?OC:Math.min(520,r.cap|0||180))}catch")
+rep("q.meta={src:String(r.source||'').slice(0,200),", "q.meta={...(r.smooth?{sm:1}:{}),src:String(r.source||'').slice(0,200),")
+rep("c.scale(fl?-k*u:k*u,k*u);c.imageSmoothingEnabled=false;", "c.scale(fl?-k*u:k*u,k*u);c.imageSmoothingEnabled=!!(q.meta&&q.meta.sm);")
+# ---- 네 번째 땅 「하늘마루」 (v38_sky.js, data/world4.js) ----
+rep('<script src="data/world3.js"></script>', '<script src="data/world3.js"></script>\n<script src="data/world4.js"></script>')
+rep("isC3=y=>y>=C3Y,isC2=", "C4=WD&&WD.c4||null,C4Y=C4?C4.y0:1e9,isC4=y=>y>=C4Y,isC3=y=>y>=C3Y&&y<C4Y,isC2=")
+rep("LC=y=>isC3(y)?LCC:", "LCD=C4&&{K:C4.K,ox:C4.ox,oy:C4.oy,px:(C4.ox-C4.oy)*32,py:(C4.ox+C4.oy)*16,pic:C4.pic,im:'world4',sea:'#a9cdf2',n:'하늘마루'},LC=y=>isC4(y)?LCD:isC3(y)?LCC:")
+rep("(k==S.map?S.y:M.c3?C3Y:", "(k==S.map?S.y:M.c4?C4Y:M.c3?C3Y:")
+rep("contOf=y=>isC3(y)?3:", "inC4=()=>!!C4&&isC4(contY()),contY0=c=>[0,0,C2Y,C3Y,C4Y][c]||0,contOf=y=>isC4(y)?4:isC3(y)?3:")
+rep("function landHeal(){if(inC3())", "function landHeal(){if(inC4())return landNear(...C4.start);if(inC3())")
+rep("tab=='world3'?C3Y:0,(tab=='world2'||tab=='world3')&&", "tab=='world3'?C3Y:tab=='world4'?C4Y:0,/^world[234]$/.test(tab)&&")
+rep("&&(tab=='world2'||tab=='world3'))draw()", "&&/^world[234]$/.test(tab))draw()")
+rep("...(C3?[['world3','태고']]:[])]", "...(C3?[['world3','태고']]:[]),...(C4?[['world4','하늘']]:[])]")
+rep("tab=='world3'?3:1)", "tab=='world3'?3:tab=='world4'?4:1)")
+rep("['눈앞이 캄캄해졌다…',inC3()?", "['눈앞이 캄캄해졌다…',inC4()?'정신을 차려 보니 하늘마루의 분수 곁이었다. 스톤을 조금 잃어버렸다.':inC3()?")
+rep("(n.c3?2:n.c2?1:0)==c2", "(n.c4?3:n.c3?2:n.c2?1:0)==c2")
+rep("if(isC3(S.y))S.seen.isle=1;", "if(isC3(S.y))S.seen.isle=1;if(isC4(S.y))S.seen.skyhold=1;")
+rep("k=='isle'&&!(S.seen&&S.seen.isle);", "(k=='isle'||k=='skyhold')&&!(S.seen&&S.seen[k]);")
+rep("isC2(n.y)?'o_statue_snow':", "isC4(n.y)?'o_statue_sky':isC2(n.y)?'o_statue_snow':")
+rep("if(inC2()||inC3())loadWn(", "if(inC2()||inC3()||inC4())loadWn(")
+rep("if(n!='world3'||!C3)return Promise.resolve();", "if(n!='world3'&&n!='world4'||!(n=='world4'?C4:C3))return Promise.resolve();")
+rep("i.src=C3.img}))}", "i.src=(n=='world4'?C4:C3).img}))}")
+rep("if(by.s){tr(x);x.fillStyle=landPat(x,'sea');full(x)}", "const sky4=isC4(b1);if(by.s){tr(x);x.fillStyle=landPat(x,sky4&&IM.cloudsea?'cloudsea':'sea');full(x);if(sky4)skyCliff(x,by.s,X0,Y0)}")
+rep("cold?2:2.6,null,cold?'#cfe9f8':", "sky4?1.2:cold?2:2.6,null,sky4?'#ffffff':cold?'#cfe9f8':")
+rep(":'#9be4ee',cold?.72:.6);", ":'#9be4ee',sky4?.5:cold?.72:.6);")
+rep("cold?'rgb(96,140,186)':'rgb(60,40,20)',.45);layer(by.w,.8,0,landPat(z,'water'))", "sky4?'rgb(120,130,190)':cold?'rgb(96,140,186)':'rgb(60,40,20)',.45);layer(by.w,.8,0,landPat(z,sky4&&IM.skylake?'skylake':'water'))")
+rep("r.push([x,84,'176,140,255',.55,.2,20])}LT37.push(r)}", "r.push([x,84,'176,140,255',.55,.2,20])}if(isC4(y))for(const q of skyLight(y))r.push(q);LT37.push(r)}")
+rep("if(lv||lh(x,y,8)<.4){", "if(isC4(y)?lfl(x,y)=='w'&&lh(x,y,8)<.55:lv||lh(x,y,8)<.4){")
+# ---- 밤 짐승도 드물게 레벨 1로 (v38_dex.js) ----
+import re as _re
+_n=s.count("mk(id,Math.max(2,lv))");print("밤 짐승 레벨 1 자리",_n)
+if _n: s=s.replace("mk(id,Math.max(2,lv))","mk(id,Math.random()<(window.V38&&V38.wild&&V38.wild.night||.06)?1:Math.max(2,lv))")
+# ---- 타격감 (v38_juice.js): 맞은 순간의 정보(치명타, 쓰러짐)를 효과에 적고, 숫자와 등장을 새로 그린다 ----
+rep("B.fx.push({u:t,t0:now(),el:sk?a.el:0,by:mt||u});", "B.fx.push({u:t,t0:now(),el:sk?a.el:0,by:mt||u,cr,ko:t.hp<=0});")
+rep("B.gm={u:t,t0:now()};B.fx.push({u:t,t0:now(),el:0});", "B.gm={u:t,t0:now()};B.fx.push({u:t,t0:now(),el:0,cr,ko:t.hp<=0,gang:1});")
+rep("x=b.x+qa*(b.lx||0)+rc*(b.rx||0),y=b.y+qa*(b.ly||0)-rc*3,", "jo=jIn(u,tm),x=b.x+qa*(b.lx||0)+rc*(b.rx||0)+jo[0],y=b.y+qa*(b.ly||0)-rc*3+jo[1],")
+rep("  BARS.push(()=>{bBar(u,b,foe,s);if(foe", "  if(!jo[0]&&!jo[1])BARS.push(()=>{bBar(u,b,foe,s);if(foe")
+rep("  if(B.cur==u&&pending&&!B.tg)bRing(", "  if(!jo[0]&&!jo[1]&&B.cur==u&&pending&&!B.tg)bRing(")
+rep("const run=bk>=0&&(bk<240||bk>500),", "const run=jo[2]||bk>=0&&(bk<240||bk>500),")
+rep("tm,fl&&!dd,false,!foe,0,run?bk/300:null)", "tm,fl&&!dd,false,!foe,0,run?(jo[2]?tm/260:bk/300):null)")
+rep("B.ft=B.ft.filter(f=>tm-f.t0<800);for(const f of B.ft){", "B.ft=B.ft.filter(f=>tm-f.t0<900);jFt(tm);if(0)for(const f of B.ft){")
+# ---- 주인공 고르기 (v38_hero.js) ----
+rep("if(cat=='characters'){if(nm0!='hero')return bad('characters에는 hero만 있다.');key='h_hero'}", "if(cat=='characters'){if(nm0!='hero'&&!(HR38&&HR38[nm0.replace(/_a[12]$/,'')]))return bad('characters에는 hero(와 V38.heroes 의 주인공)만 있다.');key='h_'+nm0}")
+rep("q=`h_${p.k}_${pose}_`,cq=CUST['h_'+p.k];", "q=`h_${p.k}_${pose}_`,cq=CUST['h_'+p.k]||(HR38&&HR38[p.k]?CUST.h_hero:void 0);")
+rep("const mkEl=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;", "const mkEl=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=hnm(x);")
+rep("const log=t=>{if(skipT){", "const log=t=>{t=hnm(t);if(skipT){")
+rep("function toast(t,ms=2600){const e=$('toast');e.textContent=t;", "function toast(t,ms=2600){const e=$('toast');e.textContent=hnm(t);")
+rep("if(!S.intro){S.intro=true;say(['해가 뜨는 돌바람 마을.", "if(!S.intro){S.intro=true;heroFirst().then(()=>say(['해가 뜨는 돌바람 마을.")
+rep("땅을 누르면 걸어간다.']).then(()=>tip('move'))}", "땅을 누르면 걸어간다.'])).then(()=>tip('move'))}")
+
+rep("const eaOf=id=>{const s=SP[id]", "let eaOf=id=>{const s=SP[id]")
+
+# ---- 다른 사냥꾼들 (v38_crowd.js) ----
+rep(" spots(S.map).forEach(([x,y],i)=>{if(!grown(S.map,i))return;const[cx,cy]=iso(x,y);if(vis(cx,cy))L.push(", " CRW.draw&&CRW.draw(L,tm,vis);\n spots(S.map).forEach(([x,y],i)=>{if(!grown(S.map,i))return;const[cx,cy]=iso(x,y);if(vis(cx,cy))L.push(")
+rep(" if(n)return goTo(n.x,n.y,n);goTo(Math.round((wx/32+wy/16)/2)", " if(n)return goTo(n.x,n.y,n);if(CRW.tap&&CRW.tap(wx,wy))return;goTo(Math.round((wx/32+wy/16)/2)")
+rep("const exAct=(u,al)=>", "let exAct=(u,al)=>")
+rep("   else if(a.t=='guard'){snd('guard');", "   else if(a.t=='ph38')await ph38(u,a,tf);\n   else if(a.t=='guard'){snd('guard');")
+rep("if(!jo[0]&&!jo[1])BARS.push(()=>{bBar(u,b,foe,s);", "if(u.ci!=null&&!jo[0]&&u.hp>0)BARS.push(()=>label(g,u.name,b.x,b.y-74));\n  if(!jo[0]&&!jo[1])BARS.push(()=>{bBar(u,b,foe,s);")
+
+rep("ui.items.slice(0,200)", "ui.items.slice(0,600)")
+
+rep("w=winOpen(m?m[1]:short?txt:'선택',0,", "w=winOpen(m?m[1]:short?txt:dlgNm(txt),0,")
+
+rep(" snd('roar',boss?1.6:1/SP[foes[0].id].z+.2);await msg(", " cryMeet(foes,boss);await msg(")
+rep("snd(S.ride&&activePet()?'hoof':'step',M.cave?'stone':M.m[y][x]==4||S.map=='village'?'dirt':'grass');", "snd(S.ride&&activePet()?'hoof':'step',stepOn(M,x,y));")
+
+# 쓰러지는 순간 짐승이 잠깐 사라졌다가 다시 나타나던 것
+rep("up=f=>f.hp>0||(!f.cap&&tm-bx(f).dt<900)", "up=f=>f.hp>0||(!f.cap&&!(tm-bx(f).dt>=900))")
+
+# 자동 진행이 하늘마루와 다른 대륙 사이도 석상으로 건너게
+rep("['','fly_start','fly_morak','fly_isle'][cur]", "['','fly_start','fly_morak','fly_isle','fly_sky'][cur]")
+rep("AQ.fly=['','start','morak','isle'][want]", "AQ.fly=['','start','morak','isle','skyhold'][want]")
+
+rep("「펫」에서 한 마리를 놓아주면 들어온다.", "여관에서 한 마리를 맡기면 들어온다.")
+
+rep("기력수", "체력수", 4)
+
+# 걷기 묶음의 메모리를 제한한다 (v38_fast.js gaitKeep)
+rep("let G=M.get(key);if(G!==undefined)return G;M.set(key,null);","let G=M.get(key);if(G!==undefined){if(G)G.u=LZU.n;return G}M.set(key,null);LZU.gm=[M,key];")
+# 펫의 꼬리와 귀 (v38_limb.js)
+rep("const at=q.map[fi]||'sw',G=ph==null||a!='idle'?null:gait('c'+fi+at,","const at=q.map[fi]||'sw',LO=a=='idle'&&cnt==1&&limbOn(c,id)?limbOf(q,fi,id):null,G=ph==null||a!='idle'||LO&&!(q.gc&&q.gc.get('l'+fi+at)===null)?null:gait('c'+fi+at,")
+rep("c.imageSmoothingEnabled=!!(q.meta&&q.meta.sm);if(G)c.drawImage(G.cv[gf(ph)],-G.ax,-G.ay);else c.drawImage(","c.imageSmoothingEnabled=!!(q.meta&&q.meta.sm);const LT=performance.now(),LH=LO?lh(fi,id.length*7+id.charCodeAt(0)+(x/96|0)*13+(y/96|0)*31,5)*97|0:0;if(a=='idle'&&!G&&!LMX&&c.imageSmoothingEnabled&&limbOn(c,id))c.scale(1,1+.009*Math.sin(LT/950+id.length));if(LO&&ph!=null){const G2=gait('l'+fi+at,LO.b,[0,0,LO.w,LO.h,f[4],f[5]],at,false,q.gc);if(G2){q.gc.delete('c'+fi+at);c.drawImage(G2.cv[gf(ph)],-G2.ax,-G2.ay);limbDraw(c,LO,f,LT,LH,ph,G2.bob[gf(ph)])}else if(G)c.drawImage(G.cv[gf(ph)],-G.ax,-G.ay);else c.drawImage(LO.b,0,0,LO.w,LO.h,-f[4],-f[5],LO.w,LO.h),limbDraw(c,LO,f,LT,LH)}else if(G)c.drawImage(G.cv[gf(ph)],-G.ax,-G.ay);else if(LO){c.drawImage(LO.b,0,0,LO.w,LO.h,-f[4],-f[5],LO.w,LO.h);limbDraw(c,LO,f,LT,LH)}else c.drawImage(")
+rep("G=ph==null?null:gaitA(n);if(G)drawG(c,G,ph,AT[n][6],x,y,k);else A(c,n,x,y,k)}c.globalAlpha=1}","G=ph==null?null:gaitA(n);if(!white&&limbMon(c,n,id,x,y,k,ph));else if(G)drawG(c,G,ph,AT[n][6],x,y,k);else A(c,n,x,y,k)}c.globalAlpha=1}")
+# 걷는 그림이 있는 펫을 타면 앞쪽 목과 머리도 그 걷는 그림에서 떼어 덧그린다 (v38_ride.js rideOv)
+rep("if(ov){const u=refH(m.id)/cq.H*cq.o.s*k,G=","if(ov&&ph!=null&&rideOv(c,cq,ov,m.id,x,y,k,d8||(bk?'n':'s')+(hd<0?'w':'e'),ph));else if(ov){const u=refH(m.id)/cq.H*cq.o.s*k,G=")
+# 처음 능력치 20점 (v38_start.js)
+rep("sp=Math.round(8+.6*l)+u.a[3]","sp=Math.round((u.n20?4:8)+.6*l)+u.a[3]")
+rep("return{mhp:44+5*l+5*u.a[0]","return{mhp:(u.n20?30:44)+5*l+5*u.a[0]")
+rep("atk:Math.round(10+1.3*l)+u.a[1]","atk:Math.round((u.n20?5:10)+1.3*l)+u.a[1]")
+rep("def:Math.round(7+.9*l)+u.a[2]","def:Math.round((u.n20?3:7)+.9*l)+u.a[2]")
+# 도망: 도망을 고른 턴에는 펫 명령창이 안 뜨고, 달아나는 모습을 보여 준다
+rep("if(Math.random()<.7){await msg('무사히 도망쳤다.',700);return end('run')}else await msg('도망치지 못했다!',700)}",
+    "if(Math.random()<.7){await fleeRun(true);await msg('무사히 도망쳤다.',700);return end('run')}else{await fleeRun(false);await msg('도망치지 못했다!',700)}}")
+rep("await msg('뒤로 물러났다.',700);return end('run')", "await fleeRun(true);await msg('뒤로 물러났다.',700);return end('run')")
+rep("for(const pet of[...B.pets])if(pet.hp>0){for(;;){", "for(const pet of[...B.pets])if(pet.hp>0&&ha.t!='run'){for(;;){")
+rep("if(mtd){CA=null;rideBat(g,B.rp,x,y,1.3,tm,fl,b,bk)}", "if(jo[3]==3&&!mtd){window.HATK=0;person(g,x,y,0,tm,u.pal||PAL,false,HS,false,1,jo[4]>.12&&jo[4]<.88?'atk1':0)}else if(jo[3]&&jo[3]<3){const N=jo[3]==2;CA=null;mtd?rider(g,B.rp,x,y,1.3,N?-1:1,N?3:0,tm,false,PAL,N?'nw':'se',jo[4]):person(g,x,y,N?3:0,tm,u.pal||PAL,jo[4],HS,false,N?-1:1,void 0,N?'nw':'se')}else if(mtd){CA=null;rideBat(g,B.rp,x,y,1.3,tm,fl,b,bk)}")
+rep("(g,u.id,0,0,sc,foe?1:-1,tm,fl&&!dd,false,!foe,0,run?(jo[2]?tm/260:bk/300):null)", "(g,u.id,0,0,sc,jo[3]==2?-1:foe||jo[3]?1:-1,tm,fl&&!dd,false,jo[3]==2||!foe&&!jo[3],0,run?(jo[4]!=null?jo[4]:jo[2]?tm/260:bk/300):null)")
+rep("if(!jo[0]&&!jo[1]&&B.cur==u", "g.globalAlpha=jo[5]==null?1:jo[5];if(!jo[0]&&!jo[1]&&B.cur==u")
+rep("for(const f of BARS)f();BARS.length=0;", "g.globalAlpha=1;for(const f of BARS)f();BARS.length=0;")
+# 포획할 짐승은 쓰러지지 않게 (bMercy, v38_flee.js). 포획 시도는 그 차례에 가장 먼저 한다
+rep("if(a.t=='swap')a.s=1e8", "if(a.t=='swap')a.s=1e8;if(a.t=='cap'){a.s=2e8;B.capT=a.tg}")
+rep("await bRoundEnd(foes);[hero,", "await bRoundEnd(foes);B.capT=null;[hero,")
+rep("if(t){ha={t:'cap',tg:t};break}}", "if(t){ha={t:'cap',tg:t};B.man=1;ui();break}}")
+rep("u.hp=Math.max(0,u.hp-d);B.ft.push({u,t:'-'+d", "u.hp=Math.max(bMercy(u),u.hp-d);B.ft.push({u,t:'-'+d")
+rep("function autoTap(){audio();snd('tap');", "function autoTap(){if(window.apTap&&apTap())return;audio();snd('tap');")
+# 포획 모션 (capRun, v38_flee.js)
+rep("%)`);await sleep(900);\n    if(Math.random()<capRate(t)){", "%)`);const ok38=Math.random()<capRate(t);await capRun(t,ok38);\n    if(ok38){")
+rep("     snd('catch');await msg(`${SP[m.id].n}", "     if(B.pets.includes(m)){B.cm=null;B.cj=now()}else if(reduce)snd('catch');await msg(`${SP[m.id].n}")
+rep(":'처음 능력치 · '+v0Txt(m),1500);tip('pet')}", ":'처음 능력치 · '+v0Txt(m),1500);B.cm=null;B.cj=0;tip('pet')}")
+rep("up=f=>f.hp>0||(", "up=f=>f.hp>0||cmOf(f)||(")
+rep("dd=u.hp<=0?Math.min(1,", "dd=u.hp<=0&&!cmOf(u)?Math.min(1,")
+rep("b.at&&tm-b.at<820?tm-b.at:-1,ak=u.hero&&!mtd&&b.at?tm-b.at:-1", "b.at&&tm>=b.at&&(tm-b.at)*(b.av||1)<820?(tm-b.at)*(b.av||1):-1,ak=u.hero&&!mtd&&b.at?(tm-b.at)*(b.av||1):-1")
+# 펫 꺼내기 (v38_auto.js): 쓰러진 펫은 물러나기만 하고, 다음 펫은 주인공이 차례를 써서 꺼낸다
+rep("if(B.pets[i].hp<=0){const nx=S.pets.find(p=>p.hp>0&&p!=B.rp&&!B.pets.includes(p));if(nx){B.pets[i]=nx;place();await msg(`${nm(nx)}${j(nm(nx),'이','가')} 대신 앞으로 나섰다!`,800)}else B.pets.splice(i,1)}", "if(B.pets[i].hp<=0)B.pets.splice(i,1);B.aim=null;")
+rep("{t:'도망',ic:'run'}],1);if(i<0)continue;", "{t:'도망',ic:'run'},...(petSpare()?[{t:'펫',ic:'pet'}]:[])],1);if(i<0)continue;if(i==6){const L=S.pets.filter(p=>p.hp>0&&p!=B.rp&&!B.pets.includes(p));if(L.length==1){ha={t:'out',to:L[0]};break}log('누구를 꺼낼까?');const k=await choose([...L.map(p=>`${nm(p)} Lv${p.lv}`),'뒤로']);if(L[k]){ha={t:'out',to:L[k]};break}continue}")
+rep("else if(a.t=='ph38')", "else if(a.t=='out')await petOut(a.to);\n   else if(a.t=='ph38')")
+rep("if(a.t=='swap')a.s=1e8;", "if(a.t=='swap'||a.t=='out')a.s=1e8;")
+# 돌바람 마을 새 배치 (v38_vilmap.js): 지형을 읽은 바로 뒤에 끼운다
+rep("// 두 번째 대륙(data/world2.js)은 같은 칸 배열의", open(os.path.join(HERE, 'v38_vilmap.js'), encoding='utf8').read() + "\n// 두 번째 대륙(data/world2.js)은 같은 칸 배열의")
+rep("if(CRW.tap&&CRW.tap(wx,wy))return;goTo(", "if(CRW.tap&&CRW.tap(wx,wy))return;if(vlGo(wx,wy))return;goTo(")
+rep("label(g,MAPS[e.to].n,cx,cy-90)", "if(!(VL38&&S.map=='village'&&VB38[e.to.slice(2)]))label(g,MAPS[e.to].n,cx,cy-90)")
+# 지도 그림: 실제 지형을 줄여 그린 것 (assets/maps/real1~4.webp). 예전 그림 world*.jpg 는 그대로 두고 쓰지 않는다
+rep("window.RES.textures.world=WD.img||'assets/maps/world.jpg'}", "window.RES.textures.world=WD.img||'assets/maps/world.jpg';if(window.V38&&V38.maps&&window.RES&&window.RES.textures)window.RES.textures.world=V38.maps[0]}")
+# 지도 창 「이 지역」: 마을 건물은 건물 이름 하나만 적고, 건물에 딸린 사람 이름은 뺀다
+rep("dot(X,Y,'#6fe6ff',8);lab(X,Y+28,MAPS[e.to].n,'#c8f4ff',19)}}", "dot(X,Y,'#6fe6ff',8);if(!vlOwn(e))lab(X,Y+28,MAPS[e.to].n,'#c8f4ff',19)}}vlLabs(at,same,inb,lab);")
+rep("dot(X,Y,'#ffe066',7);lab(X,Y-12,n.n,'#fff',18)}}", "dot(X,Y,'#ffe066',7);if(!vlOwn(n))lab(X,Y-12,n.n,'#fff',18)}}")
+rep("for(const e of LANDX){if(!same(e))continue;const[X,Y]=at(e.x,e.y),ok=", "for(const e of LANDX){if(!same(e)||vlOwn(e))continue;const[X,Y]=at(e.x,e.y),ok=")
+# 화면 반복: 1초에 60번까지, 한 장을 그리다 오류가 나도 멈추지 않는다 (v38_light.js)
+rep("function frame(tm){if(mv&&", "function frame(tm){requestAnimationFrame(frame);if(tm-LG38.l<LG38.hz&&tm>=LG38.l)return;LG38.l=tm;try{frameGo(tm)}catch(e){if(LG38.er++<5)console.error('화면',e)}}\nfunction frameGo(tm){if(mv&&")
+rep("frTick(tm);if(B)drawBattle(tm);else drawMap(tm);requestAnimationFrame(frame)}", "frTick(tm);if(B)drawBattle(tm);else drawMap(tm)}")
+# 합동 공격으로 쓰러뜨린 짐승(f.gk)은 한 마리마다 경험치 V38.gangXp 배
+rep("const foeXp=f=>Math.round(SP[f.id].xp*(1+.35*(f.lv-1)));", "const foeXp=f=>Math.round(SP[f.id].xp*(1+.35*(f.lv-1))*(f.gk?(window.V38&&V38.gangXp)||1:1));")
+rep("t.hp-sum);if(t.hp<=0)bKill(us,t);", "t.hp-sum);if(t.hp<=0){t.gk=1;syGang();bKill(us,t);if(B.foes.includes(t)&&window.V38&&V38.gangXp>1)B.ft.push({u:t,t:`경험치 ×${V38.gangXp}`,t0:now()+260,c:'#b6f28a',dy:24})}")
+rep('const gangNear=(a,b)=>Math.random()<gangP(a,b);','const gangNear=(a,b)=>!!syGk()||Math.random()<gangP(a,b);')
+# 퀘스트 자동 진행도 펫이 있으면 스스로 포획하지 않는다 (자동은 공격만)
+rep("AQ.on&&!B.boss&&!B.opt.nc&&!B.test&&S.pets.length<3&&S.q>=1", "AQ.on&&!B.boss&&!B.opt.nc&&!B.test&&!S.pets.length&&S.q>=1")
+# 자동 이동을 뺐다: 도움말과 안내의 글
+s = s.replace("'마을 밖을 걷거나 자동 이동을 켠다.'", "'마을 밖을 걷는다.'").replace("Q 자동 사냥, ", "").replace("「자동」을 누르면 알아서 돌아다니며 사냥합니다. 다시 누르거나 직접 움직이면 멈춥니다. 메뉴의 「자동 사냥」에서 기술과 약초를 쓸지 정합니다.", "전투 화면의 「자동 전투」를 누르면 알아서 공격합니다. 다음 전투에도 이어지고, 다시 누르면 꺼집니다. 1레벨 짐승이 나오면 잠깐 기다립니다.")
+# 화면에는 칸 하나씩 잘라 둔 작은 조각만 그린다 (v38_light.js 의 pcAt, pcF, bmOf). 큰 묶음을 그대로 그리면 폰의 그래픽 메모리가 차서 다시 올리는 일이 되풀이되어 버벅인다
+rep("c.drawImage(sheetOf(a),a[0],a[1],a[2],a[3],-a[4]/u,-a[5]/u,a[2]/u,a[3]/u);c.restore()}", "const pc=pcAt(a);pc?c.drawImage(pc,-a[4]/u,-a[5]/u,a[2]/u,a[3]/u):c.drawImage(sheetOf(a),a[0],a[1],a[2],a[3],-a[4]/u,-a[5]/u,a[2]/u,a[3]/u);c.restore()}")
+rep("else c.drawImage(f.cv||q.cv,f.cv?0:f[0],f.cv?0:f[1],f.cv?f.cv.width:f[2],f.cv?f.cv.height:f[3],-f[4],-f[5],f[2],f[3]);c.restore()}", "else{const pc=f.cv?null:pcF(q,f);pc?c.drawImage(pc,-f[4],-f[5],f[2],f[3]):c.drawImage(f.cv||q.cv,f.cv?0:f[0],f.cv?0:f[1],f.cv?f.cv.width:f[2],f.cv?f.cv.height:f[3],-f[4],-f[5],f[2],f[3])}c.restore()}")
+rep("c.drawImage(ov.cv||cq.cv,ov.cv?0:ov[0],ov.cv?0:ov[1],ov[2],ov[3],-ov[4],-ov[5]-ob,ov[2],ov[3])", "{const pc=ov.cv?null:pcF(cq,ov);pc?c.drawImage(pc,-ov[4],-ov[5]-ob,ov[2],ov[3]):c.drawImage(ov.cv||cq.cv,ov.cv?0:ov[0],ov.cv?0:ov[1],ov[2],ov[3],-ov[4],-ov[5]-ob,ov[2],ov[3])}")
+rep("const c=document.createElement('canvas');c.width=W;c.height=HH;c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(o.buffer),W,HH),0,0);cv.push(c)", "cv.push(bmOf(new ImageData(new Uint8ClampedArray(o.buffer),W,HH)))")
+rep("return aqLv(13,'타오름과 싸우기')||", "return aqLv(12,'타오름과 싸우기')||")
+# ---- 새 구획 ----
+MARK = '/* ---------- 시작 ---------- */'
+assert s.count(MARK) == 1
+MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_world.js', 'v38_tiles.js', 'v38_party.js', 'v38_life.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
+s = s.replace(MARK, '\n\n'.join(open(os.path.join(HERE, f), encoding='utf8').read().rstrip('\n') for f in MODS) + '\n\n' + MARK)
+_k = s.count('t.hp=Math.max(0,t.hp-'); assert _k >= 4, _k; s = s.replace('t.hp=Math.max(0,t.hp-', 't.hp=Math.max(bMercy(t),t.hp-'); print('포획 보호 자리', _k)
+# ---- 펫 이름과 용어 통일: 만들어진 글 전체에 마지막으로 (tools/text/words38.py) ----
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'tools', 'text'))
+from words38 import convert
+s = convert(s)
+# 첫걸음 (v38_first.js): 첫 퀘스트는 열매 도둑 쫓기. 촌장의 보상은 그림으로 보여 준다. 용어를 바꾼 뒤의 글로 찾는다
+assert s.count("q==1&&S.pets.length") == 3
+s = s.replace("S.q==1&&S.pets.length)", "S.q==1&&q1ok())").replace("(q==1&&S.pets.length)", "(q==1&&q1ok())")
+rep("if(S.q==1)return S.map=='grass'?null:zonePt('grass');", "if(S.q==1)return e1Guide();")
+rep("if(q==1)return{hunt:'grass',cap:1,txt:'초원에서 짐승 포획'};", "if(q==1){const p=e1Plan();if(p)return p}")
+rep("'초원에서 짐승을 포획해 촌장에게 돌아가자.'", "e1Goal()")
+rep("mon(g,n.mon,cx,cy+6,n.ms||1.9,-1,tm)", "mon(g,n.mon,cx,cy+6,n.ms||1.9,n.fc||-1,tm,false,false,false,0,n.run?tm/230:null)")
+_i = s.index("if(S.q==0){await talk("); _j = s.index("else if(S.q==2){if(S.kills<6)", _i)
+s = s[:_i] + """if(S.q==0){await talk(['촌장: 왔구나, 나루야. 오늘은 네 성년식이란다.','촌장: 부족의 사냥꾼은 평생을 함께할 벗과 길을 떠나지. 이 피치피그가 네 벗이 되고 싶다는구나.']);if(!S.fl.st0)await starterWin();mode='talk';ui();await talk(['촌장: 좋은 눈빛이구나. 이 돌도끼도 가져가거라.','촌장: 먼저 마을 밖 초원에서 벗과 손발을 맞춰 보거라. 세 번만 이기면 감이 올 게다.']);S.q=1;S.fl.e1=0;S.fl.ew=0;tip('mark')}
+ else if(S.q==1){if(!q1ok())await talk([['촌장: 초원에서 짐승과 세 번 겨뤄 이겨 보거라.','촌장: 간밤에 곳간의 열매가 사라졌는데, 초원으로 달아난 녀석을 보았다더구나.','촌장: 대장장이 무쇠가 재료만 있으면 좋은 도끼를 만들어 준단다.','촌장: 물빛 호숫가에 대왕 퐁당이가 눌러앉아 물을 못 긷는구나.'][E1()]]);else{await talk(['촌장: 벌써 이만큼 해냈구나! 훌륭하다.','촌장: 요즘 동북쪽 안개 밀림의 짐승들이 사나워졌단다. 여섯 마리만 물리쳐 기세를 꺾어 다오.','촌장: 동문을 나서 호숫가 길을 따라가다 다리를 건너면 밀림이란다.','안개 밀림으로 가는 길이 열렸다.']);rwd({...ST38.q1,xp:qXp()});S.q=2;S.kills=0;save()}}
+ """ + s[_j:]
+rep("if(q==2)return aqLv(4,'안개 밀림에 가기')||{hunt:'jungle',", "if(q==2)return{hunt:'jungle',")
+rep("if(WEP[S.hero.wep].v<WEP.spear.v)S.hero.wep='spear';S.q=3}", "if(WEP[S.hero.wep].v<WEP.spear.v)S.hero.wep='spear';rwd({...ST38.q2,xp:qXp()});S.q=3}")
+rep("if(!w.hidden&&w.querySelector('.ev38')||!(r.sh||", "if(!w.hidden&&w.querySelector('.ev38')||!(r.sh||r.xp||")
+# 펫 서열 (v38_tier.js): 희귀한 짐승, 발자국, 알에서는 그 지역의 흔한 펫만. 사신수는 환생한 뒤에만 포획한다
+rep("const fs=w0(M),t=M.enc&&M.enc.t;if(t&&Math.random()<", "const fs=w0(M),t=M.enc&&tCom(M.enc.t);if(t&&Math.random()<")
+rep("delete S.fl.trk;const top=Math.max(...A.t.map(e=>rar(e[0]))),id=pick(A.t.filter(", "delete S.fl.trk;const top=Math.max(...tCom(A.t).map(e=>rar(e[0]))),id=pick(tCom(A.t).filter(")
+rep("(MAPS[e.z]&&MAPS[e.z].enc||MAPS[TWZ[0]].enc).t.map(q=>q[0])", "tCom((MAPS[e.z]&&MAPS[e.z].enc||MAPS[TWZ[0]].enc).t).map(q=>q[0])")
+rep("...(e.ch?[[e.chn||'줄거리를 더 진행한다',S.ch>=e.ch]]:[])]", "...(e.ch?[[e.chn||'줄거리를 더 진행한다',S.ch>=e.ch]]:[]),...(e.rb?[[`환생 ${e.rb}번 (지금 ${rebN()}번)`,rebN()>=e.rb]]:[])]")
+rep("const cap=!!(D.cap&&w>0);await battle(", "const cap=!!(D.cap&&w>0&&sealOK(D.sp));await battle(")
+rep("nocap:D.cap?'신수는 증표를 얻은 뒤의 재도전에서만 포획할 수 있다.'", "nocap:D.cap?SEAL38.has(D.sp)?'사신수는 환생한 사람만 주인으로 받아들인다.':'한 번 이긴 뒤의 재도전에서만 포획할 수 있다.'")
+rep("의 증표를 얻었다. 이제 다시 도전하면 전투 중에 「포획」으로 포획할 수 있다. 체력을 많이 깎고, 재우거나 독을 걸면 더 잘 된다.`", "의 증표를 얻었다. `+(sealOK(D.sp)?'다시 도전하면 「포획」할 수 있다. 체력을 많이 깎고, 재우거나 독을 걸면 더 잘 된다.':'환생한 뒤에 다시 도전하면 포획할 수 있다.')")
+# 환영 선물(셋 중 한 마리)은 붉은 산 이야기를 마친 뒤에 고른다
+s = s.replace("S.q>=2&&!S.fl.wl&&V35.welcome", "S.q>=4&&!S.fl.wl&&V35.welcome")
+# 「도구」 → 「소모품」 (가방, 상점, 제작)
+for a, b, n in [("'도구'", "'소모품'", 5), ('도구와 장비는', '소모품과 장비는', 1)]:
+    assert s.count(a) == n, (a, s.count(a)); s = s.replace(a, b)
+# 포획한 뒤에는 성장률과 처음 능력치를 알려 주지 않는다. 펫 창에서 본다
+_a = "(Lv${m.lv} · 성장률 ${grade(m)})`,1500);await msg(m.wl?"; assert s.count(_a) == 1; _i = s.index(_a); _j = s.index("B.cm=null;B.cj=0;", _i); s = s[:_i] + "(Lv${m.lv})`,1500);" + s[_j:]
+# 조련사: 펫 팔기 (v38_sell.js)
+_a = "'펫 탑승서','다음에']);if(i==0)await boxWin();"; assert s.count(_a) == 1; s = s.replace(_a, "'펫 탑승서','펫 팔기','다음에']);if(i==3){await sellWin();mode='talk';ui();continue}if(i==0)await boxWin();")
+# 밀림을 마치면 바로 산으로 보내지 않고 마을 이야기부터 (v38_story.js)
+_a = "'뼈창을 받았다! 마을 북쪽 붉은 산 동굴로 가는 길이 열렸다.'"; assert s.count(_a) == 1; s = s.replace(_a, "'뼈창을 받았다!','촌장: 하지만 지금 가기에는 이르단다. 산에서 날아온 재로 마을 샘물이 탁해졌다는구나. 먼저 약초꾼을 찾아가 보거라.'")
+# 깨움 깃털을 없앤다 (전투가 끝나면 쓰러진 펫도 체력 1로 일어난다, v38_rev.js). 상으로 주던 곳은 큰 약초 두 개씩
+def one(a, b, n=1):
+    global s
+    assert s.count(a) == n, (s.count(a), a); s = s.replace(a, b)
+one(",feather:{n:'깨움 깃털',d:'쓰러진 펫을 깨운다',p:80}}", "}")
+one("깨움 깃털 1개를 받았다!'],give(){S.inv.feather++;", "큰 약초 2개를 받았다!'],give(){S.inv.big=(S.inv.big||0)+2;")
+one("it:['feather',1]", "it:['big',2]"); one("item:[['feather',1]]", "item:[['big',2]]")
+s = s.replace(" (쓰러진 펫도 일어났다)", "")
+# 주인공의 기본 성장: 한 레벨에 공격력 1.3 · 방어력 0.9 · 순발력 0.6 (2.8) 이던 것을 V38.heroGr (합 1.2) 로. 직접 찍는 3점과 체력 5는 그대로
+one("Math.round((u.n20?4:8)+.6*l)", "Math.round((u.n20?4:8)+HGR38[2]*l)"); one("Math.round((u.n20?5:10)+1.3*l)", "Math.round((u.n20?5:10)+HGR38[0]*l)"); one("Math.round((u.n20?3:7)+.9*l)", "Math.round((u.n20?3:7)+HGR38[1]*l)")
+one("const b=mk('lord',14);b.g=[1,1,1,1];", "const b=mk('lord',14);b.g=[1,1,1,1];{const e=window.V38&&V38.bossEase;if(e)b.t={hp:e.first[0],atk:e.first[1]}}")
+one("const batPet=()=>S.pets.find(p=>p.fgt)||", "const batPet=()=>S.pets.find((p,i)=>p.fgt&&!(S.ride&&i==S.act))||")
+one("v=Math.min(m-u.hp,Math.round(m*s.heal));u.hp+=v;snd('heal');", "rv=Math.round(m*s.heal),rp=u.hero&&rdPet(),v=rp?rdHeal(rv)[0]:Math.min(m-u.hp,rv);if(!rp)u.hp+=v;snd('heal');")
+# 탑승 중 순발력: 둘 중 빠른 쪽만 쓰던 것(찍어도 안 오름)을 나루의 순발력에 탄 펫 순발력의 RIDE.sp 배를 더하는 것으로
+one("spd:q?Math.max(sp,q.spd)+RIDE.spd:sp", "spd:q?sp+Math.round(q.spd*RIDE.sp)+RIDE.spd:sp"); one("const RIDE={atk:.6,def:.3,spd:2,share:.6};", "const RIDE={atk:.6,def:.3,sp:.5,spd:2,share:.6};"); one("순발력은 둘 중 빠른 쪽 + RIDE.spd", "순발력에 탄 펫 순발력의 RIDE.sp 배 + RIDE.spd 가 더해지고")
+# 탑승 중 속성: 때릴 때와 나루가 맞을 때는 나루의 속성, 탄 펫이 맞는 몫은 펫의 속성
+one("el:q?q.el:null,ea:q?q.ea:null}}", "el:null,ea:null}}"); one("const q=st(m);let d2=Math.max(1,Math.round((a.atk*mult*e-q.def*.4)", "const q=st(m),e2=a.ea&&q.ea?emul2(a.ea,q.ea):1;let d2=Math.max(1,Math.round((a.atk*mult*e2-q.def*.4)")
+one("속성은 탄 펫의 것이다.", "속성은 나루의 것이다. 맞을 때는 나루와 탄 펫이 저마다 제 속성으로 피해를 셈한다."); one("펫의 공격력과 방어력 일부, 속성이 나루에게 더해지고", "펫의 공격력, 방어력, 순발력 일부가 나루에게 더해지고")
+s = s.replace("탑승 중에는 펫의 속성을 쓴다.", "탑승 중에 맞으면 나루와 펫이 각자 자기 속성으로 피해를 받는다."); s = s.replace("탑승 중에는 예전처럼 탄 펫의 속성을 쓴다.", "탑승해도 나루의 속성을 쓴다.")
+# 전투 중에 창 보기 (v38_look.js): 창이 열려 있어도 전투는 진행되고, 저장하지 않고, 화면 상태를 건드리지 않는다
+one("function save(){if(noSave)return;", "function save(){if(noSave||window.LK38&&!window.LK38.sv)return;")
+one("const end=async r=>{\n  if(B.test)", "const end=async r=>{\n  if(r!='win')await lookEnd(r);\n  if(B.test)")
+one("foes.forEach(f=>delete f.nick);B=null;", "await lookEnd(r);foes.forEach(f=>delete f.nick);B=null;")
+one("function charWin(tab0){if(mode!='map'||mv||pending)return;mode='menu';path=[];dest=null;ui();", "function charWin(tab0){if(!window.LK38){if(mode!='map'||mv||pending)return;mode='menu';path=[];dest=null;ui()}")
+one("const shut=()=>{const left=PD.some(x=>x);winShut();save();mode='map';idle();", "const shut=()=>{if(window.LK38){winShut();return window.LK38.end()}const left=PD.some(x=>x);winShut();save();mode='map';idle();")
+# 1장이 끝나기 전에는 알이 나오지 않는다 (v38_gift.js eggOK)
+one("else if(r<.94&&typeof eggAdd=='function'){", "else if(r<.94&&typeof eggAdd=='function'&&eggOK()){")
+one("if(B&&!B.test&&!B.opt.soft&&Math.random()<(EGG.drop||0)", "if(B&&!B.test&&!B.opt.soft&&eggOK()&&Math.random()<(EGG.drop||0)")
+# 땅 조각: 그릴 것의 목록(landOps)과 그리기(landPaint)를 나눈다. 그리기는 워커에서 한다 (v38_land.js)
+_i = s.index("function landChunk(ci,cj){"); _j = s.index(" return c}\n", _i) + len(" return c}\n")
+_old = s[_i:_j]; assert _old.count("layer(") == 9 and len(_old) < 6000, (_old.count("layer("), len(_old))
+s = s[:_i] + open('v38_landops.js', encoding='utf8').read() + s[_j:]
+one("cap=LCHUNK.size<2?99:1;let made=0;LTICK++;", "cap=LCHUNK.size<2?99:1;let made=0;LTICK++;if(landWk(i0,i1,j0,j1))return;")
+# 화면 전체를 덮는 칠 줄이기 (v38_land.js 의 veil38): 둘레를 어둡게 하던 그러데이션은 매 장 칠하지 않고 화면 위에 얹은 요소 하나로, 바탕색은 땅 조각이 다 있으면 칠하지 않는다
+one("const cv=$('cv'),g=cv.getContext('2d'),", "const cv=$('cv'),g=cv.getContext('2d',{alpha:false}),")
+one("g.fillStyle=M.cave?'#140c0a':M.land?'#2f7fcf':'#1c2a18';g.fillRect(0,0,W,H);", "if(!M.land||!landAll(VW,VH)){g.fillStyle=M.cave?'#140c0a':M.land?'#2f7fcf':'#1c2a18';g.fillRect(0,0,W,H)}")
+one("const fd=g.createRadialGradient(W/2,H/2,Math.max(W,H)*.34,W/2,H/2,Math.max(W,H)*.64);fd.addColorStop(0,'rgba(0,0,0,0)');fd.addColorStop(1,'rgba(10,8,4,.2)');g.fillStyle=fd;g.fillRect(0,0,W,H);", "veil38(M.cave?'c'+(M.vig||'20,6,2'):'m');")
+one("if(M.cave){const r=g.createRadialGradient(W/2,H/2,90,W/2,H/2,420);r.addColorStop(0,`rgba(${M.vig||'20,6,2'},0)`);r.addColorStop(1,`rgba(${M.vig||'20,6,2'},.65)`);g.fillStyle=r;g.fillRect(0,0,W,H)}", "")
+one("{const v=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.36,W/2,H/2,Math.hypot(W,H)*.56);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,M.cave?'rgba(20,6,2,.6)':'rgba(20,30,10,.18)');g.fillStyle=v;g.fillRect(0,0,W,H)}", "veil38(M.cave?'bc':'b');")
+# 필드 끊김: 걷는 그림의 원래 함수를 워커에 보낼 수 있게 남기고, 탄 자리 값은 그림마다 따로 적는다 (v38_field.js)
+one("const gf=ph=>Math.floor((ph%1+1)%1*GF);", "const GAIT0=gait,gf=ph=>Math.floor((ph%1+1)%1*GF);")
+one("const v=RFX.get(key);if(v&&v.sig==sig)return v;", "const k2=key+'~'+sig+(f?'~'+f.slice(2,6).join():''),v=RFX.get(k2);if(v)return v;if(rfWait(m))return null;")
+one("RFXB=0;if(o)RFX.set(key,o);return o}", "RFXB=0;if(o){RFX.set(k2,o);rfSave()}return o}")
+one("if(wild)o.push('나오는 지역에서 얻은 알');else if(hg.length)o.push(`사냥터 「${hg[0]}」에서 얻은 알`);return o}", "if(window.V38&&V38.lotto)V38.lotto.rank.forEach((r,i)=>{if((r.pets||[]).includes(id))o.push(`마을 복권 ${i+1}등`)});return o}")
+# 새 그림 v9: 무늬 수 한도를 늘리고, 굴 밖의 벽은 그리지 않는다 (v38_world.js)
+one("for(const name of Object.keys(T).slice(0,40))", "for(const name of Object.keys(T).slice(0,90))")
+one("/^o_(b_|symbol$)/.test(k)?1:0", "/^o_(b_|symbol$|cl_|dc_|pt_)/.test(k)?1:0")
+one("t=M.m[y]?.[x]??(hash(x*3+1,y*5+2)>", "t=M.m[y]?.[x]??(M.cv39?0:hash(x*3+1,y*5+2)>")
+# 사용자 목록(resource-pack.user.json)에 같이 적힌 예전 바탕 무늬(textures/dirt.jpg 처럼 이름이 같은 파일)는 새 무늬를 덮지 않는다. 다른 파일을 적었으면 그것을 쓴다
+one("man.textures={...(man.textures||{}),...m2.textures}", "{const T=man.textures||{};man.textures={...T,...Object.fromEntries(Object.entries(m2.textures).filter(([k,f])=>!T[k]||!new RegExp('^textures/'+k+'[.](jpe?g|png|webp)$').test(String(f))))}}")
+# 기술 모션 (v38_magic.js): 짐승 아래와 위에 효과를 그리고, 회복 기술과 물약에도 붙인다
+one(" batNight37(tm);if(B.opt&&B.opt.giant)giantBg(tm);", " batNight37(tm);if(B.opt&&B.opt.giant)giantBg(tm);mgUnder(tm);")
+one(" B.ft=B.ft.filter(f=>tm-f.t0<900);jFt(tm);", " mgOver(tm);B.ft=B.ft.filter(f=>tm-f.t0<900);jFt(tm);")
+one("const s=a.sk;if(s.heal){const m=st(u).mhp", "const s=a.sk;if(s.heal){await cast38(u,s.n,'heal');const m=st(u).mhp")
+one("else if(kd.h){const al=[...bAl(),...bRp()]", "else if(kd.h){await cast38(u,n,'heal');const al=[...bAl(),...bRp()]")
+one("else await msg(useItem(a.it,a.tg),850)}", "else{const h=a.tg.hp,s=useItem(a.it,a.tg),v=a.tg.hp-h;if(v>0&&(a.tg==hero||B.pets.includes(a.tg)))B.ft.push({u:a.tg,t:'+'+v,t0:now(),c:'#9f9'});await msg(s,850)}}")
+one("돌 한가운데에 반짝이는 알이 놓여 있다.", "돌 한가운데에 스톤이 수북이 쌓여 있다.")
+# 전투 진형: 간격을 넓히고 양쪽을 뒤로 물린다 (값은 V38.form). 1열 = 뒷줄, 2열 = 앞줄. 다섯 마리까지는 모두 앞줄, 넘으면 나머지가 뒷줄에 선다
+one("BSX=74,BSY=27,HS=1.25", "BF38=window.V38&&V38.form||{sx:[74,74],sy:27,far:[92,.42],gap:[66,.42]},BSX=BF38.sx[1],BSY=BF38.sy,HS=1.25")
+one("const k=col-2,o=(team?1:-1)*(92+row*66);return{x:360+o+k*BSX,y:250+o*.42-k*BSY}", "const k=col-2,d=team?1:-1,Q=B&&B.ex&&(B.ex.length>=3?BF38.big:!B.boss&&!B.ex.length&&B.foes.length<=3&&BF38.solo)||BF38,F=Q.far,G=Q.gap;return{x:360+d*(F[0]+row*G[0])+k*Q.sx[team?1:0],y:250+d*(F[0]*F[1]+row*G[0]*G[1])-k*Q.sy}")
+# 보스 이름표가 화면 위로 나가지 않게
+one("label(g,`${nm(u)} Lv${u.lv}`,b.x,b.y-(u.hero?(B.rp?44*1.3*z+44:84):sc*z*(foe&&B.boss?62:50)*(CUST[u.id]?.o.s||1))-6-5)", "label(g,`${nm(u)} Lv${u.lv}`,b.x,Math.max(250+(18-bY())/bZ(),b.y-(u.hero?(B.rp?44*1.3*z+44:84):sc*z*(foe&&B.boss?62:50)*(CUST[u.id]?.o.s||1))-6-5))")
+# 인원이 적어 세로로 자리가 남으면 가운데가 아니라 아래쪽에 세운다 (V38.form.low: 남는 자리의 몇 배만큼 내릴지, 0 이면 가운데)
+one("bY=()=>{if(!B||!B.box)return H/2;const a=bSafe();return a.y+a.h/2-((B.box[1]+B.box[3])/2-250)*bZ()}", "bY=()=>{if(!B||!B.box)return H/2;const a=bSafe(),z=bZ();return a.y+a.h/2-((B.box[1]+B.box[3])/2-250)*z+(W<600?0:Math.max(0,a.h-(B.box[3]-B.box[1])*z)/2*(BF38.low||0))}")
+# 우리 편도 사람 수가 짝수면 반 칸 옮겨 줄 가운데에 맞춘다
+one("pl.forEach((p,i)=>{const c=BORD[i%5];put(p.u,1,c)", "pl.forEach((p,i)=>{const c=BORD[i%5]+(pl.length%2||B.pmax>1?0:.5);put(p.u,1,c)")
+# 화면에 그릴 때의 부드럽게 단계: 'high' 는 그림마다 작은 판을 새로 만들고 열여섯 점씩 읽어서 한 장 값이 두 배쯤 든다. 밤에는 화면 전체에 한 번 더 걸려 더 느렸다. 'low' 와 눈으로는 같다
+one("g.setTransform(DK,0,0,DK,0,0);g.imageSmoothingQuality='high'}", "g.setTransform(DK,0,0,DK,0,0);g.imageSmoothingQuality='low'}")
+# 전투 빠르기(1.5, 2, 3배)는 없앴다. 하던 저장도 1배로 돌린다. S.bs 를 읽는 코드는 그대로 둔다(시험에서만 바꾼다)
+one("if(typeof S.bs!='number'||!(S.bs>=1&&S.bs<=3))S.bs=1", "S.bs=1")
+one("$('bsp').textContent='빠르기 ×'+S.bs", "")
+one("{const e=mkEl('button','빠르기 ×1');e.id='bsp';", "if(0){const e=mkEl('button','빠르기 ×1');e.id='bsp';")
+# 전투 차례: 양쪽을 섞어 순발력으로 정하되 확률로 뽑는다. 먼저 움직일 확률 = 내 순발력^K / (내 순발력^K + 상대 순발력^K), K 는 V38.spdK
+one("const gangP=(a,b)=>", "const spdRoll=u=>Math.log(Math.max(1,st(u).spd))*(window.V38&&V38.spdK||3)-Math.log(-Math.log(Math.random()||1e-9));\nconst gangP=(a,b)=>")
+one("a.s=st(a.u).spd*rnd(.85,1.15);", "a.s=spdRoll(a.u);")
+# 합동 공격: 먼저 둘의 순발력이 비슷한지를 본다. 차이가 빠른 쪽의 30% 안이거나 3 이하(GANG.r, GANG.d, v3.5 에서 세운 기준)면 V38.gang.hi, 벗어날수록 줄어 차이가 far 를 넘으면 lo
+# 느린 쪽이 살아 있는 가장 빠른 상대보다도 느리면 (느린 쪽/상대)² 만큼 더 줄어든다. 상대가 몇 마리인지는 보지 않는다
+# 묶이면 사이에 상대의 차례가 있어도 앞선 쪽의 차례에 함께 친다. 안 묶이면 저마다 제 차례에 친다 (펫이 훨씬 빠르면 펫이 먼저 튀어나간다)
+one("function gangPlan(acts){for(let i=0;", "function gangOdds(x,y,f){const Q=window.V38&&V38.gang||{hi:.9,lo:.08,far:.6},mn=Math.max(1,Math.min(x,y)),d=Math.abs(x-y),r=d/Math.max(1,x,y),s=d<=GANG.d||r<=GANG.r?1:Math.max(0,1-(r-GANG.r)/(Q.far-GANG.r));return(Q.lo+(Q.hi-Q.lo)*s)*Math.min(1,mn/f)**2}\nfunction gangPlan(acts){const fs=Math.max(1,...acts.filter(a=>a.foe&&a.u.hp>0).map(a=>st(a.u).spd)),near=(m,b)=>!!syGk()||Math.random()<Math.max(...m.map(q=>gangOdds(st(q.u).spd,st(b).spd,fs)));for(let i=0;")
+one("&&!b.grp&&gangNear(a.u,b.u))m.push(b)", "&&!b.grp&&near(m,b.u))m.push(b)")
+# 레벨업 사냥터의 짐승도 한꺼번에 덤비지 않고 저마다 제 차례에 친다 (한 마리가 주는 피해는 그대로)
+one("await pack38(acts.filter(b=>b.foe&&!b.used));continue", "await pack38([a]);continue")
+one("B.ft.push({u:t,t:'모두 피했다!'", "B.ft.push({u:t,t:L.length>1?'모두 피했다!':'피했다!'")
+one("snd(bk.length?'hit':'miss');hud();await sleep(600);", "snd(bk.length?'hit':'miss');hud();await sleep(L.length>1?600:420);")
+# 빛나는 펫은 없앴다 (v38_noshy.js). 상의 셋째 값 1 은 S급 확정이라는 뜻이다
+one("`펫 ${shy?'빛나는 ':''}${SP[id].n} Lv1`", "`펫 ${shy?'S급 ':''}${SP[id].n} Lv1`")
+one("`맡겨 둔 펫: ${q[2]?'빛나는 ':''}", "`맡겨 둔 펫: ${q[2]?'S급 ':''}")
+one("(shy?'빛나는 ':'')+SP[id].n", "(shy?'S급 ':'')+SP[id].n")
+one("`${n} 님이 빛나는 ${SP[crPet(i)].n}", "`${n} 님이 S급 ${SP[crPet(i)].n}")
+# 파티원이 탄 채로 싸우고, 내가 노린 적을 같이 노린다 (v38_party.js)
+one("}else if(mtd){CA=null;rideBat(g,B.rp,x,y,1.3,tm,fl,b,bk)}else if(!fl)person(", "}else if(mtd){CA=null;rideBat(g,B.rp,x,y,1.3,tm,fl,b,bk)}else if(u.rm&&u.hp>0){CA=null;pyRide(u,x,y,tm,ak,fl,jo)}else if(!fl)person(")
+one("else if(jo[3]&&jo[3]<3){const N=jo[3]==2;CA=null;mtd?", "else if(u.rm&&u.hp>0&&jo[3]&&jo[3]<3){CA=null;rider(g,u.rm,x,y,1.3,jo[3]==2?-1:1,jo[3]==2?3:0,tm,false,u.pal||PAL,jo[3]==2?'nw':'se',jo[4])}else if(jo[3]&&jo[3]<3){const N=jo[3]==2;CA=null;mtd?")
+one("SP[B.rp.id].z*1.5:1.2):SP[u.id].z*(CUST[u.id]?.o.s||1)*(B.boss", "SP[B.rp.id].z*1.5:u.rm?SP[u.rm.id].z*1.4:1.2):SP[u.id].z*(CUST[u.id]?.o.s||1)*(B.boss")
+one("for(const p of B.ex){if(p.u.hp>0)acts.push(exAct(", "pyPlan(acts,ha);for(const p of B.ex){if(p.u.hp>0)acts.push(exAct(")
+one("u.lv>=4&&Math.random()<.35){const ks=skills(u)", "u.lv>=4&&Math.random()<.2){const ks=skills(u)")
+# 그림 등록 수 제한 (펫 64마리를 더해 400 을 넘었다)
+one("EXTMAX=400", "EXTMAX=1200")
+# 경험치는 잡은 쪽이 가져간다: B.kx 에 적어 둔 몫. 다굴은 함께 친 모두. 우두머리 전투는 함께 싸운 모두가 받는다
+one("out=[[h,Math.max(1,Math.round(tot*xpAdj(h,fl)))]];", "mine=u=>B.boss?tot:(kx.get(u)||0)+(B.kp||0)*(window.V38&&V38.partyXp||0),out=[[h,Math.round(mine(h)*xpAdj(h,fl))]];")
+one("let x=tot*xpAdj(p,fl)*up*", "let x=mine(p)*xpAdj(p,fl)*up*")
+# 치는 순간에 적을 정한다: 맨 위 적, 쓰러지면 아무나 (v38_party.js tgNow)
+one("if(a.used)continue;{const gm=gangNow(a);", "if(a.used)continue;tgNow(a,alive());{const gm=gangNow(a);")
+# 꼬리 움직임과 걷는 그림을 같이 쓸 때 걷는 그림 자리가 아직 없으면 그리다 멈추던 버그
+one("LO.w,LO.h,f[4],f[5]],at,false,q.gc);if(G2){q.gc.delete(", "LO.w,LO.h,f[4],f[5]],at,false,q.gc||(q.gc=new Map()));if(G2){q.gc.delete(")
+# 사냥꾼들의 일상 (v38_life.js): 대련이 끝난 말, 말 걸기 끄기
+one("await msg(r=='win'?'시험 전투에서 이겼다.':r=='lose'?'시험 전투에서 졌다.':'시험 전투를 그만두었다.',700)", "{const n=opt.tm||'시험 전투';await msg(r=='win'?n+'에서 이겼다.':r=='lose'?n+'에서 졌다.':n+j(n,'을','를')+' 그만두었다.',700)}")
+one("else UI.ch=0;saveUI();CRW.strip()})}", "else UI.ch=0;saveUI();CRW.strip()});if(UI.cw!==0&&LF)sw('사냥꾼이 말 걸기',UI.cl!==0,()=>{if(UI.cl===0)delete UI.cl;else UI.cl=0;saveUI();CRW.life.shut()})}")
+# 탄 펫의 체력 막대 한 줄을 더 비운다
+one("B.box=[x0,y0,x1,y1]}", "B.box=[x0,y0,x1,y1+(B.rp?13:0)]}")
+one("const t=H*.05,bt=H*(W<600?.3:.14)", "const t=H*(W<600?.05:.065),bt=H*(W<600?.3:.165)")
+# 오른쪽 위 명령창에 우리 편이 가리면 왼쪽 빈자리만큼 옮긴다
+one("const a=bSafe();return a.x+a.w/2-((B.box[0]+B.box[2])/2-360)*bZ()}", "const a=bSafe(),z=bZ(),x0=a.x+a.w/2-((B.box[0]+B.box[2])/2-360)*z;return x0-bHide(x0,z)}")
+one("const bSafe=()=>", """let BHK=null,BHV=0;
+function bHide(x0,z){if(W<600)return 0;if(BHK&&BHK[0]==B.box&&BHK[1]==W&&BHK[2]==H)return BHV;const PL=W-240,PB=Math.min(142,H*.4),y0=bY();let m=0;for(const u of[S.hero,...B.pets,...bExU()]){const b=bx(u),q=u.hero?1.2:SP[u.id].z*(CUST[u.id]?.o.s||1),top=y0+(b.y-q*62-250)*z,r=x0+(b.x+q*60-360)*z;if(top<PB&&r>PL)m=Math.max(m,r-PL)}
+ BHK=[B.box,W,H];return BHV=Math.max(0,Math.min(m,x0+(B.box[0]-360)*z-6))}
+const bSafe=()=>""")
+one("const nf=fm=='back'?Math.max(0,n-5):fm=='mixed'?Math.ceil(n/2):Math.min(n,5),a=[]", "const nf=fm=='pair'?1:Math.min(n,5),a=[]")
+# 한 줄에 선 수가 짝수면 반 칸 옮겨 줄 가운데에 맞춘다 (두 마리면 가운데를 두고 양옆)
+one("for(let i=0;i<n;i++)a.push(i<nf?[0,BORD[i%5]]:[1,BORD[(i-nf)%5]]);return a}", "const h0=nf%2?0:.5,h1=(n-nf)%2?0:.5;for(let i=0;i<n;i++)a.push(i<nf?[0,BORD[i%5]+h0]:[1,BORD[(i-nf)%5]+h1]);return a}")
+# 자동 전투는 앞줄(2열)의 맨 위부터 친다
+one("const p=bx(f),v=Math.round(p.y)*1e5+p.x;", "const p=bx(f),v=(p.row|0)*1e9+Math.round(p.y)*1e5+p.x;")
+one("function st(u){const l=u.lv-1;", "const HGR38=window.V38&&V38.heroGr||[1.3,.9,.6];\nfunction st(u){const l=u.lv-1;")
+open(dst, 'w', encoding='utf8').write(s)
+print('apply26_v38 ok', len(s), MODS)

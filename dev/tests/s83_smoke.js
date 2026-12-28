@@ -1,0 +1,6 @@
+// 짧은 확인: 들판에서 자동 사냥을 몇 번 돌리고, 보스와 투기장 한 번씩. N=싸움 수
+module.exports=async(ev,p,W)=>{await W(2500);await ev(()=>{S.fl.mu38=1;if(!$('win').hidden)$('win').querySelector('.xbtn').click()});await W(500);const wait=async(f,ms=20000)=>{const t=Date.now();while(Date.now()-t<ms){if(await ev(f))return true;await W(100)}return false};
+ await ev(()=>{if(!S.pets.length)S.pets=[mk('lion_green',S.hero.lv),mk('dino_blue',S.hero.lv)];S.pets.forEach(q=>q.hp=st(q).mhp);S.pets[0].fgt=1;S.hero.hp=st(S.hero).mhp;S.inv.herb=30;S.inv.big=20;S.ao.bt=1;S.ao.tame=0;const z=S.hero.lv>=20?'highland':S.hero.lv>=10?'dry':'grass',q=zonePt(z);S.map=z;S.x=S.fx=q.x;S.y=S.fy=q.y;S.safe=0;cam.m=null;idle()});await W(400);
+ const b0=await ev(()=>S.bw);await ev(()=>{autoSet(1)});const n=+(process.env.N||6);let t=Date.now();while(Date.now()-t<120000){await W(400);const s=await ev(()=>[S.bw,AUTO.on]);if(s[0]-b0>=n||!s[1])break}
+ console.log(JSON.stringify(await ev(b0=>({won:S.bw-b0,auto:AUTO.on,lv:S.hero.lv,hp:S.hero.hp,mode,map:S.map}),b0)),'걸린 시간',((Date.now()-t)/1000).toFixed(0)+'초');await ev(()=>{autoSet(0)});await wait(()=>mode=='map'&&!B,40000);
+ const r=await ev(async()=>{healAll();const m=await arenaFight(0);return[m,mode]}).catch(e=>String(e).slice(0,200));console.log('투기장',JSON.stringify(r))};

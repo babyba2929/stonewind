@@ -1,0 +1,8 @@
+// 마을: 배치 그림, 문마다 걸어서 닿는지, 사람마다 말을 걸 수 있는지
+module.exports=async(ev,p,W)=>{await ev(()=>{S.fl.mu38=1;S.fl.hcs=1;S.fl.rlg=1;S.fl.crt=1;S.fl.hea=1;S.fl.eas=1;S.fl.st0='leaf';S.pets=[mk('leaf',5)];S.intro=true;S.map='village';S.x=S.fx=WD.start.x;S.y=S.fy=WD.start.y;UI.zm&&0;hud();idle()});
+ console.log(await ev(()=>{const R=landReach(),o=[],ok=(x,y)=>R[y*LAND.w+x];for(const k in VB38){const b=VB38[k],e=LANDX.find(e=>e.to=='b_'+k);o.push(`${b.n} 문 ${b.d} ${ok(...b.d)?'닿음':'막힘'}${e?e.x==b.d[0]&&e.y==b.d[1]?' 출입':' 문이 다름 '+e.x+','+e.y:' 사람'}`)}
+  for(const n of LNPC)if(zkey(n.x,n.y)=='village')o.push(n.n+' '+[n.x,n.y]+' '+(D8.some(([a,b])=>ok(n.x+a,n.y+b))?'':'막힘')+(LNPC.some(q=>q!=n&&q.x==n.x&&q.y==n.y)?' 겹침':''));return o.join(' | ')}));
+ for(const z of[.5,.7,1]){await ev(z=>{zoomSet(z,0)},z);await W(2500);await p.screenshot({path:`/tmp/sw/v_${z}.png`})}
+ await ev(()=>{sys(mapWin)});await W(1500);await p.screenshot({path:'/tmp/sw/v_map.png'});await p.evaluate(()=>document.querySelector('#win .xbtn').click());await W(300);
+ for(const k of['bank','smith']){await ev(k=>{if(mode!='map'){const x=document.querySelector('#win .xbtn');x&&x.click();pending&&pending.children[0].click()}const b=VB38[k],[x,y]=iso(b.x,b.y);window.__t=vlGo(x,y-60)},k);for(let i=0;i<50;i++){await W(200);if(await ev(()=>S.map!='village'||mode!='map'))break}console.log(k,await ev(()=>__t+' '+S.map+' '+mode+' '+S.x+','+S.y+' '+$('win').hidden));if(k=='bank'){await ev(()=>{S.map='village';S.x=S.fx=104;S.y=S.fy=166;mv=null;path=[];mode='map';idle()});await W(300)}}
+ console.log(await ev(()=>[ZM,Object.keys(UI).join()].join(' ')))};

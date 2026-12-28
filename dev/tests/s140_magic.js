@@ -1,0 +1,7 @@
+// 기술 모션: 효과 열여섯 가지를 한 장씩, 그리고 진짜 전투에서 기술과 회복
+module.exports=async(ev,p,W)=>{await ev(()=>{for(const k in{mu38:1,hcs:1,rlg:1,crt:1,hea:1,eas:1})S.fl[k]=1;S.fl.st0='x';S.q=5;S.hero.lv=27;S.hero.ea=[0,0,6,4];S.hero.a=[8,20,12,6];S.hero.wep='harpoon';S.pets=[mk('brook',24)];S.pets[0].ls=['lick','sweep'];S.act=0;S.pets[0].fgt=1;S.ao.bt=0;S.bs=1;S.fl.st0='x';healAll();void battle([mk('rock',8),mk('fang',8),mk('coal',8)],false,{area:'grass'})});await W(5200);
+ if(!process.env.ONLY)for(const k of['cast','fire','water','earth','wind','slash','heal','up','wall','weak','brk','poison','sleep','stun','charge','drain'])for(const q of[.3,.6]){await ev(([k,q])=>{MG.L.length=0;const u=B.foes[1];const e=[u,B.foes[0],S.hero];window.MGCODE=0;for(const x of e)mgAdd(k,x,{c:'#ff7a2a',from:B.foes[2]});const n=now();for(const e of MG.L){e.t0=n-q*1e6;e.d=1e6}},[k,q]);await W(process.env.SHEET?220:90);await p.screenshot({path:`/tmp/sw/fx/${k}_${q}.png`})}
+ await ev(()=>{MG.L.length=0});const P=async(t,n)=>{for(let i=0;i<n;i++){await p.screenshot({path:`/tmp/sw/fx/z_${t}${i}.png`});await W(60)}};
+ const pick=async L=>{for(const t of L){for(let i=0;i<40;i++){if(await ev(t=>{const b=pending&&[...pending.children].find(b=>b.textContent.includes(t));if(b){b.click();return 1}},t))break;await W(100)}await W(150)}};
+ await ev(()=>{S.hero.hp=80;S.pets[0].hp=90});await pick(['기술','숨 고르기','기술','상처 핥기']);await P('heal',30);await W(9000);
+ await pick(['기술','회오리 베기','기술','휩쓸기']);await P('sw',30);console.log(await ev(()=>JSON.stringify([MG.L.length,B&&B.foes.map(f=>f.hp)])))}

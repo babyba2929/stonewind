@@ -1,0 +1,10 @@
+// 제작 창: 추천 넷, 모두 보기, 만들기, 재료 모으러 가기, 약한 장비 팔기, 상점에 희귀 장비가 없는지
+module.exports=async(ev,p,W)=>{const shot=n=>p.screenshot({path:`/tmp/sw/cr_${n}.png`}),J=async(n,f)=>console.log(n,JSON.stringify(await ev(f)));
+ await ev(()=>{S.fl.mu38=1;S.fl.hcs=1;S.fl.rlg=1;S.q=6;S.ch=5;S.pets=[mk('lion_green',22)];S.pets[0].fgt=1;S.hero.lv=20;S.sh=5000;Object.assign(S.mat,{tusk:9,flint:9,ore:5,sandglass:2,bone:7,hide:14,scale:3});eqSync();for(const k of['axe','spear','blade'])gearGet('wep',k);gearGet('arm','hide');gearGet('arm','scale');gearOn('wep','blade');gearOn('arm','scale');healAll();hud()});
+ await ev(()=>{sys(craftWin)});await W(700);await shot('wep');const tab=t=>ev(t=>{[...document.querySelectorAll('#win .tabs button')].find(b=>b.textContent.startsWith(t)).click()},t);
+ await ev(()=>{document.querySelectorAll('#win .i38')[1].click()});await W(200);await shot('wep2');await J('추천',()=>[...document.querySelectorAll('#win .i38')].map(b=>b.innerText.replace(/\n/g,' ')));
+ await ev(()=>{document.querySelectorAll('#win .i38')[0].click();[...document.querySelectorAll('#win .ac button')].find(b=>/^만들기/.test(b.textContent)).click()});await W(200);await J('만든 뒤',()=>[S.hero.wep,document.querySelector('#win .say')?.textContent]);await shot('made');
+ await tab('장신구');await W(200);await shot('acc');await tab('강화');await W(200);await shot('enh');await tab('방어구');await W(200);await ev(()=>{[...document.querySelectorAll('#win .mr38')][0].click()});await W(200);await shot('all');await ev(()=>{[...document.querySelectorAll('#win .mr38')][0].click()});await W(200);
+ await ev(()=>{const b=[...document.querySelectorAll('#win .ac button')].find(b=>/모으러/.test(b.textContent));b&&b.click()});await W(900);await J('자동',()=>[AQ.on,AQ.job,AQ.txt,S.fl.crf]);await ev(()=>aqStop());await W(300);
+ await ev(()=>{sys(()=>bagWin('wep'))});await W(500);await shot('bag');await J('약한 장비',()=>junk38());await J('상점',()=>Object.keys(V34.shop).map(k=>k+':'+['wep','arm','acc'].flatMap(t=>V34.shop[k][t]||[]).join(',')));
+ await J('재료 곳',()=>[...new Set(V34.craft.flatMap(r=>Object.keys(r.need)))].map(m=>MAT[m].n+'='+matWhere(m)))};

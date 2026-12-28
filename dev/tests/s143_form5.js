@@ -1,0 +1,6 @@
+// 1대1부터 5대5까지 배치를 한 장씩 찍는다 (사람 수 = 짐승 수, 사람마다 펫 한 마리)
+module.exports=async(ev,p,W)=>{const F=['leaf','lion_red','flamecrest','coal','rock'],up=()=>ev(()=>{for(const k in{mu38:1,hcs:1,rlg:1,crt:1,hea:1,eas:1})S.fl[k]=1;S.fl.st0='x';S.fl.rl={g:3,t:3,p:3};S.q=6;S.ch=3;S.hero.lv=20;S.hero.ea=[5,5,0,0];S.hero.a=[20,25,20,12];S.pets=[mk('jujak',19)];S.act=0;S.pets[0].fgt=1;S.safe=1e6;S.ao.bt=0;S.ride=false;eqSync();healAll();const x=document.querySelector('#win .xbtn');x&&x.click();idle()});
+for(let n=1;n<=5;n++){await up();await W(9000);
+ await ev(([ids,pt])=>{const L=[...CRD.list.keys()].filter(i=>Math.abs(CRW.lvOf(i)-S.hero.lv)<=9).slice(0,pt);S.fl.cr={ps:L.map(i=>[i,0,40]),d:Math.floor(Date.now()/864e5)};hud();healAll();battle(ids.map(k=>mk(k,19)),false,{area:'grass',id:'tt',soft:1,ex:pt?void 0:[]})},[F.slice(0,n),n-1]);
+ for(let i=0;i<40;i++){await W(200);if(await ev(()=>B&&pending&&pending.children.length>2))break}await W(1500);await p.addStyleTag({content:'#toast{display:none!important}'});await p.screenshot({path:`/tmp/sw/v_${n}.png`});
+ console.log(n,await ev(()=>JSON.stringify({배율:+bZ().toFixed(2),적:B.foes.map(f=>[bx(f).row,bx(f).col].join()),우리:[S.hero,...B.pets,...bExU()].map(f=>[bx(f).row,bx(f).col].join())})));await p.reload();await W(7000)}}

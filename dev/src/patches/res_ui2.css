@@ -1,0 +1,136 @@
+/* ===== 인터페이스 개편 (2026-12-24, 확정 시안 기준) =====
+ 어두운 가죽 바탕에 밝은 상아색 글자. 여기 적힌 것은 인터페이스 그림(UI 패키지)이 없을 때의 단색 모양과 배치다.
+ 그림이 있으면 uiCss() 가 만든 규칙(<style id="uiskin">)이 이 위에 덮인다. 배치는 그림이 있든 없든 같다. */
+:root{--lea:#4c2f22;--lea2:#33201a;--rope:#c9a25e;--ivo:#f8e9cd;--dim:#d9c7a6}
+button{background:var(--lea);color:var(--ivo);border:2px solid var(--rope);padding:6px 10px}
+button:hover{background:var(--lea)}
+button:active,button.on{background:#6b4326;color:#fff}
+button:disabled{opacity:.45}
+.uic{display:block;pointer-events:none}
+.chip{color:var(--ivo);min-height:28px;padding:4px 14px}
+/* 위 가운데: 지역 이름 판과 작은 목표 */
+#loc,#round{padding:4px 22px 5px;min-height:30px;white-space:nowrap;font:400 16px/1.3 'Jua',sans-serif;color:var(--ivo);background:rgba(110,62,32,.94);border:2px solid var(--rope);border-radius:8px;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+#round{display:none;font-size:14px;min-height:26px;padding:3px 20px 4px}
+#goal{padding:6px 14px;color:var(--ivo)}
+#toast{background:rgba(51,32,26,.95);color:var(--ivo);border:2px solid var(--rope);padding:6px 14px}
+/* 오른쪽 위: 지도 단추, 작은 지도, 메뉴 */
+#tr{gap:6px}
+#mapB{width:46px;height:46px;min-height:0;padding:0;display:grid;place-items:center}
+#mapB .uic{width:30px;height:30px}
+#menuB{width:46px;height:46px;min-height:0;padding:0;display:grid;place-items:center;border-radius:50%;background:rgba(51,32,26,.86);border:2px solid var(--rope);color:var(--ivo)}
+#mini{border:3px solid var(--rope);border-radius:4px;opacity:1}
+/* 왼쪽 아래 조이스틱 */
+#joy{background:rgba(20,12,6,.18)}
+/* 오른쪽 아래: 캐릭터, 가방, 펫, 상호작용. 그 위에 탑승(탈 수 있을 때)과 사냥(짐승이 사는 곳에서) */
+#act{position:absolute;right:calc(var(--sr) + 12px);bottom:calc(var(--sb) + 10px);width:236px;height:128px;transform:scale(var(--k));transform-origin:100% 100%;pointer-events:none!important}
+#act button{pointer-events:auto;position:absolute;touch-action:none;transition:transform .07s}
+#act button[hidden]{display:none}
+#act button.on,#act button:active{transform:scale(.92)}
+button.hbtn{width:54px;height:54px;min-height:0;padding:2px 0 3px;display:grid;place-items:center;align-content:center;gap:1px;font:400 11.5px/1 'Jua',sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+button.hbtn .uic{width:30px;height:30px}
+button.rbtn{min-height:0;border-radius:50%;padding:0;display:grid;place-items:center;align-content:center;gap:0;color:#fff;font:400 11px/1 'Jua',sans-serif;text-shadow:0 1px 2px #000;background:radial-gradient(circle at 35% 28%,rgba(150,132,108,.8),rgba(46,32,20,.8) 72%);border:2px solid rgba(247,238,218,.5);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+button.rbtn:active,button.rbtn.on{background:radial-gradient(circle at 35% 28%,rgba(120,220,208,.9),rgba(23,128,122,.9) 72%)}
+#a0{right:62px;bottom:60px;width:66px;height:66px;font-size:12px}#a0 .uic{width:32px;height:32px}
+#a3{right:0;bottom:0}#b2{right:60px;bottom:0}#b1{right:120px;bottom:0}#b0{right:180px;bottom:0}#a2{right:0;bottom:62px}
+button.hbtn .mdot{position:absolute;right:-3px;top:-3px}
+.mdot{display:block;width:13px;height:13px;border-radius:50%;background:#ffd21f;border:2px solid #3a2416}
+.mdot[hidden]{display:none}
+#b0.low::after{content:'!';position:absolute;left:-4px;top:-4px;width:16px;height:16px;border-radius:50%;background:#e2452c;color:#fff;font:400 12px/16px 'Jua',sans-serif;text-align:center;border:1px solid #3a2416;text-shadow:none}
+/* 「자동」 칩: 짐승이 사는 곳에서만 보인다. 사냥 단추 왼쪽 */
+#auto{left:auto;top:auto;right:calc(var(--sr) + 12px + 136px*var(--k));bottom:calc(var(--sb) + 10px + 72px*var(--k));min-height:40px;padding:4px 16px;white-space:nowrap}
+#auto::before{content:'';position:absolute;inset:-3px -2px}
+#auto.run,#auto.run:hover{color:#fff}
+#ui:not(.enc):not(.bt) #auto{display:none}
+/* 아래 가운데: 조개와 맡은 부탁 */
+#info{position:absolute;left:50%;bottom:calc(var(--sb) + 8px);transform:translateX(-50%);max-width:max(150px,calc(100% - 2*(var(--sr) + 252px*var(--k))));display:flex;gap:8px;align-items:center;justify-content:center;font:400 13px/1.2 'Jua',sans-serif;min-height:30px;padding:4px 16px;white-space:nowrap;visibility:hidden}
+#info::before{content:'';position:absolute;inset:-8px -4px}
+#info span{overflow:hidden;text-overflow:ellipsis;line-height:1.6}#sh{flex:none}
+#qi::before{content:'|';margin-right:8px;opacity:.6}#qi[hidden]{display:none}
+#ui.idle #info{visibility:visible}
+/* 대화창 */
+#dlg{background:rgba(51,32,26,.95);color:var(--ivo);padding:12px 48px 12px 16px}
+#spk{background:#8a4a25;color:var(--ivo);padding:3px 14px}
+#dx{color:var(--ivo)}
+#btns button{padding:4px 16px}
+/* 전투: 위 가운데 차례 표시, 오른쪽 위 명령 판, 아래 가운데 한 줄 알림 */
+#ui.bt #info,#ui.bt #act,#ui.cmdm #act{display:none}
+#ui.bt #round{display:block}
+/* 싸움 중의 자동 칩은 왼쪽 위. 명령판 아래에 두면 긴 목록(아이템 쓸 상대 등)에 가려 누를 수 없게 된다. 목록이 떠 있어도 눌러서 자동으로 돌아갈 수 있어야 한다 */
+#ui.bt #auto,#ui.bt.nar #auto{right:auto;bottom:auto;left:calc(var(--sl) + 10px);top:calc(var(--st) + 8px)}
+#ui.bt.nar #mid{bottom:auto}
+#ui.bt #mid{left:50%;top:calc(var(--st) + 8px);bottom:auto;transform:translateX(-50%);align-items:center;width:min(40%,320px)}
+#ui.bt #dlg{top:auto;bottom:calc(var(--sb) + 8px);width:min(460px,calc(100% - var(--sl) - var(--sr) - 24px));padding:6px 18px;background:rgba(51,32,26,.86);border-width:2px}
+#ui.bt #log{max-height:3em;font-size:14px;line-height:1.4}
+#ui.bt #btns{right:calc(var(--sr) + 8px);top:calc(var(--st) + 8px);bottom:auto;width:auto;max-width:min(46%,330px);display:grid;gap:5px;padding:9px;background:rgba(51,32,26,.94);border:2px solid var(--rope);border-radius:12px;grid-template-columns:repeat(2,minmax(96px,1fr));justify-content:end}
+#ui.bt #btns:empty{display:none}
+#ui.bt #btns button{background:var(--lea);min-height:44px;font-size:14px;padding:3px 8px;word-break:keep-all}
+#ui.bt #btns.cmd{display:grid;grid-template-columns:repeat(3,calc(66px*var(--k)))}
+#ui.bt #btns.cmd button{height:calc(54px*var(--k));min-height:44px;padding:2px;display:grid;place-items:center;align-content:center;gap:1px;font-size:12px;line-height:1}
+#ui.bt #btns.cmd button .uic{width:28px;height:28px}
+#ui.bt #btns.cmd button:nth-child(4){order:5}#ui.bt #btns.cmd button:nth-child(5){order:4}#ui.bt #btns.cmd button:nth-child(6){order:6}
+#ui.bt #btns.tgm{grid-template-columns:minmax(96px,1fr)}
+#ui.bt #btns.tgm button:not(:last-child){position:absolute;width:1px;height:1px;min-height:0;padding:0;opacity:0;pointer-events:none;overflow:hidden}
+/* 메뉴 */
+#menu div{background:rgba(51,32,26,.97);padding:12px}
+/* 안내 상자 */
+#tip{background:rgba(51,32,26,.96);color:var(--ivo);border:2px solid var(--rope);padding:7px 8px 7px 12px}
+/* 창 */
+#win{background:var(--lea);color:var(--ivo);border:3px solid var(--rope);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.45}
+#win.wide{width:min(760px,calc(100% - var(--sl) - var(--sr) - 16px))}
+#win h2{margin:0 46px 9px;background:#8a4a25;color:var(--ivo);border:0 solid transparent;border-radius:6px;padding:4px 14px}
+#win .xbtn{position:absolute;right:8px;top:8px;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;font:400 20px/1 'Jua',sans-serif;z-index:1}
+#win .xbtn::before{content:'';position:absolute;inset:-3px}
+#win dt,#win .lbl{background:rgba(0,0,0,.26);border:1px solid rgba(201,162,94,.55);border-radius:5px;padding:1px 9px;color:var(--ivo);font-family:'Jua',sans-serif;white-space:nowrap}
+#win input{background:#2a1a13;color:var(--ivo);border:2px solid var(--rope);padding:2px 10px}
+#win input::placeholder{color:#b9a585}
+#win .note{color:var(--dim);font-size:14px}
+#win .rowp,#win .sks li,#win .way li{background:rgba(0,0,0,.22);border:1px solid rgba(201,162,94,.5);border-radius:6px;padding:6px 9px;color:var(--ivo)}
+#win .rowp.on,#win .way li[aria-current]{background:#3f5a2a;color:var(--ivo)}
+#win .boxd{background:rgba(0,0,0,.3);border:0 solid transparent;border-radius:8px;padding:8px 10px;color:var(--ivo)}
+#win canvas.pt{width:auto;height:auto;background:#2a1a13;border:3px solid var(--rope);border-radius:6px;image-rendering:auto}
+#win .cols{display:grid;gap:12px;align-items:start}
+#win .col{display:grid;gap:7px;align-content:start}
+#win .acts{flex-wrap:wrap}
+#win .acts button{flex:1 1 auto;min-width:76px}
+#win .tabs{display:flex;gap:6px}#win .tabs button{flex:1;min-height:44px;padding:2px 6px}
+#win .tabs button.on{color:#fff}
+.gauge{position:relative;height:12px;background:#1d1611;border:0 solid transparent;border-radius:6px;overflow:hidden}
+.gauge>i{display:block;height:100%;min-width:6px;background:#a87c31;border:0 solid transparent;border-radius:6px}
+.gauge>i.hi{background:#4fbf5a}
+.gauge>b{position:absolute;inset:0;display:grid;place-items:center;font:400 10.5px/1 'Jua',sans-serif;color:#fff;text-shadow:0 1px 1px #000}
+.hpb{position:relative;height:16px;background:#2b1a10;border:1px solid #1a100a;border-radius:4px;--r:1}
+.hpb>i{position:absolute;left:1px;top:1px;height:calc(100% - 2px);--fw:calc(100% - 2px);width:calc(var(--fw)*var(--r));background:#4fbf5a;border-radius:3px}
+.hpb.mid>i{background:#f0b429}.hpb.low>i{background:#e2452c}
+.hpb>b{position:absolute;inset:0;display:grid;place-items:center;font:400 11px/1 'Jua',sans-serif;color:#fff;text-shadow:0 1px 1px #000,0 0 2px #000;white-space:nowrap}
+.grade{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff;font:400 26px 'Jua',sans-serif;flex:none;border:0 solid transparent}
+.grade.gS{background:#c2452d}.grade.gA{background:#a8650f}.grade.gB{background:#17706b}.grade.gC{background:#6b655a}
+.nmchip{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:4px 20px;border-radius:999px;background:rgba(0,0,0,.3);border:2px solid var(--rope);color:var(--ivo);font:400 16px/1.2 'Jua',sans-serif;white-space:nowrap}
+.nmchip.low{background:rgba(160,32,22,.85);border-color:#ffb3a6}
+/* 칸(가방의 물건 한 칸, 장비 칸) */
+#win .slot{position:relative;width:52px;height:52px;min-height:0;padding:0;display:grid;place-items:center;background:rgba(0,0,0,.3);border:2px solid rgba(201,162,94,.55);border-radius:8px;color:var(--ivo)}
+#win .slot .uic{width:36px;height:36px}
+#win .slot.on{outline:2px solid #ffd21f;outline-offset:1px}
+#win .slot.off .uic{opacity:.35}
+#win .slot u{position:absolute;right:3px;bottom:1px;font:400 12px/1 'Jua',sans-serif;text-decoration:none;color:#fff;text-shadow:0 1px 1px #000,0 0 2px #000}
+#win .slot small{position:absolute;left:0;right:0;top:-15px;text-align:center;font:400 11px/1 'Jua',sans-serif;color:var(--dim)}
+#win .grid{display:grid;grid-template-columns:repeat(auto-fill,52px);gap:6px;align-content:start;max-height:116px;overflow-y:auto;touch-action:pan-y;padding:2px}
+#win .det{display:grid;grid-template-columns:44px 1fr;gap:4px 10px;align-items:center;min-height:56px}
+#win .det b{font-weight:400;font-family:'Jua',sans-serif;font-size:16px}#win .det span{display:block;font-size:13.5px;color:var(--dim);line-height:1.3}
+/* 상태창과 펫 창 */
+#win .stat{display:grid;grid-template-columns:auto 1fr auto;gap:5px 8px;align-items:center}
+#win .stat b{font-weight:400;font-family:'Jua',sans-serif;font-size:16px;text-align:right}
+#win .stat .rbtn{width:44px;height:44px;min-height:0;font-size:22px;line-height:1}
+#win .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center;margin:0}
+#win .kv dd{margin:0}
+#win .plist{display:grid;gap:5px;align-content:start;max-height:calc(var(--H) - 150px);overflow-y:auto;touch-action:pan-y;padding:1px}
+#win .plist button{display:grid;grid-template-columns:40px 1fr;gap:2px 8px;align-items:center;text-align:left;width:100%;min-height:52px;padding:4px 8px;font-size:14px}
+#win .plist canvas{width:40px;height:40px;grid-row:span 2;background:none;border:0}
+#win .plist .hpb{height:11px}
+#win .q{color:var(--ivo)}#win .q u{background:none}
+#win .sks li{display:grid;gap:0;line-height:1.3}#win .sks.one li{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:4px 9px}#win .sks li.no{opacity:.6}#win .sks small{color:var(--dim);font-size:13px}
+#win .gr{margin:0}
+#win .mapc{background:#2a1a13;border:3px solid var(--rope);border-radius:6px;cursor:default}
+#win .way li{display:flex;justify-content:space-between;gap:8px}
+#win .help{color:var(--ivo)}
+#win textarea{background:#2a1a13;color:var(--ivo);border:2px solid var(--rope);border-radius:6px}
+@media (max-height:400px){#win{padding:10px 14px}#win h2{margin-bottom:6px}}

@@ -1,0 +1,5 @@
+// 도감: 레벨 1 지도, 야생에 없는 펫, 1레벨당 성장
+module.exports=async(ev,p,W)=>{const V=process.env.V||'',shot=n=>p.screenshot({path:`/tmp/sw/dx${V}_${n}.png`});await ev(()=>{S.fl.mu38=1;S.fl.hcs=1;S.fl.rlg=1;S.q=6;S.ch=7;S.pets=[mk('lion_green',40),mk('dino_blue',12)];S.pets[0].fgt=1;S.hero.lv=45;healAll();hud()});await W(1000);
+ await ev(()=>{sys(()=>dexWin('lion_green'))});await W(4000);await shot('a');for(const[n,k]of[['b','cheongryong'],['c','primelion'],['d','ttungtti'],['e','glowtail']]){await ev(k=>{document.querySelector('#win .xbtn').click();setTimeout(()=>sys(()=>dexWin(k)),80)},k);await W(1500);await shot(n)}
+ console.log(await ev(()=>dexIds().map(k=>`${SP[k].n}: ${lv1Zones(k).map(q=>MAPS[q.z].n+(q.night?'(밤)':'')+' '+lv1How(q.p)).slice(0,3).join(', ')||'야생 없음'} | ${lv1Etc(k).slice(0,3).join(', ')}`).join('\n')));
+ await ev(()=>{document.querySelector('#win .xbtn').click();setTimeout(()=>sys(petMenu),80)});await W(900);await shot('p');console.log('메모리에 있는 그림',await ev(()=>Object.keys(CUST0).filter(k=>k[1]!='_').length))};

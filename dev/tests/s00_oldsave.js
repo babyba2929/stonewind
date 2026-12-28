@@ -1,0 +1,1 @@
+module.exports=async(ev,p,W)=>{await W(2500);const r=await ev(async()=>{const bad=[];for(const k in LZ){try{const v=await extNeed(k);if(!CUST0[k])bad.push(k)}catch(e){bad.push(k+'!')}}return[Object.keys(LZ).length,bad.join(),Object.keys(UISK).filter(k=>k.startsWith('menu_')).length,S.hero.lv]});console.log(JSON.stringify(r))};
