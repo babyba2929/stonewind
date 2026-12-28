@@ -16,9 +16,14 @@ function pyTurn(){let one=0;for(const p of S.fl.cr.ps){const c=pyRideOf(p[0]);if
  CRW.later(1500+Math.random()*2500,()=>{if(pyP(p[0])!=p)return;p[3]=n;const a=CRW.at(p[0]);if(a)a.ride=n;save();if(Math.random()<.5)CRW.say(p[0],pick(!n?['좀 걸을게요','내려서 갈게요~']:c?['펫 바꿔 탔어요','이번엔 이거 탈래요']:['저도 탈게요!','타고 갈게요~']))})}}
 {const b0=battle;battle=async function(f,boss,opt){const r=await b0(f,boss,opt);try{if(S.fl.cr&&S.fl.cr.ps.length&&CRW.on()&&!(opt&&opt.test))pyTurn()}catch(e){console.warn('party',e)}return r}}
 // 파티로 싸울 때의 순발력 [사람, 펫]
-function pySpd(q,i){const H=st(S.hero).spd,x=[q.u.xs,q.pet.xs];q.u.xs=q.pet.xs=0;const a=st(q.u).spd,b=st(q.pet).spd;[q.u.xs,q.pet.xs]=x;return[[a,Math.max(a,Math.round(H*pyRate(i,0)))],[b,Math.max(b,Math.round(H*pyRate(i,1)))]]}
-function pySync(q,i){const[a,b]=pySpd(q,i);q.u.xs=a[1]-a[0];q.pet.xs=b[1]-b[0];{const m=pyRideOf(i);q.u.rm=m?{id:m}:null}if(q.u.rm)extNeed(q.u.rm.id);return{u:q.u,pet:q.pet}}
-{const s0=st;st=function(u){const s=s0(u);if(u.xs)s.spd+=u.xs;return s}}
+/* 탄 사냥꾼은 나처럼 탄 펫의 공격력, 방어력, 순발력 일부를 더 받는다 (RIDE 의 몫). 그 사람 레벨의 보통 펫을 기준으로 한 번 만들어 둔다 */
+const PYR=new Map,pyMt=i=>pyP(i)?pyRideOf(i):CRW.rideOf(i)||0;
+function pyRB(i){const id=pyMt(i),lv=CRW.lvOf(i);if(!id||!SP[id])return null;const k=id+lv;let q=PYR.get(k);if(!q){const L=Array.from({length:5},()=>st(mk(id,lv))),av=n=>L.reduce((s,x)=>s+x[n],0)/L.length;q={id,atk:Math.round(av('atk')*RIDE.atk),def:Math.round(av('def')*RIDE.def),spd:Math.round(av('spd')*RIDE.sp)+RIDE.spd};PYR.set(k,q)}return q}
+function pySpd(q,i){const H=st(S.hero).spd,R=pyRB(i),x=[q.u.xs,q.pet.xs];q.u.xs=q.pet.xs=0;const a=st(q.u).spd,b=st(q.pet).spd;[q.u.xs,q.pet.xs]=x;return[[a,Math.max(a,Math.round(H*pyRate(i,0)))+(R?R.spd:0)],[b,Math.max(b,Math.round(H*pyRate(i,1)))]]}
+function pySync(q,i){const[a,b]=pySpd(q,i);q.u.xs=a[1]-a[0];q.pet.xs=b[1]-b[0];{const m=pyRideOf(i);q.u.rm=m?{id:m}:null;q.u.xr=pyRB(i)}if(q.u.rm)extNeed(q.u.rm.id);return{u:q.u,pet:q.pet}}
+{const s0=st;st=function(u){const s=s0(u);if(u.xs)s.spd+=u.xs;if(u.xr){s.atk+=u.xr.atk;s.def+=u.xr.def}return s}}
+// 사냥꾼 창에 보일 공격력과 탑승으로 오른 몫
+function pyAtk(i){const u=CRW.unit(i).u,x=u.xr;u.xr=null;const a=st(u).atk,R=pyRB(i);u.xr=x;return[a+(R?R.atk:0),R]}
 // 내가 노린 적부터 같이 치되, 이미 쓰러뜨릴 만큼 모였으면 나머지는 다음 적을 같이 노린다 (B.pl = 적마다 모인 예상 피해)
 const pyHit=(u,t)=>{const a=st(u),d=st(t);return Math.max(1,a.atk*(a.ea&&d.ea?emul2(a.ea,d.ea):1)-d.def*.4)};
 function pyPlan(acts,ha){ggTurn();{const L=B.foes.filter(f=>f.hp>0);B.tp=L.length?autoTg(S.hero,L):null}B.mt=ha&&ha.t!='cap'&&ha.tg&&B.foes.includes(ha.tg)?ha.tg:null;B.pl=new Map();for(const a of acts)if(a.t=='atk'&&a.tg)B.pl.set(a.tg,(B.pl.get(a.tg)||0)+pyHit(a.u,a.tg));ggAll(acts)}

@@ -411,7 +411,7 @@ one("else await msg(useItem(a.it,a.tg),850)}", "else{const h=a.tg.hp,s=useItem(a
 one("돌 한가운데에 반짝이는 알이 놓여 있다.", "돌 한가운데에 스톤이 수북이 쌓여 있다.")
 # 전투 진형: 간격을 넓히고 양쪽을 뒤로 물린다 (값은 V38.form). 1열 = 뒷줄, 2열 = 앞줄. 다섯 마리까지는 모두 앞줄, 넘으면 나머지가 뒷줄에 선다
 one("BSX=74,BSY=27,HS=1.25", "BF38=window.V38&&V38.form||{sx:[74,74],sy:27,far:[92,.42],gap:[66,.42]},BSX=BF38.sx[1],BSY=BF38.sy,HS=1.25")
-one("const k=col-2,o=(team?1:-1)*(92+row*66);return{x:360+o+k*BSX,y:250+o*.42-k*BSY}", "const k=col-2,d=team?1:-1,Q=B&&B.ex&&(B.ex.length>=3?BF38.big:!B.boss&&!B.ex.length&&B.foes.length<=3&&BF38.solo)||BF38,F=Q.far,G=Q.gap;return{x:360+d*(F[0]+row*G[0])+k*Q.sx[team?1:0],y:250+d*(F[0]*F[1]+row*G[0]*G[1])-k*Q.sy}")
+one("const k=col-2,o=(team?1:-1)*(92+row*66);return{x:360+o+k*BSX,y:250+o*.42-k*BSY}", "const k=col-2,d=team?1:-1,Q=B&&B.ex&&(B.ex.length>=3?BF38.big:!B.boss&&!B.ex.length&&B.foes.length<=3&&BF38.solo)||BF38,F=Q.far,G=Q.gap,U=team&&Q.us||[0,0,Q.sy];return{x:360+d*(F[0]+row*G[0])+k*Q.sx[team?1:0]+U[0],y:250+d*(F[0]*F[1]+row*G[0]*G[1])-k*U[2]+U[1]}")
 # 보스 이름표가 화면 위로 나가지 않게
 one("label(g,`${nm(u)} Lv${u.lv}`,b.x,b.y-(u.hero?(B.rp?44*1.3*z+44:84):sc*z*(foe&&B.boss?62:50)*(CUST[u.id]?.o.s||1))-6-5)", "label(g,`${nm(u)} Lv${u.lv}`,b.x,Math.max(250+(18-bY())/bZ(),b.y-(u.hero?(B.rp?44*1.3*z+44:84):sc*z*(foe&&B.boss?62:50)*(CUST[u.id]?.o.s||1))-6-5))")
 # 인원이 적어 세로로 자리가 남으면 가운데가 아니라 아래쪽에 세운다 (V38.form.low: 남는 자리의 몇 배만큼 내릴지, 0 이면 가운데)
@@ -430,7 +430,7 @@ one("a.s=st(a.u).spd*rnd(.85,1.15);", "a.s=spdRoll(a.u);")
 # 합동 공격: 먼저 둘의 순발력이 비슷한지를 본다. 차이가 빠른 쪽의 30% 안이거나 3 이하(GANG.r, GANG.d, v3.5 에서 세운 기준)면 V38.gang.hi, 벗어날수록 줄어 차이가 far 를 넘으면 lo
 # 느린 쪽이 살아 있는 가장 빠른 상대보다도 느리면 (느린 쪽/상대)² 만큼 더 줄어든다. 상대가 몇 마리인지는 보지 않는다
 # 묶이면 사이에 상대의 차례가 있어도 앞선 쪽의 차례에 함께 친다. 안 묶이면 저마다 제 차례에 친다 (펫이 훨씬 빠르면 펫이 먼저 튀어나간다)
-one("function gangPlan(acts){for(let i=0;", "function gangOdds(x,y,f){const Q=window.V38&&V38.gang||{hi:.9,lo:.08,far:.6},mn=Math.max(1,Math.min(x,y)),d=Math.abs(x-y),r=d/Math.max(1,x,y),s=d<=GANG.d||r<=GANG.r?1:Math.max(0,1-(r-GANG.r)/(Q.far-GANG.r));return(Q.lo+(ggHi(Q.hi)-Q.lo)*s)*ggSlow(Math.min(1,mn/f)**2)}\nfunction gangPlan(acts){const fs=Math.max(1,...acts.filter(a=>a.foe&&a.u.hp>0).map(a=>st(a.u).spd)),near=(m,b)=>!!syGk()||ggRoll()<Math.max(...m.map(q=>gangOdds(st(q.u).spd,st(b).spd,fs)));for(let i=0;")
+one("function gangPlan(acts){for(let i=0;", "function gangOdds(x,y,f){const Q=window.V38&&V38.gang||{hi:.9,lo:.08,far:.6},mn=Math.max(1,Math.min(x,y)),d=Math.abs(x-y),r=d/Math.max(1,x,y),w=ggOn()?GG38:{r:GANG.r,far:Q.far},s=d<=GANG.d||r<=w.r?1:Math.max(0,1-(r-w.r)/(w.far-w.r));return(Q.lo+(ggHi(Q.hi)-Q.lo)*s)*ggSlow(Math.min(1,mn/f)**2)}\nfunction gangPlan(acts){const fs=Math.max(1,...acts.filter(a=>a.foe&&a.u.hp>0).map(a=>st(a.u).spd)),near=(m,b)=>!!syGk()||ggRoll()<Math.max(...m.map(q=>gangOdds(st(q.u).spd,st(b).spd,fs)));for(let i=0;")
 one("&&!b.grp&&gangNear(a.u,b.u))m.push(b)", "&&!b.grp&&near(m,b.u))m.push(b)")
 # 레벨업 사냥터의 짐승도 한꺼번에 덤비지 않고 저마다 제 차례에 친다 (한 마리가 주는 피해는 그대로)
 one("await pack38(acts.filter(b=>b.foe&&!b.used));continue", "await pack38([a]);continue")

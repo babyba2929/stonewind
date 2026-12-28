@@ -14,7 +14,7 @@ const ggRole=i=>GG38?GG38.role[GG38.mix[(i*3+1)%GG38.mix.length]]:null;
 const ggAtk=lv=>st({hero:1,vp:1,lv,a:[0,Math.round((lv-1)*3*.36),0,0],wep:CRW.gear('wep',lv),arm:'none',acc:null}).atk;
 /* 짐승 한 마리의 체력 = 그 레벨 보통 사냥꾼의 한 대 × (hp[0] + hp[1] × 파티원 수). 내 장비와 펫에는 맞추지 않는다. 그래서 보통 장비면 다굴로, 좋은 장비면 둘셋이, 최고 장비면 혼자서도 한 방에 잡는다 */
 function ggTough(foes,n){if(!GG38||!n||!foes.length)return;const av=f=>foes.reduce((s,q)=>s+f(q),0)/foes.length,h=Math.max(1,ggAtk(Math.round(av(q=>q.lv)))-av(q=>st(q).def)*.4),hg=MAPS[S.map]&&MAPS[S.map].hg,m=h*(GG38.hp[0]+GG38.hp[1]*n)*(hg?1:GG38.field)/av(q=>st(q).mhp);
- for(const f of foes){const t=f.t||{};f.t={...t,hp:(t.hp||1)*Math.max(1,m*rnd(...GG38.vary)),atk:(t.atk||1)*GG38.atk};f.hp=st(f).mhp}}
+ for(const f of foes){const t=f.t||{};f.t={...t,hp:(t.hp||1)*Math.max(1,m*(Math.random()<GG38.weak[0]?rnd(GG38.weak[1],GG38.weak[2]):rnd(...GG38.vary))),atk:(t.atk||1)*(GG38.atk[0]+GG38.atk[1]*n)};f.hp=st(f).mhp}}
 // 이번 차례에 다 같이 칠지, 함께 칠 때의 주사위 하나를 정한다 (pyPlan 이 차례마다 부른다)
 function ggTurn(){if(!ggOn())return;B.al=Math.random()<GG38.all;B.gu=Math.random();B.fu=B.al&&Math.random()<GG38.full}
 // 모두가 맨 위 적을 치면 너무 넘치는지 (넘치면 나눠 친다). acts 는 나와 내 펫이 할 일
@@ -28,4 +28,5 @@ const ggAvg=us=>us.reduce((s,u)=>s+st(u).atk,0)/us.length,ggPow=(us,atk,av)=>!GG
 function ggShow(us,t,ps,sum){if(!GG38||ps.length<3)return false;const n=ps.length,gap=Math.min(70,420/n),av=sum/n,T=now();
  ps.forEach((p,i)=>{const s=p.dm>=av*1.3,a=(i/(n-1)-.5)*2.5;B.ft.push({u:t,t:'-'+p.dm,t0:T+i*gap,c:s?'#ffb13d':'#fff',cr:0,sz:s?26:17,life:Math.max(420,(n-i)*gap+160),jx:Math.sin(a)*92,dy:30-Math.cos(a)*24+(i%2?20:0)});if(s||i%3==0)setTimeout(()=>snd(s?'crit':'hit'),i*gap)});
  B.ft.push({u:t,t:'-'+sum,t0:T+n*gap+40,c:'#ffe04a',cr:0,sz:40,jx:0,dy:-20,lb:`다굴 ${n}명!`});if(jOn())setTimeout(()=>{if(B)JU.sh={t0:now(),a:t.hp<=0?11:7,d:320}},n*gap+40);return true}
-
+// 파티로 싸울 때 우두머리의 체력 배수 (들판·이야기·사냥터 모두)
+function crBoss(n){return 1+CRD.boss*Math.min(2,n)+(CRD.boss2||CRD.boss)*Math.max(0,n-2)}
