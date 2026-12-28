@@ -297,7 +297,7 @@ rep("function frame(tm){if(mv&&", "function frame(tm){requestAnimationFrame(fram
 rep("frTick(tm);if(B)drawBattle(tm);else drawMap(tm);requestAnimationFrame(frame)}", "frTick(tm);if(B)drawBattle(tm);else drawMap(tm)}")
 # 합동 공격으로 쓰러뜨린 짐승(f.gk)은 한 마리마다 경험치 V38.gangXp 배
 rep("const foeXp=f=>Math.round(SP[f.id].xp*(1+.35*(f.lv-1)));", "const foeXp=f=>Math.round(SP[f.id].xp*(1+.35*(f.lv-1))*(f.gk?(window.V38&&V38.gangXp)||1:1));")
-rep("t.hp-sum);if(t.hp<=0)bKill(us,t);", "t.hp-sum);if(t.hp<=0){t.gk=1;syGang();bKill(us,t);if(B.foes.includes(t)&&window.V38&&V38.gangXp>1)B.ft.push({u:t,t:`경험치 ×${V38.gangXp}`,t0:now()+260,c:'#b6f28a',dy:24})}")
+rep("t.hp-sum);if(t.hp<=0)bKill(us,t);", "t.hp-sum);if(t.hp<=0){t.gk=1;syGang();bKill(us,t);if(B.foes.includes(t)&&window.V38&&V38.gangXp>1)B.ft.push({u:t,t:`경험치 ×${V38.gangXp}`,t0:now()+260,c:'#b6f28a',dy:us.length>2?52:24})}")
 rep('const gangNear=(a,b)=>Math.random()<gangP(a,b);','const gangNear=(a,b)=>!!syGk()||Math.random()<gangP(a,b);')
 # 퀘스트 자동 진행도 펫이 있으면 스스로 포획하지 않는다 (자동은 공격만)
 rep("AQ.on&&!B.boss&&!B.opt.nc&&!B.test&&S.pets.length<3&&S.q>=1", "AQ.on&&!B.boss&&!B.opt.nc&&!B.test&&!S.pets.length&&S.q>=1")
@@ -312,7 +312,7 @@ rep("return aqLv(13,'타오름과 싸우기')||", "return aqLv(12,'타오름과 
 # ---- 새 구획 ----
 MARK = '/* ---------- 시작 ---------- */'
 assert s.count(MARK) == 1
-MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_world.js', 'v38_tiles.js', 'v38_party.js', 'v38_life.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
+MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_party.js', 'v38_life.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
 s = s.replace(MARK, '\n\n'.join(open(os.path.join(HERE, f), encoding='utf8').read().rstrip('\n') for f in MODS) + '\n\n' + MARK)
 _k = s.count('t.hp=Math.max(0,t.hp-'); assert _k >= 4, _k; s = s.replace('t.hp=Math.max(0,t.hp-', 't.hp=Math.max(bMercy(t),t.hp-'); print('포획 보호 자리', _k)
 # ---- 펫 이름과 용어 통일: 만들어진 글 전체에 마지막으로 (tools/text/words38.py) ----
@@ -430,7 +430,7 @@ one("a.s=st(a.u).spd*rnd(.85,1.15);", "a.s=spdRoll(a.u);")
 # 합동 공격: 먼저 둘의 순발력이 비슷한지를 본다. 차이가 빠른 쪽의 30% 안이거나 3 이하(GANG.r, GANG.d, v3.5 에서 세운 기준)면 V38.gang.hi, 벗어날수록 줄어 차이가 far 를 넘으면 lo
 # 느린 쪽이 살아 있는 가장 빠른 상대보다도 느리면 (느린 쪽/상대)² 만큼 더 줄어든다. 상대가 몇 마리인지는 보지 않는다
 # 묶이면 사이에 상대의 차례가 있어도 앞선 쪽의 차례에 함께 친다. 안 묶이면 저마다 제 차례에 친다 (펫이 훨씬 빠르면 펫이 먼저 튀어나간다)
-one("function gangPlan(acts){for(let i=0;", "function gangOdds(x,y,f){const Q=window.V38&&V38.gang||{hi:.9,lo:.08,far:.6},mn=Math.max(1,Math.min(x,y)),d=Math.abs(x-y),r=d/Math.max(1,x,y),s=d<=GANG.d||r<=GANG.r?1:Math.max(0,1-(r-GANG.r)/(Q.far-GANG.r));return(Q.lo+(Q.hi-Q.lo)*s)*Math.min(1,mn/f)**2}\nfunction gangPlan(acts){const fs=Math.max(1,...acts.filter(a=>a.foe&&a.u.hp>0).map(a=>st(a.u).spd)),near=(m,b)=>!!syGk()||Math.random()<Math.max(...m.map(q=>gangOdds(st(q.u).spd,st(b).spd,fs)));for(let i=0;")
+one("function gangPlan(acts){for(let i=0;", "function gangOdds(x,y,f){const Q=window.V38&&V38.gang||{hi:.9,lo:.08,far:.6},mn=Math.max(1,Math.min(x,y)),d=Math.abs(x-y),r=d/Math.max(1,x,y),s=d<=GANG.d||r<=GANG.r?1:Math.max(0,1-(r-GANG.r)/(Q.far-GANG.r));return(Q.lo+(Q.hi-Q.lo)*s)*Math.min(1,mn/f)**2}\nfunction gangPlan(acts){const fs=Math.max(1,...acts.filter(a=>a.foe&&a.u.hp>0).map(a=>st(a.u).spd)),near=(m,b)=>!!syGk()||ggRoll()<Math.max(...m.map(q=>gangOdds(st(q.u).spd,st(b).spd,fs)));for(let i=0;")
 one("&&!b.grp&&gangNear(a.u,b.u))m.push(b)", "&&!b.grp&&near(m,b.u))m.push(b)")
 # 레벨업 사냥터의 짐승도 한꺼번에 덤비지 않고 저마다 제 차례에 친다 (한 마리가 주는 피해는 그대로)
 one("await pack38(acts.filter(b=>b.foe&&!b.used));continue", "await pack38([a]);continue")
@@ -459,6 +459,12 @@ one("LO.w,LO.h,f[4],f[5]],at,false,q.gc);if(G2){q.gc.delete(", "LO.w,LO.h,f[4],f
 # 사냥꾼들의 일상 (v38_life.js): 대련이 끝난 말, 말 걸기 끄기
 one("await msg(r=='win'?'시험 전투에서 이겼다.':r=='lose'?'시험 전투에서 졌다.':'시험 전투를 그만두었다.',700)", "{const n=opt.tm||'시험 전투';await msg(r=='win'?n+'에서 이겼다.':r=='lose'?n+'에서 졌다.':n+j(n,'을','를')+' 그만두었다.',700)}")
 one("else UI.ch=0;saveUI();CRW.strip()})}", "else UI.ch=0;saveUI();CRW.strip()});if(UI.cw!==0&&LF)sw('사냥꾼이 말 걸기',UI.cl!==0,()=>{if(UI.cl===0)delete UI.cl;else UI.cl=0;saveUI();CRW.life.shut()})}")
+# 파티 다굴: 공격력이 높은 사람의 피해가 더 크고, 피해가 한 사람씩 뜬 뒤 합친 피해가 뜬다 (v38_gang.js)
+one("const d=st(t),gd=bx(t).guard,ps=us.map(", "const d=st(t),gd=bx(t).guard,av=ggAvg(us),ps=us.map(")
+one("gangBonus||0)*(us.length-1))));", "gangBonus||0)*(us.length-1))*ggPow(us,a.atk,av)));")
+one("snd(gd?'guard':cr?'crit':'hit');B.ft.push({u:t,t:'-'+sum,t0:now(),c:e>=EGOOD?'#ffe066':e<=EBAD?'#bcd':'#fff'});hud();\n log(`합동 공격!", "snd(gd?'guard':cr?'crit':'hit');ggShow(us,t,ps,sum)||B.ft.push({u:t,t:'-'+sum,t0:now(),c:e>=EGOOD?'#ffe066':e<=EBAD?'#bcd':'#fff'});hud();\n log(`합동 공격!")
+one("t.hp=Math.max(bMercy(t),t.hp-sum);if(t.hp<=0){t.gk=1;", "const h38=t.hp;t.hp=Math.max(bMercy(t),t.hp-sum);if(t.hp<=0){t.gk=1;")
+one("await sleep(700);\n if(t.hp<=0){bx(t).dt=now();snd('faint');await msg(`${nm(t)}${j(nm(t),'이','가')} 쓰러졌다.`,600)}}", "await sleep(GG38&&us.length>2?620:700);\n if(t.hp<=0){bx(t).dt=now();snd('faint');if(ggOn()&&us.length>2&&sum>h38)await ggNext(us,sum-h38);else await msg(`${nm(t)}${j(nm(t),'이','가')} 쓰러졌다.`,600)}}")
 # 탄 펫의 체력 막대 한 줄을 더 비운다
 one("B.box=[x0,y0,x1,y1]}", "B.box=[x0,y0,x1,y1+(B.rp?13:0)]}")
 one("const t=H*.05,bt=H*(W<600?.3:.14)", "const t=H*(W<600?.05:.065),bt=H*(W<600?.3:.165)")
