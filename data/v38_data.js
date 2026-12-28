@@ -112,6 +112,7 @@ window.V38={
  bossEase: {first:[.82,.92],lord:[.84,.92],wind:[.85,.92],hyeonmu:[.66,.88],jujak:[.9,.95],cheongryong:[.8,.9]},
  rideXp: .8, // 탄 채로 싸우면 탄 펫은 전투 펫으로 나섰을 때 자기 레벨로 받을 경험치의 이만큼을 받는다 (나루와 전투 펫은 그대로)
  gangXp: 1.2, // 합동 공격으로 쓰러뜨린 짐승 한 마리의 경험치 배수
+ partyXp: .5, // 파티원만으로 쓰러뜨린 짐승의 경험치 가운데 나와 내 펫이 저마다 받는 몫. 0 이면 못 받고 1 이면 다 받는다. 나와 펫이 잡은 것은 잡은 쪽이 다 받는다 (12-28)
  maps:['assets/maps/real1.webp','assets/maps/real2.webp','assets/maps/real3.webp','assets/maps/real4.webp'], // 지도 창과 작은 지도의 그림 (대륙 넷). 지형이나 건물이 바뀌면 tools/bake_map.js 로 다시 만든다
  /* 돌바람 마을 (v38_vilmap.js 가 터를 다시 쓴다). 자리는 화면에서 본 거리 [u 오른쪽, v 아래]. u 와 v 는 둘 다 짝수이거나 둘 다 홀수
     c 광장 가운데 칸, r 터의 크기, b 건물 {at, t 그림 칸 종류, n 간판 글, i 간판 그림, art 전용 그림이 오면 쓰는 이름(ext/buildings/<art>)}

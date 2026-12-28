@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-28 11:02 KST'</script>
+<script>window.__BUILD='2026-12-28 12:55 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -1259,7 +1259,7 @@ let CA=null,CAT=0; // 전투에서 지금 그리는 짐승의 동작과, 그 동
 function drawCust(c,q,id,d,x,y,k,ph,act,ti){const want=act||CA||(ph!=null?'walk':'idle'),F=q.fps||{},n0=frameOf(q,d,want,0),cnt=n0[2],a=n0[3];let t=0;
  if(cnt>1)t=ti!=null?Math.min(cnt-1,ti):(a=='walk'||a=='run')&&ph!=null?((ph%1+1)%1)*cnt:CA&&a=='victory'?CAT*(F[a]||8)/1000:CA&&a!='idle'?Math.min(cnt-1,F[a]?CAT*F[a]/1000:CAT/(a=='death'?560:260)*cnt):performance.now()*(F[a]||(a=='idle'?3:8))/1000;
  const[f,fl,,,fi]=cnt>1?frameOf(q,d,want,t):n0;if(!f)return;
- const at=q.map[fi]||'sw',LO=a=='idle'&&cnt==1&&limbOn(c,id)?limbOf(q,fi,id):null,G=ph==null||a!='idle'||LO&&!(q.gc&&q.gc.get('l'+fi+at)===null)?null:gait('c'+fi+at,f.cv||q.cv,f.cv?[0,0,...f.slice(2)]:f,at,id[0]=='h'&&id[1]=='_',q.gc||(q.gc=new Map())),u=refH(id)/q.H*q.o.s;c.save();c.translate(x+q.o.dx*k*.5,y+q.o.dy*k*.5);c.scale(fl?-k*u:k*u,k*u);c.imageSmoothingEnabled=!!(q.meta&&q.meta.sm);const LT=performance.now(),LH=LO?lh(fi,id.length*7+id.charCodeAt(0)+(x/96|0)*13+(y/96|0)*31,5)*97|0:0;if(a=='idle'&&!G&&!LMX&&c.imageSmoothingEnabled&&limbOn(c,id))c.scale(1,1+.009*Math.sin(LT/950+id.length));if(LO&&ph!=null){const G2=gait('l'+fi+at,LO.b,[0,0,LO.w,LO.h,f[4],f[5]],at,false,q.gc);if(G2){q.gc.delete('c'+fi+at);c.drawImage(G2.cv[gf(ph)],-G2.ax,-G2.ay);limbDraw(c,LO,f,LT,LH,ph,G2.bob[gf(ph)])}else if(G)c.drawImage(G.cv[gf(ph)],-G.ax,-G.ay);else c.drawImage(LO.b,0,0,LO.w,LO.h,-f[4],-f[5],LO.w,LO.h),limbDraw(c,LO,f,LT,LH)}else if(G)c.drawImage(G.cv[gf(ph)],-G.ax,-G.ay);else if(LO){c.drawImage(LO.b,0,0,LO.w,LO.h,-f[4],-f[5],LO.w,LO.h);limbDraw(c,LO,f,LT,LH)}else{const pc=f.cv?null:pcF(q,f);pc?c.drawImage(pc,-f[4],-f[5],f[2],f[3]):c.drawImage(f.cv||q.cv,f.cv?0:f[0],f.cv?0:f[1],f.cv?f.cv.width:f[2],f.cv?f.cv.height:f[3],-f[4],-f[5],f[2],f[3])}c.restore()}
+ const at=q.map[fi]||'sw',LO=a=='idle'&&cnt==1&&limbOn(c,id)?limbOf(q,fi,id):null,G=ph==null||a!='idle'||LO&&!(q.gc&&q.gc.get('l'+fi+at)===null)?null:gait('c'+fi+at,f.cv||q.cv,f.cv?[0,0,...f.slice(2)]:f,at,id[0]=='h'&&id[1]=='_',q.gc||(q.gc=new Map())),u=refH(id)/q.H*q.o.s;c.save();c.translate(x+q.o.dx*k*.5,y+q.o.dy*k*.5);c.scale(fl?-k*u:k*u,k*u);c.imageSmoothingEnabled=!!(q.meta&&q.meta.sm);const LT=performance.now(),LH=LO?lh(fi,id.length*7+id.charCodeAt(0)+(x/96|0)*13+(y/96|0)*31,5)*97|0:0;if(a=='idle'&&!G&&!LMX&&c.imageSmoothingEnabled&&limbOn(c,id))c.scale(1,1+.009*Math.sin(LT/950+id.length));if(LO&&ph!=null){const G2=gait('l'+fi+at,LO.b,[0,0,LO.w,LO.h,f[4],f[5]],at,false,q.gc||(q.gc=new Map()));if(G2){q.gc.delete('c'+fi+at);c.drawImage(G2.cv[gf(ph)],-G2.ax,-G2.ay);limbDraw(c,LO,f,LT,LH,ph,G2.bob[gf(ph)])}else if(G)c.drawImage(G.cv[gf(ph)],-G.ax,-G.ay);else c.drawImage(LO.b,0,0,LO.w,LO.h,-f[4],-f[5],LO.w,LO.h),limbDraw(c,LO,f,LT,LH)}else if(G)c.drawImage(G.cv[gf(ph)],-G.ax,-G.ay);else if(LO){c.drawImage(LO.b,0,0,LO.w,LO.h,-f[4],-f[5],LO.w,LO.h);limbDraw(c,LO,f,LT,LH)}else{const pc=f.cv?null:pcF(q,f);pc?c.drawImage(pc,-f[4],-f[5],f[2],f[3]):c.drawImage(f.cv||q.cv,f.cv?0:f[0],f.cv?0:f[1],f.cv?f.cv.width:f[2],f.cv?f.cv.height:f[3],-f[4],-f[5],f[2],f[3])}c.restore()}
 
 const artErr=t=>Object.assign(new Error(t),{say:1});
 /* 분홍 배경 지우기, 칸 나누기, 크기와 발 위치 맞추기 */
@@ -1890,7 +1890,7 @@ async function battle(foes,boss,opt={}){mode='battle';held=null;const hero=S.her
   alive().forEach(f=>acts.push({u:f,foe:1,t:(f.lv>=4&&Math.random()<(boss?.4:.25))?'skill':'atk'}));
   acts.forEach(a=>{a.s=spdRoll(a.u);if(a.t=='guard'){bx(a.u).guard=1;a.s=1e9}if(a.t=='swap'||a.t=='out')a.s=1e8;if(a.t=='cap'){a.s=2e8;B.capT=a.tg}});acts.sort((a,b)=>b.s-a.s);gangPlan(acts);
   for(const a of acts){const u=a.u;if(u.hp<=0||hero.hp<=0||!alive().length)continue;if(await bSkip(u))continue;
-   if(a.used)continue;{const gm=gangNow(a);if(gm){for(const b of gm)b.used=1;await gang(gm.map(b=>b.u),a.tg);continue}}
+   if(a.used)continue;tgNow(a,alive());{const gm=gangNow(a);if(gm){for(const b of gm)b.used=1;await gang(gm.map(b=>b.u),a.tg);continue}}
    const tf=()=>a.tg&&a.tg.hp>0?a.tg:pick(alive());
    if(a.foe&&opt.pack){await pack38([a]);continue}
    if(a.foe){const al=bAl();
@@ -2228,8 +2228,8 @@ function fix34(){const d={sn:{},zw:{},eq:{wep:[],arm:[]},enh:{},box:[],ch:0,fl:{
  예전에는 쓰러뜨린 쪽만 받아 펫이 나루보다 훨씬 늦게 자랐다. 이제 물리친 짐승의 경험치를 나루와 전투에 나선 펫(탄 펫 포함)이 그대로 받고,
  쉬고 있던 펫은 받지 않는다(v3.8). 상대보다 레벨이 많이 높으면 덜 받고 낮으면 더 받는다. 나루보다 레벨이 낮은 펫은 따라붙도록 더 받는다. */
 const xpAdj=(u,fl)=>Math.max(.3,Math.min(1.6,1+.1*(fl-u.lv)));
-xpShare=function(){const h=S.hero,fs=B.foes.filter(f=>!f.cap),tot=fs.reduce((s,f)=>s+foeXp(f),0),fl=fs.length?fs.reduce((s,f)=>s+f.lv,0)/fs.length:h.lv,kx=B.kx||new Map(),out=[[h,Math.max(1,Math.round(tot*xpAdj(h,fl)))]];
- for(const p of S.pets){const inb=B.pets.includes(p)||p==B.rp||kx.has(p)||!!(B.in38&&B.in38.has(p));if(!inb)continue;const up=Math.min(1.8,1+.08*Math.max(0,h.lv-p.lv));let x=tot*xpAdj(p,fl)*up*(inb?1:.5)*(1+(p.bd||0)/500);if(p.hp<=0&&!inb)x=0;x=Math.round(x);if(x>0)out.push([p,x])}return out};
+xpShare=function(){const h=S.hero,fs=B.foes.filter(f=>!f.cap),tot=fs.reduce((s,f)=>s+foeXp(f),0),fl=fs.length?fs.reduce((s,f)=>s+f.lv,0)/fs.length:h.lv,kx=B.kx||new Map(),mine=u=>B.boss?tot:(kx.get(u)||0)+(B.kp||0)*(window.V38&&V38.partyXp||0),out=[[h,Math.round(mine(h)*xpAdj(h,fl))]];
+ for(const p of S.pets){const inb=B.pets.includes(p)||p==B.rp||kx.has(p)||!!(B.in38&&B.in38.has(p));if(!inb)continue;const up=Math.min(1.8,1+.08*Math.max(0,h.lv-p.lv));let x=mine(p)*xpAdj(p,fl)*up*(inb?1:.5)*(1+(p.bd||0)/500);if(p.hp<=0&&!inb)x=0;x=Math.round(x);if(x>0)out.push([p,x])}return out};
 
 /* ----- 지역 이름과 권장 레벨 ----- */
 const zLv=k=>{const M=MAPS[k];return M&&M.enc?`권장 Lv${M.enc.lv[0]}~${M.enc.lv[1]}`:''};
@@ -5170,7 +5170,7 @@ const rbB=d=>[d[0]*5,d[1],d[2],d[3]];
 window.rbSh=()=>1+rbG('s')*(RB38?RB38.gifts.s[2]:0);window.rbCp=()=>1+rbG('c')*(RB38?RB38.gifts.c[2]:0);
 if(RB38){
  {const s0=st;st=function(u){const s=s0(u);if(u===S.hero&&!u.vp&&S.fl&&S.fl.rb){const b=S.fl.rb.b;s.mhp+=b[0];s.atk+=b[1];s.def+=b[2];s.spd+=b[3]}return s}}
- {const x0=xpShare;xpShare=function(){const r=x0();if(!B||!S.fl||!S.fl.rb)return r;const h=S.hero,R=S.fl.rb,fs=B.foes.filter(f=>!f.cap),a=fs.reduce((s,f)=>s+foeXp(f),0),c=fs.reduce((s,f)=>s+foeXp(f.lv>h.lv+RB38.over?{id:f.id,lv:h.lv+RB38.over,gk:f.gk}:f),0),k=(a?c/a:1)*(h.lv<(R.mx|0)?RB38.xpMul:1)*(1+rbG('x')*RB38.gifts.x[2]);return r.map(([u,x])=>u===h?[u,Math.max(1,Math.round(x*k))]:[u,x])}}
+ {const x0=xpShare;xpShare=function(){const r=x0();if(!B||!S.fl||!S.fl.rb)return r;const h=S.hero,R=S.fl.rb,fs=B.foes.filter(f=>!f.cap),a=fs.reduce((s,f)=>s+foeXp(f),0),c=fs.reduce((s,f)=>s+foeXp(f.lv>h.lv+RB38.over?{id:f.id,lv:h.lv+RB38.over,gk:f.gk}:f),0),k=(a?c/a:1)*(h.lv<(R.mx|0)?RB38.xpMul:1)*(1+rbG('x')*RB38.gifts.x[2]);return r.map(([u,x])=>u===h?[u,x>0?Math.max(1,Math.round(x*k)):0]:[u,x])}}
  // 방 만들기
  const m=gen(20,15,9100,{grass:0,water:0,wall:0,path:[[3,7],[16,7]]});for(let y=1;y<14;y++)for(let x=1;x<19;x++){const d=Math.hypot((x-10)/8.6,(y-7)/6.2);m[y][x]=d>1?1:d>.9&&(x+y)%3?1:m[y][x]==1?0:m[y][x]}
  const T=CV38.theme.star,M=MAPS.rebirth={n:'환생의 방',m,gr:T.gr,gr2:T.gr2,pc:'#cbb8ff',mix:1.1,tx:T.tx,cave:1,vig:'18,8,60',bgm:BGM.starfall?'starfall':'cave',npcs:[],exits:[],base38:'abyss',dk38:['o_crystal_star','o_crag_star','o_crystal_star']},Z=MAPS.abyss_10,BS=Z.npcs.find(n=>n.v34=='cvb_abyss'),dr=BS&&(cvSpot(Z,BS.x-2,BS.y+4,{path:0,gap:3})||cvSpot(Z,BS.x-4,BS.y,{path:0,gap:2}));
@@ -6376,7 +6376,7 @@ function rdHeal(raw){const h=S.hero,m=rdPet(),a=st(h).mhp,b=st(m).mhp,p=Math.min
 {const u0=useItem;useItem=function(k,u){const v=u.hero&&(HEAL[k]||(ITEM[k]||{}).cure)|0,m=v&&rdPet();if(!m)return u0(k,u);const h0=u.hp;u0(k,u);u.hp=h0;const[x,y]=rdHeal(v);return`나루의 체력이 ${x}, ${nm(m)}의 체력이 ${y} 회복되었다.`}}
 /* ---------- 탑승 중 경험치 ---------- 탄 펫은 전투 펫으로 나섰을 때 자기 레벨로 받을 경험치의 V38.rideXp 만큼 받는다. 전투 중에 쓰러져 내려도 같다. 나루와 전투 펫은 그대로 */
 {const p0=place;place=function(){const r=p0.apply(this,arguments);if(B&&B.rp)B.rr=B.rp;return r}}
-{const x0=xpShare;xpShare=function(){const m=B&&B.rr,k=V38.rideXp;if(!m||!k)return x0();const o=B.rp;B.rp=m;let r;try{r=x0()}finally{B.rp=o}return r.map(([u,x])=>u===m?[u,Math.max(1,Math.round(x*k))]:[u,x])}}
+{const x0=xpShare;xpShare=function(){const m=B&&B.rr,k=V38.rideXp;if(!m||!k)return x0();const o=B.rp;B.rp=m;let r;try{r=x0()}finally{B.rp=o}return r.map(([u,x])=>u===m?[u,x>0?Math.max(1,Math.round(x*k)):0]:[u,x])}}
 /* ---------- 탑승으로 오른 능력치 ---------- 캐릭터 창에 보여 준다. 타지 않았을 때와의 차이라 식이 바뀌어도 맞다 */
 {const s=mkEl('style');s.textContent=`#win .rd38{display:grid;grid-template-columns:40px minmax(0,1fr);gap:9px;align-items:center;padding:5px 10px;border-radius:10px;background:rgba(70,140,190,.2);border:1px solid rgba(110,190,240,.6)}#win .rd38 b{display:block;font:400 15px/1.2 'Jua',sans-serif;color:#a9e0ff}#win .rd38 small{display:block;font:400 12.5px/1.3 'Jua',sans-serif;color:#d5e6ee;word-break:keep-all}#win .st38 .v small.rd{color:#8fd6ff}`;document.head.append(s)}
 function rdUp(){const p=B?B.rp:S.ride&&S.pets[S.act];if(!p)return null;const a=st(S.hero),d={},r0=S.ride;S.ride=false;if(B)B.rp=null;try{const b=st(S.hero);for(const k of['mhp','atk','def','spd'])d[k]=a[k]-b[k]}finally{S.ride=r0;if(B)B.rp=p}return{p,d}}
@@ -6755,8 +6755,13 @@ function pySync(q,i){const[a,b]=pySpd(q,i);q.u.xs=a[1]-a[0];q.pet.xs=b[1]-b[0];{
 {const s0=st;st=function(u){const s=s0(u);if(u.xs)s.spd+=u.xs;return s}}
 // 내가 노린 적부터 같이 치되, 이미 쓰러뜨릴 만큼 모였으면 나머지는 다음 적을 같이 노린다 (B.pl = 적마다 모인 예상 피해)
 const pyHit=(u,t)=>{const a=st(u),d=st(t);return Math.max(1,a.atk*(a.ea&&d.ea?emul2(a.ea,d.ea):1)-d.def*.4)};
-function pyPlan(acts,ha){B.mt=ha&&ha.t!='cap'&&ha.tg&&B.foes.includes(ha.tg)?ha.tg:null;B.pl=new Map();for(const a of acts)if(a.t=='atk'&&a.tg)B.pl.set(a.tg,(B.pl.get(a.tg)||0)+pyHit(a.u,a.tg))}
+function pyPlan(acts,ha){{const L=B.foes.filter(f=>f.hp>0);B.tp=L.length?autoTg(S.hero,L):null}B.mt=ha&&ha.t!='cap'&&ha.tg&&B.foes.includes(ha.tg)?ha.tg:null;B.pl=new Map();for(const a of acts)if(a.t=='atk'&&a.tg)B.pl.set(a.tg,(B.pl.get(a.tg)||0)+pyHit(a.u,a.tg))}
 {const e0=exAct;exAct=function(u,al){const a=e0(u,al);if(a&&a.t=='atk'&&B&&B.pl&&B.mt){const f=q=>(B.pl.get(q)||0)>=q.hp*1.1;let t=B.mt.hp>0?B.mt:null,L=al.filter(q=>q.hp>0);if(!t||f(t)){L=L.filter(q=>!f(q));t=L.length?autoTg(u,L):t||a.tg}a.tg=t;B.pl.set(t,(B.pl.get(t)||0)+pyHit(u,t))}return a}}
+// 파티원만으로 쓰러뜨린 짐승의 경험치를 B.kp 에 모은다. 나와 펫이 V38.partyXp 만큼 받는다 (아예 못 받으면 5인 파티에서 경험치가 열에 하나로 줄어 파티할 까닭이 없어진다)
+{const b0=bKill;bKill=function(us,t){if(B&&B.foes.includes(t)&&B.ex&&B.ex.length&&us.length&&us.every(u=>B.ex.some(e=>e.u==u||e.pet==u)))B.kp=(B.kp||0)+foeXp(t);return b0(us,t)}}
+/* 치는 순간에 적을 정한다 (사용자 뜻): 자동 전투면 한 차례가 시작될 때 살아 있던 맨 위 적(B.tp: 앞줄 위에서부터)을 우리 편 모두가 치고, 그 적이 쓰러지면 남은 쪽은 남은 적 가운데 아무나 친다. 다음 차례에는 다시 맨 위부터
+   직접 고를 때는 내가 고른 적 그대로, 파티원은 내가 고른 적을 따르고 쓰러지면 아무나. 묶인 다굴은 같은 적으로 함께 옮긴다 */
+function tgNow(a,al){if(a.foe||!a.tg||!al.length||!B.foes.includes(a.tg)||!['atk','pskill','skill','ph38'].includes(a.t))return;const au=autoOn(),G=a.grp?a.grp.filter(b=>!b.used&&b.u.hp>0):[a],me=au?0:G.find(b=>b.u==S.hero||B.pets.includes(b.u)),w=me?me.tg:au?B.tp:B.mt||B.tp,t=w&&w.hp>0?w:pick(al);a.tg=t;for(const b of G)b.tg=t}
 // 전투에서 탄 파티원 (뒷모습). 달려갔다 오는 자리는 사람과 같다
 function pyRide(u,x,y,tm,ak,fl,jo){if(fl)return;const N=jo[3]==1,go=jo[3]?jo[4]:ak>=0&&(ak<190||ak>490)&&ak<640?ak/300:null,hop=!jo[3]&&ak>=190&&ak<490&&!reduce?Math.sin((ak-190)/300*Math.PI)*9:B.won&&!reduce?Math.abs(Math.sin(tm/260+(u.ci|0)))*7:0;rider(g,u.rm,x,y-hop,1.3,N?1:-1,N?0:3,tm,false,u.pal||PAL,N?'se':'nw',go)}
 /* 누르면 순발력 보기 */
