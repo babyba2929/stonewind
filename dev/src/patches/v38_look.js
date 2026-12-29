@@ -1,8 +1,9 @@
 /* ---------- 전투 중에 창 보기 ---------- 전투 화면 왼쪽 위의 캐릭터, 펫, 가방, 도감 단추. 지도에서 보는 창을 그대로 띄우되 보기만 한다
    window.LK38 = {p 닫힐 때 풀리는 약속, end 닫기}. 이것이 있는 동안에도 전투는 그대로 진행되고(창 속 체력도 따라 바뀐다) 저장과 선물 받기를 하지 않고, 바꾸는 단추는 숨긴다
    전투가 끝나면 창을 닫을 때까지 기다렸다가 결과를 보여 준다. 이긴 전투의 경험치와 재료는 그 전에 저장한다(sv)
-   (장비, 성장 점수, 전투 펫, 탑승, 소모품을 창에서 바꾸면 싸우고 있는 값과 어긋난다. 소모품은 전투 명령의 「소모품」으로 쓴다) */
-const LKOK='.xbtn,.tabs button,.pr38,.i38,.dc38,.cx button,.fd38 *';
+   **성장 점수는 전투 중에도 지도에서처럼 올리고 저장한다**(12-29 사용자). 전투는 때릴 때마다 st() 로 능력치를 새로 재므로 저장한 다음 차례부터 바로 먹는다
+   (장비, 전투 펫, 탑승, 소모품을 창에서 바꾸면 싸우고 있는 값과 어긋난다. 소모품은 전투 명령의 「소모품」으로 쓴다) */
+const LKOK='.pt38 button,.pm button,.xbtn,.tabs button,.pr38,.i38,.dc38,.cx button,.fd38 *';
 {const s=mkEl('style');s.textContent=`/* 전투 화면의 단추: 지도와 같은 자리, 같은 크기 (#act 와 같은 틀). 상호작용 자리에 자동 */
 #lkb38{position:absolute;right:calc(var(--sr) + 12px);bottom:calc(var(--sb) + 10px);width:300px;height:128px;transform:scale(var(--k));transform-origin:100% 100%;pointer-events:none!important;z-index:3;display:none}#ui.bt #lkb38{display:block}#lkb38 button{pointer-events:auto;position:absolute;bottom:0;touch-action:none}#lkb38 button:active{transform:scale(.92)}
 #ui.bt #lkb38 #auto,#ui.bt.nar #lkb38 #auto{left:auto;top:auto;right:0;bottom:0;width:54px;height:54px;min-height:0;padding:2px 0 3px;white-space:nowrap;font-size:11.5px;overflow:visible}#lkb38 #auto .uic{width:35px;height:35px;margin:-3px 0 -1px}
@@ -10,7 +11,7 @@ const LKOK='.xbtn,.tabs button,.pr38,.i38,.dc38,.cx button,.fd38 *';
 /* 설명 칸: 왼쪽 아래. 단추 줄과 겹치지 않는다 */
 #ui.bt #dlg{left:calc(var(--sl) + 10px);transform:none;width:calc(100% - var(--sl) - var(--sr) - 36px - 296px*var(--k));bottom:calc(var(--sb) + 10px);min-height:calc(54px*var(--k));display:grid;align-items:center;padding:4px 16px;background:rgba(30,17,9,.86);border:2px solid #a9814a;border-radius:12px;box-sizing:border-box}#ui.bt #dlg[hidden]{display:none}#dlg38{display:none}#ui.bt #dlg{isolation:isolate;border-image:none!important;border-color:transparent!important;background:none!important}#ui.bt #dlg38{display:block;position:absolute;inset:-2px;z-index:-1;border:2px solid #a9814a;border-radius:12px;background:rgba(30,17,9,.9)}#ui.bt #log{font-size:16px;line-height:1.35;max-height:2.7em;color:#fff6e0;text-align:left}#ui.bt.nar #dlg{width:calc(100% - var(--sl) - var(--sr) - 30px - 62px*var(--k));bottom:calc(var(--sb) + 18px + 54px*var(--k))}
 #lks38{position:absolute;inset:0;z-index:3;background:rgba(10,6,3,.45);touch-action:none}#lks38~#win{z-index:4}#lkm38{position:absolute;left:50%;top:14%;transform:translateX(-50%);z-index:6;padding:7px 18px;border-radius:12px;background:rgba(43,24,12,.96);border:2px solid #ffd257;color:#ffe9a8;font:400 17px/1.3 'Jua',sans-serif;white-space:nowrap;pointer-events:none}#lkm38[hidden]{display:none}
-#win.look .ac,#win.look .pt38,#win.look .pm,#win.look .mr38,#win.look .g38 .go,#win.look .nmr button,#win.look .sl38 .bs,#win.look .sl38.none,#win.look .fd,#win.look .rc>.ac,#win.look .d38 .sc>.go,#win.look .d38 .l>.go{display:none!important}`;document.head.append(s)}
+#win.look .ac,#win.look .mr38,#win.look .g38 .go,#win.look .nmr button,#win.look .sl38 .bs,#win.look .sl38.none,#win.look .fd,#win.look .rc>.ac,#win.look .d38 .sc>.go,#win.look .d38 .l>.go{display:none!important}`;document.head.append(s)}
 function lookOpen(k){if(!B||window.LK38||!$('win').hidden)return;const sh=mkEl('div');sh.id='lks38';let res;const L={hp:[],p:new Promise(r=>{res=r}),end(){if(window.LK38!==L)return;clearInterval(L.iv);$('lkm38')&&($('lkm38').hidden=true);window.LK38=null;sh.remove();$('win').classList.remove('look');res();if(B){ui();hud()}}};window.LK38=L;L.iv=setInterval(lookTick,200);snd('tap');$('win').before(sh);
  try{if(k=='char')charWin();else if(k=='pet')petWin(Math.max(0,S.pets.indexOf(B.pets.find(p=>S.pets.includes(p))||S.pets[0]))).then(L.end);else if(k=='bag')bagWin().then(L.end);else dexWin().then(L.end)}catch(e){console.warn('look',e);winShut();L.end()}}
 {const w0=winOpen;winOpen=function(){const w=w0.apply(this,arguments);w.classList.toggle('look',!!window.LK38);return w}}

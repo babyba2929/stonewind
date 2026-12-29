@@ -230,6 +230,9 @@ window.V38={
    star:{tx:['starglass','stardust','starglass','water'],gr:'#2c2450',gr2:'#3c2c5c',pc:'#6a58a0',vig:'8,2,34',water:0,bgm:'starfall',dk:['o_crystal_star','o_crag_star','o_boulder_star']},
    heart:{tx:['starglass','volcanic','stardust','lava'],gr:'#2c2450',gr2:'#5a2a2a',pc:'#7a5a9a',vig:'36,2,18',water:3,bgm:'starfall',dk:['o_crag_star','o_crystal_star','o_cave_rock_b','o_crag_star']}},
   list:{
+ // 투구와 신발(12-29): 키:{n 이름, lv 어울리는 레벨, g 등급 1~4, p 값, v 큰 능력치(투구 방어력, 신발 순발력), 투구 h 체력, 신발 d2 방어력}. 칸만 먼저 만들었고 물건은 아직 없다.
+ // 초반에는 주지 않는다(사용자 결정). 그림은 ui/hat_키, ui/shoe_키, 빈칸 그림은 ui/item_hat, ui/item_shoe (없으면 간단한 그림으로 나온다). 만드는 법은 V34.craft 에 {out:['hat',키],need:{재료:수},sh}
+ hat:{},shoe:{},
    cave:{seed:7100,at:[10,5],boss:'rock',ms:1.7,first:{sh:4000,item:[['bk_stun',1]],egg:[2],mat:[['hmark',10]]},ore:[['ore','#c8b090'],['cinder','#ff9a5c']],f:[
      {k:'h',lv:[14,18],th:'stone',t:[['coal',4],['ember',4],['dusk',1]],boss:'ember',chest:[{sh:500,item:[['big',3]]},{sh:300,mat:[['ore',4]]}]},
      {k:'b',lv:[17,21],th:'ember',t:[['rock',4],['coal',3],['lion_red',1],['dusk',2]],chest:[{sh:700,item:[['elixir',2]]},{sh:400,egg:[1]}]}]},

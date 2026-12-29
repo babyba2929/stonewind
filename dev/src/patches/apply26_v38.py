@@ -527,6 +527,26 @@ one("if(!S.ao.bt)return aqStop('자동 전투를 꺼서", "if(!S.ao.bt&&!(window
 one("resShut=shut;if(autoOn())tm=setTimeout(()=>shut(1),o.ups.length?2600:1500)", "resShut=shut;if(autoOn()||AQ.on)tm=setTimeout(()=>shut(1),o.ups.length||!autoOn()?2600:1500)")
 # 자동 진행: 잠깐 기다리는 할 일({wait:1}). 열매 도둑이 달아나는 동안 멈춰 버렸다
 one("if(!P||P.stop||(!P.to&&!P.hunt&&!P.cell&&!P.zone))return aqStop(", "if(P&&P.wait){AQ.nx=tm+250;return}if(!P||P.stop||(!P.to&&!P.hunt&&!P.cell&&!P.zone))return aqStop(")
+# 투구와 신발 (12-29): 장비 칸 둘. 물건 표는 data/v38_data.js 의 hat, shoe
+one("GT={wep:WEP,arm:ARM,acc:ACC,item:ITEM};", """HAT={...(window.V38&&V38.hat||{})},SHOE={...(window.V38&&V38.shoe||{})},GT={wep:WEP,hat:HAT,arm:ARM,shoe:SHOE,acc:ACC,item:ITEM};
+/* 투구(hat)와 신발(shoe): v 는 가장 큰 능력치(투구 방어력, 신발 순발력), 투구의 h 체력, 신발의 d2 방어력. 강화하면 한 단계에 v 가 1 오른다. 빈칸은 null 이고 저장은 S.hero.hat / S.hero.shoe, 가진 것은 S.eq.hat / S.eq.shoe, 강화는 S.enh 의 h_키 / f_키 */
+const EK39={wep:'w_',hat:'h_',arm:'a_',shoe:'f_'},GX39={hat:1,shoe:1},MS39={wep:'공격력',hat:'방어력',arm:'방어력',shoe:'순발력'},SI39={wep:'item_weapon',hat:'item_hat',arm:'item_armor',shoe:'item_shoe',acc:'item_acc'},ST39=[['wep','무기'],['hat','투구'],['arm','방어구'],['shoe','신발'],['acc','장신구']],
+ GV39=(t,k)=>t=='wep'?wepV(k):t=='arm'?armV(k):GT[t]&&GT[t][k]?GT[t][k].v+enhN(EK39[t]+k):0;
+PIC.hat='<path d="M7 14C2 13 1 7 4 3c1 4 3 6 6 7zM25 14c5-1 6-7 3-11-1 4-3 6-6 7z" fill="#efe3c4" stroke="#3a2a1c" stroke-width="1.5"/><path d="M5 22c0-10 5-15 11-15s11 5 11 15z" fill="#c98a3c" stroke="#3a2a1c" stroke-width="1.5"/><path d="M16 7v15" stroke="#6b3f1a" stroke-width="2.5"/><path d="M4 21h24v5H4z" fill="#8a5a2a" stroke="#3a2a1c" stroke-width="1.5"/>';
+PIC.shoe='<path d="M8 5h10v12c4 1 10 2 10 7v3H8z" fill="#c98a3c" stroke="#3a2a1c" stroke-width="1.5"/><path d="M7 3h12v5H7z" fill="#efe3c4" stroke="#3a2a1c" stroke-width="1.5"/><path d="M7 26h22v3.500H7z" fill="#6b3f1a" stroke="#3a2a1c" stroke-width="1.5"/><path d="M12 13h6M12 17h6" stroke="#6b3f1a" stroke-width="2"/>';""")
+one("const gName=(t,k)=>{const n=GT[t][k].n,e=t=='wep'?enhN('w_'+k):t=='arm'?enhN('a_'+k):0;", "const gName=(t,k)=>{const n=GT[t][k].n,e=EK39[t]?enhN(EK39[t]+k):0;")
+one("t=='acc'?ACC[k].d:ITEM[k].d;", "GX39[t]?[`${MS39[t]} +${GV39(t,k)}`,GT[t][k].d2&&`방어력 +${GT[t][k].d2}`,GT[t][k].h&&`체력 +${GT[t][k].h}`].filter(Boolean).join(' · '):t=='acc'?ACC[k].d:ITEM[k].d;")
+one("function eqSync(){", "function eqSync(){for(const t of['hat','shoe']){if(!Array.isArray(S.eq[t]))S.eq[t]=[];const k=S.hero[t];if(k&&!S.eq[t].includes(k))S.eq[t].push(k)}")
+one("if(!Array.isArray(S.eq.arm))S.eq.arm=[];", "if(!Array.isArray(S.eq.arm))S.eq.arm=[];for(const t of['hat','shoe']){if(!Array.isArray(S.eq[t]))S.eq[t]=[];if(!GT[t][S.hero[t]])S.hero[t]=null}")
+one("if(t=='arm'&&ARM[k].v>ARM[S.hero.arm].v)return gearOn(t,k);return false}", "if(t=='arm'&&ARM[k].v>ARM[S.hero.arm].v)return gearOn(t,k);if(GX39[t]&&GV39(t,k)>GV39(t,S.hero[t]))return gearOn(t,k);return false}")
+one("if(T=='arm')return uiIco(UISK['arm_'+k]?'arm_'+k:'item_armor',PIC.arm,size);", "if(T=='arm')return uiIco(UISK['arm_'+k]?'arm_'+k:'item_armor',PIC.arm,size);if(GX39[T])return uiIco(UISK[T+'_'+k]?T+'_'+k:SI39[T],PIC[T],size);")
+one("function st(u){const l=u.lv-1;", "const g39=(u,k)=>u.hat||u.shoe?(k=='h'?0:k=='s'?GV39('shoe',u.shoe):GV39('hat',u.hat))+['hat','shoe'].reduce((a,t)=>a+((GT[t][u[t]]||{})[k]||0),0):0;\nfunction st(u){const l=u.lv-1;")
+one("+u.a[3]+(ACC[u.acc]?.s||0);", "+u.a[3]+(ACC[u.acc]?.s||0)+g39(u,'s');")
+one("+5*u.a[0]+(c.h||0),", "+5*u.a[0]+(c.h||0)+g39(u,'h'),")
+one("+armV(u.arm)+(c.d2||0)+", "+armV(u.arm)+(c.d2||0)+g39(u,'d2')+")
+one("CATS=[['item','소모품'],['wep','무기'],['arm','방어구'],['acc','장신구']].filter(c=>P[c[0]]&&", "CATS=[['item','소모품'],...ST39].filter(c=>P[c[0]]&&")
+one("map(k=>({T:'arm',k,n:gName('arm',k),p:Math.round((ARM[k].p||300)*.4)}))];", "map(k=>({T:'arm',k,n:gName('arm',k),p:Math.round((ARM[k].p||300)*.4)})),...['hat','shoe'].flatMap(T=>S.eq[T].filter(k=>GT[T][k]&&k!=S.hero[T]).map(k=>({T,k,n:gName(T,k),p:Math.round((GT[T][k].p||300)*.4)})))];")
+one("delete S.enh[(o.T=='wep'?'w_':'a_')+o.k]", "delete S.enh[EK39[o.T]+o.k]")
 # 짐승의 기술은 보스만 쓴다. 나머지 짐승, 결투와 투기장의 상대, 보스 곁의 부하는 기본 공격만 한다 (12-29 사용자)
 one("t:(f.lv>=4&&Math.random()<(boss?.4:.25))?'skill':'atk'", "t:f.lv>=4&&bossOf(f)&&Math.random()<.4?'skill':'atk'")
 one("async function foeAct(u,a,al,boss,opt){if(!al.length)return;", "// 이 전투의 진짜 보스인가. 이야기 전투(sy38)는 이름 있는 한 마리만 보스로 친다\nconst bossOf=u=>!!(B&&B.boss&&B.foes[0]===u&&(B.opt.id!='sy38'||B.foes.length==1&&(B.opt.title||B.opt.bp)));\nasync function foeAct(u,a,al,boss,opt){if(!al.length)return;if(!bossOf(u))return hit(u,foeTg(al),1);")
