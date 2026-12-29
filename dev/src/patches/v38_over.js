@@ -1,33 +1,24 @@
-/* ---------- 원소로 이겼을 때 ---------- (12-29 사용자 요청) 때린 쪽의 원소가 맞은 쪽을 이기면 맞은 자리에 한 번 더 보인다
-   땅 → 물: 물이 땅으로 빨려 들어간다 / 물 → 불: 불이 꺼지며 김이 오른다 / 불 → 바람: 바람결이 타며 연기가 나고 불씨가 사그라든다 / 바람 → 땅: 흙이 바람에 날아간다
-   한꺼번에 셋까지만, 한 상대에게는 겹치지 않게(느려지지 않게). 피해와 규칙은 바꾸지 않는다. 코드로 그린다. 그림(ext/ui/fx2_x_*.webp, 다른 기술 효과와 같은 모양)이 오면 OVC 에서 그 이름을 빼면 그림으로 나온다 */
-var OVX=/^x_/,OVC={x_earth:1,x_water:1,x_fire:1,x_wind:1};Object.assign(MGD,{x_earth:980,x_water:1000,x_fire:1000,x_wind:900});
-function ovAdd(f){try{if(reduce||!B||f.ov===0)return;const d=bSt(f.u).el,by=(f.us||[f.by]).find(u=>u&&u!==f.u&&EL[bSt(u).el]&&EL[bSt(u).el].beats==d);if(!by)return;const L=MG.L.filter(q=>OVX.test(q.k)&&now()-q.t0<q.d*.6);if(L.length>2||L.some(q=>q.u===f.u))return;const a=mgOk(by),b=mgOk(f.u);if(!b)return;mgAdd('x_'+MGE[bSt(by).el],f.u,{big:1.35/Math.min(1.35,Math.max(1,mgZ(f.u)*.9)),dl:70/Math.max(1,S.bs||1),dr:a&&a.x>b.x?-1:1})}catch(e){}}
-const ovS=v=>v<=0?0:v>=1?1:v*v*(3-2*v),ovH=(s,i,n=0)=>{let h=(s+1)*374761393+(i+7)*668265263+(n+3)*2147483629|0;h=Math.imul(h^h>>>13,1274126177);h=Math.imul(h^h>>>16,2246822519);return((h^h>>>15)>>>0)/4294967296},
- // 흙덩이 하나: 모난 돌이 아니라 울퉁불퉁한 흙
- ovClod=(X,Y,r,a,s,c)=>{g.beginPath();for(let q=0;q<6;q++){const t=a+q*1.047,R=r*(.72+ovH(s,q,9)*.5);q?g.lineTo(X+Math.cos(t)*R,Y+Math.sin(t)*R*.85):g.moveTo(X+Math.cos(t)*R,Y+Math.sin(t)*R*.85)}g.closePath();g.fillStyle=c;g.fill();g.lineWidth=1.6;g.strokeStyle='#4a2f18';g.stroke();g.fillStyle='rgba(255,226,170,.4)';el(g,X-r*.22,Y-r*.28,r*.34,r*.2)};
-Object.assign(MGF,{
- // 땅이 물을 빨아들인다: 발밑에 흙이 열리고 물이 소용돌이치며 스며든다
- x_earth(x,y,z,k,e){const a=mgIO(k,.1,.25),op=ovS(k/.18),R=43*z*op,wr=1-ovS((k-.16)/.62);
-  g.globalAlpha=a;g.fillStyle='#4a2f18';el(g,x,y+2*z,R*1.1,R*.46);g.fillStyle='#8f6638';el(g,x,y+z,R,R*.4);g.fillStyle=wr>.02?'#6b4724':'#7a5430';el(g,x,y+z,R*.86,R*.33);
-  if(wr>.02){g.fillStyle='#2b86cf';el(g,x,y+z,R*.82*wr,R*.31*wr);g.lineCap='round';for(let j=0;j<3;j++){const q=(k*2.4+j/3)%1,r=R*.82*wr*(1-q);g.globalAlpha=a*Math.min(1,q*(1-q)*3.4);g.strokeStyle='#d6f3ff';g.lineWidth=2.4*z;g.beginPath();g.ellipse(x,y+z,r,r*.38,0,k*9+j*2,k*9+j*2+3.6);g.stroke()}}
-  for(let i=0;i<24;i++){const p=(k*1.45-ovH(e.s,i)*.5)/.62;if(p<=0||p>=1)continue;const t=ovH(e.s,i,1)*6.283+p*4.6,r=(46+ovH(e.s,i,2)*14)*z*(1-p*p),h=(16+ovH(e.s,i,3)*54)*z*(1-p*p),X=x+Math.cos(t)*r,Y=y+Math.sin(t)*r*.38-h,s=(5.5-p*2.6)*z;g.globalAlpha=Math.min(1,p*6)*.95;g.strokeStyle='#5cbcf5';g.lineWidth=s*.9;g.beginPath();g.moveTo(X+Math.sin(t)*9*z,Y-Math.cos(t)*4*z-7*z*p);g.lineTo(X,Y);g.stroke();g.fillStyle=i%3?'#8fdcff':'#f2fcff';el(g,X,Y,s,s*1.15)}
-  for(let i=0;i<14;i++){const t=i/14*6.283+.2,q=ovS((k-.02-ovH(e.s,i,4)*.08)/.16),r=R*(1.02+ovH(e.s,i,5)*.12),w=(5+ovH(e.s,i,6)*5)*z*q;g.globalAlpha=a;g.fillStyle='#5a3a1e';el(g,x+Math.cos(t)*r,y+2*z+Math.sin(t)*r*.42,w*1.15,w*.86);g.fillStyle=i%2?'#a67c48':'#c49a60';el(g,x+Math.cos(t)*r,y+Math.sin(t)*r*.42,w,w*.66)}
-  if(k>.6){const p=(k-.6)/.4;for(let i=0;i<7;i++){const t=ovH(e.s,i,7)*6.283;g.globalAlpha=(1-p)*.6;mgMist('#c9a878',x+Math.cos(t)*(14+p*30)*z,y-(4+p*18)*z+Math.sin(t)*8*z,(12+p*12)*z,(9+p*8)*z)}}},
- // 물이 불을 끈다: 물이 덮치고, 불길이 작아지며 꺼지고, 흰 김이 피어오른다
- x_water(x,y,z,k,e){const f=1-ovS((k-.12)/.36);
-  if(f>.02)for(let i=0;i<9;i++){const X=x+((i*4%9)-4)*(9+ovH(e.s,i,8)*3)*z,w=(9+ovH(e.s,i,9)*6)*z*(.5+f*.5),h=(20+ovH(e.s,i)*46)*z*f*(1+.14*Math.sin(k*46+i*2)),Y=y+(4-ovH(e.s,i,10)*10)*z,sw=Math.sin(k*30+i)*4*z;for(const[c,m]of[['#c23a10',1],['#ff8a1e',.74],['#ffe06a',.42]]){g.globalAlpha=.95;g.fillStyle=c;g.beginPath();g.moveTo(X+sw,Y-h*m);g.quadraticCurveTo(X+w*m,Y-h*.3*m,X+w*.7*m,Y);g.quadraticCurveTo(X,Y+5*z*m,X-w*.7*m,Y);g.quadraticCurveTo(X-w*m,Y-h*.3*m,X+sw,Y-h*m);g.fill()}}
-  for(let i=0;i<20;i++){const p=(k-ovH(e.s,i,1)*.14)/.42;if(p<=0||p>=1)continue;const X=x-e.dr*70*(1-p)*z+(ovH(e.s,i,2)-.5)*70*z,Y=y-(66*(1-p)*(1+ovH(e.s,i,3)*.6)+30*Math.sin(p*Math.PI))*z,s=(3.4+ovH(e.s,i,4)*3.6)*z;g.globalAlpha=Math.min(1,p*5,(1-p)*4);g.fillStyle='#2f8fdc';el(g,X,Y,s*1.2,s*1.2);g.fillStyle=i%2?'#8ed8ff':'#eefaff';el(g,X-s*.2,Y-s*.25,s*.75,s*.75)}
-  for(let i=0;i<13;i++){const p=(k-.2-ovH(e.s,i,5)*.3)/.55;if(p<=0||p>=1)continue;const X=x+(ovH(e.s,i,6)-.5)*66*z+Math.sin(p*5+i)*7*z,Y=y-(8+p*(74+ovH(e.s,i,7)*34))*z,r=(13+p*20)*z;g.globalAlpha=Math.sin(p*Math.PI)*.78;mgMist(i%3?'#ffffff':'#d3dfe6',X,Y,r,r*.86)}
-  if(k>.35){const p=(k-.35)/.65;g.globalAlpha=(1-p)*.8;g.strokeStyle='#bfeaff';g.lineWidth=(3-p*2)*z;g.beginPath();g.ellipse(x,y+2*z,(20+p*40)*z,(8+p*15)*z,0,0,7);g.stroke()}},
- // 불이 바람을 태운다: 바람결에 불이 붙고, 검은 연기가 오르고, 불씨가 반짝이다 사그라든다
- x_fire(x,y,z,k,e){const cy=y-28*z;g.lineCap='round';
-  for(let i=0;i<5;i++){const v=1-ovS((k-.05-i*.03)/.4);if(v<=.02)continue;const r=(20+i*8)*z,a=k*9+i*1.3,yy=cy+(i-2)*12*z,b=ovS((k-.02)/.22);for(const[c,w,o]of[['#7fe8b4',5,1-b],['#ff7a1e',6,b],['#ffe27a',2.4,b]]){if(o<=.02)continue;g.globalAlpha=v*o;g.strokeStyle=c;g.lineWidth=w*z*v;g.beginPath();g.ellipse(x,yy,r,r*.36,0,a,a+3.4*v);g.stroke()}}
-  for(let i=0;i<13;i++){const p=(k-.1-ovH(e.s,i)*.34)/.56;if(p<=0||p>=1)continue;const X=x+(ovH(e.s,i,1)-.5)*54*z+Math.sin(p*4+i*1.7)*10*z,Y=y-(12+p*(70+ovH(e.s,i,2)*40))*z,r=(11+p*21)*z;g.globalAlpha=Math.sin(p*Math.PI)*.62;mgMist(i%3==0?'#8a7f7a':'#4e4644',X,Y,r,r*.88)}
-  for(let i=0;i<20;i++){const p=(k*1.1-ovH(e.s,i,3)*.32)/.78;if(p<=0||p>=1)continue;const X=x+(ovH(e.s,i,4)-.5)*(58+p*34)*z+Math.sin(p*7+i)*6*z,Y=y-(4+Math.sqrt(p)*(56+ovH(e.s,i,5)*52)-p*p*22)*z,s=(3.6-p*1.6)*z;if(p<.62&&(p<.35||Math.sin(k*70+i*3)>-.4)){g.globalAlpha=1;mgDot(p<.3?'#ffd24a':'#ff6a1e',X,Y,s*3);g.fillStyle='#fff2b8';el(g,X,Y,s*.7,s*.7)}else{g.globalAlpha=Math.min(1,(1-p)*1.6);g.fillStyle='#5b5250';el(g,X,Y,s*.8,s*.8)}}},
- // 바람이 땅을 쓸어 간다: 발밑의 흙과 돌이 바람 부는 쪽으로 날아간다
- x_wind(x,y,z,k,e){const d=e.dr,m=1-ovS((k-.12)/.6);
-  if(m>.02){g.globalAlpha=Math.min(1,k*9);g.fillStyle='#6a4524';el(g,x,y+3*z,46*z*m,17*z*m);g.fillStyle='#a87a45';g.beginPath();g.moveTo(x-44*z*m,y+2*z);g.quadraticCurveTo(x-20*z*m,y-26*z*m,x,y-20*z*m);g.quadraticCurveTo(x+24*z*m,y-24*z*m,x+44*z*m,y+2*z);g.quadraticCurveTo(x,y+15*z*m,x-44*z*m,y+2*z);g.fill();g.fillStyle='#c79a60';el(g,x-6*z*m,y-10*z*m,20*z*m,6*z*m)}
-  g.lineCap='round';for(let i=0;i<7;i++){const p=(k-i*.06)/.5;if(p<=0||p>=1)continue;const Y=y-(4+i*11)*z,L=(54+i%3*20)*z,X=x+d*(-92+p*170)*z;g.globalAlpha=Math.sin(p*Math.PI)*.95;for(const[c,w]of[['#5fd6a0',5],['#f0fff6',2.2]]){g.strokeStyle=c;g.lineWidth=w*z;g.beginPath();g.moveTo(X-d*L,Y+3*z);g.quadraticCurveTo(X-d*L*.4,Y-7*z,X,Y);if(i%3==1)g.bezierCurveTo(X+d*17*z,Y+2*z,X+d*15*z,Y-16*z,X+d*3*z,Y-10*z);g.stroke()}}
-  for(let i=0;i<9;i++){const p=(k-.1-ovH(e.s,i)*.3)/.55;if(p<=0||p>=1)continue;g.globalAlpha=Math.sin(p*Math.PI)*.62;const r=(13+p*18)*z;mgMist(i%2?'#cfae7c':'#a98652',x+d*(-22+p*112+ovH(e.s,i,1)*16)*z,y-(4+p*34*ovH(e.s,i,2)+6)*z,r,r*.72)}
-  for(let i=0;i<22;i++){const p=(k-.08-ovH(e.s,i,3)*.3)/.52;if(p<=0||p>=1)continue;const X=x+(ovH(e.s,i,4)-.5)*60*z+d*p*p*(120+ovH(e.s,i,5)*60)*z,Y=y-(4+Math.sin(p*2.2)*(26+ovH(e.s,i,6)*44))*z,s=(2.6+ovH(e.s,i,7)*5)*z*(1-p*.3);g.globalAlpha=p>.75?(1-p)*4:1;ovClod(X,Y,s*1.25,p*9*d+i,i,i%3?'#8f6638':'#c49a60')}}});
+/* ---------- 원소로 이겼을 때 ---------- (12-29 사용자 요청) 때린 쪽의 원소가 맞은 쪽을 이기면 보통 타격보다 「세게 맞았다」는 느낌이 난다
+   큰 그림을 덧붙여 보니 과하고 부자연스럽다고 해서, 맞은 자리에서 튀는 것(코드)과 타격감으로 바꿨다: 더 밀리고, 잠깐 멈칫하고, 흔들리고, 숫자가 원소 빛깔로 크게 뜬다
+   땅 → 물: 물이 튀어 땅에 떨어진다 / 물 → 불: 물방울과 김 / 불 → 바람: 불씨와 연기 / 바람 → 땅: 흙덩이와 먼지. 0.5초쯤. 피해와 규칙은 바꾸지 않는다 */
+var OVN={땅:['#ffdca0','#5a3210','#e8a850'],물:['#a6e4ff','#0d3a6e','#4ab8ff'],불:['#ffc05a','#7a1a06','#ff7a2a'],바람:['#b6f8d0','#0f4a34','#6fe0a4']};
+const ovR=(a,b)=>a+Math.random()*(b-a),
+ ovDrop=(x,y,k,p)=>{g.globalAlpha=k>.7?(1-k)/.3:1;const r=p.r*(1-k*.35);g.fillStyle='#1f6fb8';el(g,x,y,r*1.25,r*1.4);g.fillStyle=p.c;el(g,x,y,r,r*1.12);g.fillStyle='rgba(255,255,255,.85)';el(g,x-r*.3,y-r*.4,r*.32,r*.32)},
+ ovClod=(x,y,k,p)=>{g.globalAlpha=k>.7?(1-k)/.3:1;const r=p.r,a=p.a+k*p.w;g.beginPath();for(let q=0;q<6;q++){const t=a+q*1.047,R=r*p.q[q];q?g.lineTo(x+Math.cos(t)*R,y+Math.sin(t)*R*.88):g.moveTo(x+Math.cos(t)*R,y+Math.sin(t)*R*.88)}g.closePath();g.fillStyle=p.c;g.fill();g.lineWidth=1.5;g.strokeStyle='#4a2c14';g.stroke()},
+ ovEmber=(x,y,k,p)=>{const r=p.r*(1-k*.55);if(k<.68){g.globalAlpha=1;mgDot(k<.3?'#ffd24a':'#ff6a1e',x,y,r*3);g.fillStyle='#fff3c0';el(g,x,y,r*.75,r*.75)}else{g.globalAlpha=(1-k)/.32;g.fillStyle='#5b504c';el(g,x,y,r*.8,r*.8)}},
+ ovPuff=(x,y,k,p)=>{g.globalAlpha=Math.sin(Math.min(1,k*1.25+.12)*Math.PI*.9)*p.o;mgMist(p.c,x,y,p.r*(.55+k*.9),p.r*(.5+k*.75))},
+ // 맞은 순간의 번쩍: 흰 속과 원소 빛깔의 뾰족한 별
+ ovStar=(x,y,k,p)=>{const R=p.r*(k<.35?.55+k*1.3:1),f=1-k*k;for(const[c,m]of[[p.c,1],['#fffef2',.62]]){g.globalAlpha=f;g.fillStyle=c;g.beginPath();for(let i=0;i<16;i++){const a=p.a+i*.3927,r=i%2?R*m*.34:R*m*(i%4?.72:1);i?g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r*.86):g.moveTo(x+Math.cos(a)*r,y+Math.sin(a)*r*.86)}g.closePath();g.fill()}},
+ ovWind=(x,y,k,p)=>{g.globalAlpha=Math.sin(k*Math.PI);const L=p.r*(.6+k*.6);for(const[c,w]of[['#4fcf98',5.5],['#f4fff8',2.4]]){g.strokeStyle=c;g.lineWidth=w*(1-k*.5);g.beginPath();g.moveTo(x-p.dx*L,y-p.dy*L+4);g.quadraticCurveTo(x-p.dx*L*.3,y-p.dy*L*.3-9,x+p.dx*L*.4,y+p.dy*L*.4);g.stroke()}};
+// 때린 쪽이 여럿이면 그 가운데 이기는 원소 하나
+const ovBy=f=>{const d=bSt(f.u).el;return(f.us||[f.by]).find(u=>u&&u!==f.u&&EL[bSt(u).el]&&EL[bSt(u).el].beats==d)};
+function ovHit(f,tm){if(!B)return;const by=ovBy(f);if(!by)return;const n=bSt(by).el;f.ov=n;if(!jOn())return;const b=bx(f.u),a=bx(by),z=Math.min(1.7,(f.u.hero?1:SP[f.u.id].z)*(B.boss&&B.foes.includes(f.u)?1.8:1)),x=b.x,y=b.y-27*z,D=Math.hypot(b.x-a.x,b.y-a.y)||1,ux=(b.x-a.x)/D,uy=(b.y-a.y)/D,A=Math.atan2(uy,ux),C=OVN[n],P=JU.P;
+ b.rx=(b.rx||0)*1.7;JU.sh={t0:tm,a:Math.max(JU.sh?JU.sh.a:0,7.5),d:Math.max(JU.sh?JU.sh.d:0,250)};JU.stop=Math.max(JU.stop,tm+85);snd(n);if(P.length>170)return;
+ const fly=(k,q,v0,v1,sp,o)=>{for(let i=0;i<k;i++){const t=A+ovR(-sp,sp),v=ovR(v0,v1);P.push({f:q,x:x+ovR(-7,7)*z,y:y+ovR(-9,9)*z,vx:Math.cos(t)*v,vy:Math.sin(t)*v*.8-(o.up||0),g:o.g||0,t0:tm+ovR(0,30),d:ovR(o.d0,o.d1),r:ovR(o.r0,o.r1)*z*1.2,c:o.c[i%o.c.length],a:ovR(0,6),w:ovR(-7,7),o:o.o||.7,q:[0,0,0,0,0,0].map(()=>ovR(.7,1.15))})}};
+ P.push({f:ovStar,x,y,r:44*z,t0:tm,d:170,c:C[2],a:ovR(0,.4)},{k:'r',x,y,r:60*z,t0:tm+30,d:300,c:C[2]});
+ for(let i=0;i<9;i++){const t=A+ovR(-1,1),v=ovR(.22,.42);P.push({k:'l',x,y,vx:Math.cos(t)*v,vy:Math.sin(t)*v*.8,r:3.2,t0:tm,d:ovR(190,300),c:i%3?C[2]:'#fffdf0'})}
+ if(n=='땅'){fly(13,ovDrop,.06,.2,1.5,{up:.13,g:.00052,d0:380,d1:560,r0:2.4,r1:5,c:['#6cc4f7','#9fdcff']});fly(6,ovClod,.05,.16,1.4,{up:.12,g:.00052,d0:380,d1:540,r0:3,r1:5.5,c:['#a8743c','#c79a60']})}
+ else if(n=='물'){fly(12,ovDrop,.09,.26,1.1,{up:.1,g:.0005,d0:340,d1:520,r0:2.4,r1:4.8,c:['#6cc4f7','#c4ecff']});fly(6,ovPuff,.01,.05,1.6,{up:.075,d0:480,d1:700,r0:12,r1:18,o:.72,c:['#ffffff','#e6eef2']})}
+ else if(n=='불'){fly(14,ovEmber,.06,.21,1.4,{up:.09,g:.00016,d0:420,d1:680,r0:2.2,r1:4.2,c:['#ff8a2a']});fly(5,ovPuff,.01,.05,1.6,{up:.07,d0:500,d1:720,r0:11,r1:17,o:.55,c:['#5a514e','#7d736e']})}
+ else{fly(11,ovClod,.12,.3,.75,{up:.07,g:.0004,d0:360,d1:540,r0:2.8,r1:6,c:['#a8743c','#c79a60','#8a5c30']});fly(5,ovPuff,.08,.17,.7,{up:.02,d0:420,d1:600,r0:13,r1:20,o:.6,c:['#cfae7c','#b8935e']});for(let i=0;i<3;i++)P.push({f:ovWind,x:x+(-14*ux)*z,y:y+(i-1)*15*z,vx:ux*.26,vy:uy*.26,r:46*z,dx:ux,dy:uy,t0:tm+i*30,d:260})}}
+{const h0=jHit;jHit=function(f,tm){h0(f,tm);try{ovHit(f,tm)}catch(e){}}}
