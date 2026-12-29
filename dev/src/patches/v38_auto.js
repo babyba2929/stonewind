@@ -18,7 +18,7 @@ function lv1Wait(f){const b=B;let left=LV1W.wait*1000,l=0,done=0;b.man=1;b.lv1=1
  // 명령을 고를 수 있게 된 때부터 센다
  iv=setInterval(()=>{if(B!=b||!b.man)return end(0);const t=performance.now();if(!pending||document.hidden){l=0;return}if(l)left-=t-l;l=t;n.textContent=Math.max(1,Math.ceil(left/1000));if(left<=0)end(1)},100);
  n.textContent=Math.ceil(left/1000);addEventListener('pointerdown',tap,true);addEventListener('keydown',tap,true)}
-{const a0=autoMeet;autoMeet=async function(foes,boss){const f=!boss&&!B.test&&!S.ao.nw1&&autoOn()&&S.pets.length<5&&!foes.some(f=>f.shy)&&foes.filter(f=>f.lv==1).sort((a,b)=>rar(b.id)-rar(a.id))[0];if(f)return lv1Wait(f);return a0(foes,boss)}}
+{const a0=autoMeet;autoMeet=async function(foes,boss){const f=!boss&&!B.test&&!S.ao.nw1&&autoOn()&&!fzOn()&&S.pets.length<5&&!foes.some(f=>f.shy)&&foes.filter(f=>f.lv==1).sort((a,b)=>rar(b.id)-rar(a.id))[0];if(f)return lv1Wait(f);return a0(foes,boss)}}
 
 /* ---------- 1레벨 짐승 ---------- 포획용이라 드물게만 나온다. 굴, 신전, 사냥터에는 안 나온다(2레벨부터). 귀한 펫일수록 더 드물다 (V38.lv1.rate: 희귀도마다 한 마리가 1레벨일 확률)
    지역이나 밤 짐승의 표가 정한 레벨 위에 마지막으로 정한다 */
@@ -28,7 +28,10 @@ const lv1Dun=M=>!!(M.cave||M.base38||M.hg||!M.land),lv1P=(M,id)=>lv1Dun(M)?0:LV1
 const lvPack=(M,fs)=>{const A=M.enc,up=M.hg?0:shift(S.map),lo=A.lv[0]+up,hi=A.lv[1]+up,C=fs.filter(f=>f.lv>1&&!f.rare).map(f=>f.lv);let L=C.length?pick(C):ri(lo,hi);if(!C.length&&S.hero.lv<=3)L=Math.min(L,S.hero.lv+1);L=Math.max(2,Math.min(LVMAX,L));const a=Math.max(2,Math.min(L,Math.max(L-1,lo))),b=Math.min(LVMAX,Math.max(L,Math.min(L+1,hi)));return[a,b]};
 const lv1Fix=(M,fs)=>{const[a,b]=M.hg?[2,LVMAX]:lvPack(M,fs);fs.forEach((f,i)=>{const lv=!f.shy&&Math.random()<lv1P(M,f.id)?1:f.lv>=a&&f.lv<=b?f.lv:M.hg?2:ri(a,b);if(lv==f.lv)return;const n=f.shy?mkShy(f.id,lv):mk(f.id,lv);n.w=1;n.t=f.t;if(f.rare)n.rare=1;n.hp=st(n).mhp;fs[i]=n});return fs};
 // 다른 규칙이 모두 끝난 뒤에 감싼다
-setTimeout(()=>{const w0=wild;wild=function(M){return lv1Fix(M,w0(M))}},0);
+setTimeout(()=>{for(const k of FZ38.maps)if(MAPS[k])MAPS[k].xp38=FZ38.xp;const w0=wild;wild=function(M){return fzOn()?fzFix(M,w0(M)):lv1Fix(M,w0(M))}},0);
+/* 처음 사냥터 (V38.first): 1레벨이 흔하고 모두 약하다. 레벨은 내 레벨을 넘지 않는다(1레벨일 때만 2까지). 환생한 뒤에는 보통 규칙을 쓴다 */
+const FZ38=window.V38&&V38.first||{maps:[]},fzOn=()=>FZ38.maps.includes(S.map)&&!S.fl.rb;
+const fzFix=(M,fs)=>{const l=S.hero.lv,p=FZ38.one[Math.min(l,FZ38.one.length)-1],top=Math.max(2,Math.min(M.enc.lv[1],l));return fs.map(f=>{const lv=f.rare?Math.min(f.lv,l+1):Math.random()<p?1:ri(2,top),n=mk(f.id,lv);n.w=1;if(f.rare)n.rare=1;n.t={...(f.t||{}),hp:(f.t&&f.t.hp||1)*FZ38.hp,atk:(f.t&&f.t.atk||1)*FZ38.atk};n.hp=st(n).mhp;return n})};
 
 /* ---------- 펫 꺼내기 ----------
    앞에 선 펫이 쓰러지면 저절로 바뀌지 않는다. 주인공이 자기 차례에 「펫」을 골라 다음 펫을 꺼낸다(자동 전투도 같다). B.out: {u 나오는 펫, t0} */

@@ -47,6 +47,8 @@ window.V38={
   noegg:['hyeonmu','baekho','jujak','cheongryong','silver_cragdragon','ruby_cragdragon','jade_cragdragon','river_cragdragon','cerulean_frill','cinder_frill','gold_frill','ruby_frill','fern_frill','tidehorn','jadehorn','emberhorn','silverhorn','lion_green','lion_tawny','lion_red','lion_gold','dino_blue','dino_yellow','dino_brown','dino_red','wyvern','mammoth','primelion','sunmane','moonmane','dawnwing','aurorabird'],
   rare:3}, // 지역 출현표에서 이 퍼센트보다 드문 펫은 「희귀한 짐승」, 발자국, 알, 의뢰로 앞당겨 만날 수 없다
  lv1: {rate:{1:.05,2:.04,3:.03,4:.02,5:.015}, wait:10}, // 1레벨 짐승: 희귀도마다 한 마리가 1레벨일 확률(굴과 사냥터는 0), 자동 사냥이 기다리는 초
+ // 처음 사냥터(바람풀 초원, 잿빛 들): 1레벨 짐승이 흔하고 모두 약하다. 여기서는 「1레벨 발견」을 알리지 않는다(흔한 펫뿐이라). one 캐릭터 레벨마다 한 마리가 1레벨일 확률, hp·atk 체력과 공격력 배수, xp 경험치 배수(레벨이 낮아 줄어든 만큼)
+ first: {maps:['grass','fr_ash'], one:[.85,.65,.45,.3], hp:.85, atk:.72, xp:1.3},
  // 마을 복권: 한 장 값, 하루에 살 수 있는 수(0 이면 제한 없음), 등수마다 [확률, 상]. 1등은 골드레오, 2등은 희귀 펫(영웅 등급 아래) 가운데 하나 (1레벨, 성장률 무작위)
  lotto: {price:200, day:0, rank:[
   {p:.003,pets:['lion_gold']},{p:.01,pets:['dusk','brook','sand','fang','flamecrest']},

@@ -1,0 +1,10 @@
+// 기술은 보스만 쓴다. 보통 짐승, 보스 곁의 부하는 기본 공격만. 처음 사냥터는 1레벨이 흔하고 「1레벨 발견」으로 멈추지 않는다
+module.exports=async(ev,p,W)=>{const bad=[];await ev(()=>{winShut();S.fl.cr={ps:[]};S.fl.nogift=1;window.__h=[];const h0=hit;hit=function(u,t,m,n,...a){if(B&&B.foes.includes(u))__h.push([B.foes.indexOf(u),n||'']);return h0(u,t,m,n,...a)};const b0=bBuff;bBuff=function(u,...a){if(B&&B.foes.includes(u))__h.push([B.foes.indexOf(u),'강화']);return b0(u,...a)};S.hero.lv=60;S.pets=[mk('lion_green',60)];S.pets[0].fgt=1;S.ao.bt=1;S.bs=3});
+ const run=async(nm,ids,boss,opt,want)=>{await ev(([ids,boss,opt])=>{winShut();__h=[];window.__r=0;S.hero.v0=1;const F=ids.map(k=>{const f=mk(k,40);f.w=1;f.t={hp:30,atk:.02};f.hp=st(f).mhp;return f});S.hero.hp=st(S.hero).mhp;S.pets[0].hp=st(S.pets[0]).mhp;AUTO.on=true;battle(F,boss,opt||{}).then(r=>window.__r=r)},[ids,boss,opt]);let q;for(let i=0;i<110;i++){await W(150);q=await ev(()=>[__h.length,__r]);if(q[1]||q[0]>=24)break}const h=await ev(()=>__h),k=[0,1,2].map(i=>h.filter(x=>x[0]==i)).filter(x=>x.length).map(x=>`${x.filter(y=>y[1]).length}/${x.length}`);console.log(nm,'기술/전체 (마리마다)',k.join('  '));
+  const s=h.filter(x=>x[1]&&x[0]>0||x[1]&&!want).length;if(s)bad.push(nm+': 기술 '+s);if(want&&!h.some(x=>x[0]==0&&x[1]))bad.push(nm+': 보스가 기술을 안 쓴다');if(!h.length)bad.push(nm+': 안 때렸다');
+  await ev(()=>{if(B)for(const f of B.foes)f.hp=1});for(let i=0;i<60;i++){await W(150);if(await ev(()=>{winShut();if(resShut)resShut(1);if(pending&&!B)pending.children[0].click();return!B&&mode=='map'}))break}};
+ await run('보통 무리',['fang','swamp','ember'],false,null,false);
+ await run('이야기 무리',['fang','swamp'],true,{id:'sy38',soft:1,nc:1},false);
+ await run('보스와 부하',['fang','swamp'],true,{id:'tower',soft:1,nc:1},true);
+ const f=await ev(()=>{const o={},q=S.map,L=S.hero.lv;S.map='grass';for(const l of[1,2,3]){S.hero.lv=l;let a=0,n=0,m=0;for(let i=0;i<300;i++)for(const x of wild(MAPS.grass)){n++;if(x.lv==1)a++;m=Math.max(m,x.lv)}o['Lv'+l]=`1레벨 ${Math.round(a/n*100)}% 최고 ${m}`;if(a/n<.3||m>3)o.bad=1}S.map=q;S.hero.lv=L;return o});console.log('초원',f);if(f.bad)bad.push('처음 사냥터 레벨');
+ console.log(bad.length?'나쁨: '+bad.join(' / '):'좋음')}

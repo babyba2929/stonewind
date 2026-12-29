@@ -4,10 +4,16 @@
 const ZM0=1.35,ZMIN=.5,ZMAX=1.6;let ZTG=null,ZTT=0;
 function zoomSet(z,say){z=Math.max(ZMIN,Math.min(ZMAX,z));UI.z=Math.round(z*100)/100;ZM=ZM0*z;if(say===0)return;if(!ZTG){ZTG=mkEl('div');ZTG.id='zt38';ZTG.setAttribute('role','status');ZTG.style.cssText='position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:3;padding:5px 16px;border-radius:14px;background:rgba(30,16,8,.72);color:#ffe9c4;font:400 18px Jua,sans-serif;pointer-events:none;transition:opacity .25s';stage.append(ZTG)}ZTG.textContent=Math.round(z*100)+'%';ZTG.style.opacity=1;clearTimeout(ZTT);ZTT=setTimeout(()=>{ZTG.style.opacity=0;saveUI()},700)}
 zoomSet(+UI.z||1,0);
-{const T=new Map;let d0=0,z0=1;const dist=()=>{const[a,b]=[...T.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])};
- cv.addEventListener('pointerdown',e=>{if(e.pointerType!='touch')return;T.set(e.pointerId,[e.clientX,e.clientY]);if(T.size==2&&mode=='map'&&!B){d0=Math.max(30,dist());z0=ZM/ZM0;path=[];dest=null;e.stopImmediatePropagation()}else if(T.size>1)e.stopImmediatePropagation()},true);
- addEventListener('pointermove',e=>{if(!T.has(e.pointerId))return;T.set(e.pointerId,[e.clientX,e.clientY]);if(T.size==2&&d0&&mode=='map'&&!B)zoomSet(z0*dist()/d0)},{passive:true});
- const up=e=>{if(T.delete(e.pointerId)&&T.size<2)d0=0};addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true);
+// 두 손가락의 첫 손가락이 「눌러서 이동」으로 받아들여지면 자동 진행이나 걷던 길이 끊긴다. 그래서 가고 있을 때는 첫 손가락을 바로 넘기지 않고,
+// 둘째 손가락이 오면 확대·축소로, 한 손가락으로 눌렀다 떼면 그때 누른 것으로 넘긴다. 조이스틱은 밀거나 0.14초가 지나면 넘긴다. 서 있을 때는 전처럼 바로 받는다
+{const T=new Map;let d0=0,z0=1,W1=null;const dist=()=>{const[a,b]=[...T.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])},going=()=>mode=='map'&&!B&&!pending&&!resShut&&(AQ.on||AUTO.on||path.length>0||!!dest),
+  drop=()=>{const w=W1;W1=null;if(w)clearTimeout(w.t);return w},
+  pass=()=>{const w=drop();if(!w)return;const p=T.get(w.id)||w.p;if(w.el==JOY)T.delete(w.id);if(mode!='map'||B||pending)return;const n=new PointerEvent('pointerdown',{pointerId:w.id,pointerType:'touch',isPrimary:true,clientX:p[0],clientY:p[1],button:0,buttons:1,bubbles:true,cancelable:true});n.zp38=1;w.el.dispatchEvent(n)};
+ addEventListener('pointerdown',e=>{if(e.zp38||e.pointerType!='touch')return;if(e.isPrimary){T.clear();d0=0;drop()}const el=e.target==cv?cv:e.target.closest&&e.target.closest('#joy')?JOY:null,p=[e.clientX,e.clientY];
+  if(!T.size){if(el!=cv&&!(el&&going()))return;T.set(e.pointerId,p);if(going()){W1={id:e.pointerId,el,p,t:el==JOY?setTimeout(pass,140):0};e.preventDefault();e.stopImmediatePropagation()}return}
+  if(el!=cv&&!W1)return;T.set(e.pointerId,p);if(T.size==2&&mode=='map'&&!B){d0=Math.max(30,dist());z0=ZM/ZM0;if(!drop()){path=[];dest=null}}e.preventDefault();e.stopImmediatePropagation()},true);
+ addEventListener('pointermove',e=>{if(!T.has(e.pointerId))return;const p=[e.clientX,e.clientY];T.set(e.pointerId,p);if(W1&&W1.id==e.pointerId){const m=Math.hypot(p[0]-W1.p[0],p[1]-W1.p[1]);if(W1.el==JOY?m>8:0)pass();else if(m>24)W1.mv=1}if(T.size==2&&d0&&mode=='map'&&!B)zoomSet(z0*dist()/d0)},{passive:true});
+ const up=e=>{if(W1&&W1.id==e.pointerId){if(e.type=='pointerup'&&!W1.mv)pass();else drop()}if(T.delete(e.pointerId)&&T.size<2)d0=0};addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true);
  cv.addEventListener('wheel',e=>{if(mode=='map'&&!B){e.preventDefault();zoomSet(ZM/ZM0*(e.deltaY<0?1.06:1/1.06))}},{passive:false})}
 // 설정 → 화면 크기
 function zoomWin(){return new Promise(res=>{const shut=()=>{saveUI();winShut();res()},draw=()=>{const w=winOpen('화면 크기',1,shut),row=(t,d,...bs)=>{const r=mkEl('div');r.style.cssText='display:flex;gap:8px;align-items:center;padding:8px 2px;border-bottom:1px solid rgba(255,255,255,.12)';const L=mkEl('div');L.style.cssText='flex:1;min-width:0';const s=mkEl('div',d);s.style.cssText='font-size:13px;opacity:.85';L.append(mkEl('b',t),s);r.append(L,...bs);w.append(r)},b=(t,f,on)=>{const e=btn(t,()=>{snd('tap');f();draw()});e.style.cssText='flex:none;min-width:56px;min-height:44px;font-size:17px';if(on)e.className='on',e.style.color='#ffd34d';return e},z=ZM/ZM0;

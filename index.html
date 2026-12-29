@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-29 19:04 KST'</script>
+<script>window.__BUILD='2026-12-29 19:19 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -1889,7 +1889,7 @@ async function battle(foes,boss,opt={}){mode='battle';held=null;const hero=S.her
    else if(i==2){acts.push({u:pet,t:'guard'});break}
    else{log('누구와 교체할까?');const k=await choose([...others.map(p=>`${nm(p)} Lv${p.lv} [${eaTxt(eaOf(p.id))}]`),'뒤로']);if(others[k]){acts.push({u:pet,t:'swap',to:others[k]});break}}}}
   B.cur=null;pyPlan(acts,ha);for(const p of B.ex){if(p.u.hp>0)acts.push(exAct(p.u,alive()));if(p.pet&&p.pet.hp>0)acts.push(exAct(p.pet,alive()))}
-  alive().forEach(f=>acts.push({u:f,foe:1,t:(f.lv>=4&&Math.random()<(boss?.4:.25))?'skill':'atk'}));
+  alive().forEach(f=>acts.push({u:f,foe:1,t:f.lv>=4&&bossOf(f)&&Math.random()<.4?'skill':'atk'}));
   acts.forEach(a=>{a.s=spdRoll(a.u);if(a.t=='guard'){bx(a.u).guard=1;a.s=1e9}if(a.t=='swap'||a.t=='out')a.s=1e8;if(a.t=='cap'){a.s=2e8;B.capT=a.tg}});acts.sort((a,b)=>b.s-a.s);gangPlan(acts);ggSort(acts);
   for(const a of acts){const u=a.u;if(u.hp<=0||hero.hp<=0||!alive().length)continue;if(await bSkip(u))continue;
    if(a.used)continue;tgNow(a,alive());{const gm=gangNow(a);if(gm){for(const b of gm)b.used=1;await gang(gm.map(b=>b.u),a.tg);continue}}
@@ -2309,7 +2309,9 @@ function capMod(t){const f=B?sfx(t):{};return(CAPR[rar(t.id)]||1)*(f.sleep?1.5:f
  패턴표 {acts:차례마다 움직이는 횟수, sk:[{n,kind:'one'|'all'|'heal'|'buff'|'atk',m,fx,w:뽑힐 비중,under:체력 비율 아래에서만,charge:'모으는 글'}],
         every:{n:몇 차례마다, ...기술}, phase:[{hp:비율,msg,fx,heal}]} */
 const foeTg=al=>Math.random()<.3?al.slice().sort((p,q)=>p.hp-q.hp)[0]:pick(al);
-async function foeAct(u,a,al,boss,opt){if(!al.length)return;
+// 이 전투의 진짜 보스인가. 이야기 전투(sy38)는 이름 있는 한 마리만 보스로 친다
+const bossOf=u=>!!(B&&B.boss&&B.foes[0]===u&&(B.opt.id!='sy38'||B.foes.length==1&&(B.opt.title||B.opt.bp)));
+async function foeAct(u,a,al,boss,opt){if(!al.length)return;if(!bossOf(u))return hit(u,foeTg(al),1);
  if(boss&&B.bp){for(let i=0;i<(B.bp.acts||1);i++){const live=bAl();if(u.hp<=0||!live.length||S.hero.hp<=0)return;await bossAct(u,live,B.bp)}return}
  if(boss){if(a.t=='skill'){for(const t of al)if(t.hp>0)await hit(u,t,1.1,SP[u.id].sk)}else await hit(u,pick(al),1);return}
  if(a.t!='skill')return hit(u,foeTg(al),1);
@@ -4544,10 +4546,16 @@ lzTick=function(){if(LZ===null||!S||!S.pets||B)return;const own=S.pets.map(p=>p.
 const ZM0=1.35,ZMIN=.5,ZMAX=1.6;let ZTG=null,ZTT=0;
 function zoomSet(z,say){z=Math.max(ZMIN,Math.min(ZMAX,z));UI.z=Math.round(z*100)/100;ZM=ZM0*z;if(say===0)return;if(!ZTG){ZTG=mkEl('div');ZTG.id='zt38';ZTG.setAttribute('role','status');ZTG.style.cssText='position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:3;padding:5px 16px;border-radius:14px;background:rgba(30,16,8,.72);color:#ffe9c4;font:400 18px Jua,sans-serif;pointer-events:none;transition:opacity .25s';stage.append(ZTG)}ZTG.textContent=Math.round(z*100)+'%';ZTG.style.opacity=1;clearTimeout(ZTT);ZTT=setTimeout(()=>{ZTG.style.opacity=0;saveUI()},700)}
 zoomSet(+UI.z||1,0);
-{const T=new Map;let d0=0,z0=1;const dist=()=>{const[a,b]=[...T.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])};
- cv.addEventListener('pointerdown',e=>{if(e.pointerType!='touch')return;T.set(e.pointerId,[e.clientX,e.clientY]);if(T.size==2&&mode=='map'&&!B){d0=Math.max(30,dist());z0=ZM/ZM0;path=[];dest=null;e.stopImmediatePropagation()}else if(T.size>1)e.stopImmediatePropagation()},true);
- addEventListener('pointermove',e=>{if(!T.has(e.pointerId))return;T.set(e.pointerId,[e.clientX,e.clientY]);if(T.size==2&&d0&&mode=='map'&&!B)zoomSet(z0*dist()/d0)},{passive:true});
- const up=e=>{if(T.delete(e.pointerId)&&T.size<2)d0=0};addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true);
+// 두 손가락의 첫 손가락이 「눌러서 이동」으로 받아들여지면 자동 진행이나 걷던 길이 끊긴다. 그래서 가고 있을 때는 첫 손가락을 바로 넘기지 않고,
+// 둘째 손가락이 오면 확대·축소로, 한 손가락으로 눌렀다 떼면 그때 누른 것으로 넘긴다. 조이스틱은 밀거나 0.14초가 지나면 넘긴다. 서 있을 때는 전처럼 바로 받는다
+{const T=new Map;let d0=0,z0=1,W1=null;const dist=()=>{const[a,b]=[...T.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])},going=()=>mode=='map'&&!B&&!pending&&!resShut&&(AQ.on||AUTO.on||path.length>0||!!dest),
+  drop=()=>{const w=W1;W1=null;if(w)clearTimeout(w.t);return w},
+  pass=()=>{const w=drop();if(!w)return;const p=T.get(w.id)||w.p;if(w.el==JOY)T.delete(w.id);if(mode!='map'||B||pending)return;const n=new PointerEvent('pointerdown',{pointerId:w.id,pointerType:'touch',isPrimary:true,clientX:p[0],clientY:p[1],button:0,buttons:1,bubbles:true,cancelable:true});n.zp38=1;w.el.dispatchEvent(n)};
+ addEventListener('pointerdown',e=>{if(e.zp38||e.pointerType!='touch')return;if(e.isPrimary){T.clear();d0=0;drop()}const el=e.target==cv?cv:e.target.closest&&e.target.closest('#joy')?JOY:null,p=[e.clientX,e.clientY];
+  if(!T.size){if(el!=cv&&!(el&&going()))return;T.set(e.pointerId,p);if(going()){W1={id:e.pointerId,el,p,t:el==JOY?setTimeout(pass,140):0};e.preventDefault();e.stopImmediatePropagation()}return}
+  if(el!=cv&&!W1)return;T.set(e.pointerId,p);if(T.size==2&&mode=='map'&&!B){d0=Math.max(30,dist());z0=ZM/ZM0;if(!drop()){path=[];dest=null}}e.preventDefault();e.stopImmediatePropagation()},true);
+ addEventListener('pointermove',e=>{if(!T.has(e.pointerId))return;const p=[e.clientX,e.clientY];T.set(e.pointerId,p);if(W1&&W1.id==e.pointerId){const m=Math.hypot(p[0]-W1.p[0],p[1]-W1.p[1]);if(W1.el==JOY?m>8:0)pass();else if(m>24)W1.mv=1}if(T.size==2&&d0&&mode=='map'&&!B)zoomSet(z0*dist()/d0)},{passive:true});
+ const up=e=>{if(W1&&W1.id==e.pointerId){if(e.type=='pointerup'&&!W1.mv)pass();else drop()}if(T.delete(e.pointerId)&&T.size<2)d0=0};addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true);
  cv.addEventListener('wheel',e=>{if(mode=='map'&&!B){e.preventDefault();zoomSet(ZM/ZM0*(e.deltaY<0?1.06:1/1.06))}},{passive:false})}
 // 설정 → 화면 크기
 function zoomWin(){return new Promise(res=>{const shut=()=>{saveUI();winShut();res()},draw=()=>{const w=winOpen('화면 크기',1,shut),row=(t,d,...bs)=>{const r=mkEl('div');r.style.cssText='display:flex;gap:8px;align-items:center;padding:8px 2px;border-bottom:1px solid rgba(255,255,255,.12)';const L=mkEl('div');L.style.cssText='flex:1;min-width:0';const s=mkEl('div',d);s.style.cssText='font-size:13px;opacity:.85';L.append(mkEl('b',t),s);r.append(L,...bs);w.append(r)},b=(t,f,on)=>{const e=btn(t,()=>{snd('tap');f();draw()});e.style.cssText='flex:none;min-width:56px;min-height:44px;font-size:17px';if(on)e.className='on',e.style.color='#ffd34d';return e},z=ZM/ZM0;
@@ -5012,7 +5020,7 @@ if(CV38)ACH.push(['cvb','굴 정복자','굴 주인을 모두 쓰러뜨리기',(
 #win .c38{display:grid;grid-template-columns:minmax(236px,37%) minmax(0,1fr);gap:12px;min-height:0;height:100%}
 #win .lc{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:5px;min-height:0;justify-items:stretch;padding:7px 9px 8px;border-radius:10px;background:radial-gradient(circle at 50% 42%,rgba(255,214,130,.24),rgba(0,0,0,.3) 72%);border:1px solid rgba(201,162,94,.45)}
 #win .lc .fig{position:relative;min-height:0;overflow:hidden}#win .lc .fig img{position:absolute;left:50%;bottom:0;height:100%;transform:translateX(-50%);filter:drop-shadow(0 4px 3px rgba(0,0,0,.45));pointer-events:none}#win .lc .fig canvas{position:absolute;left:50%;bottom:0;height:100%!important;width:auto!important;transform:translateX(-50%);background:none!important;border:0!important}
-#win .lc .fgw{display:grid;grid-template-columns:clamp(58px,8.4vw,92px) minmax(0,1fr) clamp(58px,8.4vw,92px);gap:6px;min-height:0}#win .lc .eqs.one{align-content:center!important;grid-template-rows:calc(50% - 3px)}#win .lc .eqs{display:grid;grid-auto-rows:minmax(0,1fr);gap:6px;min-height:0;align-content:stretch}
+#win .lc .fgw{display:grid;grid-template-columns:clamp(58px,8.4vw,92px) minmax(0,1fr) clamp(58px,8.4vw,92px);gap:6px;min-height:0}#win .lc .fgw .fig{overflow:visible}#win .lc .fgw .eqs{position:relative;z-index:1}#win .c38:has(.fgw){grid-template-columns:minmax(256px,43%) minmax(0,1fr)}#win .lc .eqs.one{align-content:center!important;grid-template-rows:calc(50% - 3px)}#win .lc .eqs{display:grid;grid-auto-rows:minmax(0,1fr);gap:6px;min-height:0;align-content:stretch}
 #win .lc .eq1{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;min-height:0;padding:3px 2px 2px;border-radius:9px;background:rgba(0,0,0,.36);border:2px solid rgba(201,162,94,.55);cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:hidden}#win .lc .eq1:active{background:rgba(255,214,130,.2)}#win .lc .eq1:focus-visible{outline:2px solid #ffe066}
 #win .lc .eq1 .ic{position:relative;width:100%;height:100%;min-height:0}#win .lc .eq1 .ic>*{position:absolute!important;inset:0;margin:auto!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;aspect-ratio:1;object-fit:contain;background-size:contain!important}#win .lc .eq1 b{max-width:100%;font:400 12.5px/1.15 'Jua',sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#win .lc .eq1.hc{border-color:rgba(201,162,94,.4);background:rgba(90,46,20,.5)}#win .lc .eq1.hc b{white-space:normal;word-break:keep-all;text-align:center;font-size:12px;color:#ffe3ae}#win .lc .rb38{min-height:30px;padding-top:1px;padding-bottom:1px}#win .lc .eq1.no{border-style:dashed;opacity:.75}#win .lc .eq1.no .ic{opacity:.35}
 #win .lc .nmr{display:flex;align-items:baseline;justify-content:center;gap:8px;font:400 19px/1.2 'Jua',sans-serif;color:#fff3d8;white-space:nowrap}#win .lc .nmr b{font-weight:400;color:#ffd34d;font-size:17px}#win .lc .nmr em{font-style:normal;color:#ffe066;font-size:15px}
@@ -5270,26 +5278,29 @@ const WA38={bone:['a1'],fossilmail:['a1',[196,150,70]],drakemail:['a1',[190,62,3
  sunmail:['a2'],g95:['a2',[246,184,40]],godmail:['a2',[200,84,52]],auroramail:['a2',[136,92,236]],skymail:['a2',[74,176,112]],taesan_b:['a2',[140,188,66]],taesan_c:['a2',[236,100,40]],g65:['a2',[28,168,146]]};
 const WR38=window.WEAR38||null,WRL=new Map,WRM={},WRI=new Map,WSP=new Set(['spear','galespear','godspear','sunspear','auroraspear','byeorak_a','byeorak_b','byeorak_c','byeorak_d','harpoon','icicle','g65','g110']);let WRN=0;
 const wrOK=k=>{const q=CUST0['h_'+k],b=EXT.bk&&EXT.bk['characters/'+k];return!!(WR38&&WR38[k]&&q&&q.ext&&b&&b.h==WR38[k].h&&LZ&&LZ['h_'+k]&&!LZ['h_'+k].raw&&q.fr.length==WR38[k].c.length)};
-// 가림판 읽기
-function wrMask(k){return WRM[k]||(WRM[k]=(async()=>{const r=await fetch(`${EXTD}baked/wear_${k}.png?h=${WR38[k].h}`);if(!r.ok)throw new Error('wear');const b=await lzImg(await r.blob()),c=mkC(b.width,b.height),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);const W=b.width,H=b.height,o=new Uint8Array(W*H);for(let y=0;y<H;y+=64){const n=Math.min(64,H-y),d=x.getImageData(0,y,W,n).data;for(let k=0,j=y*W;k<d.length;k+=4,j++)o[j]=(d[k]>128?1:0)|(d[k+1]>128?2:0)|(d[k+2]>128?4:0)}c.width=c.height=1;b.close&&b.close();return{o,W}})().catch(()=>{WRM[k]=null;return null}))}
+// 가림판 읽기 (가림판만 고치면 g 를 올린다. 그림의 h 는 그대로라서 예전 것이 기억에 남아 있을 수 있다)
+function wrMask(k){return WRM[k]||(WRM[k]=(async()=>{const r=await fetch(`${EXTD}baked/wear_${k}.png?h=${WR38[k].h}&g=2`);if(!r.ok)throw new Error('wear');const b=await lzImg(await r.blob()),c=mkC(b.width,b.height),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);const W=b.width,H=b.height,o=new Uint8Array(W*H);for(let y=0;y<H;y+=64){const n=Math.min(64,H-y),d=x.getImageData(0,y,W,n).data;for(let k=0,j=y*W;k<d.length;k+=4,j++)o[j]=(d[k]>128?1:0)|(d[k+1]>128?2:0)|(d[k+2]>128?4:0)}c.width=c.height=1;b.close&&b.close();return{o,W}})().catch(()=>{WRM[k]=null;return null}))}
 // 방어구 아이콘에서 천 무늬: 투명한 자리는 그 방어구의 평균 빛깔로 메운다
 function wrCloth(arm){const id='arm_'+arm,u=UISK[id];if(!u||arm=='none')return null;const im=WRI.get(id);if(im!==undefined)return im;WRI.set(id,null);const i=new Image();i.onload=()=>{try{const n=96,c=mkC(n,n),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,n,n);const I=x.getImageData(0,0,n,n),d=I.data;let r=0,g0=0,b=0,q=0,x0=n,x1=0,y0=n,y1=0;for(let k=0;k<n*n;k++)if(d[k*4+3]>200){r+=d[k*4];g0+=d[k*4+1];b+=d[k*4+2];q++;const X=k%n,Y=k/n|0;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}if(!q)return;const m=[r/q,g0/q,b/q];for(let k=0;k<n*n;k++)if(d[k*4+3]<=200){d[k*4]=m[0]*.8;d[k*4+1]=m[1]*.8;d[k*4+2]=m[2]*.8;d[k*4+3]=255}x.putImageData(I,0,0);const o=mkC(x1-x0+1,y1-y0+1);o.getContext('2d').drawImage(c,-x0,-y0);WRI.set(id,{c:o,m});for(const L of WRL.values())if(L.arm==arm)wrReset(L)}catch(e){}};i.src=u.src;return null}
 function wrIcon(wep){const id='wep_'+wep,u=UISK[id];if(!u)return null;const im=WRI.get(id);if(im!==undefined)return im;WRI.set(id,null);const i=new Image();i.onload=()=>{WRI.set(id,i);for(const L of WRL.values())if(L.wep==wep)wrReset(L)};i.src=u.src;return null}
 const wrReset=L=>{L.cv=[];L.q&&(L.q.gc=new Map)};
+// 가림판은 미리 다듬은 그림의 배치를 따른다. 공격 동작을 비운 그림(lzLite)은 칸의 자리가 옮겨져 있으므로 원래 자리(EXT.bk 의 fr)로 찾는다
 // 칸 하나를 입힌다. P: 무기가 칸 밖으로 나가므로 둘레에 두는 여백
 const WRP=64;
 function wrDraw(L,i){const q=L.base,f=q.fr[i],[w,h]=[f[2],f[3]],o=mkC(w+WRP*2,h+WRP*2),x=o.getContext('2d',{willReadFrequently:true}),C=WR38[L.k].c[i],M=L.mask,cl=L.a?L.a[1]&&{m:L.a[1]}:wrCloth(L.arm),wi=wrIcon(L.wep);x.imageSmoothingQuality='high';const body=mkC(w,h),b=body.getContext('2d',{willReadFrequently:true});b.drawImage(q.cv,f[0],f[1],w,h,0,0,w,h);
  if(!C||!M||!cl&&!wi){x.drawImage(body,WRP,WRP);return o}
- const[hx,hy,an,x0,y0,x1,y1,act]=C,D=b.getImageData(0,0,w,h),d=D.data,m=(()=>{const m=new Uint8Array(w*h);for(let y=0;y<h;y++)m.set(M.o.subarray((f[1]+y)*M.W+f[0],(f[1]+y)*M.W+f[0]+w),y*w);return m})(),hand=wi&&act<2?b.createImageData(w,h):null;
+ const[hx,hy,an,x0,y0,x1,y1,act]=C,D=b.getImageData(0,0,w,h),d=D.data,m=(()=>{const m=new Uint8Array(w*h);const P=EXT.bk&&EXT.bk['characters/'+L.k],r=P&&P.p&&P.p.fr&&P.p.fr[i],F=r&&r[2]==w&&r[3]==h?r:f;for(let y=0;y<h;y++)m.set(M.o.subarray((F[1]+y)*M.W+F[0],(F[1]+y)*M.W+F[0]+w),y*w);return m})(),hand=wi&&act<2?b.createImageData(w,h):null;
  if(hand)for(let k=0;k<w*h;k++)if(m[k]&4)for(let t=0;t<4;t++)hand.data[k*4+t]=d[k*4+t];
  if(L.a&&cl){const V=[];for(let k=0;k<w*h;k+=3)if(m[k]&1)V.push(Math.max(d[k*4],d[k*4+1],d[k*4+2]));V.sort((a,b)=>a-b);const rf=Math.max(40,V[V.length*.72|0]||160);for(let k=0;k<w*h;k++)if(m[k]&1){const s=Math.max(.16,Math.min(1.3,Math.max(d[k*4],d[k*4+1],d[k*4+2])/rf));for(let t=0;t<3;t++)d[k*4+t]=Math.min(255,cl.m[t]*s*.82+d[k*4+t]*.18)}}
  else if(cl){const W1=Math.max(2,x1-x0+5),H1=Math.max(2,y1-y0+5),t=mkC(W1,H1),tx=t.getContext('2d',{willReadFrequently:true});tx.imageSmoothingQuality='high';tx.drawImage(cl.c,0,0,W1,H1);const T=tx.getImageData(0,0,W1,H1).data,X0=x0-2,Y0=y0-2,V=[];for(let k=0;k<w*h;k+=3)if(m[k]&1)V.push(Math.max(d[k*4],d[k*4+1],d[k*4+2]));V.sort((a,b)=>a-b);const rf=Math.max(40,V[V.length*.7|0]||200);
   for(let k=0;k<w*h;k++)if(m[k]&1){const X=k%w-X0,Y=(k/w|0)-Y0,s=Math.max(.2,Math.min(1.18,.45+.62*Math.max(d[k*4],d[k*4+1],d[k*4+2])/rf)),j=X>=0&&Y>=0&&X<W1&&Y<H1?(Y*W1+X)*4:-1;for(let t=0;t<3;t++)d[k*4+t]=Math.min(255,(j<0?cl.m[t]:T[j+t])*s)}}
- if(wi&&act<2)for(let k=0;k<w*h;k++)if(m[k]&2)d[k*4+3]=0;
- b.putImageData(D,0,0);const sp=WSP.has(L.wep),z=(sp?104:78)*(L.k.startsWith('hero5')?1.12:1)*(q.H/180),dir=q.map[i],bk=dir=='n'||dir=='nw'||dir=='ne',gx=sp?.42:.27,gy=sp?.58:.73,wd=(px,py,a)=>{x.save();x.translate(WRP+px,WRP+py);x.rotate((a+45)*Math.PI/180);x.drawImage(wi,-gx*z,-gy*z,z,z);x.restore()};
+ // 원래 돌칼을 지운다. 칼이 몸을 가리던 자리(m 3)는 둘레의 가장 가까운 빛깔로 메운다
+ if(wi&&act<2){const F=[];for(let k=0;k<w*h;k++)if(m[k]&2){if((m[k]&3)==3)F.push(k);else d[k*4+3]=0}const N=F.map(k=>{const X=k%w,Y=k/w|0;for(let r=1;r<26;r++)for(const[a,b]of[[-r,0],[r,0],[0,-r],[0,r],[-r,-r],[r,-r],[-r,r],[r,r]]){const u=X+a,v=Y+b;if(u<0||v<0||u>=w||v>=h)continue;const j=v*w+u;if(!(m[j]&2)&&d[j*4+3]>200&&d[j*4]+d[j*4+1]+d[j*4+2]>150)return j}return-1});F.forEach((k,i)=>{const j=N[i];if(j<0)d[k*4+3]=0;else for(let t=0;t<4;t++)d[k*4+t]=d[j*4+t]})}
+ b.putImageData(D,0,0);const sp=WSP.has(L.wep),z=(sp?104:78)*(L.k.startsWith('hero5')?1.12:1)*(q.H/180),dir=q.map[i],bk=dir=='n'||dir=='nw'||dir=='ne',gx=sp?.42:.27,gy=sp?.58:.73,wd=(px,py,a,up)=>{x.save();x.translate(WRP+px,WRP+py);x.rotate((a+45)*Math.PI/180);if(up){x.beginPath();x.moveTo(-z,-z);x.lineTo(z,z);x.lineTo(z,-z);x.closePath();x.clip()}x.drawImage(wi,-gx*z,-gy*z,z,z);x.restore()};
  if(!wi)x.drawImage(body,WRP,WRP);
  else if(act==2){const l=dir=='sw'||dir=='s'||dir=='w'||dir=='nw',px=(x0+x1)/2+(l?-14:14),py=(y0+y1)/2+14,a=l?-62:-118;if(!bk)wd(px,py,a);x.drawImage(body,WRP,WRP);if(bk)wd(px,py,a)}
- else{x.drawImage(body,WRP,WRP);wd(hx,hy,sp&&!act?hx<f[4]?-100:-80:an);const hc=mkC(w,h);hc.getContext('2d',{willReadFrequently:true}).putImageData(hand,0,0);x.drawImage(hc,WRP,WRP)}
+ // 주먹을 지나는 무기: 자루 끝 쪽은 몸 뒤로, 머리 쪽은 앞으로, 그 위에 주먹
+ else{const a=sp&&!act?hx<f[4]?-100:-80:an;wd(hx,hy,a);x.drawImage(body,WRP,WRP);wd(hx,hy,a,1);const hc=mkC(w,h);hc.getContext('2d',{willReadFrequently:true}).putImageData(hand,0,0);x.drawImage(hc,WRP,WRP)}
  return o}
 // 모습 하나를 마련한다. 돌려주는 값: 인물 키 (예: w38_3). 아직 준비가 안 됐으면 원래 키
 function wearLook(k,wep,arm,me){let A=null;if(me&&WA38[arm]&&HR38&&LZ){const n=k+'_'+WA38[arm][0],z=LZ['h_'+n];if(z&&WR38[n]&&!z.bad){if(!CUST0['h_'+n])extNeed('h_'+n);else if(wrOK(n)){k=n;A=WA38[arm]}}}
@@ -5307,7 +5318,8 @@ function wearMe(){if(!S||!S.hero||!HR38)return;const k=heroNow(),b=k=='hero'||CU
 function wrFree(){const on=[...WRL.values()].find(L=>L.key==PAL.k);if(!on)return;for(const[id,L]of[...WRL])if(L!==on&&!(window.wrUsed&&wrUsed(L.key))){WRL.delete(id);delete CUST0['h_'+L.key]}for(const k in LZ||{})if(/^h_\w+_a\d$/.test(k)&&CUST0[k]&&k!='h_'+on.k&&![...WRL.values()].some(L=>L.base===CUST0[k]))lzDrop(k)}
 if(WR38){setInterval(()=>{try{wearMe()}catch(e){}},400);const h0=hud;hud=function(){try{wearMe()}catch(e){}return h0()};
  // 캐릭터 창의 큰 그림: 외형을 켰으면 입은 모습
- window.wearPic=k=>{const c=mkEl('canvas'),x=c.getContext('2d'),dpr=Math.min(3,window.devicePixelRatio||1);c.width=Math.round(190*dpr);c.height=Math.round(200*dpr);const draw=()=>{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);const q=CUST0['h_'+PAL.k]||CUST0['h_'+k]||CUST0.h_hero;if(!q)return person(x,c.width/2,c.height*.92,0,0,PAL,false,c.height/62);const[f]=frameOf(q,'sw','idle',0),f0=f.cv,s=c.height*.93/q.H,ax=f[4],ay=f[5];x.imageSmoothingQuality='high';x.drawImage(f.cv||q.cv,f.cv?0:f[0],f.cv?0:f[1],f.cv?f.cv.width:f[2],f.cv?f.cv.height:f[3],c.width*.5-ax*s,c.height*.965-ay*s,f[2]*s,f[3]*s)};draw();let n=0;const t=setInterval(()=>{if(!c.isConnected&&n>2||n++>12)return clearInterval(t);draw()},260);return c};
+ window.wearPic=k=>{const c=mkEl('canvas'),x=c.getContext('2d'),dpr=Math.min(3,window.devicePixelRatio||1);c.width=Math.round(300*dpr);c.height=Math.round(200*dpr);const draw=()=>{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);const q=CUST0['h_'+PAL.k]||CUST0['h_'+k]||CUST0.h_hero;if(!q)return person(x,c.width/2,c.height*.92,0,0,PAL,false,c.height/62);const[f]=frameOf(q,'sw','idle',0),f0=f.cv,s=c.height*.93/q.H,ax=f[4],ay=f[5],mx=c.width*.5+(ax-Math.min(f[2]-ax,q.H*.36))/2*s; // 무기까지 넣어 가운데에 놓는다 (무기가 칸 밖으로 잘리지 않게)
+  x.imageSmoothingQuality='high';x.drawImage(f.cv||q.cv,f.cv?0:f[0],f.cv?0:f[1],f.cv?f.cv.width:f[2],f.cv?f.cv.height:f[3],mx-ax*s,c.height*.965-ay*s,f[2]*s,f[3]*s)};draw();let n=0;const t=setInterval(()=>{if(!c.isConnected&&n>2||n++>12)return clearInterval(t);draw()},260);return c};
  window.wearRow=draw=>{const r=mkEl('div',null,'pt38'),b=btn(wearOn()?'켜짐':'꺼짐',()=>{snd('tap');if(S.fl.nw)delete S.fl.nw;else S.fl.nw=1;save();wearMe();draw()});r.style.background='rgba(0,0,0,.2)';r.style.borderColor='rgba(201,162,94,.4)';r.append(mkEl('span','장비 모습을 캐릭터에 보이기'),b);return r}}
 
 /* ---------- v3.8 펫의 성장률 ----------
@@ -6130,7 +6142,7 @@ function lv1Wait(f){const b=B;let left=LV1W.wait*1000,l=0,done=0;b.man=1;b.lv1=1
  // 명령을 고를 수 있게 된 때부터 센다
  iv=setInterval(()=>{if(B!=b||!b.man)return end(0);const t=performance.now();if(!pending||document.hidden){l=0;return}if(l)left-=t-l;l=t;n.textContent=Math.max(1,Math.ceil(left/1000));if(left<=0)end(1)},100);
  n.textContent=Math.ceil(left/1000);addEventListener('pointerdown',tap,true);addEventListener('keydown',tap,true)}
-{const a0=autoMeet;autoMeet=async function(foes,boss){const f=!boss&&!B.test&&!S.ao.nw1&&autoOn()&&S.pets.length<5&&!foes.some(f=>f.shy)&&foes.filter(f=>f.lv==1).sort((a,b)=>rar(b.id)-rar(a.id))[0];if(f)return lv1Wait(f);return a0(foes,boss)}}
+{const a0=autoMeet;autoMeet=async function(foes,boss){const f=!boss&&!B.test&&!S.ao.nw1&&autoOn()&&!fzOn()&&S.pets.length<5&&!foes.some(f=>f.shy)&&foes.filter(f=>f.lv==1).sort((a,b)=>rar(b.id)-rar(a.id))[0];if(f)return lv1Wait(f);return a0(foes,boss)}}
 
 /* ---------- 1레벨 짐승 ---------- 포획용이라 드물게만 나온다. 굴, 신전, 사냥터에는 안 나온다(2레벨부터). 귀한 펫일수록 더 드물다 (V38.lv1.rate: 희귀도마다 한 마리가 1레벨일 확률)
    지역이나 밤 짐승의 표가 정한 레벨 위에 마지막으로 정한다 */
@@ -6140,7 +6152,10 @@ const lv1Dun=M=>!!(M.cave||M.base38||M.hg||!M.land),lv1P=(M,id)=>lv1Dun(M)?0:LV1
 const lvPack=(M,fs)=>{const A=M.enc,up=M.hg?0:shift(S.map),lo=A.lv[0]+up,hi=A.lv[1]+up,C=fs.filter(f=>f.lv>1&&!f.rare).map(f=>f.lv);let L=C.length?pick(C):ri(lo,hi);if(!C.length&&S.hero.lv<=3)L=Math.min(L,S.hero.lv+1);L=Math.max(2,Math.min(LVMAX,L));const a=Math.max(2,Math.min(L,Math.max(L-1,lo))),b=Math.min(LVMAX,Math.max(L,Math.min(L+1,hi)));return[a,b]};
 const lv1Fix=(M,fs)=>{const[a,b]=M.hg?[2,LVMAX]:lvPack(M,fs);fs.forEach((f,i)=>{const lv=!f.shy&&Math.random()<lv1P(M,f.id)?1:f.lv>=a&&f.lv<=b?f.lv:M.hg?2:ri(a,b);if(lv==f.lv)return;const n=f.shy?mkShy(f.id,lv):mk(f.id,lv);n.w=1;n.t=f.t;if(f.rare)n.rare=1;n.hp=st(n).mhp;fs[i]=n});return fs};
 // 다른 규칙이 모두 끝난 뒤에 감싼다
-setTimeout(()=>{const w0=wild;wild=function(M){return lv1Fix(M,w0(M))}},0);
+setTimeout(()=>{for(const k of FZ38.maps)if(MAPS[k])MAPS[k].xp38=FZ38.xp;const w0=wild;wild=function(M){return fzOn()?fzFix(M,w0(M)):lv1Fix(M,w0(M))}},0);
+/* 처음 사냥터 (V38.first): 1레벨이 흔하고 모두 약하다. 레벨은 내 레벨을 넘지 않는다(1레벨일 때만 2까지). 환생한 뒤에는 보통 규칙을 쓴다 */
+const FZ38=window.V38&&V38.first||{maps:[]},fzOn=()=>FZ38.maps.includes(S.map)&&!S.fl.rb;
+const fzFix=(M,fs)=>{const l=S.hero.lv,p=FZ38.one[Math.min(l,FZ38.one.length)-1],top=Math.max(2,Math.min(M.enc.lv[1],l));return fs.map(f=>{const lv=f.rare?Math.min(f.lv,l+1):Math.random()<p?1:ri(2,top),n=mk(f.id,lv);n.w=1;if(f.rare)n.rare=1;n.t={...(f.t||{}),hp:(f.t&&f.t.hp||1)*FZ38.hp,atk:(f.t&&f.t.atk||1)*FZ38.atk};n.hp=st(n).mhp;return n})};
 
 /* ---------- 펫 꺼내기 ----------
    앞에 선 펫이 쓰러지면 저절로 바뀌지 않는다. 주인공이 자기 차례에 「펫」을 골라 다음 펫을 꺼낸다(자동 전투도 같다). B.out: {u 나오는 펫, t0} */
