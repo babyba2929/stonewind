@@ -24,7 +24,7 @@ s.tune('fls',Zt,65,1.3,.7);s.tune('sv',Zt,65,.75,.55,leg=.03,sw=0)
 for b,x,l,n in s.CH:
     z=s.sec[b-1];r=s.low(n,33);t=s.tones(n,57,74);e=s.E[b-1]
     for o in range(0,int(l),3):
-        T=s.T(b,x+o);m.note('cbp',r if (o+x)%6==0 else (s.tones(n,r+5,r+11) or [r])[0],T,.5,.75,.95)
+        T=s.T(b,x+o);m.note('cbp',r if (o+x)%6==0 else (s.tones(n,r+5,r+11) or [r])[0],T,.5,.75,.6)
         for q in t[:3]: m.note('pz',q,T+2*U,.3,.6,.4)
         if z!='a': m.note('vcp',r+12,T,.4,.6,.45)
     if z in'bz':
@@ -41,7 +41,7 @@ for b in range(1,s.N+1):
     for x,g in pat: m.hit(f'Tamb1-Hit_v{2 if x in(0,3) else 1}_rr*',s.T(b,x),g*k,.4,.3)
     if b>=9 and z!='c':
         for x,g in((0,.26),(2,.14),(3,.2),(5,.16)): m.hit('Conga-Tap1_v1_rr*' if x in(2,5) else 'Quinto-HitN_v1_rr*',s.T(b,x),g*.7,-.2,.25)
-    if z=='c' or 49<=b<=64: m.hit('BDrumNewhit_v3_rr*',s.T(b),.34,0,.35);m.hit('BDrumNewhit_v2_rr*',s.T(b,3),.2,0,.35)
+    if z=='c' or 49<=b<=64: m.hit('BDrumNewhit_v3_rr*',s.T(b),.22,0,.35);m.hit('BDrumNewhit_v2_rr*',s.T(b,3),.2,0,.35)
     if b%4==1: m.hit('Triangle3-HitFM_v1*',s.T(b),.09,.4,.5)
 for i,q in enumerate(['D4','F#4','G4','B4','D5','G5']): m.note('harp',q,s.T(32,i),1.0,.6,.7)
 for i,q in enumerate(['F#4','B4','D#5','F#5','B5','D#6']): m.note('harp',q,s.T(48,i),1.0,.6,.7)
