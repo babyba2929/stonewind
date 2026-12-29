@@ -4,7 +4,7 @@ from orch import *
 pc=lambda s:nt(s+'4')%12
 NM=['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B']
 def chord(n):
-    base,_,bass=n.partition('/');m=re.match(r'([A-G][#b]?)(m?)(7?)$',base);r=pc(m[1]);t=[r,(r+(3 if m[2] else 4))%12,(r+7)%12]+([(r+10)%12] if m[3] else []);return (pc(bass) if bass else r),t
+    base,_,bass=n.partition('/');m=re.match(r'([A-G][#b]?)(m(?!aj))?(maj7|add9|7)?$',base);r=pc(m[1]);t=[r,(r+(3 if m[2] else 4))%12,(r+7)%12]+([(r+{'7':10,'maj7':11,'add9':2}[m[3]])%12] if m[3] else []);return (pc(bass) if bass else r),t
 def part(L,a,b,bpb):
     """가락에서 a마디 뒤부터 b마디까지"""
     o=[];x=0
@@ -96,6 +96,7 @@ class Band:
                 if nt(q)%12 not in p and l*s.u>=.6:o.append(f'{b}마디 {q}/{c}'+('!' if any((nt(q)-y)%12==1 for y in p) else ''))
             x+=l
         print(nm,'마디',x/s.bpb,'화음 밖:',', '.join(o) or '없음')
-    def out(s,path,parts,wet=.72,rt=2.1,air=.45):
+    def out(s,path,parts,wet=.72,rt=2.1,air=.45,mg=1):
+        s.ml.d*=mg;s.ml.w*=mg
         for nm,a,b in parts:print(nm,'가락-반주',round(s.rs(s.ml,a,b)-s.rs(s.m,a,b),1),'dB')
         s.m.d+=s.ml.d;s.m.w+=s.ml.w;y=master(s.m,s.len,wet=wet,rt=rt,air=air);sf.write(path,y,SR,subtype='PCM_16');print(round(s.len,2),'초 peak',round(float(abs(y).max()),3))

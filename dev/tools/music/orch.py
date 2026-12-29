@@ -10,15 +10,22 @@ def nt(s):
 I={'vn':('Strings/Violin Section/susVib',2,-.38,.34,1.0,.09,.35),'vns':('Strings/Violin Section/Spic',2,-.38,.3,1,.0,.12),'va':('Strings/Viola Section/susvib',2,-.05,.34,.9,.1,.35),'vas':('Strings/Viola Section/spic',2,.05,.3,.95,0,.12),
  'vc':('Strings/Cello Section/susvib',2,.34,.3,1.0,.08,.35),'vcs':('Strings/Cello Section/spic',2,.34,.28,1,0,.12),'vcp':('Strings/Cello Section/pizzT',2,.3,.34,1,0,.9),'cb':('Strings/Solo Contrabass/SusVib',2,.42,.26,.95,.06,.3),'harp':('Strings/Harp',1,-.5,.4,.85,0,1.6),
  'hn':('Brass/F Horn/sus',2,-.22,.46,1.0,.05,.3),'tb':('Brass/Tenor Trombone/sus',2,.28,.38,.8,.04,.25),'tu':('Brass/Tuba/sus',2,.2,.34,.8,.04,.25),'tp':('Brass/Trumpet/sus',2,.18,.42,.75,.03,.25),
- 'fl':('Woodwinds/Flute/susvib',2,-.12,.42,.85,.05,.25),'ob':('Woodwinds/Oboe/Vib',2,.14,.4,.7,.04,.25),'mb':('Percussion/Marimba',1,-.3,.34,.7,0,.6),'cl':('Woodwinds/Clarinet/susLong',2,.1,.38,.8,.05,.25),'gl':('Percussion/Glock',2,.3,.5,.35,0,2.5)}
+ 'fl':('Woodwinds/Flute/susvib',2,-.12,.42,.85,.05,.25),'ob':('Woodwinds/Oboe/Vib',2,.14,.4,.7,.04,.25),'mb':('Percussion/Marimba',1,-.3,.34,.7,0,.6),'cl':('Woodwinds/Clarinet/susLong',2,.1,.38,.8,.05,.25),'sv':('Strings/Solo Violin/Arco Vib',1,-.15,.36,1,.012,.1),'svs':('Strings/Solo Violin/spic',2,-.15,.34,1,0,.12),'pz':('Strings/Violin Section/Pizz',2,-.3,.34,1,0,.6),'cbp':('Strings/Solo Contrabass/Pizz',2,.2,.24,1,0,.7),
+ 'vnt':('Strings/Violin Section/Trem',2,-.4,.45,.8,.4,.6),'vat':('Strings/Viola Section/trem',2,.2,.42,.8,.4,.6),'pic':('Woodwinds/Piccolo/Sus',2,.2,.42,.6,.015,.08),'bn':('Woodwinds/Bassoon/vib',2,-.2,.34,1,.03,.12),'fls':('Woodwinds/Flute/stac',2,.15,.4,.8,0,.12),
+ 'pn':('Keys/Upright Piano',0,-.12,.4,.95,0,.5),
+ 'gl':('Percussion/Glock',2,.3,.5,.35,0,2.5)}
 _S={}
 def bank(k):
     if k in _S:return _S[k]
     B={}
+    if k=='pn': # 피아노는 파일 이름의 번호가 건반 자리다 (MappingChart.txt)
+        for f in sorted(glob.glob(R+I[k][0]+'/Player_dyn*.wav')):
+            q=re.search(r'dyn(\d)_rr\d_(\d+)',f);B.setdefault(21+2*int(q[2]),{}).setdefault(int(q[1]),[]).append(f)
+        _S[k]=B;return B
     for f in sorted(glob.glob(R+I[k][0]+'/*.wav')):
         m=re.search(r'_([A-G]#?)(-?\d)(?=_|\.)',os.path.basename(f).replace('.wav','_.'))
         if not m:continue
-        v=re.search(r'_v(\d)',f);B.setdefault(12*(int(m[2])+I[k][1])+PC[m[1][0]]+(len(m[1])>1),{}).setdefault(int(v[1]) if v else 1,[]).append(f)
+        v=re.search(r'_v(\d)',f);B.setdefault(12*(int(m[2])+I[k][1])+PC[m[1][0]]+(len(m[1])>1),{}).setdefault(int(v[1]) if v else 2 if f.endswith('_f.wav') else 1,[]).append(f)
     _S[k]=B;return B
 _W={}
 def wav(f):
