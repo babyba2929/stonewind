@@ -1,6 +1,6 @@
 /* ---------- 원소로 이겼을 때 ---------- (12-29 사용자 요청) 때린 쪽의 원소가 맞은 쪽을 이기면 보통 타격보다 「세게 맞았다」는 느낌이 난다
    큰 그림을 덧붙여 보니 과하고 부자연스럽다고 해서, 맞은 자리에서 튀는 것(코드)과 타격감으로 바꿨다: 더 밀리고, 잠깐 멈칫하고, 흔들리고, 숫자가 원소 빛깔로 크게 뜬다
-   땅 → 물: 몸에서 빠져나온 물줄기가 발밑 땅으로 빨려 든다 / 물 → 불: 몸의 불길이 사그라들며 꺼지고 김이 크게 오른다 / 불 → 바람: 붉게 달아올랐다 식으며 연기가 나고 불씨가 꺼진다 / 바람 → 땅: 흙덩이와 먼지. 0.5초쯤. 피해와 규칙은 바꾸지 않는다 */
+   땅 → 물: 몸에서 빠져나온 물줄기가 발밑 땅으로 빨려 든다 / 물 → 불: 몸의 불길이 사그라들며 꺼지고 김이 크게 오른다 / 불 → 바람: 붉게 달아올랐다 식으며 연기가 나고 불씨가 꺼진다 / 바람 → 땅: 몸의 흙이 부스러져 흙덩이, 흙가루, 먼지가 바람에 휘날린다. 0.6~0.9초. 피해와 규칙은 바꾸지 않는다 */
 var OVN={땅:['#ffdca0','#5a3210','#e8a850'],물:['#a6e4ff','#0d3a6e','#4ab8ff'],불:['#ffc05a','#7a1a06','#ff7a2a'],바람:['#b6f8d0','#0f4a34','#6fe0a4']};
 const ovR=(a,b)=>a+Math.random()*(b-a),
  ovDrop=(x,y,k,p)=>{g.globalAlpha=k>.7?(1-k)/.3:1;const r=p.r*(1-k*.35);g.fillStyle='#1f6fb8';el(g,x,y,r*1.25,r*1.4);g.fillStyle=p.c;el(g,x,y,r,r*1.12);g.fillStyle='rgba(255,255,255,.85)';el(g,x-r*.3,y-r*.4,r*.32,r*.32)},
@@ -22,12 +22,16 @@ const ovFlame=(x,y,k,p)=>{const f=k<.2?1:1-(k-.2)/.8,h=p.r*2.6*Math.pow(f,1.25)*
  ovPull=(x,y,k,p)=>{const at=q=>{if(q<.26){const m=jE(Math.max(0,q)/.26);return[x+p.ox*m,y+p.oy*m]}const m=(q-.26)/.74,e=m*m*(1.6-.6*m),t=p.a+m*3.4*p.tw,r=(1-e);return[x+p.ox*r*Math.cos(m*2.2*p.tw)+Math.cos(t)*9*r*m,y+p.oy*r+(p.ey-y)*e+p.ox*.18*r*Math.sin(m*2.2)]};
   const[X,Y]=at(k);g.globalAlpha=k>.9?(1-k)/.1:Math.min(1,k*9);g.lineCap='round';const Q=[];for(let i=7;i>=0;i--)Q.push(at(k-i*.036)); // 꼬리는 가늘고 머리는 둥근 물방울
   for(const[c,m,o]of[['#1a5f9f',1.32,0],['#5cbdf6',1,0],['#c9efff',.5,-.22]]){g.fillStyle=c;const U=[],V=[];for(let i=0;i<8;i++){const A=Q[Math.max(0,i-1)],B1=Q[Math.min(7,i+1)],dx=B1[0]-A[0],dy=B1[1]-A[1],L=Math.hypot(dx,dy)||1,w=p.r*m*Math.pow(i/7,1.25);U.push([Q[i][0]-dy/L*w+o*p.r,Q[i][1]+dx/L*w+o*p.r]);V.unshift([Q[i][0]+dy/L*w+o*p.r,Q[i][1]-dx/L*w+o*p.r])}g.beginPath();U.concat(V).forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill();el(g,Q[7][0]+o*p.r,Q[7][1]+o*p.r,p.r*m,p.r*m)}};
-// 불이 바람을 칠 때: 0 이면 달아올랐다 식으며 연기, 1 이면 불씨가 커지며 바람에 휘날림
-var OVK={불:0};
-// 불붙은 바람결: 물결치며 흘러가고 초록에서 주황으로 물든다
-const ovGust=(x,y,k,p)=>{const M=Math.sin(k*Math.PI),n=12;g.lineCap='round';for(const[c,w]of[[k<(p.h?.62:.34)?'#4fcf98':'#e8641c',6],[k<(p.h?.62:.34)?'#eafff2':'#ffd76a',2.4]]){g.globalAlpha=M*.9;g.strokeStyle=c;g.lineWidth=w*(1-k*.4);g.beginPath();for(let i=0;i<=n;i++){const q=i/n,s=(q-1)*p.r*(.8+k*.7)+(k*3.1-.35)*p.r,b=Math.sin(q*4.2+k*7)*p.up*q,X=x+p.dx*s-p.dy*b,Y=y+p.dy*s+p.dx*b;i?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke()}},
- // 바람에 실린 불씨: 감돌며 커졌다가 날려 가며 사그라든다
- ovBlow=(x,y,k,p)=>{const at=q=>{const m=Math.max(0,q),s=Math.pow(m,1.7)*118*p.z,t=p.a+m*5.2*p.tw,r=p.w*(1-m*.45)*Math.min(1,m*5);return[x+p.ux*s+Math.cos(t)*r,y+p.uy*s*.9-m*20*p.z+Math.sin(t)*r*.55]},R=p.r*(k<.42?.5+k*1.7:1.21*(1-(k-.42)/.58)),[X,Y]=at(k);if(R<.3)return;for(let i=4;i>0;i--){const q=at(k-i*.035);g.globalAlpha=(.16+.1*(4-i));g.fillStyle='#ff7a1e';el(g,q[0],q[1],R*(1-i*.16),R*(1-i*.16))}g.globalAlpha=1;mgDot(k<.55?'#ffb52e':'#ff6418',X,Y,R*2.7);g.fillStyle=k<.6?'#ffcf4a':'#ff8a2a';el(g,X,Y,R*.95,R*.95);g.fillStyle='#fffbe0';el(g,X,Y,R*.5,R*.5)};
+// 흙덩이: 몸에서 떨어져 바람에 떠밀리며 부스러져 점점 작아지고, 지나간 자리에 흙가루를 흘린다
+const ovSoil=(x,y,k,p)=>{const at=q=>{const m=Math.max(0,(q-p.w0)/(1-p.w0)),s=(p.v*m+p.ac*m*m)*p.z;return[x+p.ux*s,y+p.uy*s*.75-(p.h+p.up*Math.sin(Math.min(1,m*1.15)*Math.PI*.8)-p.h*.8*m*m+Math.sin(m*8+p.a)*3)*p.z,m]},[X,Y,m]=at(k),R=p.r*(1-m*.62),f=k>.78?(1-k)/.22:Math.min(1,k*12),a=p.a+m*p.sp*(p.ux<0?-1:1);
+  for(let i=1;i<6;i++){const q=at(k-i*.045);if(q[2]<=.02)break;g.globalAlpha=f*(.75-i*.11);g.fillStyle=i%2?'#b98f5c':'#8a6238';const r=R*(.34-i*.03);el(g,q[0]+Math.sin(i*3.1+p.a)*R*.7,q[1]+Math.cos(i*2.3+p.a)*R*.7+i*.8,r,r)}
+  g.globalAlpha=f;for(const[c,sc,o]of[['#4a2f18',1.18,0],[p.c[0],1,0],[p.c[1],.62,-.24]]){g.beginPath();p.q.forEach((q,i)=>{const t=a+i*6.283/p.q.length,r=R*q*sc,U=X+Math.cos(t)*r+o*R,W0=Y+Math.sin(t)*r*.9+o*R;i?g.lineTo(U,W0):g.moveTo(U,W0)});g.closePath();g.fillStyle=c;g.fill()}},
+ // 흙가루 한 떼: 바람결을 타고 물결치며 흘러간다
+ ovGrain=(x,y,k,p)=>{for(const q of p.L){const m=(k-q.t)/q.d;if(m<=0||m>=1)continue;const s=(22*m+185*m*m*q.v)*p.z,b=Math.sin(m*6+q.a)*q.w*p.z*m,X=x+q.x*p.z+p.ux*s-p.uy*b,Y=y+q.y*p.z+p.uy*s*.75+p.ux*b-Math.sin(m*Math.PI)*q.u*p.z;g.globalAlpha=Math.min(1,m*7,(1-m)*2.6)*.95;const L=(1.5+m*7*q.v)*q.r*p.z*.55;g.strokeStyle=q.c;g.lineWidth=q.r*p.z;g.lineCap='round';g.beginPath();g.moveTo(X-p.ux*L,Y-p.uy*L);g.lineTo(X,Y);g.stroke()}},
+ // 옆으로 길게 끌리는 흙먼지
+ ovHaze=(x,y,k,p)=>{const s=(12*k+95*k*k*p.v)*p.z;g.globalAlpha=Math.sin(Math.min(1,k*1.1+.05)*Math.PI*.95)*p.o;const R=p.r*(.6+k*1.1);g.save();g.translate(x+p.ux*s,y+p.uy*s*.75-k*10*p.z);g.rotate(Math.atan2(p.uy*.75,p.ux));mgMist(p.c,0,0,R*1.75,R*.72);g.restore()},
+ // 휩쓸고 지나가는 바람 한 줄기
+ ovGust=(x,y,k,p)=>{const M=Math.sin(k*Math.PI),n=12;g.lineCap='round';for(const[c,w]of[['#4fcf98',6],['#f0fff6',2.5]]){g.globalAlpha=M*.9;g.strokeStyle=c;g.lineWidth=w*(1-k*.4);g.beginPath();for(let i=0;i<=n;i++){const q=i/n,s=(q-1)*p.r*(.8+k*.7)+(k*3.4-.45)*p.r,b=Math.sin(q*4.2+k*6)*p.up*q,X=x+p.dx*s-p.dy*b,Y=y+p.dy*s*.8+p.dx*b;i?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke()}};
 // 때린 쪽이 여럿이면 그 가운데 이기는 원소 하나
 const ovBy=f=>{const d=bSt(f.u).el;return(f.us||[f.by]).find(u=>u&&u!==f.u&&EL[bSt(u).el]&&EL[bSt(u).el].beats==d)};
 function ovHit(f,tm){if(!B)return;const by=ovBy(f);if(!by)return;const n=bSt(by).el;f.ov=n;if(!jOn())return;const b=bx(f.u),a=bx(by),z=Math.min(1.7,(f.u.hero?1:SP[f.u.id].z)*(B.boss&&B.foes.includes(f.u)?1.8:1)),x=b.x,y=b.y-27*z,D=Math.hypot(b.x-a.x,b.y-a.y)||1,ux=(b.x-a.x)/D,uy=(b.y-a.y)/D,A=Math.atan2(uy,ux),C=OVN[n],P=JU.P;
@@ -39,9 +43,11 @@ function ovHit(f,tm){if(!B)return;const by=ovBy(f);if(!by)return;const n=bSt(by)
  else if(n=='물'){P.push({f:ovCoal,x,y:y+6*z,r:44*z,t0:tm+20,d:640});for(let i=0;i<10;i++)P.push({f:ovFlame,x:x+((i*7%10)-4.5)*7.4*z+ovR(-3,3)*z,y:b.y-(i%3)*ovR(8,15)*z,r:ovR(11,17)*z*(i%3?.86:1),a:ovR(0,6),t0:tm+ovR(0,30),d:ovR(560,780)});
   for(let i=0;i<8;i++)P.push({f:ovDrop,x:x+ovR(-26,26)*z-ux*18*z,y:y-ovR(34,58)*z,vx:ux*.05,vy:.05,g:.0006,r:ovR(3,5)*z,c:i%2?'#6cc4f7':'#c4ecff',t0:tm+i*14,d:ovR(210,280)});
   fly(12,ovPuff,.005,.03,3.1,{up:.085,dl:150,sx:34,sy:20,d0:560,d1:960,r0:12,r1:21,o:.8,c:['#ffffff','#eef3f6','#d8e0e6']})}
- else if(n=='불'&&OVK.불){ // 불씨가 바람을 타고 커지며 휘날린다
-  for(let i=0;i<5;i++)P.push({f:ovGust,x:x-ux*26*z,y:y+(i-2)*13*z,r:56*z,dx:ux,dy:uy,up:(i%2?1:-1)*ovR(7,14)*z,t0:tm+[0,90,40,150,220][i],d:ovR(520,660),h:i%2});
-  for(let i=0;i<16;i++)P.push({f:ovBlow,x:x+ovR(-16,16)*z,y:y+ovR(-14,16)*z,r:ovR(3.8,7.6)*z,ux,uy,z,a:i*2.4,w:ovR(9,24)*z,tw:i%2?1:-1,t0:tm+i*17,d:ovR(560,820)});fly(4,ovPuff,.04,.1,.6,{up:.05,dl:260,d0:420,d1:620,r0:9,r1:14,o:.4,c:['#5a4f4b','#7d706a']})}
  else if(n=='불'){P.push({f:ovCoal,x,y,r:40*z,t0:tm+20,d:560});fly(9,ovEmber,.01,.05,3.1,{up:.055,sx:32,sy:20,g:.00004,d0:560,d1:860,r0:2.4,r1:4.2,c:['#ff8a2a']});fly(11,ovPuff,.005,.03,3.1,{up:.08,dl:90,sx:32,sy:18,d0:560,d1:940,r0:11,r1:19,o:.66,c:['#4e4644','#6d625e','#857a75']})}
- else{fly(11,ovClod,.12,.3,.75,{up:.07,g:.0004,d0:360,d1:540,r0:2.8,r1:6,c:['#a8743c','#c79a60','#8a5c30']});fly(5,ovPuff,.08,.17,.7,{up:.02,d0:420,d1:600,r0:13,r1:20,o:.6,c:['#cfae7c','#b8935e']});for(let i=0;i<3;i++)P.push({f:ovWind,x:x+(-14*ux)*z,y:y+(i-1)*15*z,vx:ux*.26,vy:uy*.26,r:46*z,dx:ux,dy:uy,t0:tm+i*30,d:260})}}
+ else{const C2=[['#8f6638','#c49a60'],['#7a5430','#a87c48'],['#a37a4a','#d6b27c']],W0={x,ux,uy,z};
+  for(let i=0;i<11;i++)P.push({f:ovHaze,...W0,x:x+ovR(-24,24)*z,y:y+ovR(-16,24)*z,vx:0,vy:0,r:ovR(15,24)*z,v:ovR(.75,1.35),o:i%3==1?.62:.82,c:['#efdcb4','#7a5228','#dcc08e'][i%3],t0:tm+i*30,d:ovR(560,820)});
+  for(let i=0;i<3;i++)P.push({f:ovGust,x:x-ux*22*z,y:y+(i-1)*19*z,r:54*z,dx:ux,dy:uy,up:(i%2?1:-1)*ovR(6,12)*z,t0:tm+[0,90,180][i],d:ovR(430,560)});
+  P.push({f:ovGrain,...W0,y,t0:tm,d:980,L:Array.from({length:62},(_,i)=>({x:ovR(-28,28),y:ovR(-22,26),t:ovR(0,.5),d:ovR(.38,.5),v:ovR(.6,1.15),a:ovR(0,6),w:ovR(3,13),u:ovR(2,18),r:ovR(1.9,4.3),c:['#7a5228','#a87c48','#54371a','#e2c794'][i%4]}))});
+  for(let i=0;i<10;i++){const t=i*2.4;P.push({f:ovSoil,...W0,x:x+Math.cos(t)*ovR(6,26)*z,y:b.y+ovR(-3,4)*z,h:ovR(6,44),r:(i<4?ovR(5.4,7.6):ovR(3.4,5))*z,c:C2[i%3],q:Array.from({length:8},()=>ovR(.74,1.12)),a:t,w0:ovR(.02,.2),v:ovR(18,40),ac:ovR(70,125),up:ovR(8,26),sp:ovR(4,8),t0:tm+i*12,d:ovR(660,880)})}}
+}
 {const h0=jHit;jHit=function(f,tm){h0(f,tm);try{ovHit(f,tm)}catch(e){}}}
