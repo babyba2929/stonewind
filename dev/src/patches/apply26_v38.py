@@ -479,8 +479,8 @@ one("const t=H*.05,bt=H*(W<600?.3:.14)", "const t=H*(W<600?.05:.065),bt=H*(W<600
 # 오른쪽 위 명령창에 우리 편이 가리면 왼쪽 빈자리만큼 옮긴다
 one("const a=bSafe();return a.x+a.w/2-((B.box[0]+B.box[2])/2-360)*bZ()}", "const a=bSafe(),z=bZ(),x0=a.x+a.w/2-((B.box[0]+B.box[2])/2-360)*z+(W>=600&&B.ex&&B.ex.length>=3?Math.min(130,Math.max(0,(a.w-(B.box[2]-B.box[0])*z)/2))+(BF38.big.us[3]||0)*z:0);return x0-bHide(x0,z)}") # 넷 이상이면 오른쪽에 맞춘다. 짐승이 몇 마리든 우리 팀은 같은 자리에 선다 (form.big.us 의 넷째 값은 여백 안으로 더 들어가는 폭)
 one("const bSafe=()=>", """let BHK=null,BHV=0;
-// 서 있는 그림의 진짜 키와 오른쪽 폭 [위로, 오른쪽으로]. 그림이 아직 없으면 0 을 돌려 어림값을 쓰게 한다
-const BBD={};let BBC=null;function bBody(id){if(BBD[id])return BBD[id];try{const c=BBC||(BBC=document.createElement('canvas')),n=240;c.width=c.height=n;const x=c.getContext('2d',{willReadFrequently:true});mon(x,id,n/2,n-20,1.25,-1,0,false,false,true,0,null);const d=x.getImageData(0,0,n,n).data;let t=n,r=0;for(let i=3,k=0;i<d.length;i+=4,k++)if(d[i]>120){const y=k/n|0,X=k%n;if(y<t)t=y;if(X>r)r=X}if(t>=n)return 0;const v=[n-20-t,r-n/2];if(CUST[id])BBD[id]=v;return v}catch(e){return 0}}
+// 서 있는 그림의 진짜 키와 폭 [위로, 오른쪽으로, 왼쪽으로]. 그림이 아직 없으면 0 을 돌려 어림값을 쓰게 한다
+const BBD={};let BBC=null;function bBody(id){if(BBD[id])return BBD[id];try{const c=BBC||(BBC=document.createElement('canvas')),n=240;c.width=c.height=n;const x=c.getContext('2d',{willReadFrequently:true});mon(x,id,n/2,n-20,1.25,-1,0,false,false,true,0,null);const d=x.getImageData(0,0,n,n).data;let t=n,r=0,l=n;for(let i=3,k=0;i<d.length;i+=4,k++)if(d[i]>120){const y=k/n|0,X=k%n;if(y<t)t=y;if(X>r)r=X;if(X<l)l=X}if(t>=n)return 0;const v=[n-20-t,r-n/2,n/2-l];if(CUST[id])BBD[id]=v;return v}catch(e){return 0}}
 function bHide(x0,z){if(W<600)return 0;if(BHK&&BHK[0]==B.box&&BHK[1]==W&&BHK[2]==H)return BHV;const PL=W-240,PB=Math.min(142,H*.4),y0=bY(),big=B.ex&&B.ex.length>=3;let m=0;for(const u of[S.hero,...B.pets,...bExU()]){const b=bx(u),q=u.hero?1.2:SP[u.id].z*(CUST[u.id]?.o.s||1),e=big&&!u.hero&&bBody(u.id),top=y0+(b.y-(e?e[0]:q*62)-250)*z,r=x0+(b.x+(e?e[1]:q*60)-360)*z;if(top<PB&&r>PL)m=Math.max(m,r-PL)}
  BHK=[B.box,W,H];return BHV=Math.max(0,Math.min(m,x0+(B.box[0]-360)*z-6))}
 const bSafe=()=>""")
