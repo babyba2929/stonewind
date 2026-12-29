@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-29 20:02 KST'</script>
+<script>window.__BUILD='2026-12-29 21:26 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -1856,7 +1856,7 @@ async function battle(foes,boss,opt={}){mode='battle';held=null;const hero=S.her
  const cnt={};foes.forEach(f=>cnt[f.id]=(cnt[f.id]||0)+1);const seen={};foes.forEach(f=>{if(cnt[f.id]>1){seen[f.id]=(seen[f.id]||0)+1;f.nick=SP[f.id].n+' '+'ABCDE'[seen[f.id]-1]}});
  B={foes,boss,opt,bp:opt.bp||null,area:opt.area||S.map,ft:[],fx:[],rp:S.ride?activePet():null,pets:[],ex:opt.ex||[],test:opt.test,fm:opt.rows||bRows(boss),round:1,pmax:opt.pets||1};AUTO.go=0;{const a=S.pets.find(p=>p.fgt&&p.hp>0&&p!=B.rp)||(B.rp?null:activePet());if(a)B.pets.push(a);for(const q of S.pets)if(q.hp>0&&q!=B.rp&&!B.pets.includes(q)&&B.pets.length<B.pmax)B.pets.push(q)}rideBox();place();ui();
  const alive=()=>foes.filter(f=>f.hp>0);
- const pickFoe=async(a=alive())=>{if(a.length==1)return a[0];log('노릴 상대를 누르자.');B.tg=a;const i=await choose([...a.map(f=>`${nm(f)} Lv${f.lv}`),'뒤로']);B.tg=null;return a[i]||null};
+ const pickFoe=async(a=alive())=>{if(a.length==1&&autoOn())return a[0];log('노릴 상대를 누르자.');B.tg=a;const i=await choose([...a.map(f=>`${nm(f)} Lv${f.lv}`),'뒤로']);B.tg=null;return a[i]||null};
  cryMeet(foes,boss);await msg(boss||opt.intro?(opt.intro||'붉은 산의 주인 타오름이 덤벼든다!'):`야생의 ${nm(foes[0])}${foes.length>1?' 무리가':j(nm(foes[0]),'이','가')} 나타났다!`,1000);await autoMeet(foes,boss);
  const end=async r=>{
   if(r!='win')await lookEnd(r);

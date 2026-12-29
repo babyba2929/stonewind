@@ -517,6 +517,8 @@ one("const capRate=t=>Math.min(.95,", "const capRate=t=>window.GD39&&GD39.cap()&
 one("for(;;){if(autoOn()){acts.push(autoPet(pet,alive()));break}", "for(;;){if(autoOn()||ha.t=='cap'&&window.GD39&&GD39.cap()){acts.push(autoPet(pet,alive()));break}")
 # 새 게임은 맨손으로 시작한다. 첫 무기는 나무 몽둥이, 돌도끼는 첫 사냥을 마친 뒤 (12-29 사용자)
 one("hp:44,wep:'club',arm:'none'", "hp:44,wep:'none',arm:'none'")
+# 직접 명령할 때는 상대가 한 마리여도 눌러서 고른다 (12-29 사용자). 자동일 때만 바로 고른다
+one("const pickFoe=async(a=alive())=>{if(a.length==1)return a[0];", "const pickFoe=async(a=alive())=>{if(a.length==1&&autoOn())return a[0];")
 # 짐승의 기술은 보스만 쓴다. 나머지 짐승, 결투와 투기장의 상대, 보스 곁의 부하는 기본 공격만 한다 (12-29 사용자)
 one("t:(f.lv>=4&&Math.random()<(boss?.4:.25))?'skill':'atk'", "t:f.lv>=4&&bossOf(f)&&Math.random()<.4?'skill':'atk'")
 one("async function foeAct(u,a,al,boss,opt){if(!al.length)return;", "// 이 전투의 진짜 보스인가. 이야기 전투(sy38)는 이름 있는 한 마리만 보스로 친다\nconst bossOf=u=>!!(B&&B.boss&&B.foes[0]===u&&(B.opt.id!='sy38'||B.foes.length==1&&(B.opt.title||B.opt.bp)));\nasync function foeAct(u,a,al,boss,opt){if(!al.length)return;if(!bossOf(u))return hit(u,foeTg(al),1);")
