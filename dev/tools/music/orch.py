@@ -8,7 +8,7 @@ def nt(s):
     m=re.match(r'([A-G])([#b]?)(-?\d)$',s);return 12*(int(m[3])+1)+PC[m[1]]+{'#':1,'b':-1,'':0}[m[2]]
 # 이름: 폴더, 파일 이름의 옥타브에 더할 수, 좌우, 울림, 기본 크기, 시작과 끝의 길이(초)
 I={'vn':('Strings/Violin Section/susVib',2,-.38,.34,1.0,.09,.35),'vns':('Strings/Violin Section/Spic',2,-.38,.3,1,.0,.12),'va':('Strings/Viola Section/susvib',2,-.05,.34,.9,.1,.35),'vas':('Strings/Viola Section/spic',2,.05,.3,.95,0,.12),
- 'vc':('Strings/Cello Section/susvib',2,.34,.3,1.0,.08,.35),'vcs':('Strings/Cello Section/spic',2,.34,.28,1,0,.12),'cb':('Strings/Solo Contrabass/SusVib',2,.42,.26,.95,.06,.3),'harp':('Strings/Harp',1,-.5,.4,.85,0,1.6),
+ 'vc':('Strings/Cello Section/susvib',2,.34,.3,1.0,.08,.35),'vcs':('Strings/Cello Section/spic',2,.34,.28,1,0,.12),'vcp':('Strings/Cello Section/pizzT',2,.3,.34,1,0,.9),'cb':('Strings/Solo Contrabass/SusVib',2,.42,.26,.95,.06,.3),'harp':('Strings/Harp',1,-.5,.4,.85,0,1.6),
  'hn':('Brass/F Horn/sus',2,-.22,.46,1.0,.05,.3),'tb':('Brass/Tenor Trombone/sus',2,.28,.38,.8,.04,.25),'tu':('Brass/Tuba/sus',2,.2,.34,.8,.04,.25),'tp':('Brass/Trumpet/sus',2,.18,.42,.75,.03,.25),
  'fl':('Woodwinds/Flute/susvib',2,-.12,.42,.85,.05,.25),'ob':('Woodwinds/Oboe/Vib',2,.14,.4,.7,.04,.25),'gl':('Percussion/Glock',2,.3,.5,.35,0,2.5)}
 _S={}
@@ -56,7 +56,7 @@ def hall(rt=2.6,pre=.022,seed=3):
         for d,g in((.013,.5),(.021,.42),(.034,.36),(.047,.27),(.061,.2)): y[int((d+c*.0031)*SR)]+=g*8
         o[int(pre*SR):,c]=y
     return o/np.sqrt((o**2).sum(0))
-def master(m,loop,wet=1.0,peak=.89,rms=.105):
+def master(m,loop,wet=1.0,peak=.89,rms=.105,rt=2.6,air=0):
     """울림을 더하고, loop 초를 넘는 꼬리를 앞머리에 겹쳐 이음매 없이 되풀이되게 한다"""
-    h=hall();o=m.d.astype(np.float64).copy();v=np.stack([fftconvolve(m.w[:,c],h[:,c])[:m.n] for c in(0,1)],1);o+=v*wet;L=int(loop*SR);y=o[:L].copy();tail=o[L:];y[:len(tail)]+=tail[:L]
-    y=sosfilt(butter(2,32,'high',fs=SR,output='sos'),y,axis=0);y*=rms/np.sqrt((y**2).mean());th=.62;a=np.abs(y);y=np.where(a>th,np.sign(y)*(th+(peak-th)*np.tanh((a-th)/(peak-th))),y);return y.astype(np.float32)
+    h=hall(rt);o=m.d.astype(np.float64).copy();v=np.stack([fftconvolve(m.w[:,c],h[:,c])[:m.n] for c in(0,1)],1);o+=v*wet;L=int(loop*SR);y=o[:L].copy();tail=o[L:];y[:len(tail)]+=tail[:L]
+    y=sosfilt(butter(2,32,'high',fs=SR,output='sos'),y,axis=0);y=y+air*sosfilt(butter(1,3200,'high',fs=SR,output='sos'),y,axis=0);y*=rms/np.sqrt((y**2).mean());th=.62;a=np.abs(y);y=np.where(a>th,np.sign(y)*(th+(peak-th)*np.tanh((a-th)/(peak-th))),y);return y.astype(np.float32)
