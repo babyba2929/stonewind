@@ -1,0 +1,15 @@
+// 펫 버리기: 펫 창에서 버리면 내 옆에 서 있고, 누르면 걸어가서 다시 데려온다. 저장하고 다시 열어도 그대로. 마지막 한 마리와 가득 찼을 때
+module.exports=async(ev,p,W)=>{const bad=[],ck=(n,v)=>{console.log(v?'  좋음':'  나쁨',n);if(!v)bad.push(n)},shot=n=>p.screenshot({path:`/tmp/sw/dp_${n}.png`});
+ const clk=async t=>{const r=await ev(t=>{const b=[...document.querySelectorAll('#win button')].filter(b=>b.textContent==t&&!b.disabled).pop();if(!b)return null;const q=b.getBoundingClientRect();return[q.left+q.width/2,q.top+q.height/2]},t);if(r)await p.touchscreen.tap(...r);await W(350);return!!r};
+ const tapN=async()=>{const r=await ev(()=>{const n=MAPS[S.map].npcs.find(n=>n.dp);if(!n)return null;const[cx,cy]=iso(n.x,n.y),c=cv.getBoundingClientRect(),X=(cx+cam.x)*ZM,Y=(cy-22+cam.y)*ZM;return[c.left+X*c.width/W,c.top+Y*c.height/H]});if(!r)return 0;await p.touchscreen.tap(...r);return r};
+ for(const[m,x,y]of[['fr_ash',14,16],['grass',0,0],['fr_vil',22,26]]){await ev(([m,x,y])=>{winShut();if(pending)pending.children[0].click();window.GDOFF=1;S.fl={tr:'f',f0:9,hc:'hero',st0:'neukdae_f',mu38:1,rwy:1,g39h:1,g39s:1};S.q=3;S.hero.lv=9;S.hero.ea=[0,0,10,0];S.box=[];S.pets=[mk('neukdae_f',9),mk('dotoram_e',4),mk('gaegol_f',5)];S.act=0;S.ride=false;S.map=m;if(m=='grass'){const q=zonePt('grass');x=q.x;y=q.y}S.x=S.fx=x;S.y=S.fy=y;mv=null;path=[];dest=null;S.safe=999;S.tips={};mode='map';idle();dpSync(1)},[m,x,y]);await W(1500);
+  await ev(()=>{sys(()=>petMenu())});await W(700);if(m=='fr_ash')await shot('win');await ev(()=>{document.querySelectorAll('#win .pr38')[1].click()});await W(200);await clk('버리기');if(m=='fr_ash')await shot('ask');await clk('버리기');await W(900);
+  const a=await ev(()=>[S.pets.map(q=>q.id).join(),(S.fl.dp||[]).length,mode,$('win').hidden,(S.fl.dp||[]).map(e=>[e.p.id,e.m,e.x-S.x,e.y-S.y].join())]);ck(m+' 버리면 바닥에 '+JSON.stringify(a[4]),a[0]=='neukdae_f,gaegol_f'&&a[1]==1&&a[2]=='map'&&a[3]);await shot(m);
+  await ev(()=>{save();const o=JSON.parse(JSON.stringify(S));S=o;idle()});ck('  저장하고 다시 열어도 하나',await ev(()=>MAPS[S.map].npcs.filter(n=>n.dp).length==1));
+  await ev(()=>{S.safe=999});const t=await tapN();for(let i=0;i<25&&await ev(()=>!!S.fl.dp);i++)await W(150);await W(300);ck('  누르면 다가가서 데려온다',await ev(()=>S.pets.length==3&&S.pets[2].id=='dotoram_e'&&S.pets[2].lv==4&&!S.fl.dp&&!MAPS[S.map].npcs.some(n=>n.dp)&&mode=='map'))}
+ // 타고 있는 펫, 가득 찼을 때, 마지막, 열 마리 넘게
+ ck('타던 펫을 버리면 내린다',await ev(()=>{S.ride=true;S.act=1;const p=S.pets[1],a=S.pets[0];const e=petDrop(p);return e==''&&!S.ride&&S.pets.length==2&&S.pets[S.act]==a}));
+ ck('가득 차면 못 데려온다',await ev(()=>{while(S.pets.length<5)S.pets.push(mk('dotoram_e',2));dpTake(S.fl.dp[0]);const r=S.pets.length==5&&S.fl.dp.length==1;return r}));
+ ck('마지막 한 마리는 못 버린다',await ev(()=>{S.pets=S.pets.slice(0,1);S.act=0;return/마지막/.test(petDrop(S.pets[0]))&&S.pets.length==1}));
+ ck('열 마리가 넘으면 먼저 버린 것부터',await ev(()=>{S.fl.dp=[];for(let i=0;i<13;i++){S.pets.push(mk('dotoram_e',i+1));const e=petDrop(S.pets[1]);if(e)return e+i}return S.fl.dp.length==10&&S.fl.dp[0].p.lv==4&&MAPS[S.map].npcs.filter(n=>n.dp).length==10}));await W(700);await shot('ten');
+ console.log(bad.length?'나쁨: '+bad.join(' / '):'좋음')}
