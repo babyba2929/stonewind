@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-29 15:09 KST'</script>
+<script>window.__BUILD='2026-12-29 15:15 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -1210,8 +1210,8 @@ function guide(){if(LAND)return landGuide();const M=MAPS[S.map],back={village:0,
 async function elder(){
  if(S.q==0){await talk(['촌장: 왔구나, 나루야. 오늘은 네 성년식이란다.','촌장: 부족의 사냥꾼은 평생을 함께할 벗과 길을 떠나지. 이 피치피그가 네 벗이 되고 싶다는구나.']);if(!S.fl.st0)await starterWin();mode='talk';ui();await talk(['촌장: 좋은 눈빛이구나. 이 돌도끼도 가져가거라.','촌장: 먼저 마을 밖 초원에서 벗과 손발을 맞춰 보거라. 세 번만 이기면 감이 올 게다.']);S.q=1;S.fl.e1=0;S.fl.ew=0;tip('mark')}
  else if(S.q==1){if(!q1ok())await talk([['촌장: 초원에서 짐승과 세 번 겨뤄 이겨 보거라.','촌장: 간밤에 곳간의 열매가 사라졌는데, 초원으로 달아난 녀석을 보았다더구나.','촌장: 대장장이 무쇠가 재료만 있으면 좋은 도끼를 만들어 준단다.','촌장: 물빛 호숫가에 대왕 퐁당이가 눌러앉아 물을 못 긷는구나.'][E1()]]);else{await talk(['촌장: 벌써 이만큼 해냈구나! 훌륭하다.','촌장: 요즘 동북쪽 안개 밀림의 짐승들이 사나워졌단다. 여섯 마리만 물리쳐 기세를 꺾어 다오.','촌장: 동문을 나서 호숫가 길을 따라가다 다리를 건너면 밀림이란다.','안개 밀림으로 가는 길이 열렸다.']);rwd({...ST38.q1,xp:qXp()});S.q=2;S.kills=0;save()}}
- else if(S.q==2){if(S.kills<6)await talk([`촌장: 밀림의 짐승을 여섯 마리 물리쳐 다오. 지금까지 ${S.kills}마리로구나.`]);else{await talk(['촌장: 수고했다. 그런데 짐승들이 사나워진 까닭을 알아냈단다.','촌장: 붉은 산 동굴의 주인 타오름이 깨어나 온 숲을 달구고 있어. 네가 가서 잠재워 다오.','촌장: 이 뼈창을 가져가거라. 불 원소 짐승에게는 물 원소의 벗이 힘이 될 게다.','뼈창을 받았다!','촌장: 하지만 지금 가기에는 이르단다. 산에서 날아온 재로 마을 샘물이 탁해졌다는구나. 먼저 약초꾼을 찾아가 보거라.']);if(WEP[S.hero.wep].v<WEP.spear.v)S.hero.wep='spear';rwd({...ST38.q2,xp:qXp()});S.q=3}}
- else if(S.q==3){if(!S.boss)await talk(['촌장: 타오름은 마을 북쪽 붉은 산 기슭의 동굴 가장 깊은 곳에 있단다.','촌장: 서두르지 말거라. Lv12쯤 자란 뒤에 물 원소의 벗을 데리고, 약초를 넉넉히 챙겨 가야 한다. 화가 나면 불길이 더 거세지니 끝까지 마음을 놓지 말고.']);else{await talk(['촌장: 산의 열기가 가라앉았구나! 네가 해냈어, 나루야.','촌장: 오늘부터 너는 돌바람 부족의 으뜸 사냥꾼이다.','비늘갑옷과 스톤 300개를 받았다!\n이야기는 여기까지. 이제 자유롭게 펫을 모으고 키워 보자.']);if(ARM[S.hero.arm].v<ARM.scale.v)S.hero.arm='scale';S.sh+=300;S.q=4}}
+ else if(S.q==2){if(S.kills<6)await talk([`촌장: 밀림의 짐승을 여섯 마리 물리쳐 다오. 지금까지 ${S.kills}마리로구나.`]);else{await talk(['촌장: 수고했다. 그런데 짐승들이 사나워진 까닭을 알아냈단다.','촌장: 붉은 산 동굴의 주인 타오름이 깨어나 온 숲을 달구고 있어. 네가 가서 잠재워 다오.','촌장: 이 뼈창을 가져가거라. 불의 원소를 지닌 짐승에게는 물의 원소를 지닌 벗이 힘이 될 게다.','뼈창을 받았다!','촌장: 하지만 지금 가기에는 이르단다. 산에서 날아온 재로 마을 샘물이 탁해졌다는구나. 먼저 약초꾼을 찾아가 보거라.']);if(WEP[S.hero.wep].v<WEP.spear.v)S.hero.wep='spear';rwd({...ST38.q2,xp:qXp()});S.q=3}}
+ else if(S.q==3){if(!S.boss)await talk(['촌장: 타오름은 마을 북쪽 붉은 산 기슭의 동굴 가장 깊은 곳에 있단다.','촌장: 서두르지 말거라. Lv12쯤 자란 뒤에 물의 원소를 지닌 벗을 데리고, 약초를 넉넉히 챙겨 가야 한다. 화가 나면 불길이 더 거세지니 끝까지 마음을 놓지 말고.']);else{await talk(['촌장: 산의 열기가 가라앉았구나! 네가 해냈어, 나루야.','촌장: 오늘부터 너는 돌바람 부족의 으뜸 사냥꾼이다.','비늘갑옷과 스톤 300개를 받았다!\n이야기는 여기까지. 이제 자유롭게 펫을 모으고 키워 보자.']);if(ARM[S.hero.arm].v<ARM.scale.v)S.hero.arm='scale';S.sh+=300;S.q=4}}
  else await talk(['촌장: 으뜸 사냥꾼 나루야, 오늘도 벗들과 좋은 하루 보내거라.']);
  save()}
 async function healer(){await talk(['약초꾼: 어서 와. 따뜻한 약초탕에 몸을 담그렴.']);healAll();snd('heal');await talk(['나루와 펫들이 모두 기운을 되찾았다!']);await side('herb');save()}
@@ -1865,7 +1865,7 @@ async function battle(foes,boss,opt={}){mode='battle';held=null;const hero=S.her
    if(xp){S.sh+=sh;S.bw++;const got=dropRoll(foes),herb=Math.random()<.18;if(herb)S.inv.herb++;if(AUTO.on){AUTO.n++;AUTO.xp+=(B.kx&&B.kx.get(hero))||0;AUTO.sh+=sh;for(const k in got)AUTO.mt+=got[k]}await msg('전투에서 이겼다!',700);
     const xs=xpShare(),ups=[];for(const[u,x]of xs){const dn=u.hp<=0;ups.push(...gain(u,x));if(dn)u.hp=0}if(ups.length)snd('level');hud();await resultWin({foes,xp,sh,got,herb,ups,xs:xs.map(([u,x])=>[nm(u),x])})}
    if(boss){if(opt.onWin)await opt.onWin();else{S.boss=true;await talk(['타오름은 불길을 거두고 깊은 잠에 빠져들었다.','동굴의 열기가 서서히 식어 간다. 촌장에게 돌아가자.'])}}}
-  if(r=='lose'&&!B.test&&opt.soft){snd('lose');healAll()}else if(r=='lose'&&!B.test){snd('lose');await talk(['눈앞이 캄캄해졌다…',MAPS[B.area]&&MAPS[B.area].fr39?'정신을 차려 보니 첫 불 곁이었다. 스톤을 조금 잃어버렸다.':inC4()?'정신을 차려 보니 하늘마루의 분수 곁이었다. 스톤을 조금 잃어버렸다.':inC3()?'정신을 차려 보니 태고의 섬 선착장의 천막이었다. 스톤을 조금 잃어버렸다.':inC2()?'정신을 차려 보니 모락 마을의 따뜻한 온천가였다. 스톤을 조금 잃어버렸다.':'정신을 차려 보니 마을 약초꾼의 움막이었다. 스톤을 조금 잃어버렸다.']);if(boss&&!opt.id){S.bl=(S.bl||0)+1;await talk(['약초꾼: 타오름과 싸웠구나. 물 원소의 벗을 앞세우고 큰 약초를 넉넉히 챙겨 가렴. 불길이 거세지면 방어로 버티는 것도 방법이야.','약초꾼: 그래도 헛된 전투는 아니었어. 타오름도 상처를 입어 다음에는 체력이 줄어 있을 거야.'])}S.sh=Math.round(S.sh*.8);{const c2=inC2(),c3=inC3(),p=LAND?landHeal():[4,10];S.map=c3?'isle':c2?'morak':'village';[S.x,S.y]=p;FR39.lose&&FR39.lose(B.area)}S.fx=S.x;S.fy=S.y;S.dir=0;healAll();autoSet(0,'전투에서 져서 자동 사냥을 멈췄다.')}
+  if(r=='lose'&&!B.test&&opt.soft){snd('lose');healAll()}else if(r=='lose'&&!B.test){snd('lose');await talk(['눈앞이 캄캄해졌다…',MAPS[B.area]&&MAPS[B.area].fr39?'정신을 차려 보니 첫 불 곁이었다. 스톤을 조금 잃어버렸다.':inC4()?'정신을 차려 보니 하늘마루의 분수 곁이었다. 스톤을 조금 잃어버렸다.':inC3()?'정신을 차려 보니 태고의 섬 선착장의 천막이었다. 스톤을 조금 잃어버렸다.':inC2()?'정신을 차려 보니 모락 마을의 따뜻한 온천가였다. 스톤을 조금 잃어버렸다.':'정신을 차려 보니 마을 약초꾼의 움막이었다. 스톤을 조금 잃어버렸다.']);if(boss&&!opt.id){S.bl=(S.bl||0)+1;await talk(['약초꾼: 타오름과 싸웠구나. 물의 원소를 지닌 벗을 앞세우고 큰 약초를 넉넉히 챙겨 가렴. 불길이 거세지면 방어로 버티는 것도 방법이야.','약초꾼: 그래도 헛된 전투는 아니었어. 타오름도 상처를 입어 다음에는 체력이 줄어 있을 거야.'])}S.sh=Math.round(S.sh*.8);{const c2=inC2(),c3=inC3(),p=LAND?landHeal():[4,10];S.map=c3?'isle':c2?'morak':'village';[S.x,S.y]=p;FR39.lose&&FR39.lose(B.area)}S.fx=S.x;S.fy=S.y;S.dir=0;healAll();autoSet(0,'전투에서 져서 자동 사냥을 멈췄다.')}
   await lookEnd(r);foes.forEach(f=>delete f.nick);B=null;AUTO.nx=now()+450;hideTip('fight');hideTip('tame');mode='map';save();idle();return r};
  for(;;){
   for(let i=B.pets.length-1;i>=0;i--)if(B.pets[i].hp<=0)B.pets.splice(i,1);B.aim=null;activePet();
@@ -2535,25 +2535,25 @@ function obDraw(c,n,x,y,tm){const k=n.ob,col=n.c||'#ffd98a',tw=.5+.5*Math.sin(tm
 
 /* ----- 보스 표 -----  sp 그림을 빌리는 종, lv, t 능력치 배수, bz 화면 크기, bp 패턴(v34_battle.js 의 설명 참고), first 처음 이겼을 때 보상, again [확률, 보상] */
 const BOSS={
- sand:{n:'모래울음',sp:'dino_brown',lv:20,rec:'Lv18~21',where:'모래굴 가장 안쪽',t:{hp:3.4,atk:1.45},bz:2.4,intro:'모래 속에서 거대한 모래울음이 솟구쳤다!',hint:'모래 폭풍으로 모두의 공격력을 깎고, 체력이 반 아래면 등껍질을 굳힌다. 물 원소가 잘 듣는다.',
+ sand:{n:'모래울음',sp:'dino_brown',lv:20,rec:'Lv18~21',where:'모래굴 가장 안쪽',t:{hp:3.4,atk:1.45},bz:2.4,intro:'모래 속에서 거대한 모래울음이 솟구쳤다!',hint:'모래 폭풍으로 모두의 공격력을 깎고, 체력이 반 아래면 등껍질을 굳힌다. 물의 원소가 잘 듣는다.',
   bp:{sk:[{kind:'atk',w:2},{n:'모래 폭풍',kind:'all',m:.9,fx:'weak',w:2},{n:'땅 뒤집기',kind:'one',m:1.9,w:2},{n:'모래 뿌리기',kind:'one',m:1.1,fx:'stun',w:1}],phase:[{hp:.5,msg:'모래울음이 등껍질을 단단히 굳혔다! 방어가 올랐다.',fx:'wall',t:5}]},
   first:{sh:600,mat:[['e_earth',2],['sandglass',4]],gear:[['arm','sandplate']]},again:[.25,{mat:[['e_earth',1],['sandglass',2]],sh:200}]},
- wind:{n:'바람지기',sp:'silverhorn',lv:26,rec:'Lv24~27',where:'바람굴 벽화 앞',t:{hp:6.5,atk:1.25},bz:2.4,intro:'벽화 앞을 지키던 바람지기가 뿔을 낮추고 달려든다!',hint:'졸음 바람으로 재우고, 숨을 들이마신 다음 차례에 큰 돌진을 한다. 그 차례에는 방어하자. 불 원소가 잘 듣는다.',
+ wind:{n:'바람지기',sp:'silverhorn',lv:26,rec:'Lv24~27',where:'바람굴 벽화 앞',t:{hp:6.5,atk:1.25},bz:2.4,intro:'벽화 앞을 지키던 바람지기가 뿔을 낮추고 달려든다!',hint:'졸음 바람으로 재우고, 숨을 들이마신 다음 차례에 큰 돌진을 한다. 그 차례에는 방어하자. 불의 원소가 잘 듣는다.',
   bp:{sk:[{kind:'atk',w:2},{n:'졸음 바람',kind:'all',m:.7,fx:'sleep',w:2},{n:'폭풍 돌진',kind:'one',m:2.3,charge:'숨을 크게 들이마신다… 다음 차례에 큰 공격이 온다!',w:2},{n:'뿔 치받기',kind:'one',m:1.5,fx:'brk',w:1}],phase:[{hp:.4,msg:'바람지기가 바람을 둘러 상처를 다스린다!',heal:.15}]},
   first:{sh:900,mat:[['e_wind',2],['windstone',4]],gear:[['wep','moonblade']]},again:[.25,{mat:[['e_wind',1],['windstone',2]],sh:300,gear:[['arm','galeplate']]}]},
- lord:{n:'타오름',sp:'lord',lv:17,rec:'Lv16~20',where:'붉은 산 동굴 가장 안쪽 (다시 깨어난 타오름)',t:{hp:1.4,atk:1.05},intro:'잠들었던 타오름이 다시 눈을 떴다!',hint:'불기둥으로 모두를 태우고 꼬리로 방어를 무너뜨린다. 체력이 반 아래면 날뛴다. 물 원소가 잘 듣는다.',
+ lord:{n:'타오름',sp:'lord',lv:17,rec:'Lv16~20',where:'붉은 산 동굴 가장 안쪽 (다시 깨어난 타오름)',t:{hp:1.4,atk:1.05},intro:'잠들었던 타오름이 다시 눈을 떴다!',hint:'불기둥으로 모두를 태우고 꼬리로 방어를 무너뜨린다. 체력이 반 아래면 날뛴다. 물의 원소가 잘 듣는다.',
   bp:{sk:[{kind:'atk',w:2},{n:'불기둥',kind:'all',m:1.05,w:3},{n:'꼬리 후려치기',kind:'one',m:1.7,fx:'brk',w:2}],phase:[{hp:.5,msg:'타오름의 몸에서 불길이 치솟는다! 공격이 거세졌다.',fx:'up',t:6}]},
   first:{sh:700,mat:[['e_fire',2],['cinder',5]],gear:[['acc','embercharm']]},again:[.3,{mat:[['e_fire',1],['ore',3]],sh:250}]},
- hyeonmu:{n:'현무',sp:'hyeonmu',lv:30,rec:'Lv28 이상',where:'안개 밀림 깊은 곳의 땅의 제단',t:{hp:4.4,atk:1.1},bz:2,cap:1,intro:'땅이 울리더니 땅의 신수 현무가 모습을 드러냈다!',hint:'매우 단단하다. 독과 방어 감소로 오래 싸운다. 바람 원소가 잘 듣는다.',
+ hyeonmu:{n:'현무',sp:'hyeonmu',lv:30,rec:'Lv28 이상',where:'안개 밀림 깊은 곳의 땅의 제단',t:{hp:4.4,atk:1.1},bz:2,cap:1,intro:'땅이 울리더니 땅의 신수 현무가 모습을 드러냈다!',hint:'매우 단단하다. 독과 방어 감소로 오래 싸운다. 바람의 원소가 잘 듣는다.',
   bp:{acts:1,sk:[{kind:'atk',w:1},{n:'천근 지울림',kind:'all',m:1.05,w:2},{n:'뱀꼬리 물기',kind:'one',m:1.5,fx:'poison',w:2},{n:'현무의 수호',kind:'buff',fx:'wall',w:1}],phase:[{hp:.5,msg:'현무가 등껍질 속으로 몸을 움츠렸다. 방어가 크게 올랐다!',fx:'wall',t:6}]},
   first:{sh:1500,mat:[['core',1],['e_earth',2]],gear:[['acc','tk_hyeonmu']]},again:[.5,{mat:[['core',1]],sh:500}]},
- baekho:{n:'백호',sp:'baekho',lv:31,rec:'Lv29 이상',where:'남쪽 곶의 물의 제단',t:{hp:4,atk:.58},bz:1.9,cap:1,intro:'물안개가 걷히고 물의 신수 백호가 포효한다!',hint:'빠르고 한 차례에 두 번 움직인다. 공격력 감소를 걸어 버틴다. 땅 원소가 잘 듣는다.',
+ baekho:{n:'백호',sp:'baekho',lv:31,rec:'Lv29 이상',where:'남쪽 곶의 물의 제단',t:{hp:4,atk:.58},bz:1.9,cap:1,intro:'물안개가 걷히고 물의 신수 백호가 포효한다!',hint:'빠르고 한 차례에 두 번 움직인다. 공격력 감소를 걸어 버틴다. 땅의 원소가 잘 듣는다.',
   bp:{acts:2,sk:[{kind:'atk',w:2},{n:'서릿발 발톱',kind:'one',m:1.4,fx:'weak',w:2},{n:'백호의 포효',kind:'all',m:.85,w:2}],phase:[{hp:.35,msg:'백호의 눈빛이 날카로워졌다. 공격이 거세진다!',fx:'up',t:5}]},
   first:{sh:1500,mat:[['core',1],['e_water',2]],gear:[['acc','tk_baekho']]},again:[.5,{mat:[['core',1]],sh:500}]},
- jujak:{n:'주작',sp:'jujak',lv:32,rec:'Lv30 이상',where:'붉은 산 동굴 안쪽의 불의 제단',t:{hp:4.4,atk:.6},bz:1.9,cap:1,intro:'불티가 휘날리며 불의 신수 주작이 날개를 펼쳤다!',hint:'불길로 모두를 태우고 방어를 녹인다. 체력이 적어지면 한 번 되살아난다. 물 원소가 잘 듣는다.',
+ jujak:{n:'주작',sp:'jujak',lv:32,rec:'Lv30 이상',where:'붉은 산 동굴 안쪽의 불의 제단',t:{hp:4.4,atk:.6},bz:1.9,cap:1,intro:'불티가 휘날리며 불의 신수 주작이 날개를 펼쳤다!',hint:'불길로 모두를 태우고 방어를 녹인다. 체력이 적어지면 한 번 되살아난다. 물의 원소가 잘 듣는다.',
   bp:{acts:1,sk:[{kind:'atk',w:1},{n:'홍염 날갯짓',kind:'all',m:1.15,fx:'brk',w:3},{n:'주작 낙하',kind:'one',m:2.4,charge:'하늘 높이 날아올랐다… 다음 차례에 내리꽂는다!',w:2}],phase:[{hp:.25,msg:'주작이 불길 속에서 다시 일어선다! 체력이 회복되었다.',heal:.3}]},
   first:{sh:1500,mat:[['core',1],['e_fire',2]],gear:[['acc','tk_jujak']]},again:[.5,{mat:[['core',1]],sh:500}]},
- cheongryong:{n:'청룡',sp:'cheongryong',lv:33,rec:'Lv31 이상',where:'북쪽 고원 끝의 바람의 제단',t:{hp:3.8,atk:.55},bz:2,cap:1,intro:'구름이 갈라지고 바람의 신수 청룡이 내려왔다!',hint:'가장 빠르다. 잠들게 하는 바람과 연속 공격을 쓴다. 불 원소가 잘 듣는다.',
+ cheongryong:{n:'청룡',sp:'cheongryong',lv:33,rec:'Lv31 이상',where:'북쪽 고원 끝의 바람의 제단',t:{hp:3.8,atk:.55},bz:2,cap:1,intro:'구름이 갈라지고 바람의 신수 청룡이 내려왔다!',hint:'가장 빠르다. 잠들게 하는 바람과 연속 공격을 쓴다. 불의 원소가 잘 듣는다.',
   bp:{acts:2,sk:[{kind:'atk',w:2},{n:'회오리 꼬리',kind:'one',m:1.35,w:2},{n:'청룡의 뇌우',kind:'all',m:.95,fx:'stun',w:1},{n:'잠재우는 바람',kind:'one',m:.8,fx:'sleep',w:1}],phase:[{hp:.4,msg:'청룡이 구름을 휘감았다. 공격이 거세진다!',fx:'up',t:5}]},
   first:{sh:1500,mat:[['core',1],['e_wind',2]],gear:[['acc','tk_cheongryong']]},again:[.5,{mat:[['core',1]],sh:500}]}};
 BOSS.hyeonmu.bp.every={n:4,kind:'heal',m:.08};
@@ -2654,7 +2654,7 @@ if(W34.ok){const V=hubAt('start'),near=(k,dx,dy)=>{const h=hubAt(k);return spot(
    if(i==0){S.sh-=20;healAll();snd('heal');await talk(['파도 소리를 들으며 푹 쉬었다. 모두 기운을 되찾았다!']);save();hud();await sleep37()}else if(i==1)await boxWin('소금이');else break}});
  addNpc34('scout','조사꾼 가온','scout',near('dry',2,-2),async()=>{const c=S.ch;if(S.q<4||c<3)return talk(['가온: 여긴 마른 들 야영지야. 땅이 갈라진 까닭을 조사하고 있지. 위험하니 채비 없이 깊이 가지는 마.']);
   if(c==3){S.ch=4;await talk(['가온: 물마루 어른이 보냈다고? 마침 일손이 모자랐어.','가온: 마른 들 세 곳에 보랏빛으로 갈라진 땅이 있어. 가까이 가서 살펴보고 무엇이 보이는지 알려 줘.','[2장] 마른 들의 갈라진 땅 세 곳을 조사하자.'])}
-  else if(c==4){if(chN(CRK)<3)return talk([`가온: 갈라진 땅은 세 곳이야. (${chN(CRK)}/3) 지도에 하늘색 점으로 보일 거야.`]);S.ch=5;await talk(['가온: 세 곳 모두 틈에서 울림이 올라온다고? 방향을 맞춰 보면… 남쪽 모래굴이야.','가온: 굴 가장 안쪽에 큰 놈이 자리를 잡은 게 틀림없어. Lv18은 넘겨서 가. 바람 원소의 벗이 있으면 좋고.','[2장] 모래굴 가장 안쪽으로 가자.'])}
+  else if(c==4){if(chN(CRK)<3)return talk([`가온: 갈라진 땅은 세 곳이야. (${chN(CRK)}/3) 지도에 하늘색 점으로 보일 거야.`]);S.ch=5;await talk(['가온: 세 곳 모두 틈에서 울림이 올라온다고? 방향을 맞춰 보면… 남쪽 모래굴이야.','가온: 굴 가장 안쪽에 큰 놈이 자리를 잡은 게 틀림없어. Lv18은 넘겨서 가. 바람의 원소를 지닌 벗이 있으면 좋고.','[2장] 모래굴 가장 안쪽으로 가자.'])}
   else if(c==5)await talk(['가온: 모래굴은 야영지 남쪽이야. 안쪽 끝까지 가 봐.']);
   else if(c==6){S.ch=7;const t=rwd({sh:500,mat:[['sandglass',3]],item:[['big',3]]});await talk(['가온: 모래울음을 잠재웠다고! 그리고 네 빛깔 돌 조각이라…','가온: 이건 내 공부로는 모르겠어. 돌바람 마을의 촌장이 옛 노래를 많이 아시지. 가져가 보여 드려.',`얻은 것: ${t}`])}
   else await talk(['가온: 땅의 울림이 멎었어. 이제 천천히 아물 거야.']);save();idle()});
@@ -3853,13 +3853,13 @@ if(C2)Object.assign(ZEL,{snow:'바람',pine:'땅',icelake:'물',steam:'불',glac
 
 /* ----- 보스 ----- up: 나루가 권장 레벨보다 많이 자랐으면 이만큼까지 따라 자란다 (다 키운 뒤에 와도 싱겁지 않게) */
 if(C2)Object.assign(BOSS,{
- steam:{n:'김뿜는 등딱지',sp:'steamback',lv:20,up:14,rec:'Lv19~22',where:'김나는 골짜기 안쪽',t:{hp:2.7,atk:1.22},bz:2.1,intro:'땅이 들썩이더니 산만 한 등딱지가 김을 뿜으며 일어섰다!',hint:'뜨거운 김으로 모두를 데이게 하고 등딱지로 버틴다. 체력이 반 아래면 온천물로 몸을 다스린다. 땅 원소가 잘 듣는다.',
+ steam:{n:'김뿜는 등딱지',sp:'steamback',lv:20,up:14,rec:'Lv19~22',where:'김나는 골짜기 안쪽',t:{hp:2.7,atk:1.22},bz:2.1,intro:'땅이 들썩이더니 산만 한 등딱지가 김을 뿜으며 일어섰다!',hint:'뜨거운 김으로 모두를 데이게 하고 등딱지로 버틴다. 체력이 반 아래면 온천물로 몸을 다스린다. 땅의 원소가 잘 듣는다.',
   bp:{sk:[{kind:'atk',w:2},{n:'뜨거운 김',kind:'all',m:.85,fx:'poison',w:2},{n:'등딱지 짓누르기',kind:'one',m:1.8,w:2},{n:'웅크리기',kind:'buff',fx:'wall',w:1}],phase:[{hp:.5,msg:'김뿜는 등딱지가 온천물을 끼얹어 상처를 다스린다!',heal:.12}]},
   first:{sh:700,mat:[['warmstone',3],['e_fire',1]],gear:[['acc','steamshell']]},again:[.35,{mat:[['warmstone',2]],sh:260}]},
- ice:{n:'빙하의 주인',sp:'icelord',lv:28,up:14,rec:'Lv27~30',where:'얼음 굴 가장 안쪽',t:{hp:1.28,atk:.82},bz:2.3,intro:'얼음벽이 갈라지며 빙하의 주인이 눈을 떴다!',hint:'얼음 숨결로 모두를 얼리고, 숨을 모은 다음 차례에 큰 고드름을 떨어뜨린다. 그 차례에는 방어하자. 땅 원소가 잘 듣는다.',
+ ice:{n:'빙하의 주인',sp:'icelord',lv:28,up:14,rec:'Lv27~30',where:'얼음 굴 가장 안쪽',t:{hp:1.28,atk:.82},bz:2.3,intro:'얼음벽이 갈라지며 빙하의 주인이 눈을 떴다!',hint:'얼음 숨결로 모두를 얼리고, 숨을 모은 다음 차례에 큰 고드름을 떨어뜨린다. 그 차례에는 방어하자. 땅의 원소가 잘 듣는다.',
   bp:{sk:[{kind:'atk',w:2},{n:'얼음 숨결',kind:'all',m:.95,fx:'weak',w:3},{n:'고드름 떨구기',kind:'one',m:2.3,charge:'천장의 고드름이 흔들린다… 다음 차례에 큰 공격이 온다!',w:2},{n:'꼬리 후려치기',kind:'one',m:1.5,fx:'brk',w:1}],phase:[{hp:.45,msg:'빙하의 주인을 눈보라가 감쌌다! 공격이 거세진다.',fx:'up',t:5}]},
   first:{sh:1400,mat:[['iceshard',6],['e_water',2]],gear:[['acc','glacierring']]},again:[.35,{mat:[['iceshard',3]],sh:420,gear:[['wep','glacieraxe']]}]},
- aurora:{n:'오로라윙',sp:'aurorabird',lv:32,up:14,rec:'Lv31~34',where:'오로라 언덕 꼭대기의 빛 둥지',t:{hp:2.5,atk:.55},bz:2,cap:1,intro:'빛의 커튼이 걷히고 오로라윙이 날개를 펼쳤다!',hint:'빠르고 두 번 움직인다. 졸음 빛으로 재우고 날갯짓으로 모두를 친다. 불 원소가 잘 듣는다.',
+ aurora:{n:'오로라윙',sp:'aurorabird',lv:32,up:14,rec:'Lv31~34',where:'오로라 언덕 꼭대기의 빛 둥지',t:{hp:2.5,atk:.55},bz:2,cap:1,intro:'빛의 커튼이 걷히고 오로라윙이 날개를 펼쳤다!',hint:'빠르고 두 번 움직인다. 졸음 빛으로 재우고 날갯짓으로 모두를 친다. 불의 원소가 잘 듣는다.',
   bp:{acts:2,sk:[{kind:'atk',w:2},{n:'빛의 날갯짓',kind:'all',m:.85,w:2},{n:'졸음 빛',kind:'one',m:.7,fx:'sleep',w:1},{n:'별똥 내리꽂기',kind:'one',m:1.45,w:2}],phase:[{hp:.4,msg:'오로라윙의 깃이 눈부시게 빛난다! 공격이 거세진다.',fx:'up',t:5}]},
   first:{sh:2000,mat:[['aurorashard',5],['core',1]],gear:[['acc','aurorafeather']]},again:[.5,{mat:[['aurorashard',3]],sh:600}]}});
 for(const k of['steam','ice','aurora'])if(BOSS[k]&&!SP[BOSS[k].sp])delete BOSS[k];
@@ -3891,7 +3891,7 @@ async function spa36(){const c=n4(),say=async L=>{await talk(L);save();idle()};
 // 온천에 몸 담그기: 늘 모두 회복. 온천이 살아난 뒤에는 하루 한 번 경험치가 오르는 힘도 얻는다
 async function soak36(){healAll();snd('heal');const L=['온천에 몸을 담갔다. 나루와 펫들이 모두 기운을 되찾았다!'];if(n4()>=8&&bathOk()){S.fl.bth=today();S.fl.stew=Math.max(S.fl.stew|0,V36.bath||20);L.push(`뜨끈한 온기가 몸에 스몄다! 앞으로 전투 ${S.fl.stew}번 동안 경험치가 ${(V35.home||{}).stewUp||20}% 늘어난다.`)}return L}
 async function sled36(){const c=n4();
- if(c==4){S.fl.n4=5;await talk(['미끌: 온기돌? 물론 알지! 내가 이 호수에서 썰매로 못 가는 데가 없거든.','미끌: 동남쪽에 김나는 골짜기가 있어. 겨울에도 풀이 나는 따뜻한 곳이지.','미끌: 거기 안쪽에 산만 한 거북이가 살아. 김뿜는 등딱지라고, 등에 온기돌이 주렁주렁 박혔다니까.','미끌: 순순히 주진 않을걸? 땅 원소의 벗이 있으면 좋아. Lv19는 넘겨서 가.','[4장] 김나는 골짜기의 김뿜는 등딱지에게서 온기돌을 얻자.'])}
+ if(c==4){S.fl.n4=5;await talk(['미끌: 온기돌? 물론 알지! 내가 이 호수에서 썰매로 못 가는 데가 없거든.','미끌: 동남쪽에 김나는 골짜기가 있어. 겨울에도 풀이 나는 따뜻한 곳이지.','미끌: 거기 안쪽에 산만 한 거북이가 살아. 김뿜는 등딱지라고, 등에 온기돌이 주렁주렁 박혔다니까.','미끌: 순순히 주진 않을걸? 땅의 원소를 지닌 벗이 있으면 좋아. Lv19는 넘겨서 가.','[4장] 김나는 골짜기의 김뿜는 등딱지에게서 온기돌을 얻자.'])}
  else if(await sqTalk('n_lake')){save();idle();return}
  else await talk(['미끌: '+(c<4?'얼음 위에서는 뛰지 말고 미끄러져! 그게 요령이야.':c==5?'김나는 골짜기는 호수에서 길 따라 동남쪽이야. 김이 보이면 다 온 거야.':'네 덕에 호수의 샘에서도 김이 나더라! 짐승들도 순해졌어.')]);save();idle()}
 async function teller36(){const c=n4();
@@ -4437,7 +4437,7 @@ const eaFix=a=>{for(const[i,k,t]of[[0,2,3],[1,3,0]])if(a[i]&&a[k]){const m=a[i]<
  // 원소는 한 마리에 하나 (12-29 사용자 결정). 나중에 더해지는 종도 가장 큰 쪽 하나로 읽는다
  const eo=eaOf;eaOf=id=>{const a=eo(id),s=SP[id];if(a.filter(v=>v).length<2)return a;s.el=eaTop(a);return s.ea=eaPure(s.el)};
  // 보스 힌트의 「잘 듣는 원소」는 표에서 읽는다 (모래울음과 오로라윙의 힌트가 실제 상성과 달랐다)
- for(const k in BOSS){const D=BOSS[k],w=ELK.find(e=>EL[e].beats==SP[D.sp].el);if(D.hint)D.hint=D.hint.replace(/(땅|물|불|바람) 원소가 잘 듣는다/,w+' 원소가 잘 듣는다')}
+ for(const k in BOSS){const D=BOSS[k],w=ELK.find(e=>EL[e].beats==SP[D.sp].el);if(D.hint)D.hint=D.hint.replace(/(땅|물|불|바람)의 원소가 잘 듣는다/,w+'의 원소가 잘 듣는다')}
  const e0=eaOf;eaOf=id=>{const a=e0(id),n=a.filter(v=>v).length;if(n>1){eaFix(a);const s=SP[id];if(a[ELK.indexOf(s.el)]!=Math.max(...a))s.el=eaTop(a)}return a}}
 /* ---------- v3.8 빠르게 켜고 부드럽게 걷기 ----------
    예전에는 켤 때 ext/ 의 그림 100여 종을 모두 받아 한 칸씩 잘라 다듬었다. 그동안 화면이 끊기고 메모리도 많이 썼다. 이제는
@@ -5353,7 +5353,7 @@ const GL38=v=>v>=1.1?'S':v>=1.04?'A':v>=.96?'B':v>=.88?'C':'D',gr38=(g,c)=>mkEl(
 const EA4C=['#8a6a34','#2f78b8','#b8432a','#2f9486'],ELE=['earth','water','fire','wind'],elI=ea=>ea?ea.indexOf(Math.max(...ea)):-1,
  // 원소 그림: 전투 효과 그림의 셋째 칸(가장 큰 모습)
  elPic=(i,sz)=>{const o=mkEl('i',null,'elp'),q=UISK['fx_el_'+ELE[i]];o.style.cssText=`width:${sz}px;height:${sz}px;background-image:url(${q?q.src:EXTD+'ui/fx_el_'+ELE[i]+'.png'})`;return o},
- ea4=ea=>{const i=elI(ea),d=mkEl('div',null,'ea1');if(i<0)return d;d.style.setProperty('--c',EA4C[i]);d.append(elPic(i,34),mkEl('b',ELN[ELK[i]]+' 원소'));d.setAttribute('role','img');d.setAttribute('aria-label',ELN[ELK[i]]+' 원소');return d};
+ ea4=ea=>{const i=elI(ea),d=mkEl('div',null,'ea1');if(i<0)return d;d.style.setProperty('--c',EA4C[i]);d.append(elPic(i,34),mkEl('b',ELN[ELK[i]]+'의 원소'));d.setAttribute('role','img');d.setAttribute('aria-label',ELN[ELK[i]]+'의 원소');return d};
 const petBig=id=>{const c=mkEl('canvas',null,'pt'),x=c.getContext('2d');c.width=c.height=380;if(!monFit(x,id,380,380)){x.scale(5,5);mon(x,id,38,66,1.25/Math.max(1,SP[id].z),1,0,false,true)}c.setAttribute('role','img');c.setAttribute('aria-label',SP[id].n+'의 모습');return c};
 let PWSP=null;
 petWin=function(i0){return new Promise(res=>{let i=Math.max(0,Math.min(S.pets.length-1,i0|0)),tab='st',ren=false,cmp=false,note='';const fin=a=>{winShut();giftRun();save();res(a?{a,i}:null)};
@@ -6001,7 +6001,7 @@ function limbMon(c,n,id,x,y,k,ph){if(!limbOn(c,id))return false;const r=limbA(n,
    - 원소 카드 elCard 는 환생과 하던 저장의 「원소 고르기」 창(v38_start.js eaWin)도 같이 쓴다 */
 const NWT={hero:'캐릭터',el:'원소',st:'능력치'},NWD=['s','sw','w','nw','n','ne','e','se'];
 const elWin=i=>ELN[EL[ELK[i]].beats],elLose=i=>ELN[ELK.find(e=>EL[e].beats==ELK[i])];
-function elCard(i,on,f){const b=document.createElement('button');b.type='button';b.className='elc'+(on?' on':'');b.style.setProperty('--c',EA4C[i]);b.setAttribute('aria-pressed',!!on);const t=mkEl('span',null,'t');t.append(mkEl('b',ELN[ELK[i]]+' 원소'),mkEl('small',`${elWin(i)}에 강하다`),mkEl('small',`${elLose(i)}에 약하다`,'w'));b.append(elPic(i,96),t);b.onclick=()=>{snd('tap');f(i)};return b}
+function elCard(i,on,f){const b=document.createElement('button');b.type='button';b.className='elc'+(on?' on':'');b.style.setProperty('--c',EA4C[i]);b.setAttribute('aria-pressed',!!on);const t=mkEl('span',null,'t');t.append(mkEl('b',ELN[ELK[i]]+'의 원소'),mkEl('small',`${elWin(i)}에 강하다`),mkEl('small',`${elLose(i)}에 약하다`,'w'));b.append(elPic(i,96),t);b.onclick=()=>{snd('tap');f(i)};return b}
 {const e=mkEl('style');e.textContent=`#nw38{position:absolute;inset:0;z-index:57;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;background:#5a4630 50% 78%/cover no-repeat;padding:calc(var(--st) + 7px) calc(var(--sr) + 12px) calc(var(--sb) + 8px) calc(var(--sl) + 12px);opacity:0;transition:opacity .3s}#nw38.on{opacity:1}
 #nw38::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(24,12,4,.62),rgba(24,12,4,.12) 30%,rgba(24,12,4,.1) 60%,rgba(24,12,4,.7));pointer-events:none}#nw38>*{position:relative}#nw38>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #nw38 .stp{display:flex;justify-content:center;align-items:center;gap:6px;min-height:36px}#nw38 .stp button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:7px;min-height:34px;padding:0 15px 0 6px;border-radius:17px;background:rgba(30,16,7,.72);border:1.5px solid rgba(201,162,94,.45);color:#c9b48f;font:400 15px/1 'Jua',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}#nw38 .stp button i{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:rgba(201,162,94,.25);font-style:normal;font-size:14px}#nw38 .stp .ok{color:#e9ffd8;border-color:#8fc46a}#nw38 .stp .ok i{background:#5c8f38;color:#fff}#nw38 .stp .on{background:#ffd34d;border-color:#fff0b8;color:#3a2006}#nw38 .stp .on i{background:#3a2006;color:#ffd34d}#nw38 .stp hr{width:22px;margin:0;border:0;border-top:2px dotted rgba(255,233,176,.6)}
@@ -6027,7 +6027,7 @@ function newGo(need,ready){dlgOff();return new Promise(res=>{const h=S.hero,N={k
   bd.textContent='';bd.className='bd '+t;bd.style.setProperty('--n',ks.length);tx.textContent='';const say=(b,s,n)=>{if(b)tx.append(mkEl('b',b));tx.append(s);if(n)tx.append(mkEl('small',n))};
   if(t=='hero'){for(const k of ks){const b=document.createElement('button');b.type='button';b.className='hb'+(k==N.k?' on':'');b.dataset.k=k;b.append(mkEl('b',nmOf(k)));b.setAttribute('aria-label',`${nmOf(k)}. ${HR38[k].d}`);b.setAttribute('aria-pressed',k==N.k);b.onclick=()=>{snd('tap');N.k=k;draw()};bd.append(b)}say(nmOf(N.k),HR38?HR38[N.k].d:'','능력은 모두 같다. 한 번 고르면 바꿀 수 없다.')}
   else{const me=mkEl('div',null,'me');me.dataset.k=N.k;me.append(mkEl('b',nmOf(N.k)));bd.append(me);
-   if(t=='el'){const G=mkEl('div',null,'els');for(let i=0;i<4;i++)G.append(elCard(i,N.e==i,x=>{N.e=x;draw()}));bd.append(G);if(N.e<0)say('원소','하나를 고르자.','땅은 물을, 물은 불을, 불은 바람을, 바람은 땅을 이긴다.');else say(ELN[ELK[N.e]]+' 원소',`${elWin(N.e)}에 강하고 ${elLose(N.e)}에 약하다.`,need.includes('hero')?(FRD&&ELK[N.e]=='불'?'잿불 부족이 되어 불씨골에서 시작한다.':'돌바람 마을에서 시작한다.')+' 펫도 저마다 원소가 하나 있다.':'펫도 저마다 원소가 하나 있다. 환생할 때 바꿀 수 있다.')}
+   if(t=='el'){const G=mkEl('div',null,'els');for(let i=0;i<4;i++)G.append(elCard(i,N.e==i,x=>{N.e=x;draw()}));bd.append(G);if(N.e<0)say('원소','하나를 고르자.','땅은 물을, 물은 불을, 불은 바람을, 바람은 땅을 이긴다.');else say(ELN[ELK[N.e]]+'의 원소',`${elWin(N.e)}에 강하고 ${elLose(N.e)}에 약하다.`,need.includes('hero')?(FRD&&ELK[N.e]=='불'?'잿불 부족이 되어 불씨골에서 시작한다.':'돌바람 마을에서 시작한다.')+' 펫도 저마다 원소가 하나 있다.':'펫도 저마다 원소가 하나 있다. 환생할 때 바꿀 수 있다.')}
    else{const pn=mkEl('div',null,'pan');ptRows(pn,N.P,draw);bd.append(pn);say('남은 점수 '+left(),left()?'':'다 나누었다.','한 능력치에 다 넣어도 된다. 막대를 누르면 그 자리까지 한 번에 찬다.')}}
   bk.hidden=!at;const last=at==need.length-1;nx.textContent=last?(need.length>1?'모험 시작':'정하기'):'다음';nx.disabled=!done(t);nx.classList.toggle('ok',!nx.disabled)}
  // 필드에서 보이는 모습. 고른 사람은 걸으며 한 바퀴씩 돌고, 원소를 고르면 발밑과 뒤에 그 원소가 피어오른다
@@ -6994,7 +6994,7 @@ function lifeDraw(L,tm,vis){const G=LFG,m=G&&G.mob;if(!m||G.st=='move')return;co
 CRW.life={ask:(k,i)=>{const a=CRW.at(i),o=ASK[k](i);if(a&&o)card(a,o);return!!o},group:()=>spawnG(lfT()),join:joinG,end:()=>LFG&&endG(LFG),get g(){return LFG},scene,chatter,shut,kinds:Object.keys(ASK)}}
 
 /* ---------- 불의 부족 「잿불 부족」 (12-29, 테스트판) ----------
-   불 원소를 고른 새 게임은 돌바람 마을이 아니라 불씨골에서 시작한다. Lv1~7 이야기를 마치면 돌바람 마을로 떠나 「재가 내린 샘」(S.q 3)부터 이어진다. 다른 원소와 하던 저장은 그대로이고, 하던 저장은 「마을 이동」으로 놀러 갈 수 있다
+   불의 원소를 고른 새 게임은 돌바람 마을이 아니라 불씨골에서 시작한다. Lv1~7 이야기를 마치면 돌바람 마을로 떠나 「재가 내린 샘」(S.q 3)부터 이어진다. 다른 원소와 하던 저장은 그대로이고, 하던 저장은 「마을 이동」으로 놀러 갈 수 있다
    - 땅: fr_vil 불씨골, fr_ash 잿빛 들, fr_creek 불씨 개울, fr_cave·fr_cave2 불숨 굴. 대륙 지도에 붙지 않은 따로 된 지도다(M.fr39). 자료는 data/v38_fire.js
    - 큰 그림(집, 화로, 나무, 바위)은 M.fr 에 [무엇, 자리, 너비]로 적어 두고 frDraw 가 그린다. 막힌 칸은 22(보이지 않음)
    - 그림과 바닥은 이 땅에 있을 때만 받고, 떠나면 비운다 (resource-pack.json 의 "lazy":"fire", 바닥 fr_ash fr_pave 는 frTex)
@@ -7119,7 +7119,7 @@ function frHop(to){const Q=[[S.map,null]],seen=new Set([S.map]);for(const[m,f]of
 {const m0=marks;marks=function(){if(!frAt())return m0();const o=new Map(),p=frOn()?frPlan():null;if(p&&p.to&&p.to.p)o.set(p.to.n,[1,3,7,8].includes(frS())?'ready':'new');if(!frOn()&&S.fl.fg!=today())o.set(FRN.fr_keeper.n,'new');return o}}
 {const m0=aqMain;aqMain=function(){return frOn()&&frPlan()||m0()}}
 {const t0=aqTo;aqTo=function(map,x,y,npc){const M=MAPS[S.map],T=map&&MAPS[map]&&MAPS[map].fr39;if(!M.fr39)return T?false:t0(map,x,y,npc);if(T&&map==S.map)return aqWalk(M,x,y,npc);const e=frHop(T?map:'land');return!!e&&aqWalk(M,e.x,e.y)}}
-/* ----- 시작 ----- 시작 화면에서 불 원소를 고른 새 게임 */
+/* ----- 시작 ----- 시작 화면에서 불의 원소를 고른 새 게임 */
 const frNew=()=>S.q==0&&!S.fl.tr&&!S.fl.st0&&!S.pets.length&&S.hero.lv==1&&!S.fl.rb&&Array.isArray(S.hero.ea)&&S.hero.ea[ELK.indexOf('불')]>0;
 {const n0=newGo;newGo=async function(need,ready){const r=await n0(need,ready);if((need.includes('el')||need.includes('st'))&&frNew()){S.fl.tr='f';S.fl.f0=0;S.seen.fire=1;mode='talk';ui();await FR39.go('fr_vil',18,23,'잿불 부족의 마을, 불씨골',null)}return r}}
 {const b0=boot;boot=function(){const r=b0.apply(this,arguments);if(frAt())FR39.tex();return r}}

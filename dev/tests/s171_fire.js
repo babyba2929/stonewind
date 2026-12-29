@@ -1,6 +1,6 @@
-// 불의 부족: 새 게임에서 불 원소를 고르면 불씨골에서 시작하는지. 화면은 /tmp/sw/f*.png
+// 불의 부족: 새 게임에서 불의 원소를 고르면 불씨골에서 시작하는지. 화면은 /tmp/sw/f*.png
 module.exports=async(ev,p,W)=>{const sh=n=>p.screenshot({path:`/tmp/sw/f${n}.png`});await ev(()=>{localStorage.clear();S=fresh();window.HERO_OFF=0;boot()});for(let i=0;i<80;i++){await W(200);if(await ev(()=>!!document.querySelector('#nw38[data-go] .hb')))break}await W(700);
- const C=t=>ev(t=>{const b=[...document.querySelectorAll('#nw38 button')].find(b=>b.textContent.includes(t));if(!b||b.disabled)return'못 누름 '+t;b.click();return'눌렀다'},t);for(const t of['하루','다음','불 원소','다음','알아서 나누기','모험 시작']){await C(t);await W(450)}
+ const C=t=>ev(t=>{const b=[...document.querySelectorAll('#nw38 button')].find(b=>b.textContent.includes(t));if(!b||b.disabled)return'못 누름 '+t;b.click();return'눌렀다'},t);for(const t of['하루','다음','불의 원소','다음','알아서 나누기','모험 시작']){await C(t);await W(450)}
  for(let i=0;i<60;i++){await W(250);if(await ev(()=>S.map=='fr_vil'&&!document.querySelector('#fr39').classList.contains('on')))break}await W(1200);await sh(0);
  console.log(JSON.stringify(await ev(()=>({map:S.map,x:S.x,y:S.y,tr:S.fl.tr,f0:S.fl.f0,mode,목표:goal(),안내:(g=>g&&[g.n,g.x,g.y])(landGuide()),느낌표:[...marks()],그림:Object.keys(LZ).filter(k=>/fr_/.test(k)).map(k=>k+':'+(CUST0[k]?1:LZ[k].bad?'bad':0)).join(' '),바닥:MAPS.fr_vil.tx}))));
  await ev(()=>{mode='map';dlgOff();ui()});await W(900);await sh(1);for(const[n,x,y]of[[2,12,13],[3,28,28],[4,24,14],[5,10,23],[11,19,29]]){await ev(([x,y])=>{S.x=S.fx=x;S.y=S.fy=y;cam.m=null},[x,y]);await W(700);await sh(n)}
