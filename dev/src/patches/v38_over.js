@@ -1,6 +1,6 @@
 /* ---------- 원소로 이겼을 때 ---------- (12-29 사용자 요청) 때린 쪽의 원소가 맞은 쪽을 이기면 보통 타격보다 「세게 맞았다」는 느낌이 난다
    큰 그림을 덧붙여 보니 과하고 부자연스럽다고 해서, 맞은 자리에서 튀는 것(코드)과 타격감으로 바꿨다: 더 밀리고, 잠깐 멈칫하고, 흔들리고, 숫자가 원소 빛깔로 크게 뜬다
-   땅 → 물: 튄 물이 발밑 땅으로 스며든다 / 물 → 불: 몸에 붙은 작은 불길이 푸시식 꺼지며 김 / 불 → 바람: 불씨와 연기 / 바람 → 땅: 흙덩이와 먼지. 0.5초쯤. 피해와 규칙은 바꾸지 않는다 */
+   땅 → 물: 몸에서 빠져나온 물줄기가 발밑 땅으로 빨려 든다 / 물 → 불: 몸에 붙은 작은 불길이 푸시식 꺼지며 김 / 불 → 바람: 불씨와 연기 / 바람 → 땅: 흙덩이와 먼지. 0.5초쯤. 피해와 규칙은 바꾸지 않는다 */
 var OVN={땅:['#ffdca0','#5a3210','#e8a850'],물:['#a6e4ff','#0d3a6e','#4ab8ff'],불:['#ffc05a','#7a1a06','#ff7a2a'],바람:['#b6f8d0','#0f4a34','#6fe0a4']};
 const ovR=(a,b)=>a+Math.random()*(b-a),
  ovDrop=(x,y,k,p)=>{g.globalAlpha=k>.7?(1-k)/.3:1;const r=p.r*(1-k*.35);g.fillStyle='#1f6fb8';el(g,x,y,r*1.25,r*1.4);g.fillStyle=p.c;el(g,x,y,r,r*1.12);g.fillStyle='rgba(255,255,255,.85)';el(g,x-r*.3,y-r*.4,r*.32,r*.32)},
@@ -12,8 +12,14 @@ const ovR=(a,b)=>a+Math.random()*(b-a),
  ovWind=(x,y,k,p)=>{g.globalAlpha=Math.sin(k*Math.PI);const L=p.r*(.6+k*.6);for(const[c,w]of[['#4fcf98',5.5],['#f4fff8',2.4]]){g.strokeStyle=c;g.lineWidth=w*(1-k*.5);g.beginPath();g.moveTo(x-p.dx*L,y-p.dy*L+4);g.quadraticCurveTo(x-p.dx*L*.3,y-p.dy*L*.3-9,x+p.dx*L*.4,y+p.dy*L*.4);g.stroke()}};
 // 몸에 붙은 작은 불길이 물을 맞고 푸시식 꺼진다
 const ovFlame=(x,y,k,p)=>{const f=k<.26?1:1-(k-.26)/.74,h=p.r*2.7*f*(.4+f*.6)*(1+.16*Math.sin(k*40+p.a)),w=p.r*(.45+f*.55),sw=Math.sin(k*26+p.a)*p.r*.35;if(f<=.03)return;for(const[c,m]of[['#b8300c',1],['#ff8418',.72],['#ffe36e',.4]]){g.globalAlpha=Math.min(1,f*2.4);g.fillStyle=c;g.beginPath();g.moveTo(x+sw*m,y-h*m);g.quadraticCurveTo(x+w*m,y-h*.3*m,x+w*.68*m,y);g.quadraticCurveTo(x,y+w*.42*m,x-w*.68*m,y);g.quadraticCurveTo(x-w*m,y-h*.3*m,x+sw*m,y-h*m);g.fill()}},
- // 발밑에 고인 물이 땅으로 스며들어 사라진다
- ovSoak=(x,y,k,p)=>{const f=k<.25?k/.25:1-(k-.25)/.75,R=p.r*(.4+f*.6);g.globalAlpha=.32*(1-k);g.fillStyle='#5a3a1e';el(g,x,y,p.r*1.08,p.r*.42);g.globalAlpha=Math.min(1,f*1.6)*.9;g.fillStyle='#2f8fd6';el(g,x,y,R*f,R*.37*f);g.strokeStyle='#cdefff';g.lineWidth=2;g.beginPath();g.ellipse(x,y,R*f*.62,R*.23*f,0,0,7);g.stroke()};
+ // 발밑의 흙이 벌어져 물을 삼킨다: 물결 고리가 안으로 좁아지다가 젖은 자국만 남는다
+ ovSoak=(x,y,k,p)=>{const op=k<.16?jE(k/.16):1,f=k<.62?1:Math.max(0,1-(k-.62)/.26),R=p.r*op,a=k>.8?(1-k)/.2:1;g.globalAlpha=a*.95;g.fillStyle='#4a2f18';el(g,x,y,R,R*.4);g.fillStyle='#7a5230';el(g,x,y+1.5,R*.9,R*.33);
+  if(f>.02){g.fillStyle='#1f6fb8';el(g,x,y+1,R*.8*f,R*.28*f);g.fillStyle='#3f9fe4';el(g,x,y+1,R*.56*f,R*.19*f);for(let i=0;i<3;i++){const q=(k*3.6+i/3)%1,r=R*.82*f*(1-q);g.globalAlpha=a*Math.min(1,q*4)*.95;g.strokeStyle='#dcf4ff';g.lineWidth=2.4*(1-q*.6);g.beginPath();g.ellipse(x,y+1,r,r*.35,0,k*14+i*2,k*14+i*2+4.2);g.stroke()}}
+  for(let i=0;i<9;i++){const t=i*.698+p.a,w=(1.7+i%3*.75)*op;g.globalAlpha=a;g.fillStyle='#4a2f18';el(g,x+Math.cos(t)*R,y+Math.sin(t)*R*.4,w*1.25,w);g.fillStyle=i%2?'#a8743c':'#c79a60';el(g,x+Math.cos(t)*R,y+Math.sin(t)*R*.4-.8,w,w*.72)}},
+ // 몸에서 빠져나온 물 한 줄기: 살짝 퍼졌다가 발밑으로 휘어 빨려 든다. 뒤로 꼬리가 남는다
+ ovPull=(x,y,k,p)=>{const at=q=>{if(q<.26){const m=jE(Math.max(0,q)/.26);return[x+p.ox*m,y+p.oy*m]}const m=(q-.26)/.74,e=m*m*(1.6-.6*m),t=p.a+m*3.4*p.tw,r=(1-e);return[x+p.ox*r*Math.cos(m*2.2*p.tw)+Math.cos(t)*9*r*m,y+p.oy*r+(p.ey-y)*e+p.ox*.18*r*Math.sin(m*2.2)]};
+  const[X,Y]=at(k);g.globalAlpha=k>.9?(1-k)/.1:Math.min(1,k*9);g.lineCap='round';const Q=[];for(let i=7;i>=0;i--)Q.push(at(k-i*.036)); // 꼬리는 가늘고 머리는 둥근 물방울
+  for(const[c,m,o]of[['#1a5f9f',1.32,0],['#5cbdf6',1,0],['#c9efff',.5,-.22]]){g.fillStyle=c;const U=[],V=[];for(let i=0;i<8;i++){const A=Q[Math.max(0,i-1)],B1=Q[Math.min(7,i+1)],dx=B1[0]-A[0],dy=B1[1]-A[1],L=Math.hypot(dx,dy)||1,w=p.r*m*Math.pow(i/7,1.25);U.push([Q[i][0]-dy/L*w+o*p.r,Q[i][1]+dx/L*w+o*p.r]);V.unshift([Q[i][0]+dy/L*w+o*p.r,Q[i][1]-dx/L*w+o*p.r])}g.beginPath();U.concat(V).forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill();el(g,Q[7][0]+o*p.r,Q[7][1]+o*p.r,p.r*m,p.r*m)}};
 // 때린 쪽이 여럿이면 그 가운데 이기는 원소 하나
 const ovBy=f=>{const d=bSt(f.u).el;return(f.us||[f.by]).find(u=>u&&u!==f.u&&EL[bSt(u).el]&&EL[bSt(u).el].beats==d)};
 function ovHit(f,tm){if(!B)return;const by=ovBy(f);if(!by)return;const n=bSt(by).el;f.ov=n;if(!jOn())return;const b=bx(f.u),a=bx(by),z=Math.min(1.7,(f.u.hero?1:SP[f.u.id].z)*(B.boss&&B.foes.includes(f.u)?1.8:1)),x=b.x,y=b.y-27*z,D=Math.hypot(b.x-a.x,b.y-a.y)||1,ux=(b.x-a.x)/D,uy=(b.y-a.y)/D,A=Math.atan2(uy,ux),C=OVN[n],P=JU.P;
@@ -21,7 +27,7 @@ function ovHit(f,tm){if(!B)return;const by=ovBy(f);if(!by)return;const n=bSt(by)
  const fly=(k,q,v0,v1,sp,o)=>{for(let i=0;i<k;i++){const t=A+ovR(-sp,sp),v=ovR(v0,v1);P.push({f:q,x:x+ovR(-7,7)*z,y:y+ovR(-9,9)*z,vx:Math.cos(t)*v,vy:Math.sin(t)*v*.8-(o.up||0),g:o.g||0,t0:tm+(o.dl||0)+ovR(0,30),d:ovR(o.d0,o.d1),r:ovR(o.r0,o.r1)*z*1.2,c:o.c[i%o.c.length],a:ovR(0,6),w:ovR(-7,7),o:o.o||.7,q:[0,0,0,0,0,0].map(()=>ovR(.7,1.15))})}};
  P.push({f:ovStar,x,y,r:44*z,t0:tm,d:170,c:C[2],a:ovR(0,.4)},{k:'r',x,y,r:60*z,t0:tm+30,d:300,c:C[2]});
  for(let i=0;i<9;i++){const t=A+ovR(-1,1),v=ovR(.22,.42);P.push({k:'l',x,y,vx:Math.cos(t)*v,vy:Math.sin(t)*v*.8,r:3.2,t0:tm,d:ovR(190,300),c:i%3?C[2]:'#fffdf0'})}
- if(n=='땅'){P.push({f:ovSoak,x,y:b.y+3*z,r:34*z,t0:tm+120,d:560});fly(13,ovDrop,.06,.2,1.5,{up:.13,g:.00052,d0:380,d1:560,r0:2.4,r1:5,c:['#6cc4f7','#9fdcff']});fly(6,ovClod,.05,.16,1.4,{up:.12,g:.00052,d0:380,d1:540,r0:3,r1:5.5,c:['#a8743c','#c79a60']})}
+ if(n=='땅'){const fy=b.y-1*z;P.push({f:ovSoak,x,y:fy,r:34*z,a:ovR(0,6),t0:tm+40,d:760});for(let i=0;i<12;i++){const t=i*2.4+ovR(-.4,.4);P.push({f:ovPull,x:x+ovR(-8,8)*z,y:y+ovR(-6,8)*z,ox:Math.cos(t)*ovR(20,42)*z,oy:Math.sin(t)*ovR(10,24)*z-8*z,ey:fy,a:ovR(0,6),tw:(i%2?1:-1)*ovR(.8,1.3),r:ovR(3,5.4)*z,t0:tm+i*16,d:ovR(430,580)})}fly(4,ovClod,.05,.15,1.4,{up:.12,g:.00052,d0:360,d1:500,r0:2.6,r1:4.6,c:['#a8743c','#c79a60']})}
  else if(n=='물'){for(let i=0;i<7;i++)P.push({f:ovFlame,x:x+(i-3)*9*z+ovR(-3,3)*z,y:b.y-ovR(2,24)*z,r:ovR(8,13)*z,a:ovR(0,6),t0:tm+10,d:ovR(400,580)});fly(12,ovDrop,.09,.26,1.1,{up:.1,g:.0005,d0:340,d1:520,r0:2.4,r1:4.8,c:['#6cc4f7','#c4ecff']});fly(7,ovPuff,.01,.05,1.6,{up:.08,dl:150,d0:480,d1:720,r0:12,r1:19,o:.78,c:['#ffffff','#e6eef2']})}
  else if(n=='불'){fly(14,ovEmber,.06,.21,1.4,{up:.09,g:.00016,d0:420,d1:680,r0:2.2,r1:4.2,c:['#ff8a2a']});fly(6,ovPuff,.01,.05,1.6,{up:.075,dl:110,d0:500,d1:720,r0:11,r1:17,o:.55,c:['#5a514e','#7d736e']})}
  else{fly(11,ovClod,.12,.3,.75,{up:.07,g:.0004,d0:360,d1:540,r0:2.8,r1:6,c:['#a8743c','#c79a60','#8a5c30']});fly(5,ovPuff,.08,.17,.7,{up:.02,d0:420,d1:600,r0:13,r1:20,o:.6,c:['#cfae7c','#b8935e']});for(let i=0;i<3;i++)P.push({f:ovWind,x:x+(-14*ux)*z,y:y+(i-1)*15*z,vx:ux*.26,vy:uy*.26,r:46*z,dx:ux,dy:uy,t0:tm+i*30,d:260})}}
