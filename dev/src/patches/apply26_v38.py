@@ -15,7 +15,7 @@ def rep(a, b, n=1):
 
 
 # ---- 자료 파일 ----
-rep('<script src="data/v37_data.js"></script>', '<script src="data/v37_data.js"></script>\n<script src="data/v38_data.js"></script>\n<script src="data/v38_sky.js"></script>\n<script src="data/v38_fam.js"></script>\n<script src="data/v38_crowd.js"></script>\n<script src="data/v38_life.js"></script>\n<script src="data/v38_fire.js"></script>')
+rep('<script src="data/v37_data.js"></script>', '<script src="data/v37_data.js"></script>\n<script src="data/v38_data.js"></script>\n<script src="data/v38_sky.js"></script>\n<script src="data/v38_fam.js"></script>\n<script src="data/v38_crowd.js"></script>\n<script src="data/v38_life.js"></script>\n<script src="data/v38_talk.js"></script>\n<script src="data/v38_fire.js"></script>')
 
 # ---- 싸움에 들어가는 장면 (v38_enc.js) ----
 # 마주친 순간부터 마을 밖 음악을 멈춘다. 싸움 음악은 싸움터가 드러날 때 나온다
@@ -310,7 +310,7 @@ rep("return aqLv(13,'타오름과 싸우기')||", "return aqLv(12,'타오름과 
 # ---- 새 구획 ----
 MARK = '/* ---------- 시작 ---------- */'
 assert s.count(MARK) == 1
-MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_new.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_result.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_dodge.js', 'v38_over.js', 'v38_party.js', 'v38_life.js', 'v38_fire.js', 'v38_guide.js', 'v38_exit.js', 'v38_gear.js', 'v38_drop.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
+MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_new.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_result.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_dodge.js', 'v38_over.js', 'v38_party.js', 'v38_life.js', 'v38_fire.js', 'v38_guide.js', 'v38_exit.js', 'v38_gear.js', 'v38_drop.js', 'v38_talk.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
 s = s.replace(MARK, '\n\n'.join(open(os.path.join(HERE, f), encoding='utf8').read().rstrip('\n') for f in MODS) + '\n\n' + MARK)
 _k = s.count('t.hp=Math.max(0,t.hp-'); assert _k >= 4, _k; s = s.replace('t.hp=Math.max(0,t.hp-', 't.hp=Math.max(bMercy(t),t.hp-'); print('포획 보호 자리', _k)
 # ---- 펫 이름과 용어 통일: 만들어진 글 전체에 마지막으로 (tools/text/words38.py) ----
@@ -552,6 +552,8 @@ one("{AQ.rest=1;AQ.nx=tm+(AQV.rest||2600);AUTO.go=0;toast('잠깐 자리를 펴�
 # 첫 투구와 첫 신발은 이야기에서 받는다 (v38_gear.js)
 one("비늘갑옷과 스톤 300개를 받았다!", "비늘갑옷, 뿔 가죽 투구, 스톤 300개를 받았다!")
 one("const t=rwd({sh:400,gear:[['acc','shellcharm']]});", "const t=rwd({sh:400,gear:[['acc','shellcharm'],['shoe','horn']]});")
+# 버린 펫은 살짝살짝 움직인다 (v38_drop.js)
+one("if(n.hpet){homePet(n,tm,L,vis);continue}", "if(n.hpet){homePet(n,tm,L,vis);continue}if(n.dp){dpDraw(n,tm,L,vis);continue}")
 # 짐승의 기술은 보스만 쓴다. 나머지 짐승, 결투와 투기장의 상대, 보스 곁의 부하는 기본 공격만 한다 (12-29 사용자)
 one("t:(f.lv>=4&&Math.random()<(boss?.4:.25))?'skill':'atk'", "t:f.lv>=4&&bossOf(f)&&Math.random()<.4?'skill':'atk'")
 one("async function foeAct(u,a,al,boss,opt){if(!al.length)return;", "// 이 전투의 진짜 보스인가. 이야기 전투(sy38)는 이름 있는 한 마리만 보스로 친다\nconst bossOf=u=>!!(B&&B.boss&&B.foes[0]===u&&(B.opt.id!='sy38'||B.foes.length==1&&(B.opt.title||B.opt.bp)));\nasync function foeAct(u,a,al,boss,opt){if(!al.length)return;if(!bossOf(u))return hit(u,foeTg(al),1);")

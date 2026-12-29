@@ -25,24 +25,12 @@ function card(a,o){if(LFC)return;const d=mkEl('div'),p=mkEl('p'),n=mkEl('b',CRD.
 // 다가와서 말을 건다
 function come(a,mk0){a.lw={f:mk0,end:lfT()+8000};LFW=a}
 const say=(i,L,o)=>bub(i,T(P1(L),o)),later=(ms,f)=>CRW.later(ms,f);
-const mats=()=>Object.keys(MAT).filter(k=>MAT[k].p&&!['hmark','core','giantheart'].includes(k));
 // 무엇을 물을지. 조건이 안 맞으면 null
 const ASK={
- pt:i=>room()<1||Math.abs(CRW.lvOf(i)-S.hero.lv)>8?null:{t:T(P1(LF.bz==i?LF.pt.again:isF(i)?LF.pt.fr:LF.pt.q)),b:[['수락',()=>{LF.bz=null;CRW.join(i);up(i)}],['거절',()=>{LF.bz=null;say(i,LF.pt.no)}]]},
- spar:i=>Math.abs(CRW.lvOf(i)-S.hero.lv)>8||!S.pets.length||S.hero.hp<st(S.hero).mhp*.5?null:{t:P1(LF.spar.q),b:[['대련하기',()=>spar(i)],['거절',()=>say(i,LF.spar.no)]]},
- buy:i=>{const M=mats().filter(k=>matN(k)>=4);if(!M.length)return null;const k=P1(M),n=Math.min(matN(k)>>1,ri(2,4)),v=Math.round(MAT[k].p*n*LF.buy);return{t:T(P1(LF.buyt.q),{재료:MAT[k].n,수:n,값:v}),b:[[`팔기 +${v}`,()=>{if(matN(k)<n)return;S.mat[k]=matN(k)-n;S.sh+=v;up(i);say(i,LF.buyt.yes);snd('coin');hud()}],['거절',()=>say(i,LF.buyt.no)]]}},
- sell:i=>{const M=mats().filter(k=>MAT[k].p<=6+S.hero.lv*2),k=P1(M.length?M:['hide']),n=ri(2,4),v=Math.round((MAT[k].p||5)*n*LF.sell);return S.sh<v*2?null:{t:T(P1(LF.sellt.q),{재료:MAT[k].n,수:n,값:v}),b:[[`사기 -${v}`,()=>{if(S.sh<v)return;S.sh-=v;S.mat[k]=matN(k)+n;up(i);say(i,LF.sellt.yes);snd('coin');hud()}],['거절',()=>say(i,LF.sellt.no)]]}},
- pet:i=>{const p=myPet();return!p?null:{t:T(P1(LF.pet.q)),b:[['보여 주기',()=>{up(i);say(i,LF.pet[grade(p)]||LF.pet.C)}],['비밀',()=>say(i,LF.pet.no)]]}},
- drop:i=>{const v=20+S.hero.lv*ri(3,6);return{t:T(P1(LF.drop.q),{값:v}),b:[['제 거예요',()=>{S.sh+=v;say(i,LF.drop.mine);snd('coin');hud()}],['아니에요',()=>{S.sh+=v>>1;up(i,2);say(i,LF.drop.not);snd('coin');toast(`스톤 ${v>>1}`,1800);hud()}]]}},
- fr:i=>isF(i)||(lfS().m[i]|0)<2||lfS().f.length>=12?null:{t:P1(LF.fr.q),b:[['친구 하기',()=>befriend(i)],['거절',()=>{lfS().m[i]=0;say(i,LF.fr.no)}]]},
- way:i=>({t:T(P1(LF.way.q)),b:[['알려 주기',()=>{up(i);say(i,LF.way.yes)}],['저도 몰라요',()=>say(i,LF.way.no)]]}),
- pic:i=>({t:P1(LF.pic.q),b:[['찍기',()=>{up(i);later(700,()=>bub(i,'하나 둘 셋!',1500));later(2200,()=>{if(!reduce){const f=mkEl('div');f.id='lf38f';$('ui').append(f);setTimeout(()=>f.remove(),600)}snd('tap');bub(i,'찰칵!',1300)});later(3700,()=>say(i,LF.pic.yes))}],['거절',()=>say(i,LF.pic.no)]]}),
- rps:i=>{const N=['가위','바위','보'],go=k=>()=>{const c=ri(0,2),r=(k-c+3)%3;bub(i,N[c]+'!',1400);later(1500,()=>{up(i);say(i,r==0?LF.rps.even:r==1?LF.rps.win:LF.rps.lose)})};return{t:P1(LF.rps.q),b:N.map((n,k)=>[n,go(k)])}},
- quiz:i=>{const[q,A,r,x]=P1(LF.quiz.L);return{t:P1(LF.quiz.q)+q,b:A.map((n,k)=>[n,()=>{up(i);bub(i,k==r?P1(LF.quiz.ok):P1(LF.quiz.no)+x)}])}}};
-const WT={pt:26,spar:9,buy:8,sell:6,pet:9,drop:5,fr:14,way:5,pic:5,rps:7,quiz:7};
-let LK='';
-function askNow(tm){const L=near(12).filter(a=>a.st!='fight').sort((a,b)=>(b.i==LF.bz)-(a.i==LF.bz)||isF(b.i)-isF(a.i)||dist(a)-dist(b)).slice(0,3);if(!L.length)return 0;const a=L.find(q=>q.i==LF.bz)||P1(L);let k=a.i==LF.bz?'pt':0;
- for(let n=0;n<8;n++){if(!k){const E=Object.entries(WT).filter(([q])=>q!=LK),s=E.reduce((x,q)=>x+q[1],0);let r=Math.random()*s;k=E.find(q=>(r-=q[1])<0)[0]}const o=ASK[k](a.i);if(o){LK=k;come(a,()=>card(a,o));return 1}k=0}return 0}
+ pt:i=>room()<1||Math.abs(CRW.lvOf(i)-S.hero.lv)>8?null:{t:T(P1(LF.bz==i?LF.pt.again:isF(i)?LF.pt.fr:LF.pt.q)),b:[['수락',()=>{LF.bz=null;CRW.join(i);up(i)}],['거절',()=>{LF.bz=null;say(i,LF.pt.no);LFT.no=lfT()+600000}]]}};
+// 파티 신청만 한다. 가위바위보, 퀴즈, 사진, 길 묻기, 사고팔기, 대련 신청 따위는 뺐다(12-30 사용자: 쓸데없다). 거절하면 10분은 묻지 않는다
+function askNow(tm){const L=near(12).filter(a=>a.st!='fight').sort((a,b)=>(b.i==LF.bz)-(a.i==LF.bz)||isF(b.i)-isF(a.i)||dist(a)-dist(b)).slice(0,3);if(!L.length)return 0;const a=L.find(q=>q.i==LF.bz)||P1(L);
+ const o=(a.i==LF.bz||lfT()>(LFT.no||0))&&ASK.pt(a.i);if(!o)return 0;come(a,()=>card(a,o));return 1}
 function befriend(i){const s=lfS();if(!s.f.includes(i))s.f.push(i);s.f=s.f.slice(-12);up(i,3);say(i,LF.fr.yes);toast(`${CRD.list[i].n} 님과 친구가 되었다.`,2200);snd('level');CRW.strip()}
 CRW.befriend=befriend;CRW.unfriend=i=>{const s=lfS();s.f=s.f.filter(q=>q!=i);save();CRW.strip()};
 // ----- 대련: 결투장과 같은 상대. 얻는 것도 잃는 것도 없고 체력은 돌아온다 -----
@@ -86,7 +74,7 @@ function see(){const p=S.ride&&S.pets[S.act],V=LF.see,O=[],m=lfS().m;for(const a
 function chatter(tm){const P=CRW.ps().map(p=>p[0]).filter(i=>CRW.at(i));if(!P.length)return;const C=LF.pc,M=MAPS[S.map],O=[C.any,C.any];if(M.cave)O.push(C.cave,C.cave);else if(!M.enc)O.push(C.town,C.town);if(night37())O.push(C.night);if(typeof rain38=='function'&&rain38()&&M.land)O.push(C.rain,C.rain);if(S.hero.hp<st(S.hero).mhp*.5)O.push(C.hurt,C.hurt);if(tm-LFT.still>40000)O.push(C.idle,C.idle);
  const L=P1(O).filter(q=>q.length<=Math.max(1,P.length)||q.length<=2&&P.length>1||P.length>1),D=P1(L.length?L:C.any.filter(q=>q.length==1)),s=P.slice().sort(()=>Math.random()-.5);D.forEach((t,k)=>later(k*2500+50,()=>{const i=s[k%Math.min(s.length,D.length)];if(CRW.inP(i))CRW.say(i,T(t),{k:'pt'})}))}
 function lifeTick(tm){if(tm<LFT.tk)return;LFT.tk=tm+110;if(LFT.px!=S.x||LFT.py!=S.y){LFT.px=S.x;LFT.py=S.y;LFT.still=tm}
- if(LFC&&(tm>LFC.end||!calm()||!CRW.act.includes(LFC.a)||dist(LFC.a)>13)){const c=shut();if(c&&tm>c.end&&calm())say(c.a.i,LF.gone);if(c)free(c.a)}
+ if(LFC&&(tm>LFC.end||!calm()||!LFC.a.far&&(!CRW.act.includes(LFC.a)||dist(LFC.a)>13))){const c=shut();if(c&&tm>c.end&&calm())say(c.a.i,LF.gone);if(c)free(c.a)}
  // 다가오는 중 (나에게, 또는 다른 사냥꾼에게)
  for(const a of CRW.act)if(a.lw){const g=a.lw.at||S,w=a.lw;if(a.fol||w.at&&!CRW.act.includes(w.at)){a.lw=null;if(w.at)free(w.at);continue}if(dist(a,g)<2.6){if(tm<a.t0+a.dur)continue;a.lw=null;if(!w.at){if(calm()&&!LFC&&!AQ.on){hold(a,S.x,S.y);w.f()}}else w.f()}else if(tm>w.end){a.lw=null;if(w.at){free(w.at)}else if(dist(a)<7&&calm()&&!LFC&&!AQ.on){hold(a,S.x,S.y);w.f()}else if(a.st=='walk')a.n=2}else if(a.st!='walk'||Math.hypot(a.go[0]-g.x,a.go[1]-g.y)>1.5){a.st='walk';a.go=[g.x,g.y];a.n=26;a.px=null}}
  tickG(tm);if(!lfOn()||!calm()||document.hidden)return;const k=CRW.kind(),hg=MAPS[S.map].hg||/^b_|home|rebirth/.test(S.map);
@@ -108,4 +96,4 @@ function lifeDraw(L,tm,vis){const G=LFG,m=G&&G.mob;if(!m||G.st=='move')return;co
 {const d0=CRW.draw;CRW.draw=(L,tm,vis)=>{lifeMove(tm);d0(L,tm,vis);try{lifeTick(tm);lifeDraw(L,tm,vis)}catch(e){if(!LFT.er){LFT.er=1;console.warn('life',e)}}}}
 {const r0=CRW.reset;CRW.reset=()=>{shut();LFG=null;r0()}}
 {const b0=boot;boot=function(){shut();LFG=null;LF.bz=null;for(const k in LFT)LFT[k]=0;return b0()}}
-CRW.life={ask:(k,i)=>{const a=CRW.at(i),o=ASK[k](i);if(a&&o)card(a,o);return!!o},group:()=>spawnG(lfT()),join:joinG,end:()=>LFG&&endG(LFG),get g(){return LFG},scene,chatter,shut,kinds:Object.keys(ASK)}}
+CRW.life={card,get c(){return LFC},ask:(k,i)=>{const a=CRW.at(i),o=ASK[k](i);if(a&&o)card(a,o);return!!o},group:()=>spawnG(lfT()),join:joinG,end:()=>LFG&&endG(LFG),get g(){return LFG},scene,chatter,shut,kinds:Object.keys(ASK)}}
