@@ -411,7 +411,7 @@ one("else await msg(useItem(a.it,a.tg),850)}", "else{const h=a.tg.hp,s=useItem(a
 one("돌 한가운데에 반짝이는 알이 놓여 있다.", "돌 한가운데에 스톤이 수북이 쌓여 있다.")
 # 전투 진형: 간격을 넓히고 양쪽을 뒤로 물린다 (값은 V38.form). 1열 = 뒷줄, 2열 = 앞줄. 다섯 마리까지는 모두 앞줄, 넘으면 나머지가 뒷줄에 선다
 one("BSX=74,BSY=27,HS=1.25", "BF38=window.V38&&V38.form||{sx:[74,74],sy:27,far:[92,.42],gap:[66,.42]},BSX=BF38.sx[1],BSY=BF38.sy,HS=1.25")
-one("const k=col-2,o=(team?1:-1)*(92+row*66);return{x:360+o+k*BSX,y:250+o*.42-k*BSY}", "const k=col-2,d=team?1:-1,Q=B&&B.ex&&(B.ex.length>=3?BF38.big:!B.boss&&!B.ex.length&&B.foes.length<=3&&BF38.solo)||BF38,F=Q.far,G=Q.gap,U=team&&Q.us||[0,0,Q.sy];return{x:360+d*(F[0]+row*G[0])+k*Q.sx[team?1:0]+U[0],y:250+d*(F[0]*F[1]+row*G[0]*G[1])-k*U[2]+U[1]}")
+one("const k=col-2,o=(team?1:-1)*(92+row*66);return{x:360+o+k*BSX,y:250+o*.42-k*BSY}", "const k=col-2,d=team?1:-1,Q=B&&B.ex&&(B.ex.length>=3?BF38.big:!B.boss&&!B.ex.length&&B.foes.length<=3&&BF38.solo)||BF38,F=Q.far,G=team&&Q.ug||Q.gap,U=team&&Q.us||[0,0,Q.sy];return{x:360+d*(F[0]+row*G[0])+k*Q.sx[team?1:0]+U[0],y:250+d*(F[0]*F[1]+row*G[0]*G[1])-k*U[2]+U[1]}")
 # 보스 이름표가 화면 위로 나가지 않게
 one("label(g,`${nm(u)} Lv${u.lv}`,b.x,b.y-(u.hero?(B.rp?44*1.3*z+44:84):sc*z*(foe&&B.boss?62:50)*(CUST[u.id]?.o.s||1))-6-5)", "label(g,`${nm(u)} Lv${u.lv}`,b.x,Math.max(250+(18-bY())/bZ(),b.y-(u.hero?(B.rp?44*1.3*z+44:84):sc*z*(foe&&B.boss?62:50)*(CUST[u.id]?.o.s||1))-6-5))")
 # 인원이 적어 세로로 자리가 남으면 가운데가 아니라 아래쪽에 세운다 (V38.form.low: 남는 자리의 몇 배만큼 내릴지, 0 이면 가운데)
@@ -477,9 +477,11 @@ one("for(let i=0;i<9;i++){obj(g,M,1,i,i,360+([30,110,600,690,20,660,560,150,700]
 one("B.box=[x0,y0,x1,y1]}", "B.box=[x0,y0,x1,y1+(B.rp?13:0)]}")
 one("const t=H*.05,bt=H*(W<600?.3:.14)", "const t=H*(W<600?.05:.065),bt=H*(W<600?.3:.165)")
 # 오른쪽 위 명령창에 우리 편이 가리면 왼쪽 빈자리만큼 옮긴다
-one("const a=bSafe();return a.x+a.w/2-((B.box[0]+B.box[2])/2-360)*bZ()}", "const a=bSafe(),z=bZ(),x0=a.x+a.w/2-((B.box[0]+B.box[2])/2-360)*z;return x0-bHide(x0,z)}")
+one("const a=bSafe();return a.x+a.w/2-((B.box[0]+B.box[2])/2-360)*bZ()}", "const a=bSafe(),z=bZ(),x0=a.x+a.w/2-((B.box[0]+B.box[2])/2-360)*z+(W>=600&&B.ex&&B.ex.length>=3?Math.min(130,Math.max(0,(a.w-(B.box[2]-B.box[0])*z)/2))+(BF38.big.us[3]||0)*z:0);return x0-bHide(x0,z)}") # 넷 이상이면 오른쪽에 맞춘다. 짐승이 몇 마리든 우리 팀은 같은 자리에 선다 (form.big.us 의 넷째 값은 여백 안으로 더 들어가는 폭)
 one("const bSafe=()=>", """let BHK=null,BHV=0;
-function bHide(x0,z){if(W<600)return 0;if(BHK&&BHK[0]==B.box&&BHK[1]==W&&BHK[2]==H)return BHV;const PL=W-240,PB=Math.min(142,H*.4),y0=bY();let m=0;for(const u of[S.hero,...B.pets,...bExU()]){const b=bx(u),q=u.hero?1.2:SP[u.id].z*(CUST[u.id]?.o.s||1),top=y0+(b.y-q*62-250)*z,r=x0+(b.x+q*60-360)*z;if(top<PB&&r>PL)m=Math.max(m,r-PL)}
+// 서 있는 그림의 진짜 키와 오른쪽 폭 [위로, 오른쪽으로]. 그림이 아직 없으면 0 을 돌려 어림값을 쓰게 한다
+const BBD={};let BBC=null;function bBody(id){if(BBD[id])return BBD[id];try{const c=BBC||(BBC=document.createElement('canvas')),n=240;c.width=c.height=n;const x=c.getContext('2d',{willReadFrequently:true});mon(x,id,n/2,n-20,1.25,-1,0,false,false,true,0,null);const d=x.getImageData(0,0,n,n).data;let t=n,r=0;for(let i=3,k=0;i<d.length;i+=4,k++)if(d[i]>120){const y=k/n|0,X=k%n;if(y<t)t=y;if(X>r)r=X}if(t>=n)return 0;const v=[n-20-t,r-n/2];if(CUST[id])BBD[id]=v;return v}catch(e){return 0}}
+function bHide(x0,z){if(W<600)return 0;if(BHK&&BHK[0]==B.box&&BHK[1]==W&&BHK[2]==H)return BHV;const PL=W-240,PB=Math.min(142,H*.4),y0=bY(),big=B.ex&&B.ex.length>=3;let m=0;for(const u of[S.hero,...B.pets,...bExU()]){const b=bx(u),q=u.hero?1.2:SP[u.id].z*(CUST[u.id]?.o.s||1),e=big&&!u.hero&&bBody(u.id),top=y0+(b.y-(e?e[0]:q*62)-250)*z,r=x0+(b.x+(e?e[1]:q*60)-360)*z;if(top<PB&&r>PL)m=Math.max(m,r-PL)}
  BHK=[B.box,W,H];return BHV=Math.max(0,Math.min(m,x0+(B.box[0]-360)*z-6))}
 const bSafe=()=>""")
 one("const nf=fm=='back'?Math.max(0,n-5):fm=='mixed'?Math.ceil(n/2):Math.min(n,5),a=[]", "const nf=fm=='pair'?1:Math.min(n,5),a=[]")

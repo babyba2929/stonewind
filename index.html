@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-29 12:14 KST'</script>
+<script>window.__BUILD='2026-12-29 12:36 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -1808,7 +1808,7 @@ const BX=new WeakMap(),bx=u=>{let b=BX.get(u);if(!b){b={x:0,y:0,lt:-1e9,ld:0,fl:
  적: 지역 자료 MAPS[지역].enc.rows 에 적힌 줄 규칙 가운데 하나를 전투마다 고른다.
    front 앞줄부터(넘치면 뒷줄), back 뒷줄부터(넘치면 앞줄), mixed 앞뒤로 나눠서. 마릿수와 종은 예전 규칙 그대로다. */
 const BORD=[2,1,3,0,4],BF38=window.V38&&V38.form||{sx:[74,74],sy:27,far:[92,.42],gap:[66,.42]},BSX=BF38.sx[1],BSY=BF38.sy,HS=1.25;
-const bSlot=(team,row,col)=>{const k=col-2,d=team?1:-1,Q=B&&B.ex&&(B.ex.length>=3?BF38.big:!B.boss&&!B.ex.length&&B.foes.length<=3&&BF38.solo)||BF38,F=Q.far,G=Q.gap,U=team&&Q.us||[0,0,Q.sy];return{x:360+d*(F[0]+row*G[0])+k*Q.sx[team?1:0]+U[0],y:250+d*(F[0]*F[1]+row*G[0]*G[1])-k*U[2]+U[1]}};
+const bSlot=(team,row,col)=>{const k=col-2,d=team?1:-1,Q=B&&B.ex&&(B.ex.length>=3?BF38.big:!B.boss&&!B.ex.length&&B.foes.length<=3&&BF38.solo)||BF38,F=Q.far,G=team&&Q.ug||Q.gap,U=team&&Q.us||[0,0,Q.sy];return{x:360+d*(F[0]+row*G[0])+k*Q.sx[team?1:0]+U[0],y:250+d*(F[0]*F[1]+row*G[0]*G[1])-k*U[2]+U[1]}};
 const bRows=boss=>boss?'front':pick(MAPS[S.map].enc?.rows||['front']);
 function bForm(n,fm){const nf=fm=='pair'?1:Math.min(n,5),a=[];const h0=nf%2?0:.5,h1=(n-nf)%2?0:.5;for(let i=0;i<n;i++)a.push(i<nf?[0,BORD[i%5]+h0]:[1,BORD[(i-nf)%5]+h1]);return a}
 const bExU=()=>B.ex.flatMap(p=>p.pet?[p.u,p.pet]:[p.u]),bAl=()=>[S.hero,...B.pets,...bExU()].filter(u=>u.hp>0);
@@ -2065,9 +2065,11 @@ function burst(f,tm){const b=bx(f.u),k=(tm-f.t0)/620,z=f.u.hero?1:SP[f.u.id].z,c
 // 전투 배율: 좁은 화면에서는 뒷줄까지 들어오게 줄인다
 // 진형(B.box)이 다 보이게 배율과 가운데를 정한다. 위는 이름판, 아래는 안내 글 자리를 비운다
 let BHK=null,BHV=0;
-function bHide(x0,z){if(W<600)return 0;if(BHK&&BHK[0]==B.box&&BHK[1]==W&&BHK[2]==H)return BHV;const PL=W-240,PB=Math.min(142,H*.4),y0=bY();let m=0;for(const u of[S.hero,...B.pets,...bExU()]){const b=bx(u),q=u.hero?1.2:SP[u.id].z*(CUST[u.id]?.o.s||1),top=y0+(b.y-q*62-250)*z,r=x0+(b.x+q*60-360)*z;if(top<PB&&r>PL)m=Math.max(m,r-PL)}
+// 서 있는 그림의 진짜 키와 오른쪽 폭 [위로, 오른쪽으로]. 그림이 아직 없으면 0 을 돌려 어림값을 쓰게 한다
+const BBD={};let BBC=null;function bBody(id){if(BBD[id])return BBD[id];try{const c=BBC||(BBC=document.createElement('canvas')),n=240;c.width=c.height=n;const x=c.getContext('2d',{willReadFrequently:true});mon(x,id,n/2,n-20,1.25,-1,0,false,false,true,0,null);const d=x.getImageData(0,0,n,n).data;let t=n,r=0;for(let i=3,k=0;i<d.length;i+=4,k++)if(d[i]>120){const y=k/n|0,X=k%n;if(y<t)t=y;if(X>r)r=X}if(t>=n)return 0;const v=[n-20-t,r-n/2];if(CUST[id])BBD[id]=v;return v}catch(e){return 0}}
+function bHide(x0,z){if(W<600)return 0;if(BHK&&BHK[0]==B.box&&BHK[1]==W&&BHK[2]==H)return BHV;const PL=W-240,PB=Math.min(142,H*.4),y0=bY(),big=B.ex&&B.ex.length>=3;let m=0;for(const u of[S.hero,...B.pets,...bExU()]){const b=bx(u),q=u.hero?1.2:SP[u.id].z*(CUST[u.id]?.o.s||1),e=big&&!u.hero&&bBody(u.id),top=y0+(b.y-(e?e[0]:q*62)-250)*z,r=x0+(b.x+(e?e[1]:q*60)-360)*z;if(top<PB&&r>PL)m=Math.max(m,r-PL)}
  BHK=[B.box,W,H];return BHV=Math.max(0,Math.min(m,x0+(B.box[0]-360)*z-6))}
-const bSafe=()=>{const t=H*(W<600?.05:.065),bt=H*(W<600?.3:.165);return{x:W*.03,y:t,w:W*.94,h:H-t-bt}},bZ=()=>{if(!B||!B.box)return BZ;const q=B.box,a=bSafe();return Math.min(BZ,a.w/(q[2]-q[0]),a.h/(q[3]-q[1]))},bX=()=>{if(!B||!B.box)return W/2;const a=bSafe(),z=bZ(),x0=a.x+a.w/2-((B.box[0]+B.box[2])/2-360)*z;return x0-bHide(x0,z)},bY=()=>{if(!B||!B.box)return H/2;const a=bSafe(),z=bZ();return a.y+a.h/2-((B.box[1]+B.box[3])/2-250)*z+(W<600?0:Math.max(0,a.h-(B.box[3]-B.box[1])*z)/2*(BF38.low||0))},BARS=[];
+const bSafe=()=>{const t=H*(W<600?.05:.065),bt=H*(W<600?.3:.165);return{x:W*.03,y:t,w:W*.94,h:H-t-bt}},bZ=()=>{if(!B||!B.box)return BZ;const q=B.box,a=bSafe();return Math.min(BZ,a.w/(q[2]-q[0]),a.h/(q[3]-q[1]))},bX=()=>{if(!B||!B.box)return W/2;const a=bSafe(),z=bZ(),x0=a.x+a.w/2-((B.box[0]+B.box[2])/2-360)*z+(W>=600&&B.ex&&B.ex.length>=3?Math.min(130,Math.max(0,(a.w-(B.box[2]-B.box[0])*z)/2))+(BF38.big.us[3]||0)*z:0);return x0-bHide(x0,z)},bY=()=>{if(!B||!B.box)return H/2;const a=bSafe(),z=bZ();return a.y+a.h/2-((B.box[1]+B.box[3])/2-250)*z+(W<600?0:Math.max(0,a.h-(B.box[3]-B.box[1])*z)/2*(BF38.low||0))},BARS=[];
 function drawBattle(tm){const M=MAPS[B.area];if(!M.bp){M.bp=g.createPattern(IM[M.tx[0]],'repeat');M.bp.setTransform(new DOMMatrix([.72,.36,-.72,.36,0,0]))}g.fillStyle=M.bp;g.fillRect(0,0,W,H);g.fillStyle='rgba(20,14,8,.06)';g.fillRect(0,0,W,H);const bz=bZ(),qx=W*1.15/bz/720,qy=H*1.15/bz/440;g.save();g.translate(bX(),bY());g.scale(bz,bz);g.translate(-360,-250);
  for(let i=0;i<34;i++){const x=360+(hash(i,11)*720-360)*qx,y=250+(hash(i,12)*440-250)*qy,r=2+hash(i,13)*4;g.fillStyle='rgba(0,0,0,.3)';el(g,x+2,y+1.5,r,r*.6);g.fillStyle=M.cave?'#a39a92':'#d9d2bd';el(g,x,y,r,r*.6)}
  for(let i=0;i<9;i++){if([2,3,5,6,8].includes(i))continue;obj(g,M,1,i,i,360+([30,110,600,690,20,660,560,150,700][i]-360)*qx,250+([70,40,60,110,330,400,30,410,330][i]-250)*qy,1.5)}
@@ -6397,8 +6399,8 @@ function rdHeal(raw){const h=S.hero,m=rdPet(),a=st(h).mhp,b=st(m).mhp,p=Math.min
 /* ---------- 탑승으로 오른 능력치 ---------- 캐릭터 창에 보여 준다. 타지 않았을 때와의 차이라 식이 바뀌어도 맞다 */
 {const s=mkEl('style');s.textContent=`#win .rd38{display:grid;grid-template-columns:40px minmax(0,1fr);gap:9px;align-items:center;padding:5px 10px;border-radius:10px;background:rgba(70,140,190,.2);border:1px solid rgba(110,190,240,.6)}#win .rd38 b{display:block;font:400 15px/1.2 'Jua',sans-serif;color:#a9e0ff}#win .rd38 small{display:block;font:400 12.5px/1.3 'Jua',sans-serif;color:#d5e6ee;word-break:keep-all}#win .st38 .v small.rd{color:#8fd6ff}`;document.head.append(s)}
 function rdUp(){const p=B?B.rp:S.ride&&S.pets[S.act];if(!p)return null;const a=st(S.hero),d={},r0=S.ride;S.ride=false;if(B)B.rp=null;try{const b=st(S.hero);for(const k of['mhp','atk','def','spd'])d[k]=a[k]-b[k]}finally{S.ride=r0;if(B)B.rp=p}return{p,d}}
-// 파티가 넷 이상이면 맨 아래 사람의 체력 글자가 안내 글 바로 위에 오게 아래를 꼭 맞춘다
-{const f0=bFit;bFit=function(){const r=f0.apply(this,arguments);if(B&&B.ex&&B.ex.length>=3&&B.box)B.box[3]=Math.max(...[...B.foes,S.hero,...B.pets,...bExU()].map(u=>bx(u).y+(u==S.hero&&B.rp?41:28)))+6,B.box[0]-=V38.form.big.us[3]||0;return r}}
+// 파티가 넷 이상이면 맨 아래 사람의 체력 글자가 안내 글 바로 위에 오게 아래를 꼭 맞춘다. 짐승 다섯이 설 자리를 늘 비워 두어, 몇 마리가 나오든 우리 팀의 자리와 크기가 같다
+{const f0=bFit;bFit=function(){const r=f0.apply(this,arguments);if(B&&B.ex&&B.ex.length>=3&&B.box){const l=bSlot(0,0,0),t=bSlot(0,0,4);B.box[0]=Math.min(B.box[0],l.x-62);B.box[1]=Math.min(B.box[1],t.y-112);B.box[3]=Math.max(...[...B.foes,S.hero,...B.pets,...bExU()].map(u=>bx(u).y+(u==S.hero&&B.rp?41:28)))+6}return r}}
 
 /* ---------- 전투 중에 창 보기 ---------- 전투 화면 왼쪽 위의 캐릭터, 펫, 가방, 도감 단추. 지도에서 보는 창을 그대로 띄우되 보기만 한다
    window.LK38 = {p 닫힐 때 풀리는 약속, end 닫기}. 이것이 있는 동안에도 전투는 그대로 진행되고(창 속 체력도 따라 바뀐다) 저장과 선물 받기를 하지 않고, 바꾸는 단추는 숨긴다
