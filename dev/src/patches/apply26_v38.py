@@ -199,7 +199,7 @@ _n=s.count("mk(id,Math.max(2,lv))");print("밤 짐승 레벨 1 자리",_n)
 if _n: s=s.replace("mk(id,Math.max(2,lv))","mk(id,Math.random()<(window.V38&&V38.wild&&V38.wild.night||.06)?1:Math.max(2,lv))")
 # ---- 타격감 (v38_juice.js): 맞은 순간의 정보(치명타, 쓰러짐)를 효과에 적고, 숫자와 등장을 새로 그린다 ----
 rep("B.fx.push({u:t,t0:now(),el:sk?a.el:0,by:mt||u});", "B.fx.push({u:t,t0:now(),el:sk?a.el:0,by:mt||u,cr,ko:t.hp<=0});")
-rep("B.gm={u:t,t0:now()};B.fx.push({u:t,t0:now(),el:0});", "B.gm={u:t,t0:now()};B.fx.push({u:t,t0:now(),el:0,cr,ko:t.hp<=0,gang:1});")
+rep("B.gm={u:t,t0:now()};B.fx.push({u:t,t0:now(),el:0});", "B.gm={u:t,t0:now()};B.fx.push({u:t,t0:now(),el:0,cr,ko:t.hp<=0,gang:1,us});")
 rep("x=b.x+qa*(b.lx||0)+rc*(b.rx||0),y=b.y+qa*(b.ly||0)-rc*3,", "jo=jIn(u,tm),x=b.x+qa*(b.lx||0)+rc*(b.rx||0)+jo[0],y=b.y+qa*(b.ly||0)-rc*3+jo[1],")
 rep("  BARS.push(()=>{bBar(u,b,foe,s);if(foe", "  if(!jo[0]&&!jo[1])BARS.push(()=>{bBar(u,b,foe,s);if(foe")
 rep("  if(B.cur==u&&pending&&!B.tg)bRing(", "  if(!jo[0]&&!jo[1]&&B.cur==u&&pending&&!B.tg)bRing(")
@@ -312,7 +312,7 @@ rep("return aqLv(13,'타오름과 싸우기')||", "return aqLv(12,'타오름과 
 # ---- 새 구획 ----
 MARK = '/* ---------- 시작 ---------- */'
 assert s.count(MARK) == 1
-MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_new.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_dodge.js', 'v38_party.js', 'v38_life.js', 'v38_fire.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
+MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_new.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_over.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_dodge.js', 'v38_party.js', 'v38_life.js', 'v38_fire.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
 s = s.replace(MARK, '\n\n'.join(open(os.path.join(HERE, f), encoding='utf8').read().rstrip('\n') for f in MODS) + '\n\n' + MARK)
 _k = s.count('t.hp=Math.max(0,t.hp-'); assert _k >= 4, _k; s = s.replace('t.hp=Math.max(0,t.hp-', 't.hp=Math.max(bMercy(t),t.hp-'); print('포획 보호 자리', _k)
 # ---- 펫 이름과 용어 통일: 만들어진 글 전체에 마지막으로 (tools/text/words38.py) ----
