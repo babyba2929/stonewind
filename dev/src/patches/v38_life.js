@@ -29,7 +29,6 @@ const mats=()=>Object.keys(MAT).filter(k=>MAT[k].p&&!['hmark','core','giantheart
 // 무엇을 물을지. 조건이 안 맞으면 null
 const ASK={
  pt:i=>room()<1||Math.abs(CRW.lvOf(i)-S.hero.lv)>8?null:{t:T(P1(LF.bz==i?LF.pt.again:isF(i)?LF.pt.fr:LF.pt.q)),b:[['수락',()=>{LF.bz=null;CRW.join(i);up(i)}],['거절',()=>{LF.bz=null;say(i,LF.pt.no)}]]},
- herb:i=>!(S.inv.herb>0)?null:{t:P1(LF.herb.q),b:[['약초 주기',()=>{if(!(S.inv.herb>0))return;S.inv.herb--;up(i,2);say(i,LF.herb.yes);hud();later(45000+Math.random()*50000,()=>gift(i))}],['거절',()=>say(i,LF.herb.no)]]},
  spar:i=>Math.abs(CRW.lvOf(i)-S.hero.lv)>8||!S.pets.length||S.hero.hp<st(S.hero).mhp*.5?null:{t:P1(LF.spar.q),b:[['대련하기',()=>spar(i)],['거절',()=>say(i,LF.spar.no)]]},
  buy:i=>{const M=mats().filter(k=>matN(k)>=4);if(!M.length)return null;const k=P1(M),n=Math.min(matN(k)>>1,ri(2,4)),v=Math.round(MAT[k].p*n*LF.buy);return{t:T(P1(LF.buyt.q),{재료:MAT[k].n,수:n,값:v}),b:[[`팔기 +${v}`,()=>{if(matN(k)<n)return;S.mat[k]=matN(k)-n;S.sh+=v;up(i);say(i,LF.buyt.yes);snd('coin');hud()}],['거절',()=>say(i,LF.buyt.no)]]}},
  sell:i=>{const M=mats().filter(k=>MAT[k].p<=6+S.hero.lv*2),k=P1(M.length?M:['hide']),n=ri(2,4),v=Math.round((MAT[k].p||5)*n*LF.sell);return S.sh<v*2?null:{t:T(P1(LF.sellt.q),{재료:MAT[k].n,수:n,값:v}),b:[[`사기 -${v}`,()=>{if(S.sh<v)return;S.sh-=v;S.mat[k]=matN(k)+n;up(i);say(i,LF.sellt.yes);snd('coin');hud()}],['거절',()=>say(i,LF.sellt.no)]]}},
@@ -40,11 +39,10 @@ const ASK={
  pic:i=>({t:P1(LF.pic.q),b:[['찍기',()=>{up(i);later(700,()=>bub(i,'하나 둘 셋!',1500));later(2200,()=>{if(!reduce){const f=mkEl('div');f.id='lf38f';$('ui').append(f);setTimeout(()=>f.remove(),600)}snd('tap');bub(i,'찰칵!',1300)});later(3700,()=>say(i,LF.pic.yes))}],['거절',()=>say(i,LF.pic.no)]]}),
  rps:i=>{const N=['가위','바위','보'],go=k=>()=>{const c=ri(0,2),r=(k-c+3)%3;bub(i,N[c]+'!',1400);later(1500,()=>{up(i);say(i,r==0?LF.rps.even:r==1?LF.rps.win:LF.rps.lose)})};return{t:P1(LF.rps.q),b:N.map((n,k)=>[n,go(k)])}},
  quiz:i=>{const[q,A,r,x]=P1(LF.quiz.L);return{t:P1(LF.quiz.q)+q,b:A.map((n,k)=>[n,()=>{up(i);bub(i,k==r?P1(LF.quiz.ok):P1(LF.quiz.no)+x)}])}}};
-const WT={pt:26,herb:9,spar:9,buy:8,sell:6,pet:9,drop:5,fr:14,way:5,pic:5,rps:7,quiz:7};
+const WT={pt:26,spar:9,buy:8,sell:6,pet:9,drop:5,fr:14,way:5,pic:5,rps:7,quiz:7};
 let LK='';
 function askNow(tm){const L=near(12).filter(a=>a.st!='fight').sort((a,b)=>(b.i==LF.bz)-(a.i==LF.bz)||isF(b.i)-isF(a.i)||dist(a)-dist(b)).slice(0,3);if(!L.length)return 0;const a=L.find(q=>q.i==LF.bz)||P1(L);let k=a.i==LF.bz?'pt':0;
  for(let n=0;n<8;n++){if(!k){const E=Object.entries(WT).filter(([q])=>q!=LK),s=E.reduce((x,q)=>x+q[1],0);let r=Math.random()*s;k=E.find(q=>(r-=q[1])<0)[0]}const o=ASK[k](a.i);if(o){LK=k;come(a,()=>card(a,o));return 1}k=0}return 0}
-function gift(i){const g=Math.random()<.5,v=60+S.hero.lv*8,k=P1(mats().filter(q=>MAT[q].p<=8+S.hero.lv*2).concat('hide'));if(g)S.sh+=v;else S.mat[k]=matN(k)+2;const t=P1(LF.herb.back);CRW.say(i,t);toast(`${CRD.list[i].n}의 답례: ${g?`스톤 ${v}`:`${MAT[k].n} ×2`}`,2600);snd('coin');save();hud()}
 function befriend(i){const s=lfS();if(!s.f.includes(i))s.f.push(i);s.f=s.f.slice(-12);up(i,3);say(i,LF.fr.yes);toast(`${CRD.list[i].n} 님과 친구가 되었다.`,2200);snd('level');CRW.strip()}
 CRW.befriend=befriend;CRW.unfriend=i=>{const s=lfS();s.f=s.f.filter(q=>q!=i);save();CRW.strip()};
 // ----- 대련: 결투장과 같은 상대. 얻는 것도 잃는 것도 없고 체력은 돌아온다 -----
