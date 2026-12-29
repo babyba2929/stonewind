@@ -312,7 +312,7 @@ rep("return aqLv(13,'타오름과 싸우기')||", "return aqLv(12,'타오름과 
 # ---- 새 구획 ----
 MARK = '/* ---------- 시작 ---------- */'
 assert s.count(MARK) == 1
-MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_dodge.js', 'v38_party.js', 'v38_life.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
+MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_new.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_dodge.js', 'v38_party.js', 'v38_life.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
 s = s.replace(MARK, '\n\n'.join(open(os.path.join(HERE, f), encoding='utf8').read().rstrip('\n') for f in MODS) + '\n\n' + MARK)
 _k = s.count('t.hp=Math.max(0,t.hp-'); assert _k >= 4, _k; s = s.replace('t.hp=Math.max(0,t.hp-', 't.hp=Math.max(bMercy(t),t.hp-'); print('포획 보호 자리', _k)
 # ---- 펫 이름과 용어 통일: 만들어진 글 전체에 마지막으로 (tools/text/words38.py) ----
@@ -490,5 +490,12 @@ one("for(let i=0;i<n;i++)a.push(i<nf?[0,BORD[i%5]]:[1,BORD[(i-nf)%5]]);return a}
 # 자동 전투는 앞줄(2열)의 맨 위부터 친다
 one("const p=bx(f),v=Math.round(p.y)*1e5+p.x;", "const p=bx(f),v=(p.row|0)*1e9+Math.round(p.y)*1e5+p.x;")
 one("function st(u){const l=u.lv-1;", "const HGR38=window.V38&&V38.heroGr||[1.3,.9,.6];\nfunction st(u){const l=u.lv-1;")
+# 원소: 땅, 물, 불, 바람. 한 마리에 하나 (12-29 사용자 결정, v38_fast.js · v38_start.js · v38_new.js)
+one("ELN={땅:'지',물:'수',불:'화',바람:'풍'}", "ELN={땅:'땅',물:'물',불:'불',바람:'바람'}"); one("바람:{beats:'땅',c:'#3fa07c'}", "바람:{beats:'땅',c:'#2f9e93'}")
+one("a[i]?ELN[k]+a[i]:''", "a[i]?ELN[k]:''"); one("c.append(ELN[k]+ea[i]);d.append(c)", "c.append(ELN[k]);d.append(c)")
+one("const ELB=ELK.map(a=>ELK.map(d=>EL[a].beats===d?.5:EL[d].beats===a?-.3:0", "const ELM38=window.V38&&V38.elm||{hi:.5,lo:.3},ELB=ELK.map(a=>ELK.map(d=>EL[a].beats===d?ELM38.hi:EL[d].beats===a?-ELM38.lo:0")
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from elem_text import elem_text
+s = elem_text(s)
 open(dst, 'w', encoding='utf8').write(s)
 print('apply26_v38 ok', len(s), MODS)

@@ -1,6 +1,10 @@
 /* v3.8 속성: 이웃한 속성끼리만 섞인다(지수, 수화, 화풍, 풍지). 표는 data/v38_data.js 의 V38.elems. 표에 없는 종이 지화, 수풍이면 작은 쪽을 옆 속성으로 옮긴다 */
 const eaFix=a=>{for(const[i,k,t]of[[0,2,3],[1,3,0]])if(a[i]&&a[k]){const m=a[i]<a[k]?i:k;a[t]+=a[m];a[m]=0}for(const[i,k,t]of[[0,2,3],[1,3,0]])if(a[i]&&a[k]){const m=a[i]<a[k]?i:k,b=a[i]<a[k]?k:i;a[b]+=a[m];a[m]=0}return a};
-{const T=window.V38&&V38.elems||{};for(const k in SP){const s=SP[k],a=T[k];if(Array.isArray(a)&&a.length==4&&a.reduce((x,y)=>x+y,0)==10)s.ea=a.slice();else eaOf(k);const t=eaFix(s.ea);if(t[ELK.indexOf(s.el)]!=Math.max(...t))s.el=eaTop(t)}
+{const T=window.V38&&V38.elems||{};for(const k in SP){const s=SP[k],a=T[k];if(Array.isArray(a)&&a.length==4&&a.reduce((x,y)=>x+y,0)==10)s.ea=a.slice();else eaOf(k);const t=eaFix(s.ea);if(t[ELK.indexOf(s.el)]!=Math.max(...t))s.el=eaTop(t);s.ea=eaPure(s.el)}
+ // 원소는 한 마리에 하나 (12-29 사용자 결정). 나중에 더해지는 종도 가장 큰 쪽 하나로 읽는다
+ const eo=eaOf;eaOf=id=>{const a=eo(id),s=SP[id];if(a.filter(v=>v).length<2)return a;s.el=eaTop(a);return s.ea=eaPure(s.el)};
+ // 보스 힌트의 「잘 듣는 원소」는 표에서 읽는다 (모래울음과 오로라윙의 힌트가 실제 상성과 달랐다)
+ for(const k in BOSS){const D=BOSS[k],w=ELK.find(e=>EL[e].beats==SP[D.sp].el);if(D.hint)D.hint=D.hint.replace(/(땅|물|불|바람) 원소가 잘 듣는다/,w+' 원소가 잘 듣는다')}
  const e0=eaOf;eaOf=id=>{const a=e0(id),n=a.filter(v=>v).length;if(n>1){eaFix(a);const s=SP[id];if(a[ELK.indexOf(s.el)]!=Math.max(...a))s.el=eaTop(a)}return a}}
 /* ---------- v3.8 빠르게 켜고 부드럽게 걷기 ----------
    예전에는 켤 때 ext/ 의 그림 100여 종을 모두 받아 한 칸씩 잘라 다듬었다. 그동안 화면이 끊기고 메모리도 많이 썼다. 이제는
