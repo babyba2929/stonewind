@@ -310,7 +310,7 @@ rep("return aqLv(13,'타오름과 싸우기')||", "return aqLv(12,'타오름과 
 # ---- 새 구획 ----
 MARK = '/* ---------- 시작 ---------- */'
 assert s.count(MARK) == 1
-MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_new.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_result.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_dodge.js', 'v38_over.js', 'v38_party.js', 'v38_life.js', 'v38_tribe.js', 'v38_fire.js', 'v38_water.js', 'v38_again.js', 'v38_guide.js', 'v38_exit.js', 'v38_gear.js', 'v38_drop.js', 'v38_talk.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
+MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_new.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_result.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_cut.js', 'v38_boot.js', 'v38_slice.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_dodge.js', 'v38_over.js', 'v38_party.js', 'v38_life.js', 'v38_tribe.js', 'v38_fire.js', 'v38_water.js', 'v38_again.js', 'v38_guide.js', 'v38_exit.js', 'v38_gear.js', 'v38_drop.js', 'v38_talk.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
 s = s.replace(MARK, '\n\n'.join(open(os.path.join(HERE, f), encoding='utf8').read().rstrip('\n') for f in MODS) + '\n\n' + MARK)
 _k = s.count('t.hp=Math.max(0,t.hp-'); assert _k >= 4, _k; s = s.replace('t.hp=Math.max(0,t.hp-', 't.hp=Math.max(bMercy(t),t.hp-'); print('포획 보호 자리', _k)
 # ---- 펫 이름과 용어 통일: 만들어진 글 전체에 마지막으로 (tools/text/words38.py) ----
@@ -556,6 +556,14 @@ one("비늘갑옷과 스톤 300개를 받았다!", "비늘갑옷, 뿔 가죽 투
 one("const t=rwd({sh:400,gear:[['acc','shellcharm']]});", "const t=rwd({sh:400,gear:[['acc','shellcharm'],['shoe','horn']]});")
 # 버린 펫은 살짝살짝 움직인다 (v38_drop.js)
 one("if(n.hpet){homePet(n,tm,L,vis);continue}", "if(n.hpet){homePet(n,tm,L,vis);continue}if(n.dp){dpDraw(n,tm,L,vis);continue}")
+# 인터페이스 그림은 받아서 글자로 바꾸지 않고 주소를 그대로 쓴다 (12-30, v38_boot.js)
+one(" if(man.ui&&Array.isArray(man.ui.items))for(const it of man.ui.items)if(it&&typeof it=='object')for(const k of['file',...UIST])add(it[k]);\n", "")
+one("uiLoad().then(extUi)", "extUi().then(n=>n||uiLoad())")
+one("if(n){gaitA(n);setTimeout(go,30)}", "if(n){if(n[1]!='_'||!CUST0.h_hero)gaitA(n);setTimeout(go,30)}")
+# 올라간 원본이 바뀐 것을 알고 다시 받을 때는 저장해 둔 것을 거치지 않는다 (서비스 워커의 파일표)
+one("try{const q=await fetch(EXTD+f,extOpt());if(!q.ok)return;const b=await q.arrayBuffer();files[f]=new Uint8Array(b);size.push", "try{const o=extOpt();if(z.raw)o.cache='reload';const q=await fetch(EXTD+f,o);if(!q.ok)return;const b=await q.arrayBuffer();files[f]=new Uint8Array(b);size.push")
+# 대륙이 아닌 지도의 바닥은 보이는 조각만 굽고 그린다 (12-30, v38_slice.js)
+one("else{if(!M.bk)M.bk=bake(M);g.drawImage(M.bk.c,-M.bk.ox,-M.bk.oy,M.bk.w,M.bk.h)}", "else bkShow(M,VW,VH);")
 # 한 번 누른 「공격」을 다음 턴부터 눌린 채로 (12-30 사용자, v38_again.js)
 one("const i=await choose([{t:'공격',ic:'atk'}", "const am=await atkM(hero,[{t:'공격',ic:'atk'}")
 one("...(petSpare()?[{t:'펫',ic:'pet'}]:[])],1);if(i<0)continue;", "...(petSpare()?[{t:'펫',ic:'pet'}]:[])],alive);if(am.tg){ha={t:'atk',tg:am.tg};break}const i=am.i;if(i<0)continue;")

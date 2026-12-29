@@ -54,6 +54,8 @@
 | `data/v38_fire.js`, `v38_fire.js` | 불의 부족: 땅 다섯, 이야기, 이벤트 |
 | `data/v38_water.js`, `v38_water.js` | 물의 부족: 땅 다섯, 이야기. 땅과 바람의 부족을 만들 때 본보기 |
 | `v38_again.js` | 수동 전투에서 한 번 누른 「공격」을 다음 턴부터 눌린 채로 시작하기 |
+| `v38_slice.js`, `v38_cut.js`, `v38_boot.js` | 속도(12-30). 대륙이 아닌 지도의 바닥을 조각으로 굽기(`bkShow`, `bkFree`, `bake(M,조각)`), 칸 나누기를 워커에서, 켤 때 덜 받기 |
+| `dev/tools/pwa/sw.js`, `files.json` | 폰이 바뀐 파일만 받게 하는 서비스 워커와 파일표. 파일표는 `deploy.sh` 가 만든다. 그래서 **`ext`, `assets`, `data` 를 고쳤으면 꼭 `deploy.sh` 로 올린다**(그냥 push 하면 폰에 안 보인다). 고쳤으면 `node dev/tests/sw_launch.js` |
 | `ext/`, `assets/` | 그림, 소리, 지도. `ext/resource-pack.json` 이 목록 |
 | `dev/tests/` | 검사(`s번호_이름.js`)와 속도(`perf_*.js`) |
 | `dev/tools/` | 굽기, 시험 도구. `art_ref/` 는 예전 그림 작업의 참고용(경로가 옛것이라 그대로 돌리지 않는다) |

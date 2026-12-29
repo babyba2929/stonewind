@@ -2,7 +2,7 @@
 # 다 했으면 올린다: bash dev/deploy.sh "무엇을 바꿨는지"
 # 상대가 먼저 올린 것을 안 받았거나, 작업기록을 안 적었거나, 직접 넣은 18종이 바뀌었거나, 게임이 안 열리면 멈춘다
 D="$(cd "$(dirname "$0")" && pwd)"; cd "$(dirname "$D")"; [ -n "$1" ] || { echo '쓰는 법: bash dev/deploy.sh "메시지"'; exit 1; }
-git config core.quotepath off; ME="$(git config stonewind.me)"; stop() { echo "멈춤: $1"; git checkout -q HEAD -- index.html version.txt; exit 1; }
+git config core.quotepath off; ME="$(git config stonewind.me)"; stop() { echo "멈춤: $1"; git checkout -q HEAD -- index.html version.txt; git checkout -q HEAD -- files.json 2>/dev/null; exit 1; }
 [ -n "$ME" ] || stop "먼저 bash dev/start.sh <번호> \"할 일\" 로 시작한다"
 git fetch -q origin +main:refs/remotes/origin/main || stop "깃에 닿지 않는다"
 [ -n "$(git rev-list HEAD..origin/main)" ] && [ "$(git diff --name-only HEAD origin/main)" = "작업기록.md" ] && { bash "$D/sync.sh" >/dev/null || stop "받아 합치지 못했다"; } # 상대가 시작을 알리기만 했으면 저절로 받는다

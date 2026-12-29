@@ -2,7 +2,7 @@
 # 일을 시작할 때: bash dev/start.sh <내 번호 1 또는 2> "이번에 할 일"
 # 최신을 받고, 상대가 무엇을 하는 중인지 보여 주고, 내가 할 일을 작업기록에 적어 바로 올린다
 D="$(cd "$(dirname "$0")" && pwd)"; cd "$(dirname "$D")"; [[ "$1" =~ ^[12]$ && -n "$2" ]] || { echo '쓰는 법: bash dev/start.sh 1 "할 일"  (1 = 첫 번째 클로드, 2 = 두 번째 클로드)'; exit 1; }
-git config stonewind.me "$1"; git config core.quotepath off; git checkout -q HEAD -- index.html version.txt
+git config stonewind.me "$1"; git config core.quotepath off; git checkout -q HEAD -- index.html version.txt; git checkout -q HEAD -- files.json 2>/dev/null
 [ -z "$(git status --porcelain)" ] || { echo "아직 올리지 않은 고친 것이 있다. 먼저 deploy.sh 로 올리거나 되돌린다:"; git status --short; exit 1; }
 for t in 1 2 3; do
   git fetch -q origin +main:refs/remotes/origin/main && git merge -q --ff-only origin/main || { echo "받지 못했다. git status 로 확인한다"; exit 1; }
