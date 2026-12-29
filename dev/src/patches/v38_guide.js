@@ -1,7 +1,8 @@
 /* ---------- 가이드 퀘스트 (12-29) ----------
    처음 하는 사람에게 펫과 장비를 하나씩 주고, 받을 때마다 쓰는 법을 한 가지씩 직접 해 보게 하는 짧은 퀘스트다. 모바일 게임의 가이드 퀘스트처럼 퀘스트 칸을 누르면 그 창이 바로 열리고,
    눌러야 할 곳을 반짝이는 테두리와 손가락으로 가리킨다. 하고 나면 창이 스스로 닫히고 보상을 준다. 불의 부족(FR39)과 돌바람 마을의 1장 첫머리(E1)에서 쓴다. 부족을 더 만들면 LIST 에 단계만 더한다
-   - 자동은 처음부터 주지 않는다(12-29 사용자). 자동 전투는 「auto」, 자동 진행은 「aq」 를 배울 때 켜진다. 새 게임(S.fl.gl)에만 해당하고 하던 저장은 잠그지 않는다
+   - 자동 진행은 처음부터 쓴다. 맨 처음에 퀘스트 칸을 손가락으로 가리킨다(「aq」, 12-29 사용자: 잠가 두니 불편하다). 자동 전투는 「auto」 를 배울 때 켜진다. 새 게임(S.fl.gl)에만 해당하고 하던 저장은 잠그지 않는다
+   - 자동 전투를 배우기 전(hand)에는 자동 진행이 짐승 앞까지 데려가고 전투는 직접 한다. 함께 공격과 포획도 자동 진행 중에 직접 해 본다
    - LIST: 이야기 단계마다 차례로 할 것. when 이 거짓이면 건너뛴다(이미 할 줄 아는 사람, 하던 저장). hunt 가 있으면 첫 사냥터에서 전투로 배운다
    - 저장: S.fl.gd {이름:1}, S.fl.gl 새 게임, gda 첫 전투를 이김, gdg 함께 공격함, gdc 포획함, gdt 쓰다듬음, gdh 약초를 씀, gdq 자동 진행을 켬. 보상은 data/v38_fire.js 의 gd, gxp
    - 시험할 때 window.GDOFF=1 이면 모두 끈다 */
@@ -24,27 +25,27 @@ const G=GD39.G={
  make:{t:'부싯돌 도끼 만들기',d:'재료를 모으면 장비를 직접 만들 수 있다',bt:'',go:()=>sys(async()=>{await craftWin('모루','wep');mode='talk';ui();await FR39.made();mode='map';ui();idle()}),when:()=>FRo()&&!!S.fl.f0m,done:()=>gOwn('wep','flintaxe'),at:w=>{if(wT(w)!='제작')return null;const n=nmG('wep','flintaxe'),on=qa(w,'.tabs button').find(b=>b.classList.contains('on'));if(T1(on)!='무기')return[byT(qa(w,'.tabs button'),'무기'),'무기 탭'];const b=qa(w,'.ac button').find(b=>/^만들기/.test(T1(b))&&!b.disabled);return b&&T1(w.querySelector('.dt38 .hd b'))==n?[b,'만들기!']:[qa(w,'.i38').find(x=>T1(x.querySelector('b'))==n),n]}},
  herb:{t:'약초로 체력 채우기',d:'보스와 싸우기 전에는 체력을 채우자',b:'b1',bt:'가방',go:()=>sys(()=>bagWin('bag')),when:()=>new1()&&S.inv.herb>0&&S.hero.hp<st(S.hero).mhp*.97&&(!FRo()||(S.fl.f0c|0)>=FRD.herd),done:()=>!!S.fl.gdh,at:w=>{const t=wT(w);if(/누구에게/.test(t))return[qa(w,'.g38').find(b=>!b.disabled),'체력이 준 쪽'];if(!t.startsWith('가방'))return null;const on=qa(w,'.tabs button').find(b=>b.classList.contains('on'));if(T1(on)!='소모품')return[byT(qa(w,'.tabs button'),'소모품'),'소모품 탭'];const b=byT(qa(w,'.ac button'),'사용');return b&&T1(w.querySelector('.dt38 .hd b'))==ITEM.herb.n?[b,'사용!']:[qa(w,'.i38').find(x=>T1(x.querySelector('b'))==ITEM.herb.n),ITEM.herb.n]}},
  acc:{t:'가방을 열어 장신구 장착하기',d:'장신구도 능력치를 올려 준다',b:'b1',bt:'가방',go:()=>sys(()=>bagWin('acc')),at:bagAt('acc','fern','장신구'),when:()=>S.accs.includes('fern')&&!S.hero.acc,done:()=>!!S.hero.acc},
- aq:{t:'퀘스트 칸을 눌러 자동 진행 켜기',d:'알아서 찾아가 진행한다. 다시 누르면 멈춘다',go:()=>{S.fl.gdq=1;aqStart()},when:new1,done:()=>!!S.fl.gdq,el:'눌러 보자'}};
+ aq:{t:'퀘스트 칸 눌러 보기',when:new1,done:()=>!!S.fl.gdq,el:'누르면 알아서 간다'}};
 for(const k in G)G[k].k=k;
-const LIST={f1:['wep','arm','atk','gang'],f2:['stat','pat'],f3:['auto','cap','pet'],f4:['arm','make'],f5:['herb'],f6:['acc','aq'],
- b0:['wep','arm','atk','gang'],b1:['gang','stat','pat'],b2:['auto','cap','pet'],b3:['herb'],b4:['acc','aq']},has=k=>S.fl.gd&&S.fl.gd[k];
+const LIST={'':['aq'],f0:['aq'],f1:['wep','arm','atk','gang'],f2:['stat','pat'],f3:['auto','cap','pet'],f4:['arm','make'],f5:['herb'],f6:['acc'],
+ b0:['wep','arm','atk','gang'],b1:['gang','stat','pat'],b2:['auto','cap','pet'],b3:['herb'],b4:['acc']},has=k=>S.fl.gd&&S.fl.gd[k];
 // 지금 할 가이드. 이야기 단계(frPlan)보다 먼저 한다
 let CUR=null;
 const pick1=()=>{if(!ON())return null;for(const k of LIST[ST()]||[])if(!has(k)&&(CUR&&CUR.k==k||G[k].when()))return G[k];return null};
-GD39.now=()=>{const g=pick1();return g?{gd:g,txt:g.t,hunt:g.hunt?Z1():0,cap:g.k=='cap'}:null};
+GD39.now=()=>{const g=pick1();return g&&g.k!='aq'?{gd:g,txt:g.t,hunt:g.hunt?Z1():0,cap:g.k=='cap'}:null};
 GD39.is=k=>{if(!ON()||S.map!=Z1())return false;const g=pick1();return!!g&&g.k==k};
 GD39.cap=()=>GD39.is('cap');
 /* ----- 자동 잠그기 ----- 배우는 단계가 되거나 이미 배웠으면 풀린다 */
-const lock=k=>{if(!S||!S.fl||!S.fl.gl||!ON()||has(k))return false;const t=ST();for(const s of Object.keys(LIST).filter(x=>x[0]==(FRo()?'f':'b')))if(LIST[s].includes(k))return t<s||t==s&&(g=>!!g&&g.k!=k)(pick1());return false},lockA=()=>S.q==0&&!FRo()&&!!S.fl.gl||lock('auto'),lockQ=()=>S.q==0&&!FRo()&&!!S.fl.gl&&!window.GDOFF||lock('aq');
-GD39.lockA=lockA;GD39.lockQ=lockQ;
+const lock=k=>{if(!S||!S.fl||!S.fl.gl||!ON()||has(k))return false;const t=ST();for(const s of Object.keys(LIST).filter(x=>x[0]==(FRo()?'f':'b')))if(LIST[s].includes(k))return t<s||t==s&&(g=>!!g&&g.k!=k)(pick1());return false},lockA=()=>S.q==0&&!FRo()&&!!S.fl.gl||lock('auto'),hand=()=>!!(S&&S.fl&&S.fl.gl)&&(lockA()||(g=>!!g&&g.k=='auto')(pick1()));
+GD39.lockA=lockA;GD39.hand=hand;
 {const u0=autoUI;autoUI=function(){u0();if(B&&lockA())$('auto').hidden=true}}
-{const s0=aqStart;aqStart=function(job){if(lockQ()&&mode=='map'&&!pending&&!B)return toast('노란 화살표를 따라 직접 가 보자.',2200);return s0(job)}}
+{const s0=aqStart;aqStart=function(job){const r=s0(job);if(AQ.on&&S.fl.gl){S.fl.gdq=1;if(hand()){S.ao.bt=0;if(S.fl.aq0)S.fl.aq0[0]=0}save()}return r}}
 // 예전의 글 안내(「알겠어요」 창)는 배우는 동안 띄우지 않는다. 손가락과 겹친다. 자동 안내는 없어진 자동 이동을 말하고 있어서 아예 띄우지 않는다
 {const t0=tip;tip=function(k){if(k=='auto')return;if(ON()){S.tips[k]=1;return}return t0(k)}}
 // 새 게임이면 처음부터 배운다
 {const n0=newGo;newGo=async function(need,ready){const f=!window.GDOFF&&S.q==0&&!S.fl.st0&&!S.pets.length&&S.hero.lv==1&&!S.fl.rb,r=await n0(need,ready);if(f&&(need.includes('el')||need.includes('st'))){S.fl.gl=1;S.ao.bt=0;save();try{aqUI()}catch(e){}}return r}}
 /* ----- 끝내기 ----- */
-function fin(g){(S.fl.gd=S.fl.gd||{})[g.k]=1;CUR=null;const r=FRD.gd[g.k],w=r?{...r,xp:Math.round(need(S.hero.lv)*FRD.gxp)}:null;snd('level');save();
+function fin(g){(S.fl.gd=S.fl.gd||{})[g.k]=1;CUR=null;if(g.k=='auto'&&S.fl.aq0)S.fl.aq0[0]=1;const r=FRD.gd[g.k],w=r?{...r,xp:Math.round(need(S.hero.lv)*FRD.gxp)}:null;snd('level');save();
  const shut=()=>{const x=$('win').querySelector('.xbtn');if(!$('win').hidden&&x)x.click()};setTimeout(()=>{shut();if(w){rwd(w);save();hud();gotBar(w)}try{aqUI()}catch(e){}},g.k=='pet'?60:750)}
 // 전투로 배우는 것: 첫 전투를 이기기, 함께 공격하기
 {const b0=battle;battle=async function(f,b,o){if(lockA())S.ao.bt=0;const a=!(o&&o.id)&&GD39.is('atk'),r=await b0(f,b,o);if(a&&r=='win'){S.fl.gda=1;save()}return r}}
@@ -80,10 +81,8 @@ function tick(){try{if(!S||!S.fl||!ON()||window.BAKE38)return show(null);const g
   if(pending||mode!='map'||resShut)return show(null);
   if(g.el&&!AQ.on)return show($('goal'),g.el);if(g.b&&!AQ.on)return show($(g.b),g.bt+' 열기');if(g.go&&!AQ.on)return show($('goal'),'누르기');show(null)}catch(e){console.warn('guide',e);M.hidden=true}}
 setInterval(tick,200);
-/* ----- 퀘스트 칸 ----- 가이드일 때 누르면 그 창이 바로 열린다 */
-const cur0=()=>{const p=!AQ.on&&GD39.now();return p&&p.gd.go?p.gd:null};
-$('goal').addEventListener('click',e=>{if(mode!='map'||pending||B)return;const g=cur0();if(!g&&!(lockQ()&&!AQ.on))return;e.stopImmediatePropagation();e.preventDefault();audio();snd('tap');if(g)g.go();else aqStart()},true);
-{const a0=aqUI;aqUI=function(){a0();const p=!AQ.on&&GD39.now(),e=$('goal'),i=e&&e.querySelector('i');if(!i||AQ.on)return;if(p&&p.gd.d)i.before(mkEl('small',p.gd.d));if(p&&p.gd.go)i.textContent=p.gd.k=='aq'?'▶ 누르면 자동 진행':'▶ 누르면 열기';else if(lockQ())i.remove()}}
+/* ----- 퀘스트 칸 ----- 누르면 언제나 자동 진행이다. 창으로 배우는 것이면 자동 진행이 그 창을 바로 열고, 하고 나면 이어서 간다 */
+{const a0=aqUI;aqUI=function(){a0();const p=!AQ.on&&GD39.now(),e=$('goal'),i=e&&e.querySelector('i');if(!i||AQ.on)return;if(p&&p.gd.d)i.before(mkEl('small',p.gd.d));}}
 {const e=mkEl('style');e.textContent='#goal small{display:block;font-size:11.5px;line-height:1.3;color:#e9d6ac;margin-top:2px}';document.head.append(e)}
 // 돌바람 마을에서 시작한 이야기: 할 일, 목표 글, 화살표
 {const m0=aqMain;aqMain=function(){return!FRo()&&GD39.now()||m0()}}
@@ -91,7 +90,7 @@ $('goal').addEventListener('click',e=>{if(mode!='map'||pending||B)return;const g
 {const l0=landGuide;landGuide=function(){const p=!FRo()&&ON()&&GD39.now();return p?p.hunt?S.map==p.hunt?null:zonePt(p.hunt):null:l0()}}
 // 자동 진행 중이면 창을 열어 주고 기다린다. 두 번 열어 주어도 안 하면 멈춘다
 {let k='',n=0;const s0=aqStep;aqStep=function(tm){if(tm<AQ.nx||!$('menu').hidden||!$('win').hidden)return;const p=!AQ.job&&GD39.now();if(!p||p.hunt)return s0(tm);if(has(p.gd.k))return;if(k!=p.gd.k){k=p.gd.k;n=0}AQ.txt=p.txt;aqUI();AQ.nx=tm+900;if(n++>=2){n=0;return aqStop(p.txt+'. 반짝이는 곳을 눌러 보자.')}AUTO.go=0;p.gd.go()}}
-/* ----- 포획 배우기 ----- 자동 진행이면 알아서 포획하고, 아니면 자동 전투를 잠깐 멈춰 직접 「포획」을 누르게 한다 */
+/* ----- 포획 배우기 ----- 자동 전투를 잠깐 멈춰 직접 「포획」을 누르게 한다 (하던 저장의 자동 진행이면 알아서 포획한다) */
 {const h0=autoHero;autoHero=function(al){if(GD39.cap()&&!B.boss&&S.pets.length<5){const f=[...al].sort((a,b)=>capRate(b)-capRate(a))[0];if(f)return{t:'cap',tg:f}}return h0(al)}}
-{const a0=autoMeet;autoMeet=async function(foes,boss){if(!boss&&!AQ.on&&!B.test&&(GD39.cap()||GD39.is('gang'))&&autoOn()){B.man=1;ui()}return a0(foes,boss)}}
+{const a0=autoMeet;autoMeet=async function(foes,boss){if(!boss&&!(AQ.on&&!new1())&&!B.test&&(GD39.cap()||GD39.is('gang'))&&autoOn()){B.man=1;ui()}return a0(foes,boss)}}
 }
