@@ -10,7 +10,7 @@ def nt(s):
 I={'vn':('Strings/Violin Section/susVib',2,-.38,.34,1.0,.09,.35),'vns':('Strings/Violin Section/Spic',2,-.38,.3,1,.0,.12),'va':('Strings/Viola Section/susvib',2,-.05,.34,.9,.1,.35),'vas':('Strings/Viola Section/spic',2,.05,.3,.95,0,.12),
  'vc':('Strings/Cello Section/susvib',2,.34,.3,1.0,.08,.35),'vcs':('Strings/Cello Section/spic',2,.34,.28,1,0,.12),'vcp':('Strings/Cello Section/pizzT',2,.3,.34,1,0,.9),'cb':('Strings/Solo Contrabass/SusVib',2,.42,.26,.95,.06,.3),'harp':('Strings/Harp',1,-.5,.4,.85,0,1.6),
  'hn':('Brass/F Horn/sus',2,-.22,.46,1.0,.05,.3),'tb':('Brass/Tenor Trombone/sus',2,.28,.38,.8,.04,.25),'tu':('Brass/Tuba/sus',2,.2,.34,.8,.04,.25),'tp':('Brass/Trumpet/sus',2,.18,.42,.75,.03,.25),
- 'fl':('Woodwinds/Flute/susvib',2,-.12,.42,.85,.05,.25),'ob':('Woodwinds/Oboe/Vib',2,.14,.4,.7,.04,.25),'gl':('Percussion/Glock',2,.3,.5,.35,0,2.5)}
+ 'fl':('Woodwinds/Flute/susvib',2,-.12,.42,.85,.05,.25),'ob':('Woodwinds/Oboe/Vib',2,.14,.4,.7,.04,.25),'mb':('Percussion/Marimba',1,-.3,.34,.7,0,.6),'cl':('Woodwinds/Clarinet/susLong',2,.1,.38,.8,.05,.25),'gl':('Percussion/Glock',2,.3,.5,.35,0,2.5)}
 _S={}
 def bank(k):
     if k in _S:return _S[k]

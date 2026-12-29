@@ -10,3 +10,5 @@ if(window.V38)V38.fire={vil:'불씨골',tribe:'잿불 부족',pet:'neukdae_f',wi
  // 첫 불 지키기: 하루 한 번, 세 무리를 이어서 막는다. 내 레벨에 맞춰 나온다
  guard:{t:['kongbat_f','bamnun_f','dolmari_f','ppulpung_f','sutneogul_f'],n:[2,2,3],hp:.8,atk:.8,heal:.5,sh:40,rw:{mat:[['cinder',3]],item:[['big',2]]}},
  shop:{n:'보따리',hi:'재 묻은 물건이 더 튼튼한 법이지!',item:['herb','big','tonic'],wep:['axe','flintaxe'],arm:['hide','vinecoat']}};
+// 불씨골 음악 (사용자가 고른 시안 2). 만드는 법은 dev/tools/music/fire_town.py. 파일 끝에 처음 0.8초를 덧붙여 두어 ls 부터 len 만큼 되풀이하면 이음매가 없다
+if(window.V37&&V37.music&&V37.music.slots)V37.music.slots.fire={n:'불씨골',d:'불의 부족 마을',maps:['fr_vil'],file:'assets/music/fire.mp3',tn:'꺼지지 않는 불',ls:.1,len:86.4};
