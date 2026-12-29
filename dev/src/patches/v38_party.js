@@ -8,7 +8,7 @@ const pyRate=(i,k)=>PY38.r[(i*3+k*2)%7];
 /* 파티원은 저마다 타거나 걷는다. 부를 때 모습 그대로 다니고(필드와 전투가 같다) 전투를 몇 번 하면 스스로 타거나, 내리거나, 제 다른 펫으로 바꿔 탄다
    파티 칸 p = [번호, 싸운 수, 머무는 수, 탄 펫 또는 0, 바꾸기까지 남은 전투 수] (S.fl.cr.ps). 한 번에 한 사람만 바꾼다 */
 const pyP=i=>S.fl.cr&&S.fl.cr.ps.find(p=>p[0]==i);
-function pyRideOf(i){const p=pyP(i);if(!p)return 0;if(p[3]===undefined){p[3]=CRW.rideOf(i)||0;p[4]=ri(...PY38.ch)}return p[3]&&SP[p[3]]?p[3]:0}
+function pyRideOf(i){const p=pyP(i);if(!p)return 0;if(p[3]===undefined){p[3]=CRW.rideOf(i)||0;p[4]=ri(...PY38.ch)}return p[3]&&SP[p[3]]&&CRW.canRide(i,p[3])?p[3]:0}
 // 그 사람이 가진 탈것 셋. 레벨에 맞는 탑승서로 탈 수 있는 것만
 function pyPool(i){const lv=CRW.lvOf(i),T=(V38.ride&&V38.ride.tiers||[]).filter(t=>t.need.lv<=lv),L=PY38.mt.filter(k=>SP[k]&&k!=CRW.petOf(i)&&T.some(t=>t.pets.includes(k)));return L.length?[0,1,2].map(k=>L[(i*5+1+k*3)%L.length]):[]}
 function pyNext(i,c){const L=pyPool(i).filter(k=>k!=c),r=Math.random();return!c?(L.length&&r<.65?pick(L):0):L.length&&r<.6?pick(L):r<.88?0:c}

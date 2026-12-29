@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-29 18:13 KST'</script>
+<script>window.__BUILD='2026-12-29 18:24 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -5547,7 +5547,10 @@ if(CRD){
 const crS=()=>S.fl.cr||(S.fl.cr={ps:[],d:Math.floor(Date.now()/864e5)}),crOn=()=>UI.cw!==0,crP=a=>pick(a),crT=n=>performance.now()+n;
 const crLv=i=>{const h=CRD.list[i];if(h.near!=null)return Math.max(1,Math.min(LVMAX,S.hero.lv+h.near));const d=Math.max(0,Math.floor(Date.now()/864e5)-crS().d);return Math.min(LVMAX,Math.round(h.lv+Math.min(d,60)*.5*(1-h.lv/140)))};
 const crGear=(t,lv)=>{let b=t=='wep'?'club':'none',v=-1;for(const k in GT[t]){const x=GT[t][k];if(x.lv&&x.lv<=lv&&(x.v||0)>v&&!/_d$/.test(k)&&(!UISK||UISK[t+'_'+k])){v=x.v;b=k}}return b};
-const crPet=i=>{const lv=crLv(i),T=CRD.pets.filter(p=>p[0]<=lv).pop()[1].filter(k=>SP[k]);return T[(i*5+3)%T.length]},crRide=i=>i%3==0?CRD.ride.filter(k=>SP[k])[(i*3+1)%CRD.ride.length]:0;
+const crPet=i=>{const lv=crLv(i),T=CRD.pets.filter(p=>p[0]<=lv).pop()[1].filter(k=>SP[k]);return T[(i*5+3)%T.length]},
+ // 다른 사냥꾼도 나와 같은 탑승서 규칙으로 탄다(12-29: 처음 지역에서 큰 펫을 타고 다녀 어색하다고 함). 레벨 10 전에는 걷고, 혼·라노 같은 큰 펫은 60 부터
+ crCan=(i,k)=>{const lv=crLv(i);return(V38.ride&&V38.ride.tiers||[]).some(t=>t.need.lv<=lv&&t.pets.includes(k))},
+ crRide=i=>{if(i%3)return 0;const L=CRD.ride.filter(k=>SP[k]&&crCan(i,k));return L.length?L[(i*3+1)%L.length]:0};
 const crKey=i=>{const k=CRD.list[i].k;if(k!=heroNow())return k;const L=Object.keys(HR38||{hero:1}).filter(q=>q!=k);return L[i%L.length]||k};
 const crIn=i=>crS().ps.some(p=>p[0]==i),crBase=()=>MAPS[S.map].land?'L'+contOf(contY()):S.map;
 CRW.at=i=>CRW.act.find(a=>a.i==i);
@@ -5610,7 +5613,7 @@ function crLeave(i,by){const P=crS().ps,k=P.findIndex(p=>p[0]==i);if(k<0)return;
 window.ph38=async function(u,a,tf){if(a.hit)return hit(u,tf(),1.5,'힘껏 치기');const t=a.tg.hp>0?a.tg:S.hero,m=st(t).mhp,v=Math.max(0,Math.min(m-t.hp,Math.round(m*.28)));t.hp+=v;snd('heal');B.ft.push({u:t,t:'+'+v,t0:now(),c:'#9f9'});hud();await msg(`${nm(u)}의 돌보기! ${nm(t)}의 체력이 ${v} 회복되었다.`,700)}
 // ----- 지도 위의 사냥꾼 -----
 const crOK=(x,y)=>okT(MAPS[S.map],x,y)&&!(x==S.x&&y==S.y),crKind=()=>{const M=MAPS[S.map];return M.cave||M.base38?'cave':M.enc?'field':'town'},crMax=()=>{if(!crOn()||/^b_|home|rebirth/.test(S.map)||MAPS[S.map].hg)return 0;const n=CRD.max[crKind()]||0;return UI.q?Math.min(n,2):n};
-function crSpawn(near){const M=MAPS[S.map],E=M.enc,want=i=>!CRW.at(i)&&!crIn(i)&&(!E||!E.lv||crLv(i)>=E.lv[0]-3&&crLv(i)<=E.lv[1]+14);let C=[...CRD.list.keys()].filter(want);if(!C.length)C=[...CRD.list.keys()].filter(i=>!CRW.at(i)&&!crIn(i)&&CRD.list[i].near!=null);const ks=CRW.act.map(a=>crKey(a.i)),D=C.filter(i=>!ks.includes(crKey(i)));C=D.length?D:C;if(!C.length)return;const i=pick(C);
+function crSpawn(near){const M=MAPS[S.map],E=M.enc,want=i=>!CRW.at(i)&&!crIn(i)&&(!E||!E.lv||crLv(i)>=E.lv[0]-3&&crLv(i)<=E.lv[1]+(E.lv[1]<12?5:14))&&!(!E&&M.lowlv&&crLv(i)>M.lowlv&&CRD.list[i].near==null);let C=[...CRD.list.keys()].filter(want);if(!C.length)C=[...CRD.list.keys()].filter(i=>!CRW.at(i)&&!crIn(i)&&CRD.list[i].near!=null);const ks=CRW.act.map(a=>crKey(a.i)),D=C.filter(i=>!ks.includes(crKey(i)));C=D.length?D:C;if(!C.length)return;const i=pick(C);
  for(let t=0;t<30;t++){const r=near?3+Math.random()*8:11+Math.random()*4,a=Math.random()*6.283,x=Math.round(S.x+Math.cos(a)*r),y=Math.round(S.y+Math.sin(a)*r);if(!crOK(x,y)||CRW.act.some(q=>q.x==x&&q.y==y)||M.exits.some(e=>Math.abs(e.x-x)<2&&Math.abs(e.y-y)<2))continue;const rd=MAPS[S.map].cave?0:crRide(i);extNeed('h_'+crKey(i));if(rd)extNeed(rd);const a0={i,x,y,fx:x,fy:y,t0:0,dur:0,d:pick(['sw','se','s','w','e']),hd:1,wd:0,ride:rd,st:'idle',u:crT(near?Math.random()*3000:0),pet:0,pq:null};if(a0.pet)extNeed(a0.pet);CRW.act.push(a0);return}}
 // 한 칸 걷기. 목표 쪽으로 가되 왔던 칸으로는 돌아가지 않는다
 function crStep(a,tm,nx,ny,dur){a.px=a.x;a.py=a.y;a.fx=a.x;a.fy=a.y;const L=Math.hypot(nx-a.x,ny-a.y);a.wd+=a.len||0;a.len=L;a.t0=tm;a.dur=dur||L*255*(a.ride?.72:1);a.d=d8of(nx-a.x,ny-a.y);if(a.d.includes('w'))a.hd=-1;else if(a.d.includes('e'))a.hd=1;if(a.pet){a.pq={fx:a.pq?a.pq.x:a.x,fy:a.pq?a.pq.y:a.y,x:a.x,y:a.y};const e=a.pq,q=d8of(e.x-e.fx,e.y-e.fy);if(e.x!=e.fx||e.y!=e.fy)a.pd=q}a.x=nx;a.y=ny}
@@ -5638,7 +5641,7 @@ window.wrUsed=(f0=>k=>f0&&f0(k)||Object.values(CRW.lk||{}).includes(k))(window.w
 {const b0=boot;boot=function(){const r=b0();CRW.act=[];CRW.b='';CRW.tk=0;CRW.nx=0;CRU.clear();setTimeout(crStrip,900);return r}}
 MENU38.push({id:'chat',o:45,t:'채팅·파티',ic:'icon_talk',f:()=>sys(chatWin),on:crOn});
 CRW.pic=(i,cw,ch)=>{const c=mkEl('canvas'),D=crU(i),dpr=Math.min(3,window.devicePixelRatio||1);c.width=cw*dpr;c.height=ch*dpr;c.style.cssText=`width:${cw}px;height:${ch}px`;const x=c.getContext('2d'),draw=()=>{const z=ch/70;x.setTransform(dpr*z,0,0,dpr*z,0,0);x.clearRect(0,0,cw/z,ch/z);mon(x,D.pet.id,cw/z*.68,62,.8/Math.max(1,Math.sqrt(SP[D.pet.id].z)),-1,0,false,false,false,'sw');person(x,cw/z*.27,63,0,0,crPal(i),false,.98,false,1,0,'s')};draw();Promise.all([extNeed('h_'+crKey(i)),extNeed(D.pet.id)]).then(draw,draw);return c};
-Object.assign(CRW,{join:crJoin,fill:crFill,inP:crIn,ps:()=>crS().ps,ok:crOK,kind:crKind,step:crStep,lvOf:crLv,rideOf:crRide,petOf:crPet,say:crSay,sys:crSys,later:crLater,strip:crStrip,unit:crU,gear:crGear,palOf:crPal,free:crFree,on:crOn,reset(){CRW.b='';crStrip()}})}
+Object.assign(CRW,{join:crJoin,fill:crFill,inP:crIn,ps:()=>crS().ps,ok:crOK,kind:crKind,step:crStep,lvOf:crLv,rideOf:crRide,canRide:crCan,petOf:crPet,say:crSay,sys:crSys,later:crLater,strip:crStrip,unit:crU,gear:crGear,palOf:crPal,free:crFree,on:crOn,reset(){CRW.b='';crStrip()}})}
 
 /* ---------- v3.8 타격감과 연출 ----------
    전투: 달려와 등장하고(보스는 떨어져 내린다), 맞으면 화면이 흔들리고 잠깐 멈칫하며 불꽃이 튄다. 치명타는 숫자가 크게 튀어나오고 화면이 번쩍한다. 쓰러지면 연기와 빛이 피어오른다
@@ -6003,7 +6006,7 @@ function limbMon(c,n,id,x,y,k,ph){if(!limbOn(c,id))return false;const r=limbA(n,
      한 줄로 세우지 않고 「네 원소의 광장」(ext/ui/select_plaza.webp, 게임 그림으로 짠 것: dev/tools/art_v13/select_bg.py) 둘레에 세운다. 자리는 SPOT(그림 속 발 자리)
    - newGo(할 것들) : ['hero','el','st'] 가운데 필요한 것만 차례로 보여 준다. 고른 것은 마지막에 한꺼번에 저장하므로 도중에 꺼도 처음부터 다시 고른다
    - 원소 카드 elCard 는 환생과 하던 저장의 「원소 고르기」 창(v38_start.js eaWin)도 같이 쓴다 */
-const NWT={hero:'캐릭터',el:'원소',st:'능력치'},SPOT={hero4:[345,668],hero3:[655,806],hero:[1000,866],hero2:[1345,806],hero5:[1655,668]},SPW=2000,SPH=1230,SPY=866;
+const NWT={hero:'캐릭터',el:'원소',st:'능력치'},SPOT={hero2:[402,628],hero4:[585,848],hero:[1000,812],hero3:[1392,806],hero5:[1632,622]},SPW=2000,SPH=1230,SPY=866;
 const elWin=i=>ELN[EL[ELK[i]].beats],elLose=i=>ELN[ELK.find(e=>EL[e].beats==ELK[i])];
 function elCard(i,on,f){const b=document.createElement('button');b.type='button';b.className='elc'+(on?' on':'');b.style.setProperty('--c',EA4C[i]);b.setAttribute('aria-pressed',!!on);const t=mkEl('span',null,'t');t.append(mkEl('b',ELN[ELK[i]]+'의 원소'),mkEl('small',`${elWin(i)}에 강하다`),mkEl('small',`${elLose(i)}에 약하다`,'w'));b.append(elPic(i,96),t);b.onclick=()=>{snd('tap');f(i)};return b}
 {const e=mkEl('style');e.textContent=`#nw38{position:absolute;inset:0;z-index:57;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;background:#5a4630 50% 78%/cover no-repeat;padding:calc(var(--st) + 7px) calc(var(--sr) + 12px) calc(var(--sb) + 8px) calc(var(--sl) + 12px);opacity:0;transition:opacity .3s}#nw38.on{opacity:1}
@@ -6028,10 +6031,10 @@ function newGo(need,ready){dlgOff();return new Promise(res=>{const h=S.hero,N={k
  const key=e=>{const t=need[at],m=e.key=='ArrowLeft'?-1:e.key=='ArrowRight'?1:0;if(m&&t=='hero')N.k=ks[(ks.indexOf(N.k)+m+ks.length)%ks.length];else if(m&&t=='el')N.e=(Math.max(N.e,m<0?0:-1)+m+4)%4;else if(e.key=='Enter'){next();e.preventDefault();e.stopPropagation();return}else if(e.key=='Escape'){go(at-1);e.preventDefault();e.stopPropagation();return}else return;snd('tap');draw();e.preventDefault();e.stopPropagation()};
  async function end(){removeEventListener('keydown',key,true);nx.disabled=bk.disabled=true;snd('level');if(need.includes('hero')){S.fl.hcs=1;await heroSet(N.k)}if(need.includes('el')){h.ea=eaPure(ELK[N.e]);S.fl.hea=1}if(need.includes('st')){h.a=h.a.map((x,i)=>x+N.P[i]);h.pts=0;h.hp=st(h).mhp}save();hud();d.classList.remove('on');setTimeout(()=>{cancelAnimationFrame(raf);d.remove()},reduce?0:300);res()}
  // 그림이 화면을 꽉 채우게 놓고, 앞줄의 발이 아래 칸 바로 위에 오게 한다. 캐릭터 자리는 그림을 따라간다
- const lay=()=>{const w=d.clientWidth,h=d.clientHeight,k=Math.max(w/SPW,h/SPH),fh=h-ft.offsetTop,ox=(w-SPW*k)/2,oy=Math.max(h-SPH*k,Math.min(0,h-fh-38-SPY*k)),s=Math.max(1.35,k*4.75);vb.style.backgroundSize=`${SPW*k}px ${SPH*k}px`;vb.style.backgroundPosition=`${ox}px ${oy}px`;for(const b of bd.querySelectorAll('.hb')){const p=SPOT[b.dataset.k]||[1000,SPY],bw=Math.max(56,s*34),bh=s*50+30;b.dataset.s=s;b.style.cssText=`left:${ox+p[0]*k-bw/2}px;top:${oy+p[1]*k-s*50}px;width:${bw}px;height:${bh}px`}};
+ const lay=()=>{const w=d.clientWidth,h=d.clientHeight,k=Math.max(w/SPW,h/SPH),fh=h-ft.offsetTop,ox=(w-SPW*k)/2,oy=Math.max(h-SPH*k,Math.min(0,h-fh-38-SPY*k)),s=Math.max(1.05,k*2.95);vb.style.backgroundSize=`${SPW*k}px ${SPH*k}px`;vb.style.backgroundPosition=`${ox}px ${oy}px`;for(const b of bd.querySelectorAll('.hb')){const p=SPOT[b.dataset.k]||[1000,SPY],bw=Math.max(56,s*34),bh=s*50+30;b.dataset.s=s;b.style.cssText=`left:${ox+p[0]*k-bw/2}px;top:${oy+p[1]*k-s*50}px;width:${bw}px;height:${bh}px`}};
  function draw(){const t=need[at];d.classList.toggle('soft',t!='hero');st0.textContent='';need.forEach((q,i)=>{if(i)st0.append(mkEl('hr'));const b=document.createElement('button'),ok=i<at||i!=at&&done(q)&&need.slice(0,i).every(done);b.type='button';b.className=i==at?'on':ok?'ok':'';b.append(mkEl('i',i<at?'✓':''+(i+1)),NWT[q]);b.disabled=!(i<at||need.slice(0,i).every(done));b.onclick=()=>{if(i!=at){snd('tap');go(i)}};st0.append(b)});st0.hidden=need.length<2;
   bd.textContent='';bd.className='bd '+t;tx.textContent='';const say=(b,s,n)=>{if(b)tx.append(mkEl('b',b));tx.append(s);if(n)tx.append(mkEl('small',n))};
-  if(t=='hero'){for(const k of ks){const b=document.createElement('button');b.type='button';b.className='hb'+(k==N.k?' on':'');b.dataset.k=k;b.append(mkEl('b',nmOf(k)));b.setAttribute('aria-label',`${nmOf(k)}. ${HR38[k].d}`);b.setAttribute('aria-pressed',k==N.k);b.onclick=()=>{snd('tap');N.k=k;draw()};bd.append(b)}say(nmOf(N.k),HR38?HR38[N.k].d:'','능력은 모두 같다. 한 번 고르면 바꿀 수 없다.')}
+  if(t=='hero'){for(const k of ks){const b=document.createElement('button');b.type='button';b.className='hb'+(k==N.k?' on':'');b.dataset.k=k;b.setAttribute('aria-label',`${nmOf(k)}. ${HR38[k].d}`);b.setAttribute('aria-pressed',k==N.k);b.onclick=()=>{snd('tap');N.k=k;draw()};bd.append(b)}say(nmOf(N.k),HR38?HR38[N.k].d:'','능력은 모두 같다. 한 번 고르면 바꿀 수 없다.')}
   else{const me=mkEl('div',null,'me');me.dataset.k=N.k;me.append(mkEl('b',nmOf(N.k)));bd.append(me);
    if(t=='el'){const G=mkEl('div',null,'els');for(let i=0;i<4;i++)G.append(elCard(i,N.e==i,x=>{N.e=x;draw()}));bd.append(G);if(N.e<0)say('원소','하나를 고르자.','땅은 물을, 물은 불을, 불은 바람을, 바람은 땅을 이긴다.');else say(ELN[ELK[N.e]]+'의 원소',`${elWin(N.e)}에 강하고 ${elLose(N.e)}에 약하다.`,need.includes('hero')?(FRD&&ELK[N.e]=='불'?'잿불 부족이 되어 불씨골에서 시작한다.':'돌바람 마을에서 시작한다.')+' 펫도 저마다 원소가 하나 있다.':'펫도 저마다 원소가 하나 있다. 환생할 때 바꿀 수 있다.')}
    else{const pn=mkEl('div',null,'pan');ptRows(pn,N.P,draw);bd.append(pn);say('남은 점수 '+left(),left()?'':'다 나누었다.','한 능력치에 다 넣어도 된다. 막대를 누르면 그 자리까지 한 번에 찬다.')}}
@@ -6039,10 +6042,12 @@ function newGo(need,ready){dlgOff();return new Promise(res=>{const h=S.hero,N={k
  // 필드에서 보이는 모습. 모두 정면으로 서 있고, 원소를 고르면 발밑과 뒤에 그 원소가 피어오른다
  const FX=new Map,fx=i=>{if(!FX.has(i)){const q=UISK['fx_el_'+ELE[i]],m=new Image;m.src=q?q.src:EXTD+'ui/fx_el_'+ELE[i]+'.png';FX.set(i,m)}return FX.get(i)};let t0=0,lw=0,lh=0;
  const paint=tm=>{raf=requestAnimationFrame(paint);if(tm-t0<33)return;t0=tm;const r=d.getBoundingClientRect(),z=d.clientWidth/r.width||1,dp=Math.min(3,window.devicePixelRatio||1),w=d.clientWidth,H0=d.clientHeight;if(cv.width!=Math.round(w*dp)||cv.height!=Math.round(H0*dp)){cv.width=Math.round(w*dp);cv.height=Math.round(H0*dp)}if(lw!=w||lh!=H0){lw=w;lh=H0;lay()}const c=cv.getContext('2d');c.setTransform(dp,0,0,dp,0,0);c.clearRect(0,0,w,H0);if(!d.dataset.go)return;
-  for(const b of bd.querySelectorAll('.hb,.me')){const q=b.getBoundingClientRect(),k=b.dataset.k,on=k==N.k,x=(q.left-r.left+q.width/2)*z,hs=+b.dataset.s||0,y=(q.bottom-r.top)*z-(hs?30:46),s=hs?hs*(on?1.06:1):Math.min(3.1,(q.height*z-70)/50,q.width*z/44),e=need[at]!='hero'?N.e:-1;
+  for(const b of bd.querySelectorAll('.hb,.me')){const q=b.getBoundingClientRect(),k=b.dataset.k,on=k==N.k,x=(q.left-r.left+q.width/2)*z,hs=+b.dataset.s||0,y=(q.bottom-r.top)*z-(hs?30:46),s=hs||Math.min(3.1,(q.height*z-70)/50,q.width*z/44),e=need[at]!='hero'?N.e:-1;
    if(e>=0){const m=fx(e),R=s*62,f=[1,2,2,1][Math.floor(tm/170)%4];c.save();c.globalAlpha=.5;const g0=c.createRadialGradient(x,y,2,x,y,s*30);g0.addColorStop(0,EA4C[e]);g0.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g0;c.translate(x,y);c.scale(1,.42);c.translate(-x,-y);c.beginPath();c.arc(x,y,s*30,0,7);c.fill();c.restore();if(m.complete&&m.naturalWidth){const n=m.naturalHeight;c.globalAlpha=.9;c.drawImage(m,f*n,0,n,n,x-R/2,y-R*.86,R,R);c.globalAlpha=1}}
    c.fillStyle='rgba(20,9,2,.42)';c.beginPath();c.ellipse(x,y,s*13,s*4.6,0,0,7);c.fill();if(on){c.strokeStyle='#ffd34d';c.lineWidth=2.5;c.beginPath();c.ellipse(x,y,s*17,s*6.4,0,0,7);c.stroke()}
-   const kk=k=='hero'||CUST0['h_'+k]?k:'hero';try{person(c,x,y,0,tm,{...PAL,k:kk},false,s,false,-1,0,'s')}catch(er){}}};
+   const kk=k=='hero'||CUST0['h_'+k]?k:'hero';try{person(c,x,y,0,tm,{...PAL,k:kk},false,s,false,-1,0,'s')}catch(er){}if(hs)tag(c,nmOf(k),x,y-s*50-7,on,tm)}};
+ // 이름은 필드에서처럼 머리 위에. 고른 사람은 노란 이름과 화살표
+ const tag=(c,t,x,y,on,tm)=>{const u=Math.max(1,Math.min(1.7,d.clientHeight/470));c.save();c.translate(x,y);c.scale(u,u);x=y=0;c.font=`400 ${on?17:14.5}px Jua,sans-serif`;c.textAlign='center';c.lineJoin='round';c.lineWidth=on?5:4;c.strokeStyle='rgba(30,14,5,.92)';c.strokeText(t,x,y);c.fillStyle=on?'#ffd84a':'#fff8e6';c.fillText(t,x,y);if(on){const a=y-23-(reduce?0:Math.abs(Math.sin(tm/420))*3);c.fillStyle='#ffd34d';c.lineWidth=3.5;c.beginPath();c.moveTo(x,a+8);c.lineTo(x-7.5,a-2);c.lineTo(x+7.5,a-2);c.closePath();c.stroke();c.fill()}c.restore()};
  raf=requestAnimationFrame(paint);addEventListener('keydown',key,true);nx.disabled=bk.disabled=true;bk.hidden=true;bd.append(mkEl('span','불러오는 중…','wt'));
  Promise.resolve(ready).then(async()=>{if(need.includes('hero')){ks=Object.keys(HR38||{}).filter(k=>k=='hero'||LZ&&LZ['h_'+k]||CUST0['h_'+k]).sort((a,b)=>(SPOT[a]||[1000])[0]-(SPOT[b]||[1000])[0]);if(ks.length<2){need=need.filter(q=>q!='hero');S.fl.hcs=1}else await Promise.race([Promise.all(ks.filter(k=>k!='hero'&&!CUST0['h_'+k]).map(k=>extNeed('h_'+k))),new Promise(r=>setTimeout(r,5000))])}else ks=[N.k];d.dataset.go=1;bk.disabled=false;draw()})})}
 
@@ -6906,7 +6911,7 @@ const pyRate=(i,k)=>PY38.r[(i*3+k*2)%7];
 /* 파티원은 저마다 타거나 걷는다. 부를 때 모습 그대로 다니고(필드와 전투가 같다) 전투를 몇 번 하면 스스로 타거나, 내리거나, 제 다른 펫으로 바꿔 탄다
    파티 칸 p = [번호, 싸운 수, 머무는 수, 탄 펫 또는 0, 바꾸기까지 남은 전투 수] (S.fl.cr.ps). 한 번에 한 사람만 바꾼다 */
 const pyP=i=>S.fl.cr&&S.fl.cr.ps.find(p=>p[0]==i);
-function pyRideOf(i){const p=pyP(i);if(!p)return 0;if(p[3]===undefined){p[3]=CRW.rideOf(i)||0;p[4]=ri(...PY38.ch)}return p[3]&&SP[p[3]]?p[3]:0}
+function pyRideOf(i){const p=pyP(i);if(!p)return 0;if(p[3]===undefined){p[3]=CRW.rideOf(i)||0;p[4]=ri(...PY38.ch)}return p[3]&&SP[p[3]]&&CRW.canRide(i,p[3])?p[3]:0}
 // 그 사람이 가진 탈것 셋. 레벨에 맞는 탑승서로 탈 수 있는 것만
 function pyPool(i){const lv=CRW.lvOf(i),T=(V38.ride&&V38.ride.tiers||[]).filter(t=>t.need.lv<=lv),L=PY38.mt.filter(k=>SP[k]&&k!=CRW.petOf(i)&&T.some(t=>t.pets.includes(k)));return L.length?[0,1,2].map(k=>L[(i*5+1+k*3)%L.length]):[]}
 function pyNext(i,c){const L=pyPool(i).filter(k=>k!=c),r=Math.random();return!c?(L.length&&r<.65?pick(L):0):L.length&&r<.6?pick(L):r<.88?0:c}
@@ -7072,7 +7077,7 @@ const Z=FRD.zones,mk0=(id,o)=>{const z=Z[id],M=MAPS[id]={fr39:1,lock:()=>!frAt()
  put=(M,k,x,y,w,o={})=>{const r=o.r;if(r)for(let b=0;b<M.m.length;b++)for(let a=0;a<M.m[0].length;a++)if((a-x)**2+(b-y)**2<=r*r)M.m[b][a]=22;M.fr.push({k:'o_fr_'+k,x,y,s:w/FRZ[k][0],w,h:FRZ[k][1]*w/FRZ[k][0],oy:o.oy!=null?o.oy:r?r*22:4,fl:!!o.fl,gl:o.gl,dd:o.dd||0})},
  man=(M,k,x,y,f)=>{const n={x,y,n:FRP[k][0],p:{k,skin:'#e8b58a',fur:'#c2573a',spot:'#f7eeda',hair:'#3a2418'},f,v34:k};M.npcs.push(n);FRN[k]=n;return n},
  way=(M,L,w=1)=>{for(let i=0;i<L.length-1;i++){const[x0,y0]=L[i],[x1,y1]=L[i+1],n=Math.ceil(Math.hypot(x1-x0,y1-y0)*3)||1;for(let q=0;q<=n;q++){const x=x0+(x1-x0)*q/n,y=y0+(y1-y0)*q/n;for(let b=Math.floor(y-w);b<=y+w;b++)for(let a=Math.floor(x-w);a<=x+w;a++)if((a-x)**2+(b-y)**2<=w*w&&M.m[b]&&M.m[b][a]!=null&&M.m[b][a]!=22)M.m[b][a]=4}}};
-{const C=18,R=14.2,N=36,m=Array.from({length:N},(_,y)=>Array.from({length:N},(_,x)=>Math.hypot(x-C,y-C)<=R?0:22)),M=mk0('fr_vil',{m,no39:1,n:FRD.vil,gr:'#c89a5c',gr2:'#8a8a4a',pc:'#8f8378',bgm:'village',mix:.5}),P=(k,x,y,w,o)=>put(M,k,C+x,C+y,w,o);
+{const C=18,R=14.2,N=36,m=Array.from({length:N},(_,y)=>Array.from({length:N},(_,x)=>Math.hypot(x-C,y-C)<=R?0:22)),M=mk0('fr_vil',{m,lowlv:12,no39:1,n:FRD.vil,gr:'#c89a5c',gr2:'#8a8a4a',pc:'#8f8378',bgm:'village',mix:.5}),P=(k,x,y,w,o)=>put(M,k,C+x,C+y,w,o);
  for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(Math.hypot(x-C,y-C)<6.4)m[y][x]=4;
  for(const[x,y,w]of[[-6.4,-6.4,1.2],[-7,1.6,1],[1.6,-7,1],[7.4,-2.6,1],[2.6,7.6,.9],[14.6,14.6,1.2]])way(M,[[C,C],[C+x,C+y]],w);
  for(let i=8;i<15;i++)for(const[a,b]of[[0,0],[1,0],[0,1],[-1,0],[0,-1]])m[C+i+b][C+i+a]=4; // 문을 지나 밖으로 나가는 길

@@ -17,7 +17,7 @@ const Z=FRD.zones,mk0=(id,o)=>{const z=Z[id],M=MAPS[id]={fr39:1,lock:()=>!frAt()
  put=(M,k,x,y,w,o={})=>{const r=o.r;if(r)for(let b=0;b<M.m.length;b++)for(let a=0;a<M.m[0].length;a++)if((a-x)**2+(b-y)**2<=r*r)M.m[b][a]=22;M.fr.push({k:'o_fr_'+k,x,y,s:w/FRZ[k][0],w,h:FRZ[k][1]*w/FRZ[k][0],oy:o.oy!=null?o.oy:r?r*22:4,fl:!!o.fl,gl:o.gl,dd:o.dd||0})},
  man=(M,k,x,y,f)=>{const n={x,y,n:FRP[k][0],p:{k,skin:'#e8b58a',fur:'#c2573a',spot:'#f7eeda',hair:'#3a2418'},f,v34:k};M.npcs.push(n);FRN[k]=n;return n},
  way=(M,L,w=1)=>{for(let i=0;i<L.length-1;i++){const[x0,y0]=L[i],[x1,y1]=L[i+1],n=Math.ceil(Math.hypot(x1-x0,y1-y0)*3)||1;for(let q=0;q<=n;q++){const x=x0+(x1-x0)*q/n,y=y0+(y1-y0)*q/n;for(let b=Math.floor(y-w);b<=y+w;b++)for(let a=Math.floor(x-w);a<=x+w;a++)if((a-x)**2+(b-y)**2<=w*w&&M.m[b]&&M.m[b][a]!=null&&M.m[b][a]!=22)M.m[b][a]=4}}};
-{const C=18,R=14.2,N=36,m=Array.from({length:N},(_,y)=>Array.from({length:N},(_,x)=>Math.hypot(x-C,y-C)<=R?0:22)),M=mk0('fr_vil',{m,no39:1,n:FRD.vil,gr:'#c89a5c',gr2:'#8a8a4a',pc:'#8f8378',bgm:'village',mix:.5}),P=(k,x,y,w,o)=>put(M,k,C+x,C+y,w,o);
+{const C=18,R=14.2,N=36,m=Array.from({length:N},(_,y)=>Array.from({length:N},(_,x)=>Math.hypot(x-C,y-C)<=R?0:22)),M=mk0('fr_vil',{m,lowlv:12,no39:1,n:FRD.vil,gr:'#c89a5c',gr2:'#8a8a4a',pc:'#8f8378',bgm:'village',mix:.5}),P=(k,x,y,w,o)=>put(M,k,C+x,C+y,w,o);
  for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(Math.hypot(x-C,y-C)<6.4)m[y][x]=4;
  for(const[x,y,w]of[[-6.4,-6.4,1.2],[-7,1.6,1],[1.6,-7,1],[7.4,-2.6,1],[2.6,7.6,.9],[14.6,14.6,1.2]])way(M,[[C,C],[C+x,C+y]],w);
  for(let i=8;i<15;i++)for(const[a,b]of[[0,0],[1,0],[0,1],[-1,0],[0,-1]])m[C+i+b][C+i+a]=4; // 문을 지나 밖으로 나가는 길
