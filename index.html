@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-29 16:05 KST'</script>
+<script>window.__BUILD='2026-12-29 16:53 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -6080,9 +6080,9 @@ const fleeAt=(u,tm)=>{const F=B&&B.flee;if(!F||B.foes.includes(u))return null;co
 {const j0=jIn;jIn=function(u,tm){return fleeAt(u,tm)||j0(u,tm)}}
 async function fleeRun(ok){if(reduce)return;B.flee={t0:now(),ok};snd('miss');try{for(const u of[S.hero,...B.pets])if(u.hp>0)jDust(bx(u),8,1)}catch(e){}await sleep(ok?1050:1100);if(!ok)B.flee=null}
 /* ---------- 포획할 짐승은 쓰러지지 않게 ----------
-   첫 벗을 만나기 전(촌장의 첫 퀘스트)에는 아무리 세게 쳐도 체력 1 이 남는다. 그 뒤에는 포획을 고른 차례에만 그 짐승에게 1 이 남는다. 첫 포획 전에는 자동 전투도 멈춘다 */
-const bMercy=t=>B&&!B.boss&&!B.test&&B.foes.includes(t)&&(B.capT==t||S.q<2&&!S.pets.length)?1:0;
-{const a0=autoMeet;autoMeet=async function(foes,boss){if(!boss&&!B.test&&S.ao.bt&&!AQ.on&&S.q<2&&!S.pets.length){B.man=1;ui();await msg('첫 벗을 만날 차례다. 이번 전투는 직접 한다.\n「포획」을 눌러 손을 내밀어 보자.',1800);return}return a0(foes,boss)}}
+   첫 벗을 만나기 전(촌장의 첫 퀘스트)에는 쓰러질 만큼 쳐도 한 번은 체력 1 이 남는다. 그래도 또 치면 쓰러진다(12-29: 계속 1 이 남아 전투가 끝나지 않았다). 첫 펫을 족장에게 받는 불의 부족에는 걸지 않는다. 그 뒤에는 포획을 고른 차례에만 그 짐승에게 1 이 남는다. 첫 포획 전에는 자동 전투도 멈춘다 */
+const noPal=()=>S.q<2&&!S.pets.length&&S.fl.tr!='f',bMercy=t=>B&&!B.boss&&!B.test&&B.foes.includes(t)&&(B.capT==t||noPal()&&t.hp>1)?1:0;
+{const a0=autoMeet;autoMeet=async function(foes,boss){if(!boss&&!B.test&&S.ao.bt&&!AQ.on&&noPal()){B.man=1;ui();await msg('첫 벗을 만날 차례다. 이번 전투는 직접 한다.\n「포획」을 눌러 손을 내밀어 보자.',1800);return}return a0(foes,boss)}}
 
 /* ---------- 포획 모션 (B.cm: {t 짐승, ok, t0, sp 빠르기, to 데려올 자리}) ----------
    다가간다 0~380 → 손을 뻗는다(공격 모션) ~900 → 제자리로 돌아오고 짐승이 따라온다 ~1560 → 되면 곁에 남고 주인공이 기뻐한다, 안 되면 짐승이 제자리로 돌아간다 */
@@ -7028,7 +7028,7 @@ const Z=FRD.zones,mk0=(id,o)=>{const z=Z[id],M=MAPS[id]={fr39:1,lock:()=>!frAt()
  // 마을을 둘러싼 분화구 벽과 숲. 문 쪽(화면 아래)은 비운다
  const ring=(r,n,L,j,g)=>{for(let i=0;i<n;i++){const a=(i+.5*(j%2))/n*6.283,da=Math.abs(((a-Math.PI/4+9.4248)%6.283)-Math.PI);if(da<g)continue;const h=hash(i*7+j,j*13+3),[k,w]=L[Math.floor(h*97)%L.length];P(k,Math.cos(a)*(r+h*.5),Math.sin(a)*(r+h*.5),w*(.9+h*.25),{oy:10,fl:h>.5});M.fr[M.fr.length-1].rg=j}};
  ring(15.2,30,[['crag',190],['crag',210],['crack',190],['crag',200]],0,.17);ring(18,25,[['crag',240],['tree',270],['crag',230]],1,.2);ring(21.4,24,[['tree',330],['tree',300],['crag',240]],2,.17);ring(25,26,[['tree',330],['crag',250]],3,.14);
- M.crit=[['neukdae_f',C-5,C+6,0],['neukdae_f',C-7,C+4,3]].filter(q=>SP[q[0]]);M.exits.push({x:C+14,y:C+14,to:'fr_ash',tx:4,ty:18})}
+ M.crit=[['neukdae_f',C-5,C+6,0],['neukdae_f',C-7,C+4,3]].filter(q=>SP[q[0]]);M.exits.push({x:C+14,y:C+14,to:'fr_ash',tx:4,ty:18,lk:()=>frS()>0,msg:'혼자 나가면 위험하다. 큰 집 앞의 족장 화롱에게 첫 펫부터 받자.'})}
 const deco=M=>{const w=M.m[0].length;for(let y=1;y<M.m.length-1;y++)for(let x=1;x<w-1;x++){const h=hash(x*5+3,y*7+2);if(M.m[y][x]===0&&h<.045&&![[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>M.m[y+b][x+a]==3))put(M,h<.034?'sprout':'bush',x+(h*400%1-.5)*.5,y,h<.034?34+h*300:46,{dd:-.4})}};
 // 잿빛 들의 위쪽은 바다다. 배를 타고 돌바람 대륙으로 건너간다. sea39 는 지도 밖까지 바다인 자리
 {const g0=gen(40,24,391,{grass:0,water:0,wall:.05,path:[[3,12],[11,12],[11,7],[23,7],[23,15],[36,15]]}),sea=(i,y)=>y<5.2+Math.sin(i*.5)*1.1-Math.max(0,10-i)*.9,m=[...Array.from({length:6},()=>Array(40).fill(0)),...g0];for(let y=0;y<9;y++)for(let x=0;x<40;x++)if(sea(x,y))m[y][x]=3;else if(y<=6)m[y][x]=x==0||x==39||y==0?1:0;

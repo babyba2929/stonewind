@@ -31,7 +31,7 @@ const Z=FRD.zones,mk0=(id,o)=>{const z=Z[id],M=MAPS[id]={fr39:1,lock:()=>!frAt()
  // 마을을 둘러싼 분화구 벽과 숲. 문 쪽(화면 아래)은 비운다
  const ring=(r,n,L,j,g)=>{for(let i=0;i<n;i++){const a=(i+.5*(j%2))/n*6.283,da=Math.abs(((a-Math.PI/4+9.4248)%6.283)-Math.PI);if(da<g)continue;const h=hash(i*7+j,j*13+3),[k,w]=L[Math.floor(h*97)%L.length];P(k,Math.cos(a)*(r+h*.5),Math.sin(a)*(r+h*.5),w*(.9+h*.25),{oy:10,fl:h>.5});M.fr[M.fr.length-1].rg=j}};
  ring(15.2,30,[['crag',190],['crag',210],['crack',190],['crag',200]],0,.17);ring(18,25,[['crag',240],['tree',270],['crag',230]],1,.2);ring(21.4,24,[['tree',330],['tree',300],['crag',240]],2,.17);ring(25,26,[['tree',330],['crag',250]],3,.14);
- M.crit=[['neukdae_f',C-5,C+6,0],['neukdae_f',C-7,C+4,3]].filter(q=>SP[q[0]]);M.exits.push({x:C+14,y:C+14,to:'fr_ash',tx:4,ty:18})}
+ M.crit=[['neukdae_f',C-5,C+6,0],['neukdae_f',C-7,C+4,3]].filter(q=>SP[q[0]]);M.exits.push({x:C+14,y:C+14,to:'fr_ash',tx:4,ty:18,lk:()=>frS()>0,msg:'혼자 나가면 위험하다. 큰 집 앞의 족장 화롱에게 첫 펫부터 받자.'})}
 const deco=M=>{const w=M.m[0].length;for(let y=1;y<M.m.length-1;y++)for(let x=1;x<w-1;x++){const h=hash(x*5+3,y*7+2);if(M.m[y][x]===0&&h<.045&&![[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>M.m[y+b][x+a]==3))put(M,h<.034?'sprout':'bush',x+(h*400%1-.5)*.5,y,h<.034?34+h*300:46,{dd:-.4})}};
 // 잿빛 들의 위쪽은 바다다. 배를 타고 돌바람 대륙으로 건너간다. sea39 는 지도 밖까지 바다인 자리
 {const g0=gen(40,24,391,{grass:0,water:0,wall:.05,path:[[3,12],[11,12],[11,7],[23,7],[23,15],[36,15]]}),sea=(i,y)=>y<5.2+Math.sin(i*.5)*1.1-Math.max(0,10-i)*.9,m=[...Array.from({length:6},()=>Array(40).fill(0)),...g0];for(let y=0;y<9;y++)for(let x=0;x<40;x++)if(sea(x,y))m[y][x]=3;else if(y<=6)m[y][x]=x==0||x==39||y==0?1:0;

@@ -6,9 +6,9 @@ const fleeAt=(u,tm)=>{const F=B&&B.flee;if(!F||B.foes.includes(u))return null;co
 {const j0=jIn;jIn=function(u,tm){return fleeAt(u,tm)||j0(u,tm)}}
 async function fleeRun(ok){if(reduce)return;B.flee={t0:now(),ok};snd('miss');try{for(const u of[S.hero,...B.pets])if(u.hp>0)jDust(bx(u),8,1)}catch(e){}await sleep(ok?1050:1100);if(!ok)B.flee=null}
 /* ---------- 포획할 짐승은 쓰러지지 않게 ----------
-   첫 벗을 만나기 전(촌장의 첫 부탁)에는 아무리 세게 쳐도 체력 1 이 남는다. 그 뒤에는 포획을 고른 차례에만 그 짐승에게 1 이 남는다. 첫 포획 전에는 자동 전투도 멈춘다 */
-const bMercy=t=>B&&!B.boss&&!B.test&&B.foes.includes(t)&&(B.capT==t||S.q<2&&!S.pets.length)?1:0;
-{const a0=autoMeet;autoMeet=async function(foes,boss){if(!boss&&!B.test&&S.ao.bt&&!AQ.on&&S.q<2&&!S.pets.length){B.man=1;ui();await msg('첫 벗을 만날 차례다. 이번 전투는 직접 한다.\n「포획」을 눌러 손을 내밀어 보자.',1800);return}return a0(foes,boss)}}
+   첫 벗을 만나기 전(촌장의 첫 부탁)에는 쓰러질 만큼 쳐도 한 번은 체력 1 이 남는다. 그래도 또 치면 쓰러진다(12-29: 계속 1 이 남아 전투가 끝나지 않았다). 첫 펫을 족장에게 받는 불의 부족에는 걸지 않는다. 그 뒤에는 포획을 고른 차례에만 그 짐승에게 1 이 남는다. 첫 포획 전에는 자동 전투도 멈춘다 */
+const noPal=()=>S.q<2&&!S.pets.length&&S.fl.tr!='f',bMercy=t=>B&&!B.boss&&!B.test&&B.foes.includes(t)&&(B.capT==t||noPal()&&t.hp>1)?1:0;
+{const a0=autoMeet;autoMeet=async function(foes,boss){if(!boss&&!B.test&&S.ao.bt&&!AQ.on&&noPal()){B.man=1;ui();await msg('첫 벗을 만날 차례다. 이번 전투는 직접 한다.\n「포획」을 눌러 손을 내밀어 보자.',1800);return}return a0(foes,boss)}}
 
 /* ---------- 포획 모션 (B.cm: {t 짐승, ok, t0, sp 빠르기, to 데려올 자리}) ----------
    다가간다 0~380 → 손을 뻗는다(공격 모션) ~900 → 제자리로 돌아오고 짐승이 따라온다 ~1560 → 되면 곁에 남고 주인공이 기뻐한다, 안 되면 짐승이 제자리로 돌아간다 */
