@@ -66,13 +66,17 @@ for k in [k for k in W if k.split('_')[0] in ('hero', 'hero2', 'hero3', 'hero4',
         gr = on & ax_ & (((h > 185) & (h < 350) & (s > .04)) | (s < .16) | (s < .26) & (v < .5)) & ~m[..., 0]
         if not X:
             for _ in range(4 if k == 'hero' and not grip or k.startswith('hero5') else 18): kn = kn | nd.binary_dilation(kn, np.ones((3, 3))) & gr
+        # 맨손으로 보일 때 남는 어두운 날 조각: 칼 축을 따라 주먹 밖으로 이어진 어둡거나 잿빛인 것
+        if not X and not (k == 'hero' and act != 'attack' and not grip):
+            ln = float(np.percentile(t[kn], 99)) if kn.any() else 0; dk = (a[..., 3] > 200) & (t > 2.5) & (t < ln + 5) & (e < 13) & ((v < .52) | (s < .36) | ((h > 185) & (h < 350))) & ~m[..., 0]
+            for _ in range(6 if k.startswith('hero5') else 16): kn = kn | nd.binary_dilation(kn, np.ones((3, 3))) & dk
         # 실처럼 남은 외곽선과 외딴 점
         nr = nd.binary_dilation(kn, np.ones((3, 3)), iterations=6); bd = on & ~kn; op = nd.binary_dilation(nd.binary_opening(np.pad(bd, 3), np.ones((3, 3)))[3:-3, 3:-3], np.ones((3, 3))); kn |= bd & nr & ~op
         lab, n = nd.label(on & ~kn, np.ones((3, 3))); sz = nd.sum(np.ones_like(lab), lab, range(1, n + 1))
         for j in range(1, n + 1):
             if sz[j - 1] < 120 and (nr & (lab == j)).any(): kn |= lab == j
         # 칼이 몸을 가리던 자리: 칼을 빼고 다물었을 때 몸 안에 드는 곳
-        body = on & ~kn; pad = 24; it_ = 15 if X and len(X) > 3 and not k.startswith('hero5') else 7  # 칼이 다리를 크게 가린 칸은 더 넓게 잇는다
+        body = (a[..., 3] > 200) & ~kn; pad = 24; it_ = 15 if X and len(X) > 3 or act == 'attack' else 7  # 칼이 다리를 크게 가린 칸은 더 넓게 잇는다
         bp = np.pad(body, pad); cl = nd.binary_closing(bp, nd.generate_binary_structure(2, 1), iterations=it_)[pad:-pad, pad:-pad]; fill = kn & cl & (a[..., 3] > 200)
         lab, n = nd.label(fill)
         for j in range(1, n + 1):

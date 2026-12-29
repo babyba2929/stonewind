@@ -89,8 +89,8 @@ function frUp(n,r,hold){S.fl.f0=n;const w={...r,xp:qXp()};rwd(w);if(!hold)wearUp
 const frFight=(q,o)=>syFight([q.sp],{lv:Math.max(q.lv-1,Math.min(q.lv+1,S.hero.lv)),hp:q.t.hp,atk:q.t.atk,z:S.map,...o});
 async function frElder(){const s=frS();
  if(s==0){await talk(['화롱: 왔구나, 나루야. 오늘은 네가 사냥꾼이 되는 날이란다.','화롱: 우리 잿불 부족은 세상의 「첫 불」을 지켜 왔지. 저 화로의 불이 바로 그 불이야.','화롱: 이 늑돌이가 너와 함께 불을 지키고 싶다는구나.']);if(!S.fl.st0){const p0=ST38.pet,w0=S.hero.wep;if(SP[FRD.pet])ST38.pet=FRD.pet;try{await starterWin()}finally{ST38.pet=p0;S.hero.wep=w0;hud()}}mode='talk';ui();
-  await talk(['화롱: 좋은 눈빛이구나. 돌도끼는 가방에 넣어 두었다. 손에 단단히 쥐거라.',`화롱: 아래쪽 뼈 문을 나서면 잿빛 들이란다. ${FRD.wins}번만 이기고 돌아오너라.`]);S.fl.f0=1;S.fl.fw=0;save();tip('mark')}
- else if(s==1){if((S.fl.fw|0)<FRD.wins)await talk([`화롱: 잿빛 들에서 늑돌이와 손발을 맞춰 보거라. (${S.fl.fw|0}/${FRD.wins})`]);else{await talk(['화롱: 벌써 이만큼 해냈구나! 장하다.','휘익… 화로의 불길이 갑자기 잦아들었다.','화롱: 이런, 첫 불이 약해지다니… 태어나 처음 보는 일이야. 불지기 온이에게 가 보거라. 화로 곁에 있을 게다.']);frUp(2,FRD.rw.hunt)}}
+  await talk(['화롱: 좋은 눈빛이구나. 맨손으로는 위험하니 나무 몽둥이를 가방에 넣어 두었다. 손에 단단히 쥐거라.',`화롱: 아래쪽 뼈 문을 나서면 잿빛 들이란다. ${FRD.wins}번만 이기고 돌아오너라.`]);S.fl.f0=1;S.fl.fw=0;save();tip('mark')}
+ else if(s==1){if((S.fl.fw|0)<FRD.wins)await talk([`화롱: 잿빛 들에서 늑돌이와 손발을 맞춰 보거라. (${S.fl.fw|0}/${FRD.wins})`]);else{await talk(['화롱: 벌써 이만큼 해냈구나! 장하다. 이제 몽둥이 대신 이 돌도끼를 쓰거라.','휘익… 화로의 불길이 갑자기 잦아들었다.','화롱: 이런, 첫 불이 약해지다니… 태어나 처음 보는 일이야. 불지기 온이에게 가 보거라. 화로 곁에 있을 게다.']);frUp(2,FRD.rw.hunt);gotBar(FRD.rw.hunt)}}
  else if(s==8){await talk(['화롱: 첫 불이 되살아났구나! 네가 해냈어, 나루야.','화롱: 하지만 불기운을 끌어간 것은 따로 있다. 붉은 산의 주인 타오름이 깨어나 온 땅의 불기운을 모으고 있어.','화롱: 바다 건너 돌바람 마을로 가거라. 네 원소의 부족이 만나는 곳이란다. 이 뼈창이 너를 지켜 줄 게다.']);
   S.kills=Math.max(S.kills|0,6);S.fl.e1=4;S.fl.thf=4;S.fl.m1=0;S.fl.ms=0;S.fl.mp=0;S.q=Math.max(S.q,3);frUp(9,FRD.rw.leave);gotBig({...FRD.rw.leave},()=>{});await sleep(60);await frAsk()}
  else if(s==9&&S.fl.tr=='f')await frAsk();

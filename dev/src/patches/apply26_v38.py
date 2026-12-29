@@ -86,8 +86,6 @@ rep("ACH.push(['lv60','끝까지 자란 자','나루의 레벨을 '+LVMAX+'까�
 rep("const twZone=f=>TWZ[Math.min(TWZ.length-1,Math.floor((f-1)*TWZ.length/TWMAX))],", "const TWZ2=['steam','glacier','icecave','aurora','primal','starfall','abyss'].filter(k=>MAPS[k]&&MAPS[k].enc),twZone=f=>f>40&&TWZ2.length?TWZ2[Math.min(TWZ2.length-1,Math.floor((f-41)*TWZ2.length/Math.max(1,TWMAX-40)))]:TWZ[Math.min(TWZ.length-1,Math.floor((f-1)*TWZ.length/40))],")
 rep("b.t={hp:2+f*.05,atk:1.1+f*.004};", "b.t={hp:2+Math.min(40,f)*.05+Math.max(0,f-40)*.02,atk:1.1+Math.min(40,f)*.004+Math.max(0,f-40)*.001};")
 rep("m.t={hp:1.05+f*.012,atk:1+f*.004};", "m.t={hp:1.05+Math.min(40,f)*.012,atk:1+Math.min(40,f)*.004};")
-# 상태 창: 성장 점수를 알아서 나누기
-rep("sv.className='ptbtn';b0.id='ptundo';b1.id='ptsave';sv.append(b0,b1);bx.append(sv)}", "sv.className='ptbtn';b0.id='ptundo';b1.id='ptsave';sv.append(b0,b1);bx.append(sv);if(!used&&h.pts>=3){const b2=btn(`${h.pts}점 알아서 나누기`,()=>{ptAuto(PD,h.pts);snd('tap');draw()});b2.style.cssText='width:100%;margin-top:5px';bx.append(b2)}}")
 
 # ---- 경험치는 싸움에 나선 쪽만 받는다 (쉬고 있던 펫이 절반을 받던 것을 없앤다) ----
 rep(" 쉬고 있던 펫은 절반을 받는다. 상대보다 레벨이 많이 높으면", " 쉬고 있던 펫은 받지 않는다(v3.8). 상대보다 레벨이 많이 높으면")
@@ -327,7 +325,7 @@ rep("if(q==1)return{hunt:'grass',cap:1,txt:'초원에서 짐승 포획'};", "if(
 rep("'초원에서 짐승을 포획해 촌장에게 돌아가자.'", "e1Goal()")
 rep("mon(g,n.mon,cx,cy+6,n.ms||1.9,-1,tm)", "mon(g,n.mon,cx,cy+6,n.ms||1.9,n.fc||-1,tm,false,false,false,0,n.run?tm/230:null)")
 _i = s.index("if(S.q==0){await talk("); _j = s.index("else if(S.q==2){if(S.kills<6)", _i)
-s = s[:_i] + """if(S.q==0){await talk(['촌장: 왔구나, 나루야. 오늘은 네 성년식이란다.','촌장: 부족의 사냥꾼은 평생을 함께할 벗과 길을 떠나지. 이 피치피그가 네 벗이 되고 싶다는구나.']);if(!S.fl.st0)await starterWin();mode='talk';ui();await talk(['촌장: 좋은 눈빛이구나. 이 돌도끼도 가져가거라.','촌장: 먼저 마을 밖 초원에서 벗과 손발을 맞춰 보거라. 세 번만 이기면 감이 올 게다.']);S.q=1;S.fl.e1=0;S.fl.ew=0;tip('mark')}
+s = s[:_i] + """if(S.q==0){await talk(['촌장: 왔구나, 나루야. 오늘은 네 성년식이란다.','촌장: 부족의 사냥꾼은 평생을 함께할 벗과 길을 떠나지. 이 피치피그가 네 벗이 되고 싶다는구나.']);if(!S.fl.st0)await starterWin();mode='talk';ui();await talk(['촌장: 좋은 눈빛이구나. 맨손으로는 위험하니 이 나무 몽둥이를 쥐거라.','촌장: 먼저 마을 밖 초원에서 벗과 손발을 맞춰 보거라. 세 번만 이기면 감이 올 게다.']);S.q=1;S.fl.e1=0;S.fl.ew=0;tip('mark')}
  else if(S.q==1){if(!q1ok())await talk([['촌장: 초원에서 짐승과 세 번 겨뤄 이겨 보거라.','촌장: 간밤에 곳간의 열매가 사라졌는데, 초원으로 달아난 녀석을 보았다더구나.','촌장: 대장장이 무쇠가 재료만 있으면 좋은 도끼를 만들어 준단다.','촌장: 물빛 호숫가에 대왕 퐁당이가 눌러앉아 물을 못 긷는구나.'][E1()]]);else{await talk(['촌장: 벌써 이만큼 해냈구나! 훌륭하다.','촌장: 요즘 동북쪽 안개 밀림의 짐승들이 사나워졌단다. 여섯 마리만 물리쳐 기세를 꺾어 다오.','촌장: 동문을 나서 호숫가 길을 따라가다 다리를 건너면 밀림이란다.','안개 밀림으로 가는 길이 열렸다.']);rwd({...ST38.q1,xp:qXp()});S.q=2;S.kills=0;save()}}
  """ + s[_j:]
 rep("if(q==2)return aqLv(4,'안개 밀림에 가기')||{hunt:'jungle',", "if(q==2)return{hunt:'jungle',")
@@ -515,6 +513,8 @@ one('xs:xs.map(([u,x])=>[nm(u),x])', 'xs:xs.map(([u,x])=>[nm(u),x,u])')
 # 가이드 퀘스트로 포획을 배우는 동안은 잘 잡힌다
 one("const capRate=t=>Math.min(.95,", "const capRate=t=>window.GD39&&GD39.cap()&&!B.boss?1:Math.min(.95,")
 one("for(;;){if(autoOn()){acts.push(autoPet(pet,alive()));break}", "for(;;){if(autoOn()||ha.t=='cap'&&window.GD39&&GD39.cap()){acts.push(autoPet(pet,alive()));break}")
+# 새 게임은 맨손으로 시작한다. 첫 무기는 나무 몽둥이, 돌도끼는 첫 사냥을 마친 뒤 (12-29 사용자)
+one("hp:44,wep:'club',arm:'none'", "hp:44,wep:'none',arm:'none'")
 # 짐승의 기술은 보스만 쓴다. 나머지 짐승, 결투와 투기장의 상대, 보스 곁의 부하는 기본 공격만 한다 (12-29 사용자)
 one("t:(f.lv>=4&&Math.random()<(boss?.4:.25))?'skill':'atk'", "t:f.lv>=4&&bossOf(f)&&Math.random()<.4?'skill':'atk'")
 one("async function foeAct(u,a,al,boss,opt){if(!al.length)return;", "// 이 전투의 진짜 보스인가. 이야기 전투(sy38)는 이름 있는 한 마리만 보스로 친다\nconst bossOf=u=>!!(B&&B.boss&&B.foes[0]===u&&(B.opt.id!='sy38'||B.foes.length==1&&(B.opt.title||B.opt.bp)));\nasync function foeAct(u,a,al,boss,opt){if(!al.length)return;if(!bossOf(u))return hit(u,foeTg(al),1);")

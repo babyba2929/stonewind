@@ -5,7 +5,7 @@ if(window.V38)V38.fire={vil:'불씨골',tribe:'잿불 부족',pet:'neukdae_f',wi
   fr_creek:{n:'불씨 개울',lv:[3,6],n0:[1,3],t:[['ttangkko_f',4],['gaegol_f',3],['bamtol_f',4],['sorakong_f',3],['sutneogul_f',.8]]},
   fr_cave:{n:'불숨 굴',lv:[5,7],n0:[1,2],t:[['kongbat_f',4],['sorakong_f',4],['ttangkko_f',3],['bamnun_f',1]]},
   fr_cave2:{n:'불숨 굴 안쪽',lv:[6,7],n0:[1,3],t:[['kongbat_f',4],['bamnun_f',2],['dolmari_f',2]]}},
- rw:{start:{gear:[['wep','axe']],item:[['herb',3]]},hunt:{item:[['herb',3]]},stone:{gear:[['arm','hide']],sh:60},glut:{sh:150,item:[['big',2]],gear:[['acc','fern']]},make:{mat:[['flint',4],['cord',2]],sh:60},axe:{sh:50},fc:{sh:60,item:[['herb',2]]},fv:{sh:80,item:[['big',1]]},mother:{sh:100,item:[['herb',3],['tonic',1]]},leave:{sh:100,item:[['big',2]],gear:[['wep','spear']]}},
+ rw:{hunt:{gear:[['wep','axe']],item:[['herb',3]]},stone:{gear:[['arm','hide']],sh:60},glut:{sh:150,item:[['big',2]],gear:[['acc','fern']]},make:{mat:[['flint',4],['cord',2]],sh:60},axe:{sh:50},fc:{sh:60,item:[['herb',2]]},fv:{sh:80,item:[['big',1]]},mother:{sh:100,item:[['herb',3],['tonic',1]]},leave:{sh:100,item:[['big',2]],gear:[['wep','spear']]}},
  glut:{sp:'dolpaeng_f',lv:5,t:{hp:2.3,atk:.9}},mother:{sp:'ppulpung_f',lv:7,t:{hp:2.4,atk:.93}},
  // 가이드 퀘스트의 보상 (v38_guide.js). 경험치는 그 레벨에 필요한 것의 gxp 배
  gd:{wep:{item:[['herb',2]]},stat:{sh:50},cap:{sh:50,item:[['big',1]]},pet:{sh:30},arm:{item:[['herb',2]]},acc:{item:[['tonic',1]]}},gxp:.15,

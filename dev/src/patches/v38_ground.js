@@ -70,8 +70,6 @@ if(HG38){// 메뉴와 「자동 이동」
  const q0=aqStart;aqStart=function(job){if(hgHere()&&!MAPS[S.map].base38&&mode=='map'&&!B&&!pending){hgLeave();setTimeout(()=>{if(mode=='map'&&!B)q0(job)},500);return}return q0(job)};
  // 알맞은 사냥터가 새로 열리면 알려 준다
  const i0=idle;idle=function(){i0();try{const q=hgBest();if(mode!='map'||!q||S.hero.lv<q.lv[0]||!S.pets.length||S.q<2||AUTO.on||AQ.on||(S.fl.hgs|0)>=q.lv[0])return;const first=!S.fl.hgs;S.fl.hgs=q.lv[0];if(hgHere())return;setTimeout(()=>{if(mode=='map'&&!B)toast(first?`레벨업 사냥터가 열렸다! 짐승이 다섯 마리씩 나온다.\n메뉴의 「사냥터」를 눌러 보자. (추천: ${q.n})`:`새 사냥터 「${q.n}」에 갈 수 있다. (메뉴 → 사냥터)`,4600)},first?9000:3200)}catch(e){}}}
-// 성장 점수 알아서 나누기: 공격 절반, 체력과 방어에 반씩
-function ptAuto(PD,n){const a=Math.ceil(n/2),h=Math.floor((n-a)/2);PD.fill(0);PD[1]=a;PD[0]=h;PD[2]=n-a-h}
 
 /* ----- 업적 ----- */
 if(HG38)ACH.push(['hg100','사냥터 단골','사냥터에서 100번 이기기',()=>S.fl.hgw|0,100],['hg1000','사냥터의 주인','사냥터에서 1000번 이기기',()=>S.fl.hgw|0,1000],['hgb','우두머리 사냥꾼','사냥터의 우두머리를 모두 쓰러뜨리기',()=>HGL.filter(q=>((S.fl.hg||{})[q.id]||{}).b>0).length,()=>HGL.length],['lv90','아흔 고개','나루의 레벨을 90까지 올리기',()=>S.hero.lv,90],['lv120','끝까지 자란 자','나루의 레벨을 120까지 올리기',()=>S.hero.lv,120]);
