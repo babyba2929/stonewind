@@ -17,7 +17,7 @@ function rideSwing(c,x,y,k,i){const q=CUST['h_'+PAL.k];if(!q)return false;const 
 const RBK=new Map;
 function backAt(q,f){const key=f.join()+q.fr.length,v=RBK.get(q.cv)||new Map;RBK.set(q.cv,v);if(v.has(key))return v.get(key);let o=[0,0];try{const n=4,w=Math.max(1,Math.round(f[2]/n)),h=Math.max(1,Math.round(f[3]*.6/n)),cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(q.cv,f[0],f[1],f[2],f[3]*.6,0,0,w,h);const d=x.getImageData(0,0,w,h).data;let a=0,sx=0;for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(d[(j*w+i)*4+3]>60){a++;sx+=i}o=[(a?sx/a:w/2)*n-f[4],-f[5]]}catch(e){}v.set(key,o);return o}
 // 싸움에서 탄 모습 (drawBattle 이 부른다). bk: 공격을 시작한 뒤 지난 시간(없으면 -1), fl: 맞아서 깜빡이는 순간
-function rideBat(c,m,x,y,sc,tm,fl,b,bk){const win=!!B.won,ht=tm-b.fl,q=CUST[m.id],Z=SP[m.id].z,run=bk>=0&&bk<240,ret=bk>=500,ease=v=>v*v*(3-2*v),
+function rideBat(c,m,x,y,sc,tm,fl,b,bk){const win=!!(B.won&&B.chr),ht=tm-b.fl,q=CUST[m.id],Z=SP[m.id].z,run=bk>=0&&bk<240,ret=bk>=500,ease=v=>v*v*(3-2*v),
   rise=bk>=330&&bk<500?Math.sin((bk-330)/170*Math.PI):0;let rot=0,hop=0,sx=1,sy=1;
  if(!reduce){if(run){rot=-.07*ease(bk/240);hop=Math.abs(Math.sin(bk/240*Math.PI*2))*5}else if(bk>=240&&bk<330){const v=Math.sin((bk-240)/90*Math.PI/2);rot=-.07+.16*v;sy=1-.07*v;sx=2-sy}else if(bk>=330&&bk<500){rot=.09-.24*Math.min(1,(bk-330)/70);hop=rise*13}else if(ret){rot=-.15*(1-ease(Math.min(1,(bk-500)/220)));hop=Math.abs(Math.sin((bk-500)/320*Math.PI*2))*4}
   else if(ht<360)rot=.11*(1-ht/360);else if(win)hop=Math.abs(Math.sin((tm-B.won)/210))*9}

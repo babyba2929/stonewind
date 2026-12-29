@@ -34,7 +34,7 @@ function pyPlan(acts,ha){ggTurn();{const L=B.foes.filter(f=>f.hp>0);B.tp=L.lengt
    직접 고를 때는 내가 고른 적 그대로, 파티원은 내가 고른 적을 따르고 쓰러지면 아무나. 묶인 다굴은 같은 적으로 함께 옮긴다 */
 function tgNow(a,al){if(a.foe||!a.tg||!al.length||!B.foes.includes(a.tg)||!['atk','pskill','skill','ph38'].includes(a.t))return;const au=autoOn(),G=a.grp?a.grp.filter(b=>!b.used&&b.u.hp>0):[a],me=au?0:G.find(b=>b.u==S.hero||B.pets.includes(b.u)),w=me?me.tg:au?B.tp:B.mt||B.tp,t=w&&w.hp>0?w:pick(al);a.tg=t;for(const b of G)b.tg=t}
 // 전투에서 탄 파티원 (뒷모습). 달려갔다 오는 자리는 사람과 같다
-function pyRide(u,x,y,tm,ak,fl,jo){if(fl)return;const N=jo[3]==1,go=jo[3]?jo[4]:ak>=0&&(ak<190||ak>490)&&ak<640?ak/300:null,hop=!jo[3]&&ak>=190&&ak<490&&!reduce?Math.sin((ak-190)/300*Math.PI)*9:B.won&&!reduce?Math.abs(Math.sin(tm/260+(u.ci|0)))*7:0;rider(g,u.rm,x,y-hop,1.3,N?1:-1,N?0:3,tm,false,u.pal||PAL,N?'se':'nw',go)}
+function pyRide(u,x,y,tm,ak,fl,jo){if(fl)return;const N=jo[3]==1,go=jo[3]?jo[4]:ak>=0&&(ak<190||ak>490)&&ak<640?ak/300:null,hop=!jo[3]&&ak>=190&&ak<490&&!reduce?Math.sin((ak-190)/300*Math.PI)*9:B.won&&B.chr&&!reduce?Math.abs(Math.sin(tm/260+(u.ci|0)))*7:0;rider(g,u.rm,x,y-hop,1.3,N?1:-1,N?0:3,tm,false,u.pal||PAL,N?'se':'nw',go)}
 /* 누르면 순발력 보기 */
 cv.addEventListener('pointerdown',e=>{if(e.button>0||!B||B.tg||resShut)return;const[lx,ly,lw,lh]=local(e,cv),sc=Math.min(lw/W,lh/H),x=(lx-(lw-W*sc)/2)/sc,y=(ly-(lh-H*sc)/2)/sc,z=bZ(),px=(x-bX())/z+360,py=(y-bY())/z+250;
  let u=null,d=46;for(const q of[...B.foes,...bAl()]){if(q.hp<=0)continue;const b=bx(q),v=Math.hypot(px-b.x,(py-b.y+26)*.8);if(v<d){d=v;u=q}}if(u){B.si={u,t:now()};snd('tap')}else B.si=null});

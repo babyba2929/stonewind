@@ -13,7 +13,7 @@ async function heroSet(k){if(!HR38)return;if(!HR38[k])k='hero';if(k=='hero')dele
 // 고르는 화면은 v38_new.js 의 newGo. 아직 고른 적 없는 하던 저장은 캐릭터만 고른다
 async function heroPick(){mode='talk';ui();await newGo(['hero'],Promise.race([EXT.mp,extGo(),new Promise(r=>setTimeout(r,6000))]));mode='map';ui();hud()}
 // 새 게임: 필드로 나가기 전에 캐릭터, 원소, 능력치를 모두 고른다
-async function heroFirst(){if(window.HERO_OFF)return;const h=S.hero;h.n20=1;h.a=[0,0,0,0];h.pts=ST20.n;delete h.ea;h.hp=st(h).mhp;mode='talk';ui();await newGo(['hero','el','st'],Promise.race([EXT.mp,extGo(),new Promise(r=>setTimeout(r,6000))]));mode='map';ui();hud()}
+async function heroFirst(){if(window.HERO_OFF)return;const h=S.hero;h.n20=1;h.n0=ST20.n;h.a=[0,0,0,0];h.pts=ST20.n;delete h.ea;h.hp=st(h).mhp;mode='talk';ui();await newGo(['hero','el','st'],Promise.race([EXT.mp,extGo(),new Promise(r=>setTimeout(r,6000))]));mode='map';ui();hud()}
 {const b0=boot;boot=function(){if(HR38&&S.fl&&S.fl.hc&&HR38[S.fl.hc]){window.HN38=HR38[S.fl.hc].n;if(CUST0['h_'+S.fl.hc])PAL.k=S.fl.hc;else heroSet(S.fl.hc)}const r=b0();
  // 아직 고른 적이 없는 저장(고르다가 끈 새 게임도)에는 한 번 보여 준다
  if(HR38&&S.intro&&S.fl&&!S.fl.hcs&&!window.HERO_OFF){let n=0;const go=()=>{if(S.fl.hcs||n++>200)return;if(!heroHas()||mode!='map'||pending||B||!$('win').hidden||mv||AUTO.on||(window.AQ&&AQ.on))return setTimeout(go,700);sys(()=>S.bw>0||S.hero.lv>1||S.pets.length||S.q>0?heroPick():heroFirst())};setTimeout(go,1200)}return r}}
