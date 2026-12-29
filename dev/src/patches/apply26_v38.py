@@ -374,7 +374,7 @@ one("function save(){if(noSave)return;", "function save(){if(noSave||window.LK38
 one("const end=async r=>{\n  if(B.test)", "const end=async r=>{\n  if(r!='win')await lookEnd(r);\n  if(B.test)")
 one("foes.forEach(f=>delete f.nick);B=null;", "await lookEnd(r);foes.forEach(f=>delete f.nick);B=null;")
 one("function charWin(tab0){if(mode!='map'||mv||pending)return;mode='menu';path=[];dest=null;ui();", "function charWin(tab0){if(!window.LK38){if(mode!='map'||mv||pending)return;mode='menu';path=[];dest=null;ui()}")
-one("const shut=()=>{const left=PD.some(x=>x);winShut();save();mode='map';idle();", "const shut=()=>{if(window.LK38){winShut();return window.LK38.end()}const left=PD.some(x=>x);winShut();save();mode='map';idle();")
+one("const shut=()=>{const left=PD.some(x=>x);winShut();save();mode='map';idle();", "const shut=()=>{const left=PD.some(x=>x);if(window.LK38){winShut();window.LK38.end();if(left)toast('저장하지 않은 성장 점수는 그대로 남아 있다.');return}winShut();save();mode='map';idle();")
 # 1장이 끝나기 전에는 알이 나오지 않는다 (v38_gift.js eggOK)
 one("else if(r<.94&&typeof eggAdd=='function'){", "else if(r<.94&&typeof eggAdd=='function'&&eggOK()){")
 one("if(B&&!B.test&&!B.opt.soft&&Math.random()<(EGG.drop||0)", "if(B&&!B.test&&!B.opt.soft&&eggOK()&&Math.random()<(EGG.drop||0)")
