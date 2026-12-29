@@ -47,6 +47,12 @@ window.V38={
   noegg:['hyeonmu','baekho','jujak','cheongryong','silver_cragdragon','ruby_cragdragon','jade_cragdragon','river_cragdragon','cerulean_frill','cinder_frill','gold_frill','ruby_frill','fern_frill','tidehorn','jadehorn','emberhorn','silverhorn','lion_green','lion_tawny','lion_red','lion_gold','dino_blue','dino_yellow','dino_brown','dino_red','wyvern','mammoth','primelion','sunmane','moonmane','dawnwing','aurorabird'],
   rare:3}, // 지역 출현표에서 이 퍼센트보다 드문 펫은 「희귀한 짐승」, 발자국, 알, 의뢰로 앞당겨 만날 수 없다
  lv1: {rate:{1:.05,2:.04,3:.03,4:.02,5:.015}, wait:10}, // 1레벨 짐승: 희귀도마다 한 마리가 1레벨일 확률(굴과 사냥터는 0), 자동 사냥이 기다리는 초
+ // 투구와 신발(12-29): 키:{n 이름, lv 어울리는 레벨, g 등급 1~4, p 값(팔 때는 이것의 40%), v 큰 능력치(투구 방어력, 신발 순발력), 투구 h 체력, 신발 d2 방어력}. 그림은 ui/hat_키, ui/shoe_키 (요청 v15)
+ // 초반에는 주지 않는다(사용자 결정). 첫 투구(horn)는 타오름을 이기고 촌장에게, 첫 신발(horn)은 2장 물마루 어른에게 받는다. 나머지는 hsc 의 재료로 만든다 [종류, 키, 재료, 스톤]
+ hat:{horn:{n:'뿔 가죽 투구',v:2,h:12,lv:12,g:2,p:260},sand:{n:'모래거북 투구',v:3,h:18,lv:17,g:3,p:600},fur:{n:'설산 털모자',v:4,h:25,lv:24,g:3,p:1100},glacier:{n:'빙하 투구',v:6,h:35,lv:32,g:4,p:2000},fossil:{n:'태고뼈 투구',v:8,h:50,lv:45,g:4,p:3200},sky:{n:'하늘깃 투구',v:11,h:70,lv:58,g:4,p:4800},g80:{n:'뿔왕 투구',v:16,h:100,lv:80,g:4,p:6500},g110:{n:'별밤 투구',v:24,h:150,lv:110,g:4,p:9000}},
+ shoe:{horn:{n:'가죽 신',v:2,d2:1,lv:12,g:2,p:240},sand:{n:'모래거북 신',v:3,d2:1,lv:17,g:3,p:560},fur:{n:'설산 털신',v:4,d2:2,lv:24,g:3,p:1000},glacier:{n:'빙하 신',v:5,d2:2,lv:32,g:4,p:1900},fossil:{n:'태고뼈 신',v:6,d2:3,lv:45,g:4,p:3000},sky:{n:'하늘깃 신',v:8,d2:4,lv:58,g:4,p:4500},g80:{n:'뿔왕 신',v:10,d2:6,lv:80,g:4,p:6200},g110:{n:'별밤 신',v:13,d2:9,lv:110,g:4,p:8600}},
+ hsc:[['hat','sand',{sandglass:4,scale:4},380],['shoe','sand',{sandglass:3,hide:5},340],['hat','fur',{hide:8,down:8,frost:3},700],['shoe','fur',{hide:8,frost:3,cord:4},620],['hat','glacier',{iceshard:8,warmstone:4},2000],['shoe','glacier',{iceshard:6,hide:8},1800],['hat','fossil',{fossil:6,starstone:2},5500],['shoe','fossil',{fossil:5,starstone:1,hide:10},5000],
+  ['hat','sky',{cloudwool:6,bloomdew:5,starstone:2},9000],['shoe','sky',{cloudwool:6,bloomdew:4,starstone:2},8000],['hat','g80',{hmark:70},0],['shoe','g80',{hmark:60},0],['hat','g110',{hmark:190},0],['shoe','g110',{hmark:170},0]],
  // 처음 사냥터(바람풀 초원, 잿빛 들): 1레벨 짐승이 흔하고 모두 약하다. 여기서는 「1레벨 발견」을 알리지 않는다(흔한 펫뿐이라). one 캐릭터 레벨마다 한 마리가 1레벨일 확률, hp·atk 체력과 공격력 배수, xp 경험치 배수(레벨이 낮아 줄어든 만큼)
  first: {maps:['grass','fr_ash'], one:[.85,.65,.45,.3], hp:.85, atk:.72, xp:1.3},
  // 마을 복권: 한 장 값, 하루에 살 수 있는 수(0 이면 제한 없음), 등수마다 [확률, 상]. 1등은 골드레오, 2등은 희귀 펫(영웅 등급 아래) 가운데 하나 (1레벨, 성장률 무작위)
@@ -230,9 +236,6 @@ window.V38={
    star:{tx:['starglass','stardust','starglass','water'],gr:'#2c2450',gr2:'#3c2c5c',pc:'#6a58a0',vig:'8,2,34',water:0,bgm:'starfall',dk:['o_crystal_star','o_crag_star','o_boulder_star']},
    heart:{tx:['starglass','volcanic','stardust','lava'],gr:'#2c2450',gr2:'#5a2a2a',pc:'#7a5a9a',vig:'36,2,18',water:3,bgm:'starfall',dk:['o_crag_star','o_crystal_star','o_cave_rock_b','o_crag_star']}},
   list:{
- // 투구와 신발(12-29): 키:{n 이름, lv 어울리는 레벨, g 등급 1~4, p 값, v 큰 능력치(투구 방어력, 신발 순발력), 투구 h 체력, 신발 d2 방어력}. 칸만 먼저 만들었고 물건은 아직 없다.
- // 초반에는 주지 않는다(사용자 결정). 그림은 ui/hat_키, ui/shoe_키, 빈칸 그림은 ui/item_hat, ui/item_shoe (없으면 간단한 그림으로 나온다). 만드는 법은 V34.craft 에 {out:['hat',키],need:{재료:수},sh}
- hat:{},shoe:{},
    cave:{seed:7100,at:[10,5],boss:'rock',ms:1.7,first:{sh:4000,item:[['bk_stun',1]],egg:[2],mat:[['hmark',10]]},ore:[['ore','#c8b090'],['cinder','#ff9a5c']],f:[
      {k:'h',lv:[14,18],th:'stone',t:[['coal',4],['ember',4],['dusk',1]],boss:'ember',chest:[{sh:500,item:[['big',3]]},{sh:300,mat:[['ore',4]]}]},
      {k:'b',lv:[17,21],th:'ember',t:[['rock',4],['coal',3],['lion_red',1],['dusk',2]],chest:[{sh:700,item:[['elixir',2]]},{sh:400,egg:[1]}]}]},

@@ -11,7 +11,7 @@ function qwMain(){const D=SY38?SY38.base:{},c=contOf(contY()),g=goal(),B0=(k,r,c
  if(S.q==0)return B0('q0',{pet:[[ST38.pet,1]],...ST38.rw},'1장',`1/${all}`);
  if(S.q==1){const e=E1();return B0('e'+e,{...[ST38.e0,ST38.thief,ST38.smith,ST38.king,ST38.q1][e],xp:qXp()},'1장',`${e+2}/${all}`)}
  if(S.q==2)return B0('q2',{gear:[['wep','spear']],...ST38.q2,xp:qXp()},'1장',`${one+2}/${all}`);
- if(S.q==3){const Q=syQ();if(Q)return{t:Q.t,d:Q.d,g:syGoal(Q),r:{...Q.rw,xp:Math.round(need(S.hero.lv)*SY38.xp)},c:'1장',n:`${one+3+syI()}/${all}`};return B0(S.boss?'q3b':'q3',{sh:300,gear:[['arm','scale']]},'1장',`${all}/${all}`)}
+ if(S.q==3){const Q=syQ();if(Q)return{t:Q.t,d:Q.d,g:syGoal(Q),r:{...Q.rw,xp:Math.round(need(S.hero.lv)*SY38.xp)},c:'1장',n:`${one+3+syI()}/${all}`};return B0(S.boss?'q3b':'q3',{sh:300,gear:[['arm','scale'],['hat','horn']]},'1장',`${all}/${all}`)}
  return B0(S.ch>=12?'end':S.ch>=8?'c3':'c2',null,S.ch>=12?'':S.ch>=8?'3장':'2장')}
 function qwJob(q){const k=q.k,a=k.slice(2),o={k,t:q.t.replace(/^[^:]{2,14}: ?/,''),s:(/^([^:]{2,14}):/.exec(q.t)||[])[1]||'',ic:()=>uiIco(UISK.mark_quest?'mark_quest':'item_book',ICON.item,34),g:q.t.replace(/^([^:]{2,14}): ?/,(m,n)=>n+': '),bt:'자동 진행',f:()=>aqStart(k)};
  if(k[1]=='_'){if(k[0]=='s'&&SIDE[a]){o.d=qwSay(SIDE[a].ask);o.r=SY38&&SY38.side[a]}else if(k[0]=='q'&&SQ[a]){o.d=qwSay(SQ[a].ask);o.r={...SQ[a].rw}}else if(k[0]=='r'&&REQ[+a]){const R=REQ[+a];o.d=qwCut(R.ask);o.r={sh:R.sh,item:[R.it]}}}
