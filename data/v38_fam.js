@@ -22,9 +22,10 @@
   kongbat:['콩박쥐',2,.74,[21,12,5,12],[.95,1.05,.94,1.13],.42,19,14,'날개 스치기',['down',.4],'wing'],
   dolmari:['돌말이',2,.83,[28,10,11,4],[1.03,.98,1.12,.93],.4,19,14,'둥글게 굴러 박기',['bone',.4],'shell'],
   mungsil:['염소',2,.88,[29,11,8,7],[1.05,1.01,1.04,.98],.42,19,14,'뿔 들이받기',['hide',.45],'sheep','리프','실버'],
+  neukdae:['늑돌이',2,.8,[24,11,6,9],[1.02,1.05,1,1.06],.4,18,13,'덥석 물기',['hide',.4],'hop'], // 네 부족이 처음 주는 벗 (12-29). 야생에는 나오지 않는다. 아직 불의 부족뿐이라 불빛깔만 넣는다. 다른 부족을 만들면 아래의 neukdae 조건을 푼다
   bamnun:['밤눈이',2,.79,[23,12,5,11],[.97,1.06,.95,1.1],.42,19,14,'소리 없는 발톱',['down',.4],'wing','브라운']};
  V.famOf={};V.famCry={};
- for(const k in F){const[n,r,z,s,g,cap,xp,sh,sk,dr,cry,ne,na]=F[k];for(const e in EL){const[el,ek,ds,dg,ea]=EL[e],id=k+'_'+e,pre={e:ne||'리프',w:'아쿠아',f:'파이어',a:na||'골드'}[e],R=x=>Math.round(x*100)/100;
+ for(const k in F){const[n,r,z,s,g,cap,xp,sh,sk,dr,cry,ne,na]=F[k];for(const e in EL){if(k=='neukdae'&&e!='f')continue;const[el,ek,ds,dg,ea]=EL[e],id=k+'_'+e,pre={e:ne||'리프',w:'아쿠아',f:'파이어',a:na||'골드'}[e],R=x=>Math.round(x*100)/100;
   SPECIES.species.push({id,name:pre+n,element:el,elements:{[ek]:10},size:z,stats:{hp:s[0]+ds[0],atk:s[1]+ds[1],def:s[2]+ds[2],spd:Math.max(1,s[3]+ds[3])},growth:{hp:R(g[0]+dg[0]),atk:R(g[1]+dg[1]),def:R(g[2]+dg[2]),spd:R(g[3]+dg[3])},capture:cap,reward:{xp,shells:sh},skills:[{name:sk,kind:'one'}],ride:false,drops:[{item:dr[0],rate:dr[1]}],wild:[]});
   V.elems[id]=ea;A.rarity[id]=r;V.famOf[id]=k;V.famCry[id]=cry}}
  const W={
