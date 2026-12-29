@@ -8,5 +8,5 @@ module.exports=async(ev,p,W)=>{const bad=[],ck=(n,v)=>{console.log(v?'  좋음':
  const s1=await ev(()=>[st(S.hero),S.hero.pts,S.hero.a.join(),!!B]);ck(`저장하면 바로 오른다 공격력 ${s0.atk}→${s1[0].atk} 체력 ${s0.mhp}→${s1[0].mhp} 남은 점수 ${s1[1]}`,s1[0].atk==s0.atk+3&&s1[0].mhp==s0.mhp+15&&s1[1]==3&&s1[3]);
  const e0=await ev(()=>S.hero.wep);await tap('#win .eq1');ck('장비는 전투가 끝나야',await ev(e=>S.hero.wep==e&&!!window.LK38&&!$('lkm38').hidden,e0));
  await tap('#win .xbtn');await W(300);ck('창을 닫으면 전투로',await ev(()=>!!B&&$('win').hidden&&!window.LK38));
- for(let i=0;i<170&&!await ev(()=>window.__r);i++){await W(150);await ev(()=>{if(resShut)return resShut(1);if(!pending)return;if(B&&B.tg)return pending.children[0].click();const b=[...pending.children].find(b=>b.textContent.startsWith('공격'));(b||pending.children[0]).click()})}
+ for(let i=0;i<170&&!await ev(()=>window.__r);i++){await W(150);await ev(()=>{if(resShut)return resShut(1);if(!pending)return;if(B&&B.tg)return(pending.tgb||pending.children)[0].click();const b=[...pending.children].find(b=>b.textContent.startsWith('공격'));(b||pending.children[0]).click()})}
  const wr=await ev(()=>window.__r);ck('전투가 끝까지 이어진다 '+await ev(()=>window.__r),wr=='win');await W(700);ck('끝나면 기기에도 저장된다',await ev(()=>{save();return Object.values(localStorage).some(v=>/"a":\[3,3,0,0\]/.test(v))}));console.log(bad.length?'나쁨: '+bad.join(' / '):'좋음')}

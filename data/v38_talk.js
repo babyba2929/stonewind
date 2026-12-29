@@ -2,7 +2,7 @@
    {z} 처럼 영어 이름은 코드가 채운다. {z:이/가} 는 받침에 맞는 조사를 붙인다. 게임 정보는 실제 규칙과 맞아야 한다 */
 if(window.V38)V38.talk={
  // 땅 이름을 줄여 부르는 말
- zal:{초원:'grass',밀림:'jungle',호수:'lake',호숫가:'lake',남쪽곶:'south',해안:'coast',바닷가:'coast',화산:'volcano',붉은산:'volcano',마른들:'dry',고원:'highland',눈꽃:'snow',눈밭:'snow',솔눈숲:'pine',거울호수:'icelake',골짜기:'steam',빙하:'glacier',오로라:'aurora',분지:'starfall',황금들판:'goldfield',꽃비숲:'bloomwood',하늘못:'mirrorlake',신전언덕:'skytemple',잿빛들:'fr_ash',잿빛:'fr_ash',개울:'fr_creek'},
+ zal:{초원:'grass',밀림:'jungle',호수:'lake',호숫가:'lake',남쪽곶:'south',해안:'coast',바닷가:'coast',화산:'volcano',붉은산:'volcano',마른들:'dry',고원:'highland',눈꽃:'snow',눈밭:'snow',솔눈숲:'pine',거울호수:'icelake',골짜기:'steam',빙하:'glacier',오로라:'aurora',분지:'starfall',황금들판:'goldfield',꽃비숲:'bloomwood',하늘못:'mirrorlake',신전언덕:'skytemple',잿빛들:'fr_ash',잿빛:'fr_ash',개울:'fr_creek',조개모래벌:'wa_beach',모래벌:'wa_beach',산호숲:'wa_coral',산호:'wa_coral'},
  // ----- 파티 구하기 -----
  seek:{open:['저요!','저 갈게요!','오 저도 찾고 있었어요!','손!','저 끼워 주세요 ㅎㅎ','마침 심심했는데 잘됐다!','저 자리 있나요?'],
   lv:['Lv{l:이고/고} {p} 데리고 있어요','{p} 키우는 Lv{l:이에요/예요}','저 Lv{l:이에요/예요}. 펫은 {p}','Lv{l} {p}{p2} 갑니다'],

@@ -15,7 +15,7 @@ def rep(a, b, n=1):
 
 
 # ---- 자료 파일 ----
-rep('<script src="data/v37_data.js"></script>', '<script src="data/v37_data.js"></script>\n<script src="data/v38_data.js"></script>\n<script src="data/v38_sky.js"></script>\n<script src="data/v38_fam.js"></script>\n<script src="data/v38_crowd.js"></script>\n<script src="data/v38_life.js"></script>\n<script src="data/v38_talk.js"></script>\n<script src="data/v38_fire.js"></script>')
+rep('<script src="data/v37_data.js"></script>', '<script src="data/v37_data.js"></script>\n<script src="data/v38_data.js"></script>\n<script src="data/v38_sky.js"></script>\n<script src="data/v38_fam.js"></script>\n<script src="data/v38_crowd.js"></script>\n<script src="data/v38_life.js"></script>\n<script src="data/v38_talk.js"></script>\n<script src="data/v38_fire.js"></script>\n<script src="data/v38_water.js"></script>')
 
 # ---- 싸움에 들어가는 장면 (v38_enc.js) ----
 # 마주친 순간부터 마을 밖 음악을 멈춘다. 싸움 음악은 싸움터가 드러날 때 나온다
@@ -310,7 +310,7 @@ rep("return aqLv(13,'타오름과 싸우기')||", "return aqLv(12,'타오름과 
 # ---- 새 구획 ----
 MARK = '/* ---------- 시작 ---------- */'
 assert s.count(MARK) == 1
-MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_new.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_result.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_dodge.js', 'v38_over.js', 'v38_party.js', 'v38_life.js', 'v38_fire.js', 'v38_guide.js', 'v38_exit.js', 'v38_gear.js', 'v38_drop.js', 'v38_talk.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
+MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_new.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_result.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_dodge.js', 'v38_over.js', 'v38_party.js', 'v38_life.js', 'v38_tribe.js', 'v38_fire.js', 'v38_water.js', 'v38_again.js', 'v38_guide.js', 'v38_exit.js', 'v38_gear.js', 'v38_drop.js', 'v38_talk.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
 s = s.replace(MARK, '\n\n'.join(open(os.path.join(HERE, f), encoding='utf8').read().rstrip('\n') for f in MODS) + '\n\n' + MARK)
 _k = s.count('t.hp=Math.max(0,t.hp-'); assert _k >= 4, _k; s = s.replace('t.hp=Math.max(0,t.hp-', 't.hp=Math.max(bMercy(t),t.hp-'); print('포획 보호 자리', _k)
 # ---- 펫 이름과 용어 통일: 만들어진 글 전체에 마지막으로 (tools/text/words38.py) ----
@@ -495,20 +495,22 @@ one("const ELB=ELK.map(a=>ELK.map(d=>EL[a].beats===d?.5:EL[d].beats===a?-.3:0", 
 # 불의 부족 (12-29, v38_fire.js): 따로 된 지도 다섯. 시작 글, 진 뒤의 자리, 마을 이동, 느낌표
 one("(M.cv39?0:hash(x*3+1,y*5+2)>", "(M.cv39||M.no39?0:hash(x*3+1,y*5+2)>")
 one("if(S.map=='village'||M.land)for(const[who,s]of marks())", "if(S.map=='village'||M.land||M.fr39)for(const[who,s]of marks())")
-one("heroFirst().then(()=>say(['해가 뜨는", "heroFirst().then(()=>S.fl.tr=='f'&&FR39.hello?FR39.hello():say(['해가 뜨는")
+one("heroFirst().then(()=>say(['해가 뜨는", "heroFirst().then(()=>S.fl.tr&&FR39.hello?FR39.hello():say(['해가 뜨는")
 one("S.map=c3?'isle':c2?'morak':'village';[S.x,S.y]=p}", "S.map=c3?'isle':c2?'morak':'village';[S.x,S.y]=p;FR39.lose&&FR39.lose(B.area)}")
-one("await talk(['눈앞이 캄캄해졌다…',inC4()?", "await talk(['눈앞이 캄캄해졌다…',MAPS[B.area]&&MAPS[B.area].fr39?'정신을 차려 보니 첫 불 곁이었다. 스톤을 조금 잃어버렸다.':inC4()?")
+one("await talk(['눈앞이 캄캄해졌다…',inC4()?", "await talk(['눈앞이 캄캄해졌다…',MAPS[B.area]&&MAPS[B.area].fr39?FR39.lost(B.area):inC4()?")
 one("const flyOpen=k=>", "let flyOpen=k=>")
-one("||S.map=='isle'?S.map:MAPS[S.map].room", "||S.map=='isle'||S.map=='fr_vil'?S.map:MAPS[S.map].room")
-one("t==3?(M.cave?'#e2521c':'#3f9ad6'):t==4?M.pc:t>=5?'#d6d1c4'", "t==3?(M.cave||M.fr39&&!M.sea39?'#e2521c':'#3f9ad6'):t==4?M.pc:M.fr39&&t==22?'#3a2620':t>=5?'#d6d1c4'")
-one("if(t==3&&!reduce){g.fillStyle=M.cave?", "if(t==3&&!reduce){g.fillStyle=M.cave||M.fr39&&!M.sea39?")
-one("isle:'isle'}[k]||null}", "isle:'isle',fr_vil:'fire'}[k]||null}")
+one("||S.map=='isle'?S.map:MAPS[S.map].room", "||S.map=='isle'?S.map:FR39.here&&FR39.here()?S.map:MAPS[S.map].room")
+one("t==3?(M.cave?'#e2521c':'#3f9ad6'):t==4?M.pc:t>=5?'#d6d1c4'", "t==3?(M.cave&&M.fr39!='w'||M.hot39?'#e2521c':'#3f9ad6'):t==4?M.pc:M.fr39&&t==22?M.c22||'#3a2620':t>=5?'#d6d1c4'")
+one("if(t==3&&!reduce){g.fillStyle=M.cave?", "if(t==3&&!reduce){g.fillStyle=M.cave&&M.fr39!='w'||M.hot39?")
+# 물가의 띠: 흰 모래에서는 갈색 대신 흰 거품 (물의 부족)
+one("z.fillStyle='rgba(60,40,20,.5)';for(let y=0;y<mh;y++)", "z.fillStyle=M.sh39||'rgba(60,40,20,.5)';for(let y=0;y<mh;y++)")
+one("isle:'isle'}[k]||null}", "isle:'isle'}[k]||(FR39.here?FR39.here():null)}")
 # 불의 땅: 세계 지도와 지역 목록, 바다, 배
 one("layer(M.tx[3],t=>t==3,.9)", "layer(M.tx[3],(t,i,y)=>t==3||M.sea39&&M.sea39(i,y),.9)")
 one("label(g,MAPS[e.to].n,cx,cy-90)", "label(g,e.lb||MAPS[e.to].n,cx,cy-90)")
-one("Object.keys(MAPS).filter(k=>MAPS[k].land||MAPS[k].cave&&!MAPS[k].base38)", "Object.keys(MAPS).filter(k=>MAPS[k].land||MAPS[k].fr39||MAPS[k].cave&&!MAPS[k].base38).sort((a,b)=>MAPS[S.map].fr39?(MAPS[b].fr39|0)-(MAPS[a].fr39|0):0)")
+one("Object.keys(MAPS).filter(k=>MAPS[k].land||MAPS[k].cave&&!MAPS[k].base38)", "Object.keys(MAPS).filter(k=>MAPS[k].land||MAPS[k].fr39||MAPS[k].cave&&!MAPS[k].base38).sort((a,b)=>MAPS[S.map].fr39?(MAPS[b].fr39==MAPS[S.map].fr39)-(MAPS[a].fr39==MAPS[S.map].fr39):0)")
 one("o[k]=!zshut(M)&&!(e&&e.need&&S.q<e.need)}return o}", "o[k]=M.fr39?FR39.open(k):!zshut(M)&&!(e&&e.need&&S.q<e.need)}return o}")
-one("winOpen(tab=='area'?M.n:", "winOpen(tab=='area'?(M.fr39?FR39.n+' · ':'')+M.n:")
+one("winOpen(tab=='area'?M.n:", "winOpen(tab=='area'?(M.fr39?FR39.n(M)+' · ':'')+M.n:")
 one('xs:xs.map(([u,x])=>[nm(u),x])', 'xs:xs.map(([u,x])=>[nm(u),x,u])')
 # 함께 공격을 배우는 동안은 같은 상대를 누르면 꼭 함께 공격한다
 one("near=(m,b)=>!!syGk()||", "near=(m,b)=>!!syGk()||!!(window.GD39&&GD39.is('gang'))||")
@@ -554,6 +556,15 @@ one("비늘갑옷과 스톤 300개를 받았다!", "비늘갑옷, 뿔 가죽 투
 one("const t=rwd({sh:400,gear:[['acc','shellcharm']]});", "const t=rwd({sh:400,gear:[['acc','shellcharm'],['shoe','horn']]});")
 # 버린 펫은 살짝살짝 움직인다 (v38_drop.js)
 one("if(n.hpet){homePet(n,tm,L,vis);continue}", "if(n.hpet){homePet(n,tm,L,vis);continue}if(n.dp){dpDraw(n,tm,L,vis);continue}")
+# 한 번 누른 「공격」을 다음 턴부터 눌린 채로 (12-30 사용자, v38_again.js)
+one("const i=await choose([{t:'공격',ic:'atk'}", "const am=await atkM(hero,[{t:'공격',ic:'atk'}")
+one("...(petSpare()?[{t:'펫',ic:'pet'}]:[])],1);if(i<0)continue;", "...(petSpare()?[{t:'펫',ic:'pet'}]:[])],alive);if(am.tg){ha={t:'atk',tg:am.tg};break}const i=am.i;if(i<0)continue;")
+one("if(i==0){const t=await pickFoe();if(t){ha={t:'atk',tg:t};break}}", "if(i==0){const t=await pickFoe();if(t){atkS(hero);ha={t:'atk',tg:t};break}}")
+one("const i=await choose([{t:'공격',ic:'patk'}", "const am=await atkM(pet,[{t:'공격',ic:'patk'}")
+one("{t:'교체',ic:'swap',dis:!others.length}],1);if(i<0)continue;", "{t:'교체',ic:'swap',dis:!others.length}],alive);if(am.tg){acts.push({u:pet,t:'atk',tg:am.tg});break}const i=am.i;if(i<0)continue;")
+one("if(i==0){const t=await pickFoe();if(t){acts.push({u:pet,t:'atk',tg:t});break}}", "if(i==0){const t=await pickFoe();if(t){atkS(pet);acts.push({u:pet,t:'atk',tg:t});break}}")
+one("if(bi>=0)pending.children[bi].click()}", "if(bi>=0)(pending.tgb||pending.children)[bi].click()}")
+one("B.cur==u&&pending&&!B.tg)bRing", "B.cur==u&&pending&&(!B.tg||B.mm39))bRing")
 # 짐승의 기술은 보스만 쓴다. 나머지 짐승, 결투와 투기장의 상대, 보스 곁의 부하는 기본 공격만 한다 (12-29 사용자)
 one("t:(f.lv>=4&&Math.random()<(boss?.4:.25))?'skill':'atk'", "t:f.lv>=4&&bossOf(f)&&Math.random()<.4?'skill':'atk'")
 one("async function foeAct(u,a,al,boss,opt){if(!al.length)return;", "// 이 전투의 진짜 보스인가. 이야기 전투(sy38)는 이름 있는 한 마리만 보스로 친다\nconst bossOf=u=>!!(B&&B.boss&&B.foes[0]===u&&(B.opt.id!='sy38'||B.foes.length==1&&(B.opt.title||B.opt.bp)));\nasync function foeAct(u,a,al,boss,opt){if(!al.length)return;if(!bossOf(u))return hit(u,foeTg(al),1);")

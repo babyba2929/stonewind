@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-30 00:25 KST'</script>
+<script>window.__BUILD='2026-12-30 01:57 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -334,6 +334,7 @@ button.hbtn .mdot{position:absolute;right:-3px;top:-3px}
 <script src="data/v38_life.js"></script>
 <script src="data/v38_talk.js"></script>
 <script src="data/v38_fire.js"></script>
+<script src="data/v38_water.js"></script>
 <script src="data/art.default.js"></script>
 <script src="data/ui.default.js"></script>
 <script>
@@ -680,7 +681,7 @@ if(LAND){
  (WD.crit||[]).forEach((p,i)=>LCRIT.push([['vine','leaf','pond','ppul','fang'][i%5],p[0],p[1],i%5]));
  if(window.RES&&window.RES.textures&&!window.RES.textures.world)window.RES.textures.world=WD.img||'assets/maps/world.jpg';if(window.V38&&V38.maps&&window.RES&&window.RES.textures)window.RES.textures.world=V38.maps[0]}
 // 지도 창에 적는 지역 목록과 갈 수 있는지
-const LWAY=()=>Object.keys(MAPS).filter(k=>MAPS[k].land||MAPS[k].fr39||MAPS[k].cave&&!MAPS[k].base38).sort((a,b)=>MAPS[S.map].fr39?(MAPS[b].fr39|0)-(MAPS[a].fr39|0):0).map(k=>{const M=MAPS[k],t=TOUGH[k];return[k,M.enc?`권장 Lv${M.enc.lv[0]}~${M.enc.lv[1]}`:'쉬고 물건을 살 수 있다']});
+const LWAY=()=>Object.keys(MAPS).filter(k=>MAPS[k].land||MAPS[k].fr39||MAPS[k].cave&&!MAPS[k].base38).sort((a,b)=>MAPS[S.map].fr39?(MAPS[b].fr39==MAPS[S.map].fr39)-(MAPS[a].fr39==MAPS[S.map].fr39):0).map(k=>{const M=MAPS[k],t=TOUGH[k];return[k,M.enc?`권장 Lv${M.enc.lv[0]}~${M.enc.lv[1]}`:'쉬고 물건을 살 수 있다']});
 const lopen=()=>{const o={};for(const k in MAPS){const M=MAPS[k],e=LANDX.find(e=>e.to==k);o[k]=M.fr39?FR39.open(k):!zshut(M)&&!(e&&e.need&&S.q<e.need)}return o};
 // 걸어서 닿을 수 있는 땅 (시작 자리와 굴 출구에서 퍼져 나간다). 향긋풀 자리와 길잡이 점을 고를 때 쓴다
 let LREACH=null,ZCELL=null;
@@ -1054,7 +1055,7 @@ function worldMap(c){if(LAND)return landWorld(c);const{pos,open}=worldPlan(),ks=
   x.font=`${Math.round(19*Math.max(.8,sc))}px ${FONT}`;x.textAlign='center';x.lineWidth=5;x.strokeStyle='rgba(30,16,8,.9)';const t=M.n+(open[k]?'':' (잠김)');x.strokeText(t,X,T+h+24);x.fillStyle=here?'#ffe066':open[k]?'#fff':'#c9b89a';x.fillText(t,X,T+h+24)}
  c.setAttribute('role','img');c.setAttribute('aria-label','세계 지도. '+ks.map(k=>MAPS[k].n+(k==S.map?' (지금 있는 곳)':open[k]?'':' (아직 갈 수 없다)')).join(', '));return open}
 function mapWin(){return new Promise(res=>{let tab='area';const shut=()=>{winShut();res()};
- const draw=()=>{const M=MAPS[S.map],w=(MCY=tab=='world2'?C2Y:tab=='world3'?C3Y:tab=='world4'?C4Y:0,/^world[234]$/.test(tab)&&!IM[tab]&&loadWn(tab).then(()=>{if(IM[tab]&&!$('win').hidden&&/^world[234]$/.test(tab))draw()}),winOpen(tab=='area'?(M.fr39?FR39.n+' · ':'')+M.n:LAND?LC(MCY).n:'세계 지도',1,shut)),C=cols('minmax(0,1.25fr)','minmax(0,1fr)'),R=mkEl('div',null,'col'),c=mkEl('canvas',null,'mapc');let open=LAND?lopen():worldPlan().open;if(tab=='area')areaMap(c);else worldMap(c);c.style.maxHeight='calc(var(--H) - 96px)';c.style.objectFit='contain';
+ const draw=()=>{const M=MAPS[S.map],w=(MCY=tab=='world2'?C2Y:tab=='world3'?C3Y:tab=='world4'?C4Y:0,/^world[234]$/.test(tab)&&!IM[tab]&&loadWn(tab).then(()=>{if(IM[tab]&&!$('win').hidden&&/^world[234]$/.test(tab))draw()}),winOpen(tab=='area'?(M.fr39?FR39.n(M)+' · ':'')+M.n:LAND?LC(MCY).n:'세계 지도',1,shut)),C=cols('minmax(0,1.25fr)','minmax(0,1fr)'),R=mkEl('div',null,'col'),c=mkEl('canvas',null,'mapc');let open=LAND?lopen():worldPlan().open;if(tab=='area')areaMap(c);else worldMap(c);c.style.maxHeight='calc(var(--H) - 96px)';c.style.objectFit='contain';
   const tb=mkEl('div',null,'tabs');tb.setAttribute('role','tablist');if(C2)tb.style.paddingRight='38px';for(const[k,t]of C2?[['area','이 지역'],['world','돌바람'],['world2','하얀숨'],...(C3?[['world3','태고']]:[]),...(C4?[['world4','하늘']]:[])]:[['area','이 지역'],['world','세계']]){const b=btn(t,()=>{tab=k;draw()});b.setAttribute('role','tab');b.setAttribute('aria-selected',k==tab);if(k==tab)b.className='on';tb.append(b)}
   const ol=mkEl('ol',null,'way');ol.style.margin='0';if(LAND){ol.style.maxHeight='max(64px,calc(var(--H) - 268px))';ol.style.overflowY='auto'}(LAND?LWAY().filter(([k])=>!C2||contOf(mapY(k))==(tab=='area'?contOf(contY()):tab=='world2'?2:tab=='world3'?3:tab=='world4'?4:1)):WAY).forEach(([k,d])=>{const li=mkEl('li');if(k==S.map)li.setAttribute('aria-current','true');li.append(mkEl('b',MAPS[k].n),mkEl('span',k==S.map?`지금 있는 곳 · 동 ${S.x} 남 ${S.y}`:!open[k]?'아직 갈 수 없다':d));ol.append(li)});
   const a=mkEl('div',null,'acts'),b=btn('',()=>{S.nomap=!S.nomap;miniKey='';draw()});b.textContent=S.nomap?'작은 지도 켜기':'작은 지도 끄기';a.style.marginTop='0';a.append(b,btn('닫기',shut));R.append(tb,ol,mkEl('p','퀘스트: '+goal(),'note'),a);R.querySelector('.note').style.margin='0';C.append(mapZoom(c,tab),R);w.append(C)};draw()})}
@@ -1867,14 +1868,14 @@ async function battle(foes,boss,opt={}){mode='battle';held=null;const hero=S.her
    if(xp){S.sh+=sh;S.bw++;const got=dropRoll(foes),herb=Math.random()<.18;if(herb)S.inv.herb++;if(AUTO.on){AUTO.n++;AUTO.xp+=(B.kx&&B.kx.get(hero))||0;AUTO.sh+=sh;for(const k in got)AUTO.mt+=got[k]}await msg('전투에서 이겼다!',700);
     const xs=xpShare(),ups=[];for(const[u,x]of xs){const dn=u.hp<=0;ups.push(...gain(u,x));if(dn)u.hp=0}if(ups.length)snd('level');hud();await resultWin({foes,xp,sh,got,herb,ups,xs:xs.map(([u,x])=>[nm(u),x,u])})}
    if(boss){if(opt.onWin)await opt.onWin();else{S.boss=true;await talk(['타오름은 불길을 거두고 깊은 잠에 빠져들었다.','동굴의 열기가 서서히 식어 간다. 촌장에게 돌아가자.'])}}}
-  if(r=='lose'&&!B.test&&opt.soft){snd('lose');healAll()}else if(r=='lose'&&!B.test){snd('lose');await talk(['눈앞이 캄캄해졌다…',MAPS[B.area]&&MAPS[B.area].fr39?'정신을 차려 보니 첫 불 곁이었다. 스톤을 조금 잃어버렸다.':inC4()?'정신을 차려 보니 하늘마루의 분수 곁이었다. 스톤을 조금 잃어버렸다.':inC3()?'정신을 차려 보니 태고의 섬 선착장의 천막이었다. 스톤을 조금 잃어버렸다.':inC2()?'정신을 차려 보니 모락 마을의 따뜻한 온천가였다. 스톤을 조금 잃어버렸다.':'정신을 차려 보니 마을 약초꾼의 움막이었다. 스톤을 조금 잃어버렸다.']);if(boss&&!opt.id){S.bl=(S.bl||0)+1;await talk(['약초꾼: 타오름과 싸웠구나. 물의 원소를 지닌 벗을 앞세우고 큰 약초를 넉넉히 챙겨 가렴. 불길이 거세지면 방어로 버티는 것도 방법이야.','약초꾼: 그래도 헛된 전투는 아니었어. 타오름도 상처를 입어 다음에는 체력이 줄어 있을 거야.'])}S.sh=Math.round(S.sh*.8);{const c2=inC2(),c3=inC3(),p=LAND?landHeal():[4,10];S.map=c3?'isle':c2?'morak':'village';[S.x,S.y]=p;FR39.lose&&FR39.lose(B.area)}S.fx=S.x;S.fy=S.y;S.dir=0;healAll();autoSet(0,'전투에서 져서 자동 사냥을 멈췄다.')}
+  if(r=='lose'&&!B.test&&opt.soft){snd('lose');healAll()}else if(r=='lose'&&!B.test){snd('lose');await talk(['눈앞이 캄캄해졌다…',MAPS[B.area]&&MAPS[B.area].fr39?FR39.lost(B.area):inC4()?'정신을 차려 보니 하늘마루의 분수 곁이었다. 스톤을 조금 잃어버렸다.':inC3()?'정신을 차려 보니 태고의 섬 선착장의 천막이었다. 스톤을 조금 잃어버렸다.':inC2()?'정신을 차려 보니 모락 마을의 따뜻한 온천가였다. 스톤을 조금 잃어버렸다.':'정신을 차려 보니 마을 약초꾼의 움막이었다. 스톤을 조금 잃어버렸다.']);if(boss&&!opt.id){S.bl=(S.bl||0)+1;await talk(['약초꾼: 타오름과 싸웠구나. 물의 원소를 지닌 벗을 앞세우고 큰 약초를 넉넉히 챙겨 가렴. 불길이 거세지면 방어로 버티는 것도 방법이야.','약초꾼: 그래도 헛된 전투는 아니었어. 타오름도 상처를 입어 다음에는 체력이 줄어 있을 거야.'])}S.sh=Math.round(S.sh*.8);{const c2=inC2(),c3=inC3(),p=LAND?landHeal():[4,10];S.map=c3?'isle':c2?'morak':'village';[S.x,S.y]=p;FR39.lose&&FR39.lose(B.area)}S.fx=S.x;S.fy=S.y;S.dir=0;healAll();autoSet(0,'전투에서 져서 자동 사냥을 멈췄다.')}
   await lookEnd(r);foes.forEach(f=>delete f.nick);B=null;AUTO.nx=now()+450;hideTip('fight');hideTip('tame');mode='map';save();idle();return r};
  for(;;){
   for(let i=B.pets.length-1;i>=0;i--)if(B.pets[i].hp<=0)B.pets.splice(i,1);B.aim=null;activePet();
   const acts=[];let ha;tip('fight');if(!S.pets.length&&!boss&&S.tips.fight&&tipNow!='fight')tip('tame');
   for(;;){if(autoOn()){ha=autoHero(alive());break}B.cur=hero;log(`나루의 차례. 무엇을 할까?`);hud();const sk=HSK.filter(s=>s.lv<=hero.lv);
-   const i=await choose([{t:'공격',ic:'atk'},{t:'기술',ic:'skill'},{t:'방어',ic:'guard'},{t:'포획',ic:'cap'},{t:'아이템',ic:'item'},{t:'도망',ic:'run'},...(petSpare()?[{t:'펫',ic:'pet'}]:[])],1);if(i<0)continue;if(i==6){const L=S.pets.filter(p=>p.hp>0&&p!=B.rp&&!B.pets.includes(p));if(L.length==1){ha={t:'out',to:L[0]};break}log('누구를 꺼낼까?');const k=await choose([...L.map(p=>`${nm(p)} Lv${p.lv}`),'뒤로']);if(L[k]){ha={t:'out',to:L[k]};break}continue}
-   if(i==0){const t=await pickFoe();if(t){ha={t:'atk',tg:t};break}}
+   const am=await atkM(hero,[{t:'공격',ic:'atk'},{t:'기술',ic:'skill'},{t:'방어',ic:'guard'},{t:'포획',ic:'cap'},{t:'아이템',ic:'item'},{t:'도망',ic:'run'},...(petSpare()?[{t:'펫',ic:'pet'}]:[])],alive);if(am.tg){ha={t:'atk',tg:am.tg};break}const i=am.i;if(i<0)continue;if(i==6){const L=S.pets.filter(p=>p.hp>0&&p!=B.rp&&!B.pets.includes(p));if(L.length==1){ha={t:'out',to:L[0]};break}log('누구를 꺼낼까?');const k=await choose([...L.map(p=>`${nm(p)} Lv${p.lv}`),'뒤로']);if(L[k]){ha={t:'out',to:L[k]};break}continue}
+   if(i==0){const t=await pickFoe();if(t){atkS(hero);ha={t:'atk',tg:t};break}}
    else if(i==1){if(!sk.length){await msg('아직 익힌 기술이 없다. (Lv3에 첫 기술)',900);continue}
     log('어떤 기술을 쓸까?');const k=await choose([...sk.map(s=>s.n),'뒤로']);if(k==sk.length)continue;const s=sk[k];
     if(s.tgt){const t=await pickFoe();if(!t)continue;ha={t:'skill',sk:s,tg:t}}else ha={t:'skill',sk:s};break}
@@ -1885,8 +1886,8 @@ async function battle(foes,boss,opt={}){mode='battle';held=null;const hero=S.her
   if(ha.t=='run'){if(boss&&opt.flee){await fleeRun(true);await msg('뒤로 물러났다.',700);return end('run')}else if(boss)await msg(opt.id?'물러설 틈이 없다. 도망칠 수 없다!':'타오름이 길을 막고 있다. 도망칠 수 없다!',800);else if(Math.random()<.7){await fleeRun(true);await msg('무사히 도망쳤다.',700);return end('run')}else{await fleeRun(false);await msg('도망치지 못했다!',700)}}
   else acts.push({u:hero,...ha});
   for(const pet of[...B.pets])if(pet.hp>0&&ha.t!='run'){for(;;){if(autoOn()||ha.t=='cap'&&window.GD39&&GD39.cap()){acts.push(autoPet(pet,alive()));break}B.cur=pet;log(`${nm(pet)}에게 무엇을 시킬까?`);const others=S.pets.filter(p=>p.hp>0&&p!=B.rp&&!B.pets.includes(p));
-   const i=await choose([{t:'공격',ic:'patk'},SKL?{t:'기술',ic:'pskill',dis:!skAct(pet).length}:{t:pet.lv>=4?'기술':'기술 (Lv4)',ic:'pskill',dis:pet.lv<4},{t:'방어',ic:'pguard'},{t:'교체',ic:'swap',dis:!others.length}],1);if(i<0)continue;
-   if(i==0){const t=await pickFoe();if(t){acts.push({u:pet,t:'atk',tg:t});break}}
+   const am=await atkM(pet,[{t:'공격',ic:'patk'},SKL?{t:'기술',ic:'pskill',dis:!skAct(pet).length}:{t:pet.lv>=4?'기술':'기술 (Lv4)',ic:'pskill',dis:pet.lv<4},{t:'방어',ic:'pguard'},{t:'교체',ic:'swap',dis:!others.length}],alive);if(am.tg){acts.push({u:pet,t:'atk',tg:am.tg});break}const i=am.i;if(i<0)continue;
+   if(i==0){const t=await pickFoe();if(t){atkS(pet);acts.push({u:pet,t:'atk',tg:t});break}}
    else if(i==1){const ks=skills(pet).filter(q=>pet.lv>=q[2]&&!(SKL&&(SKL[q[1].slice(2)]||{}).auto));log('어떤 기술을 쓸까?\n'+ks.map(q=>`${q[0]} · ${KIND[q[1]].d}`).join('\n'));const k=await choose([...ks.map(q=>q[0]),'뒤로']);if(k==ks.length)continue;const q=ks[k],kd=skd(q),t=kd.h||kd.b||kd.all||kd.up||q[1]=='all'||q[1]=='storm'?1:await pickFoe();if(t){acts.push({u:pet,t:'pskill',tg:t===1?0:t,k:q});break}}
    else if(i==2){acts.push({u:pet,t:'guard'});break}
    else{log('누구와 교체할까?');const k=await choose([...others.map(p=>`${nm(p)} Lv${p.lv} [${eaTxt(eaOf(p.id))}]`),'뒤로']);if(others[k]){acts.push({u:pet,t:'swap',to:others[k]});break}}}}
@@ -2031,7 +2032,7 @@ function bake(M){const mw=M.m[0].length,mh=M.m.length,q=1.5,w=(mw+mh+2*PAD)*32+6
   for(let y=-PAD;y<mh+PAD;y++)for(let i=-PAD;i<mw+PAD;i++)if(test(M.m[y]?.[i],i,y)){any=true;if(soft){const jx=i+(hash(i,y)-.5)*.3,jy=y+(hash(y,i)-.5)*.3,gr=z.createRadialGradient(jx,jy,0,jx,jy,soft);gr.addColorStop(0,'#000');gr.addColorStop(.6,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');z.fillStyle=gr;z.fillRect(i-1.5,y-1.5,3,3)}else{z.fillStyle='#000';z.fillRect(i-.5-ex,y-.5-ex,1+2*ex,1+2*ex)}}
   if(!any)return;z.globalCompositeOperation='source-in';const pt=z.createPattern(IM[tex],'repeat');pt.setTransform(new DOMMatrix().scale(1/44));z.fillStyle=pt;z.fillRect(-PAD-1,-PAD-1,mw+2*PAD+2,mh+2*PAD+2);x.drawImage(l,0,0)};
  layer(M.tx[0],()=>true,0,.75);layer(M.tx[1],(t,i,y)=>t!=3&&gsel(M,i,y),1.05);layer(M.tx[2],t=>t==4,.92);
- if(!M.cave){const l2=document.createElement('canvas');l2.width=c.width;l2.height=c.height;const z=l2.getContext('2d');z.setTransform(32*q,16*q,-32*q,16*q,ox*q,oy*q);z.fillStyle='rgba(60,40,20,.5)';for(let y=0;y<mh;y++)for(let i=0;i<mw;i++)if(M.m[y][i]==3){z.beginPath();z.arc(i,y,.86,0,7);z.fill()}x.drawImage(l2,0,0)}
+ if(!M.cave){const l2=document.createElement('canvas');l2.width=c.width;l2.height=c.height;const z=l2.getContext('2d');z.setTransform(32*q,16*q,-32*q,16*q,ox*q,oy*q);z.fillStyle=M.sh39||'rgba(60,40,20,.5)';for(let y=0;y<mh;y++)for(let i=0;i<mw;i++)if(M.m[y][i]==3){z.beginPath();z.arc(i,y,.86,0,7);z.fill()}x.drawImage(l2,0,0)}
  layer(M.tx[3],(t,i,y)=>t==3||M.sea39&&M.sea39(i,y),.9);return{c,ox,oy,w,h}}
 let miniKey='';
 // 작은 지도는 조작 화면 쪽의 따로 된 그림판에, 바뀔 때만 다시 그린다
@@ -2041,7 +2042,7 @@ function drawMap(tm){const M=MAPS[S.map],mw=M.m[0].length,mh=M.m.length,k=mv?Mat
  const L=[],vm=M.land?[130,190]:[110,150],vis=(cx,cy)=>cx+cam.x>-vm[0]&&cx+cam.x<VW+vm[0]&&cy+cam.y>-40&&cy+cam.y<VH+vm[1];
  if(M.land)landFloor(VW,VH);else{if(!M.bk)M.bk=bake(M);g.drawImage(M.bk.c,-M.bk.ox,-M.bk.oy,M.bk.w,M.bk.h)}const[vx0,vx1,vy0,vy1]=M.land?landRange(VW,VH):[-PAD,mw+PAD,-PAD,mh+PAD];
  for(let y=vy0;y<vy1;y++)for(let x=vx0;x<vx1;x++){const[cx,cy]=iso(x,y);if(!vis(cx,cy))continue;if(M.land){landTile(L,M,x,y,cx,cy,tm);continue}const od=Math.max(-x,x-mw+1,-y,y-mh+1),t=M.m[y]?.[x]??(M.cv39||M.no39?0:hash(x*3+1,y*5+2)>(M==MAPS.village?(hash((x+40>>1)*3+1,(y+40>>1)*5+2)>.45?.5:.9):od<=2?.32:.62)?1:0);
-  if(t==3&&!reduce){g.fillStyle=M.cave||M.fr39&&!M.sea39?'rgba(255,220,90,.55)':'rgba(255,255,255,.5)';const w=Math.sin(tm/600+x*2+y)*4;g.fillRect(cx-12+w,cy-4,9,1.5);g.fillRect(cx+2-w,cy+4,8,1.5)}
+  if(t==3&&!reduce){g.fillStyle=M.cave&&M.fr39!='w'||M.hot39?'rgba(255,220,90,.55)':'rgba(255,255,255,.5)';const w=Math.sin(tm/600+x*2+y)*4;g.fillRect(cx-12+w,cy-4,9,1.5);g.fillRect(cx+2-w,cy+4,8,1.5)}
   if(t==2){if(hash(x,y)>.35)L.push({d:x+y,f:()=>A(g,'o_tuft',cx+(hash(y,x)-.5)*20,cy+(hash(x,x+y)-.5)*8,1.1,hash(x,y)>.7)})}else if(SH[t]){const jx=t==1?(hash(x+5,y)-.5)*26:0,jy=t==1?(hash(x,y+5)-.5)*12:0;L.push({d:x+y,f:()=>obj(g,M,t,x,y,cx+jx,cy+jy,1.3)})}}
  if(dest&&!dest.npc&&(path.length||mv)){const[cx,cy]=iso(dest.x,dest.y),b=reduce?0:Math.abs(Math.sin(tm/160))*6;g.fillStyle='rgba(0,0,0,.3)';el(g,cx,cy,9,4);if(!(UISK.arrow_dest?uiDraw(g,'arrow_dest',cx-9,cy-28-b,18,24):uiDraw(g,'arrow_target',cx-9,cy-27-b,18,23))){g.fillStyle='#ffd21f';g.strokeStyle='#5a3a00';g.lineWidth=1.5;g.beginPath();g.moveTo(cx,cy-4-b);g.lineTo(cx-9,cy-18-b);g.lineTo(cx-3,cy-18-b);g.lineTo(cx-3,cy-28-b);g.lineTo(cx+3,cy-28-b);g.lineTo(cx+3,cy-18-b);g.lineTo(cx+9,cy-18-b);g.closePath();g.fill();g.stroke()}}
  const pet=activePet(),rd=S.ride&&pet,rest=!mv&&mode=='map'&&tm-mvEnd>5000;if(rd||(fol&&fol.map!=S.map))fol=null;if(FOLLOW&&pet&&!rd&&!fol&&!(S.fx==S.x&&S.fy==S.y))fol={map:S.map,x:S.fx,y:S.fy,fx:S.fx,fy:S.fy,d:d8of(S.x-S.fx,S.y-S.fy)};
@@ -2059,7 +2060,7 @@ function drawMap(tm){const M=MAPS[S.map],mw=M.m[0].length,mh=M.m.length,k=mv?Mat
  if(S.map=='village'||M.land||M.fr39)for(const[who,s]of marks()){const n=M.npcs.find(q=>q.n==who);if(!n)continue;const[cx,cy]=iso(n.x,n.y),Y=cy-hy(n)-8;if(uiDraw(g,s=='ready'?'mark_quest_done':'mark_quest',cx-11,Y-11,22,22))continue;g.fillStyle=s=='ready'?'#4fbf5a':'#ffd21f';g.strokeStyle='#3a2416';g.lineWidth=2;g.beginPath();g.arc(cx,Y,10,0,7);g.fill();g.stroke();g.font='17px '+FONT;g.textAlign='center';g.fillStyle='#3a2416';g.fillText('!',cx,Y+6)}
  if(gd&&!(gd.n&&Math.max(Math.abs(gd.x-S.x),Math.abs(gd.y-S.y))<2)){const[cx,cy]=iso(gd.x,gd.y),b=reduce?0:Math.abs(Math.sin(tm/260))*7,mx=W<600?78:34,my=W<600?128:60,mb=W<600?74:34;let X=cx+cam.x,Y=cy+cam.y-(gd.n?hy(gd):110)-b,off=X<mx||X>VW-mx||Y<my||Y>VH-mb,an=Math.PI/2;if(off){const ox=VW/2,oy=VH/2,ax=cx+cam.x-ox,ay=cy+cam.y-30-oy,q=Math.min((VW/2-mx)/Math.abs(ax||1e-6),(VH/2-(ay<0?my:mb))/Math.abs(ay||1e-6),1);X=ox+ax*q;Y=oy+ay*q;an=Math.atan2(ay,ax)}g.save();g.translate(X-cam.x,Y-cam.y);g.rotate(an);if(!uiDraw(g,'arrow_guide',-13,-11,26,22)){g.fillStyle='#ffd21f';g.strokeStyle='#5a3a00';g.lineWidth=2;g.beginPath();g.moveTo(12,0);g.lineTo(-3,-11);g.lineTo(-3,-5);g.lineTo(-14,-5);g.lineTo(-14,5);g.lineTo(-3,5);g.lineTo(-3,11);g.closePath();g.fill();g.stroke()}g.restore()}
  g.restore();veil38(M.cave?'c'+(M.vig||'20,6,2'):'m');
- if(M.land)landMini(tm);else{let mm=SC.get('mm'+S.map);if(!mm){mm=document.createElement('canvas');mm.width=mw*3;mm.height=mh*3;const x=mm.getContext('2d');for(let y=0;y<mh;y++)for(let i=0;i<mw;i++){const t=M.m[y][i];x.fillStyle=t==1?(M.cave?'#3a3330':'#2f5a2c'):t==3?(M.cave||M.fr39&&!M.sea39?'#e2521c':'#3f9ad6'):t==4?M.pc:M.fr39&&t==22?'#3a2620':t>=5?'#d6d1c4':gsel(M,i,y)?M.gr2:M.gr;x.fillRect(i*3,y*3,3,3)}for(const e of M.exits){x.fillStyle='#6fe6ff';x.fillRect(e.x*3-1,e.y*3-1,5,5)}SC.set('mm'+S.map,mm)}
+ if(M.land)landMini(tm);else{let mm=SC.get('mm'+S.map);if(!mm){mm=document.createElement('canvas');mm.width=mw*3;mm.height=mh*3;const x=mm.getContext('2d');for(let y=0;y<mh;y++)for(let i=0;i<mw;i++){const t=M.m[y][i];x.fillStyle=t==1?(M.cave?'#3a3330':'#2f5a2c'):t==3?(M.cave&&M.fr39!='w'||M.hot39?'#e2521c':'#3f9ad6'):t==4?M.pc:M.fr39&&t==22?M.c22||'#3a2620':t>=5?'#d6d1c4':gsel(M,i,y)?M.gr2:M.gr;x.fillRect(i*3,y*3,3,3)}for(const e of M.exits){x.fillStyle='#6fe6ff';x.fillRect(e.x*3-1,e.y*3-1,5,5)}SC.set('mm'+S.map,mm)}
  miniDraw(mm,M,tm)}
  }
 // 기술이 맞을 때 기운마다 다른 조각이 튄다
@@ -2080,7 +2081,7 @@ function drawBattle(tm){const M=MAPS[B.area];if(!M.bp){M.bp=g.createPattern(IM[M
  batNight37(tm);if(B.opt&&B.opt.giant)giantBg(tm);mgUnder(tm);const up=f=>f.hp>0||cmOf(f)||(!f.cap&&!(tm-bx(f).dt>=900)),us=[...B.foes.filter(up),S.hero,...B.pets.filter(up),...bExU().filter(up)];us.sort((p,q)=>bx(p).y-bx(q).y);
  for(const u of us){const b=bx(u),lp=(tm-b.lt)/320,q=lp>=0&&lp<1&&!reduce?Math.sin(lp*Math.PI):0,rc=tm-b.fl<240&&!reduce?(1-(tm-b.fl)/240):0,mtd=u==S.hero&&B.rp,bk=(!u.hero||mtd)&&b.at&&tm>=b.at&&(tm-b.at)*(b.av||1)<820?(tm-b.at)*(b.av||1):-1,ak=u.hero&&!mtd&&b.at?(tm-b.at)*(b.av||1):-1,qa=bk>=0?(bk<240?bk/240*.86:bk<330?.86-(bk-240)/90*.06:bk<400?.8+(bk-330)/70*.2:bk<500?1-(bk-400)/100*.12:Math.max(0,.88*(1-(bk-500)/320))):ak<0||ak>640?q:ak<190?ak/190:ak<490?1:1-(ak-490)/150,ps=ak>=160&&ak<340?'atk1':ak>=340&&ak<520?'atk2':0,jo=jIn(u,tm),x=b.x+qa*(b.lx||0)+rc*(b.rx||0)+jo[0]+dgX(b,tm),y=b.y+qa*(b.ly||0)-rc*3+jo[1]+dgY(b,tm),fl=tm-b.fl<260&&Math.floor((tm-b.fl)/65)%2==0,foe=B.foes.includes(u),sc=u.hero?1.5:B.boss&&foe?(B.opt&&B.opt.bz||2.6):1.25,z=u.hero?(u==S.hero&&B.rp?SP[B.rp.id].z:1):SP[u.id].z;
 
-  g.globalAlpha=jo[5]==null?1:jo[5];if(!jo[0]&&!jo[1]&&B.cur==u&&pending&&!B.tg)bRing(b.x,b.y,z,'#8be34f');else if(B.tg&&B.tg.includes(u))bRing(b.x,b.y,z,'#ffd21f');
+  g.globalAlpha=jo[5]==null?1:jo[5];if(!jo[0]&&!jo[1]&&B.cur==u&&pending&&(!B.tg||B.mm39))bRing(b.x,b.y,z,'#8be34f');else if(B.tg&&B.tg.includes(u))bRing(b.x,b.y,z,'#ffd21f');
   if(u.hero){window.HATK=(ak-160)/360;if(B.won&&B.chr){CA='victory';CAT=tm-B.won}if(jo[3]==3&&!mtd){window.HATK=0;person(g,x,y,0,tm,u.pal||PAL,false,HS,false,1,jo[4]>.12&&jo[4]<.88?'atk1':0)}else if(u.rm&&u.hp>0&&jo[3]&&jo[3]<3){CA=null;rider(g,u.rm,x,y,1.3,jo[3]==2?-1:1,jo[3]==2?3:0,tm,false,u.pal||PAL,jo[3]==2?'nw':'se',jo[4])}else if(jo[3]&&jo[3]<3){const N=jo[3]==2;CA=null;mtd?rider(g,B.rp,x,y,1.3,N?-1:1,N?3:0,tm,false,PAL,N?'nw':'se',jo[4]):person(g,x,y,N?3:0,tm,u.pal||PAL,jo[4],HS,false,N?-1:1,void 0,N?'nw':'se')}else if(mtd){CA=null;rideBat(g,B.rp,x,y,1.3,tm,fl,b,bk)}else if(u.rm&&u.hp>0){CA=null;pyRide(u,x,y,tm,ak,fl,jo)}else if(!fl)person(g,x,y,3,tm,u.pal||PAL,false,HS,false,-1,ps);CA=null}else{const run=jo[2]||bk>=0&&(bk<240||bk>500),hop=bk>=330&&bk<500?Math.sin((bk-330)/170*Math.PI)*16*z:0,sq=bk>=240&&bk<330?1-Math.sin((bk-240)/90*Math.PI/2)*.13:bk>=330&&bk<400?1.07:1,hd=!!(window.PACT&&window.PACT(u.id,'death')),ha=!!(window.PACT&&window.PACT(u.id,'attack')),dd=u.hp<=0&&!cmOf(u)?Math.min(1,(tm-b.dt)/900):0;g.save();g.translate(x,y-hop*(ha?.4:.5));if(dd&&hd)g.globalAlpha=dd<.6?1:Math.max(0,1-(dd-.6)/.4);else petMove(g,u,b,bk,tm,foe?1:-1,sc,dd,!!(B.won&&B.chr)&&!foe);CA=dd?'death':B.won&&B.chr&&!foe?'victory':bk>=240&&bk<500?(b.sk?'skill':'attack'):tm-b.fl<260?'hit':run?'run':null;CAT=dd?tm-b.dt:CA=='victory'?tm-B.won:CA=='hit'?tm-b.fl:bk-240;if(!dd&&!(B.won&&B.chr&&!foe)){if(ha&&bk>=0){CA=b.sk?'skill':'attack';CAT=[32,97,162,227][bk<140?0:bk<300?1:bk<560?2:3]}else if(hd&&tm-b.fl<360){CA='hit';CAT=0}}(u.gh38?gh38:mon)(g,u.id,0,0,sc,jo[3]==2?-1:foe||jo[3]?1:-1,tm,fl&&!dd,false,jo[3]==2||!foe&&!jo[3],0,run?(jo[4]!=null?jo[4]:jo[2]?tm/260:bk/300):null);CA=null;g.restore();if(dd)continue}
   const s=st(u),bw=44;if(B.boss&&foe&&!B.tg&&!(B.opt&&B.opt.giant))label(g,`${nm(u)} Lv${u.lv}`,b.x,Math.max(250+(18-bY())/bZ(),b.y-(u.hero?(B.rp?44*1.3*z+44:84):sc*z*(foe&&B.boss?62:50)*(CUST[u.id]?.o.s||1))-6-5));
   // 체력은 발밑에 한 줄. 다른 그림에 가리지 않게 모두 그린 뒤에 그린다
@@ -2201,7 +2202,7 @@ addEventListener('keyup',e=>{const k=e.key.length==1?e.key.toLowerCase():e.key;i
 // 화면의 한 점을 게임 좌표로. 무대를 돌려 보여 줄 때도 맞게 바꾼다
 function local(e,el){const r=el.getBoundingClientRect();return ROT()?[e.clientY-r.top,r.right-e.clientX,r.height,r.width]:[e.clientX-r.left,e.clientY-r.top,r.width,r.height]}
 cv.addEventListener('pointerdown',e=>{if(e.button>0)return;if(resShut)return resShut();const[lx,ly,lw,lh]=local(e,cv),sc=Math.min(lw/W,lh/H),x=(lx-(lw-W*sc)/2)/sc,y=(ly-(lh-H*sc)/2)/sc;
- if(pending){if(B&&B.tg){let bi=-1,bd=48;B.tg.forEach((f,i)=>{const b=bx(f),d=Math.hypot((x-bX())/bZ()+360-b.x,(y-bY())/bZ()+250-(b.y-22));if(d<bd){bd=d;bi=i}});if(bi>=0)pending.children[bi].click()}else if(pending.children.length==1)pending.children[0].click();return}
+ if(pending){if(B&&B.tg){let bi=-1,bd=48;B.tg.forEach((f,i)=>{const b=bx(f),d=Math.hypot((x-bX())/bZ()+360-b.x,(y-bY())/bZ()+250-(b.y-22));if(d<bd){bd=d;bi=i}});if(bi>=0)(pending.tgb||pending.children)[bi].click()}else if(pending.children.length==1)pending.children[0].click();return}
  if(mode!='map')return;autoSet(0);const M=MAPS[S.map],wx=x/ZM-cam.x,wy=y/ZM-cam.y,n=M.npcs.find(n=>{if(n.hide&&n.hide())return false;const[cx,cy]=iso(n.x,n.y);return Math.abs(wx-cx)<26&&wy-cy<14&&wy-cy>-(n.tall||(n.mon?100:60))});
  if(n)return goTo(n.x,n.y,n);if(CRW.tap&&CRW.tap(wx,wy))return;if(vlGo(wx,wy))return;goTo(Math.round((wx/32+wy/16)/2),Math.round((wy/16-wx/32)/2))});
 // 길게 누르기 메뉴, 두 손가락 확대, 화면 끌림을 막는다. 창 안의 목록은 그대로 끌 수 있다
@@ -2765,7 +2766,7 @@ function mapZoom(c,tab){const box=mkEl('div'),vp=mkEl('div'),bar=mkEl('div'),lab
  const bm=btn('−',()=>{snd('tap');zoomAt((live?V.k:z)/1.5)}),bp=btn('+',()=>{snd('tap');zoomAt((live?V.k:z)*1.5)}),bh=btn('◎',()=>{snd('tap');if(live){V.x=V.y=0;V.k=1;redraw()}else zoomAt(1)});bm.setAttribute('aria-label','지도 축소');bp.setAttribute('aria-label','지도 확대');bh.setAttribute('aria-label',live?'내 자리로':'처음 크기로');
  for(const b of[bm,bp,bh])b.style.cssText='width:40px;min-width:40px;height:40px;min-height:40px;padding:0;font-size:22px;line-height:1';lab.style.cssText='min-width:44px;text-align:center;font-size:13px;color:#fff;text-shadow:0 1px 2px #000';
  bar.style.cssText='position:absolute;right:8px;top:8px;display:flex;gap:4px;align-items:center;background:rgba(30,18,10,.72);border-radius:8px;padding:3px 4px;z-index:2';bar.append(bm,lab,bp,bh);
- const tip=mkEl('span',live?'끌어서 옮겨 보기':'확대한 뒤 끌어서 옮겨 보기');tip.style.cssText='position:absolute;left:8px;bottom:8px;font-size:12px;color:#fff;background:rgba(30,18,10,.6);border-radius:6px;padding:2px 7px;pointer-events:none;z-index:2';
+ const tip=mkEl('span',live?'끌어서 옮겨 보기':'확대하면 끌어 볼 수 있다');tip.style.cssText='position:absolute;left:8px;top:12px;font-size:12px;color:#fff;background:rgba(30,18,10,.6);border-radius:6px;padding:2px 7px;pointer-events:none;z-index:2';
  const at=e=>{const r=vp.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
  vp.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=at(e);zoomAt((live?V.k:z)*(e.deltaY<0?1.2:1/1.2),x,y)},{passive:false});
  // 손가락 하나(또는 마우스)로 끌면 옮기고, 둘로 벌리면 확대한다
@@ -3845,7 +3846,7 @@ if(C2&&W34.ok){
  {const s0=FX.step;FX.step=(o,t,s)=>{if(inC2()&&MAPS[S.map].land&&S.map!='steam'){nz(o,t,.06,.13,3400,{q:.6});nz(o,t+.035,.05,.1,2100,{q:.8});return}s0(o,t,s)}}}
 {const b0=boot;boot=function(){const r=b0();if(inC2()||inC3()||inC4())loadWn('world'+contOf(contY()));return r}}
 // 메뉴의 「마을 이동」: 마을 안(집 안 포함)이면 석상까지 가지 않아도 같은 창을 연다
-const flyHere=()=>{const k=S.map=='village'||S.map=='port'||S.map=='morak'||S.map=='isle'||S.map=='fr_vil'?S.map:MAPS[S.map].room?zkey(MAPS[S.map].exits[0].tx,MAPS[S.map].exits[0].ty):null;return{village:'start',port:'port',morak:'morak',isle:'isle',fr_vil:'fire'}[k]||null};
+const flyHere=()=>{const k=S.map=='village'||S.map=='port'||S.map=='morak'||S.map=='isle'?S.map:FR39.here&&FR39.here()?S.map:MAPS[S.map].room?zkey(MAPS[S.map].exits[0].tx,MAPS[S.map].exits[0].ty):null;return{village:'start',port:'port',morak:'morak',isle:'isle'}[k]||(FR39.here?FR39.here():null)};
 async function flyMenu(){const k=flyHere(),hn=Object.keys(ITEM).find(q=>ITEM[q].fly&&S.inv[q]>0);if(hn)return void await horn36(hn);if(!k)return toast('「마을 이동」은 마을 안에서 쓸 수 있다. (돌바람 마을, 해안 마을, 모락 마을, 태고의 섬 선착장)',3200);const id=await flyPick(k);if(id){mode='talk';ui();await flyTo(id);if(mode=='talk'){mode='map';idle()}}}
 if(C2&&W34.ok){const box=$('menu').firstElementChild,ref=$('m5'),b=mkEl('button','마을 이동');b.id='mfly';b.setAttribute('role','menuitem');b.onclick=()=>{snd('tap');menuShut();sys(flyMenu)};box.insertBefore(b,ref)}
 // 새 석상 위의 느낌표: 아직 가 보지 않았으면 뜬다
@@ -6057,7 +6058,7 @@ function newGo(need,ready){dlgOff();return new Promise(res=>{const h=S.hero,N={k
   bd.textContent='';bd.className='bd '+t;tx.textContent='';const say=(b,s,n)=>{if(b)tx.append(mkEl('b',b));tx.append(s);if(n)tx.append(mkEl('small',n))};
   if(t=='hero'){for(const k of ks){const b=document.createElement('button');b.type='button';b.className='hb'+(k==N.k?' on':'');b.dataset.k=k;b.setAttribute('aria-label',`${nmOf(k)}. ${HR38[k].d}`);b.setAttribute('aria-pressed',k==N.k);b.onclick=()=>{snd('tap');N.k=k;draw()};bd.append(b)}say(nmOf(N.k),HR38?HR38[N.k].d:'','능력은 모두 같다. 한 번 고르면 바꿀 수 없다.')}
   else{const me=mkEl('div',null,'me');me.dataset.k=N.k;me.append(mkEl('b',nmOf(N.k)));bd.append(me);
-   if(t=='el'){const G=mkEl('div',null,'els');for(let i=0;i<4;i++)G.append(elCard(i,N.e==i,x=>{N.e=x;draw()}));bd.append(G);if(N.e<0)say('원소','하나를 고르자.','땅은 물을, 물은 불을, 불은 바람을, 바람은 땅을 이긴다.');else say(ELN[ELK[N.e]]+'의 원소',`${elWin(N.e)}에 강하고 ${elLose(N.e)}에 약하다.`,need.includes('hero')?(FRD&&ELK[N.e]=='불'?'잿불 부족이 되어 불씨골에서 시작한다.':'돌바람 마을에서 시작한다.')+' 펫도 저마다 원소가 하나 있다.':'펫도 저마다 원소가 하나 있다. 환생할 때 바꿀 수 있다.')}
+   if(t=='el'){const G=mkEl('div',null,'els');for(let i=0;i<4;i++)G.append(elCard(i,N.e==i,x=>{N.e=x;draw()}));bd.append(G);if(N.e<0)say('원소','하나를 고르자.','땅은 물을, 물은 불을, 불은 바람을, 바람은 땅을 이긴다.');else say(ELN[ELK[N.e]]+'의 원소',`${elWin(N.e)}에 강하고 ${elLose(N.e)}에 약하다.`,need.includes('hero')?(T=>T?`${T.D.tribe}이 되어 ${T.vil}에서 시작한다.`:'돌바람 마을에서 시작한다.')(Object.values(window.TR39||{}).find(T=>T.el==ELK[N.e]))+' 펫도 저마다 원소가 하나 있다.':'펫도 저마다 원소가 하나 있다. 환생할 때 바꿀 수 있다.')}
    else{const pn=mkEl('div',null,'pan');ptRows(pn,N.P,draw);bd.append(pn);say('남은 점수 '+left(),left()?'':'다 나누었다.','한 능력치에 다 넣어도 된다. 막대를 누르면 그 자리까지 한 번에 찬다.')}}
   bk.hidden=!at;const last=at==need.length-1;nx.textContent=last?(need.length>1?'모험 시작':'정하기'):'다음';nx.disabled=!done(t);nx.classList.toggle('ok',!nx.disabled);lay()}
  // 필드에서 보이는 모습. 모두 정면으로 서 있고, 원소를 고르면 발밑과 뒤에 그 원소가 피어오른다
@@ -6112,8 +6113,8 @@ const fleeAt=(u,tm)=>{const F=B&&B.flee;if(!F||B.foes.includes(u))return null;co
 {const j0=jIn;jIn=function(u,tm){return fleeAt(u,tm)||j0(u,tm)}}
 async function fleeRun(ok){if(reduce)return;B.flee={t0:now(),ok};snd('miss');try{for(const u of[S.hero,...B.pets])if(u.hp>0)jDust(bx(u),8,1)}catch(e){}await sleep(ok?1050:1100);if(!ok)B.flee=null}
 /* ---------- 포획할 짐승은 쓰러지지 않게 ----------
-   첫 벗을 만나기 전(촌장의 첫 퀘스트)에는 쓰러질 만큼 쳐도 한 번은 체력 1 이 남는다. 그래도 또 치면 쓰러진다(12-29: 계속 1 이 남아 전투가 끝나지 않았다). 첫 펫을 족장에게 받는 불의 부족에는 걸지 않는다. 그 뒤에는 포획을 고른 차례에만 그 짐승에게 1 이 남는다. 첫 포획 전에는 자동 전투도 멈춘다 */
-const noPal=()=>S.q<2&&!S.pets.length&&S.fl.tr!='f',bMercy=t=>B&&!B.boss&&!B.test&&B.foes.includes(t)&&(B.capT==t||noPal()&&t.hp>1)?1:0;
+   첫 벗을 만나기 전(촌장의 첫 퀘스트)에는 쓰러질 만큼 쳐도 한 번은 체력 1 이 남는다. 그래도 또 치면 쓰러진다(12-29: 계속 1 이 남아 전투가 끝나지 않았다). 첫 펫을 족장에게 받는 부족 이야기에는 걸지 않는다. 그 뒤에는 포획을 고른 차례에만 그 짐승에게 1 이 남는다. 첫 포획 전에는 자동 전투도 멈춘다 */
+const noPal=()=>S.q<2&&!S.pets.length&&!S.fl.tr,bMercy=t=>B&&!B.boss&&!B.test&&B.foes.includes(t)&&(B.capT==t||noPal()&&t.hp>1)?1:0;
 {const a0=autoMeet;autoMeet=async function(foes,boss){if(!boss&&!B.test&&S.ao.bt&&!AQ.on&&noPal()){B.man=1;ui();await msg('첫 벗을 만날 차례다. 이번 전투는 직접 한다.\n「포획」을 눌러 손을 내밀어 보자.',1800);return}return a0(foes,boss)}}
 
 /* ---------- 포획 모션 (B.cm: {t 짐승, ok, t0, sp 빠르기, to 데려올 자리}) ----------
@@ -7101,28 +7102,137 @@ function lifeDraw(L,tm,vis){const G=LFG,m=G&&G.mob;if(!m||G.st=='move')return;co
 {const b0=boot;boot=function(){shut();LFG=null;LF.bz=null;for(const k in LFT)LFT[k]=0;return b0()}}
 CRW.life={card,get c(){return LFC},ask:(k,i)=>{const a=CRW.at(i),o=ASK[k](i);if(a&&o)card(a,o);return!!o},group:()=>spawnG(lfT()),join:joinG,end:()=>LFG&&endG(LFG),get g(){return LFG},scene,chatter,shut,kinds:Object.keys(ASK)}}
 
+/* ---------- 네 원소의 부족: 함께 쓰는 틀 (12-30, 불의 부족 v38_fire.js 에서 떼어 냈다) ----------
+   부족 하나는 TR39[글자] 에 적는다: f 불, w 물 (땅 e 와 바람 a 는 아직). 각 부족 파일(v38_fire.js, v38_water.js)이 trMk(T) 로 이름을 올리고 땅, 사람, 이야기를 만든다
+   원소를 고른 새 게임은 그 부족 마을에서 시작해 Lv1~7 이야기를 마치고 돌바람 마을의 「재가 내린 샘」(S.q 3)으로 이어진다. 다른 원소와 하던 저장은 그대로이고, 하던 저장은 「마을 이동」으로 놀러 갈 수 있다
+   - 땅은 대륙 지도에 붙지 않은 따로 된 지도다. M.fr39 가 부족 글자. 큰 그림(집, 나무, 바위)은 M.fr 에 [무엇, 자리, 너비]로 적어 두고 trDraw 가 그린다. 막힌 칸은 22(보이지 않음)
+   - 그림과 바닥은 그 땅에 있을 때만 받고, 떠나면 비운다 (resource-pack.json 의 "lazy", 바닥은 T.tex)
+   저장: S.fl.tr 부족 글자, S.fl.f0 이야기 단계 (0 첫 펫 ~ 8 떠나기, 9 끝), S.fl.fw 첫 사냥에서 이긴 수, S.fl.fs 셋을 모으는 일(비트), S.fl.f0c·f0v 들판과 굴에서 이긴 수, S.fl.f0m 장인에게 재료를 받음, S.fl.fh 돌바람 마을에 처음 닿음, S.fl.fg 불의 부족 하루 한 번
+   「레벨 올리기」로 멈춰 세우는 단계는 없다(12-29 사용자). 펫과 장비를 하나씩 받고 쓰는 법을 익히는 가이드 퀘스트(v38_guide.js)와 이야기 속 사냥으로 저절로 레벨이 오른다
+   T 에 적는 것: k 글자, id 이동 이름, p 그림 앞 글자, el 원소, nm 부족 이름, vil 마을, vm 마을 지도, land 땅 이름, D 자료, Z 그림 크기, P 사람, pet 첫 펫, home [x,y], fly [x,y], lose [x,y], lost 진 뒤의 글, z1·z2 첫·둘째 들판, maps, capz, tx, tex, bt·rim·inn 들판의 물건, glow, veil, herds, first, rdy, plan(), open(k), isl 세계 지도의 섬, hello */
+const TR39=window.TR39={},FR39=window.FR39={},myT=()=>S&&S.fl&&TR39[S.fl.tr]||null,trOn=()=>!!myT()&&(S.fl.f0|0)<9,trS=k=>trOn()&&S.fl.tr==k?S.fl.f0|0:9,frAt=(m=S.map)=>{const M=MAPS[m];return M&&M.fr39&&TR39[M.fr39]||null};
+FR39.on=trOn;FR39.s=()=>trOn()?S.fl.f0|0:9;
+if(LAND&&W34.ok){
+/* ----- 부족 올리기: 그림 이름, 땅과 사람을 만드는 도구 ----- */
+globalThis.trMk=T=>{TR39[T.k]=T;T.N={};const Z=T.Z,P=T.P,D=T.D,o_='o_'+T.p+'_';
+ for(const k in Z){const n=o_+k;AT[n]=AT.o_boulder;OBJN[n]=T.vil+' '+k;REFH[n]=Z[k][1]}
+ for(const k in P){NPC0[k]=P[k][0];for(const n in AT)if(n.startsWith('h_elder_'))AT['h_'+k+n.slice(7)]=AT[n];REFH['h_'+k]=refH('h_elder')*P[k][1]}
+ T.ks=Object.keys(Z).map(k=>o_+k).concat(Object.keys(P).map(k=>'h_'+k),T.pet);
+ return{mk0:(id,o)=>{const z=D.zones[id],M=MAPS[id]={fr39:T.k,lock:()=>frAt()!==T,npcs:[],exits:[],fr:[],mix:.62,...T.base,...o};if(z){const t=z.t.filter(e=>SP[e[0]]);M.n=z.n;M.enc={t:t.map(e=>[...e]),lv:[...z.lv],n:[...z.n0],rows:['front','mixed']};ENC0[id]=t.map(e=>[...e])}return M},
+  put:(M,k,x,y,w,o={})=>{const r=o.r;if(r)for(let b=0;b<M.m.length;b++)for(let a=0;a<M.m[0].length;a++)if((a-x)**2+(b-y)**2<=r*r)M.m[b][a]=22;M.fr.push({k:o_+k,x,y,s:w/Z[k][0],w,h:Z[k][1]*w/Z[k][0],oy:o.oy!=null?o.oy:r?r*22:4,fl:!!o.fl,gl:o.gl,dd:o.dd||0})},
+  man:(M,k,x,y,f)=>{const n={x,y,n:P[k][0],p:{k,...T.doll},f,v34:k};M.npcs.push(n);T.N[k]=n;return n},
+  way:(M,L,w=1)=>{for(let i=0;i<L.length-1;i++){const[x0,y0]=L[i],[x1,y1]=L[i+1],n=Math.ceil(Math.hypot(x1-x0,y1-y0)*3)||1;for(let q=0;q<=n;q++){const x=x0+(x1-x0)*q/n,y=y0+(y1-y0)*q/n;for(let b=Math.floor(y-w);b<=y+w;b++)for(let a=Math.floor(x-w);a<=x+w;a++)if((a-x)**2+(b-y)**2<=w*w&&M.m[b]&&M.m[b][a]!=null&&M.m[b][a]!=22)M.m[b][a]=4}}},
+  // 집을 둘러싼 고리. L 은 [무엇, 너비], g 는 문 쪽(화면 아래)을 비우는 각
+  ring:(M,C,r,n,L,j,g,oy=10)=>{for(let i=0;i<n;i++){const a=(i+.5*(j%2))/n*6.283,da=Math.abs(((a-Math.PI/4+9.4248)%6.283)-Math.PI);if(da<g)continue;const h=hash(i*7+j,j*13+3),[k,w]=L[Math.floor(h*97)%L.length],s=w*(.9+h*.25)/Z[k][0];M.fr.push({k:o_+k,x:C+Math.cos(a)*(r+h*.5),y:C+Math.sin(a)*(r+h*.5),s,w:Z[k][0]*s,h:Z[k][1]*s,oy,fl:h>.5,dd:0,rg:j})}},
+  ob:(M,o)=>{M.npcs.push(o);return o},
+  // 쉬어 가는 집과 새 석상
+  inn:(M,x,y,hy,v,a,b)=>{M.npcs.push({x,y,n:'쉬어 가는 집',ob:'tr_tag',hy,v34:v,f:async()=>{log(a);const i=await choose(['쉬어 간다','펫 보관소','닫기']);if(i==0){healAll();snd('heal');await talk([b]);save();hud()}else if(i==1)await boxWin('쉬어 가는 집')}})},
+  bird:(M,x,y,d)=>{const n={x,y,n:'새 석상',ob:'fly36',tall:96,hy:112,fly:T.id,v34:'fly_'+T.id,f:async function(){const id=await flyPick(T.id);if(id)await flyTo(id)}};M.npcs.push(n);V36.fly[T.id]={n:T.vil,d};T36.fly[T.id]={to:T.fly,at:[x,y],npc:n}}}};
+/* ----- 들판의 바위와 나무 ----- 테두리에는 큰 것, 안에는 작은 것. 굴의 벽은 v38_world.js 가 그리고, T.cvIn 이 있으면 굴 안의 물건만 바꾼다 */
+{const o0=obj;obj=function(c,M,t,x,y,cx,cy,sc){const T=M.fr39&&TR39[M.fr39];if(!T||M.cv39&&(B||t!=1||!T.cvIn))return o0(c,M,t,x,y,cx,cy,sc);if(t!=1)return;const h=hash(x*3+7,y*5+1),w=M.m[0].length,e=M.m.length,A1=([k,W1])=>{const n=`o_${T.p}_${k}`;if(CUST[n])A(c,n,cx,cy+6,W1/T.Z[k][0],hash(y+2,x+9)<.5)};
+ if(M.cv39){const wl=(a,b)=>{const q=M.m[b]?.[a];return q===1||q==null};if(!x||!y||x==w-1||y==e-1||[[1,0],[-1,0],[0,1],[0,-1]].filter(([a,b])=>wl(x+a,y+b)).length>1)return o0(c,M,t,x,y,cx,cy,sc);return x>0&&y>0&&x<w&&y<e?A1(T.cvIn(h)):void 0}
+ if(B){const[k,W1]=T.bt[x%T.bt.length];return A1([k,W1*sc/1.3])}
+ if(x<=0||y<=0||x>=w-1||y>=e-1){if((x+y)%2||M.sea39&&(M.sea39(x,y)||M.sea39(x,y-1)))return;return A1(T.rim(h,M,x,y))}
+ return A1(T.inn(h,M))}}
+/* ----- 집과 큰 물건 ----- */
+const trDraw=(L,tm)=>{const M=MAPS[S.map],T=frAt();if(!T)return;const VW=W/ZM,VH=H/ZM,X0=HP37.x,Y0=HP37.y;for(const o of M.fr){const[cx,cy]=iso(o.x,o.y),X=cx+cam.x,Y=cy+cam.y+o.oy,hw=o.w*.56;if(X<-hw||X>VW+hw||Y<-12||Y>VH+o.h)continue;L.push({d:o.x+o.y+o.dd,f:()=>{if(!CUST[o.k])return;const y=cy+o.oy,hid=o.h>100&&Math.abs(X0-cx)<o.w*.4&&Y0<cy-4&&Y0>y-o.h*.92;if(o.gl&&!reduce)trGlow(T.glow,cx,y+o.gl[0]*.35,o.gl[1],o.gl[2]*(o.h>150&&T.hot?T.hot():1),tm+o.x*70);if(hid)g.globalAlpha=.5;A(g,o.k,cx,y,o.s,o.fl);g.globalAlpha=1;if(T.fx&&!reduce)T.fx(o,cx,y,tm)}})}},
+ trGlow=(c,x,y,r,a,tm)=>{g.save();g.globalCompositeOperation='lighter';g.globalAlpha=a*(.3+.05*Math.sin(tm/170)+.04*Math.sin(tm/73));g.drawImage(glowOf(c),x-r,y-r*.62,r*2,r*1.24);g.restore()};
+{const d0=CRW.draw;CRW.draw=(L,tm,vis)=>{d0&&d0(L,tm,vis);trDraw(L,tm)}}
+{const o0=obDraw;obDraw=function(c,n,x,y,tm){if(n.ob=='tr_tag')return label(c,n.n,x,y-40);const T=frAt(),f=T&&T.ob&&T.ob[n.ob];return f?f(c,n,x,y,tm):o0(c,n,x,y,tm)}}
+{const b0=bake;bake=function(M){const r=b0(M);if(M.deck39)try{M.deck39(r)}catch(e){console.warn('deck',e)}return r}}
+/* ----- 받기와 비우기 ----- */
+FR39.tex=(T=frAt())=>!T?Promise.resolve(false):T.txp||(T.txp=Promise.all(T.tex.map(f=>{const n=f.replace(/\..*/,'');return IM[n]?1:uiImg(`${EXTD}textures/${/\./.test(f)?f:f+'.jpg'}`).then(im=>{if(!im)throw n;IM[n]=im})})).then(()=>{for(const k in T.tx){const M=MAPS[k];M.tx=T.tx[k];M.bk=M.bp=null;SC.delete('mm'+k)}return true}).catch(e=>{console.warn(T.vil+' 바닥',e);T.txp=null;return false}));
+FR39.load=(ms,T=frAt()||TR39.f)=>Promise.race([Promise.all([FR39.tex(T),EXT.mp.then(()=>Promise.all(T.ks.map(k=>extNeed(k)))).catch(()=>{})]),new Promise(r=>setTimeout(r,ms||9000))]);
+setInterval(()=>{try{if(!S||!S.map||B)return;const at=frAt();if(at)FR39.tex(at);for(const q in TR39)for(const k of TR39[q].maps)if(k!=S.map&&MAPS[k].bk){MAPS[k].bk.c.width=1;MAPS[k].bk=null}
+ if(LZ!==null&&mode=='map'&&!window.VLBAKE&&!window.BAKE38){let n=0;for(const k in LZ){const m=/^[oh]_([a-z]+)_/.exec(k),T=m&&Object.values(TR39).find(T=>T.p==m[1]);if(!T||T===at)continue;const q=CUST0[k];if(q&&q.ext&&LZU.n-(q.u||0)>34&&n++<6)lzDrop(k)}}}catch(e){}},1500);
+/* ----- 드나들기 ----- */
+const VEIL=mkEl('div'),VT=mkEl('b');VEIL.id='fr39';VEIL.append(VT);{const e=mkEl('style');e.textContent=`#fr39{position:absolute;inset:0;z-index:60;pointer-events:none;opacity:0;transition:opacity .4s ease;display:flex;align-items:center;justify-content:center}#fr39.on{opacity:1;pointer-events:auto}#fr39 b{font:400 26px 'Jua',sans-serif;color:#fff3d0;letter-spacing:.04em;text-shadow:0 2px 0 rgba(0,0,0,.6)}@media (prefers-reduced-motion:reduce){#fr39{transition:none}}`;document.head.append(e)}stage.append(VEIL);
+FR39.go=async function(map,x,y,t,why){path=[];dest=null;held=null;JD=null;if(typeof stopAll=='function')stopAll();autoSet(0);const T=frAt(map);VEIL.style.background=(T||frAt()||TR39.f).veil;VT.textContent=t;VEIL.classList.add('on');snd('warp');await sleep(reduce?80:430);if(T)await FR39.load(0,T);
+ S.map=map;S.x=S.fx=x;S.y=S.fy=y;if(MAPS[map].land)S.map=zkey(x,y)||map;S.dir=0;S.safe=8;mv=null;fol=null;LZP=null;cam.m=null;miniKey='';save();hud();try{aqUI()}catch(e){}await sleep(reduce?60:420);VEIL.classList.remove('on');await sleep(reduce?40:320);if(why!=null)toast(MAPS[S.map].n+(why?'\n'+why:''),why?3400:1600)};
+const byId=id=>Object.values(TR39).find(T=>T.id==id);
+{const f0=flyTo;flyTo=async function(k,why){const T=byId(k);if(!T)return f0(k,why);(S.seen=S.seen||{})[T.id]=1;await FR39.go(T.vm,...T.fly,T.vil,why||'');return true}}
+{const f0=flyOpen;flyOpen=k=>{const T=byId(k);return T?S.fl.tr==T.k||S.q>=3:trOn()&&FR39.s()<8?false:f0(k)}}
+FR39.here=()=>{const T=frAt();return T&&S.map==T.vm?T.id:null};
+const home=FR39.home=()=>{const p=typeof wpt=='function'?wpt(WD.start):[4,10];return landNear(p[0],p[1])};
+{const s0=stepTo;stepTo=function(x,y,tm){const M=MAPS[S.map];if(M.fr39){const e=M.exits.find(e=>e.x==x&&e.y==y);if(e&&e.lk&&!e.lk()){path=[];held=null;JD=null;if(window.AQ&&AQ.on)aqStop(e.msg);else say([e.msg]);return}}return s0(x,y,tm)}}
+// 지면 마을 한가운데로 돌아온다 (전투가 끝나는 자리에서 부른다)
+FR39.lose=a=>{const T=frAt(a);if(!T)return;S.map=T.vm;[S.x,S.y]=T.lose};FR39.lost=a=>{const T=frAt(a);return T?T.lost:''};
+/* ----- 이야기 ----- */
+// hold: 받은 장비를 바로 장착하지 않는다 (가이드 퀘스트가 직접 장착하게 이끈다)
+globalThis.trUp=(n,r,hold)=>{S.fl.f0=n;const w={...r,xp:qXp()};rwd(w);if(!hold)wearUp(w);snd('level');save();hud();try{aqUI()}catch(e){}};
+globalThis.trFight=(q,o)=>syFight([q.sp],{lv:Math.max(q.lv-1,Math.min(q.lv+1,S.hero.lv)),hp:q.t.hp,atk:q.t.atk,z:S.map,...o});
+// 첫 펫을 받는다
+globalThis.trPet=async T=>{if(!S.fl.st0){const p0=ST38.pet;if(SP[T.pet])ST38.pet=T.pet;try{await starterWin()}finally{ST38.pet=p0}}mode='talk';ui()};
+// 부족 이야기를 마치면 1장 첫머리(첫 사냥, 열매 도둑, 도끼, 대왕 퐁당이, 밀림)를 한 것으로 치고 「재가 내린 샘」부터 이어 간다
+globalThis.trDone=async(T,r)=>{S.kills=Math.max(S.kills|0,6);S.fl.e1=4;S.fl.thf=4;S.fl.m1=0;S.fl.ms=0;S.fl.mp=0;S.q=Math.max(S.q,3);trUp(9,r);gotBig({...r},()=>{});await sleep(60);await trAsk(T)};
+globalThis.trAsk=async T=>{mode='talk';ui();log(T.ask[0]);const i=AQ.on?0:await choose(['돌바람 마을로 간다','조금 더 있다 간다']);if(i!=0){await talk([T.ask[1]]);return}const p=home();await FR39.go('village',p[0],p[1],'돌바람 마을',null);mode='talk';ui();await trLand(T)};
+const trLand=async T=>{if(!S.fl.fh){S.fl.fh=1;save();await talk(T.first3)}};
+// 배: 부족 땅의 물가에서 돌바람 대륙으로
+{const a0=arrive;arrive=function(){const M=MAPS[S.map],T=frAt(),e=T&&M.exits.find(e=>e.boat&&e.x==S.x&&e.y==S.y);if(!e)return a0.apply(this,arguments);path=[];dest=null;held=null;JD=null;mode='talk';ui();const p=home();FR39.go('village',p[0],p[1],'배를 타고 돌바람 대륙으로',null).then(async()=>{mode='talk';ui();if(S.fl.tr==T.k)await trLand(T);mode='map';ui();idle();toast('돌바람 마을')})}}
+const herdN=T=>T.D.herd;FR39.left=k=>(S.fl[k]|0)<herdN(myT()||TR39.f);FR39.herd=(k,z)=>`${MAPS[z].n}의 짐승 무리 몰아내기 (${Math.min(herdN(myT()),S.fl[k]|0)}/${herdN(myT())})`;
+// 셋을 모으는 일
+FR39.cnt=()=>{let n=0;for(let i=0;i<3;i++)n+=(S.fl.fs|0)>>i&1;return n};FR39.bit=async(i,a,b)=>{if((S.fl.fs|0)>>i&1)return;await talk(a);S.fl.fs=(S.fl.fs|0)|1<<i;snd('level');save();hud();try{aqUI()}catch(e){}if(FR39.cnt()>=myT().D.need)await talk(b)};
+// 첫 사냥과 무리 몰아내기: 이긴 전투를 센다
+{const b0=battle;battle=async function(f,boss,opt){const at=S.map,r=await b0(f,boss,opt);if(r!='win'||opt&&opt.id||!trOn())return r;const T=myT(),D=T.D,s=S.fl.f0|0;if(s==1&&at==T.z1&&(S.fl.fw|0)<D.wins){S.fl.fw=(S.fl.fw|0)+1;save();hud();if(S.fl.fw>=D.wins)setTimeout(()=>toast(T.won,2800),700)}
+ for(const[q,k,z,l,t,rw]of T.herds)if(s==q&&at==z&&FR39.left(k)){S.fl[k]=(S.fl[k]|0)+1;save();hud();if(!FR39.left(k)){const w={...D.rw[rw],xp:Math.max(qXp(),frTo(l))};rwd(w);wearUp(w);save();hud();setTimeout(()=>{toast(t,2800);gotBar(w)},700)}}return r}}
+// 그 레벨까지 모자란 경험치 (한 번에 한 레벨 남짓까지만)
+const frTo=n=>{const h=S.hero;let x=-h.xp;for(let l=h.lv;l<n;l++)x+=need(l);return h.lv<n?Math.min(x,Math.round(need(h.lv)*1.4)):0};
+// 이야기를 하는 동안 둘째 들판과 굴의 짐승은 나보다 한 레벨 넘게 높지 않다
+{const w0=wild;wild=function(M){const fs=w0(M),T=frAt();if(!T||!trOn()||S.map==T.z1)return fs;return fs.map(f=>{if(f.lv<=S.hero.lv+1)return f;const n=mk(f.id,S.hero.lv+1);n.w=1;n.t=f.t;n.hp=st(n).mhp;return n})}}
+/* ----- 목표, 화살표, 느낌표, 자동 진행 ----- */
+const frMap=n=>Object.keys(MAPS).find(k=>MAPS[k].fr39&&MAPS[k].npcs.includes(n));
+FR39.plan=()=>{if(!trOn())return null;const G=window.GD39&&GD39.now();return G||myT().plan(S.fl.f0|0)};FR39.made=()=>{const T=myT();return T&&trOn()?T.made():null};
+FR39.near=(M,ob)=>MAPS[M].npcs.filter(q=>q.ob==ob&&!q.hide()).sort((a,b)=>Math.hypot(a.x-S.x,a.y-S.y)-Math.hypot(b.x-S.x,b.y-S.y))[0];
+// 부족 땅 안에서 다음에 밟을 문. 'land' 는 돌바람 대륙
+function frHop(to){const Q=[[S.map,null]],seen=new Set([S.map]);for(const[m,f]of Q)for(const e of MAPS[m].exits){const k=MAPS[e.to].fr39?e.to:'land';if(seen.has(k)||e.lk&&!e.lk())continue;seen.add(k);const h=f||e;if(k==to)return h;if(k!='land')Q.push([k,h])}return null}
+{const g0=goal;goal=function(){const p=FR39.plan();return p?`[${myT().nm}] ${p.txt}`:g0()}}
+{const l0=landGuide;landGuide=function(){const T=frAt();if(!T)return l0();const p=FR39.plan()||(!trOn()&&S.fl.tr==T.k&&S.q>=3&&!inC2()?{land:1}:null);if(!p||p.gd&&!p.hunt)return null;const m=p.land?'land':p.hunt||frMap(p.to);return m==S.map?p.to||null:frHop(m)}}
+{const m0=marks;marks=function(){const T=frAt();if(!T)return m0();const o=new Map(),p=FR39.plan();if(p&&p.to&&p.to.p)o.set(p.to.n,T.rdy.includes(S.fl.f0|0)?'ready':'new');const d=!trOn()&&T.day&&T.day();if(d)o.set(d,'new');return o}}
+{const m0=aqMain;aqMain=function(){return FR39.plan()||m0()}}
+{const t0=aqTo;aqTo=function(map,x,y,npc){const M=MAPS[S.map],T=map&&MAPS[map]&&MAPS[map].fr39;if(!M.fr39)return T?false:t0(map,x,y,npc);if(T&&map==S.map)return aqWalk(M,x,y,npc);const e=frHop(T?map:'land');return!!e&&aqWalk(M,e.x,e.y)}}
+/* ----- 지도 창 ----- 세계 지도의 돌바람 대륙 옆 바다에 부족의 섬을 놓는다. 섬 그림은 게임 그림을 줄여 만든 것(tools/art_v12/island.py, art_v16/island.py) */
+FR39.open=k=>{const T=frAt(k);return!!T&&(S.fl.tr==T.k||flyOpen(T.id))&&!!T.open(k)};FR39.n=M=>TR39[M.fr39].land;FR39.know=T=>S.fl.tr==T.k||!!(S.seen&&S.seen[T.id]);
+globalThis.trAff=(a,b,c)=>{const[[x0,y0],[u0,v0]]=a,[[x1,y1],[u1,v1]]=b,[[x2,y2],[u2,v2]]=c,D=(x1-x0)*(y2-y0)-(x2-x0)*(y1-y0);return(x,y)=>{const p=((x-x0)*(y2-y0)-(x2-x0)*(y-y0))/D,q=((x1-x0)*(y-y0)-(x-x0)*(y1-y0))/D;return[u0+p*(u1-u0)+q*(u2-u0),v0+p*(v1-v0)+q*(v2-v0)]}};
+// isl: {src, x, y 지도에서의 자리(0~1), w, h 섬 그림 크기, z 줄이는 배수, vil·cave·name [x,y] 글자 자리, at {지도: (x,y)=>[u,v]}}
+{const w0=landWorld;landWorld=function(c){w0(c);if(contOf(MCY)!=1)return;const w=c.width,h=c.height,x=c.getContext('2d'),{lab,dot}=landPen(x,w);for(const q in TR39){const T=TR39[q],I=T.isl;if(!I)continue;if(!I.im){if(!I.p){I.p=uiImg(I.src).then(im=>{I.im=im;if(!im)I.p=null;return im});I.p.then(im=>{if(im&&c.isConnected)landWorld(c)})}continue}
+ const X0=I.x*w,Y0=I.y*h,W1=I.w*(I.z||1)/1881*w,H1=I.h*(I.z||1)/1059*h,P=([a,b])=>[X0+a/I.w*W1,Y0+b/I.h*H1],know=FR39.know(T);x.drawImage(I.im,X0,Y0,W1,H1);
+ {const[a,b]=P(I.vil);dot(a,b,know?'#ffe066':'rgba(255,255,255,.6)',know?7:5);lab(a,b+24,know?T.vil:'?',know?'#fff':'#efe6d2',know?19:17)}{const[a,b]=P(I.cave),k=T.maps.find(k=>MAPS[k].cave);dot(a,b,FR39.open(k)?'#6fe6ff':'#8a8f96',7);if(know)lab(a,b+25,MAPS[k].n,'#c8f4ff',17)}{const[a,b]=P(I.name);lab(a,b,T.land,I.c||'#ffd98a',21)}
+ if(frAt()===T){const[a,b]=P(I.at[S.map](S.x,S.y));dot(a,b,'#fff',10);dot(a,b,'#e2452c',7);lab(a,b-16,'나','#ffe066',22)}}}}
+// 「이 지역」: 지금 있는 땅을 실제 바닥과 물건 그림으로 작게 그린다 (굴은 예전 방식)
+{const a0=areaMap;areaMap=function(c){const M=MAPS[S.map];if(!M.fr39||M.cave)return a0(c);const mw=M.m[0].length,mh=M.m.length,w=660,k0=w/((mw+mh)*32),h=Math.round((mw+mh)*16*k0+36),k=k0*(M.no39?1.42:1),x=c.getContext('2d');c.width=w;c.height=h;if(!M.bk)M.bk=bake(M);const ox=M.no39?w/2:mh*32*k,oy=M.no39?h/2-(mw+mh)*8*k+14:26,L=[];x.fillStyle=M.bg39||'#241812';x.fillRect(0,0,w,h);x.save();x.translate(ox,oy);x.scale(k,k);x.imageSmoothingEnabled=true;x.drawImage(M.bk.c,-M.bk.ox,-M.bk.oy,M.bk.w,M.bk.h);
+ for(let y=-1;y<=mh;y++)for(let i=-1;i<=mw;i++)if(M.m[y]?.[i]===1){const[X,Y]=iso(i,y);L.push([i+y,()=>obj(x,M,1,i,y,X,Y,1.3)])}for(const o of M.fr){if(o.rg)continue;const[X,Y]=iso(o.x,o.y);L.push([o.x+o.y+o.dd,()=>CUST[o.k]&&A(x,o.k,X,Y+o.oy,o.s,o.fl)])}L.sort((a,b)=>a[0]-b[0]).forEach(q=>q[1]());x.restore();
+ const{lab,dot}=landPen(x,w),at=(a,b)=>{const[X,Y]=iso(a,b);return[ox+X*k,oy+Y*k]};for(const e of M.exits){const[X,Y]=at(e.x,e.y);dot(X,Y,'#6fe6ff',8);lab(X,Y<h-40?Y+27:Y-14,e.lb||MAPS[e.to].n,'#c8f4ff',19)}for(const n of M.npcs)if(!(n.hide&&n.hide())){const[X,Y]=at(n.x,n.y);dot(X,Y,n.ob?'#9fe8ff':'#ffe066',n.ob?6:7);lab(X,Y-12,n.n,'#fff',17)}{const[X,Y]=at(S.x,S.y);dot(X,Y,'#fff',10);dot(X,Y,'#e2452c',7);lab(X,Y+30,'나','#ffe066',22)}
+ c.setAttribute('role','img');c.setAttribute('aria-label',`${FR39.n(M)} ${M.n} 지도. 지금 동 ${S.x} 남 ${S.y}`)}}
+/* ----- 시작 ----- 시작 화면에서 고른 원소의 부족이 있으면 그 마을에서 시작한다 */
+const trNew=()=>S.q==0&&!S.fl.tr&&!S.fl.st0&&!S.pets.length&&S.hero.lv==1&&!S.fl.rb&&Array.isArray(S.hero.ea)?Object.values(TR39).find(T=>S.hero.ea[ELK.indexOf(T.el)]>0):null;
+{const n0=newGo;newGo=async function(need,ready){const r=await n0(need,ready),T=(need.includes('el')||need.includes('st'))&&trNew();if(T){S.fl.tr=T.k;S.fl.f0=0;(S.seen=S.seen||{})[T.id]=1;mode='talk';ui();await FR39.go(T.vm,...T.home,`${T.land} · ${T.vil}`,null)}return r}}
+{const b0=boot;boot=function(){const r=b0.apply(this,arguments);if(frAt())FR39.tex();return r}}
+FR39.hello=()=>{const T=myT();return T?say(T.hello):null};
+// 다 올린 뒤: 배가 닿는 자리
+FR39.ready=T=>{const p=home();for(const k of T.maps)for(const e of MAPS[k].exits)if(e.to=='village'){e.tx=p[0];e.ty=p[1]}};
+}
+
 /* ---------- 불의 부족 「잿불 부족」 (12-29, 테스트판) ----------
-   불의 원소를 고른 새 게임은 돌바람 마을이 아니라 불씨골에서 시작한다. Lv1~7 이야기를 마치면 돌바람 마을로 떠나 「재가 내린 샘」(S.q 3)부터 이어진다. 다른 원소와 하던 저장은 그대로이고, 하던 저장은 「마을 이동」으로 놀러 갈 수 있다
-   - 이 땅 전체의 이름은 「불의 땅」. 돌바람 대륙 남동쪽 바다의 섬이다(세계 지도에 나온다). 새 석상이나 잿빛 들 물가의 배로 오간다
-   - 땅: fr_vil 불씨골, fr_ash 잿빛 들, fr_creek 불씨 개울, fr_cave·fr_cave2 불숨 굴. 대륙 지도에 붙지 않은 따로 된 지도다(M.fr39). 자료는 data/v38_fire.js
-   - 큰 그림(집, 화로, 나무, 바위)은 M.fr 에 [무엇, 자리, 너비]로 적어 두고 frDraw 가 그린다. 막힌 칸은 22(보이지 않음)
-   - 그림과 바닥은 이 땅에 있을 때만 받고, 떠나면 비운다 (resource-pack.json 의 "lazy":"fire", 바닥 fr_ash fr_pave 는 frTex)
-   저장: S.fl.tr 'f' 불의 부족으로 시작함, S.fl.f0 이야기 단계 (0 성년식 1 첫 사냥 2 불지기 3 불씨 돌 4 대장장이 5 개울의 먹보 6 불숨 굴 7 첫 불 되살리기 8 떠나기 9 끝), S.fl.fw 첫 사냥에서 이긴 수, S.fl.fs 주운 불씨 돌(비트), S.fl.fg 첫 불을 지킨 날,
-         S.fl.f0c 불씨 개울에서 이긴 수, S.fl.f0v 불숨 굴에서 이긴 수, S.fl.f0m 모루에게 재료를 받음, S.fl.gd 끝낸 가이드 퀘스트 (v38_guide.js)
-   「레벨 올리기」로 멈춰 세우는 단계는 없다(12-29 사용자). 펫과 장비를 하나씩 받고 쓰는 법을 익히는 짧은 퀘스트와 이야기 속 사냥으로 저절로 레벨이 오른다 */
-const FRD=window.V38&&V38.fire||null,FRZ={bush:[346,195],chief:[465,469],crack:[409,217],crag:[467,266],gate:[523,386],hearth:[433,405],inn:[446,413],pool:[431,341],rock:[219,114],sapling:[216,294],smith:[458,408],sprout:[158,136],store:[460,407],torch:[157,340],tree:[507,348]},
- FRP={fr_elder:['족장 화롱',1],fr_smithman:['대장장이 모루',1.05],fr_keeper:['불지기 온이',.97],fr_trader:['상인 보따리',1],fr_kid:['꼬마 불티',.8]},FRN={},frAt=(m=S.map)=>!!(MAPS[m]&&MAPS[m].fr39),frOn=()=>!!(FRD&&S&&S.fl&&S.fl.tr=='f'&&(S.fl.f0|0)<9),frS=()=>frOn()?S.fl.f0|0:9;
-const FR39=window.FR39={tx:null,on:frOn};
+   함께 쓰는 틀은 v38_tribe.js. 땅: fr_vil 불씨골, fr_ash 잿빛 들, fr_creek 불씨 개울, fr_cave·fr_cave2 불숨 굴. 「불의 땅」은 돌바람 대륙 남동쪽 바다의 섬이고, 새 석상이나 잿빛 들 물가의 배로 오간다. 자료는 data/v38_fire.js
+   이야기 단계 S.fl.f0: 0 성년식 1 첫 사냥 2 불지기 3 불씨 돌 4 대장장이 5 개울의 먹보 6 불숨 굴 7 첫 불 되살리기 8 떠나기 9 끝. S.fl.fg 첫 불을 지킨 날 */
+const FRD=window.V38&&V38.fire||null;
 if(FRD&&LAND&&W34.ok){
-/* ----- 그림 이름 ----- */
-for(const k in FRZ){const n='o_fr_'+k;AT[n]=AT.o_boulder;OBJN[n]='불씨골 '+k;REFH[n]=FRZ[k][1]}
-for(const k in FRP){NPC0[k]=FRP[k][0];for(const n in AT)if(n.startsWith('h_elder_'))AT['h_'+k+n.slice(7)]=AT[n];REFH['h_'+k]=refH('h_elder')*FRP[k][1]}
+const T=trMk&&{k:'f',id:'fire',p:'fr',el:'불',nm:'불의 부족',vil:FRD.vil,vm:'fr_vil',land:'불의 땅',D:FRD,pet:FRD.pet,home:[18,23],fly:[21,23],lose:[20,22],lost:'정신을 차려 보니 첫 불 곁이었다. 스톤을 조금 잃어버렸다.',z1:'fr_ash',z2:'fr_creek',sm:'모루',maps:['fr_vil','fr_ash','fr_creek','fr_cave','fr_cave2'],base:{gr:'#a89a94',gr2:'#6a5c58',pc:'#8a5a4c',bgm:'grass',tx:['dirt','rock','cpath','lava']},doll:{skin:'#e8b58a',fur:'#c2573a',spot:'#f7eeda',hair:'#3a2418'},
+ glow:'255,140,50',veil:'radial-gradient(ellipse at 50% 62%,#b4431c 0%,#5c1d10 45%,#1c0a08 100%)',rdy:[1,3,7,8],
+ Z:{bush:[346,195],chief:[465,469],crack:[409,217],crag:[467,266],gate:[523,386],hearth:[433,405],inn:[446,413],pool:[431,341],rock:[219,114],sapling:[216,294],smith:[458,408],sprout:[158,136],store:[460,407],torch:[157,340],tree:[507,348]},
+ P:{fr_elder:['족장 화롱',1],fr_smithman:['대장장이 모루',1.05],fr_keeper:['불지기 온이',.97],fr_trader:['상인 보따리',1],fr_kid:['꼬마 불티',.8]},
+ tx:{fr_vil:['dirt','rock','fr_pave','lava'],fr_ash:['fr_ash','stone','cv_firep',IM.sea?'sea':'water'],fr_creek:['stone','fr_ash','cv_firep','lava']},tex:['fr_ash','fr_pave','cv_firep'],
+ bt:[['rock',70],['sapling',86],['crag',150],['bush',100],['rock',64],['crack',130],['sapling',80],['rock',74],['bush',96]],
+ rim:h=>[h<.42?'crag':h<.56?'crack':'tree',h<.56?168+h*80:210+h*50],inn:h=>h<.3?['rock',74]:h<.5?['sapling',84]:h<.72?['bush',94]:h<.88?['crack',118]:['crag',132],
+ won:'손발이 척척 맞는다! 족장 화롱에게 돌아가자.',herds:[[5,'f0c','fr_creek',4,'개울이 조용해졌다! 이제 먹보 달팽이를 쫓아내자.','fc'],[6,'f0v','fr_cave',6,'짐승 떼가 물러났다! 굴 안쪽으로 가 보자.','fv']],
+ open:k=>k=='fr_creek'?trS('f')>=5:/cave/.test(k)?trS('f')>=6:1,
+ ask:['화롱: 돌바람 마을까지 하얀 새가 데려다줄 게다. 떠날 준비가 되었느냐?','화롱: 준비가 되면 말하거라. 「새 석상」이나 잿빛 들 물가의 배로도 갈 수 있단다.'],
+ first3:['돌바람 대륙의 돌바람 마을. 네 원소의 부족이 만나는 가운데 땅이다.','화롱 할머니의 말대로 이곳 하늘에도 붉은 산의 재가 날린다. 먼저 약초꾼을 찾아가 보자.','불의 땅에는 새 석상이나 메뉴의 「마을 이동」으로 언제든 돌아갈 수 있다.'],
+ hello:['바다 건너 불의 땅. 잠든 화산의 품속에 불씨골이 있다. 오늘은 나루가 처음으로 사냥꾼의 길에 나서는 날이다.','먼저 화로 위쪽 큰 집 앞에 서 있는 족장 화롱을 찾아가 보자. 왼쪽 아래 둥근 패드를 밀거나 땅을 누르면 걸어간다.'],
+ isl:{src:'assets/maps/fire_land.webp',x:.605,y:.722,w:720,h:290,vil:[165,196],cave:[582,168],name:[385,268],at:{fr_vil:(x,y)=>[165+(x-y)*4.6,144+(x+y-36)*3],fr_ash:trAff([[3,18],[226,206]],[[36,21],[448,184]],[[27,7],[402,58]]),fr_creek:trAff([[3,8],[436,184]],[[36,8],[574,170]],[[20,0],[528,112]]),fr_cave:()=>[582,158],fr_cave2:()=>[592,118]}}},
+ {mk0,put,man,way,ring,ob,inn,bird}=trMk(T),FRN=T.N,frS=()=>trS('f');
 /* ----- 땅 ----- */
-const Z=FRD.zones,mk0=(id,o)=>{const z=Z[id],M=MAPS[id]={fr39:1,lock:()=>!frAt(),npcs:[],exits:[],fr:[],mix:.62,gr:'#a89a94',gr2:'#6a5c58',pc:'#8a5a4c',bgm:'grass',tx:['dirt','rock','cpath','lava'],...o};if(z){const t=z.t.filter(e=>SP[e[0]]);M.n=z.n;M.enc={t:t.map(e=>[...e]),lv:[...z.lv],n:[...z.n0],rows:['front','mixed']};ENC0[id]=t.map(e=>[...e])}return M},
- put=(M,k,x,y,w,o={})=>{const r=o.r;if(r)for(let b=0;b<M.m.length;b++)for(let a=0;a<M.m[0].length;a++)if((a-x)**2+(b-y)**2<=r*r)M.m[b][a]=22;M.fr.push({k:'o_fr_'+k,x,y,s:w/FRZ[k][0],w,h:FRZ[k][1]*w/FRZ[k][0],oy:o.oy!=null?o.oy:r?r*22:4,fl:!!o.fl,gl:o.gl,dd:o.dd||0})},
- man=(M,k,x,y,f)=>{const n={x,y,n:FRP[k][0],p:{k,skin:'#e8b58a',fur:'#c2573a',spot:'#f7eeda',hair:'#3a2418'},f,v34:k};M.npcs.push(n);FRN[k]=n;return n},
- way=(M,L,w=1)=>{for(let i=0;i<L.length-1;i++){const[x0,y0]=L[i],[x1,y1]=L[i+1],n=Math.ceil(Math.hypot(x1-x0,y1-y0)*3)||1;for(let q=0;q<=n;q++){const x=x0+(x1-x0)*q/n,y=y0+(y1-y0)*q/n;for(let b=Math.floor(y-w);b<=y+w;b++)for(let a=Math.floor(x-w);a<=x+w;a++)if((a-x)**2+(b-y)**2<=w*w&&M.m[b]&&M.m[b][a]!=null&&M.m[b][a]!=22)M.m[b][a]=4}}};
-{const C=18,R=14.2,N=36,m=Array.from({length:N},(_,y)=>Array.from({length:N},(_,x)=>Math.hypot(x-C,y-C)<=R?0:22)),M=mk0('fr_vil',{m,lowlv:12,no39:1,n:FRD.vil,gr:'#c89a5c',gr2:'#8a8a4a',pc:'#8f8378',bgm:'village',mix:.5}),P=(k,x,y,w,o)=>put(M,k,C+x,C+y,w,o);
+{const C=18,R=14.2,N=36,m=Array.from({length:N},(_,y)=>Array.from({length:N},(_,x)=>Math.hypot(x-C,y-C)<=R?0:22)),M=mk0('fr_vil',{m,lowlv:12,hot39:1,no39:1,n:FRD.vil,gr:'#c89a5c',gr2:'#8a8a4a',pc:'#8f8378',bgm:'village',mix:.5}),P=(k,x,y,w,o)=>put(M,k,C+x,C+y,w,o);
  for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(Math.hypot(x-C,y-C)<6.4)m[y][x]=4;
  for(const[x,y,w]of[[-6.4,-6.4,1.2],[-7,1.6,1],[1.6,-7,1],[7.4,-2.6,1],[2.6,7.6,.9],[14.6,14.6,1.2]])way(M,[[C,C],[C+x,C+y]],w);
  for(let i=8;i<15;i++)for(const[a,b]of[[0,0],[1,0],[0,1],[-1,0],[0,-1]])m[C+i+b][C+i+a]=4; // 문을 지나 밖으로 나가는 길
@@ -7134,75 +7244,44 @@ const Z=FRD.zones,mk0=(id,o)=>{const z=Z[id],M=MAPS[id]={fr39:1,lock:()=>!frAt()
  for(const[k,x,y,w,fl]of[['bush',-12.4,-2,92],['bush',-2.2,-12.2,96,1],['sapling',-3.6,-12,78],['bush',5.6,-8.6,84],['sapling',-12,6,76,1],['rock',-5.6,11.2,62],['bush',-4,12,92],['bush',8,9.6,84,1],['rock',6.4,10.6,56],['sapling',12,-.6,80],['bush',12.4,1.2,80],['rock',-6.6,-12,60],['bush',-13,-4.4,80,1],['sapling',5.4,12,84]])P(k,x,y,w,{r:.6,oy:8,fl});
  for(const[x,y]of[[-10.4,-3.2],[-3.2,-8.2],[-8.4,5.6],[5.4,11.6],[9.3,6.8],[-2.4,10.3],[5.7,-11.2],[-5.4,8.2],[10,1]])P('sprout',x,y,34,{dd:-.4});
  // 마을을 둘러싼 분화구 벽과 숲. 문 쪽(화면 아래)은 비운다
- const ring=(r,n,L,j,g)=>{for(let i=0;i<n;i++){const a=(i+.5*(j%2))/n*6.283,da=Math.abs(((a-Math.PI/4+9.4248)%6.283)-Math.PI);if(da<g)continue;const h=hash(i*7+j,j*13+3),[k,w]=L[Math.floor(h*97)%L.length];P(k,Math.cos(a)*(r+h*.5),Math.sin(a)*(r+h*.5),w*(.9+h*.25),{oy:10,fl:h>.5});M.fr[M.fr.length-1].rg=j}};
- ring(15.2,30,[['crag',190],['crag',210],['crack',190],['crag',200]],0,.17);ring(18,25,[['crag',240],['tree',270],['crag',230]],1,.2);ring(21.4,24,[['tree',330],['tree',300],['crag',240]],2,.17);ring(25,26,[['tree',330],['crag',250]],3,.14);
+ ring(M,C,15.2,30,[['crag',190],['crag',210],['crack',190],['crag',200]],0,.17);ring(M,C,18,25,[['crag',240],['tree',270],['crag',230]],1,.2);ring(M,C,21.4,24,[['tree',330],['tree',300],['crag',240]],2,.17);ring(M,C,25,26,[['tree',330],['crag',250]],3,.14);
  M.crit=[['neukdae_f',C-5,C+6,0],['neukdae_f',C-7,C+4,3]].filter(q=>SP[q[0]]);M.exits.push({x:C+14,y:C+14,to:'fr_ash',tx:4,ty:18,lk:()=>frS()>0,msg:'혼자 나가면 위험하다. 큰 집 앞의 족장 화롱에게 첫 펫부터 받자.'})}
 const deco=M=>{const w=M.m[0].length;for(let y=1;y<M.m.length-1;y++)for(let x=1;x<w-1;x++){const h=hash(x*5+3,y*7+2);if(M.m[y][x]===0&&h<.045&&![[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>M.m[y+b][x+a]==3))put(M,h<.034?'sprout':'bush',x+(h*400%1-.5)*.5,y,h<.034?34+h*300:46,{dd:-.4})}};
 // 잿빛 들의 위쪽은 바다다. 배를 타고 돌바람 대륙으로 건너간다. sea39 는 지도 밖까지 바다인 자리
 {const g0=gen(40,24,391,{grass:0,water:0,wall:.05,path:[[3,12],[11,12],[11,7],[23,7],[23,15],[36,15]]}),sea=(i,y)=>y<5.2+Math.sin(i*.5)*1.1-Math.max(0,10-i)*.9,m=[...Array.from({length:6},()=>Array(40).fill(0)),...g0];for(let y=0;y<9;y++)for(let x=0;x<40;x++)if(sea(x,y))m[y][x]=3;else if(y<=6)m[y][x]=x==0||x==39||y==0?1:0;
  const M=mk0('fr_ash',{m,sea39:sea,tx:['cpath','stone','dirt','water']});way(M,[[23,13],[26,12],[27,8]],.6);for(let b=6;b<9;b++)for(let a=25;a<30;a++)if(m[b][a]==1)m[b][a]=0;m[7][27]=4;deco(M);M.fr.push({k:'o_boat',x:28.7,y:5.3,s:1.7,w:130,h:92,oy:0,dd:0},{k:'o_dock_post',x:26,y:6.6,s:1.2,w:30,h:50,oy:0,dd:0});m[7][26]=22;
  M.exits.push({x:3,y:18,to:'fr_vil',tx:29,ty:29},{x:36,y:21,to:'fr_creek',tx:4,ty:8,lk:()=>frS()>=5,msg:'개울 쪽에서 뜨거운 바람이 불어온다. 불씨골의 일을 먼저 끝내자.'},{x:27,y:7,to:'village',tx:0,ty:0,boat:1,lb:'돌바람 대륙 가는 배',lk:()=>frS()>=8,msg:'돌바람 대륙으로 가는 배다. 아직 불씨골에서 할 일이 남아 있다.'})}
-{const m=gen(40,24,407,{grass:0,water:0,wall:.05,path:[[3,8],[13,8],[13,14],[28,14],[28,8],[36,8]]}),M=mk0('fr_creek',{m,gr:'#7a6660',gr2:'#5a4a48',tx:['stone','cpath','dirt','lava']});for(let y=0;y<24;y++)for(let x=1;x<39;x++){const c=20+Math.sin(y*.42)*2.6,d=Math.abs(x-c);if(Math.abs(y-14)<=1){if(d<3.4)m[y][x]=4}else if(d<1.7)m[y][x]=3;else if(d<2.8&&m[y][x]==1)m[y][x]=0}
+{const m=gen(40,24,407,{grass:0,water:0,wall:.05,path:[[3,8],[13,8],[13,14],[28,14],[28,8],[36,8]]}),M=mk0('fr_creek',{m,hot39:1,gr:'#7a6660',gr2:'#5a4a48',tx:['stone','cpath','dirt','lava']});for(let y=0;y<24;y++)for(let x=1;x<39;x++){const c=20+Math.sin(y*.42)*2.6,d=Math.abs(x-c);if(Math.abs(y-14)<=1){if(d<3.4)m[y][x]=4}else if(d<1.7)m[y][x]=3;else if(d<2.8&&m[y][x]==1)m[y][x]=0}
  deco(M);M.exits.push({x:3,y:8,to:'fr_ash',tx:35,ty:21},{x:36,y:8,to:'fr_cave',tx:4,ty:9,st38:2,lk:()=>frS()>=6,msg:'굴 앞을 커다란 먹보 달팽이가 막고 있다.'})}
-{const cv=(id,seed,path,o)=>{const m=gen(28,18,seed,{grass:0,water:2,wall:.07,path});for(const[a,b]of[path[0],path[path.length-1]])for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if(m[b+j][a+i]!=4)m[b+j][a+i]=0;const C=CVT39.fire;return mk0(id,{m,cave:1,cv39:'fire',cs39:true,vig:C[1],gr:C[2],gr2:C[3],pc:C[4],bgm:'cave',tx:['stone','volcanic','cpath','lava'],...o})};
+{const cv=(id,seed,path,o)=>{const m=gen(28,18,seed,{grass:0,water:2,wall:.07,path});for(const[a,b]of[path[0],path[path.length-1]])for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if(m[b+j][a+i]!=4)m[b+j][a+i]=0;const C=CVT39.fire;return mk0(id,{m,cave:1,hot39:1,cv39:'fire',cs39:true,vig:C[1],gr:C[2],gr2:C[3],pc:C[4],bgm:'cave',tx:['stone','volcanic','cpath','lava'],...o})};
  const A=cv('fr_cave',423,[[3,9],[9,9],[9,4],[18,4],[18,13],[24,13]]),D=cv('fr_cave2',431,[[3,5],[10,5],[10,12],[19,12],[19,7],[23,7]]);
  A.exits.push({x:3,y:9,to:'fr_creek',tx:35,ty:8,st38:1},{x:24,y:13,to:'fr_cave2',tx:4,ty:5,st38:2});D.exits.push({x:3,y:5,to:'fr_cave',tx:23,ty:13,st38:1})}
 /* ----- 사람 ----- */
-const V=MAPS.fr_vil,ob=(M,o)=>{M.npcs.push(o);return o},last=n=>n.split(' ').pop();
+const V=MAPS.fr_vil;
 man(V,'fr_elder',12,12,()=>frElder());man(V,'fr_keeper',21,20,()=>frKeeper());man(V,'fr_smithman',10,20,()=>frSmith());man(V,'fr_trader',20,10,async()=>{await shop34('fire')});
-man(V,'fr_kid',15,23,async()=>{const s=frS();await talk([s<1?'불티: 오늘 성년식이지? 화롱 할머니가 아까부터 기다리셔!':s<5?'불티: 늑돌이는 불씨골에서만 태어나. 배를 쓸어 주면 꼬리에서 불티가 튀어!':s<7?'불티: 개울 돌다리는 밟아도 안 뜨거워. 용암만 조심하면 돼.':s<9?'불티: 불꽃이 다시 춤춘다! 나도 크면 사냥꾼 할래.':'불티: 밖에 나가면 다른 부족도 있다며? 물 위에 집을 짓는 부족도 있대!'])});
-ob(V,{x:25,y:15,n:'쉬어 가는 집',ob:'fr_tag',hy:70,v34:'fr_inn',f:async()=>{log('따뜻한 돌침대와 짐승 우리가 있다.');const i=await choose(['쉬어 간다','펫 보관소','닫기']);if(i==0){healAll();snd('heal');await talk(['따끈한 돌침대에서 푹 쉬었다. 모두 기운을 되찾았다!']);save();hud()}else if(i==1)await boxWin('쉬어 가는 집')}});
-{const n=ob(V,{x:24,y:21,n:'새 석상',ob:'fly36',tall:96,hy:112,fly:'fire',v34:'fly_fire',f:async function(){const id=await flyPick('fire');if(id)await flyTo(id)}});V36.fly.fire={n:FRD.vil,d:'바다 건너 불의 땅, 잿불 부족의 마을. 하루 한 번 「첫 불 지키기」'};if(V36.fly.start)V36.fly.start.d='네 부족이 만나는 가운데 땅. 촌장, 병원, 상점, 은행이 있다';T36.fly.fire={to:[21,23],at:[n.x,n.y],npc:n}}
+man(V,'fr_kid',15,23,async()=>{const s=frS();await talk([s<1?'불티: 오늘 성년식이지? 화롱 할머니가 아까부터 기다리셔!':s<5?'불티: 불빛 늑돌이는 불씨골에서만 태어나. 배를 쓸어 주면 꼬리에서 불티가 튀어!':s<7?'불티: 개울 돌다리는 밟아도 안 뜨거워. 용암만 조심하면 돼.':s<9?'불티: 불꽃이 다시 춤춘다! 나도 크면 사냥꾼 할래.':'불티: 밖에 나가면 다른 부족도 있다며? 물 위에 집을 짓는 부족도 있대!'])});
+inn(V,25,15,70,'fr_inn','따뜻한 돌침대와 짐승 우리가 있다.','따끈한 돌침대에서 푹 쉬었다. 모두 기운을 되찾았다!');
+bird(V,24,21,'바다 건너 불의 땅, 잿불 부족의 마을. 하루 한 번 「첫 불 지키기」');
 // 불씨 돌 셋, 개울의 먹보, 굴의 어미
 [[9,23],[17,10],[30,24]].forEach(([x,y],i)=>{const at=cvSpot(MAPS.fr_ash,x,y);if(at)ob(MAPS.fr_ash,{x:at[0],y:at[1],n:'불씨 돌',ob:'fr_stone',hy:56,v34:'fr_st'+i,st:i,f:()=>frStone(i),hide:()=>frS()!=3||(S.fl.fs|0)>>i&1})});
 {const q=FRD.glut,at=cvSpot(MAPS.fr_creek,33,9,{path:0})||[33,9];FRN.glut=ob(MAPS.fr_creek,{x:at[0],y:at[1],n:'먹보 달팽이',mon:q.sp,ms:2.4,lh:86,v34:'fr_glut',f:()=>frGlut(),hide:()=>frS()!=5})}
 {const q=FRD.mother,at=cvSpot(MAPS.fr_cave2,22,8,{path:0})||[22,8];FRN.mother=ob(MAPS.fr_cave2,{x:at[0],y:at[1],n:'성난 뿔풍이',mon:q.sp,ms:2.4,lh:96,v34:'fr_mother',f:()=>frMother(),hide:()=>frS()!=6})}
 V34.shop.fire=FRD.shop;
-/* ----- 들판의 바위와 나무 ----- 테두리에는 큰 것, 안에는 작은 것 */
-{const o0=obj;obj=function(c,M,t,x,y,cx,cy,sc){if(!M.fr39||M.cv39)return o0(c,M,t,x,y,cx,cy,sc);if(t!=1)return;const h=hash(x*3+7,y*5+1),w=M.m[0].length,e=M.m.length,A1=(k,W1)=>{const n='o_fr_'+k;if(CUST[n])A(c,n,cx,cy+6,W1/FRZ[k][0],hash(y+2,x+9)<.5)};
- if(B)return A1(['rock','sapling','crag','bush','rock','crack','sapling','rock','bush'][x%9],[70,86,150,100,64,130,80,74,96][x%9]*sc/1.3);
- if(x<=0||y<=0||x>=w-1||y>=e-1){if((x+y)%2||M.sea39&&(M.sea39(x,y)||M.sea39(x,y-1)))return;return A1(h<.42?'crag':h<.56?'crack':'tree',h<.56?168+h*80:210+h*50)}
- return h<.3?A1('rock',74):h<.5?A1('sapling',84):h<.72?A1('bush',94):h<.88?A1('crack',118):A1('crag',132)}}
-/* ----- 집과 화로 ----- */
-const frDraw=(L,tm)=>{const M=MAPS[S.map];if(!M.fr39)return;const VW=W/ZM,VH=H/ZM,X0=HP37.x,Y0=HP37.y;for(const o of M.fr){const[cx,cy]=iso(o.x,o.y),X=cx+cam.x,Y=cy+cam.y+o.oy,hw=o.w*.56;if(X<-hw||X>VW+hw||Y<-12||Y>VH+o.h)continue;L.push({d:o.x+o.y+o.dd,f:()=>{if(!CUST[o.k])return;const y=cy+o.oy,hid=o.h>100&&Math.abs(X0-cx)<o.w*.4&&Y0<cy-4&&Y0>y-o.h*.92;if(o.gl&&!reduce)frGlow(cx,y+o.gl[0]*.35,o.gl[1],o.gl[2]*(o.h>150?frHot():1),tm+o.x*70);if(hid)g.globalAlpha=.5;A(g,o.k,cx,y,o.s,o.fl);g.globalAlpha=1;if(o.k=='o_fr_hearth'&&!reduce&&frHot()>.6)frSpark(cx,y-108,tm)}})}},
- frHot=()=>{const s=frS();return s>1&&s<8?.35:1},
- frGlow=(x,y,r,a,tm)=>{g.save();g.globalCompositeOperation='lighter';g.globalAlpha=a*(.3+.05*Math.sin(tm/170)+.04*Math.sin(tm/73));g.drawImage(glowOf('255,140,50'),x-r,y-r*.62,r*2,r*1.24);g.restore()},
- frSpark=(x,y,tm)=>{for(let i=0;i<9;i++){const p=((tm/(1500+i*110)+i*.37)%1+1)%1,a=x+Math.sin(tm/420+i*2.1)*(8+p*20)+(hash(i,3)-.5)*56,b=y-p*92;g.globalAlpha=Math.sin(p*Math.PI)*.95;g.fillStyle=i%3?'#ffb53c':'#ffe88a';const z=2.6*(1-p*.5);g.fillRect(a-z/2,b-z/2,z,z)}g.globalAlpha=1};
-{const d0=CRW.draw;CRW.draw=(L,tm,vis)=>{d0&&d0(L,tm,vis);frDraw(L,tm)}}
-{const o0=obDraw;obDraw=function(c,n,x,y,tm){if(n.ob=='fr_tag')return label(c,n.n,x,y-40);if(n.ob=='fr_stone'){if(CUST.o_fr_crack)A(c,'o_fr_crack',x,y+6,104/FRZ.crack[0]);const a=reduce?.6:.5+.5*Math.sin(tm/300);c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.3+.3*a;c.drawImage(glowOf('255,150,50'),x-46,y-52,92,74);c.restore();label(c,n.n,x,y-58);return}return o0(c,n,x,y,tm)}}
-/* ----- 받기와 비우기 ----- */
-const TX={fr_vil:['dirt','rock','fr_pave','lava'],fr_ash:['fr_ash','stone','cv_firep',IM.sea?'sea':'water'],fr_creek:['stone','fr_ash','cv_firep','lava']},KS=Object.keys(FRZ).map(k=>'o_fr_'+k).concat(Object.keys(FRP).map(k=>'h_'+k),'neukdae_f');
-FR39.tex=()=>FR39.tx||(FR39.tx=Promise.all(['fr_ash','fr_pave','cv_firep'].map(n=>IM[n]?1:uiImg(`${EXTD}textures/${n}.jpg`).then(im=>{if(!im)throw n;IM[n]=im}))).then(()=>{for(const k in TX){const M=MAPS[k];M.tx=TX[k];M.bk=M.bp=null;SC.delete('mm'+k)}return true}).catch(e=>{console.warn('불씨골 바닥',e);FR39.tx=null;return false}));
-FR39.load=ms=>Promise.race([Promise.all([FR39.tex(),EXT.mp.then(()=>Promise.all(KS.map(k=>extNeed(k)))).catch(()=>{})]),new Promise(r=>setTimeout(r,ms||9000))]);
-setInterval(()=>{try{if(!S||!S.map||B)return;const at=frAt();if(at)FR39.tex();for(const k of['fr_vil','fr_ash','fr_creek','fr_cave','fr_cave2'])if(k!=S.map&&MAPS[k].bk){MAPS[k].bk.c.width=1;MAPS[k].bk=null}
- if(!at&&LZ!==null&&mode=='map'&&!window.VLBAKE&&!window.BAKE38){let n=0;for(const k in LZ){if(!/^(o|h)_fr_/.test(k))continue;const q=CUST0[k];if(q&&q.ext&&LZU.n-(q.u||0)>34&&n++<6)lzDrop(k)}}}catch(e){}},1500);
-/* ----- 드나들기 ----- */
-const VEIL=mkEl('div'),VT=mkEl('b');VEIL.id='fr39';VEIL.append(VT);{const e=mkEl('style');e.textContent=`#fr39{position:absolute;inset:0;z-index:60;pointer-events:none;opacity:0;transition:opacity .4s ease;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 62%,#b4431c 0%,#5c1d10 45%,#1c0a08 100%)}#fr39.on{opacity:1;pointer-events:auto}#fr39 b{font:400 26px 'Jua',sans-serif;color:#ffd98a;letter-spacing:.04em;text-shadow:0 2px 0 #3a1208}@media (prefers-reduced-motion:reduce){#fr39{transition:none}}`;document.head.append(e)}stage.append(VEIL);
-FR39.go=async function(map,x,y,t,why){path=[];dest=null;held=null;JD=null;if(typeof stopAll=='function')stopAll();autoSet(0);VT.textContent=t;VEIL.classList.add('on');snd('warp');await sleep(reduce?80:430);if(MAPS[map].fr39)await FR39.load();
- S.map=map;S.x=S.fx=x;S.y=S.fy=y;if(MAPS[map].land)S.map=zkey(x,y)||map;S.dir=0;S.safe=8;mv=null;fol=null;LZP=null;cam.m=null;miniKey='';save();hud();try{aqUI()}catch(e){}await sleep(reduce?60:420);VEIL.classList.remove('on');await sleep(reduce?40:320);if(why!=null)toast(MAPS[S.map].n+(why?'\n'+why:''),why?3400:1600)};
-{const f0=flyTo;flyTo=async function(k,why){if(k!='fire')return f0(k,why);S.seen.fire=1;const[x,y]=T36.fly.fire.to;await FR39.go('fr_vil',x,y,'불씨골',why||'');return true}}
-{const f0=flyOpen;flyOpen=k=>k=='fire'?S.fl.tr=='f'||S.q>=3:frOn()&&frS()<8?false:f0(k)}
-const home=()=>{const p=typeof wpt=='function'?wpt(WD.start):[4,10];return landNear(p[0],p[1])};{const e=MAPS.fr_ash.exits.find(e=>e.to=='village'),p=home();e.tx=p[0];e.ty=p[1]}
-{const s0=stepTo;stepTo=function(x,y,tm){const M=MAPS[S.map];if(M.fr39){const e=M.exits.find(e=>e.x==x&&e.y==y);if(e&&e.lk&&!e.lk()){path=[];held=null;JD=null;if(window.AQ&&AQ.on)aqStop(e.msg);else say([e.msg]);return}}return s0(x,y,tm)}}
-// 지면 첫 불 곁으로 돌아온다 (전투가 끝나는 자리에서 부른다)
-FR39.lose=a=>{if(!MAPS[a]||!MAPS[a].fr39)return;S.map='fr_vil';S.x=20;S.y=22};
+/* ----- 화로 ----- 첫 불이 약해진 동안(2~7단계)은 빛이 여리다 */
+const frHot=T.hot=()=>{const s=frS();return s>1&&s<8?.35:1};
+T.fx=(o,cx,y,tm)=>{if(o.k!='o_fr_hearth'||frHot()<=.6)return;y-=108;for(let i=0;i<9;i++){const p=((tm/(1500+i*110)+i*.37)%1+1)%1,a=cx+Math.sin(tm/420+i*2.1)*(8+p*20)+(hash(i,3)-.5)*56,b=y-p*92;g.globalAlpha=Math.sin(p*Math.PI)*.95;g.fillStyle=i%3?'#ffb53c':'#ffe88a';const z=2.6*(1-p*.5);g.fillRect(a-z/2,b-z/2,z,z)}g.globalAlpha=1};
+T.ob={fr_stone:(c,n,x,y,tm)=>{if(CUST.o_fr_crack)A(c,'o_fr_crack',x,y+6,104/T.Z.crack[0]);const a=reduce?.6:.5+.5*Math.sin(tm/300);c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.3+.3*a;c.drawImage(glowOf('255,150,50'),x-46,y-52,92,74);c.restore();label(c,n.n,x,y-58)}};
 /* ----- 이야기 ----- */
-// hold: 받은 장비를 바로 장착하지 않는다 (가이드 퀘스트가 직접 장착하게 이끈다)
-function frUp(n,r,hold){S.fl.f0=n;const w={...r,xp:qXp()};rwd(w);if(!hold)wearUp(w);snd('level');save();hud();try{aqUI()}catch(e){}}
-const frFight=(q,o)=>syFight([q.sp],{lv:Math.max(q.lv-1,Math.min(q.lv+1,S.hero.lv)),hp:q.t.hp,atk:q.t.atk,z:S.map,...o});
+const frUp=trUp,frFight=trFight,frLeft=FR39.left,frCnt=FR39.cnt;
 async function frElder(){const s=frS();
- if(s==0){await talk(['화롱: 왔구나, 나루야. 오늘은 네가 사냥꾼이 되는 날이란다.','화롱: 우리 잿불 부족은 세상의 「첫 불」을 지켜 왔지. 저 화로의 불이 바로 그 불이야.','화롱: 이 늑돌이가 너와 함께 불을 지키고 싶다는구나.']);if(!S.fl.st0){const p0=ST38.pet;if(SP[FRD.pet])ST38.pet=FRD.pet;try{await starterWin()}finally{ST38.pet=p0}}mode='talk';ui();
+ if(s==0){await talk(['화롱: 왔구나, 나루야. 오늘은 네가 사냥꾼이 되는 날이란다.','화롱: 우리 잿불 부족은 세상의 「첫 불」을 지켜 왔지. 저 화로의 불이 바로 그 불이야.','화롱: 이 늑돌이가 너와 함께 불을 지키고 싶다는구나.']);await trPet(T);
   await talk(['화롱: 좋은 눈빛이구나. 나무 몽둥이와 가죽옷을 가방에 넣어 두었다. 둘 다 장착하고 나서거라.',`화롱: 아래쪽 뼈 문을 나서면 잿빛 들이란다. ${FRD.wins}번만 이기고 돌아오너라.`]);S.fl.f0=1;S.fl.fw=0;save();tip('mark')}
  else if(s==1){if((S.fl.fw|0)<FRD.wins)await talk([`화롱: 잿빛 들에서 늑돌이와 손발을 맞춰 보거라. (${S.fl.fw|0}/${FRD.wins})`]);else{await talk(['화롱: 벌써 이만큼 해냈구나! 장하다. 이제 몽둥이 대신 이 돌도끼를 쓰거라.','휘익… 화로의 불길이 갑자기 잦아들었다.','화롱: 이런, 첫 불이 약해지다니… 태어나 처음 보는 일이야. 불지기 온이에게 가 보거라. 화로 곁에 있을 게다.']);frUp(2,FRD.rw.hunt);gotBar(FRD.rw.hunt)}}
  else if(s==8){await talk(['화롱: 첫 불이 되살아났구나! 네가 해냈어, 나루야.','화롱: 하지만 불기운을 끌어간 것은 따로 있다. 붉은 산의 주인 타오름이 깨어나 온 땅의 불기운을 모으고 있어.','화롱: 바다 건너 돌바람 마을로 가거라. 네 원소의 부족이 만나는 곳이란다. 이 뼈창이 너를 지켜 줄 게다.']);
-  S.kills=Math.max(S.kills|0,6);S.fl.e1=4;S.fl.thf=4;S.fl.m1=0;S.fl.ms=0;S.fl.mp=0;S.q=Math.max(S.q,3);frUp(9,FRD.rw.leave);gotBig({...FRD.rw.leave},()=>{});await sleep(60);await frAsk()}
- else if(s==9&&S.fl.tr=='f')await frAsk();
+  await trDone(T,FRD.rw.leave)}
+ else if(s==9&&S.fl.tr=='f')await trAsk(T);
  else if(s==9)await talk(['화롱: 먼 길을 왔구나. 여기는 잠든 화산 속 불씨골, 잿불 부족의 마을이란다.','화롱: 밤이면 짐승들이 첫 불을 노린단다. 불지기 온이를 도와주면 고맙겠구나.']);
  else await talk([['','','화롱: 불지기 온이가 화로 곁에 있을 게다.','화롱: 온이가 말한 불씨 돌은 잿빛 들에 있단다.','화롱: 대장장이 모루에게 들렀느냐? 집 왼쪽에 있단다.','화롱: 불씨 개울은 잿빛 들 끝에 있다. 먹보 달팽이를 조심하거라.','화롱: 불숨 굴 안쪽으로 가 보거라. 약초를 넉넉히 챙기고.','화롱: 어서 온이에게 불숨을 가져다주거라!'][s]]);save()}
-async function frAsk(){mode='talk';ui();log('화롱: 돌바람 마을까지 하얀 새가 데려다줄 게다. 떠날 준비가 되었느냐?');const i=AQ.on?0:await choose(['돌바람 마을로 간다','조금 더 있다 간다']);if(i!=0){await talk(['화롱: 준비가 되면 말하거라. 「새 석상」이나 잿빛 들 물가의 배로도 갈 수 있단다.']);return}const p=home();await FR39.go('village',p[0],p[1],'돌바람 마을',null);mode='talk';ui();await frLand()}
-async function frLand(){if(!S.fl.fh){S.fl.fh=1;save();await talk(['돌바람 대륙의 돌바람 마을. 네 원소의 부족이 만나는 가운데 땅이다.','화롱 할머니의 말대로 이곳 하늘에도 붉은 산의 재가 날린다. 먼저 약초꾼을 찾아가 보자.','불의 땅에는 새 석상이나 메뉴의 「마을 이동」으로 언제든 돌아갈 수 있다.'])}}
-// 배: 잿빛 들의 물가에서 돌바람 대륙으로
-{const a0=arrive;arrive=function(){const M=MAPS[S.map],e=M.fr39&&M.exits.find(e=>e.boat&&e.x==S.x&&e.y==S.y);if(!e)return a0.apply(this,arguments);path=[];dest=null;held=null;JD=null;mode='talk';ui();FR39.go('village',e.tx,e.ty,'배를 타고 돌바람 대륙으로',null).then(async()=>{mode='talk';ui();if(S.fl.tr=='f')await frLand();mode='map';ui();idle();toast('돌바람 마을')})}}
 async function frKeeper(){const s=frS();
  if(s==2){await talk(['온이: 큰일이야, 첫 불이 자꾸 작아져. 장작을 아무리 넣어도 소용없어.',`온이: 잿빛 들에 빛이 새어 나오는 「불씨 돌」이 있어. ${FRD.need}개만 찾아다 줄래?`,'온이: 이제 전투가 손에 익었지? 「자동」을 켜면 펫과 알아서 싸울 수 있어. 가는 길에 짐승도 한 마리 더 벗으로 삼아 봐!']);S.fl.f0=3;S.fl.fs=0;snd('buy');save();hud();try{aqUI()}catch(e){}return}
  if(s==3){const n=frCnt();if(n<FRD.need)await talk([`온이: 불씨 돌은 잿빛 들에서 붉게 빛나고 있어. (${n}/${FRD.need})`]);else{await talk(['온이: 고마워! 자, 넣는다…','불씨 돌이 화로 안에서 타닥타닥 튀었다. 하지만 불꽃은 조금밖에 자라지 않았다.','온이: 이걸로는 며칠뿐이야. 불숨 굴에서 올라오던 뜨거운 바람이 끊긴 게 틀림없어.','온이: 굴로 가려면 개울을 건너야 해. 먼저 모루 아저씨에게 새 도끼를 부탁해!']);frUp(4,gOwn('arm','hide')?FRD.rw.stone:{...FRD.rw.stone,gear:[['arm','hide']]})}return}
@@ -7212,9 +7291,7 @@ async function frKeeper(){const s=frS();
 async function frSmith(){if(frS()==4){if(!S.fl.f0m&&!gOwn('wep','flintaxe')){await talk(['모루: 온이가 보냈다고? 어디 보자… 이 도끼로는 어림도 없지.','모루: 재료는 내가 주마. 사냥꾼이라면 제 무기는 제 손으로 두드릴 줄 알아야지!']);S.fl.f0m=1;rwd(FRD.rw.make);snd('buy');save();hud();gotBar(FRD.rw.make);try{aqUI()}catch(e){}}if(!gOwn('wep','flintaxe'))await craftWin('모루','wep');mode='talk';ui();await frMade();return}await forgeWin('모루')}
 // 부싯돌 도끼를 만들었으면 다음 이야기로 (퀘스트 칸에서 연 제작 창을 닫을 때도 부른다)
 async function frMade(){if(frS()!=4||!gOwn('wep','flintaxe'))return;await talk(['모루: 하하, 첫 솜씨치고 훌륭하구나!','모루: 개울 건너 굴 앞에 먹보 달팽이가 눌러앉았다. 불씨를 찾는 짐승들까지 몰려들어 야단이야.','모루: 개울의 짐승 무리부터 몰아내고, 먹보도 쫓아내 다오.']);frUp(5,FRD.rw.axe);gotBar(FRD.rw.axe)}
-const frWin=(k,z)=>`${MAPS[z].n}의 짐승 무리 몰아내기 (${Math.min(FRD.herd,S.fl[k]|0)}/${FRD.herd})`,frLeft=k=>(S.fl[k]|0)<FRD.herd;
-const frCnt=()=>{let n=0;for(let i=0;i<3;i++)n+=(S.fl.fs|0)>>i&1;return n};
-async function frStone(i){if(frS()!=3||(S.fl.fs|0)>>i&1)return;await talk(['돌 틈에서 따뜻한 불씨 돌을 꺼냈다!']);S.fl.fs=(S.fl.fs|0)|1<<i;snd('level');save();hud();try{aqUI()}catch(e){}if(frCnt()>=FRD.need)await talk(['불씨 돌을 다 모았다. 온이에게 가져다주자.'])}
+const frStone=i=>frS()==3?FR39.bit(i,['돌 틈에서 따뜻한 불씨 돌을 꺼냈다!'],['불씨 돌을 다 모았다. 온이에게 가져다주자.']):0;
 async function frGlut(){if(frS()!=5)return;if(frLeft('f0c')){await talk([`먹보 달팽이 둘레에 짐승들이 잔뜩 몰려 있다. 개울의 짐승부터 몰아내자. (${S.fl.f0c|0}/${FRD.herd})`]);return}await talk(['커다란 달팽이가 용암 가의 불씨를 우물우물 먹고 있다.']);if(!await frFight(FRD.glut,{bz:2.1,name:'먹보 달팽이',it:'먹보 달팽이가 껍데기를 세웠다!',sk:[{kind:'atk',w:3},{n:'불씨 뱉기',kind:'all',m:.7,w:1},{n:'껍데기 굴리기',kind:'one',m:1.4,charge:'껍데기 속으로 쏙 들어간다…',w:1}]})){await talk(['달팽이가 다시 불씨를 먹기 시작했다. 체력을 채우고 다시 오자.']);return}
  await talk(['달팽이는 불씨를 토해 내고 느릿느릿 개울로 돌아갔다.','굴 안에서 구슬픈 울음소리가 들려온다…']);frUp(6,FRD.rw.glut,1);gotBar(FRD.rw.glut)}
 async function frMother(){if(frS()!=6)return;if(frLeft('f0v')){await talk([`굴 안에 짐승 떼가 가득해 다가갈 수 없다. 불숨 굴의 짐승부터 몰아내자. (${S.fl.f0v|0}/${FRD.herd})`]);return}await talk(['굴이 무너져 바람길이 막혔다. 그 앞에서 뿔풍이가 거칠게 울부짖는다.','돌 더미 아래 새끼가 갇혀 있다! 하지만 어미는 다가오는 모두를 적으로 여긴다.']);if(!await frFight(FRD.mother,{bz:2.2,name:'성난 뿔풍이',it:'성난 뿔풍이가 땅을 박찼다!',sk:[{kind:'atk',w:3},{n:'뜨거운 콧김',kind:'all',m:.75,w:1},{n:'큰 뿔 들이받기',kind:'one',m:1.5,charge:'뿔을 낮추고 힘을 모은다…',w:1}]})){await talk(['어미 뿔풍이는 아직도 새끼 곁을 지키고 있다. 체력을 채우고 다시 오자.']);return}
@@ -7223,49 +7300,143 @@ async function frMother(){if(frS()!=6)return;if(frLeft('f0v')){await talk([`굴 
 // 첫 불 지키기: 하루 한 번, 세 무리. 무리 사이에 조금 쉰다. 지면 그날 다시 할 수 있다
 async function frGuard(){const G=FRD.guard,L=G.t.filter(k=>SP[k]),lv=Math.max(5,S.hero.lv);for(let i=0;i<G.n.length;i++){const f=Array.from({length:G.n[i]},()=>pick(L));if(!await syFight(f,{lv:lv-2+(i>1?1:0),hp:G.hp+lv/150,atk:G.atk+lv/400,z:'fr_vil',it:`${i+1}번째 무리가 첫 불로 달려든다!`,name:'첫 불을 노리는 무리'})){S.map='fr_vil';await talk(['온이: 괜찮아? 불은 내가 지켰어. 숨 돌리고 다시 해 보자.']);return}for(const u of[S.hero,...S.pets])if(u.hp>0){const m=st(u).mhp;u.hp=Math.min(m,Math.round(u.hp+m*G.heal))}hud()}
  S.fl.fg=today();const w={...G.rw,sh:G.sh*lv,xp:Math.round(qXp()*.6)};rwd(w);snd('level');save();hud();await talk(['온이: 해냈다! 첫 불이 한 번도 흔들리지 않았어. 이건 부족의 선물이야.']);let g=null;if(!S.dex[FRD.pet]&&SP[FRD.pet]&&(g=petGive(FRD.pet,1))){save();hud();await talk(['꼬리에 불티를 단 늑돌이 한 마리가 졸졸 따라온다. 함께 가고 싶은 모양이다!'])}gotBig(g?{...w,pet:[[FRD.pet,1]]}:w,()=>{})}
-// 첫 사냥: 이긴 전투를 센다
-{const b0=battle;battle=async function(f,boss,opt){const at=S.map,r=await b0(f,boss,opt);if(r=='win'&&frS()==1&&at=='fr_ash'&&!(opt&&opt.id)&&(S.fl.fw|0)<FRD.wins){S.fl.fw=(S.fl.fw|0)+1;save();hud();if(S.fl.fw>=FRD.wins)setTimeout(()=>toast('손발이 척척 맞는다! 족장 화롱에게 돌아가자.',2800),700)}
- if(r=='win'&&!(opt&&opt.id))for(const[s,k,z,l,t]of[[5,'f0c','fr_creek',4,'개울이 조용해졌다! 이제 먹보 달팽이를 쫓아내자.'],[6,'f0v','fr_cave',6,'짐승 떼가 물러났다! 굴 안쪽으로 가 보자.']])if(frS()==s&&at==z&&frLeft(k)){S.fl[k]=(S.fl[k]|0)+1;save();hud();if(!frLeft(k)){const w={...FRD.rw[k=='f0c'?'fc':'fv'],xp:Math.max(qXp(),frTo(l))};rwd(w);wearUp(w);save();hud();setTimeout(()=>{toast(t,2800);gotBar(w)},700)}}return r}}
-// 그 레벨까지 모자란 경험치 (한 번에 한 레벨 남짓까지만)
-const frTo=n=>{const h=S.hero;let x=-h.xp;for(let l=h.lv;l<n;l++)x+=need(l);return h.lv<n?Math.min(x,Math.round(need(h.lv)*1.4)):0};
-// 이야기를 하는 동안 개울과 굴의 짐승은 나보다 한 레벨 넘게 높지 않다
-{const w0=wild;wild=function(M){const fs=w0(M);if(!frOn()||!/^fr_(creek|cave)/.test(S.map))return fs;return fs.map(f=>{if(f.lv<=S.hero.lv+1)return f;const n=mk(f.id,S.hero.lv+1);n.w=1;n.t=f.t;n.hp=st(n).mhp;return n})}}
-/* ----- 목표, 화살표, 느낌표, 자동 진행 ----- */
-const frMap=n=>Object.keys(MAPS).find(k=>MAPS[k].fr39&&MAPS[k].npcs.includes(n));
-function frPlan(){const s=frS(),N=FRN,to=(n,txt,o)=>({to:n,txt,...o}),G=window.GD39&&GD39.now();if(G)return G;switch(s){case 0:return to(N.fr_elder,'족장 화롱에게 가기');case 1:return(S.fl.fw|0)<FRD.wins?{hunt:'fr_ash',txt:`잿빛 들에서 짐승과 싸워 이기기 (${S.fl.fw|0}/${FRD.wins})`}:to(N.fr_elder,'족장 화롱에게 돌아가기');case 2:return to(N.fr_keeper,'불지기 온이에게 가기');
-  case 3:{const n=MAPS.fr_ash.npcs.filter(q=>q.ob=='fr_stone'&&!q.hide()).sort((a,b)=>Math.hypot(a.x-S.x,a.y-S.y)-Math.hypot(b.x-S.x,b.y-S.y))[0];return n&&frCnt()<FRD.need?to(n,`잿빛 들에서 불씨 돌 찾기 (${frCnt()}/${FRD.need})`):to(N.fr_keeper,'온이에게 불씨 돌 가져다주기')}
-  case 4:return to(N.fr_smithman,'대장장이 모루에게 가기');case 5:return frLeft('f0c')?{hunt:'fr_creek',txt:frWin('f0c','fr_creek')}:to(N.glut,'불씨 개울의 먹보 달팽이 쫓아내기',{boss:1});case 6:return frLeft('f0v')?{hunt:'fr_cave',txt:frWin('f0v','fr_cave')}:to(N.mother,'불숨 굴 안쪽 살펴보기',{boss:1});case 7:return to(N.fr_keeper,'온이에게 불숨 가져다주기');case 8:return to(N.fr_elder,'족장 화롱에게 알리기')}return null}
-FR39.plan=frPlan;FR39.made=frMade;FR39.s=frS;FR39.guard=frGuard;
-// 불의 땅 안에서 다음에 밟을 문. 'land' 는 돌바람 대륙
-function frHop(to){const Q=[[S.map,null]],seen=new Set([S.map]);for(const[m,f]of Q)for(const e of MAPS[m].exits){const k=MAPS[e.to].fr39?e.to:'land';if(seen.has(k)||e.lk&&!e.lk())continue;seen.add(k);const h=f||e;if(k==to)return h;if(k!='land')Q.push([k,h])}return null}
-{const g0=goal;goal=function(){const p=frOn()&&frPlan();return p?`[불의 부족] ${p.txt}`:g0()}}
-{const l0=landGuide;landGuide=function(){if(!frAt())return l0();const p=frOn()?frPlan():S.fl.tr=='f'&&S.q>=3&&!inC2()?{land:1}:null;if(!p||p.gd&&!p.hunt)return null;const m=p.land?'land':p.hunt||frMap(p.to);return m==S.map?p.to||null:frHop(m)}}
-{const m0=marks;marks=function(){if(!frAt())return m0();const o=new Map(),p=frOn()?frPlan():null;if(p&&p.to&&p.to.p)o.set(p.to.n,[1,3,7,8].includes(frS())?'ready':'new');if(!frOn()&&S.fl.fg!=today())o.set(FRN.fr_keeper.n,'new');return o}}
-{const m0=aqMain;aqMain=function(){return frOn()&&frPlan()||m0()}}
-{const t0=aqTo;aqTo=function(map,x,y,npc){const M=MAPS[S.map],T=map&&MAPS[map]&&MAPS[map].fr39;if(!M.fr39)return T?false:t0(map,x,y,npc);if(T&&map==S.map)return aqWalk(M,x,y,npc);const e=frHop(T?map:'land');return!!e&&aqWalk(M,e.x,e.y)}}
-/* ----- 지도 창 ----- 세계 지도의 돌바람 대륙 옆 바다에 불의 땅을 놓는다. 섬 그림은 게임 그림을 줄여 만든 것(tools/art_v12/island.py) */
-FR39.n='불의 땅';FR39.open=k=>!!((S.fl.tr=='f'||flyOpen('fire'))&&(k=='fr_creek'?frS()>=5:/cave/.test(k)?frS()>=6:1));
-const ISL={x:.605,y:.722,w:720/1881,h:290/1059,im:null,p:null},aff=(a,b,c)=>{const[[x0,y0],[u0,v0]]=a,[[x1,y1],[u1,v1]]=b,[[x2,y2],[u2,v2]]=c,D=(x1-x0)*(y2-y0)-(x2-x0)*(y1-y0);return(x,y)=>{const p=((x-x0)*(y2-y0)-(x2-x0)*(y-y0))/D,q=((x1-x0)*(y-y0)-(x-x0)*(y1-y0))/D;return[u0+p*(u1-u0)+q*(u2-u0),v0+p*(v1-v0)+q*(v2-v0)]}},
- IAT={fr_vil:(x,y)=>[165+(x-y)*4.6,144+(x+y-36)*3],fr_ash:aff([[3,18],[226,206]],[[36,21],[448,184]],[[27,7],[402,58]]),fr_creek:aff([[3,8],[436,184]],[[36,8],[574,170]],[[20,0],[528,112]]),fr_cave:()=>[582,158],fr_cave2:()=>[592,118]};
-{const w0=landWorld;landWorld=function(c){w0(c);if(contOf(MCY)!=1)return;if(!ISL.im){if(!ISL.p)ISL.p=uiImg('assets/maps/fire_land.webp').then(im=>{ISL.im=im;if(!im)ISL.p=null;return im});ISL.p.then(im=>{if(im&&c.isConnected)landWorld(c)});return}
- const w=c.width,h=c.height,x=c.getContext('2d'),X0=ISL.x*w,Y0=ISL.y*h,W1=ISL.w*w,H1=ISL.h*h,{lab,dot}=landPen(x,w),P=(a,b)=>[X0+a/720*W1,Y0+b/290*H1],know=S.fl.tr=='f'||S.seen&&S.seen.fire;x.drawImage(ISL.im,X0,Y0,W1,H1);
- {const[a,b]=P(165,196);dot(a,b,know?'#ffe066':'rgba(255,255,255,.6)',know?7:5);lab(a,b+24,know?FRD.vil:'?',know?'#fff':'#efe6d2',know?19:17)}{const[a,b]=P(582,168);dot(a,b,FR39.open('fr_cave')?'#6fe6ff':'#8a8f96',7);if(know)lab(a,b+25,MAPS.fr_cave.n,'#c8f4ff',17)}{const[a,b]=P(385,268);lab(a,b,'불의 땅','#ffd98a',21)}
- if(frAt()){const[u,v]=IAT[S.map](S.x,S.y),[a,b]=P(u,v);dot(a,b,'#fff',10);dot(a,b,'#e2452c',7);lab(a,b-16,'나','#ffe066',22)}}}
-// 「이 지역」: 지금 있는 땅을 실제 바닥과 물건 그림으로 작게 그린다 (굴은 예전 방식)
-{const a0=areaMap;areaMap=function(c){const M=MAPS[S.map];if(!M.fr39||M.cave)return a0(c);const mw=M.m[0].length,mh=M.m.length,w=660,k0=w/((mw+mh)*32),h=Math.round((mw+mh)*16*k0+36),k=k0*(M.no39?1.42:1),x=c.getContext('2d');c.width=w;c.height=h;if(!M.bk)M.bk=bake(M);const ox=M.no39?w/2:mh*32*k,oy=M.no39?h/2-(mw+mh)*8*k+14:26,L=[];x.fillStyle='#241812';x.fillRect(0,0,w,h);x.save();x.translate(ox,oy);x.scale(k,k);x.imageSmoothingEnabled=true;x.drawImage(M.bk.c,-M.bk.ox,-M.bk.oy,M.bk.w,M.bk.h);
- for(let y=-1;y<=mh;y++)for(let i=-1;i<=mw;i++)if(M.m[y]?.[i]===1){const[X,Y]=iso(i,y);L.push([i+y,()=>obj(x,M,1,i,y,X,Y,1.3)])}for(const o of M.fr){if(o.rg)continue;const[X,Y]=iso(o.x,o.y);L.push([o.x+o.y+o.dd,()=>CUST[o.k]&&A(x,o.k,X,Y+o.oy,o.s,o.fl)])}L.sort((a,b)=>a[0]-b[0]).forEach(q=>q[1]());x.restore();
- const{lab,dot}=landPen(x,w),at=(a,b)=>{const[X,Y]=iso(a,b);return[ox+X*k,oy+Y*k]};for(const e of M.exits){const[X,Y]=at(e.x,e.y);dot(X,Y,'#6fe6ff',8);lab(X,Y<h-40?Y+27:Y-14,e.lb||MAPS[e.to].n,'#c8f4ff',19)}for(const n of M.npcs)if(!(n.hide&&n.hide())){const[X,Y]=at(n.x,n.y);dot(X,Y,n.ob?'#9fe8ff':'#ffe066',n.ob?6:7);lab(X,Y-12,n.n,'#fff',17)}{const[X,Y]=at(S.x,S.y);dot(X,Y,'#fff',10);dot(X,Y,'#e2452c',7);lab(X,Y+30,'나','#ffe066',22)}
- c.setAttribute('role','img');c.setAttribute('aria-label',`불의 땅 ${M.n} 지도. 지금 동 ${S.x} 남 ${S.y}`)}}
-/* ----- 시작 ----- 시작 화면에서 불의 원소를 고른 새 게임 */
-const frNew=()=>S.q==0&&!S.fl.tr&&!S.fl.st0&&!S.pets.length&&S.hero.lv==1&&!S.fl.rb&&Array.isArray(S.hero.ea)&&S.hero.ea[ELK.indexOf('불')]>0;
-{const n0=newGo;newGo=async function(need,ready){const r=await n0(need,ready);if((need.includes('el')||need.includes('st'))&&frNew()){S.fl.tr='f';S.fl.f0=0;S.seen.fire=1;mode='talk';ui();await FR39.go('fr_vil',18,23,'불의 땅 · 불씨골',null)}return r}}
-{const b0=boot;boot=function(){const r=b0.apply(this,arguments);if(frAt())FR39.tex();return r}}
-FR39.hello=()=>say(['바다 건너 불의 땅. 잠든 화산의 품속에 불씨골이 있다. 오늘은 나루가 처음으로 사냥꾼의 길에 나서는 날이다.','먼저 화로 위쪽 큰 집 앞에 서 있는 족장 화롱을 찾아가 보자. 왼쪽 아래 둥근 패드를 밀거나 땅을 누르면 걸어간다.']);
+T.plan=s=>{const N=FRN,to=(n,txt,o)=>({to:n,txt,...o}),frWin=FR39.herd;switch(s){case 0:return to(N.fr_elder,'족장 화롱에게 가기');case 1:return(S.fl.fw|0)<FRD.wins?{hunt:'fr_ash',txt:`잿빛 들에서 짐승과 싸워 이기기 (${S.fl.fw|0}/${FRD.wins})`}:to(N.fr_elder,'족장 화롱에게 돌아가기');case 2:return to(N.fr_keeper,'불지기 온이에게 가기');
+  case 3:{const n=FR39.near('fr_ash','fr_stone');return n&&frCnt()<FRD.need?to(n,`잿빛 들에서 불씨 돌 찾기 (${frCnt()}/${FRD.need})`):to(N.fr_keeper,'온이에게 불씨 돌 가져다주기')}
+  case 4:return to(N.fr_smithman,'대장장이 모루에게 가기');case 5:return frLeft('f0c')?{hunt:'fr_creek',txt:frWin('f0c','fr_creek')}:to(N.glut,'불씨 개울의 먹보 달팽이 쫓아내기',{boss:1});case 6:return frLeft('f0v')?{hunt:'fr_cave',txt:frWin('f0v','fr_cave')}:to(N.mother,'불숨 굴 안쪽 살펴보기',{boss:1});case 7:return to(N.fr_keeper,'온이에게 불숨 가져다주기');case 8:return to(N.fr_elder,'족장 화롱에게 알리기')}return null};
+T.made=frMade;FR39.guard=frGuard;T.day=()=>S.fl.fg!=today()?FRN.fr_keeper.n:null;FR39.ready(T);
 }
+
+/* ---------- 물의 부족 「물결 부족」 (12-30) ----------
+   함께 쓰는 틀은 v38_tribe.js. 땅: wa_vil 물너울(산호 섬 안쪽 얕은 바다 위의 기둥집), wa_beach 조개 모래벌, wa_coral 산호 숲, wa_cave·wa_cave2 달물 굴. 「물의 땅」은 돌바람 대륙 남서쪽 바다의 섬이고, 새 석상이나 물너울 선착장의 배로 오간다. 자료는 data/v38_water.js
+   마을의 널빤지 다리는 칸 그림이 아니라 deck 이 바닥 그림에 한 번 그려 둔다(널 하나하나). 걸을 수 있는 칸도 같은 모양(DK)에서 만든다
+   이야기 단계 S.fl.f0: 0 첫 펫 1 첫 사냥 2 샘지기 3 막힌 물길 셋 4 배 장인 5 조개 도둑 6 달물 굴 7 샘 되살리기 8 떠나기 9 끝 */
+const WAD=window.V38&&V38.water||null;
+if(WAD&&window.TR39&&window.trMk&&LAND&&W34.ok){
+const T={k:'w',id:'water',p:'wa',el:'물',nm:'물의 부족',vil:WAD.vil,vm:'wa_vil',land:'물의 땅',D:WAD,pet:WAD.pet,home:[18,23],fly:[22,22],lose:[20,22],lost:'정신을 차려 보니 샘 곁이었다. 스톤을 조금 잃어버렸다.',z1:'wa_beach',z2:'wa_coral',sm:'뚝딱',maps:['wa_vil','wa_beach','wa_coral','wa_cave','wa_cave2'],base:{gr:'#ecdcb8',gr2:'#e6cfae',pc:'#e8bda6',bgm:'grass',tx:['sand','dirt','cpath','water'],sh39:'rgba(255,255,255,.62)',c22:'#4fbdb8',bg39:'#2c8fa8'},doll:{skin:'#e8b58a',fur:'#2f62b8',spot:'#f7eeda',hair:'#33304a'},
+ glow:'120,240,255',veil:'radial-gradient(ellipse at 50% 60%,#4fc9c4 0%,#1f6f9c 48%,#0b2742 100%)',rdy:[1,3,7,8],
+ Z:{spring:[538,408],chief:[661,495],gate:[604,416],dock:[577,451],boatm:[575,478],store:[592,476],inn:[610,467],pen:[621,447],tree:[410,367],sapling:[254,290],fan:[429,351],coral:[347,230],crag:[441,237],rock:[320,175],clam:[370,274],weed:[316,309],lamp:[292,335]},
+ P:{wa_elder:['족장 한바다',1.12],wa_boatman:['배 장인 뚝딱',1],wa_keeper:['샘지기 옹달',.98],wa_trader:['상인 망태',1],wa_kid:['꼬마 찰랑',.82]},
+ tx:{wa_vil:['wa_shal','wa_shal','wa_sand','wa_shal'],wa_beach:['wa_sand','wa_sand','wa_path','wa_shal'],wa_coral:['wa_csand','wa_csand','wa_sand','wa_shal'],wa_cave:['wa_dusk','wa_dusk','wa_dpath','cv_ice1'],wa_cave2:['wa_dpath','wa_dpath','wa_dusk','cv_ice1']},tex:['wa_sand','wa_csand','wa_shal','wa_dusk','wa_dpath','wa_path','wa_plank','wa_post.png','cv_ice1'],
+ bt:[['rock',78],['coral',96],['crag',150],['weed',84],['coral',88],['fan',130],['clam',90],['rock',72],['sapling',84]],
+ rim:(h,M,x,y)=>M.exits.some(e=>Math.abs(e.x-x)+Math.abs(e.y-y)<8&&x+y>e.x+e.y)?[h<.5?'coral':'rock',84]:M.cor?(h<.5?['fan',190+h*90]:h<.72?['crag',170+h*70]:h<.86?['tree',200+h*40]:['coral',130]):h<.36?['crag',160+h*90]:h<.58?['tree',190+h*60]:h<.8?['fan',130+h*50]:['coral',120],
+ inn:(h,M)=>M.cor?(h<.34?['fan',118+h*90]:h<.6?['coral',98]:h<.74?['weed',74]:h<.9?['crag',122]:['clam',84]):h<.26?['rock',54+h*90]:h<.52?['coral',60+h*70]:h<.66?['clam',64+h*20]:h<.84?['sapling',40+h*60]:h<.93?['crag',122]:['fan',104],
+ cvIn:h=>h<.34?['weed',62+h*50]:h<.5?['clam',50+h*60]:h<.78?['rock',20+h*76]:['coral',80],
+ won:'손발이 척척 맞는다! 족장 한바다에게 돌아가자.',herds:[[5,'f0c','wa_coral',4,'산호 숲이 조용해졌다! 이제 조개 도둑을 찾아가자.','fc'],[6,'f0v','wa_cave',6,'짐승 떼가 물러났다! 굴 안쪽으로 가 보자.','fv']],
+ open:k=>k=='wa_coral'?trS('w')>=5:/cave/.test(k)?trS('w')>=6:1,
+ ask:['한바다: 돌바람 마을까지 하얀 새가 데려다줄 거다. 떠날 준비가 되었느냐?','한바다: 준비가 되면 말하거라. 「새 석상」이나 선착장의 배로도 갈 수 있다.'],
+ first3:['돌바람 대륙의 돌바람 마을. 네 원소의 부족이 만나는 가운데 땅이다.','한바다 족장의 말대로 하늘에서 붉은 산의 재가 날려 샘과 시내에 내려앉는다. 먼저 약초꾼을 찾아가 보자.','물의 땅에는 새 석상이나 메뉴의 「마을 이동」으로 언제든 돌아갈 수 있다.'],
+ hello:['바다 건너 물의 땅. 둥근 산호 섬 안쪽, 잔잔한 바다 위에 물너울이 있다. 오늘은 나루가 처음으로 사냥꾼의 길에 나서는 날이다.','먼저 샘 위쪽 큰 집 앞에 서 있는 족장 한바다를 찾아가 보자. 왼쪽 아래 둥근 패드를 밀거나 땅을 누르면 걸어간다.'],
+ isl:{src:'assets/maps/water_land.webp',c:'#bff6ff',x:.167,y:.836,w:420,h:196,z:.84,vil:[98,132],cave:[372,92],name:[236,18],at:{wa_vil:(x,y)=>[98+(x-y)*3,94+(x+y-36)*1.9],wa_beach:trAff([[3,20],[142,122]],[[36,22],[262,104]],[[20,8],[210,60]]),wa_coral:trAff([[3,8],[262,106]],[[36,8],[352,96]],[[20,0],[312,62]]),wa_cave:()=>[366,78],wa_cave2:()=>[374,58]}}},
+ {mk0,put,man,ring,ob,inn,bird}=trMk(T),WN=T.N,waS=()=>trS('w');
+/* ----- 물너울 -----
+   DK: 널빤지 다리. ['r',안지름,바깥지름] 둥근 마당, ['l',x0,y0,x1,y1,반너비] 다리, ['c',x,y,반지름] 끝의 둥근 자리. SD: 모래. 자리는 모두 마을 한가운데(C,C)에서 잰다 */
+const C=18,DK=[['r',2.95,6.5],['l',-4.4,-4.4,-7.3,-7.3,1.5],['l',-6,1.1,-8.5,1.5,1.1],['l',1.1,-6,1.5,-8.5,1.1],['l',5.8,-2.3,8.5,-3.5,1.1],['l',-2.2,5.8,-3.4,8.5,1.1],['l',6,2.6,9.3,3.9,1.05],['l',4.4,4.4,8.7,8.7,1.8]],SD=[[0,0,2.7],[9.4,9.4,2.2],[11.2,11.2,3.5],[12.6,12.6,3.3],[14,14,2.7],[15.6,15.6,2.5],[17.2,17.2,2.6],[19,19,2.8],[21,21,3]],
+ onDk=(x,y,p=0)=>DK.some(([t,a,b,c,d,e])=>{if(t=='r'){const r=Math.hypot(x,y);return r>=a+p&&r<=b-p}const dx=c-a,dy=d-b,L=Math.hypot(dx,dy),u=((x-a)*dx+(y-b)*dy)/L,v=Math.abs((x-a)*dy-(y-b)*dx)/L;return u>=-.6&&u<=L+.05&&v<=e-p}),
+ onSd=(x,y,p=0)=>SD.some(([a,b,r],i)=>i&&Math.hypot(x-a,y-b)<=r-p);
+{const N=36,m=Array.from({length:N},(_,y)=>Array.from({length:N},(_,x)=>onDk(x-C,y-C,.32)?0:x+y>=2*C+17&&onSd(x-C,y-C,1.1)?4:22)),M=mk0('wa_vil',{m,lowlv:12,no39:1,n:WAD.vil,gr:'#b98d5c',gr2:'#b0855a',bgm:'village',mix:2}),P=(k,x,y,w,o)=>put(M,k,C+x,C+y,w,o);
+ P('spring',0,0,250,{r:2.2,oy:42,gl:[-120,170,.75]});P('chief',-9.4,-9.4,352,{r:2.1,oy:58});P('boatm',-10.6,1.7,268,{r:2,oy:52});P('store',1.7,-10.6,272,{r:2,oy:52});P('inn',10.6,-4.4,276,{r:2,oy:52});P('pen',-4.4,10.8,268,{r:2,oy:58});P('dock',11.3,4.6,238,{r:1.7,oy:50,dd:.2});
+ for(const[a,b]of[[-5,10],[-4,10],[-5,11],[-4,11]])m[C+b][C+a]=0; // 우리 안: 짐승이 노닌다. 다리와 이어져 있지 않다
+ P('gate',11.2,11.2,312,{oy:18,dd:-.6});for(const[a,b]of[[13,9],[14,8],[13,8],[9,13],[8,14],[8,13],[14,9],[9,14]])m[C+b][C+a]=22;
+ for(const[x,y]of[[-5.4,-2.6],[-2.6,-5.4],[-6.1,3.6],[4.2,-5],[2.2,6.7],[8.3,5.6],[5.6,8.3]])P('lamp',x,y,58,{r:.4,oy:8,gl:[-86,80,.8],fl:x<y});
+ // 물속의 산호와 바위, 물가 나무
+ for(const[k,x,y,w,fl]of[['coral',-9.2,-3,96],['rock',-7.6,-4.6,66,1],['crag',-3.2,-9.4,130],['coral',-4.6,-7.8,78,1],['fan',6.4,-8.2,120],['rock',5.2,-6.9,60],['clam',9.2,-.4,84],['weed',8.4,.9,62],['coral',12.6,.4,96,1],['weed',-8.6,5.2,70],['clam',-7.4,6.6,80,1],['tree',-10.6,7.6,190],['coral',-9.2,9.4,92],['rock',-1.4,9.6,66],['weed',.6,8.6,64],['coral',2.4,10,90,1],['crag',4.6,12.6,130],['fan',1,13,130,1],['crag',14.4,-.6,140],['fan',14.6,1.6,120,1],['rock',8.2,6.4,54],['clam',-13,-3.2,86],['weed',-12.4,4.8,72],['fan',-13.2,-6.4,140],['coral',-6.4,-12.8,100],['weed',4.6,-12.6,74,1],['tree',7.4,-12.2,190]])P(k,x,y,w,{oy:8,fl});
+ ring(M,C,15.8,27,[['crag',190],['fan',160],['coral',150],['crag',210]],0,.24);ring(M,C,18.4,24,[['tree',270],['crag',230],['fan',200],['tree',250]],1,.24);ring(M,C,21.8,24,[['tree',300],['crag',240],['tree',320]],2,.2);ring(M,C,25.4,26,[['tree',330],['crag',250]],3,.16);
+ // 선착장 앞(화면 오른쪽 아래)을 가리는 큰 것은 뺀다
+ M.fr=M.fr.filter(o=>!(o.rg!=null&&o.h>110&&o.x-C>7&&o.y-C>1&&o.y-C<o.x-C&&Math.hypot(o.x-C,o.y-C)<21));
+ M.crit=[['neukdae_w',C-5,C+10,0],['neukdae_w',C-4,C+11,3]].filter(q=>SP[q[0]]);M.exits.push({x:C+14,y:C+14,to:'wa_beach',tx:4,ty:20,lk:()=>waS()>0,msg:'혼자 나가면 위험하다. 큰 집 앞의 족장 한바다에게 첫 펫부터 받자.'},{x:C+9,y:C+4,to:'village',tx:0,ty:0,boat:1,lb:'돌바람 대륙 가는 배',lk:()=>waS()>=8,msg:'돌바람 대륙으로 가는 배다. 아직 물너울에서 할 일이 남아 있다.'});
+ M.deck39=r=>{const pl=IM.wa_plank,ps=IM.wa_post,sn=IM.wa_sand;if(!pl||!ps||!sn)return;const q=1.5,x=r.c.getContext('2d'),tf=(dy=0)=>x.setTransform(32*q,16*q,-32*q,16*q,r.ox*q,(r.oy+dy)*q),shp=(e,p)=>{const[t,a,b,c,d,w]=e;if(t=='r'){x.moveTo(C+b+p,C);x.arc(C,C,b+p,0,7);x.moveTo(C+a-p,C);x.arc(C,C,a-p,7,0,true);return}const L=Math.hypot(c-a,d-b),ux=(c-a)/L,uy=(d-b)/L,W1=w+p;x.moveTo(C+a-uy*W1,C+b+ux*W1);x.lineTo(C+c-uy*W1+ux*p,C+d+ux*W1+uy*p);x.lineTo(C+c+uy*W1+ux*p,C+d-ux*W1+uy*p);x.lineTo(C+a+uy*W1,C+b-ux*W1);x.closePath()},
+  each=f=>{for(const e of DK){x.beginPath();shp(e,f.p||0);f(e)}},fill=(c,dy,p)=>{tf(dy);x.fillStyle=c;each(Object.assign(()=>x.fill('evenodd'),{p}))},sand=p=>{x.beginPath();for(const[a,b,s]of SD){x.moveTo(C+a+s+p,C+b);for(let i=1;i<=40;i++){const g1=i/40*6.2832,k=s+p+Math.sin(g1*3+a)*.1+Math.sin(g1*7+b*2)*.06;x.lineTo(C+a+Math.cos(g1)*k,C+b+Math.sin(g1)*k)}}x.fill()};
+  x.save();tf();{const G=x.createRadialGradient(C,C,10,C,C,27);G.addColorStop(0,'rgba(14,92,150,0)');G.addColorStop(1,'rgba(14,74,138,.66)');x.fillStyle=G;x.fillRect(-24,-24,84,84)}
+  x.fillStyle='rgba(255,255,255,.28)';sand(.62);x.fillStyle='rgba(255,255,255,.72)';sand(.34);x.fillStyle='#d9bd93';sand(.18);{const pt=x.createPattern(sn,'repeat');pt.setTransform(new DOMMatrix().scale(1/44));x.fillStyle=pt;sand(0)}
+  fill('rgba(6,58,84,.16)',34,.1);fill('rgba(6,58,84,.22)',26,.02);
+  // 기둥: 뒤쪽 가장자리는 윗부분만, 앞쪽은 물속까지
+  const PO=[],po=(a,b,nx,ny)=>PO.push([a,b,nx+ny>.05]);for(let i=0;i<20;i++){const a=(i+.5)/20*6.2832,c=Math.cos(a),s=Math.sin(a),R=6.5;if(!DK.some(e=>e[0]=='l'&&(([,p,q2,u,v,w])=>{const L=Math.hypot(u-p,v-q2);return Math.abs((c*R-p)*(v-q2)-(s*R-q2)*(u-p))/L<w+.45&&(c*u+s*v)>0})(e)))po(c*R,s*R,c,s)}for(let i=0;i<10;i++){const a=(i+.25)/10*6.2832,c=Math.cos(a),s=Math.sin(a);po(c*2.95,s*2.95,-c,-s)}
+  for(const[t,a,b,c,d,w]of DK)if(t=='l'){const L=Math.hypot(c-a,d-b),ux=(c-a)/L,uy=(d-b)/L,n=Math.max(1,Math.round(L/2.3));for(let i=0;i<=n;i++){const k=L*i/n,X1=a+ux*k,Y1=b+uy*k;for(const s of[1,-1]){const px=X1-uy*w*s,py=Y1+ux*w*s;if(Math.hypot(px,py)>6.75)po(px,py,-uy*s,ux*s)}}}
+  PO.sort((a,b)=>a[0]+a[1]-b[0]-b[1]);const pd=(L,fr)=>{x.setTransform(q,0,0,q,0,0);for(const[a,b,f]of L){const X=r.ox+(a-b)*32,Y=r.oy+(2*C+a+b)*16,w=19,h=w*ps.height/ps.width;if(f){if(fr){x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.ellipse(X,Y+h*.43,w*.62,3.4,0,0,7);x.fill();x.drawImage(ps,X-w/2,Y-h*.53,w,h)}}else if(!fr)x.drawImage(ps,0,0,ps.width,ps.height*.62,X-w/2,Y-h*.5,w,h*.62)}};
+  fill('#3a2413',13,.06);fill('#7a5230',11,.03);fill('#5a3a20',5,.05);
+  // 널: 마당은 바퀴살처럼, 다리는 건너는 쪽과 엇갈리게
+  let sd=5;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,row=(k,dx,dy,w,h)=>{const L=Math.min(740,w*118),sx=rnd()*(740-L);x.drawImage(pl,sx,(k%10)*50.7+5,L,42,dx,dy,w,h);x.fillStyle=`rgba(${rnd()<.5?'255,226,170':'60,30,10'},${(rnd()*.13).toFixed(3)})`;x.fillRect(dx,dy,w,h);x.strokeStyle='rgba(58,32,14,.8)';x.lineWidth=.045;x.strokeRect(dx,dy,w,h)};
+  tf();x.save();x.beginPath();shp(DK[0],0);x.clip('evenodd');for(let i=0;i<92;i++){const a=i/92*6.2832,w=6.5*6.2832/92;x.save();x.translate(C,C);x.rotate(a);x.beginPath();x.moveTo(2.9,-2.9*3.1416/92*1.02);x.lineTo(6.6,-w*.515);x.lineTo(6.6,w*.515);x.lineTo(2.9,2.9*3.1416/92*1.02);x.closePath();x.clip();row(i*7,2.9,-w/2,3.7,w);x.strokeStyle='rgba(58,32,14,.85)';x.lineWidth=.07;x.beginPath();x.moveTo(2.9,-2.9*3.1416/92);x.lineTo(6.6,-w/2);x.stroke();x.restore()}x.restore();
+  const rim=()=>{x.strokeStyle='#4a2c16';x.lineWidth=.2;x.stroke();x.strokeStyle='#c39561';x.lineWidth=.11;x.stroke()};x.beginPath();x.arc(C,C,6.42,0,7);rim();x.beginPath();x.arc(C,C,3.03,0,7);rim();
+  pd(PO,false);tf();
+  for(const e of DK.slice(1)){const[,a,b,c,d,w]=e,L=Math.hypot(c-a,d-b),n=Math.round(L/.36);x.save();x.translate(C+a,C+b);x.rotate(Math.atan2(d-b,c-a));for(let i=0;i<n;i++){x.save();x.translate((i+.5)*L/n,0);x.rotate(Math.PI/2);row(i*3+2,-w,-L/n/2,w*2,L/n);x.restore()}for(const s of[1,-1]){x.beginPath();x.moveTo(Math.max(0,6.6-Math.hypot(a,b)),s*(w-.08));x.lineTo(L,s*(w-.08));rim()}x.restore()}
+  pd(PO,true);x.restore()}}
+/* ----- 들판 ----- */
+const deco=(M,D)=>{const w=M.m[0].length;for(let y=1;y<M.m.length-1;y++)for(let x=1;x<w-1;x++){const h=hash(x*5+3,y*7+2),wet=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>M.m[y+b]?.[x+a]==3);if(M.m[y][x]!==0||M.sea39&&M.sea39(x,y))continue;if(wet){if(h<.2)put(M,h<.1?'weed':'rock',x,y,h<.1?48:44,{dd:-.4});continue}for(const[p,k,w0]of D)if(h<p){put(M,k,x+(h*400%1-.5)*.5,y,w0*(.85+(h*900%1)*.3),{dd:-.4,fl:h*70%1<.5});break}}};
+// 조개 모래벌: 위쪽은 바다. 사이사이 물웅덩이. sea39 는 지도 밖까지 바다인 자리
+{const g0=gen(40,24,611,{grass:0,water:4,wall:.045,path:[[3,14],[9,14],[9,6],[19,6],[19,15],[28,15],[28,11],[36,11],[36,16]]}),sea=(i,y)=>y<5+Math.sin(i*.42+1)*1.3+Math.sin(i*1.1)*.4,m=[...Array.from({length:6},()=>Array(40).fill(0)),...g0];for(let y=0;y<10;y++)for(let x=0;x<40;x++)if(sea(x,y))m[y][x]=3;else if(y<=6)m[y][x]=x==0||x==39?1:0;
+ const M=mk0('wa_beach',{m,sea39:sea,mix:2});deco(M,[[.018,'clam',46],[.034,'coral',50],[.05,'rock',42]]);
+ M.exits.push({x:3,y:20,to:'wa_vil',tx:29,ty:29},{x:36,y:22,to:'wa_coral',tx:4,ty:8,lk:()=>waS()>=5,msg:'산호 숲으로 가는 길은 아직 물이 깊다. 물너울의 일을 먼저 끝내자.'})}
+// 산호 숲: 가운데로 물길이 흐르고, 물이 빠져 드러난 모래톱으로 건넌다
+{const m=gen(40,24,629,{grass:0,water:2,wall:.085,path:[[3,8],[12,8],[12,15],[27,15],[27,8],[36,8]]}),M=mk0('wa_coral',{m,cor:1,mix:2,gr:'#ecc9b4',gr2:'#e6bfaa',pc:'#ecdcb8'});for(let y=0;y<24;y++)for(let x=1;x<39;x++){const c=20+Math.sin(y*.36+.6)*2.8,d=Math.abs(x-c);if(Math.abs(y-15)<=1){if(d<4)m[y][x]=4}else if(d<2)m[y][x]=3;else if(d<3&&m[y][x]==1)m[y][x]=0}
+ deco(M,[[.03,'coral',58],[.045,'weed',50],[.06,'rock',44],[.07,'clam',44]]);M.exits.push({x:3,y:8,to:'wa_beach',tx:35,ty:22},{x:36,y:8,to:'wa_cave',tx:4,ty:9,st38:2,lk:()=>waS()>=6,msg:'굴 앞에 덩치 큰 수달이 버티고 있다.'})}
+// 달물 굴: 벽은 있는 굴 그림(땅속 깊은 굴), 바닥과 안의 물건은 물의 부족 것
+{const cv=(id,seed,path,o)=>{const m=gen(28,18,seed,{grass:0,water:5,wall:.07,path});for(const[a,b]of[path[0],path[path.length-1]])for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if(m[b+j][a+i]!=4)m[b+j][a+i]=0;return mk0(id,{m,cave:1,cv39:'abyss',vig:'4,22,48',gr:'#6f7f9c',gr2:'#66789a',pc:'#93879c',c3:'#3f9ad6',bgm:'cave',tx:['stone','stone','cpath','water'],mix:2,...o})};
+ const A1=cv('wa_cave',643,[[3,9],[8,9],[8,13],[16,13],[16,5],[24,5]]),D1=cv('wa_cave2',659,[[3,12],[9,12],[9,5],[18,5],[18,11],[23,11]]);
+ A1.exits.push({x:3,y:9,to:'wa_coral',tx:35,ty:8,st38:1},{x:24,y:5,to:'wa_cave2',tx:4,ty:12,st38:2});D1.exits.push({x:3,y:12,to:'wa_cave',tx:23,ty:5,st38:1})}
+// 굴 안의 빛: 조개 등불과 빛나는 물풀, 큰 조개
+for(const[id,L]of[['wa_cave',[[6,7,'lamp'],[11,12,'weed'],[13,6,'clam'],[18,8,'lamp'],[21,3,'weed'],[20,13,'clam'],[5,14,'weed'],[25,8,'lamp']]],['wa_cave2',[[6,10,'lamp'],[12,8,'clam'],[7,4,'weed'],[15,3,'lamp'],[20,7,'weed'],[16,13,'clam'],[24,13,'lamp'],[11,14,'weed']]]])for(const[a,b,k]of L){const at=cvSpot(MAPS[id],a,b);if(at)put(MAPS[id],k,at[0],at[1],{lamp:62,weed:70,clam:84}[k],{r:.4,oy:8,gl:k=='lamp'?[-90,120,1]:[-24,96,.8]})}
+/* ----- 사람 ----- */
+const V=MAPS.wa_vil;
+man(V,'wa_elder',12,12,()=>waElder());man(V,'wa_keeper',21,20,()=>waKeeper());man(V,'wa_boatman',10,19,()=>waBoat());man(V,'wa_trader',19,10,async()=>{await shop34('water')});
+man(V,'wa_kid',15,23,async()=>{const s=waS();await talk([s<1?'찰랑: 오늘 사냥꾼 되는 날이지? 한바다 족장님이 아까부터 기다리셔!':s<5?'찰랑: 물빛 늑돌이는 물너울에서만 태어나. 헤엄도 나보다 잘 쳐!':s<7?'찰랑: 산호 숲은 물이 빠졌을 때만 걸어서 갈 수 있어. 지금이 딱이야!':s<9?'찰랑: 샘이 다시 춤춘다! 나도 크면 사냥꾼 할래.':'찰랑: 소라를 귀에 대면 바다 건너 소리가 들려. 화산 속에 사는 부족도 있대!'])});
+inn(V,26,14,70,'wa_inn','그물 침대가 바람에 흔들리고, 건너편 우리에서 짐승들이 논다.','그물 침대에서 푹 쉬었다. 모두 기운을 되찾았다!');
+bird(V,23,20,'바다 건너 물의 땅, 물결 부족의 마을. 얕은 바다 위의 기둥집');
+// 막힌 물길 셋, 조개 도둑, 굴 안쪽의 잠꾸러기
+[[7,24],[16,10],[31,21]].forEach(([x,y],i)=>{const at=cvSpot(MAPS.wa_beach,x,y);if(at)ob(MAPS.wa_beach,{x:at[0],y:at[1],n:'막힌 물길',ob:'wa_dam',hy:56,v34:'wa_dam'+i,st:i,f:()=>waDam(i),hide:()=>waS()!=3||(S.fl.fs|0)>>i&1})});
+{const q=WAD.otter,at=cvSpot(MAPS.wa_coral,33,9,{path:0})||[33,9];WN.otter=ob(MAPS.wa_coral,{x:at[0],y:at[1],n:'조개 도둑 수달',mon:q.sp,ms:2.2,lh:100,v34:'wa_otter',f:()=>waOtter(),hide:()=>waS()!=5})}
+{const q=WAD.sleeper,at=cvSpot(MAPS.wa_cave2,22,12,{path:0})||[22,12];WN.sleeper=ob(MAPS.wa_cave2,{x:at[0],y:at[1],n:'잠꾸러기 돌말이',mon:q.sp,ms:2.4,lh:90,v34:'wa_sleeper',f:()=>waSleeper(),hide:()=>waS()!=6})}
+V34.shop.water=WAD.shop;
+/* ----- 샘 ----- 샘물이 줄어든 동안(2~7단계)은 빛이 여리고 물방울이 튀지 않는다 */
+const waHot=T.hot=()=>{const s=waS();return s>1&&s<8?.35:1};
+T.fx=(o,cx,y,tm)=>{if(o.k!='o_wa_spring'||waHot()<=.6)return;const Y=y-o.h*.62;for(let i=0;i<10;i++){const p=((tm/(900+i*70)+i*.41)%1+1)%1,s=(hash(i,5)-.5)*2,a=cx+s*p*52,b=Y-Math.sin(p*Math.PI)*(24+hash(i,9)*20)+p*30;g.globalAlpha=(1-p)*.9;g.fillStyle=i%3?'#c8fbff':'#ffffff';const z=2.6-p;g.fillRect(a-z/2,b-z/2,z,z)}g.globalAlpha=1};
+T.ob={wa_dam:(c,n,x,y,tm)=>{if(CUST.o_wa_crag)A(c,'o_wa_crag',x,y+10,112/T.Z.crag[0]);if(CUST.o_wa_clam)A(c,'o_wa_clam',x+30,y+14,52/T.Z.clam[0]);const a=reduce?.6:.5+.5*Math.sin(tm/300);c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.25+.3*a;c.drawImage(glowOf('110,235,255'),x-48,y-44,96,70);c.restore();label(c,n.n,x,y-58)}};
+/* ----- 이야기 ----- */
+async function waElder(){const s=waS();
+ if(s==0){await talk(['한바다: 하하, 왔구나 나루야! 오늘은 네가 사냥꾼이 되는 날이지.','한바다: 우리 물결 부족은 「마르지 않는 샘」을 지켜 왔단다. 바다 한가운데서도 늘 맑은 물이 솟는 샘이야.','한바다: 이 늑돌이가 아침부터 네 곁을 떠나지 않더구나. 함께 가겠다는 뜻이지.']);await trPet(T);
+  await talk(['한바다: 좋은 눈빛이다. 나무 몽둥이와 가죽옷을 가방에 넣어 두었다. 둘 다 장착하고 나서거라.',`한바다: 아래쪽 문을 나서면 조개 모래벌이다. ${WAD.wins}번만 이기고 돌아오너라.`]);S.fl.f0=1;S.fl.fw=0;save();tip('mark')}
+ else if(s==1){if((S.fl.fw|0)<WAD.wins)await talk([`한바다: 조개 모래벌에서 늑돌이와 손발을 맞춰 보거라. (${S.fl.fw|0}/${WAD.wins})`]);else{await talk(['한바다: 벌써 이만큼 해냈구나! 장하다. 이제 몽둥이 대신 이 돌도끼를 쓰거라.','쪼르르… 힘차게 솟던 샘물이 갑자기 낮아졌다.','한바다: 샘물이 줄다니… 평생 처음 보는 일이다. 샘지기 옹달에게 가 보거라. 샘 곁에 있을 거다.']);trUp(2,WAD.rw.hunt);gotBar(WAD.rw.hunt)}}
+ else if(s==8){await talk(['한바다: 샘이 다시 솟는구나! 네가 해냈다, 나루야.','한바다: 하지만 물에 섞인 이 검은 재는 바다 건너 붉은 산의 것이다. 산의 주인 타오름이 깨어난 모양이야.','한바다: 돌바람 마을로 가거라. 네 원소의 부족이 만나는 곳이란다. 이 뼈창이 너를 지켜 줄 거다.']);await trDone(T,WAD.rw.leave)}
+ else if(s==9&&S.fl.tr=='w')await trAsk(T);
+ else if(s==9)await talk(['한바다: 먼 길을 왔구나! 여기는 산호 섬 안의 물너울, 물결 부족의 마을이란다.','한바다: 샘물 한 모금 마시고 푹 쉬다 가거라. 지친 몸이 금세 가벼워질 거다.']);
+ else await talk([['','','한바다: 샘지기 옹달이 샘 곁에 있을 거다.','한바다: 막힌 물길은 조개 모래벌에 있단다. 푸르게 빛나는 자리를 찾아보거라.','한바다: 배 장인 뚝딱에게 들렀느냐? 왼쪽 다리 끝에 있단다.','한바다: 산호 숲은 모래벌 끝에 있다. 조개 도둑을 조심하거라.','한바다: 달물 굴 안쪽으로 가 보거라. 약초를 넉넉히 챙기고.','한바다: 어서 옹달에게 첫 물방울을 가져다주거라!'][s]]);save()}
+async function waKeeper(){const s=waS(),rest=async()=>{healAll();snd('heal');await talk(['맑은 샘물을 마시고 모두 기운을 되찾았다!']);save();hud()};
+ if(s==2){await talk(['옹달: 큰일이에요, 샘물이 반으로 줄었어요!',`옹달: 모래벌 밑으로 샘까지 물길이 이어져 있는데, 어디가 막힌 것 같아요. 「막힌 물길」 ${WAD.need}곳을 뚫어 주세요.`,'옹달: 이제 전투가 손에 익었죠? 「자동」을 켜면 펫과 알아서 싸울 수 있어요. 가는 길에 짐승도 한 마리 더 벗으로 삼아 보세요!']);S.fl.f0=3;S.fl.fs=0;snd('buy');save();hud();try{aqUI()}catch(e){}return}
+ if(s==3){const n=FR39.cnt();if(n<WAD.need)await talk([`옹달: 막힌 물길은 조개 모래벌에서 푸르게 빛나고 있어요. (${n}/${WAD.need})`]);else{await talk(['옹달: 물소리가 들려요! 물길이 다시 열렸어요.','샘물이 조금 차올랐다. 하지만 예전만큼은 아니다.','옹달: 물이 처음 솟는 곳은 산호 숲 너머 달물 굴이에요. 거기서도 무슨 일이 생겼나 봐요.','옹달: 숲으로 가기 전에 뚝딱 할머니에게 새 도끼를 부탁해 보세요!']);trUp(4,gOwn('arm','hide')?WAD.rw.dam:{...WAD.rw.dam,gear:[['arm','hide']]})}return}
+ if(s==7){await talk(['옹달: 그게 「첫 물방울」이에요? 진주조개에 담아 샘에 넣어 볼게요!','쏴아아! 샘물이 하늘 높이 솟구쳤다.','옹달: 살아났어요, 샘이 살아났어요! 그런데… 물에 검은 재가 섞여 있어요. 어서 한바다 족장님께 알려 주세요!']);snd('heal');trUp(8,WAD.rw.spring);return}
+ await talk([s<2?'옹달: 저는 샘을 지키는 옹달이에요. 다치면 언제든 샘으로 오세요. 한 모금이면 금방 나아요.':s<9?'옹달: 조심해서 다녀오세요. 샘은 제가 지키고 있을게요.':'옹달: 덕분에 샘이 하루도 쉬지 않고 솟아요. 한 모금 드시고 가세요!']);await rest()}
+async function waBoat(){if(waS()==4){if(!S.fl.f0m&&!gOwn('wep','flintaxe')){await talk(['뚝딱: 옹달이가 보냈다고? 어디 보자… 이 도끼로는 어림도 없지.','뚝딱: 재료는 내가 주마. 사냥꾼이라면 제 무기는 제 손으로 만들 줄 알아야지!']);S.fl.f0m=1;rwd(WAD.rw.make);snd('buy');save();hud();gotBar(WAD.rw.make);try{aqUI()}catch(e){}}if(!gOwn('wep','flintaxe'))await craftWin('뚝딱','wep');mode='talk';ui();await waMade();return}await forgeWin('뚝딱')}
+// 부싯돌 도끼를 만들었으면 다음 이야기로 (퀘스트 칸에서 연 제작 창을 닫을 때도 부른다)
+async function waMade(){if(waS()!=4||!gOwn('wep','flintaxe'))return;await talk(['뚝딱: 하하, 첫 솜씨치고 훌륭하구나!','뚝딱: 산호 숲에 덩치 큰 수달이 눌러앉았다. 샘에서 떠내려간 진주조개를 제 것이라며 안 내놓는다더구나.','뚝딱: 사나워진 숲의 짐승 무리부터 몰아내고, 조개도 찾아와 다오.']);trUp(5,WAD.rw.axe);gotBar(WAD.rw.axe)}
+const waDam=i=>waS()==3?FR39.bit(i,['쌓인 조개와 산호를 치우자 맑은 물이 졸졸 흐르기 시작했다!'],['막힌 물길을 모두 뚫었다. 옹달에게 알리자.']):0;
+async function waOtter(){if(waS()!=5)return;if(FR39.left('f0c')){await talk([`수달 둘레에 짐승들이 잔뜩 몰려 있다. 산호 숲의 짐승부터 몰아내자. (${S.fl.f0c|0}/${WAD.herd})`]);return}await talk(['덩치 큰 수달이 진주조개를 끌어안고 배를 벅벅 긁고 있다.']);if(!await trFight(WAD.otter,{bz:2,name:'조개 도둑 수달',it:'수달이 조개를 등 뒤로 감추고 이를 드러냈다!',sk:[{kind:'atk',w:3},{n:'조개 던지기',kind:'all',m:.7,w:1},{n:'물장구 돌진',kind:'one',m:1.4,charge:'배를 깔고 미끄러질 준비를 한다…',w:1}]})){await talk(['수달이 다시 조개를 끌어안았다. 체력을 채우고 다시 오자.']);return}
+ await talk(['수달은 조개를 슬그머니 내려놓고 물속으로 달아났다. 진주조개를 되찾았다!','굴 안에서 드르렁, 낮게 코 고는 소리가 들려온다…']);trUp(6,WAD.rw.otter,1);gotBar(WAD.rw.otter)}
+async function waSleeper(){if(waS()!=6)return;if(FR39.left('f0v')){await talk([`굴 안에 짐승 떼가 가득해 다가갈 수 없다. 달물 굴의 짐승부터 몰아내자. (${S.fl.f0v|0}/${WAD.herd})`]);return}await talk(['물이 솟는 구멍을 커다란 돌말이가 몸을 둥글게 말고 막고 있다. 쿨쿨 잠들었다!','살살 흔들어 깨워 보았지만, 단잠을 깨운 것이 몹시 못마땅한 모양이다.']);if(!await trFight(WAD.sleeper,{bz:2.2,name:'잠꾸러기 돌말이',it:'잠에서 깬 돌말이가 등껍질을 곤두세웠다!',sk:[{kind:'atk',w:3},{n:'데굴데굴',kind:'all',m:.75,w:1},{n:'등껍질 박치기',kind:'one',m:1.5,charge:'몸을 둥글게 말고 힘을 모은다…',w:1}]})){await talk(['돌말이는 하품을 하고 다시 물구멍 위에서 잠들었다. 체력을 채우고 다시 오자.']);return}
+ await talk(['돌말이가 데굴데굴 굴러 물구멍에서 비켜났다. 하품을 하더니 그 자리에서 또 잠든다.','쏴아아! 막혔던 물이 힘차게 솟아올라 물길을 따라 흘러간다.','물줄기에서 푸르게 빛나는 물방울 하나가 떠올랐다. 「첫 물방울」을 받았다!']);S.fl.f0=7;healAll();save();hud();try{aqUI()}catch(e){}
+ log('물너울로 돌아갈까?');if(AQ.on||await choose(['바로 돌아간다','걸어서 간다'])==0)await FR39.go('wa_vil',20,22,'물너울',null)}
+T.plan=s=>{const N=WN,to=(n,txt,o)=>({to:n,txt,...o});switch(s){case 0:return to(N.wa_elder,'족장 한바다에게 가기');case 1:return(S.fl.fw|0)<WAD.wins?{hunt:'wa_beach',txt:`조개 모래벌에서 짐승과 싸워 이기기 (${S.fl.fw|0}/${WAD.wins})`}:to(N.wa_elder,'족장 한바다에게 돌아가기');case 2:return to(N.wa_keeper,'샘지기 옹달에게 가기');
+  case 3:{const n=FR39.near('wa_beach','wa_dam');return n&&FR39.cnt()<WAD.need?to(n,`조개 모래벌에서 막힌 물길 뚫기 (${FR39.cnt()}/${WAD.need})`):to(N.wa_keeper,'옹달에게 알리기')}
+  case 4:return to(N.wa_boatman,'배 장인 뚝딱에게 가기');case 5:return FR39.left('f0c')?{hunt:'wa_coral',txt:FR39.herd('f0c','wa_coral')}:to(N.otter,'산호 숲의 조개 도둑 찾아가기',{boss:1});case 6:return FR39.left('f0v')?{hunt:'wa_cave',txt:FR39.herd('f0v','wa_cave')}:to(N.sleeper,'달물 굴 안쪽 살펴보기',{boss:1});case 7:return to(N.wa_keeper,'옹달에게 첫 물방울 가져다주기');case 8:return to(N.wa_elder,'족장 한바다에게 알리기')}return null};
+T.made=waMade;FR39.ready(T);
+}
+
+/* ---------- 수동 전투: 한 번 누른 「공격」을 기억하기 (12-30, 사용자 요청) ----------
+   캐릭터와 펫에게 「공격」을 누르고 상대를 고르면, 다음 턴부터는 「공격」이 이미 눌린 채로 시작한다. 상대만 누르면 된다(상대는 언제나 직접 누른다)
+   - 다른 명령 단추도 그대로 보인다. 방어, 기술, 포획 따위를 누르면 바로 그 명령이고, 그다음 턴은 다시 처음처럼 고른다. 기억하는 것은 공격뿐이다. 기술 목록에서 「뒤로」 나온 것은 바꾼 것으로 치지 않는다(M.bk)
+   - B.mem {h 캐릭터, p 펫}: 그 전투 동안만. B.mm39 는 지금 눌린 채로 상대를 기다리는 중
+   - 상대 단추는 보이지 않게 뒤에 붙여 두고(b.tgb), 화면에서 짐승을 누르면 그 단추를 누른다 */
+function atkM(u,opts,foes){const k=u.hero?'h':'p',M=B.mem||(B.mem={}),K=M.bk;M.bk=null;if(K&&K[0]==k&&K[1]==B.round)M[k]=1;if(!M[k])return choose(opts,1).then(i=>({i}));
+ return new Promise(res=>{const L=foes(),b=$('btns');let end=0;const fin=v=>{if(end)return;end=1;b.tgb=null;if(B){B.tg=null;B.mm39=0;if(v.i>0){M[k]=0;M.bk=[k,B.round]}}res(v)};
+  log(`${u.hero?'나루':nm(u)}의 공격! 상대를 누르자.`);choose(opts,1).then(i=>fin({i}));
+  const a=b.children[0];a.classList.add('on39');a.setAttribute('aria-pressed','true');a.onclick=()=>{snd('tap');log(`${u.hero?'나루':nm(u)}의 공격! 상대를 누르자.`)};
+  b.tgb=L.map(f=>{const e=mkEl('button',`${nm(f)} Lv${f.lv}`,'tgh39');e.onclick=()=>{snd('tap');chRes=null;b.textContent='';pending=null;ui();fin({tg:f})};b.append(e);return e});B.tg=L;B.mm39=1})}
+const atkS=u=>{if(!autoOn())(B.mem||(B.mem={}))[u.hero?'h':'p']=1};
+{const e=mkEl('style');e.textContent=`#ui.bt #btns button.tgh39{position:absolute;width:1px;height:1px;min-height:0;padding:0;opacity:0;pointer-events:none;overflow:hidden}
+#ui.bt #btns.cmd button.on39{outline:3px solid #ffd84a;outline-offset:-3px;border-radius:9px;color:#fff2b8;filter:brightness(1.3);box-shadow:0 0 12px 2px rgba(255,205,60,.75);z-index:1}`;document.head.append(e)}
 
 /* ---------- 가이드 퀘스트 (12-29) ----------
    처음 하는 사람에게 펫과 장비를 하나씩 주고, 받을 때마다 쓰는 법을 한 가지씩 직접 해 보게 하는 짧은 퀘스트다. 모바일 게임의 가이드 퀘스트처럼 퀘스트 칸을 누르면 그 창이 바로 열리고,
-   눌러야 할 곳을 반짝이는 테두리와 손가락으로 가리킨다. 하고 나면 창이 스스로 닫히고 보상을 준다. 불의 부족(FR39)과 돌바람 마을의 1장 첫머리(E1)에서 쓴다. 부족을 더 만들면 LIST 에 단계만 더한다
+   눌러야 할 곳을 반짝이는 테두리와 손가락으로 가리킨다. 하고 나면 창이 스스로 닫히고 보상을 준다. 부족 이야기(FR39, f0~f6)와 돌바람 마을의 1장 첫머리(E1)에서 쓴다. 부족마다 이야기 단계의 뜻이 같아서 LIST 를 함께 쓴다
    - 자동 진행은 처음부터 쓴다. 맨 처음에 퀘스트 칸을 손가락으로 가리킨다(「aq」, 12-29 사용자: 잠가 두니 불편하다). 자동 전투는 「auto」 를 배울 때 켜진다. 새 게임(S.fl.gl)에만 해당하고 하던 저장은 잠그지 않는다
    - 자동 전투를 배우기 전(hand)에는 자동 진행이 짐승 앞까지 데려가고 전투는 직접 한다. 함께 공격과 포획도 자동 진행 중에 직접 해 본다
    - LIST: 이야기 단계마다 차례로 할 것. when 이 거짓이면 건너뛴다(이미 할 줄 아는 사람, 하던 저장). hunt 가 있으면 첫 사냥터에서 전투로 배운다
@@ -7276,7 +7447,7 @@ const GD39=window.GD39={},T1=e=>(e&&e.textContent||'').trim(),qa=(w,s)=>[...w.qu
 // 가방: 탭 → 물건 → 장착
 const bagAt=(t,k,tn)=>w=>{if(!wT(w).startsWith('가방'))return null;const on=qa(w,'.tabs button').find(b=>b.classList.contains('on'));if(T1(on)!=tn)return[byT(qa(w,'.tabs button'),tn),tn+' 탭'];const n=nmG(t,k),b=byT(qa(w,'.ac button'),'장착');if(b&&T1(w.querySelector('.dt38 .hd b'))==gName(t,k))return[b,'장착!'];return[qa(w,'.i38').find(x=>T1(x.querySelector('b'))==gName(t,k)),n]};
 // 지금 가이드가 켜져 있는 이야기인지, 어느 단계인지, 첫 사냥터가 어디인지
-const FRo=()=>FR39.on(),BSo=()=>!!S.fl.gl&&!FRo()&&S.fl.tr!='f'&&S.q<=1&&!S.fl.rb&&(S.q==0||E1()<=4),ON=()=>!!(S&&S.fl)&&!window.GDOFF&&(FRo()||BSo()),ST=()=>FRo()?'f'+FR39.s():S.q==0?'':'b'+E1(),Z1=()=>FRo()?'fr_ash':'grass',new1=()=>!!S.fl.gl;
+const FRo=()=>FR39.on(),BSo=()=>!!S.fl.gl&&!FRo()&&!S.fl.tr&&S.q<=1&&!S.fl.rb&&(S.q==0||E1()<=4),ON=()=>!!(S&&S.fl)&&!window.GDOFF&&(FRo()||BSo()),ST=()=>FRo()?'f'+FR39.s():S.q==0?'':'b'+E1(),Z1=()=>FRo()?myT().z1:'grass',new1=()=>!!S.fl.gl;
 const G=GD39.G={
  wep:{t:'가방을 열어 나무 몽둥이 장착하기',d:'무기를 장착하면 공격력이 오른다',b:'b1',bt:'가방',go:()=>sys(()=>bagWin('wep')),at:bagAt('wep','club','무기'),when:()=>S.eq.wep.includes('club')&&S.hero.wep=='none',done:()=>S.hero.wep!='none'},
  arm:{t:'가방을 열어 가죽옷 장착하기',d:'방어구를 장착하면 방어력이 오른다',b:'b1',bt:'가방',go:()=>sys(()=>bagWin('arm')),at:bagAt('arm','hide','방어구'),when:()=>S.eq.arm.includes('hide')&&ARM[S.hero.arm].v<ARM.hide.v,done:()=>ARM[S.hero.arm].v>=ARM.hide.v},
@@ -7287,7 +7458,7 @@ const G=GD39.G={
  auto:{t:'전투에서 「자동」 켜 보기',d:'켜 두면 알아서 공격한다. 다음 전투에도 이어진다',hunt:1,when:()=>new1()&&!S.ao.bt,done:()=>!!S.ao.bt},
  cap:{t:'짐승 한 마리 포획하기',d:'포획한 짐승은 내 펫이 된다',hunt:1,when:()=>S.pets.length<2,done:()=>S.pets.length>1||!!S.fl.gdc},
  pet:{t:'펫 창에서 새 펫 보기',d:'다섯 마리까지 데리고 다닌다. 전투에는 한 마리가 나선다',b:'b2',bt:'펫',go:()=>sys(petMenu),when:()=>S.pets.length>1,done:()=>GD39.seen&&$('win').hidden,at:w=>{if(!wT(w).startsWith('펫'))return null;const L=qa(w,'.pr38'),n=L[L.length-1];if(n&&n.classList.contains('on')){GD39.seen=1;return[w.querySelector('.xbtn'),'닫기']}return[n,'새 펫']}},
- make:{t:'부싯돌 도끼 만들기',d:'재료를 모으면 장비를 직접 만들 수 있다',bt:'',go:()=>sys(async()=>{await craftWin('모루','wep');mode='talk';ui();await FR39.made();mode='map';ui();idle()}),when:()=>FRo()&&!!S.fl.f0m,done:()=>gOwn('wep','flintaxe'),at:w=>{if(wT(w)!='제작')return null;const n=nmG('wep','flintaxe'),on=qa(w,'.tabs button').find(b=>b.classList.contains('on'));if(T1(on)!='무기')return[byT(qa(w,'.tabs button'),'무기'),'무기 탭'];const b=qa(w,'.ac button').find(b=>/^만들기/.test(T1(b))&&!b.disabled);return b&&T1(w.querySelector('.dt38 .hd b'))==n?[b,'만들기!']:[qa(w,'.i38').find(x=>T1(x.querySelector('b'))==n),n]}},
+ make:{t:'부싯돌 도끼 만들기',d:'재료를 모으면 장비를 직접 만들 수 있다',bt:'',go:()=>sys(async()=>{await craftWin(myT().sm,'wep');mode='talk';ui();await FR39.made();mode='map';ui();idle()}),when:()=>FRo()&&!!S.fl.f0m,done:()=>gOwn('wep','flintaxe'),at:w=>{if(wT(w)!='제작')return null;const n=nmG('wep','flintaxe'),on=qa(w,'.tabs button').find(b=>b.classList.contains('on'));if(T1(on)!='무기')return[byT(qa(w,'.tabs button'),'무기'),'무기 탭'];const b=qa(w,'.ac button').find(b=>/^만들기/.test(T1(b))&&!b.disabled);return b&&T1(w.querySelector('.dt38 .hd b'))==n?[b,'만들기!']:[qa(w,'.i38').find(x=>T1(x.querySelector('b'))==n),n]}},
  herb:{t:'약초로 체력 채우기',d:'보스와 싸우기 전에는 체력을 채우자',b:'b1',bt:'가방',go:()=>sys(()=>bagWin('bag')),when:()=>new1()&&S.inv.herb>0&&S.hero.hp<st(S.hero).mhp*.97&&(!FRo()||(S.fl.f0c|0)>=FRD.herd),done:()=>!!S.fl.gdh,at:w=>{const t=wT(w);if(/누구에게/.test(t))return[qa(w,'.g38').find(b=>!b.disabled),'체력이 준 쪽'];if(!t.startsWith('가방'))return null;const on=qa(w,'.tabs button').find(b=>b.classList.contains('on'));if(T1(on)!='소모품')return[byT(qa(w,'.tabs button'),'소모품'),'소모품 탭'];const b=byT(qa(w,'.ac button'),'사용');return b&&T1(w.querySelector('.dt38 .hd b'))==ITEM.herb.n?[b,'사용!']:[qa(w,'.i38').find(x=>T1(x.querySelector('b'))==ITEM.herb.n),ITEM.herb.n]}},
  acc:{t:'가방을 열어 장신구 장착하기',d:'장신구도 능력치를 올려 준다',b:'b1',bt:'가방',go:()=>sys(()=>bagWin('acc')),at:bagAt('acc','fern','장신구'),when:()=>S.accs.includes('fern')&&!S.hero.acc,done:()=>!!S.hero.acc},
  aq:{t:'퀘스트 칸 눌러 보기',when:new1,done:()=>!!S.fl.gdq,el:'누르면 알아서 간다'}};
@@ -7339,7 +7510,7 @@ function tick(){try{if(!S||!S.fl||!ON()||window.BAKE38)return show(null);const g
   if(g.done()&&!B&&!pending)return show(null),fin(g);
   if(document.getElementById('nw38')||!$('menu').hidden||$('fr39').classList.contains('on'))return show(null);
   if(B){if(!pending||B.boss)return show(null);if($('got38'))$('got38').remove();const bt=t=>qa($('btns'),'button').find(b=>T1(b).startsWith(t)&&!b.disabled)||null,pt=!!(B.cur&&!B.cur.hero);
-   if(g.k=='cap')return B.tg?show(foeR(B.tg[0]),'이 짐승!'):show(bt('포획'),'포획!');
+   if(g.k=='cap')return B.tg&&!B.mm39?show(foeR(B.tg[0]),'이 짐승!'):show(bt('포획'),'포획!');
    if(g.k=='auto')return S.ao.bt?show(null):show($('auto'),'자동 켜기');
    if(g.k=='atk'||g.k=='gang'&&!S.fl.gdg)return B.tg?show(foeR(B.tg[0]),pt&&g.k=='gang'?'같은 상대!':'상대를 누르자'):show(bt('공격'),pt?'펫도 공격!':'공격!');return show(null)}
   if(!$('win').hidden){if($('got38'))$('got38').remove();const a=g.at&&g.at($('win'));return show(a&&a[0],a&&a[1])}
@@ -7449,14 +7620,14 @@ let free9=0;const say9=(i,t,o={},gap=0)=>{const T0=performance.now(),d=Math.min(
 const tone=(i,t)=>/[ㅎㅋ?]$/.test(t)?t:i%4==1&&Math.random()<.5?t.replace(/[.!~]$/,'')+' ㅎㅎ':i%4==2?t.replace(/요\.?$/,'요~'):t;
 const tell=(i,k,L,o,x,gap)=>say9(i,tone(i,F(PK(k,L),o)),{k:CRW.inP(i)?'pt':'',...(x||{})},gap);
 // ----- 이름 알아듣기 -----
-const zOpen=z=>{const M=MAPS[z];return!!M&&(M.fr39?FR39.open(z)&&z!='fr_vil':aqOpen(z))},zL=()=>Object.keys(MAPS).filter(z=>MAPS[z].enc&&MAPS[z].enc.lv&&!MAPS[z].hg&&!MAPS[z].base38&&MAPS[z].n);
+const zOpen=z=>{const M=MAPS[z];return!!M&&(M.fr39?FR39.open(z)&&frAt(z).vm!=z:aqOpen(z))},zL=()=>Object.keys(MAPS).filter(z=>MAPS[z].enc&&MAPS[z].enc.lv&&!MAPS[z].hg&&!MAPS[z].base38&&MAPS[z].n);
 function zoneIn(t){const L=zL().map(z=>[nr(MAPS[z].n),z]).concat(Object.entries(TD.zal).filter(e=>MAPS[e[1]])).sort((a,b)=>b[0].length-a[0].length);for(const[n,z]of L)if(n.length>1&&t.includes(n))return z;return null}
 const namesIn=(t,o,f)=>Object.keys(o).filter(k=>f(k)).map(k=>[nr(f(k)),k]).filter(e=>e[0].length>1&&t.includes(e[0])).sort((a,b)=>b[0].length-a[0].length).filter((e,i,A)=>!A.slice(0,i).some(q=>q[0].includes(e[0]))).map(e=>e[1]),
  whoIn=t=>CRD.list.map((h,i)=>[nr(h.n),i]).filter(e=>t.includes(e[0])).map(e=>e[1]);
 // ----- 따져 보기 -----
-const rec9=()=>{if(MAPS[S.map].fr39&&FR39.on())return S.hero.lv>=4&&FR39.open('fr_creek')?'fr_creek':'fr_ash';const L=S.hero.lv,c=contOf(contY()),A=zL().filter(z=>MAPS[z].land&&zOpen(z)&&contOf(mapY(z))==c&&MAPS[z].enc.lv[1]<=L+2&&MAPS[z].enc.lv[1]>=L-4).sort((a,b)=>MAPS[b].enc.lv[1]-MAPS[a].enc.lv[1]);return A[0]||recZ(L)},zi=z=>({z:MAPS[z].n,a:MAPS[z].enc.lv[0],b:MAPS[z].enc.lv[1]}),
+const rec9=()=>{if(frAt()&&FR39.on()){const T=frAt();return S.hero.lv>=4&&FR39.open(T.z2)?T.z2:T.z1}const L=S.hero.lv,c=contOf(contY()),A=zL().filter(z=>MAPS[z].land&&zOpen(z)&&contOf(mapY(z))==c&&MAPS[z].enc.lv[1]<=L+2&&MAPS[z].enc.lv[1]>=L-4).sort((a,b)=>MAPS[b].enc.lv[1]-MAPS[a].enc.lv[1]);return A[0]||recZ(L)},zi=z=>({z:MAPS[z].n,a:MAPS[z].enc.lv[0],b:MAPS[z].enc.lv[1]}),
  topM=z=>[...MAPS[z].enc.t].filter(e=>SP[e[0]]&&e[1]>0).sort((a,b)=>b[1]-a[1]),zEl=z=>{const c=[0,0,0,0];for(const[id,w]of topM(z)){const i=elI9(id);if(i>=0)c[i]+=w}const s=c.reduce((a,b)=>a+b,0),i=c.indexOf(Math.max(...c));return s&&c[i]/s>.36?ELK[i]:''},
- alt9=z=>{const L=zL().filter(q=>q!=z&&!TK.lz.includes(q)&&zOpen(q)&&!!MAPS[q].fr39==!!MAPS[S.map].fr39&&MAPS[q].enc.lv[0]<=S.hero.lv+1&&MAPS[q].enc.lv[1]>=S.hero.lv-4);return L.sort((a,b)=>Math.abs(MAPS[a].enc.lv[1]-S.hero.lv)-Math.abs(MAPS[b].enc.lv[1]-S.hero.lv))[0]||null};
+ alt9=z=>{const L=zL().filter(q=>q!=z&&!TK.lz.includes(q)&&zOpen(q)&&MAPS[q].fr39==MAPS[S.map].fr39&&MAPS[q].enc.lv[0]<=S.hero.lv+1&&MAPS[q].enc.lv[1]>=S.hero.lv-4);return L.sort((a,b)=>Math.abs(MAPS[a].enc.lv[1]-S.hero.lv)-Math.abs(MAPS[b].enc.lv[1]-S.hero.lv))[0]||null};
 const bestG=t=>(V34.craft||[]).filter(r=>r.out[0]==t&&GT[t][r.out[1]]&&!gOwn(t,r.out[1])&&(typeof GXO!='function'||GXO(t))&&(GT[t][r.out[1]].lv||1)<=S.hero.lv+1&&GT[t][r.out[1]].v>((GT[t][S.hero[t]]||{}).v||0)).sort((a,b)=>GT[t][b.out[1]].v-GT[t][a.out[1]].v)[0];
 // 나에게 하는 조언: 급한 것부터 [글, 까닭]
 function advise(){const h=S.hero,A=TD.adv,O=[],s=st(h),p=batPet()||S.pets[0],pu=(k,o,w)=>O.push([F(PK('a'+k,A[k]),o),w,k]);
@@ -7469,7 +7640,7 @@ function advise(){const h=S.hero,A=TD.adv,O=[],s=st(h),p=batPet()||S.pets[0],pu=
 const petEv=id=>{const s=SP[id],V=[['공격력',s.atk*1],['방어력',s.def*1.25],['순발력',s.spd*1.35],['체력',s.hp*.36]].sort((a,b)=>b[1]-a[1]);return{p:s.n,r:RARN[rar(id)],e:elN(id),s:V[0][0]+j(V[0][0],'이','가')}};
 // ----- 데려다주기: 채팅의 단추를 누르면 창을 닫고 함께 간다 -----
 let GZ=null;{const j0=aqJobs;aqJobs=function(){const o=j0();if(AQ.on&&AQ.job=='tk39'&&GZ)o.push({k:'tk39',t:'함께 가기',plan:()=>S.map==GZ?{stop:`${MAPS[GZ].n}에 도착했다.`}:{zone:GZ,txt:`${MAPS[GZ].n}에 가기`,stop:''}});return o}}
-const boat9=()=>MAPS.fr_ash&&MAPS.fr_ash.exits.some(e=>!MAPS[e.to].fr39&&(!e.lk||e.lk())),goX=z=>S.map==z||!zOpen(z)||!!MAPS[z].fr39!=!!MAPS[S.map].fr39&&(MAPS[z].fr39||!boat9())?{}:{x:[`${MAPS[z].n} 가기`,()=>{GZ=z;setTimeout(()=>aqStart('tk39'),80)}]};
+const boat9=()=>{const T=frAt();return!!T&&T.maps.some(m=>MAPS[m].exits.some(e=>!MAPS[e.to].fr39&&(!e.lk||e.lk())))},goX=z=>S.map==z||!zOpen(z)||MAPS[z].fr39!=MAPS[S.map].fr39&&(MAPS[z].fr39||!boat9())?{}:{x:[`${MAPS[z].n} 가기`,()=>{GZ=z;setTimeout(()=>aqStart('tk39'),80)}]};
 {const s0=aqStop;aqStop=function(w){const at=AQ.on&&AQ.job=='tk39'&&GZ&&S.map==GZ,r=s0.apply(this,arguments);if(at&&P0().length)CRW.later(700,()=>{const i=pick(P0());if(i!=null)CRW.say(i,pick(['도착! 시작할까요?','다 왔다. 사냥해요!','여기네요 ㅎㅎ 가시죠']),{k:'pt'})});return r}}
 // ----- 파티 구하기 -----
 function cand(n,z){const el=z&&zEl(z),c=el?beat(el):'';return[...CRD.list.keys()].filter(i=>!CRW.inP(i)&&!(CRW.inG&&CRW.inG(i))&&Math.abs(lvO(i)-S.hero.lv)<=8).map(i=>{const a=CRW.at(i);return[(a?-2.5:0)+(CRW.fr&&CRW.fr(i)?-4:0)+Math.abs(lvO(i)-S.hero.lv)*.55+(c&&elN(CRW.petOf(i))==c?-1.6:0)+Math.random()*3.4,i]}).sort((a,b)=>a[0]-b[0]).slice(0,n).map(q=>q[1])}
@@ -7553,7 +7724,7 @@ function giftRun(atBoot){if(!S.gf||typeof S.gf!='object')S.gf={};const got=[],wa
  const t=[got.length?`시험용 펫을 받았다: ${got.join(', ')}. 오른쪽 아래 「펫」에서 앞장세우고 탈 수 있다.`:'',wait.length&&(atBoot||got.length)?`자리가 모자라 아직 못 받은 펫: ${wait.join(', ')}. 여관에서 한 마리를 맡기면 들어온다. (최대 5마리)`:''].filter(Boolean).join(' ');
  if(t)setTimeout(()=>toast(t,8000),atBoot?900:0);return got.length}
 function giftBoot(){if(!S.intro){S.gf={};for(const k in GIFTS)S.gf[k]=1;return}giftRun(1)}
-function boot(){fixPets();fixGrow();fixHunt();landFix();fixPos();giftBoot();encApply();$('win').hidden=true;mode='map';B=null;mv=null;path=[];dest=null;idle();if(!S.intro){S.intro=true;heroFirst().then(()=>S.fl.tr=='f'&&FR39.hello?FR39.hello():say(['해가 뜨는 돌바람 마을. 오늘은 나루가 처음으로 사냥꾼의 길에 나서는 날이다.','먼저 마을 북서쪽 큰 돌집 앞에 서 있는 촌장을 찾아가 보자. 왼쪽 아래 둥근 패드를 밀거나 땅을 누르면 걸어간다.'])).then(()=>tip('move'))}else if(S.q>0)tip('mark')}
+function boot(){fixPets();fixGrow();fixHunt();landFix();fixPos();giftBoot();encApply();$('win').hidden=true;mode='map';B=null;mv=null;path=[];dest=null;idle();if(!S.intro){S.intro=true;heroFirst().then(()=>S.fl.tr&&FR39.hello?FR39.hello():say(['해가 뜨는 돌바람 마을. 오늘은 나루가 처음으로 사냥꾼의 길에 나서는 날이다.','먼저 마을 북서쪽 큰 돌집 앞에 서 있는 촌장을 찾아가 보자. 왼쪽 아래 둥근 패드를 밀거나 땅을 누르면 걸어간다.'])).then(()=>tip('move'))}else if(S.q>0)tip('mark')}
 function start(d){let v=d&&d.hero?d:null;if(!v)try{v=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  if(v&&v.hero&&!MAPS[v.map]){v.map='village';v.x=v.fx=10;v.y=v.fy=8;delete v.wv}if(v&&v.hero&&MAPS[v.map]){S=Object.assign(fresh(),v);S.hero.a||(S.hero.a=[0,0,0,0]);S.hero.pts|=0;for(const p of S.pets)S.dex[p.id]=1;if(v.intro&&!v.tips)for(const k in TIP)if(k!='mark'&&k!='skill')S.tips[k]=1}
  log('그림을 불러오는 중…');extGo();const MISS=[],ld=(n,src,tex)=>new Promise(res=>{const i=new Image();i.onload=()=>{IM[n]=i;res()};i.onerror=()=>{IM[n]=tex?phTex(n):phSheet(n);MISS.push(n);res()};i.src=src});

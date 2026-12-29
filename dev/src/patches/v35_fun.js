@@ -36,7 +36,7 @@ function mapZoom(c,tab){const box=mkEl('div'),vp=mkEl('div'),bar=mkEl('div'),lab
  const bm=btn('−',()=>{snd('tap');zoomAt((live?V.k:z)/1.5)}),bp=btn('+',()=>{snd('tap');zoomAt((live?V.k:z)*1.5)}),bh=btn('◎',()=>{snd('tap');if(live){V.x=V.y=0;V.k=1;redraw()}else zoomAt(1)});bm.setAttribute('aria-label','지도 축소');bp.setAttribute('aria-label','지도 확대');bh.setAttribute('aria-label',live?'내 자리로':'처음 크기로');
  for(const b of[bm,bp,bh])b.style.cssText='width:40px;min-width:40px;height:40px;min-height:40px;padding:0;font-size:22px;line-height:1';lab.style.cssText='min-width:44px;text-align:center;font-size:13px;color:#fff;text-shadow:0 1px 2px #000';
  bar.style.cssText='position:absolute;right:8px;top:8px;display:flex;gap:4px;align-items:center;background:rgba(30,18,10,.72);border-radius:8px;padding:3px 4px;z-index:2';bar.append(bm,lab,bp,bh);
- const tip=mkEl('span',live?'끌어서 옮겨 보기':'확대한 뒤 끌어서 옮겨 보기');tip.style.cssText='position:absolute;left:8px;bottom:8px;font-size:12px;color:#fff;background:rgba(30,18,10,.6);border-radius:6px;padding:2px 7px;pointer-events:none;z-index:2';
+ const tip=mkEl('span',live?'끌어서 옮겨 보기':'확대하면 끌어 볼 수 있다');tip.style.cssText='position:absolute;left:8px;top:12px;font-size:12px;color:#fff;background:rgba(30,18,10,.6);border-radius:6px;padding:2px 7px;pointer-events:none;z-index:2';
  const at=e=>{const r=vp.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
  vp.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=at(e);zoomAt((live?V.k:z)*(e.deltaY<0?1.2:1/1.2),x,y)},{passive:false});
  // 손가락 하나(또는 마우스)로 끌면 옮기고, 둘로 벌리면 확대한다

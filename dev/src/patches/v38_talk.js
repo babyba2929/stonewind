@@ -16,14 +16,14 @@ let free9=0;const say9=(i,t,o={},gap=0)=>{const T0=performance.now(),d=Math.min(
 const tone=(i,t)=>/[ㅎㅋ?]$/.test(t)?t:i%4==1&&Math.random()<.5?t.replace(/[.!~]$/,'')+' ㅎㅎ':i%4==2?t.replace(/요\.?$/,'요~'):t;
 const tell=(i,k,L,o,x,gap)=>say9(i,tone(i,F(PK(k,L),o)),{k:CRW.inP(i)?'pt':'',...(x||{})},gap);
 // ----- 이름 알아듣기 -----
-const zOpen=z=>{const M=MAPS[z];return!!M&&(M.fr39?FR39.open(z)&&z!='fr_vil':aqOpen(z))},zL=()=>Object.keys(MAPS).filter(z=>MAPS[z].enc&&MAPS[z].enc.lv&&!MAPS[z].hg&&!MAPS[z].base38&&MAPS[z].n);
+const zOpen=z=>{const M=MAPS[z];return!!M&&(M.fr39?FR39.open(z)&&frAt(z).vm!=z:aqOpen(z))},zL=()=>Object.keys(MAPS).filter(z=>MAPS[z].enc&&MAPS[z].enc.lv&&!MAPS[z].hg&&!MAPS[z].base38&&MAPS[z].n);
 function zoneIn(t){const L=zL().map(z=>[nr(MAPS[z].n),z]).concat(Object.entries(TD.zal).filter(e=>MAPS[e[1]])).sort((a,b)=>b[0].length-a[0].length);for(const[n,z]of L)if(n.length>1&&t.includes(n))return z;return null}
 const namesIn=(t,o,f)=>Object.keys(o).filter(k=>f(k)).map(k=>[nr(f(k)),k]).filter(e=>e[0].length>1&&t.includes(e[0])).sort((a,b)=>b[0].length-a[0].length).filter((e,i,A)=>!A.slice(0,i).some(q=>q[0].includes(e[0]))).map(e=>e[1]),
  whoIn=t=>CRD.list.map((h,i)=>[nr(h.n),i]).filter(e=>t.includes(e[0])).map(e=>e[1]);
 // ----- 따져 보기 -----
-const rec9=()=>{if(MAPS[S.map].fr39&&FR39.on())return S.hero.lv>=4&&FR39.open('fr_creek')?'fr_creek':'fr_ash';const L=S.hero.lv,c=contOf(contY()),A=zL().filter(z=>MAPS[z].land&&zOpen(z)&&contOf(mapY(z))==c&&MAPS[z].enc.lv[1]<=L+2&&MAPS[z].enc.lv[1]>=L-4).sort((a,b)=>MAPS[b].enc.lv[1]-MAPS[a].enc.lv[1]);return A[0]||recZ(L)},zi=z=>({z:MAPS[z].n,a:MAPS[z].enc.lv[0],b:MAPS[z].enc.lv[1]}),
+const rec9=()=>{if(frAt()&&FR39.on()){const T=frAt();return S.hero.lv>=4&&FR39.open(T.z2)?T.z2:T.z1}const L=S.hero.lv,c=contOf(contY()),A=zL().filter(z=>MAPS[z].land&&zOpen(z)&&contOf(mapY(z))==c&&MAPS[z].enc.lv[1]<=L+2&&MAPS[z].enc.lv[1]>=L-4).sort((a,b)=>MAPS[b].enc.lv[1]-MAPS[a].enc.lv[1]);return A[0]||recZ(L)},zi=z=>({z:MAPS[z].n,a:MAPS[z].enc.lv[0],b:MAPS[z].enc.lv[1]}),
  topM=z=>[...MAPS[z].enc.t].filter(e=>SP[e[0]]&&e[1]>0).sort((a,b)=>b[1]-a[1]),zEl=z=>{const c=[0,0,0,0];for(const[id,w]of topM(z)){const i=elI9(id);if(i>=0)c[i]+=w}const s=c.reduce((a,b)=>a+b,0),i=c.indexOf(Math.max(...c));return s&&c[i]/s>.36?ELK[i]:''},
- alt9=z=>{const L=zL().filter(q=>q!=z&&!TK.lz.includes(q)&&zOpen(q)&&!!MAPS[q].fr39==!!MAPS[S.map].fr39&&MAPS[q].enc.lv[0]<=S.hero.lv+1&&MAPS[q].enc.lv[1]>=S.hero.lv-4);return L.sort((a,b)=>Math.abs(MAPS[a].enc.lv[1]-S.hero.lv)-Math.abs(MAPS[b].enc.lv[1]-S.hero.lv))[0]||null};
+ alt9=z=>{const L=zL().filter(q=>q!=z&&!TK.lz.includes(q)&&zOpen(q)&&MAPS[q].fr39==MAPS[S.map].fr39&&MAPS[q].enc.lv[0]<=S.hero.lv+1&&MAPS[q].enc.lv[1]>=S.hero.lv-4);return L.sort((a,b)=>Math.abs(MAPS[a].enc.lv[1]-S.hero.lv)-Math.abs(MAPS[b].enc.lv[1]-S.hero.lv))[0]||null};
 const bestG=t=>(V34.craft||[]).filter(r=>r.out[0]==t&&GT[t][r.out[1]]&&!gOwn(t,r.out[1])&&(typeof GXO!='function'||GXO(t))&&(GT[t][r.out[1]].lv||1)<=S.hero.lv+1&&GT[t][r.out[1]].v>((GT[t][S.hero[t]]||{}).v||0)).sort((a,b)=>GT[t][b.out[1]].v-GT[t][a.out[1]].v)[0];
 // 나에게 하는 조언: 급한 것부터 [글, 까닭]
 function advise(){const h=S.hero,A=TD.adv,O=[],s=st(h),p=batPet()||S.pets[0],pu=(k,o,w)=>O.push([F(PK('a'+k,A[k]),o),w,k]);
@@ -36,7 +36,7 @@ function advise(){const h=S.hero,A=TD.adv,O=[],s=st(h),p=batPet()||S.pets[0],pu=
 const petEv=id=>{const s=SP[id],V=[['공격력',s.atk*1],['방어력',s.def*1.25],['순발력',s.spd*1.35],['체력',s.hp*.36]].sort((a,b)=>b[1]-a[1]);return{p:s.n,r:RARN[rar(id)],e:elN(id),s:V[0][0]+j(V[0][0],'이','가')}};
 // ----- 데려다주기: 채팅의 단추를 누르면 창을 닫고 함께 간다 -----
 let GZ=null;{const j0=aqJobs;aqJobs=function(){const o=j0();if(AQ.on&&AQ.job=='tk39'&&GZ)o.push({k:'tk39',t:'함께 가기',plan:()=>S.map==GZ?{stop:`${MAPS[GZ].n}에 도착했다.`}:{zone:GZ,txt:`${MAPS[GZ].n}에 가기`,stop:''}});return o}}
-const boat9=()=>MAPS.fr_ash&&MAPS.fr_ash.exits.some(e=>!MAPS[e.to].fr39&&(!e.lk||e.lk())),goX=z=>S.map==z||!zOpen(z)||!!MAPS[z].fr39!=!!MAPS[S.map].fr39&&(MAPS[z].fr39||!boat9())?{}:{x:[`${MAPS[z].n} 가기`,()=>{GZ=z;setTimeout(()=>aqStart('tk39'),80)}]};
+const boat9=()=>{const T=frAt();return!!T&&T.maps.some(m=>MAPS[m].exits.some(e=>!MAPS[e.to].fr39&&(!e.lk||e.lk())))},goX=z=>S.map==z||!zOpen(z)||MAPS[z].fr39!=MAPS[S.map].fr39&&(MAPS[z].fr39||!boat9())?{}:{x:[`${MAPS[z].n} 가기`,()=>{GZ=z;setTimeout(()=>aqStart('tk39'),80)}]};
 {const s0=aqStop;aqStop=function(w){const at=AQ.on&&AQ.job=='tk39'&&GZ&&S.map==GZ,r=s0.apply(this,arguments);if(at&&P0().length)CRW.later(700,()=>{const i=pick(P0());if(i!=null)CRW.say(i,pick(['도착! 시작할까요?','다 왔다. 사냥해요!','여기네요 ㅎㅎ 가시죠']),{k:'pt'})});return r}}
 // ----- 파티 구하기 -----
 function cand(n,z){const el=z&&zEl(z),c=el?beat(el):'';return[...CRD.list.keys()].filter(i=>!CRW.inP(i)&&!(CRW.inG&&CRW.inG(i))&&Math.abs(lvO(i)-S.hero.lv)<=8).map(i=>{const a=CRW.at(i);return[(a?-2.5:0)+(CRW.fr&&CRW.fr(i)?-4:0)+Math.abs(lvO(i)-S.hero.lv)*.55+(c&&elN(CRW.petOf(i))==c?-1.6:0)+Math.random()*3.4,i]}).sort((a,b)=>a[0]-b[0]).slice(0,n).map(q=>q[1])}
