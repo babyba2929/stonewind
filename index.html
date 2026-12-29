@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-29 21:26 KST'</script>
+<script>window.__BUILD='2026-12-29 21:33 KST'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -2050,7 +2050,7 @@ function drawMap(tm){const M=MAPS[S.map],mw=M.m[0].length,mh=M.m.length,k=mv?Mat
  spots(S.map).forEach(([x,y],i)=>{if(!grown(S.map,i))return;const[cx,cy]=iso(x,y);if(vis(cx,cy))L.push({d:x+y,f:()=>{A(g,'o_tuft',cx,cy+4,1);for(let n=0;n<4;n++){const a=n*1.7+x,h=8+n%2*7;g.fillStyle='#ff8cc6';el(g,cx+Math.cos(a)*9,cy-h,3,3);g.fillStyle='#fff3a8';el(g,cx+Math.cos(a)*9,cy-h,1.2,1.2)}const w=reduce?.7:Math.abs(Math.sin(tm/420+i));g.globalAlpha=w;g.fillStyle='#fff';const X=cx+7,Y=cy-24;g.beginPath();g.moveTo(X,Y-7);g.lineTo(X+2,Y-2);g.lineTo(X+7,Y);g.lineTo(X+2,Y+2);g.lineTo(X,Y+7);g.lineTo(X-2,Y+2);g.lineTo(X-7,Y);g.lineTo(X-2,Y-2);g.closePath();g.fill();g.globalAlpha=1}})});
  const gd=mode=='map'?guide():null;
  L.push({d:fx+fy+.01,f:()=>{if(rd)return rider(g,pet,px,py+4,1,S.hd||1,S.dir,tm,false,PAL,S.d8,mv?wd/2.6:null);if(rest){CA='sit';CAT=tm-mvEnd-5000}person(g,px,py+3,S.dir,tm,PAL,mv?wd/1.6:false,1.25,false,S.hd||1,0,S.d8);CA=null}});
- for(const e of M.exits){const[cx,cy]=iso(e.x,e.y);if(vis(cx,cy))L.push({d:e.x+e.y+.02,f:()=>{if(e.st38)hole38(g,cx,cy,e.st38);const a=reduce?.5:.42+Math.sin(tm/260)*.12,gr=g.createLinearGradient(0,cy-84,0,cy);gr.addColorStop(0,'rgba(120,220,255,0)');gr.addColorStop(1,`rgba(120,220,255,${a})`);g.fillStyle=gr;g.fillRect(cx-15,cy-84,30,84);g.fillStyle=`rgba(200,245,255,${a+.2})`;el(g,cx,cy,20,8);if(!(VL38&&S.map=='village'&&VB38[e.to.slice(2)]))label(g,e.lb||MAPS[e.to].n,cx,cy-90)}})}
+ for(const e of M.exits){const[cx,cy]=iso(e.x,e.y);if(vis(cx,cy)&&exGround39(L,g,cx,cy,e,tm))L.push({d:e.x+e.y+.02,f:()=>{if(e.st38)hole38(g,cx,cy,e.st38);const a=reduce?.5:.42+Math.sin(tm/260)*.12,gr=g.createLinearGradient(0,cy-84,0,cy);gr.addColorStop(0,'rgba(120,220,255,0)');gr.addColorStop(1,`rgba(120,220,255,${a})`);g.fillStyle=gr;exBeam39(g,cx,cy,a,e);if(!(VL38&&S.map=='village'&&VB38[e.to.slice(2)]))label(g,e.lb||MAPS[e.to].n,cx,cy-90)}})}
  mapNight37(tm,()=>L.sort((a,b)=>a.d-b.d).forEach(o=>o.f()));
  // 머리 위 느낌표(부탁)와 노란 화살표(다음에 갈 곳)
  const hy=n=>n.ob?n.hy||64:n.mon?(n.lh?n.lh+16:112):Math.max(54,AT['h_'+n.p.k+'_stand_sw'][5]/2.6*1.25+8)+18;
@@ -7364,6 +7364,28 @@ $('goal').addEventListener('click',e=>{if(mode!='map'||pending||B)return;const g
 {const h0=autoHero;autoHero=function(al){if(GD39.cap()&&!B.boss&&S.pets.length<5){const f=[...al].sort((a,b)=>capRate(b)-capRate(a))[0];if(f)return{t:'cap',tg:f}}return h0(al)}}
 {const a0=autoMeet;autoMeet=async function(foes,boss){if(!boss&&!AQ.on&&!B.test&&(GD39.cap()||GD39.is('gang'))&&autoOn()){B.man=1;ui()}return a0(foes,boss)}}
 }
+
+/* ---------- 넓은 출입구 (12-29) ----------
+   드나드는 자리가 한 칸이라 폰에서 맞춰 서기 어렵다고 해서, 둘레 한 칸(3×3)까지 들어서면 스스로 가운데로 걸어 들어간다. 빛기둥도 그 넓이로 그린다
+   - 막 도착한 자리의 출입구는 한 번 벗어나야 다시 들어간다(skip). 잠긴 문도 한 번 알리고 벗어날 때까지 조용하다
+   - 조이스틱으로 다가갈 때와 그 둘레를 눌러 걸어갔을 때만. 지나가는 길, 말 걸러 가는 길, 자동 진행은 예전처럼 정확한 칸만
+   - 마을의 집 문(b_)은 앞을 지나다 들어가지 않게, 문 쪽으로 걸을 때만 */
+const WX39={ex:null,skip:null,d:[0,0],go:0};
+{const cd=(e,x,y)=>Math.max(Math.abs(e.x-x),Math.abs(e.y-y)),door=e=>/^b_/.test(e.to);
+ const s0=stepTo;stepTo=function(x,y,tm){const M=MAPS[S.map];if(M.exits!==WX39.ex){WX39.ex=M.exits;WX39.skip=M.exits.find(e=>cd(e,S.x,S.y)<=1)||null}WX39.d=[x-S.x,y-S.y];return s0(x,y,tm)};
+ const a0=arrive;arrive=function(){WX39.go=0;const r=a0.apply(this,arguments),M=MAPS[S.map];if(M.exits!==WX39.ex)return r;
+  if(WX39.skip&&cd(WX39.skip,S.x,S.y)>1)WX39.skip=null;if(mode!='map'||pending||B||mv||queued||AQ.on)return r;
+  const e=M.exits.find(e=>cd(e,S.x,S.y)==1);if(!e||e==WX39.skip)return r;
+  const[a,b]=WX39.d,u=e.x-S.x,v=e.y-S.y,to=(a*u+b*v)/(Math.hypot(a,b)*Math.hypot(u,v)||1);
+  if(JD||held){if(door(e)&&to<.8)return r}else if(path.length||dest&&dest.npc||door(e))return r;
+  WX39.skip=e;path=[];dest=null;stepTo(e.x,e.y,performance.now());WX39.go=mv?1:0;return r};
+ // 가운데로 걸어 들어가는 동안은 조이스틱이 방향을 바꾸지 못한다
+ const t0=turn;turn=function(d,tm){if(WX39.go)return;return t0(d,tm)}}
+// 그리기: 바닥의 넓은 빛 원(사람 발밑)과 옅은 빛기둥
+const exR39=e=>/^b_/.test(e.to)?0:/^b_/.test(S.map)?46:62;
+function exGround39(L,g,cx,cy,e,tm){const R=exR39(e);if(R)L.push({d:e.x+e.y-2.2,f:()=>{const a=reduce?.3:.27+Math.sin(tm/260)*.07;g.fillStyle=`rgba(150,230,255,${a})`;el(g,cx,cy,R,R*.46);g.strokeStyle=`rgba(215,248,255,${a+.35})`;g.lineWidth=2;g.beginPath();g.ellipse(cx,cy,R,R*.46,0,0,7);g.stroke()}});return true}
+function exBeam39(g,cx,cy,a,e){const R=exR39(e);if(!R){g.fillRect(cx-15,cy-84,30,84);g.fillStyle=`rgba(200,245,255,${a+.2})`;el(g,cx,cy,20,8);return}
+ g.globalAlpha=.55;g.beginPath();g.moveTo(cx-R,cy-84);g.lineTo(cx-R,cy);g.ellipse(cx,cy,R,R*.46,0,Math.PI,0,true);g.lineTo(cx+R,cy-84);g.closePath();g.fill();g.globalAlpha=1}
 
 /* ---------- 화면 속도 기록 ---------- 폰에서 느려지는지 숫자로 보려고 지도에서 걷는 동안의 속도를 적어 둔다 (저장하지 않는다). 설정 창 맨 아래에 한 줄로 나온다
    a 켜고 처음 20초, z 가장 최근 20초: 초당 장 수 / 한 장을 그리는 데 걸린 시간(ms) / 50ms 넘게 멈춘 비율(%) */
