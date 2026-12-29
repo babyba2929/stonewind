@@ -1,7 +1,7 @@
 /* ---------- v3.8 돌아다니는 화면 키우기, 줄이기 ----------
    지도 위에서 두 손가락을 벌리면 크게, 오므리면 넓게 보인다 (마우스는 휠). 설정의 「화면 크기」에서도 바꾼다. 이 기기에 기억한다: UI.z 배율(1이 처음 크기), UI.qm 화면 품질을 손으로 정함
-   너무 넓게 보면 그릴 것이 많아 느려지므로 .5~1.6 배 사이에서만 바뀐다 */
-const ZM0=1.35,ZMIN=.5,ZMAX=1.6;let ZTG=null,ZTT=0;
+   너무 넓게 보면 그릴 것이 많아 느려지므로 .6~1.6 배(12-29 사용자가 .5 에서 .6 으로) 사이에서만 바뀐다 */
+const ZM0=1.35,ZMIN=.6,ZMAX=1.6;let ZTG=null,ZTT=0;
 function zoomSet(z,say){z=Math.max(ZMIN,Math.min(ZMAX,z));UI.z=Math.round(z*100)/100;ZM=ZM0*z;if(say===0)return;if(!ZTG){ZTG=mkEl('div');ZTG.id='zt38';ZTG.setAttribute('role','status');ZTG.style.cssText='position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:3;padding:5px 16px;border-radius:14px;background:rgba(30,16,8,.72);color:#ffe9c4;font:400 18px Jua,sans-serif;pointer-events:none;transition:opacity .25s';stage.append(ZTG)}ZTG.textContent=Math.round(z*100)+'%';ZTG.style.opacity=1;clearTimeout(ZTT);ZTT=setTimeout(()=>{ZTG.style.opacity=0;saveUI()},700)}
 zoomSet(+UI.z||1,0);
 // 두 손가락의 첫 손가락이 「눌러서 이동」으로 받아들여지면 자동 진행이나 걷던 길이 끊긴다. 그래서 가고 있을 때는 첫 손가락을 바로 넘기지 않고,

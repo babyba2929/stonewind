@@ -4,7 +4,9 @@
    - 땅: fr_vil 불씨골, fr_ash 잿빛 들, fr_creek 불씨 개울, fr_cave·fr_cave2 불숨 굴. 대륙 지도에 붙지 않은 따로 된 지도다(M.fr39). 자료는 data/v38_fire.js
    - 큰 그림(집, 화로, 나무, 바위)은 M.fr 에 [무엇, 자리, 너비]로 적어 두고 frDraw 가 그린다. 막힌 칸은 22(보이지 않음)
    - 그림과 바닥은 이 땅에 있을 때만 받고, 떠나면 비운다 (resource-pack.json 의 "lazy":"fire", 바닥 fr_ash fr_pave 는 frTex)
-   저장: S.fl.tr 'f' 불의 부족으로 시작함, S.fl.f0 이야기 단계 (0 성년식 1 첫 사냥 2 불지기 3 불씨 돌 4 대장장이 5 개울의 먹보 6 불숨 굴 7 첫 불 되살리기 8 떠나기 9 끝), S.fl.fw 첫 사냥에서 이긴 수, S.fl.fs 주운 불씨 돌(비트), S.fl.fg 첫 불을 지킨 날 */
+   저장: S.fl.tr 'f' 불의 부족으로 시작함, S.fl.f0 이야기 단계 (0 성년식 1 첫 사냥 2 불지기 3 불씨 돌 4 대장장이 5 개울의 먹보 6 불숨 굴 7 첫 불 되살리기 8 떠나기 9 끝), S.fl.fw 첫 사냥에서 이긴 수, S.fl.fs 주운 불씨 돌(비트), S.fl.fg 첫 불을 지킨 날,
+         S.fl.f0c 불씨 개울에서 이긴 수, S.fl.f0v 불숨 굴에서 이긴 수, S.fl.f0m 모루에게 재료를 받음, S.fl.gd 끝낸 가이드 퀘스트 (v38_guide.js)
+   「레벨 올리기」로 멈춰 세우는 단계는 없다(12-29 사용자). 펫과 장비를 하나씩 받고 쓰는 법을 익히는 짧은 퀘스트와 이야기 속 사냥으로 저절로 레벨이 오른다 */
 const FRD=window.V38&&V38.fire||null,FRZ={bush:[346,195],chief:[465,469],crack:[409,217],crag:[467,266],gate:[523,386],hearth:[433,405],inn:[446,413],pool:[431,341],rock:[219,114],sapling:[216,294],smith:[458,408],sprout:[158,136],store:[460,407],torch:[157,340],tree:[507,348]},
  FRP={fr_elder:['족장 화롱',1],fr_smithman:['대장장이 모루',1.05],fr_keeper:['불지기 온이',.97],fr_trader:['상인 보따리',1],fr_kid:['꼬마 불티',.8]},FRN={},frAt=(m=S.map)=>!!(MAPS[m]&&MAPS[m].fr39),frOn=()=>!!(FRD&&S&&S.fl&&S.fl.tr=='f'&&(S.fl.f0|0)<9),frS=()=>frOn()?S.fl.f0|0:9;
 const FR39=window.FR39={tx:null,on:frOn};
@@ -82,11 +84,12 @@ const home=()=>{const p=typeof wpt=='function'?wpt(WD.start):[4,10];return landN
 // 지면 첫 불 곁으로 돌아온다 (전투가 끝나는 자리에서 부른다)
 FR39.lose=a=>{if(!MAPS[a]||!MAPS[a].fr39)return;S.map='fr_vil';S.x=20;S.y=22};
 /* ----- 이야기 ----- */
-function frUp(n,r){S.fl.f0=n;const w={...r,xp:qXp()};rwd(w);wearUp(w);snd('level');save();hud();try{aqUI()}catch(e){}}
+// hold: 받은 장비를 바로 장착하지 않는다 (가이드 퀘스트가 직접 장착하게 이끈다)
+function frUp(n,r,hold){S.fl.f0=n;const w={...r,xp:qXp()};rwd(w);if(!hold)wearUp(w);snd('level');save();hud();try{aqUI()}catch(e){}}
 const frFight=(q,o)=>syFight([q.sp],{lv:Math.max(q.lv-1,Math.min(q.lv+1,S.hero.lv)),hp:q.t.hp,atk:q.t.atk,z:S.map,...o});
 async function frElder(){const s=frS();
- if(s==0){await talk(['화롱: 왔구나, 나루야. 오늘은 네가 사냥꾼이 되는 날이란다.','화롱: 우리 잿불 부족은 세상의 「첫 불」을 지켜 왔지. 저 화로의 불이 바로 그 불이야.','화롱: 이 늑돌이가 너와 함께 불을 지키고 싶다는구나.']);if(!S.fl.st0){const p0=ST38.pet;if(SP[FRD.pet])ST38.pet=FRD.pet;try{await starterWin()}finally{ST38.pet=p0}}mode='talk';ui();
-  await talk(['화롱: 좋은 눈빛이구나. 이 돌도끼도 가져가거라.',`화롱: 아래쪽 뼈 문을 나서면 잿빛 들이란다. ${FRD.wins}번만 이기고 돌아오너라.`]);S.fl.f0=1;S.fl.fw=0;save();tip('mark')}
+ if(s==0){await talk(['화롱: 왔구나, 나루야. 오늘은 네가 사냥꾼이 되는 날이란다.','화롱: 우리 잿불 부족은 세상의 「첫 불」을 지켜 왔지. 저 화로의 불이 바로 그 불이야.','화롱: 이 늑돌이가 너와 함께 불을 지키고 싶다는구나.']);if(!S.fl.st0){const p0=ST38.pet,w0=S.hero.wep;if(SP[FRD.pet])ST38.pet=FRD.pet;try{await starterWin()}finally{ST38.pet=p0;S.hero.wep=w0;hud()}}mode='talk';ui();
+  await talk(['화롱: 좋은 눈빛이구나. 돌도끼는 가방에 넣어 두었다. 손에 단단히 쥐거라.',`화롱: 아래쪽 뼈 문을 나서면 잿빛 들이란다. ${FRD.wins}번만 이기고 돌아오너라.`]);S.fl.f0=1;S.fl.fw=0;save();tip('mark')}
  else if(s==1){if((S.fl.fw|0)<FRD.wins)await talk([`화롱: 잿빛 들에서 늑돌이와 손발을 맞춰 보거라. (${S.fl.fw|0}/${FRD.wins})`]);else{await talk(['화롱: 벌써 이만큼 해냈구나! 장하다.','휘익… 화로의 불길이 갑자기 잦아들었다.','화롱: 이런, 첫 불이 약해지다니… 태어나 처음 보는 일이야. 불지기 온이에게 가 보거라. 화로 곁에 있을 게다.']);frUp(2,FRD.rw.hunt)}}
  else if(s==8){await talk(['화롱: 첫 불이 되살아났구나! 네가 해냈어, 나루야.','화롱: 하지만 불기운을 끌어간 것은 따로 있다. 붉은 산의 주인 타오름이 깨어나 온 땅의 불기운을 모으고 있어.','화롱: 바다 건너 돌바람 마을로 가거라. 네 원소의 부족이 만나는 곳이란다. 이 뼈창이 너를 지켜 줄 게다.']);
   S.kills=Math.max(S.kills|0,6);S.fl.e1=4;S.fl.thf=4;S.fl.m1=0;S.fl.ms=0;S.fl.mp=0;S.q=Math.max(S.q,3);frUp(9,FRD.rw.leave);gotBig({...FRD.rw.leave},()=>{});await sleep(60);await frAsk()}
@@ -98,35 +101,42 @@ async function frLand(){if(!S.fl.fh){S.fl.fh=1;save();await talk(['돌바람 대
 // 배: 잿빛 들의 물가에서 돌바람 대륙으로
 {const a0=arrive;arrive=function(){const M=MAPS[S.map],e=M.fr39&&M.exits.find(e=>e.boat&&e.x==S.x&&e.y==S.y);if(!e)return a0.apply(this,arguments);path=[];dest=null;held=null;JD=null;mode='talk';ui();FR39.go('village',e.tx,e.ty,'배를 타고 돌바람 대륙으로',null).then(async()=>{mode='talk';ui();if(S.fl.tr=='f')await frLand();mode='map';ui();idle();toast('돌바람 마을')})}}
 async function frKeeper(){const s=frS();
- if(s==2){await talk(['온이: 큰일이야, 첫 불이 자꾸 작아져. 장작을 아무리 넣어도 소용없어.',`온이: 잿빛 들에 빛이 새어 나오는 「불씨 돌」이 있어. ${FRD.need}개만 찾아다 줄래? 그동안은 버틸 수 있을 거야.`]);S.fl.f0=3;S.fl.fs=0;snd('buy');save();hud();try{aqUI()}catch(e){}return}
- if(s==3){const n=frCnt();if(n<FRD.need)await talk([`온이: 불씨 돌은 잿빛 들에서 붉게 빛나고 있어. (${n}/${FRD.need})`]);else{await talk(['온이: 고마워! 자, 넣는다…','불씨 돌이 화로 안에서 타닥타닥 튀었다. 하지만 불꽃은 조금밖에 자라지 않았다.','온이: 이걸로는 며칠뿐이야. 불숨 굴에서 올라오던 뜨거운 바람이 끊긴 게 틀림없어.','온이: 굴로 가려면 개울을 건너야 해. 먼저 모루 아저씨에게 무기를 손봐 달라고 해. 이 옷도 입고 가!']);frUp(4,FRD.rw.stone)}return}
+ if(s==2){await talk(['온이: 큰일이야, 첫 불이 자꾸 작아져. 장작을 아무리 넣어도 소용없어.',`온이: 잿빛 들에 빛이 새어 나오는 「불씨 돌」이 있어. ${FRD.need}개만 찾아다 줄래?`,'온이: 돌이 꽤 무거워. 가는 길에 짐승을 한 마리 더 벗으로 삼으면 든든할 거야!']);S.fl.f0=3;S.fl.fs=0;snd('buy');save();hud();try{aqUI()}catch(e){}return}
+ if(s==3){const n=frCnt();if(n<FRD.need)await talk([`온이: 불씨 돌은 잿빛 들에서 붉게 빛나고 있어. (${n}/${FRD.need})`]);else{await talk(['온이: 고마워! 자, 넣는다…','불씨 돌이 화로 안에서 타닥타닥 튀었다. 하지만 불꽃은 조금밖에 자라지 않았다.','온이: 이걸로는 며칠뿐이야. 불숨 굴에서 올라오던 뜨거운 바람이 끊긴 게 틀림없어.','온이: 굴로 가려면 개울을 건너야 해. 먼저 모루 아저씨에게 새 도끼를 부탁해. 이 가죽옷도 입고 가!']);frUp(4,FRD.rw.stone,1)}return}
  if(s==7){await talk(['온이: 그게 「불숨」이야? 따뜻하다… 화로에 넣어 볼게!','화아악! 불길이 하늘 높이 솟구쳤다.','온이: 살아났어! 첫 불이 살아났어! 어서 화롱 할머니께 알려 드려!']);snd('elfire');frUp(8,FRD.rw.mother);return}
  if(s<9){await talk([s<2?'온이: 난 첫 불을 지키는 온이야. 다치면 언제든 불 곁으로 와. 따뜻해지면 금방 나을 거야.':'온이: 조심해서 다녀와. 불은 내가 지키고 있을게.']);healAll();snd('heal');await talk(['첫 불의 온기로 모두 기운을 되찾았다!']);save();hud();return}
  for(;;){const dn=S.fl.fg==today();log(`온이: ${dn?'오늘은 덕분에 첫 불이 무사해. 내일 또 부탁할게!':'밤만 되면 짐승들이 첫 불을 노리고 몰려와. 오늘도 도와줄래?'}`);const i=await choose([{t:dn?'첫 불 지키기 (내일 다시)':'첫 불 지키기 (하루 한 번)',dis:dn},'불 곁에서 쉰다','닫기']);if(i==0){await frGuard();return}if(i==1){healAll();snd('heal');await talk(['첫 불의 온기로 모두 기운을 되찾았다!']);save();hud();continue}return}}
-async function frSmith(){if(frS()==4){await talk(['모루: 온이가 보냈다고? 어디 보자… 이 도끼로는 어림도 없지.','땅, 땅, 땅… 단단한 부싯돌 도끼가 완성되었다!','모루: 개울 건너 굴 앞에 먹보 달팽이가 눌러앉았어. 불씨란 불씨는 다 먹어 치우는 녀석이지. 쫓아내고 굴로 들어가 봐라.']);frUp(5,FRD.rw.axe);return}await forgeWin('모루')}
+async function frSmith(){if(frS()==4){if(!S.fl.f0m&&!gOwn('wep','flintaxe')){await talk(['모루: 온이가 보냈다고? 어디 보자… 이 도끼로는 어림도 없지.','모루: 재료는 내가 주마. 사냥꾼이라면 제 무기는 제 손으로 두드릴 줄 알아야지!']);S.fl.f0m=1;rwd(FRD.rw.make);snd('buy');save();hud();gotBar(FRD.rw.make);try{aqUI()}catch(e){}}if(!gOwn('wep','flintaxe'))await craftWin('모루','wep');mode='talk';ui();await frMade();return}await forgeWin('모루')}
+// 부싯돌 도끼를 만들었으면 다음 이야기로 (퀘스트 칸에서 연 제작 창을 닫을 때도 부른다)
+async function frMade(){if(frS()!=4||!gOwn('wep','flintaxe'))return;await talk(['모루: 하하, 첫 솜씨치고 훌륭하구나!','모루: 개울 건너 굴 앞에 먹보 달팽이가 눌러앉았다. 불씨를 찾는 짐승들까지 몰려들어 야단이야.','모루: 개울의 짐승 무리부터 몰아내고, 먹보도 쫓아내 다오.']);frUp(5,FRD.rw.axe);gotBar(FRD.rw.axe)}
+const frWin=(k,z)=>`${MAPS[z].n}의 짐승 무리 몰아내기 (${Math.min(FRD.herd,S.fl[k]|0)}/${FRD.herd})`,frLeft=k=>(S.fl[k]|0)<FRD.herd;
 const frCnt=()=>{let n=0;for(let i=0;i<3;i++)n+=(S.fl.fs|0)>>i&1;return n};
 async function frStone(i){if(frS()!=3||(S.fl.fs|0)>>i&1)return;await talk(['돌 틈에서 따뜻한 불씨 돌을 꺼냈다!']);S.fl.fs=(S.fl.fs|0)|1<<i;snd('level');save();hud();try{aqUI()}catch(e){}if(frCnt()>=FRD.need)await talk(['불씨 돌을 다 모았다. 온이에게 가져다주자.'])}
-async function frGlut(){if(frS()!=5)return;await talk(['커다란 달팽이가 용암 가의 불씨를 우물우물 먹고 있다.']);if(!await frFight(FRD.glut,{bz:2.1,name:'먹보 달팽이',it:'먹보 달팽이가 껍데기를 세웠다!',sk:[{kind:'atk',w:3},{n:'불씨 뱉기',kind:'all',m:.7,w:1},{n:'껍데기 굴리기',kind:'one',m:1.4,charge:'껍데기 속으로 쏙 들어간다…',w:1}]})){await talk(['달팽이가 다시 불씨를 먹기 시작했다. 체력을 채우고 다시 오자.']);return}
- await talk(['달팽이는 불씨를 토해 내고 느릿느릿 개울로 돌아갔다.','굴 안에서 구슬픈 울음소리가 들려온다…']);frUp(6,FRD.rw.glut);gotBar(FRD.rw.glut)}
-async function frMother(){if(frS()!=6)return;await talk(['굴이 무너져 바람길이 막혔다. 그 앞에서 뿔풍이가 거칠게 울부짖는다.','돌 더미 아래 새끼가 갇혀 있다! 하지만 어미는 다가오는 모두를 적으로 여긴다.']);if(!await frFight(FRD.mother,{bz:2.2,name:'성난 뿔풍이',it:'성난 뿔풍이가 땅을 박찼다!',sk:[{kind:'atk',w:3},{n:'뜨거운 콧김',kind:'all',m:.75,w:1},{n:'큰 뿔 들이받기',kind:'one',m:1.5,charge:'뿔을 낮추고 힘을 모은다…',w:1}]})){await talk(['어미 뿔풍이는 아직도 새끼 곁을 지키고 있다. 체력을 채우고 다시 오자.']);return}
+async function frGlut(){if(frS()!=5)return;if(frLeft('f0c')){await talk([`먹보 달팽이 둘레에 짐승들이 잔뜩 몰려 있다. 개울의 짐승부터 몰아내자. (${S.fl.f0c|0}/${FRD.herd})`]);return}await talk(['커다란 달팽이가 용암 가의 불씨를 우물우물 먹고 있다.']);if(!await frFight(FRD.glut,{bz:2.1,name:'먹보 달팽이',it:'먹보 달팽이가 껍데기를 세웠다!',sk:[{kind:'atk',w:3},{n:'불씨 뱉기',kind:'all',m:.7,w:1},{n:'껍데기 굴리기',kind:'one',m:1.4,charge:'껍데기 속으로 쏙 들어간다…',w:1}]})){await talk(['달팽이가 다시 불씨를 먹기 시작했다. 체력을 채우고 다시 오자.']);return}
+ await talk(['달팽이는 불씨를 토해 내고 느릿느릿 개울로 돌아갔다.','굴 안에서 구슬픈 울음소리가 들려온다…']);frUp(6,FRD.rw.glut,1);gotBar(FRD.rw.glut)}
+async function frMother(){if(frS()!=6)return;if(frLeft('f0v')){await talk([`굴 안에 짐승 떼가 가득해 다가갈 수 없다. 불숨 굴의 짐승부터 몰아내자. (${S.fl.f0v|0}/${FRD.herd})`]);return}await talk(['굴이 무너져 바람길이 막혔다. 그 앞에서 뿔풍이가 거칠게 울부짖는다.','돌 더미 아래 새끼가 갇혀 있다! 하지만 어미는 다가오는 모두를 적으로 여긴다.']);if(!await frFight(FRD.mother,{bz:2.2,name:'성난 뿔풍이',it:'성난 뿔풍이가 땅을 박찼다!',sk:[{kind:'atk',w:3},{n:'뜨거운 콧김',kind:'all',m:.75,w:1},{n:'큰 뿔 들이받기',kind:'one',m:1.5,charge:'뿔을 낮추고 힘을 모은다…',w:1}]})){await talk(['어미 뿔풍이는 아직도 새끼 곁을 지키고 있다. 체력을 채우고 다시 오자.']);return}
  await talk(['지친 어미가 주저앉았다. 나루와 늑돌이는 함께 돌 더미를 치웠다.','새끼가 어미 품으로 달려간다. 막혔던 굴에서 뜨거운 바람이 화악 불어왔다!','어미 뿔풍이가 고개를 숙이고 붉게 빛나는 숨결 하나를 내밀었다. 「불숨」을 받았다!']);S.fl.f0=7;healAll();save();hud();try{aqUI()}catch(e){}
  log('불씨골로 돌아갈까?');if(AQ.on||await choose(['바로 돌아간다','걸어서 간다'])==0)await FR39.go('fr_vil',21,22,'불씨골',null)}
 // 첫 불 지키기: 하루 한 번, 세 무리. 무리 사이에 조금 쉰다. 지면 그날 다시 할 수 있다
 async function frGuard(){const G=FRD.guard,L=G.t.filter(k=>SP[k]),lv=Math.max(5,S.hero.lv);for(let i=0;i<G.n.length;i++){const f=Array.from({length:G.n[i]},()=>pick(L));if(!await syFight(f,{lv:lv-2+(i>1?1:0),hp:G.hp+lv/150,atk:G.atk+lv/400,z:'fr_vil',it:`${i+1}번째 무리가 첫 불로 달려든다!`,name:'첫 불을 노리는 무리'})){S.map='fr_vil';await talk(['온이: 괜찮아? 불은 내가 지켰어. 숨 돌리고 다시 해 보자.']);return}for(const u of[S.hero,...S.pets])if(u.hp>0){const m=st(u).mhp;u.hp=Math.min(m,Math.round(u.hp+m*G.heal))}hud()}
  S.fl.fg=today();const w={...G.rw,sh:G.sh*lv,xp:Math.round(qXp()*.6)};rwd(w);snd('level');save();hud();await talk(['온이: 해냈다! 첫 불이 한 번도 흔들리지 않았어. 이건 부족의 선물이야.']);let g=null;if(!S.dex[FRD.pet]&&SP[FRD.pet]&&(g=petGive(FRD.pet,1))){save();hud();await talk(['꼬리에 불티를 단 늑돌이 한 마리가 졸졸 따라온다. 함께 가고 싶은 모양이다!'])}gotBig(g?{...w,pet:[[FRD.pet,1]]}:w,()=>{})}
 // 첫 사냥: 이긴 전투를 센다
-{const b0=battle;battle=async function(f,boss,opt){const at=S.map,r=await b0(f,boss,opt);if(r=='win'&&frS()==1&&at=='fr_ash'&&!(opt&&opt.id)&&(S.fl.fw|0)<FRD.wins){S.fl.fw=(S.fl.fw|0)+1;save();hud();if(S.fl.fw>=FRD.wins)setTimeout(()=>toast('손발이 척척 맞는다! 족장 화롱에게 돌아가자.',2800),700)}return r}}
+{const b0=battle;battle=async function(f,boss,opt){const at=S.map,r=await b0(f,boss,opt);if(r=='win'&&frS()==1&&at=='fr_ash'&&!(opt&&opt.id)&&(S.fl.fw|0)<FRD.wins){S.fl.fw=(S.fl.fw|0)+1;save();hud();if(S.fl.fw>=FRD.wins)setTimeout(()=>toast('손발이 척척 맞는다! 족장 화롱에게 돌아가자.',2800),700)}
+ if(r=='win'&&!(opt&&opt.id))for(const[s,k,z,l,t]of[[5,'f0c','fr_creek',4,'개울이 조용해졌다! 이제 먹보 달팽이를 쫓아내자.'],[6,'f0v','fr_cave',6,'짐승 떼가 물러났다! 굴 안쪽으로 가 보자.']])if(frS()==s&&at==z&&frLeft(k)){S.fl[k]=(S.fl[k]|0)+1;save();hud();if(!frLeft(k)){const w={...FRD.rw[k=='f0c'?'fc':'fv'],xp:Math.max(qXp(),frTo(l))};rwd(w);wearUp(w);save();hud();setTimeout(()=>{toast(t,2800);gotBar(w)},700)}}return r}}
+// 그 레벨까지 모자란 경험치 (한 번에 한 레벨 남짓까지만)
+const frTo=n=>{const h=S.hero;let x=-h.xp;for(let l=h.lv;l<n;l++)x+=need(l);return h.lv<n?Math.min(x,Math.round(need(h.lv)*1.4)):0};
+// 이야기를 하는 동안 개울과 굴의 짐승은 나보다 한 레벨 넘게 높지 않다
+{const w0=wild;wild=function(M){const fs=w0(M);if(!frOn()||!/^fr_(creek|cave)/.test(S.map))return fs;return fs.map(f=>{if(f.lv<=S.hero.lv+1)return f;const n=mk(f.id,S.hero.lv+1);n.w=1;n.t=f.t;n.hp=st(n).mhp;return n})}}
 /* ----- 목표, 화살표, 느낌표, 자동 진행 ----- */
-const frMap=n=>Object.keys(MAPS).find(k=>MAPS[k].fr39&&MAPS[k].npcs.includes(n)),
- frLow=(n,z,why)=>S.hero.lv<n?{hunt:z,txt:`${why} 전에 레벨 올리기 (Lv${S.hero.lv}/${n})`}:null;
-function frPlan(){const s=frS(),N=FRN,to=(n,txt,o)=>({to:n,txt,...o});switch(s){case 0:return to(N.fr_elder,'족장 화롱에게 가기');case 1:return(S.fl.fw|0)<FRD.wins?{hunt:'fr_ash',txt:`잿빛 들에서 짐승과 싸워 이기기 (${S.fl.fw|0}/${FRD.wins})`}:to(N.fr_elder,'족장 화롱에게 돌아가기');case 2:return to(N.fr_keeper,'불지기 온이에게 가기');
+const frMap=n=>Object.keys(MAPS).find(k=>MAPS[k].fr39&&MAPS[k].npcs.includes(n));
+function frPlan(){const s=frS(),N=FRN,to=(n,txt,o)=>({to:n,txt,...o}),G=window.GD39&&GD39.now();if(G)return G;switch(s){case 0:return to(N.fr_elder,'족장 화롱에게 가기');case 1:return(S.fl.fw|0)<FRD.wins?{hunt:'fr_ash',txt:`잿빛 들에서 짐승과 싸워 이기기 (${S.fl.fw|0}/${FRD.wins})`}:to(N.fr_elder,'족장 화롱에게 돌아가기');case 2:return to(N.fr_keeper,'불지기 온이에게 가기');
   case 3:{const n=MAPS.fr_ash.npcs.filter(q=>q.ob=='fr_stone'&&!q.hide()).sort((a,b)=>Math.hypot(a.x-S.x,a.y-S.y)-Math.hypot(b.x-S.x,b.y-S.y))[0];return n&&frCnt()<FRD.need?to(n,`잿빛 들에서 불씨 돌 찾기 (${frCnt()}/${FRD.need})`):to(N.fr_keeper,'온이에게 불씨 돌 가져다주기')}
-  case 4:return to(N.fr_smithman,'대장장이 모루에게 가기');case 5:return frLow(4,'fr_creek','먹보 달팽이와 싸우기')||to(N.glut,'불씨 개울의 먹보 달팽이 쫓아내기',{boss:1});case 6:return frLow(6,'fr_creek','불숨 굴 안쪽에 가기')||to(N.mother,'불숨 굴 안쪽 살펴보기',{boss:1});case 7:return to(N.fr_keeper,'온이에게 불숨 가져다주기');case 8:return to(N.fr_elder,'족장 화롱에게 알리기')}return null}
-FR39.plan=frPlan;FR39.guard=frGuard;
+  case 4:return to(N.fr_smithman,'대장장이 모루에게 가기');case 5:return frLeft('f0c')?{hunt:'fr_creek',txt:frWin('f0c','fr_creek')}:to(N.glut,'불씨 개울의 먹보 달팽이 쫓아내기',{boss:1});case 6:return frLeft('f0v')?{hunt:'fr_cave',txt:frWin('f0v','fr_cave')}:to(N.mother,'불숨 굴 안쪽 살펴보기',{boss:1});case 7:return to(N.fr_keeper,'온이에게 불숨 가져다주기');case 8:return to(N.fr_elder,'족장 화롱에게 알리기')}return null}
+FR39.plan=frPlan;FR39.made=frMade;FR39.s=frS;FR39.guard=frGuard;
 // 불의 땅 안에서 다음에 밟을 문. 'land' 는 돌바람 대륙
 function frHop(to){const Q=[[S.map,null]],seen=new Set([S.map]);for(const[m,f]of Q)for(const e of MAPS[m].exits){const k=MAPS[e.to].fr39?e.to:'land';if(seen.has(k)||e.lk&&!e.lk())continue;seen.add(k);const h=f||e;if(k==to)return h;if(k!='land')Q.push([k,h])}return null}
 {const g0=goal;goal=function(){const p=frOn()&&frPlan();return p?`[불의 부족] ${p.txt}`:g0()}}
-{const l0=landGuide;landGuide=function(){if(!frAt())return l0();const p=frOn()?frPlan():S.fl.tr=='f'&&S.q>=3&&!inC2()?{land:1}:null;if(!p)return null;const m=p.land?'land':p.hunt||frMap(p.to);return m==S.map?p.to||null:frHop(m)}}
+{const l0=landGuide;landGuide=function(){if(!frAt())return l0();const p=frOn()?frPlan():S.fl.tr=='f'&&S.q>=3&&!inC2()?{land:1}:null;if(!p||p.gd&&!p.hunt)return null;const m=p.land?'land':p.hunt||frMap(p.to);return m==S.map?p.to||null:frHop(m)}}
 {const m0=marks;marks=function(){if(!frAt())return m0();const o=new Map(),p=frOn()?frPlan():null;if(p&&p.to&&p.to.p)o.set(p.to.n,[1,3,7,8].includes(frS())?'ready':'new');if(!frOn()&&S.fl.fg!=today())o.set(FRN.fr_keeper.n,'new');return o}}
 {const m0=aqMain;aqMain=function(){return frOn()&&frPlan()||m0()}}
 {const t0=aqTo;aqTo=function(map,x,y,npc){const M=MAPS[S.map],T=map&&MAPS[map]&&MAPS[map].fr39;if(!M.fr39)return T?false:t0(map,x,y,npc);if(T&&map==S.map)return aqWalk(M,x,y,npc);const e=frHop(T?map:'land');return!!e&&aqWalk(M,e.x,e.y)}}

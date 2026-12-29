@@ -28,7 +28,7 @@ for k in [k for k in W if k.split('_')[0] in ('hero', 'hero2', 'hero3', 'hero4',
         X = FIX.get(k, {}).get(i)
         if not f or not C or C[7] == 2 or C[2] == 0 and not X or A and C[7] != 1: continue
         x, y, w, hh = map(int, f[:4]); a = im[y:y + hh, x:x + w]; m = M[y:y + hh, x:x + w]; on = a[..., 3] > 60; h, s, v = hsv(a); yy, xx = np.mgrid[0:hh, 0:w]; hx, hy, an = C[:3]; act, dr = P['act'][i], P['map'][i]
-        dx, dy = math.cos(math.radians(an)), math.sin(math.radians(an)); kn = m[..., 1].copy(); skin = on & (h < 33) & (s > .3) & (v > .42) & ~kn
+        dx, dy = math.cos(math.radians(an)), math.sin(math.radians(an)); bx0, by0 = dx, dy; grip = k == 'hero' and act == 'walk' and dr in ('sw', 's'); kn = m[..., 1].copy(); skin = on & (h < 33) & (s > .3) & (v > .42) & ~kn
         if k == 'hero' and act != 'attack' and not (act == 'walk' and dr in ('sw', 's')):
             sd = 1 if dr in ('sw', 's', 'w') or act == 'idle' and dr == 'nw' else -1  # 주먹이 있는 쪽
             # 밧줄 뭉치의 가운데: 날 뿌리에 닿은 자리에서 가까운 밧줄 빛깔
@@ -62,10 +62,10 @@ for k in [k for k in W if k.split('_')[0] in ('hero', 'hero2', 'hero3', 'hero4',
             near = skin & (np.hypot(xx - (hx - dx * bk_), yy - (hy - dy * bk_)) < 11)
             fx, fy = (float(xx[near].mean()), float(yy[near].mean())) if near.sum() > 40 else (hx - dx * bk_, hy - dy * bk_); C[0], C[1] = round(fx, 1), round(fy, 1); R = 15 if k.startswith('hero5') else 13
         # 날 가장자리에 남은 잿빛과 푸른빛 조각까지 (칼 축에서 가까운 곳만)
-        t = (xx - hx) * dx + (yy - hy) * dy; e = np.abs(-(xx - hx) * dy + (yy - hy) * dx); ax_ = np.ones_like(on) if k == 'hero' and act != 'attack' else (t > -4) & (t < 52) & (e < 16)
+        t = (xx - hx) * bx0 + (yy - hy) * by0; e = np.abs(-(xx - hx) * by0 + (yy - hy) * bx0); ax_ = np.ones_like(on) if k == 'hero' and act != 'attack' and not grip else (t > -4) & (t < 52) & (e < 16)
         gr = on & ax_ & (((h > 185) & (h < 350) & (s > .04)) | (s < .16) | (s < .26) & (v < .5)) & ~m[..., 0]
         if not X:
-            for _ in range(4 if k == 'hero' or k.startswith('hero5') else 18): kn = kn | nd.binary_dilation(kn, np.ones((3, 3))) & gr
+            for _ in range(4 if k == 'hero' and not grip or k.startswith('hero5') else 18): kn = kn | nd.binary_dilation(kn, np.ones((3, 3))) & gr
         # 실처럼 남은 외곽선과 외딴 점
         nr = nd.binary_dilation(kn, np.ones((3, 3)), iterations=6); bd = on & ~kn; op = nd.binary_dilation(nd.binary_opening(np.pad(bd, 3), np.ones((3, 3)))[3:-3, 3:-3], np.ones((3, 3))); kn |= bd & nr & ~op
         lab, n = nd.label(on & ~kn, np.ones((3, 3))); sz = nd.sum(np.ones_like(lab), lab, range(1, n + 1))
