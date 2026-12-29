@@ -3,9 +3,9 @@ module.exports=async(ev,p,W)=>{const R={};const mk0=(o)=>ev(o=>{localStorage.cle
  const calm=()=>ev(()=>{const b=[...document.querySelectorAll('#win button')].find(b=>b.textContent=='확인');b&&b.click();if(pending&&(!B||pending.children.length==1))pending.children[0].click()});
  await mk0({ea:[0,0,10,0],fl:{tr:'f',f0:1},map:'fr_vil',x:18,y:23,lv:3});await ev(()=>FR39.load());await W(500);
  // 잠긴 길
- R.잠긴길=await ev(async()=>{S.map='fr_ash';S.x=S.fx=35;S.y=S.fy=15;mode='map';stepTo(36,15,performance.now());await new Promise(r=>setTimeout(r,400));const t=[S.map,S.x,mode,$('log')?$('log').textContent.slice(0,40):''];if(pending)pending.children[0].click();return t});await W(600);await calm();
+ R.잠긴길=await ev(async()=>{S.map='fr_ash';S.x=S.fx=35;S.y=S.fy=21;mode='map';stepTo(36,21,performance.now());await new Promise(r=>setTimeout(r,400));const t=[S.map,S.x,mode,$('log')?$('log').textContent.slice(0,40):''];if(pending)pending.children[0].click();return t});await W(600);await calm();
  // 진다
- ev(()=>{mode='map';S.map='fr_ash';S.x=S.fx=10;S.y=S.fy=12;S.hero.hp=1;S.pets[0].hp=1;const f=mk('ppulpung_f',30);f.hp=st(f).mhp;battle([f])});for(let i=0;i<90;i++){await W(250);await calm();if(await ev(()=>!B&&mode=='map'&&S.map=='fr_vil'))break}R.진뒤=await ev(()=>[S.map,S.x,S.y,S.hero.hp,okT(MAPS.fr_vil,S.x,S.y)]);
+ ev(()=>{mode='map';S.map='fr_ash';S.x=S.fx=10;S.y=S.fy=18;S.hero.hp=1;S.pets[0].hp=1;const f=mk('ppulpung_f',30);f.hp=st(f).mhp;battle([f])});for(let i=0;i<90;i++){await W(250);await calm();if(await ev(()=>!B&&mode=='map'&&S.map=='fr_vil'))break}R.진뒤=await ev(()=>[S.map,S.x,S.y,S.hero.hp,okT(MAPS.fr_vil,S.x,S.y)]);
  // 방문자와 첫 불 지키기
  await mk0({ea:[10,0,0,0],fl:{m1:0},q:3,map:'village',x:0,y:0,lv:30});await ev(()=>{const p=landHeal();S.x=S.fx=p[0];S.y=S.fy=p[1]});await W(2500);await calm();R.방문가능=await ev(()=>flyOpen('fire'));await ev(async()=>{mode='talk';await flyTo('fire');mode='map';ui()});await W(500);R.방문=await ev(()=>[S.map,S.x,S.y,goal(),[...marks()].join(),okT(MAPS.fr_vil,S.x,S.y)]);
  ev(()=>{window.__g=0;mode='talk';FR39.guard().then(()=>{__g=1;mode='map'})});for(let i=0;i<400;i++){await W(200);await calm();if(await ev(()=>__g))break}R.지키기=await ev(()=>[__g,S.fl.fg==today(),S.map,S.sh,matN('cinder'),S.hero.lv]);await W(500);await p.screenshot({path:'/tmp/sw/k0.png'});await calm();

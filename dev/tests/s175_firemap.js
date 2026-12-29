@@ -1,0 +1,7 @@
+// 불의 땅: 세계 지도의 섬과 「나」 자리, 이 지역 지도, 지역 목록, 잿빛 들의 바다와 배. 화면은 /tmp/sw/w*.png
+module.exports=async(ev,p,W)=>{const sh=n=>p.screenshot({path:`/tmp/sw/w${n}.png`}),tab=t=>ev(t=>{const b=[...document.querySelectorAll('#win .tabs button')].find(b=>b.textContent==t);b&&b.click()},t),R={};await W(3000);await ev(()=>{const b=[...document.querySelectorAll('#win button')].find(b=>/^(확인|닫기)$/.test(b.textContent));b&&b.click()});await W(400);await ev(()=>{winShut();mode='map';ui()});
+ const list=()=>ev(()=>[...document.querySelectorAll('#win .way li')].map(l=>l.textContent));
+ ev(()=>mapWin());await W(700);await tab('돌바람');await W(1500);await sh(0);R.밖에서=(await list()).slice(-5);await ev(()=>winShut());
+ await ev(async()=>{mode='talk';await flyTo('fire');mode='map';ui()});await W(800);ev(()=>mapWin());await W(1200);await sh(1);R.안에서=(await list()).slice(0,6);await tab('돌바람');await W(1200);await sh(2);await ev(()=>winShut());
+ await ev(()=>{S.map='fr_ash';S.x=S.fx=26;S.y=S.fy=9;cam.m=null});await W(1800);await sh(3);ev(()=>mapWin());await W(900);await sh(4);await tab('돌바람');await W(900);await sh(5);await ev(()=>winShut());await W(300);
+ await ev(()=>{mode='map';ui();S.x=S.fx=27;S.y=S.fy=8;stepTo(27,7,performance.now())});for(let i=0;i<40;i++){await W(200);if(await ev(()=>S.map=='village'&&mode=='map'))break;await ev(()=>{if(pending&&!B)pending.children[0].click()})}R.배로=await ev(()=>[S.map,S.x,S.y,mode,S.fl.tr||null]);console.log(JSON.stringify(R))}

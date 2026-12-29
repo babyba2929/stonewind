@@ -502,9 +502,15 @@ one("S.map=c3?'isle':c2?'morak':'village';[S.x,S.y]=p}", "S.map=c3?'isle':c2?'mo
 one("await talk(['눈앞이 캄캄해졌다…',inC4()?", "await talk(['눈앞이 캄캄해졌다…',MAPS[B.area]&&MAPS[B.area].fr39?'정신을 차려 보니 첫 불 곁이었다. 스톤을 조금 잃어버렸다.':inC4()?")
 one("const flyOpen=k=>", "let flyOpen=k=>")
 one("||S.map=='isle'?S.map:MAPS[S.map].room", "||S.map=='isle'||S.map=='fr_vil'?S.map:MAPS[S.map].room")
-one("t==3?(M.cave?'#e2521c':'#3f9ad6'):t==4?M.pc:t>=5?'#d6d1c4'", "t==3?(M.cave||M.fr39?'#e2521c':'#3f9ad6'):t==4?M.pc:M.fr39&&t==22?'#3a2620':t>=5?'#d6d1c4'")
-one("if(t==3&&!reduce){g.fillStyle=M.cave?", "if(t==3&&!reduce){g.fillStyle=M.cave||M.fr39?")
+one("t==3?(M.cave?'#e2521c':'#3f9ad6'):t==4?M.pc:t>=5?'#d6d1c4'", "t==3?(M.cave||M.fr39&&!M.sea39?'#e2521c':'#3f9ad6'):t==4?M.pc:M.fr39&&t==22?'#3a2620':t>=5?'#d6d1c4'")
+one("if(t==3&&!reduce){g.fillStyle=M.cave?", "if(t==3&&!reduce){g.fillStyle=M.cave||M.fr39&&!M.sea39?")
 one("isle:'isle'}[k]||null}", "isle:'isle',fr_vil:'fire'}[k]||null}")
+# 불의 땅: 세계 지도와 지역 목록, 바다, 배
+one("layer(M.tx[3],t=>t==3,.9)", "layer(M.tx[3],(t,i,y)=>t==3||M.sea39&&M.sea39(i,y),.9)")
+one("label(g,MAPS[e.to].n,cx,cy-90)", "label(g,e.lb||MAPS[e.to].n,cx,cy-90)")
+one("Object.keys(MAPS).filter(k=>MAPS[k].land||MAPS[k].cave&&!MAPS[k].base38)", "Object.keys(MAPS).filter(k=>MAPS[k].land||MAPS[k].fr39||MAPS[k].cave&&!MAPS[k].base38).sort((a,b)=>MAPS[S.map].fr39?(MAPS[b].fr39|0)-(MAPS[a].fr39|0):0)")
+one("o[k]=!zshut(M)&&!(e&&e.need&&S.q<e.need)}return o}", "o[k]=M.fr39?FR39.open(k):!zshut(M)&&!(e&&e.need&&S.q<e.need)}return o}")
+one("winOpen(tab=='area'?M.n:", "winOpen(tab=='area'?(M.fr39?FR39.n+' · ':'')+M.n:")
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from elem_text import elem_text
 s = elem_text(s)
