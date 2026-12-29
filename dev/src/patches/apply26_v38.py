@@ -325,7 +325,7 @@ rep("if(q==1)return{hunt:'grass',cap:1,txt:'초원에서 짐승 포획'};", "if(
 rep("'초원에서 짐승을 포획해 촌장에게 돌아가자.'", "e1Goal()")
 rep("mon(g,n.mon,cx,cy+6,n.ms||1.9,-1,tm)", "mon(g,n.mon,cx,cy+6,n.ms||1.9,n.fc||-1,tm,false,false,false,0,n.run?tm/230:null)")
 _i = s.index("if(S.q==0){await talk("); _j = s.index("else if(S.q==2){if(S.kills<6)", _i)
-s = s[:_i] + """if(S.q==0){await talk(['촌장: 왔구나, 나루야. 오늘은 네 성년식이란다.','촌장: 부족의 사냥꾼은 평생을 함께할 벗과 길을 떠나지. 이 피치피그가 네 벗이 되고 싶다는구나.']);if(!S.fl.st0)await starterWin();mode='talk';ui();await talk(['촌장: 좋은 눈빛이구나. 맨손으로는 위험하니 이 나무 몽둥이를 쥐거라.','촌장: 먼저 마을 밖 초원에서 벗과 손발을 맞춰 보거라. 세 번만 이기면 감이 올 게다.']);S.q=1;S.fl.e1=0;S.fl.ew=0;tip('mark')}
+s = s[:_i] + """if(S.q==0){await talk(['촌장: 왔구나, 나루야. 오늘은 네 성년식이란다.','촌장: 부족의 사냥꾼은 평생을 함께할 벗과 길을 떠나지. 이 피치피그가 네 벗이 되고 싶다는구나.']);if(!S.fl.st0)await starterWin();mode='talk';ui();await talk(['촌장: 좋은 눈빛이구나. 나무 몽둥이와 가죽옷을 가방에 넣어 두었다. 둘 다 장착하고 나서거라.','촌장: 먼저 마을 밖 초원에서 벗과 손발을 맞춰 보거라. 세 번만 이기면 감이 올 게다.']);S.q=1;S.fl.e1=0;S.fl.ew=0;tip('mark')}
  else if(S.q==1){if(!q1ok())await talk([['촌장: 초원에서 짐승과 세 번 겨뤄 이겨 보거라.','촌장: 간밤에 곳간의 열매가 사라졌는데, 초원으로 달아난 녀석을 보았다더구나.','촌장: 대장장이 무쇠가 재료만 있으면 좋은 도끼를 만들어 준단다.','촌장: 물빛 호숫가에 대왕 퐁당이가 눌러앉아 물을 못 긷는구나.'][E1()]]);else{await talk(['촌장: 벌써 이만큼 해냈구나! 훌륭하다.','촌장: 요즘 동북쪽 안개 밀림의 짐승들이 사나워졌단다. 여섯 마리만 물리쳐 기세를 꺾어 다오.','촌장: 동문을 나서 호숫가 길을 따라가다 다리를 건너면 밀림이란다.','안개 밀림으로 가는 길이 열렸다.']);rwd({...ST38.q1,xp:qXp()});S.q=2;S.kills=0;save()}}
  """ + s[_j:]
 rep("if(q==2)return aqLv(4,'안개 밀림에 가기')||{hunt:'jungle',", "if(q==2)return{hunt:'jungle',")
@@ -510,6 +510,8 @@ one("Object.keys(MAPS).filter(k=>MAPS[k].land||MAPS[k].cave&&!MAPS[k].base38)", 
 one("o[k]=!zshut(M)&&!(e&&e.need&&S.q<e.need)}return o}", "o[k]=M.fr39?FR39.open(k):!zshut(M)&&!(e&&e.need&&S.q<e.need)}return o}")
 one("winOpen(tab=='area'?M.n:", "winOpen(tab=='area'?(M.fr39?FR39.n+' · ':'')+M.n:")
 one('xs:xs.map(([u,x])=>[nm(u),x])', 'xs:xs.map(([u,x])=>[nm(u),x,u])')
+# 함께 공격을 배우는 동안은 같은 상대를 누르면 꼭 함께 공격한다
+one("near=(m,b)=>!!syGk()||", "near=(m,b)=>!!syGk()||!!(window.GD39&&GD39.is('gang'))||")
 # 가이드 퀘스트로 포획을 배우는 동안은 잘 잡힌다
 one("const capRate=t=>Math.min(.95,", "const capRate=t=>window.GD39&&GD39.cap()&&!B.boss?1:Math.min(.95,")
 one("for(;;){if(autoOn()){acts.push(autoPet(pet,alive()));break}", "for(;;){if(autoOn()||ha.t=='cap'&&window.GD39&&GD39.cap()){acts.push(autoPet(pet,alive()));break}")

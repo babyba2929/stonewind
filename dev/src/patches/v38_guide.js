@@ -1,30 +1,57 @@
 /* ---------- 가이드 퀘스트 (12-29) ----------
    처음 하는 사람에게 펫과 장비를 하나씩 주고, 받을 때마다 쓰는 법을 한 가지씩 직접 해 보게 하는 짧은 퀘스트다. 모바일 게임의 가이드 퀘스트처럼 퀘스트 칸을 누르면 그 창이 바로 열리고,
-   눌러야 할 곳을 반짝이는 테두리와 손가락으로 가리킨다. 하고 나면 창이 스스로 닫히고 보상을 준다. 지금은 불의 부족 이야기에서만 쓴다(다른 부족도 LIST 에 단계만 더하면 된다)
-   - LIST: 이야기 단계마다 차례로 할 것. when 이 거짓이면 건너뛴다(이미 할 줄 아는 사람, 하던 저장)
-   - 저장: S.fl.gd {이름:1}. 보상은 data/v38_fire.js 의 gd, gxp */
+   눌러야 할 곳을 반짝이는 테두리와 손가락으로 가리킨다. 하고 나면 창이 스스로 닫히고 보상을 준다. 불의 부족(FR39)과 돌바람 마을의 1장 첫머리(E1)에서 쓴다. 부족을 더 만들면 LIST 에 단계만 더한다
+   - 자동은 처음부터 주지 않는다(12-29 사용자). 자동 전투는 「auto」, 자동 진행은 「aq」 를 배울 때 켜진다. 새 게임(S.fl.gl)에만 해당하고 하던 저장은 잠그지 않는다
+   - LIST: 이야기 단계마다 차례로 할 것. when 이 거짓이면 건너뛴다(이미 할 줄 아는 사람, 하던 저장). hunt 가 있으면 첫 사냥터에서 전투로 배운다
+   - 저장: S.fl.gd {이름:1}, S.fl.gl 새 게임, gda 첫 전투를 이김, gdg 함께 공격함, gdc 포획함, gdt 쓰다듬음, gdh 약초를 씀, gdq 자동 진행을 켬. 보상은 data/v38_fire.js 의 gd, gxp
+   - 시험할 때 window.GDOFF=1 이면 모두 끈다 */
 if(window.FR39&&FRD&&FRD.gd){
 const GD39=window.GD39={},T1=e=>(e&&e.textContent||'').trim(),qa=(w,s)=>[...w.querySelectorAll(s)],byT=(L,t)=>L.find(b=>T1(b)==t&&!b.disabled),wT=w=>T1(w.querySelector('h2')),nmG=(t,k)=>GT[t][k].n;
 // 가방: 탭 → 물건 → 장착
 const bagAt=(t,k,tn)=>w=>{if(!wT(w).startsWith('가방'))return null;const on=qa(w,'.tabs button').find(b=>b.classList.contains('on'));if(T1(on)!=tn)return[byT(qa(w,'.tabs button'),tn),tn+' 탭'];const n=nmG(t,k),b=byT(qa(w,'.ac button'),'장착');if(b&&T1(w.querySelector('.dt38 .hd b'))==gName(t,k))return[b,'장착!'];return[qa(w,'.i38').find(x=>T1(x.querySelector('b'))==gName(t,k)),n]};
+// 지금 가이드가 켜져 있는 이야기인지, 어느 단계인지, 첫 사냥터가 어디인지
+const FRo=()=>FR39.on(),BSo=()=>!!S.fl.gl&&!FRo()&&S.fl.tr!='f'&&S.q<=1&&!S.fl.rb&&(S.q==0||E1()<=4),ON=()=>!!(S&&S.fl)&&!window.GDOFF&&(FRo()||BSo()),ST=()=>FRo()?'f'+FR39.s():S.q==0?'':'b'+E1(),Z1=()=>FRo()?'fr_ash':'grass',new1=()=>!!S.fl.gl;
 const G=GD39.G={
- wep:{t:'가방을 열어 나무 몽둥이 장착하기',b:'b1',bt:'가방',go:()=>sys(()=>bagWin('wep')),at:bagAt('wep','club','무기'),when:()=>S.eq.wep.includes('club')&&S.hero.wep=='none',done:()=>S.hero.wep!='none'},
- stat:{t:'캐릭터 창에서 능력치 올리기',b:'b0',bt:'캐릭터',go:()=>charWin('st'),when:()=>S.hero.pts>0,done:()=>!S.hero.pts,at:w=>{if(!wT(w).startsWith('캐릭터'))return null;const s=w.querySelector('#ptsave'),a=qa(w,'.st38 button').filter(b=>/올리기$/.test(b.getAttribute('aria-label')));return a.some(b=>!b.disabled)?[a,'원하는 능력치를 올리자']:s?[s,'저장!']:[qa(w,'.tabs button')[0],'능력치']}},
- cap:{t:'잿빛 들에서 짐승 한 마리 포획하기',hunt:'fr_ash',when:()=>S.pets.length<2,done:()=>S.pets.length>1||!!S.fl.gdc},
- pet:{t:'펫 창에서 새 펫 보기',b:'b2',bt:'펫',go:()=>sys(petMenu),when:()=>S.pets.length>1,done:()=>GD39.seen&&$('win').hidden,at:w=>{if(!wT(w).startsWith('펫'))return null;const L=qa(w,'.pr38'),n=L[L.length-1];if(n&&n.classList.contains('on')){GD39.seen=1;return[w.querySelector('.xbtn'),'닫기']}return[n,'새 펫']}},
- arm:{t:'가방을 열어 가죽옷 장착하기',b:'b1',bt:'가방',go:()=>sys(()=>bagWin('arm')),at:bagAt('arm','hide','방어구'),when:()=>S.eq.arm.includes('hide')&&ARM[S.hero.arm].v<ARM.hide.v,done:()=>ARM[S.hero.arm].v>=ARM.hide.v},
- make:{t:'부싯돌 도끼 만들기',bt:'',go:()=>sys(async()=>{await craftWin('모루','wep');mode='talk';ui();await FR39.made();mode='map';ui();idle()}),when:()=>!!S.fl.f0m,done:()=>gOwn('wep','flintaxe'),at:w=>{if(wT(w)!='제작')return null;const n=nmG('wep','flintaxe'),on=qa(w,'.tabs button').find(b=>b.classList.contains('on'));if(T1(on)!='무기')return[byT(qa(w,'.tabs button'),'무기'),'무기 탭'];const b=qa(w,'.ac button').find(b=>/^만들기/.test(T1(b))&&!b.disabled);return b&&T1(w.querySelector('.dt38 .hd b'))==n?[b,'만들기!']:[qa(w,'.i38').find(x=>T1(x.querySelector('b'))==n),n]}},
- acc:{t:'가방을 열어 장신구 장착하기',b:'b1',bt:'가방',go:()=>sys(()=>bagWin('acc')),at:bagAt('acc','fern','장신구'),when:()=>S.accs.includes('fern')&&!S.hero.acc,done:()=>!!S.hero.acc}};
+ wep:{t:'가방을 열어 나무 몽둥이 장착하기',d:'무기를 장착하면 공격력이 오른다',b:'b1',bt:'가방',go:()=>sys(()=>bagWin('wep')),at:bagAt('wep','club','무기'),when:()=>S.eq.wep.includes('club')&&S.hero.wep=='none',done:()=>S.hero.wep!='none'},
+ arm:{t:'가방을 열어 가죽옷 장착하기',d:'방어구를 장착하면 방어력이 오른다',b:'b1',bt:'가방',go:()=>sys(()=>bagWin('arm')),at:bagAt('arm','hide','방어구'),when:()=>S.eq.arm.includes('hide')&&ARM[S.hero.arm].v<ARM.hide.v,done:()=>ARM[S.hero.arm].v>=ARM.hide.v},
+ atk:{t:'첫 전투에서 이기기',d:'길 밖을 걷다 보면 짐승을 만난다',hunt:1,when:new1,done:()=>!!S.fl.gda},
+ gang:{t:'펫과 함께 공격하기',d:'펫도 같은 상대를 누르면, 순발력이 비슷할 때 함께 공격한다. 경험치도 더 받는다',hunt:1,when:()=>new1()&&S.pets.some(p=>p.hp>0),done:()=>!!S.fl.gdg},
+ stat:{t:'캐릭터 창에서 능력치 올리기',d:'순발력이 펫과 비슷할수록 함께 공격이 자주 나온다',b:'b0',bt:'캐릭터',go:()=>charWin('st'),when:()=>S.hero.pts>0,done:()=>!S.hero.pts,at:w=>{if(!wT(w).startsWith('캐릭터'))return null;const s=w.querySelector('#ptsave'),a=qa(w,'.st38 button').filter(b=>/올리기$/.test(b.getAttribute('aria-label')));return a.some(b=>!b.disabled)?[a,'원하는 능력치를 올리자']:s?[s,'저장!']:[qa(w,'.tabs button')[0],'능력치']}},
+ pat:{t:'펫 쓰다듬기',d:'친밀도가 오르면 펫이 경험치를 더 받는다',b:'b2',bt:'펫',go:()=>sys(petMenu),when:()=>new1()&&S.pets.length>0,done:()=>!!S.fl.gdt,at:w=>wT(w).startsWith('펫')?[w.querySelector('.lc .fig canvas'),'쓰다듬기']:null},
+ auto:{t:'전투에서 「자동」 켜 보기',d:'켜 두면 알아서 공격한다. 다음 전투에도 이어진다',hunt:1,when:()=>new1()&&!S.ao.bt,done:()=>!!S.ao.bt},
+ cap:{t:'짐승 한 마리 포획하기',d:'포획한 짐승은 내 펫이 된다',hunt:1,when:()=>S.pets.length<2,done:()=>S.pets.length>1||!!S.fl.gdc},
+ pet:{t:'펫 창에서 새 펫 보기',d:'다섯 마리까지 데리고 다닌다. 전투에는 한 마리가 나선다',b:'b2',bt:'펫',go:()=>sys(petMenu),when:()=>S.pets.length>1,done:()=>GD39.seen&&$('win').hidden,at:w=>{if(!wT(w).startsWith('펫'))return null;const L=qa(w,'.pr38'),n=L[L.length-1];if(n&&n.classList.contains('on')){GD39.seen=1;return[w.querySelector('.xbtn'),'닫기']}return[n,'새 펫']}},
+ make:{t:'부싯돌 도끼 만들기',d:'재료를 모으면 장비를 직접 만들 수 있다',bt:'',go:()=>sys(async()=>{await craftWin('모루','wep');mode='talk';ui();await FR39.made();mode='map';ui();idle()}),when:()=>FRo()&&!!S.fl.f0m,done:()=>gOwn('wep','flintaxe'),at:w=>{if(wT(w)!='제작')return null;const n=nmG('wep','flintaxe'),on=qa(w,'.tabs button').find(b=>b.classList.contains('on'));if(T1(on)!='무기')return[byT(qa(w,'.tabs button'),'무기'),'무기 탭'];const b=qa(w,'.ac button').find(b=>/^만들기/.test(T1(b))&&!b.disabled);return b&&T1(w.querySelector('.dt38 .hd b'))==n?[b,'만들기!']:[qa(w,'.i38').find(x=>T1(x.querySelector('b'))==n),n]}},
+ herb:{t:'약초로 체력 채우기',d:'보스와 싸우기 전에는 체력을 채우자',b:'b1',bt:'가방',go:()=>sys(()=>bagWin('bag')),when:()=>new1()&&S.inv.herb>0&&S.hero.hp<st(S.hero).mhp*.97&&(!FRo()||(S.fl.f0c|0)>=FRD.herd),done:()=>!!S.fl.gdh,at:w=>{const t=wT(w);if(/누구에게/.test(t))return[qa(w,'.g38').find(b=>!b.disabled),'체력이 준 쪽'];if(!t.startsWith('가방'))return null;const on=qa(w,'.tabs button').find(b=>b.classList.contains('on'));if(T1(on)!='소모품')return[byT(qa(w,'.tabs button'),'소모품'),'소모품 탭'];const b=byT(qa(w,'.ac button'),'사용');return b&&T1(w.querySelector('.dt38 .hd b'))==ITEM.herb.n?[b,'사용!']:[qa(w,'.i38').find(x=>T1(x.querySelector('b'))==ITEM.herb.n),ITEM.herb.n]}},
+ acc:{t:'가방을 열어 장신구 장착하기',d:'장신구도 능력치를 올려 준다',b:'b1',bt:'가방',go:()=>sys(()=>bagWin('acc')),at:bagAt('acc','fern','장신구'),when:()=>S.accs.includes('fern')&&!S.hero.acc,done:()=>!!S.hero.acc},
+ aq:{t:'퀘스트 칸을 눌러 자동 진행 켜기',d:'알아서 찾아가 진행한다. 다시 누르면 멈춘다',go:()=>{S.fl.gdq=1;aqStart()},when:new1,done:()=>!!S.fl.gdq,el:'눌러 보자'}};
 for(const k in G)G[k].k=k;
-const LIST={1:['wep'],2:['stat'],3:['cap','pet'],4:['arm','make'],6:['acc']},has=k=>S.fl.gd&&S.fl.gd[k];
+const LIST={f1:['wep','arm','atk','gang'],f2:['stat','pat'],f3:['auto','cap','pet'],f4:['arm','make'],f5:['herb'],f6:['acc','aq'],
+ b0:['wep','arm','atk','gang'],b1:['gang','stat','pat'],b2:['auto','cap','pet'],b3:['herb'],b4:['acc','aq']},has=k=>S.fl.gd&&S.fl.gd[k];
 // 지금 할 가이드. 이야기 단계(frPlan)보다 먼저 한다
 let CUR=null;
-const pick1=()=>{if(!FR39.on())return null;for(const k of LIST[FR39.s()]||[])if(!has(k)&&(CUR&&CUR.k==k||G[k].when()))return G[k];return null};
-GD39.now=()=>{const g=pick1();return g&&!g.off?{gd:g,txt:g.t,hunt:g.hunt,cap:g.k=='cap'}:null};
-GD39.cap=()=>!!(FR39.on()&&S.map=='fr_ash'&&(g=>g&&g.k=='cap')(pick1()));
+const pick1=()=>{if(!ON())return null;for(const k of LIST[ST()]||[])if(!has(k)&&(CUR&&CUR.k==k||G[k].when()))return G[k];return null};
+GD39.now=()=>{const g=pick1();return g?{gd:g,txt:g.t,hunt:g.hunt?Z1():0,cap:g.k=='cap'}:null};
+GD39.is=k=>{if(!ON()||S.map!=Z1())return false;const g=pick1();return!!g&&g.k==k};
+GD39.cap=()=>GD39.is('cap');
+/* ----- 자동 잠그기 ----- 배우는 단계가 되거나 이미 배웠으면 풀린다 */
+const lock=k=>{if(!S||!S.fl||!S.fl.gl||!ON()||has(k))return false;const t=ST();for(const s of Object.keys(LIST).filter(x=>x[0]==(FRo()?'f':'b')))if(LIST[s].includes(k))return t<s||t==s&&(g=>!!g&&g.k!=k)(pick1());return false},lockA=()=>S.q==0&&!FRo()&&!!S.fl.gl||lock('auto'),lockQ=()=>S.q==0&&!FRo()&&!!S.fl.gl&&!window.GDOFF||lock('aq');
+GD39.lockA=lockA;GD39.lockQ=lockQ;
+{const u0=autoUI;autoUI=function(){u0();if(B&&lockA())$('auto').hidden=true}}
+{const s0=aqStart;aqStart=function(job){if(lockQ()&&mode=='map'&&!pending&&!B)return toast('노란 화살표를 따라 직접 가 보자.',2200);return s0(job)}}
+// 예전의 글 안내(「알겠어요」 창)는 배우는 동안 띄우지 않는다. 손가락과 겹친다. 자동 안내는 없어진 자동 이동을 말하고 있어서 아예 띄우지 않는다
+{const t0=tip;tip=function(k){if(k=='auto')return;if(ON()){S.tips[k]=1;return}return t0(k)}}
+// 새 게임이면 처음부터 배운다
+{const n0=newGo;newGo=async function(need,ready){const f=!window.GDOFF&&S.q==0&&!S.fl.st0&&!S.pets.length&&S.hero.lv==1&&!S.fl.rb,r=await n0(need,ready);if(f&&(need.includes('el')||need.includes('st'))){S.fl.gl=1;S.ao.bt=0;save();try{aqUI()}catch(e){}}return r}}
 /* ----- 끝내기 ----- */
 function fin(g){(S.fl.gd=S.fl.gd||{})[g.k]=1;CUR=null;const r=FRD.gd[g.k],w=r?{...r,xp:Math.round(need(S.hero.lv)*FRD.gxp)}:null;snd('level');save();
  const shut=()=>{const x=$('win').querySelector('.xbtn');if(!$('win').hidden&&x)x.click()};setTimeout(()=>{shut();if(w){rwd(w);save();hud();gotBar(w)}try{aqUI()}catch(e){}},g.k=='pet'?60:750)}
+// 전투로 배우는 것: 첫 전투를 이기기, 함께 공격하기
+{const b0=battle;battle=async function(f,b,o){if(lockA())S.ao.bt=0;const a=!(o&&o.id)&&GD39.is('atk'),r=await b0(f,b,o);if(a&&r=='win'){S.fl.gda=1;save()}return r}}
+{const g0=gang;gang=async function(us,t){if(!S.fl.gdg&&GD39.is('gang')&&us.some(u=>u.hero)){S.fl.gdg=1;toast(`함께 공격! 함께 잡으면 경험치 ×${window.V38&&V38.gangXp||1.2}`,2800)}return g0(us,t)}}
+{const w0=wild;wild=function(M){const f=w0(M);if(!f.length)return f;if(GD39.is('atk'))return f.slice(0,1);if(GD39.is('gang')){const L=f.slice(0,2);if(L.length<2){const n=mk(L[0].id,L[0].lv);n.w=1;n.t=L[0].t;n.hp=st(n).mhp;L.push(n)}return L}return f}}
+{const p0=petPat;petPat=function(p,w){const r=p0(p,w);if(r&&w&&S.fl.gd!==undefined)S.fl.gdt=1;return r}}
+{const u0=useItem;useItem=function(k,u){if(k=='herb'||k=='big')S.fl.gdh=1;return u0(k,u)}}
 // 새 펫을 벗으로 삼으면 (펫 칸이 가득해 보관소로 가도) 끝난 것으로 친다
 {const t0=tamed;tamed=function(t){const c=GD39.cap(),r=t0(t);if(c)S.fl.gdc=1;return r}}
 /* ----- 가리키기 ----- */
@@ -36,25 +63,35 @@ const M=mkEl('div');M.id='gd39';M.hidden=true;M.setAttribute('aria-hidden','true
 const ML=M.querySelector('b');let sig='';
 // 여럿을 주면 모두를 한 테두리로 묶는다 (스크롤로 가려진 부분은 뺀다)
 const rcOf=L=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const e of L){const q=e.getBoundingClientRect(),z=e.closest('.sc'),k=z?z.getBoundingClientRect():null,l=Math.max(q.left,k?k.left:-1e9),t=Math.max(q.top,k?k.top:-1e9),r=Math.min(q.right,k?k.right:1e9),o=Math.min(q.bottom,k?k.bottom:1e9);if(r-l<4||o-t<4)continue;a=Math.min(a,l);b=Math.min(b,t);c=Math.max(c,r);d=Math.max(d,o)}return{left:a,top:b,right:c,bottom:d,width:c-a,height:d-b}};
+// 전투에서 상대가 서 있는 자리
+const foeR=f=>{const b=bx(f);if(!b)return null;const c=cv.getBoundingClientRect(),rt=ROT(),lw=rt?c.height:c.width,lh=rt?c.width:c.height,k=Math.min(lw/W,lh/H),X=((b.x-360)*bZ()+bX())*k+(lw-W*k)/2,Y=((b.y-24-250)*bZ()+bY())*k+(lh-H*k)/2,r=34*bZ()*k,l=X-r,t=Y-r*1.1,w=r*2,h=r*2.2;return{isConnected:true,closest:()=>null,getBoundingClientRect:()=>rt?{left:c.right-t-h,top:c.top+l,right:c.right-t,bottom:c.top+l+w,width:h,height:w}:{left:c.left+l,top:c.top+t,right:c.left+l+w,bottom:c.top+t+h,width:w,height:h}}};
 function show(el,t){const many=Array.isArray(el);if(!el||!(many?el[0]:el)?.isConnected){if(!M.hidden){M.hidden=true;sig=''}return}const r=many?rcOf(el):el.getBoundingClientRect(),s=stage.getBoundingClientRect();if(r.width<4||r.height<4){M.hidden=true;return}const q=ROT()?[r.top-s.top,s.right-r.right,r.height,r.width,s.width]:[r.left-s.left,r.top-s.top,r.width,r.height,s.height],k=q.map(Math.round).join()+t;if(k==sig&&!M.hidden)return;sig=k;
  const[x,y,w,h,H1]=q;M.style.left=x+'px';M.style.top=y+'px';M.style.width=w+'px';M.style.height=h+'px';const dn=y+h+40<H1;M.className=(dn?'dn':'up')+(dn&&y<42||!dn&&y+h>H1-42?' in':'');if(ML.textContent!=t)ML.textContent=t;M.hidden=false;
  // 글이 화면 밖으로 나가지 않게
  ML.style.marginLeft='0';const a=x+w/2,b=ML.offsetWidth/2+6,W1=ROT()?s.height:s.width;ML.style.marginLeft=(a<b?b-a:a>W1-b?W1-b-a:0)+'px';}
-function tick(){try{if(!S||!S.fl||!FR39.on()||window.BAKE38)return show(null);const g=pick1();if(CUR&&CUR!==g)CUR=null;if(!g)return show(null);if(!CUR){CUR=g;GD39.seen=0;aqUI()}
+function tick(){try{if(!S||!S.fl||!ON()||window.BAKE38)return show(null);const g=pick1();if(CUR&&CUR!==g)CUR=null;if(!g)return show(null);if(!CUR){CUR=g;GD39.seen=0;aqUI()}
   if(g.done()&&!B&&!pending)return show(null),fin(g);
   if(document.getElementById('nw38')||!$('menu').hidden||$('fr39').classList.contains('on'))return show(null);
-  if(B){if(g.k=='cap'&&pending&&!B.boss){const b=qa($('btns'),'button').find(b=>/^포획/.test(T1(b))&&!b.disabled);return show(b||null,'포획!')}return show(null)}
+  if(B){if(!pending||B.boss)return show(null);if($('got38'))$('got38').remove();const bt=t=>qa($('btns'),'button').find(b=>T1(b).startsWith(t)&&!b.disabled)||null,pt=!!(B.cur&&!B.cur.hero);
+   if(g.k=='cap')return B.tg?show(foeR(B.tg[0]),'이 짐승!'):show(bt('포획'),'포획!');
+   if(g.k=='auto')return S.ao.bt?show(null):show($('auto'),'자동 켜기');
+   if(g.k=='atk'||g.k=='gang'&&!S.fl.gdg)return B.tg?show(foeR(B.tg[0]),pt&&g.k=='gang'?'같은 상대!':'상대를 누르자'):show(bt('공격'),pt?'펫도 공격!':'공격!');return show(null)}
   if(!$('win').hidden){if($('got38'))$('got38').remove();const a=g.at&&g.at($('win'));return show(a&&a[0],a&&a[1])}
   if(pending||mode!='map'||resShut)return show(null);
-  if(g.b&&!AQ.on)return show($(g.b),g.bt+' 열기');if(g.go&&!AQ.on)return show($('goal'),'누르기');show(null)}catch(e){console.warn('guide',e);M.hidden=true}}
+  if(g.el&&!AQ.on)return show($('goal'),g.el);if(g.b&&!AQ.on)return show($(g.b),g.bt+' 열기');if(g.go&&!AQ.on)return show($('goal'),'누르기');show(null)}catch(e){console.warn('guide',e);M.hidden=true}}
 setInterval(tick,200);
 /* ----- 퀘스트 칸 ----- 가이드일 때 누르면 그 창이 바로 열린다 */
-const cur0=()=>{const p=!AQ.on&&FR39.on()&&FR39.plan();return p&&p.gd&&p.gd.go?p.gd:null};
-$('goal').addEventListener('click',e=>{const g=mode=='map'&&!pending&&!B&&cur0();if(!g)return;e.stopImmediatePropagation();e.preventDefault();audio();snd('tap');g.go()},true);
-{const a0=aqUI;aqUI=function(){a0();const g=cur0(),i=g&&$('goal').querySelector('i');if(i)i.textContent='▶ 누르면 열기'}}
+const cur0=()=>{const p=!AQ.on&&GD39.now();return p&&p.gd.go?p.gd:null};
+$('goal').addEventListener('click',e=>{if(mode!='map'||pending||B)return;const g=cur0();if(!g&&!(lockQ()&&!AQ.on))return;e.stopImmediatePropagation();e.preventDefault();audio();snd('tap');if(g)g.go();else aqStart()},true);
+{const a0=aqUI;aqUI=function(){a0();const p=!AQ.on&&GD39.now(),e=$('goal'),i=e&&e.querySelector('i');if(!i||AQ.on)return;if(p&&p.gd.d)i.before(mkEl('small',p.gd.d));if(p&&p.gd.go)i.textContent=p.gd.k=='aq'?'▶ 누르면 자동 진행':'▶ 누르면 열기';else if(lockQ())i.remove()}}
+{const e=mkEl('style');e.textContent='#goal small{display:block;font-size:11.5px;line-height:1.3;color:#e9d6ac;margin-top:2px}';document.head.append(e)}
+// 돌바람 마을에서 시작한 이야기: 할 일, 목표 글, 화살표
+{const m0=aqMain;aqMain=function(){return!FRo()&&GD39.now()||m0()}}
+{const g0=goal;goal=function(){const p=!FRo()&&ON()&&GD39.now();return p?p.txt:g0()}}
+{const l0=landGuide;landGuide=function(){const p=!FRo()&&ON()&&GD39.now();return p?p.hunt?S.map==p.hunt?null:zonePt(p.hunt):null:l0()}}
 // 자동 진행 중이면 창을 열어 주고 기다린다. 두 번 열어 주어도 안 하면 멈춘다
-{let k='',n=0;const s0=aqStep;aqStep=function(tm){if(tm<AQ.nx||!$('menu').hidden||!$('win').hidden)return;const p=!AQ.job&&FR39.on()&&FR39.plan();if(!p||!p.gd||p.hunt)return s0(tm);if(has(p.gd.k))return;if(k!=p.gd.k){k=p.gd.k;n=0}AQ.txt=p.txt;aqUI();AQ.nx=tm+900;if(n++>=2){n=0;return aqStop(p.txt+'. 반짝이는 곳을 눌러 보자.')}AUTO.go=0;p.gd.go()}}
+{let k='',n=0;const s0=aqStep;aqStep=function(tm){if(tm<AQ.nx||!$('menu').hidden||!$('win').hidden)return;const p=!AQ.job&&GD39.now();if(!p||p.hunt)return s0(tm);if(has(p.gd.k))return;if(k!=p.gd.k){k=p.gd.k;n=0}AQ.txt=p.txt;aqUI();AQ.nx=tm+900;if(n++>=2){n=0;return aqStop(p.txt+'. 반짝이는 곳을 눌러 보자.')}AUTO.go=0;p.gd.go()}}
 /* ----- 포획 배우기 ----- 자동 진행이면 알아서 포획하고, 아니면 자동 전투를 잠깐 멈춰 직접 「포획」을 누르게 한다 */
 {const h0=autoHero;autoHero=function(al){if(GD39.cap()&&!B.boss&&S.pets.length<5){const f=[...al].sort((a,b)=>capRate(b)-capRate(a))[0];if(f)return{t:'cap',tg:f}}return h0(al)}}
-{const a0=autoMeet;autoMeet=async function(foes,boss){if(!boss&&!AQ.on&&!B.test&&GD39.cap()&&autoOn()){B.man=1;ui()}return a0(foes,boss)}}
+{const a0=autoMeet;autoMeet=async function(foes,boss){if(!boss&&!AQ.on&&!B.test&&(GD39.cap()||GD39.is('gang'))&&autoOn()){B.man=1;ui()}return a0(foes,boss)}}
 }

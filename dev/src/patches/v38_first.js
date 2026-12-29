@@ -1,9 +1,9 @@
 /* ---------- 첫걸음 ----------
-   새 게임은 맨손에 펫도 없이 촌장 앞에서 시작한다. 성년식에서 첫 펫(피치피그, 1레벨, 성장률은 무작위)과 나무 몽둥이를 받는다. 돌도끼는 첫 사냥을 마치면 받는다. 값은 ST38
+   새 게임은 맨손에 펫도 없이 촌장 앞에서 시작한다. 성년식에서 첫 펫(피치피그, 1레벨, 성장률은 무작위)과 나무 몽둥이, 가죽옷을 받아 직접 장착한다(v38_guide.js). 돌도끼는 첫 사냥을 마치면 받는다. 값은 ST38
    1장 첫머리(S.q==1)의 단계 S.fl.e1: 0 첫 사냥(세 번 이기기, S.fl.ew) → 1 열매 도둑 쫓기(S.fl.thf 0~3) → 2 재료를 모아 대장장이에게(부싯돌 도끼) → 3 대왕 퐁당이 → 4 촌장에게
    e1 이 없는 하던 저장은 도둑을 쫓는 단계부터, 이미 도둑과 벗이 되었거나 펫을 포획했으면 촌장에게 가는 단계로 본다
    경험치는 전투와 퀘스트를 끝냈을 때만 받는다. 말을 걸거나 퀘스트를 받는 것만으로는 오르지 않는다 */
-const ST38={pet:'apricot_pig',rw:{gear:[['wep','club']],item:[['herb',3]]},wins:3,e0:{gear:[['wep','axe']],item:[['herb',3]]},thief:{gear:[['arm','hide']],sh:60},need:{horn:3,frond:3},smith:{gear:[['wep','flintaxe']]},king:{sh:150,item:[['big',2]],gear:[['acc','fern']]},q1:{sh:100,item:[['herb',3],['tonic',1]]},q2:{sh:100,item:[['big',2]]},fast:1,low:5};
+const ST38={pet:'apricot_pig',rw:{gear:[['wep','club'],['arm','hide']],item:[['herb',3]]},wins:3,e0:{gear:[['wep','axe']],item:[['herb',3]]},thief:{item:[['big',1]],sh:60},need:{horn:3,frond:3},smith:{gear:[['wep','flintaxe']]},king:{sh:150,item:[['big',2]],gear:[['acc','fern']]},q1:{sh:100,item:[['herb',3],['tonic',1]]},q2:{sh:100,item:[['big',2]]},fast:1,low:5};
 const E1=()=>{const F=S.fl||{};return F.e1!=null?F.e1|0:F.thf>=4||!F.st0&&S.pets.length?4:1},q1ok=()=>E1()>=4;
 // 받은 장비가 지금 것보다 좋으면 바로 장착한다
 const wearUp=r=>{for(const[t,k]of r.gear||[])if(GT[t][k]&&S.hero[t]!=k&&(GT[t][k].v||0)>((GT[t][S.hero[t]]||{}).v||0))S.hero[t]=k;S.hero.hp=st(S.hero).mhp};
@@ -13,7 +13,7 @@ const petA=id=>{const m=mk(id,1);m.bd=10;return m};
 WEP.none={n:'맨손',v:0,lv:1,g:1};{const a0=eqSync;eqSync=function(){a0();S.eq.wep=S.eq.wep.filter(k=>k!='none')}}
 // 성년식 선물: 첫 펫 한 마리와 나무 몽둥이. 받은 것을 그림으로 보여 준다
 function starterWin(){dlgOff();return new Promise(res=>{const id=ST38.pet,m=petA(id),box=S.pets.length>=5;if(!S.fl.st0&&S.pets.length)S.fl.thf=4;S.fl.st0=id;S.dex[id]=1;(box?S.box:S.pets).push(m);if(S.pets.length==1)S.act=0;for(const p of S.pets)p.fgt=0;if(!box)m.fgt=1;
- rwd(ST38.rw);wearUp(ST38.rw);save();hud();snd('level');const w=winOpen('성년식 선물',1,()=>{}),x=w.querySelector('.xbtn'),h=mkEl('div');if(x)x.remove();h.style.minHeight='236px';w.append(h);gotBig({pet:[[id,1]],...ST38.rw},()=>{winShut();$('got38')&&$('got38').remove();res()})})}
+ rwd(ST38.rw);if(!S.fl.gl)wearUp(ST38.rw);save();hud();snd('level');const w=winOpen('성년식 선물',1,()=>{}),x=w.querySelector('.xbtn'),h=mkEl('div');if(x)x.remove();h.style.minHeight='236px';w.append(h);gotBig({pet:[[id,1]],...ST38.rw},()=>{winShut();$('got38')&&$('got38').remove();res()})})}
 // 첫 펫 그림은 미리 받아 둔다
 {const b0=boot;boot=function(){const r=b0();if(S.q==0&&!S.fl.st0)EXT.mp.then(()=>extNeed(ST38.pet)).catch(()=>{});return r}}
 // 성년식 없이 시작한 저장(20점 규칙, 5레벨까지)에는 켤 때 한 번 준다
@@ -34,7 +34,7 @@ async function thfMeet(){if(!thfOn()||THF.run)return;if((S.fl.thf|0)<3)return th
  await talk(['지친 도둑이 열매를 품에 안고 돌아섰다!']);const b=mk(THF.sp,Math.max(1,Math.min(3,S.hero.lv)));b.g=[1,1,1,1];b.t={hp:2.4,atk:.8};b.name='열매 도둑';b.hp=st(b).mhp;let won=false;
  await battle([b],true,{id:'thf38',title:'열매 도둑',soft:1,flee:1,nc:1,area:'grass',bz:1.5,intro:'열매 도둑이 덤벼든다!',nocap:'먼저 싸워 이기자.',onWin:async()=>{won=true}});mode='talk';ui();
  if(!won){await talk(['열매 도둑이 숨을 고르고 있다. 다시 도전하자.']);return}
- S.fl.thf=4;await talk(['도둑은 새끼들에게 줄 열매를 모으고 있었다. 나루는 열매를 나누어 주었다.','고마운 듯 둥지에 숨겨 둔 가죽옷을 물어다 놓고 떠났다.']);e1Up(2,ST38.thief)}
+ S.fl.thf=4;await talk(['도둑은 새끼들에게 줄 열매를 모으고 있었다. 나루는 열매를 나누어 주었다.','고마운 듯 둥지에 숨겨 둔 선물을 물어다 놓고 떠났다.']);e1Up(2,gOwn('arm','hide')?ST38.thief:{...ST38.thief,gear:[['arm','hide']]})}
 // 가까이 가면 놀라서 달아난다
 setInterval(()=>{try{if(!THF.n||!thfOn())return;thfPut();if(mode!='map'||B||pending||THF.run||(S.fl.thf|0)>2||!MAPS[S.map].land)return;if(Math.hypot(THF.n.x-S.x,THF.n.y-S.y)<3.3)thfFlee()}catch(e){}},200);
 
