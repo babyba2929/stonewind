@@ -59,7 +59,7 @@ const e1Smith=()=>LNPC.find(n=>n.n=='대장장이 무쇠');
 function e1Goal(){const e=E1();return e==0?`초원에서 짐승과 싸워 이기자. (${Math.min(ST38.wins,S.fl.ew|0)}/${ST38.wins})`:e==1?`초원에서 열매 도둑을 쫓아가자. (${Math.min(3,S.fl.thf|0)}/3)`:e==2?e1Has()?'재료를 다 모았다. 대장장이 무쇠에게 가자.':`초원에서 재료를 모으자. (${e1Mat().map(([m,a,b])=>`${MAT[m].n} ${a}/${b}`).join(', ')})`:e==3?'물빛 호숫가의 대왕 퐁당이를 물리치자.':'촌장에게 돌아가자.'}
 // 화살표가 가리키는 곳, 자동 진행이 할 일
 function e1Guide(){const e=E1();return e==1&&THF.n&&!THF.run?THF.n:e==2&&e1Has()&&e1Smith()?e1Smith():e==3&&PKG.n?PKG.n:S.map=='grass'&&e!=1?null:zonePt('grass')}
-function e1Plan(){const e=E1(),txt=e1Goal();return e==0?{hunt:'grass',txt}:e==1?THF.n&&!THF.run?{to:THF.n,txt:'열매 도둑 쫓기'}:{zone:'grass',txt:'열매 도둑 쫓기'}:e==2?e1Has()&&e1Smith()?{to:e1Smith(),txt:'대장장이에게 가기'}:{hunt:'grass',txt}:PKG.n?{to:PKG.n,boss:1,txt:'대왕 퐁당이에게 가기'}:null}
+function e1Plan(){const e=E1(),txt=e1Goal();return e==0?{hunt:'grass',txt}:e==1?THF.n&&!THF.run?{to:THF.n,txt:'열매 도둑 쫓기'}:THF.run&&S.map=='grass'?{wait:1,txt:'열매 도둑 쫓기'}:{zone:'grass',txt:'열매 도둑 쫓기'}:e==2?e1Has()&&e1Smith()?{to:e1Smith(),txt:'대장장이에게 가기'}:{hunt:'grass',txt}:PKG.n?{to:PKG.n,boss:1,txt:'대왕 퐁당이에게 가기'}:null}
 // 첫 사냥: 이긴 전투를 센다
 {const b0=battle;battle=async function(f,boss,opt){const at=S.map,r=await b0(f,boss,opt);if(r=='win'&&S.q==1&&S.fl.e1===0&&!(opt&&opt.id)&&MAPS[at]&&MAPS[at].enc){S.fl.ew=(S.fl.ew|0)+1;if(S.fl.ew>=ST38.wins){setTimeout(()=>{if(S.fl.e1!==0)return;e1Up(1,ST38.e0);toast('풀밭에 열매가 흩어져 있다. 곳간의 열매를 훔친 도둑의 흔적이다!',3600)},700)}}return r}}
 // 대장장이: 굽은 뿔과 잎사귀(손잡이 끈)를 가져가면 부싯돌 도끼

@@ -525,6 +525,8 @@ one("g.fillStyle=gr;g.fillRect(cx-15,cy-84,30,84);g.fillStyle=`rgba(200,245,255,
 # 자동 전투를 배우기 전에는 자동 진행이 전투를 직접 하게 둔다. 그때 결과 창은 잠시 뒤 스스로 닫힌다 (v38_guide.js)
 one("if(!S.ao.bt)return aqStop('자동 전투를 꺼서", "if(!S.ao.bt&&!(window.GD39&&GD39.hand&&GD39.hand()))return aqStop('자동 전투를 꺼서")
 one("resShut=shut;if(autoOn())tm=setTimeout(()=>shut(1),o.ups.length?2600:1500)", "resShut=shut;if(autoOn()||AQ.on)tm=setTimeout(()=>shut(1),o.ups.length||!autoOn()?2600:1500)")
+# 자동 진행: 잠깐 기다리는 할 일({wait:1}). 열매 도둑이 달아나는 동안 멈춰 버렸다
+one("if(!P||P.stop||(!P.to&&!P.hunt&&!P.cell&&!P.zone))return aqStop(", "if(P&&P.wait){AQ.nx=tm+250;return}if(!P||P.stop||(!P.to&&!P.hunt&&!P.cell&&!P.zone))return aqStop(")
 # 짐승의 기술은 보스만 쓴다. 나머지 짐승, 결투와 투기장의 상대, 보스 곁의 부하는 기본 공격만 한다 (12-29 사용자)
 one("t:(f.lv>=4&&Math.random()<(boss?.4:.25))?'skill':'atk'", "t:f.lv>=4&&bossOf(f)&&Math.random()<.4?'skill':'atk'")
 one("async function foeAct(u,a,al,boss,opt){if(!al.length)return;", "// 이 전투의 진짜 보스인가. 이야기 전투(sy38)는 이름 있는 한 마리만 보스로 친다\nconst bossOf=u=>!!(B&&B.boss&&B.foes[0]===u&&(B.opt.id!='sy38'||B.foes.length==1&&(B.opt.title||B.opt.bp)));\nasync function foeAct(u,a,al,boss,opt){if(!al.length)return;if(!bossOf(u))return hit(u,foeTg(al),1);")
