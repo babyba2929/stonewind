@@ -20,5 +20,5 @@ function rdHeal(raw){const h=S.hero,m=rdPet(),a=st(h).mhp,b=st(m).mhp,p=Math.min
 /* ---------- 탑승으로 오른 능력치 ---------- 캐릭터 창에 보여 준다. 타지 않았을 때와의 차이라 식이 바뀌어도 맞다 */
 {const s=mkEl('style');s.textContent=`#win .rd38{display:grid;grid-template-columns:40px minmax(0,1fr);gap:9px;align-items:center;padding:5px 10px;border-radius:10px;background:rgba(70,140,190,.2);border:1px solid rgba(110,190,240,.6)}#win .rd38 b{display:block;font:400 15px/1.2 'Jua',sans-serif;color:#a9e0ff}#win .rd38 small{display:block;font:400 12.5px/1.3 'Jua',sans-serif;color:#d5e6ee;word-break:keep-all}#win .st38 .v small.rd{color:#8fd6ff}`;document.head.append(s)}
 function rdUp(){const p=B?B.rp:S.ride&&S.pets[S.act];if(!p)return null;const a=st(S.hero),d={},r0=S.ride;S.ride=false;if(B)B.rp=null;try{const b=st(S.hero);for(const k of['mhp','atk','def','spd'])d[k]=a[k]-b[k]}finally{S.ride=r0;if(B)B.rp=p}return{p,d}}
-// 파티가 넷 이상이면 맨 아래 사람의 체력 글자가 안내 글에 가리지 않게 아래를 조금 비운다
-{const f0=bFit;bFit=function(){const r=f0.apply(this,arguments);if(B&&B.ex&&B.ex.length>=3&&B.box)B.box[3]+=20;return r}}
+// 파티가 넷 이상이면 맨 아래 사람의 체력 글자가 안내 글 바로 위에 오게 아래를 꼭 맞춘다
+{const f0=bFit;bFit=function(){const r=f0.apply(this,arguments);if(B&&B.ex&&B.ex.length>=3&&B.box)B.box[3]=Math.max(...[...B.foes,S.hero,...B.pets,...bExU()].map(u=>bx(u).y+(u==S.hero&&B.rp?41:28)))+6;return r}}

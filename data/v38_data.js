@@ -38,7 +38,7 @@ window.V38={
  gang:{hi:.9,lo:.08,far:.6}, // 합동 공격 확률: 캐릭터와 펫의 순발력이 비슷하면(차이 30% 안) hi, 차이가 far(60%)를 넘으면 lo
  /* 전투 진형: sx 옆 사람과의 간격 [짐승 쪽, 우리 쪽], sy 줄이 기우는 정도, far 가운데에서 앞줄까지 [거리, 아래로 내려가는 비율], gap 앞줄과 뒷줄 사이(펫과 주인) [거리, 비율] */
  form:{low:1,sx:[76,76],sy:27,far:[118,.33],gap:[114,.36],
-  big:{sx:[84,82],sy:23,far:[142,.27],gap:[104,.55],us:[112,24,15]}}, // big 은 파티가 넷 이상일 때. us 우리 팀만 더 물리는 거리 [오른쪽, 아래, 줄 기울기]
+  big:{sx:[84,82],sy:23,far:[142,.27],gap:[104,.55],us:[112,56,12]}}, // big 은 파티가 넷 이상일 때. us 우리 팀만 더 물리는 거리 [오른쪽, 아래, 줄 기울기]
  /* 화면에 그리는 크기만 바꾼다(능력치와 그림 파일은 그대로). z 종 크기, ride 탈 때 곱하는 값, bz 보스로 나올 때 곱하는 값 */
  size:{z:{hyeonmu:1.72,lion_gold:.95,lion_red:.93,lion_green:.93,lion_tawny:.93},ride:{lion_gold:.98,lion_red:.98,lion_green:.98,lion_tawny:.98},bz:{hyeonmu:1.9}},
  tier:{seal:{pets:['hyeonmu','baekho','jujak','cheongryong'],rb:1},

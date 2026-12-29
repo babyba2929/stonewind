@@ -470,6 +470,9 @@ one("x=b.x+qa*(b.lx||0)+rc*(b.rx||0)+jo[0],y=b.y+qa*(b.ly||0)-rc*3+jo[1],", "x=b
 one("if(bDodge(u,t,a,d)){B.ft.push({u:t,t:'빗나감'", "if(bDodge(u,t,a,d)){dgGo(u,t);B.ft.push({u:t,t:'빗나감'")
 one("else B.ft.push({u:t,t:L.length>1?'모두 피했다!'", "else{const k=L.find(q=>q[1]==t);if(k)dgGo(k[0],t);B.ft.push({u:t,t:L.length>1?'모두 피했다!'")
 one("'피했다!',t0:now(),c:'#cfe3ff'})}if(mt)B.ft.push(", "'피했다!',t0:now(),c:'#cfe3ff'})}}if(mt)B.ft.push(")
+# 우리 팀 쪽(도망가는 쪽)에는 바위, 돌문 같은 꾸밈을 두지 않는다 (12-29 사용자 요청)
+one("for(let i=0;i<9;i++){obj(g,M,1,i,i,360+([30,110,600,690,20,660,560,150,700][i]", "for(let i=0;i<9;i++){if([2,3,5,6,8].includes(i))continue;obj(g,M,1,i,i,360+([30,110,600,690,20,660,560,150,700][i]")
+
 # 탄 펫의 체력 막대 한 줄을 더 비운다
 one("B.box=[x0,y0,x1,y1]}", "B.box=[x0,y0,x1,y1+(B.rp?13:0)]}")
 one("const t=H*.05,bt=H*(W<600?.3:.14)", "const t=H*(W<600?.05:.065),bt=H*(W<600?.3:.165)")
