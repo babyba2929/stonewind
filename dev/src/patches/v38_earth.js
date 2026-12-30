@@ -103,7 +103,7 @@ T.fx=(o,cx,y,tm)=>{if(o.k!='o_ea_bigtree'||eaHot()>.6)return;for(let i=0;i<14;i+
 T.ob={ea_sprout:(c,n,x,y,tm)=>{if(CUST.o_ea_sapling){c.save();c.filter='saturate(.35) brightness(.86)';A(c,'o_ea_sapling',x,y+10,70/T.Z.sapling[0]);c.restore()}const a=reduce?.6:.5+.5*Math.sin(tm/300);c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.25+.3*a;c.drawImage(glowOf('255,220,120'),x-48,y-44,96,70);c.restore();label(c,n.n,x,y-88)}};
 /* ----- 이야기 ----- */
 async function eaElder(){const s=eaS();
- if(s==0){await talk(['아름: 허허, 왔구나 나루야! 오늘은 네가 사냥꾼이 되는 날이지.','아름: 우리 뿌리 부족은 「시들지 않는 나무」를 지켜 왔단다. 마을을 품고 있는 바로 이 큰 나무야.','아름: 이 늑돌이가 아침부터 네 곁을 떠나지 않더구나. 함께 가겠다는 뜻이지.']);await trPet(T);
+ if(s==0){await talk(['아름: 허허, 왔구나 나루야! 오늘은 네가 사냥꾼이 되는 날이지.','아름: 우리 뿌리 부족은 「가장 오래된 씨앗」에서 자란 큰 나무를 지켜 왔단다. 이제껏 한 번도 시든 적이 없는 나무야.','아름: 이 늑돌이가 아침부터 네 곁을 떠나지 않더구나. 함께 가겠다는 뜻이지.']);await trPet(T);
   await talk([S.fl.gl2?'아름: 펫은 늘 네 곁에서 함께 싸운단다. 먼저 한번 쓰다듬어 주거라.':'아름: 좋은 눈빛이다. 나무 몽둥이와 가죽옷을 가방에 넣어 두었다. 둘 다 장착하고 나서거라.',`아름: 층계를 내려가 아래쪽 문을 나서면 도토리 언덕이다. ${EAD.wins}번만 이기고 돌아오너라.`]);S.fl.f0=1;S.fl.fw=0;save();tip('mark')}
  else if(s==1){if((S.fl.fw|0)<EAD.wins)await talk([`아름: 도토리 언덕에서 늑돌이와 손발을 맞춰 보거라. (${S.fl.fw|0}/${EAD.wins})`]);else{await talk(['아름: 벌써 이만큼 해냈구나! 장하다. 이제 몽둥이 대신 이 돌도끼를 쓰거라.','우수수… 머리 위에서 마른 잎이 쏟아져 내렸다.','아름: 나무가 시들다니… 평생 처음 보는 일이다. 씨앗지기 새움에게 가 보거라. 나무 밑에 있을 거다.']);const r=S.fl.gl2?{gear:EAD.rw.hunt.gear}:EAD.rw.hunt;trUp(2,r);gotBar(r)}}
  else if(s==8){await talk(['아름: 새잎이 돋았구나! 네가 해냈다, 나루야.','아름: 하지만 뿌리에 묻은 이 검은 재는 바다 건너 붉은 산의 것이다. 산의 주인 타오름이 깨어난 모양이야.','아름: 돌바람 마을로 가거라. 네 원소의 부족이 만나는 곳이란다. 이 뼈창이 너를 지켜 줄 거다.']);await trDone(T,EAD.rw.leave)}
