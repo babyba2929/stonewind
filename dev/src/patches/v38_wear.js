@@ -13,8 +13,8 @@ const wrOK=k=>{const q=CUST0['h_'+k],b=EXT.bk&&EXT.bk['characters/'+k];return!!(
 // 가림판 읽기 (가림판만 고치면 g 를 올린다. 그림의 h 는 그대로라서 예전 것이 기억에 남아 있을 수 있다)
 function wrMask(k){return WRM[k]||(WRM[k]=(async()=>{const r=await fetch(`${EXTD}baked/wear_${k}.png?h=${WR38[k].h}&g=6`);if(!r.ok)throw new Error('wear');const b=await lzImg(await r.blob()),c=mkC(b.width,b.height),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);const W=b.width,H=b.height,o=new Uint8Array(W*H);for(let y=0;y<H;y+=64){const n=Math.min(64,H-y),d=x.getImageData(0,y,W,n).data;for(let k=0,j=y*W;k<d.length;k+=4,j++)o[j]=(d[k]>128?1:0)|(d[k+1]>128?2:0)|(d[k+2]>128?4:0)}c.width=c.height=1;b.close&&b.close();return{o,W}})().catch(()=>{WRM[k]=null;return null}))}
 // 방어구 아이콘에서 천 무늬: 투명한 자리는 그 방어구의 평균 빛깔로 메운다
-function wrCloth(arm){const id='arm_'+arm,u=UISK[id];if(!u||arm=='none')return null;const im=WRI.get(id);if(im!==undefined)return im;WRI.set(id,null);const i=new Image();i.onload=()=>{try{const n=96,c=mkC(n,n),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,n,n);const I=x.getImageData(0,0,n,n),d=I.data;let r=0,g0=0,b=0,q=0,x0=n,x1=0,y0=n,y1=0;for(let k=0;k<n*n;k++)if(d[k*4+3]>200){r+=d[k*4];g0+=d[k*4+1];b+=d[k*4+2];q++;const X=k%n,Y=k/n|0;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}if(!q)return;const m=[r/q,g0/q,b/q];for(let k=0;k<n*n;k++)if(d[k*4+3]<=200){d[k*4]=m[0]*.8;d[k*4+1]=m[1]*.8;d[k*4+2]=m[2]*.8;d[k*4+3]=255}x.putImageData(I,0,0);const o=mkC(x1-x0+1,y1-y0+1);o.getContext('2d').drawImage(c,-x0,-y0);WRI.set(id,{c:o,m});for(const L of WRL.values())if(L.arm==arm)wrReset(L)}catch(e){}};i.src=u.src;return null}
-function wrIcon(wep){const id='wep_'+wep,u=UISK[id];if(!u)return null;const im=WRI.get(id);if(im!==undefined)return im;WRI.set(id,null);const i=new Image();i.onload=()=>{WRI.set(id,i);for(const L of WRL.values())if(L.wep==wep)wrReset(L)};i.src=u.src;return null}
+function wrCloth(arm){const id='arm_'+arm,u=UISK[id];if(!u||arm=='none')return null;const im=WRI.get(id);if(im!==undefined)return im;WRI.set(id,null);const i=new Image();i.onload=()=>{try{const n=96,c=mkC(n,n),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,n,n);const I=x.getImageData(0,0,n,n),d=I.data;let r=0,g0=0,b=0,q=0,x0=n,x1=0,y0=n,y1=0;for(let k=0;k<n*n;k++)if(d[k*4+3]>200){r+=d[k*4];g0+=d[k*4+1];b+=d[k*4+2];q++;const X=k%n,Y=k/n|0;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}if(!q)return;const m=[r/q,g0/q,b/q];for(let k=0;k<n*n;k++)if(d[k*4+3]<=200){d[k*4]=m[0]*.8;d[k*4+1]=m[1]*.8;d[k*4+2]=m[2]*.8;d[k*4+3]=255}x.putImageData(I,0,0);const o=mkC(x1-x0+1,y1-y0+1);o.getContext('2d').drawImage(c,-x0,-y0);WRI.set(id,{c:o,m});for(const L of WRL.values())if(L.arm==arm)wrReset(L)}catch(e){}};i.onerror=()=>WRI.set(id,0);i.src=u.src;return null}
+function wrIcon(wep){const id='wep_'+wep,u=UISK[id];if(!u)return null;const im=WRI.get(id);if(im!==undefined)return im;WRI.set(id,null);const i=new Image();i.onload=()=>{WRI.set(id,i);for(const L of WRL.values())if(L.wep==wep)wrReset(L)};i.onerror=()=>WRI.set(id,0);i.src=u.src;return null}
 const wrReset=L=>{L.cv=[];L.q&&(L.q.gc=new Map)};
 // 가림판은 미리 다듬은 그림의 배치를 따른다. 공격 동작을 비운 그림(lzLite)은 칸의 자리가 옮겨져 있으므로 원래 자리(EXT.bk 의 fr)로 찾는다
 // 칸 하나를 입힌다. P: 무기가 칸 밖으로 나가므로 둘레에 두는 여백
@@ -36,20 +36,37 @@ function wrDraw(L,i){const q=L.base,f=q.fr[i],[w,h]=[f[2],f[3]],o=mkC(w+WRP*2,h+
  // 주먹을 지나는 무기: 자루 끝 쪽은 몸 뒤로, 머리 쪽은 앞으로, 그 위에 주먹
  else{const a=sp&&!act?hx<f[4]?-100:-80:an;wd(hx,hy,a);x.drawImage(body,WRP,WRP);wd(hx,hy,a,1);const hc=mkC(w,h);hc.getContext('2d',{willReadFrequently:true}).putImageData(hand,0,0);x.drawImage(hc,WRP,WRP)}
  return o}
-// 모습 하나를 마련한다. 돌려주는 값: 인물 키 (예: w38_3). 아직 준비가 안 됐으면 원래 키
-function wearLook(k,wep,arm,me){let A=null;if(me&&WA38[arm]&&HR38&&LZ){const n=k+'_'+WA38[arm][0],z=LZ['h_'+n];if(z&&WR38[n]&&!z.bad){if(!CUST0['h_'+n])extNeed('h_'+n);else if(wrOK(n)){k=n;A=WA38[arm]}}}
- if(!HR38||!wrOK(k)||wep!='none'&&!UISK['wep_'+wep]&&!UISK['arm_'+arm])return A?k.replace(/_a\d$/,''):k;const id=k+'|'+wep+'|'+arm;let L=WRL.get(id);if(L&&L.base!==CUST0['h_'+k]){WRL.delete(id);L=null}
- if(!L){const base=CUST0['h_'+k],n='w38_'+WRN++;L={k,a:A,wep,arm,key:n,base,mask:null,cv:[],q:null};WRL.set(id,L);L.q={...base,gc:new Map,def:1,ext:1,fr:base.fr.map((f,i)=>{if(!f)return f;const g0=[0,0,f[2]+WRP*2,f[3]+WRP*2,f[4]+WRP,f[5]+WRP,...f.slice(6)];if(g0[8]!=null){g0[8]+=WRP;g0[9]+=WRP}const g1=g0.slice();Object.defineProperty(g0,'cv',{get(){if(L.cv[i])return L.cv[i];const[c,x,y]=bmTrim(wrDraw(L,i));g0[2]=c.width;g0[3]=c.height;g0[4]=g1[4]-x;g0[5]=g1[5]-y;if(g1[8]!=null){g0[8]=g1[8]-x;g0[9]=g1[9]-y}return L.cv[i]=c}});return g0})};
-  CUST0['h_'+n]=L.q;REFH['h_'+n]=refH('h_hero');for(const a in AT)if(a.startsWith('h_hero_'))AT['h_'+n+a.slice(6)]=AT[a];wrMask(k).then(m=>{L.mask=m;wrReset(L);wrWarm(L)});
-  if(WRL.size>5){const old=[...WRL.entries()].find(([,o])=>o!==L&&PAL.k!=o.key&&!(window.wrUsed&&wrUsed(o.key)));if(old){WRL.delete(old[0]);delete CUST0['h_'+old[1].key]}}}
- L.t=now();return L.mask?L.key:k.replace(/_a\d$/,'')}
+/* 12-30 고침: 옷과 무기가 원래 그림으로 돌아갔다 오던 것.
+   바탕 그림(CUST0.h_heroN)은 가벼운 묶음(전투 칸 없음)과 온전한 묶음이 서로 바뀔 수 있다. 예전에는 그때마다 모습을 버리고 새로 만들어서, 만드는 동안 원래 옷이 보이고 버린 모습은 메모리에 남았다.
+   이제 바탕만 갈아 끼우고(같은 그림이라 만들어 둔 칸을 그대로 쓴다), 장비를 바꿀 때도 새 모습이 다 될 때까지 앞의 모습을 쓴다 */
+const wrRoot=k=>k.replace(/_a\d$/,''),wrBy=key=>{for(const L of WRL.values())if(L.key==key)return L;return null};
+// 가림판과 아이콘이 다 왔나 (못 받은 것은 없는 것으로 친다)
+const wrReady=L=>{if(!L.mask)return false;const w=L.wep!='none'&&UISK['wep_'+L.wep],a=!L.a&&L.arm!='none'&&UISK['arm_'+L.arm];if(w)wrIcon(L.wep);if(a)wrCloth(L.arm);return!(w&&WRI.get('wep_'+L.wep)===null||a&&WRI.get('arm_'+L.arm)===null)};
+function wrKill(L){L.dead=1;delete CUST0['h_'+L.key];const c=L.cv.filter(v=>v);L.cv=[];setTimeout(()=>bmFree(c),4000)}
+// 칸 하나. 처음 그릴 때 만든다. 바탕이 비워졌으면 있는 칸으로 버틴다
+function wrCell(L,f,i){const g0=[0,0,f[2]+WRP*2,f[3]+WRP*2,f[4]+WRP,f[5]+WRP,...f.slice(6)];if(g0[8]!=null){g0[8]+=WRP;g0[9]+=WRP}const g1=g0.slice();
+ Object.defineProperty(g0,'cv',{get(){if(L.cv[i])return L.cv[i];if(!(L.base.cv&&L.base.cv.width>0))return L.cv.find(v=>v)||mkC(1,1);const[c,x,y]=bmTrim(wrDraw(L,i));g0[2]=c.width;g0[3]=c.height;g0[4]=g1[4]-x;g0[5]=g1[5]-y;if(g1[8]!=null){g0[8]=g1[8]-x;g0[9]=g1[9]-y}return L.cv[i]=c}});return g0}
+// 바탕을 정한다(또는 갈아 끼운다). 칸의 번호와 크기가 같으므로 있던 칸은 그대로 두고 없던 칸(전투 동작)만 더한다
+function wrBase(L,base){const o=L.q;L.base=base;L.q={...base,gc:o?o.gc:new Map,lm:o?o.lm:null,pc:null,lite:0,def:1,ext:1,fr:base.fr.map((f,i)=>f?o&&o.fr[i]||wrCell(L,f,i):null)};CUST0['h_'+L.key]=L.q}
+const wrAsk=L=>{L.tm=now();wrMask(L.k).then(m=>{if(!m||L.dead)return;L.mask=m;wrReset(L);wrWarm(L)})};
+// 모습 하나를 마련한다. 돌려주는 값: 인물 키 (예: w38_3). 아직 준비가 안 됐으면 prev(지금 보이는 모습)가 같은 인물이면 그것을, 아니면 원래 키
+function wearLook(k,wep,arm,me,prev){let A=null;const k0=k,keep=()=>{const P=prev&&wrBy(prev);return P&&wrRoot(P.k)==k0?prev:k0};if(me&&WA38[arm]&&HR38&&LZ){const n=k+'_'+WA38[arm][0],z=LZ['h_'+n];if(z&&WR38[n]&&!z.bad){if(!CUST0['h_'+n])extNeed('h_'+n);else if(wrOK(n)){k=n;A=WA38[arm]}}}
+ if(!HR38||!wrOK(k)||wep!='none'&&!UISK['wep_'+wep]&&!UISK['arm_'+arm])return k0;const id=k+'|'+wep+'|'+arm;let L=WRL.get(id);
+ if(!L){const n='w38_'+WRN++;L={k,a:A,wep,arm,key:n,base:null,mask:null,cv:[],q:null};WRL.set(id,L);wrBase(L,CUST0['h_'+k]);
+  REFH['h_'+n]=refH('h_hero');for(const a in AT)if(a.startsWith('h_hero_'))AT['h_'+n+a.slice(6)]=AT[a];wrAsk(L);
+  if(WRL.size>5){const old=[...WRL.entries()].find(([,o])=>o!==L&&PAL.k!=o.key&&prev!=o.key&&!(window.wrUsed&&wrUsed(o.key)));if(old){WRL.delete(old[0]);wrKill(old[1])}}}
+ else if(L.base!==CUST0['h_'+k]){const lack=L.q.fr.some((f,i)=>!f&&CUST0['h_'+k].fr[i]);wrBase(L,CUST0['h_'+k]);if(lack&&L.mask)wrWarm(L)}
+ else if(!L.mask&&now()-L.tm>5e3)wrAsk(L);
+ L.t=now();return wrReady(L)?L.key:keep()}
 // 쉬는 틈에 걷는 칸을 미리 만들어 첫걸음이 끊기지 않게 한다
-function wrWarm(L){const ix=L.q.fr.map((f,i)=>f&&(B||!LZACT.test(L.q.act[i]||''))?i:-1).filter(i=>i>=0);const go=()=>{if(L.dead||![...WRL.values()].includes(L))return;const i=ix.shift();if(i==null)return;try{void L.q.fr[i].cv}catch(e){}setTimeout(go,mv?90:35)};setTimeout(go,200)}
+function wrWarm(L){const ac=i=>LZACT.test(L.q.act[i]||''),ix=L.q.fr.map((f,i)=>f&&(B||!ac(i))?i:-1).filter(i=>i>=0).sort((a,b)=>ac(b)-ac(a)||a-b);const go=()=>{if(L.dead||![...WRL.values()].includes(L))return;const i=ix.shift();if(i==null)return;if(L.cv[i])return go();if(L.q.fr[i])try{void L.q.fr[i].cv}catch(e){}setTimeout(go,mv?90:35)};setTimeout(go,B?30:200)}
+// 전투에 들어가면 휘두르는 칸을 먼저 만들어 첫 공격이 끊기지 않게 한다
+{const b0=battle;battle=function(...a){const r=b0(...a);for(const L of WRL.values())if(L.mask&&(L.key==PAL.k||window.wrUsed&&wrUsed(L.key)))wrWarm(L);return r}}
 const wearOn=()=>!(S&&S.fl&&S.fl.nw);
 // 나루: 장비나 주인공이 바뀌면 모습을 바꾼다
-function wearMe(){if(!S||!S.hero||!HR38)return;const k=heroNow(),b=k=='hero'||CUST0['h_'+k]?k:'hero',n=wearOn()?wearLook(b,S.hero.wep,S.hero.arm,1):b;if(PAL.k!=n){PAL.k=n;actKey='';wrFree()}}
+function wearMe(){if(!S||!S.hero||!HR38)return;const k=heroNow();if(!CUST0['h_'+k]&&LZ&&LZ['h_'+k]&&!LZ['h_'+k].bad){extNeed('h_'+k);const P=wrBy(PAL.k);if(P&&wrRoot(P.k)==k)return}const b=k=='hero'||CUST0['h_'+k]?k:'hero',n=wearOn()?wearLook(b,S.hero.wep,S.hero.arm,1,PAL.k):b;if(PAL.k!=n){PAL.k=n;actKey='';wrFree()}}
 // 안 입은 갑옷 그림은 메모리에서 비운다
-function wrFree(){const on=[...WRL.values()].find(L=>L.key==PAL.k);if(!on)return;for(const[id,L]of[...WRL])if(L!==on&&!(window.wrUsed&&wrUsed(L.key))){WRL.delete(id);delete CUST0['h_'+L.key]}for(const k in LZ||{})if(/^h_\w+_a\d$/.test(k)&&CUST0[k]&&k!='h_'+on.k&&![...WRL.values()].some(L=>L.base===CUST0[k]))lzDrop(k)}
+function wrFree(){const on=[...WRL.values()].find(L=>L.key==PAL.k);if(!on)return;for(const[id,L]of[...WRL])if(L!==on&&!(window.wrUsed&&wrUsed(L.key))){WRL.delete(id);wrKill(L)}for(const k in LZ||{})if(/^h_\w+_a\d$/.test(k)&&CUST0[k]&&k!='h_'+on.k&&![...WRL.values()].some(L=>L.base===CUST0[k]))lzDrop(k)}
 if(WR38){setInterval(()=>{try{wearMe()}catch(e){}},400);const h0=hud;hud=function(){try{wearMe()}catch(e){}return h0()};
  // 캐릭터 창의 큰 그림: 외형을 켰으면 입은 모습
  window.wearPic=k=>{const c=mkEl('canvas'),x=c.getContext('2d'),dpr=Math.min(3,window.devicePixelRatio||1);c.width=Math.round(300*dpr);c.height=Math.round(200*dpr);const draw=()=>{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);const q=CUST0['h_'+PAL.k]||CUST0['h_'+k]||CUST0.h_hero;if(!q)return person(x,c.width/2,c.height*.92,0,0,PAL,false,c.height/62);const[f]=frameOf(q,'sw','idle',0),f0=f.cv,s=c.height*.93/q.H,ax=f[4],ay=f[5],mx=c.width*.5+(ax-Math.min(f[2]-ax,q.H*.36))/2*s; // 무기까지 넣어 가운데에 놓는다 (무기가 칸 밖으로 잘리지 않게)
