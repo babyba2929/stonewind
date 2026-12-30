@@ -11,7 +11,7 @@ const GD39=window.GD39={},T1=e=>(e&&e.textContent||'').trim(),qa=(w,s)=>[...w.qu
 // 가방: 탭 → 물건 → 장착
 const bagAt=(t,k,tn)=>w=>{if(!wT(w).startsWith('가방'))return null;const on=qa(w,'.tabs button').find(b=>b.classList.contains('on'));if(T1(on)!=tn)return[byT(qa(w,'.tabs button'),tn),tn+' 탭'];const n=nmG(t,k),b=byT(qa(w,'.ac button'),'장착');if(b&&T1(w.querySelector('.dt38 .hd b'))==gName(t,k))return[b,'장착!'];return[qa(w,'.i38').find(x=>T1(x.querySelector('b'))==gName(t,k)),n]};
 // 지금 가이드가 켜져 있는 이야기인지, 어느 단계인지, 첫 사냥터가 어디인지
-const FRo=()=>FR39.on(),BSo=()=>!!S.fl.gl&&!FRo()&&!S.fl.tr&&S.q<=1&&!S.fl.rb&&(S.q==0||E1()<=4),ON=()=>!!(S&&S.fl)&&!window.GDOFF&&(FRo()||BSo()),ST=()=>FRo()?'f'+FR39.s():S.q==0?'':'b'+E1(),Z1=()=>FRo()?myT().z1:'grass',new1=()=>!!S.fl.gl;
+const FRo=()=>FR39.on(),BSo=()=>!!S.fl.gl&&!FRo()&&!S.fl.tr&&S.q<=1&&!S.fl.rb&&(S.q==0||E1()<=4),PSo=()=>!!(GD39.po&&GD39.po()),ON=()=>!!(S&&S.fl)&&!window.GDOFF&&(FRo()||BSo()||PSo()),ST=()=>FRo()?'f'+FR39.s():BSo()?S.q==0?'':'b'+E1():'p',Z1=()=>FRo()?myT().z1:'grass',new1=()=>!!S.fl.gl;
 const G=GD39.G={
  wep:{t:'가방을 열어 나무 몽둥이 장착하기',d:'무기를 장착하면 공격력이 오른다',b:'b1',bt:'가방',go:()=>sys(()=>bagWin('wep')),at:bagAt('wep','club','무기'),when:()=>S.eq.wep.includes('club')&&S.hero.wep=='none',done:()=>S.hero.wep!='none'},
  arm:{t:'가방을 열어 가죽옷 장착하기',d:'방어구를 장착하면 방어력이 오른다',b:'b1',bt:'가방',go:()=>sys(()=>bagWin('arm')),at:bagAt('arm','hide','방어구'),when:()=>S.eq.arm.includes('hide')&&ARM[S.hero.arm].v<ARM.hide.v,done:()=>ARM[S.hero.arm].v>=ARM.hide.v},
@@ -29,28 +29,30 @@ const G=GD39.G={
 for(const k in G)G[k].k=k;
 const LIST={'':['aq'],f0:['aq'],f1:['wep','arm','atk','gang'],f2:['stat','pat'],f3:['auto','cap','pet'],f4:['arm','make'],f5:['herb'],f6:['acc'],
  b0:['wep','arm','atk','gang'],b1:['gang','stat','pat'],b2:['auto','cap','pet'],b3:['herb'],b4:['acc']},has=k=>S.fl.gd&&S.fl.gd[k];
+// 12-30 부터 시작한 새 게임(S.fl.gl2)은 v38_learn.js 의 차례(L2)를 쓴다. 그 전에 시작한 저장은 위의 차례 그대로
+const LS=()=>S.fl.gl2&&GD39.L2||LIST,zOf=g=>g.z?g.z():Z1();GD39.has=has;
 // 지금 할 가이드. 이야기 단계(frPlan)보다 먼저 한다
 let CUR=null;
-const pick1=()=>{if(!ON())return null;for(const k of LIST[ST()]||[])if(!has(k)&&(CUR&&CUR.k==k||G[k].when()))return G[k];return null};
-GD39.now=()=>{const g=pick1();return g&&g.k!='aq'?{gd:g,txt:g.t,hunt:g.hunt?Z1():0,cap:g.k=='cap'}:null};
-GD39.is=k=>{if(!ON()||S.map!=Z1())return false;const g=pick1();return!!g&&g.k==k};
+const pick1=()=>{if(!ON())return null;for(const k of LS()[ST()]||[])if(!has(k)&&(CUR&&CUR.k==k||G[k].when()))return G[k];return null};
+GD39.now=()=>{const g=pick1();return g&&g.k!='aq'?{gd:g,txt:g.t,hunt:g.hunt?zOf(g):0,cap:g.k=='cap',...(g.to&&g.to()?{to:g.to()}:{})}:null};
+GD39.is=k=>{if(!ON())return false;const g=pick1();return!!g&&g.k==k&&S.map==zOf(g)};GD39.cur=()=>pick1();
 GD39.cap=()=>GD39.is('cap');
 /* ----- 자동 잠그기 ----- 배우는 단계가 되거나 이미 배웠으면 풀린다 */
-const lock=k=>{if(!S||!S.fl||!S.fl.gl||!ON()||has(k))return false;const t=ST();for(const s of Object.keys(LIST).filter(x=>x[0]==(FRo()?'f':'b')))if(LIST[s].includes(k))return t<s||t==s&&(g=>!!g&&g.k!=k)(pick1());return false},lockA=()=>S.q==0&&!FRo()&&!!S.fl.gl||lock('auto'),hand=()=>!!(S&&S.fl&&S.fl.gl)&&(lockA()||(g=>!!g&&g.k=='auto')(pick1()));
-GD39.lockA=lockA;GD39.hand=hand;
+const lock=k=>{if(!S||!S.fl||!S.fl.gl||!ON()||has(k))return false;const t=ST();for(const s of Object.keys(LS()).filter(x=>x[0]==(FRo()?'f':PSo()?'p':'b')))if(LS()[s].includes(k))return t<s||t==s&&(g=>!!g&&g.k!=k)(pick1());return false},lockA=()=>S.q==0&&!FRo()&&!!S.fl.gl||lock('auto'),hand=()=>!!(S&&S.fl&&S.fl.gl)&&(lockA()||(g=>!!g&&g.k=='auto')(pick1()));
+GD39.lockA=lockA;GD39.hand=hand;GD39.lock=lock;
 {const u0=autoUI;autoUI=function(){u0();if(B&&lockA())$('auto').hidden=true}}
 {const s0=aqStart;aqStart=function(job){const r=s0(job);if(AQ.on&&S.fl.gl){S.fl.gdq=1;if(hand()){S.ao.bt=0;if(S.fl.aq0)S.fl.aq0[0]=0}save()}return r}}
 // 예전의 글 안내(「알겠어요」 창)는 배우는 동안 띄우지 않는다. 손가락과 겹친다. 자동 안내는 없어진 자동 이동을 말하고 있어서 아예 띄우지 않는다
 {const t0=tip;tip=function(k){if(k=='auto')return;if(ON()){S.tips[k]=1;return}return t0(k)}}
 // 새 게임이면 처음부터 배운다
-{const n0=newGo;newGo=async function(need,ready){const f=!window.GDOFF&&S.q==0&&!S.fl.st0&&!S.pets.length&&S.hero.lv==1&&!S.fl.rb,r=await n0(need,ready);if(f&&(need.includes('el')||need.includes('st'))){S.fl.gl=1;S.ao.bt=0;save();try{aqUI()}catch(e){}}return r}}
+{const n0=newGo;newGo=async function(need,ready){const f=!window.GDOFF&&S.q==0&&!S.fl.st0&&!S.pets.length&&S.hero.lv==1&&!S.fl.rb,r=await n0(need,ready);if(f&&(need.includes('el')||need.includes('st'))){S.fl.gl=1;S.fl.gl2=1;S.ao.bt=0;save();try{aqUI()}catch(e){}}return r}}
 /* ----- 끝내기 ----- */
-function fin(g){(S.fl.gd=S.fl.gd||{})[g.k]=1;CUR=null;if(g.k=='auto'&&S.fl.aq0)S.fl.aq0[0]=1;const r=FRD.gd[g.k],w=r?{...r,xp:Math.round(need(S.hero.lv)*FRD.gxp)}:null;snd('level');save();
- const shut=()=>{const x=$('win').querySelector('.xbtn');if(!$('win').hidden&&x)x.click()};setTimeout(()=>{shut();if(w){rwd(w);save();hud();gotBar(w)}try{aqUI()}catch(e){}},g.k=='pet'?60:750)}
+function fin(g){(S.fl.gd=S.fl.gd||{})[g.k]=1;CUR=null;if(g.k=='auto'&&S.fl.aq0)S.fl.aq0[0]=1;const r=S.fl.gl2&&GD39.rw2&&g.k in GD39.rw2?GD39.rw2[g.k]:FRD.gd[g.k],w=r?{...r,xp:Math.round(need(S.hero.lv)*FRD.gxp)}:null;snd('level');const now2=S.fl.gl2&&w;if(now2)rwd(w);save(); // 새 차례에서는 상을 바로 넣는다(다음 할 일이 그 물건을 장착하는 것이라서). 보여 주는 것은 창이 닫힌 뒤
+ const shut=()=>{const x=$('win').querySelector('.xbtn');if(!$('win').hidden&&x)x.click()};setTimeout(()=>{shut();if(w){if(!now2)rwd(w);save();hud();if(S.fl.gl2&&w.gear&&GD39.big)GD39.big(w);else gotBar(w)}if(g.fin)try{g.fin()}catch(e){console.warn('guide',e)}try{aqUI()}catch(e){}},g.k=='pet'?60:750)}
 // 전투로 배우는 것: 첫 전투를 이기기, 함께 공격하기
-{const b0=battle;battle=async function(f,b,o){if(lockA())S.ao.bt=0;const a=!(o&&o.id)&&GD39.is('atk'),r=await b0(f,b,o);if(a&&r=='win'){S.fl.gda=1;save()}return r}}
+{const b0=battle;battle=async function(f,b,o){if(lockA())S.ao.bt=0;const a=!(o&&o.id)&&GD39.is('atk'),a2=!(o&&o.id)&&GD39.is('atk2'),r=await b0(f,b,o);if(a&&r=='win'){S.fl.gda=1;save()}if(a2&&r=='win'){S.fl.gda2=1;save()}return r}}
 {const g0=gang;gang=async function(us,t){if(!S.fl.gdg&&GD39.is('gang')&&us.some(u=>u.hero)){S.fl.gdg=1;toast(`함께 공격! 함께 잡으면 경험치 ×${window.V38&&V38.gangXp||1.2}`,2800)}return g0(us,t)}}
-{const w0=wild;wild=function(M){const f=w0(M);if(!f.length)return f;if(GD39.is('atk'))return f.slice(0,1);if(GD39.is('gang')){const L=f.slice(0,2);if(L.length<2){const n=mk(L[0].id,L[0].lv);n.w=1;n.t=L[0].t;n.hp=st(n).mhp;L.push(n)}return L}return f}}
+{const w0=wild;wild=function(M){const f=w0(M);if(!f.length)return f;if(S.fl.gl2){const one=GD39.is('atk')||GD39.is('atk2')||GD39.is('skl'),c=GD39.cap();if(one||c){const L=f.slice(0,c?2:1);L.forEach((q,i)=>{if(i||q.lv==1||GD39.is('skl'))return;const n=mk(q.id,1);n.w=1;n.t=q.t;n.hp=st(n).mhp;L[i]=n});return L}}if(GD39.is('atk'))return f.slice(0,1);if(GD39.is('gang')){const L=f.slice(0,2);if(L.length<2){const n=mk(L[0].id,L[0].lv);n.w=1;n.t=L[0].t;n.hp=st(n).mhp;L.push(n)}return L}return f}}
 {const p0=petPat;petPat=function(p,w){const r=p0(p,w);if(r&&w&&S.fl.gd!==undefined)S.fl.gdt=1;return r}}
 {const u0=useItem;useItem=function(k,u){if(k=='herb'||k=='big')S.fl.gdh=1;return u0(k,u)}}
 // 새 펫을 벗으로 삼으면 (펫 칸이 가득해 보관소로 가도) 끝난 것으로 친다
@@ -72,14 +74,16 @@ function show(el,t){const many=Array.isArray(el);if(!el||!(many?el[0]:el)?.isCon
  ML.style.marginLeft='0';const a=x+w/2,b=ML.offsetWidth/2+6,W1=ROT()?s.height:s.width;ML.style.marginLeft=(a<b?b-a:a>W1-b?W1-b-a:0)+'px';}
 function tick(){try{if(!S||!S.fl||!ON()||window.BAKE38)return show(null);const g=pick1();if(CUR&&CUR!==g)CUR=null;if(!g)return show(null);if(!CUR){CUR=g;GD39.seen=0;aqUI()}
   if(g.done()&&!B&&!pending)return show(null),fin(g);
+  if(!$('menu').hidden&&g.mn&&!B)return show(MBOX.querySelector(`[data-m=${g.mn}]`),'여기!');
   if(document.getElementById('nw38')||!$('menu').hidden||$('fr39').classList.contains('on'))return show(null);
   if(B){if(!pending||B.boss)return show(null);if($('got38'))$('got38').remove();const bt=t=>qa($('btns'),'button').find(b=>T1(b).startsWith(t)&&!b.disabled)||null,pt=!!(B.cur&&!B.cur.hero);
+   if(g.inB){const a=g.inB(bt,pt);return show(a&&a[0],a&&a[1])}
    if(g.k=='cap')return B.tg&&!B.mm39?show(foeR(B.tg[0]),'이 짐승!'):show(bt('포획'),'포획!');
    if(g.k=='auto')return S.ao.bt?show(null):show($('auto'),'자동 켜기');
-   if(g.k=='atk'||g.k=='gang'&&!S.fl.gdg)return B.tg?show(foeR(B.tg[0]),pt&&g.k=='gang'?'같은 상대!':'상대를 누르자'):show(bt('공격'),pt?'펫도 공격!':'공격!');return show(null)}
+   if(g.k=='atk'||g.k=='atk2'||g.k=='gang'&&!S.fl.gdg)return B.tg?show(foeR(B.tg[0]),pt&&g.k=='gang'?'같은 상대!':'상대를 누르자'):show(bt('공격'),pt?'펫도 공격!':'공격!');return show(null)}
   if(!$('win').hidden){if($('got38'))$('got38').remove();const a=g.at&&g.at($('win'));return show(a&&a[0],a&&a[1])}
   if(pending||mode!='map'||resShut)return show(null);
-  if(g.el&&!AQ.on)return show($('goal'),g.el);if(g.b&&!AQ.on)return show($(g.b),g.bt+' 열기');if(g.go&&!AQ.on)return show($('goal'),'누르기');show(null)}catch(e){console.warn('guide',e);M.hidden=true}}
+  if(g.mp&&(!AQ.on||g.stay)){const a=g.mp();if(a)return show(a[0],a[1])}if(g.el&&!AQ.on)return show($('goal'),g.el);if(g.b&&!AQ.on&&!(g.nb&&g.nb()))return show($(g.b),g.bt+' 열기');if(g.go&&!AQ.on)return show($('goal'),'누르기');show(null)}catch(e){console.warn('guide',e);M.hidden=true}}
 setInterval(tick,200);
 /* ----- 퀘스트 칸 ----- 누르면 언제나 자동 진행이다. 창으로 배우는 것이면 자동 진행이 그 창을 바로 열고, 하고 나면 이어서 간다 */
 {const a0=aqUI;aqUI=function(){a0();const p=!AQ.on&&GD39.now(),e=$('goal'),i=e&&e.querySelector('i');if(!i||AQ.on)return;if(p&&p.gd.d)i.before(mkEl('small',p.gd.d));}}
@@ -89,7 +93,7 @@ setInterval(tick,200);
 {const g0=goal;goal=function(){const p=!FRo()&&ON()&&GD39.now();return p?p.txt:g0()}}
 {const l0=landGuide;landGuide=function(){const p=!FRo()&&ON()&&GD39.now();return p?p.hunt?S.map==p.hunt?null:zonePt(p.hunt):null:l0()}}
 // 자동 진행 중이면 창을 열어 주고 기다린다. 두 번 열어 주어도 안 하면 멈춘다
-{let k='',n=0;const s0=aqStep;aqStep=function(tm){if(tm<AQ.nx||!$('menu').hidden||!$('win').hidden)return;const p=!AQ.job&&GD39.now();if(!p||p.hunt)return s0(tm);if(has(p.gd.k))return;if(k!=p.gd.k){k=p.gd.k;n=0}AQ.txt=p.txt;aqUI();AQ.nx=tm+900;if(n++>=2){n=0;return aqStop(p.txt+'. 반짝이는 곳을 눌러 보자.')}AUTO.go=0;p.gd.go()}}
+{let k='',n=0;const s0=aqStep;aqStep=function(tm){if(tm<AQ.nx||!$('menu').hidden||!$('win').hidden)return;const p=!AQ.job&&GD39.now();if(!p||p.hunt||p.to)return s0(tm);if(has(p.gd.k))return;if(k!=p.gd.k){k=p.gd.k;n=0}AQ.txt=p.txt;aqUI();AQ.nx=tm+900;if(!p.gd.stay&&n++>=2){n=0;return aqStop(p.txt+'. 반짝이는 곳을 눌러 보자.')}AUTO.go=0;p.gd.go()}}
 /* ----- 포획 배우기 ----- 자동 전투를 잠깐 멈춰 직접 「포획」을 누르게 한다 (하던 저장의 자동 진행이면 알아서 포획한다) */
 {const h0=autoHero;autoHero=function(al){if(GD39.cap()&&!B.boss&&S.pets.length<5){const f=[...al].sort((a,b)=>capRate(b)-capRate(a))[0];if(f)return{t:'cap',tg:f}}return h0(al)}}
 {const a0=autoMeet;autoMeet=async function(foes,boss){if(!boss&&!(AQ.on&&!new1())&&!B.test&&(GD39.cap()||GD39.is('gang'))&&autoOn()){B.man=1;ui()}return a0(foes,boss)}}
