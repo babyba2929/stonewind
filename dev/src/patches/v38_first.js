@@ -13,7 +13,7 @@ const petA=id=>{const m=mk(id,1);m.bd=10;return m};
 WEP.none={n:'맨손',v:0,lv:1,g:1};{const a0=eqSync;eqSync=function(){a0();S.eq.wep=S.eq.wep.filter(k=>k!='none')}}
 // 성년식 선물: 첫 펫 한 마리와 나무 몽둥이. 받은 것을 그림으로 보여 준다
 function starterWin(){dlgOff();return new Promise(res=>{const id=ST38.pet,m=petA(id),box=S.pets.length>=5;if(!S.fl.st0&&S.pets.length)S.fl.thf=4;S.fl.st0=id;S.dex[id]=1;(box?S.box:S.pets).push(m);if(S.pets.length==1)S.act=0;for(const p of S.pets)p.fgt=0;if(!box)m.fgt=1;
- rwd(ST38.rw);if(!S.fl.gl)wearUp(ST38.rw);save();hud();snd('level');const w=winOpen('성년식 선물',1,()=>{}),x=w.querySelector('.xbtn'),h=mkEl('div');if(x)x.remove();h.style.minHeight='236px';w.append(h);gotBig({pet:[[id,1]],...ST38.rw},()=>{winShut();$('got38')&&$('got38').remove();res()})})}
+ const R1=S.fl.gl2?{}:ST38.rw; /* 12-30: 첫 족장은 펫만 준다. 무기와 방어구는 퀘스트마다 하나씩(v38_learn.js) */rwd(R1);if(!S.fl.gl)wearUp(R1);save();hud();snd('level');const w=winOpen('성년식 선물',1,()=>{}),x=w.querySelector('.xbtn'),h=mkEl('div');if(x)x.remove();h.style.minHeight='236px';w.append(h);gotBig({pet:[[id,1]],...R1},()=>{winShut();$('got38')&&$('got38').remove();res()})})}
 // 첫 펫 그림은 미리 받아 둔다
 {const b0=boot;boot=function(){const r=b0();if(S.q==0&&!S.fl.st0)EXT.mp.then(()=>extNeed(ST38.pet)).catch(()=>{});return r}}
 // 성년식 없이 시작한 저장(20점 규칙, 5레벨까지)에는 켤 때 한 번 준다
@@ -61,7 +61,7 @@ function e1Goal(){const e=E1();return e==0?`초원에서 짐승과 싸워 이기
 function e1Guide(){const e=E1();return e==1&&THF.n&&!THF.run?THF.n:e==2&&e1Has()&&e1Smith()?e1Smith():e==3&&PKG.n?PKG.n:S.map=='grass'&&e!=1?null:zonePt('grass')}
 function e1Plan(){const e=E1(),txt=e1Goal();return e==0?{hunt:'grass',txt}:e==1?THF.n&&!THF.run?{to:THF.n,txt:'열매 도둑 쫓기'}:THF.run&&S.map=='grass'?{wait:1,txt:'열매 도둑 쫓기'}:{zone:'grass',txt:'열매 도둑 쫓기'}:e==2?e1Has()&&e1Smith()?{to:e1Smith(),txt:'대장장이에게 가기'}:{hunt:'grass',txt}:PKG.n?{to:PKG.n,boss:1,txt:'대왕 퐁당이에게 가기'}:null}
 // 첫 사냥: 이긴 전투를 센다
-{const b0=battle;battle=async function(f,boss,opt){const at=S.map,r=await b0(f,boss,opt);if(r=='win'&&S.q==1&&S.fl.e1===0&&!(opt&&opt.id)&&MAPS[at]&&MAPS[at].enc){S.fl.ew=(S.fl.ew|0)+1;if(S.fl.ew>=ST38.wins){setTimeout(()=>{if(S.fl.e1!==0)return;e1Up(1,ST38.e0);toast('풀밭에 열매가 흩어져 있다. 곳간의 열매를 훔친 도둑의 흔적이다!',3600)},700)}}return r}}
+{const b0=battle;battle=async function(f,boss,opt){const at=S.map,r=await b0(f,boss,opt);if(r=='win'&&S.q==1&&S.fl.e1===0&&!(opt&&opt.id)&&MAPS[at]&&MAPS[at].enc){S.fl.ew=(S.fl.ew|0)+1;if(S.fl.ew>=ST38.wins){setTimeout(()=>{if(S.fl.e1!==0)return;e1Up(1,S.fl.gl2?{gear:ST38.e0.gear}:ST38.e0);if(S.fl.gl2)LRN39.teach();toast('풀밭에 열매가 흩어져 있다. 곳간의 열매를 훔친 도둑의 흔적이다!',3600)},700)}}return r}}
 // 대장장이: 굽은 뿔과 잎사귀(손잡이 끈)를 가져가면 부싯돌 도끼
 {const n=e1Smith();if(n){const f0=n.f;n.f=async function(){if(S.q==1&&E1()==2){if(!e1Has()){await talk([`무쇠: 네 도끼는 무디구나. 초원 짐승에게서 ${Object.keys(ST38.need).map(m=>`${MAT[m].n} ${ST38.need[m]}개`).join(', ')}를 구해 오면 제대로 된 걸 만들어 주지.`]);return}
   for(const m in ST38.need)S.mat[m]=matN(m)-ST38.need[m];await talk(['무쇠: 좋은 재료야. 잠깐만 기다려라.','땅, 땅, 땅… 단단한 부싯돌 도끼가 완성되었다!','무쇠: 호숫가에 덩치 큰 퐁당이가 눌러앉아 물을 못 긷는다더라. 새 도끼를 시험해 봐라.']);e1Up(3,ST38.smith);return}return f0.apply(this,arguments)}}}

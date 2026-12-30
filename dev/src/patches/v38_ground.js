@@ -67,7 +67,7 @@ function markWin(){dlgOff();return new Promise(res=>{let note='';const shut=()=>
 if(HG38){// 메뉴와 「자동 이동」
  const box=$('menu').firstElementChild,ref=$('m5'),b=mkEl('button','사냥터');b.id='mhg';b.setAttribute('role','menuitem');b.onclick=()=>{snd('tap');menuShut();sys(groundGo)};box.insertBefore(b,ref);
  const a0=autoSet;autoSet=function(v,why){if(v&&!AUTO.on&&!B&&mode=='map'&&!pending&&!MAPS[S.map].enc&&S.pets.length){later(()=>sys(groundGo));return}return a0(v,why)};
- const q0=aqStart;aqStart=function(job){if(hgHere()&&!MAPS[S.map].base38&&mode=='map'&&!B&&!pending){hgLeave();setTimeout(()=>{if(mode=='map'&&!B)q0(job)},500);return}return q0(job)};
+ const q0=aqStart;aqStart=function(job){if(hgHere()&&!(window.LRN39&&LRN39.hgOn())&&!MAPS[S.map].base38&&mode=='map'&&!B&&!pending){hgLeave();setTimeout(()=>{if(mode=='map'&&!B)q0(job)},500);return}return q0(job)};
  // 알맞은 사냥터가 새로 열리면 알려 준다
  const i0=idle;idle=function(){i0();try{const q=hgBest();if(mode!='map'||!q||S.hero.lv<q.lv[0]||!S.pets.length||S.q<2||AUTO.on||AQ.on||(S.fl.hgs|0)>=q.lv[0])return;const first=!S.fl.hgs;S.fl.hgs=q.lv[0];if(hgHere())return;setTimeout(()=>{if(mode=='map'&&!B)toast(first?`레벨업 사냥터가 열렸다! 짐승이 다섯 마리씩 나온다.\n메뉴의 「사냥터」를 눌러 보자. (추천: ${q.n})`:`새 사냥터 「${q.n}」에 갈 수 있다. (메뉴 → 사냥터)`,4600)},first?9000:3200)}catch(e){}}}
 
