@@ -13,7 +13,8 @@
   const r=mkEl('div',null,'rs38');r.setAttribute('role','status');r.setAttribute('aria-label','사냥 결과');
   for(const[h,R]of[['경험치',X],['얻은 것',I]])R.forEach(([n,v,c,s],i)=>{const e=mkEl('div',null,'r '+(c||'')+(i?'':' h')),a=mkEl('span',n,'n');if(s)a.append(mkEl('i',s));e.append(mkEl('span',i?'':h,'k'),a,mkEl('b',v));r.append(e)});
   return r}
- {const r0=resultWin;resultWin=function(o){gearDrop.got=null;const p=r0(o),w=$('win');try{o.gear=gearDrop.got||[];
+ {const r0=resultWin;resultWin=function(o){gearDrop.got=null;const p=r0(o),w=$('win');w.classList.remove('wall');delete w.dataset.w; // winOpen 을 거치지 않는 창이라 앞서 연 창의 꾸밈을 여기서 벗긴다
+  try{o.gear=gearDrop.got||[];
    if(!w.hidden&&w.querySelector('h2')&&w.querySelector('h2').textContent=='사냥 결과'){
     const b=[...w.querySelectorAll('button')].pop(),n=body(o);w.textContent='';w.append(n);if(b&&!autoOn())w.append(b)}
    else if($('toast').textContent.startsWith('경험치 +')){const t=$('toast'),n=body(o);t.textContent='';t.append(n)}}catch(e){console.warn('result',e)}return p}}

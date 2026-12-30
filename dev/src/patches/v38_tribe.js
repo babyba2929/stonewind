@@ -82,7 +82,7 @@ FR39.near=(M,ob)=>MAPS[M].npcs.filter(q=>q.ob==ob&&!q.hide()).sort((a,b)=>Math.h
 // 부족 땅 안에서 다음에 밟을 문. 'land' 는 돌바람 대륙
 function frHop(to){const Q=[[S.map,null]],seen=new Set([S.map]);for(const[m,f]of Q)for(const e of MAPS[m].exits){const k=MAPS[e.to].fr39?e.to:'land';if(seen.has(k)||e.lk&&!e.lk())continue;seen.add(k);const h=f||e;if(k==to)return h;if(k!='land')Q.push([k,h])}return null}
 {const g0=goal;goal=function(){const p=FR39.plan();return p?`[${myT().nm}] ${p.txt}`:g0()}}
-{const l0=landGuide;landGuide=function(){const T=frAt();if(!T)return l0();const p=FR39.plan()||(!trOn()&&S.fl.tr==T.k&&S.q>=3&&!inC2()?{land:1}:null);if(!p||p.gd&&!p.hunt)return null;const m=p.land?'land':p.hunt||frMap(p.to);return m==S.map?p.to||null:frHop(m)}}
+{const l0=landGuide;landGuide=function(){const T=frAt();if(!T)return l0();const p=FR39.plan()||(!trOn()&&S.fl.tr==T.k&&S.q>=3&&!inC2()?{land:1}:null);if(!p||p.gd&&!p.hunt&&!p.to)return null;const m=p.land?'land':p.hunt||frMap(p.to);return m==S.map?p.to||null:frHop(m)}}
 {const m0=marks;marks=function(){const T=frAt();if(!T)return m0();const o=new Map(),p=FR39.plan();if(p&&p.to&&p.to.p)o.set(p.to.n,T.rdy.includes(S.fl.f0|0)?'ready':'new');const d=!trOn()&&T.day&&T.day();if(d)o.set(d,'new');return o}}
 {const m0=aqMain;aqMain=function(){return FR39.plan()||m0()}}
 {const t0=aqTo;aqTo=function(map,x,y,npc){const M=MAPS[S.map],T=map&&MAPS[map]&&MAPS[map].fr39;if(!M.fr39)return T?false:t0(map,x,y,npc);if(T&&map==S.map)return aqWalk(M,x,y,npc);const e=frHop(T?map:'land');return!!e&&aqWalk(M,e.x,e.y)}}
