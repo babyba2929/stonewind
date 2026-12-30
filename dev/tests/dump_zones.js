@@ -1,0 +1,2 @@
+// 땅마다 나오는 짐승과 비율(%)을 적는다. bash dev/test.sh dev/tests/dump_zones.js dev/tests/old_save.json
+module.exports=async(ev,p,W)=>{console.log(await ev(()=>Object.keys(MAPS).filter(k=>MAPS[k].enc&&MAPS[k].enc.t&&!/_\d+$/.test(k)&&!/^hg/.test(k)).map(k=>{const M=MAPS[k],T=M.enc.t,s=T.reduce((a,x)=>a+x[1],0);return`${k} ${M.n} Lv${M.enc.lv.join('~')} (${T.length}종): `+T.slice().sort((a,b)=>b[1]-a[1]).map(([id,w])=>SP[id].n+' '+Math.round(w/s*100)).join(', ')}).join('\n')))}
