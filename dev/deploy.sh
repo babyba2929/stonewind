@@ -16,4 +16,5 @@ T="$(bash "$D/test.sh" s00_oldsave "$D/tests/old_save.json")"; echo "$T" | tail 
 python3 "$D/tools/pages.py" || stop "옮기지 못했다"
 python3 "$D/tools/log.py" done "$ME"; git add -A; git commit -q -m "$1" || stop "올릴 것이 없다"
 if ! git push -q origin HEAD:main; then git reset -q --soft HEAD~1; git reset -q; stop "그 사이 상대가 올렸다. bash dev/sync.sh 뒤에 다시"; fi
+bash "$D/save.sh" done # 다 올렸으니 중간 저장은 「비움」으로 바꾼다
 echo "올렸다: $(git log --oneline -1)  ·  폰에서는 1~2분 뒤 메뉴 → 「다시 시작 (새 판 받기)」"

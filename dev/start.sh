@@ -11,4 +11,5 @@ for t in 1 2 3; do
 done
 [ "$OK" = 1 ] || { echo "시작을 알리지 못했다 (올릴 권한이 있는지 본다)"; exit 1; }
 O="$(python3 "$D/tools/log.py" other "$1")"; echo "== 상대가 하는 중: ${O:-없음}"; echo "== 지난 일 (작업기록.md)"; awk '/^## 기록/{f=1} f' 작업기록.md | head -40
+for n in 1 2; do git fetch -q origin "+refs/heads/save-$n:refs/remotes/origin/save-$n" 2>/dev/null && M="$(git log -1 --format=%s "origin/save-$n")" && [ "$M" != 비움 ] && echo "** $M · 이어서 하려면: bash dev/save.sh get $n **"; done
 bash "$D/build.sh"
