@@ -29,8 +29,10 @@ const say=(i,L,o)=>bub(i,T(P1(L),o)),later=(ms,f)=>CRW.later(ms,f);
 const ASK={
  pt:i=>room()<1||Math.abs(CRW.lvOf(i)-S.hero.lv)>8?null:{t:T(P1(LF.bz==i?LF.pt.again:isF(i)?LF.pt.fr:LF.pt.q)),b:[['수락',()=>{LF.bz=null;CRW.join(i);up(i)}],['거절',()=>{LF.bz=null;say(i,LF.pt.no);LFT.no=lfT()+600000}]]}};
 // 파티 신청만 한다. 가위바위보, 퀴즈, 사진, 길 묻기, 사고팔기, 대련 신청 따위는 뺐다(12-30 사용자: 쓸데없다). 거절하면 10분은 묻지 않는다
-function askNow(tm){const L=near(12).filter(a=>a.st!='fight').sort((a,b)=>(b.i==LF.bz)-(a.i==LF.bz)||isF(b.i)-isF(a.i)||dist(a)-dist(b)).slice(0,3);if(!L.length)return 0;const a=L.find(q=>q.i==LF.bz)||P1(L);
+function askNow(tm){if(window.LRN39&&LRN39.noask())return 0;const L=near(12).filter(a=>a.st!='fight').sort((a,b)=>(b.i==LF.bz)-(a.i==LF.bz)||isF(b.i)-isF(a.i)||dist(a)-dist(b)).slice(0,3);if(!L.length)return 0;const a=L.find(q=>q.i==LF.bz)||P1(L);
  const o=(a.i==LF.bz||lfT()>(LFT.no||0))&&ASK.pt(a.i);if(!o)return 0;come(a,()=>card(a,o));return 1}
+// 처음 배울 때: 정해 둔 사냥꾼이 먼저 신청한다. 받든 거절하든 f 를 부른다 (v38_learn.js)
+CRW.ask1=(i,f)=>{const a=CRW.at(i);if(!a||LFC)return 0;const o=ASK.pt(i)||{t:T(P1(LF.pt.q)),b:[['수락',()=>CRW.join(i)],['거절',()=>say(i,LF.pt.no)]]};come(a,()=>card(a,{...o,ms:60000,b:o.b.map(([t,g])=>[t,()=>{g();f()}])}));return 1};
 function befriend(i){const s=lfS();if(!s.f.includes(i))s.f.push(i);s.f=s.f.slice(-12);up(i,3);say(i,LF.fr.yes);toast(`${CRD.list[i].n} 님과 친구가 되었다.`,2200);snd('level');CRW.strip()}
 CRW.befriend=befriend;CRW.unfriend=i=>{const s=lfS();s.f=s.f.filter(q=>q!=i);save();CRW.strip()};
 // ----- 대련: 결투장과 같은 상대. 얻는 것도 잃는 것도 없고 체력은 돌아온다 -----
