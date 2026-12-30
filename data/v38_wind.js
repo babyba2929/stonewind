@@ -2,7 +2,7 @@
    기획은 dev/docs/기획_원소부족.md. 이야기 단계는 S.fl.f0 (0~8, 9 끝). 가이드 퀘스트의 보상은 data/v38_fire.js 의 gd, gxp 를 함께 쓴다 */
 if(window.V38)V38.wind={vil:'바람재',tribe:'깃바람 부족',pet:'neukdae_a',wins:3,need:3,herd:4,
  zones:{ai_hill:{n:'깃털 언덕',lv:[1,3],n0:[1,2],t:[['dungji_a',5],['dotoram_a',5],['dodomong_a',3],['gaegol_a',2]]},
-  ai_cliff:{n:'메아리 벼랑',lv:[3,6],n0:[1,3],t:[['mungsil_a',4],['bamtol_a',4],['dungji_a',3],['neurit_a',3],['ttangkko_a',.8]]},
+  ai_cliff:{n:'메아리 벼랑',lv:[3,6],n0:[1,3],t:[['mungsil_a',4],['bamtol_a',4],['ppulpung_a',3],['neurit_a',3],['ttangkko_a',.8]]},
   ai_cave:{n:'휘파람 굴',lv:[5,7],n0:[1,2],t:[['kongbat_a',4],['ttangkko_a',4],['sorakong_a',3],['sutneogul_a',1]]},
   ai_cave2:{n:'휘파람 굴 안쪽',lv:[6,7],n0:[1,3],t:[['kongbat_a',4],['sutneogul_a',2],['ttangkko_a',2]]}},
  rw:{hunt:{gear:[['wep','axe']],item:[['herb',3]]},chime:{item:[['big',1]],sh:60},thief:{sh:150,item:[['big',2]],gear:[['acc','fern']]},make:{mat:[['flint',4],['cord',2]],sh:60},axe:{sh:50},fc:{sh:60,item:[['herb',2]]},fv:{sh:80,item:[['big',1]]},wind:{sh:100,item:[['herb',3],['tonic',1]]},leave:{sh:100,item:[['big',2]],gear:[['wep','spear']]}},

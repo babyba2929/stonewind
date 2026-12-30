@@ -28,23 +28,5 @@
  for(const k in F){const[n,r,z,s,g,cap,xp,sh,sk,dr,cry,ne,na]=F[k];for(const e in EL){const[el,ek,ds,dg,ea]=EL[e],id=k+'_'+e,pre={e:ne||'리프',w:'아쿠아',f:'파이어',a:na||'골드'}[e],R=x=>Math.round(x*100)/100;
   SPECIES.species.push({id,name:pre+n,element:el,elements:{[ek]:10},size:z,stats:{hp:s[0]+ds[0],atk:s[1]+ds[1],def:s[2]+ds[2],spd:Math.max(1,s[3]+ds[3])},growth:{hp:R(g[0]+dg[0]),atk:R(g[1]+dg[1]),def:R(g[2]+dg[2]),spd:R(g[3]+dg[3])},capture:cap,reward:{xp,shells:sh},skills:[{name:sk,kind:'one'}],ride:false,drops:[{item:dr[0],rate:dr[1]}],wild:[]});
   V.elems[id]=ea;A.rarity[id]=r;V.famOf[id]=k;V.famCry[id]=cry}}
- const W={
-  grass:[.66,{dotoram_e:12,dotoram_a:7,dungji_a:12,dungji_e:7}],
-  lake:[.62,{dolpaeng_e:10,dolpaeng_w:8,gaegol_e:9,gaegol_w:8,dungji_w:4,dotoram_w:4}],
-  jungle:[.68,{bamtol_e:11,bamtol_f:5,gaegol_a:4,neurit_e:6,ppulpung_e:6}],
-  south:[.64,{dodomong_a:11,dodomong_e:7,ttangkko_e:11,ttangkko_a:6,dotoram_f:3}],
-  coast:[.64,{sorakong_f:9,sorakong_w:8,jogaesudal_e:7,jogaesudal_w:6,dodomong_w:4,sorakong_a:3}],
-  volcano:[.68,{sutneogul_f:10,ttangkko_f:7,dolpaeng_f:6,dungji_f:5,gaegol_f:4}],
-  cave:[.74,{kongbat_f:11,kongbat_e:8,sorakong_e:4}],
-  dry:[.7,{dolmari_a:11,dolmari_f:6,sutneogul_a:6,bamtol_a:5,dodomong_f:4}],
-  sandcave:[.74,{dolmari_e:10,kongbat_a:10,dolpaeng_a:4}],
-  highland:[.68,{mungsil_a:9,mungsil_e:6,bamnun_e:7,sutneogul_e:5,ppulpung_a:5}],
-  windcave:[.8,{kongbat_w:9,bamnun_a:8}],
-  snow:[.7,{mungsil_w:12,bamtol_w:9,ttangkko_w:9}],
-  pine:[.7,{bamnun_w:11,sutneogul_w:10,ppulpung_w:8}],
-  icelake:[.8,{jogaesudal_a:12,neurit_a:8}],
-  steam:[.7,{neurit_f:7,ppulpung_f:6,mungsil_f:6,bamnun_f:6,jogaesudal_f:6}],
-  glacier:[.8,{dolmari_w:10,neurit_w:9}]};
- for(const z in W){const[k,N]=W[z];let t=V.wild[z];if(!t&&Z&&Z.zones&&Z.zones[z]&&Z.zones[z].enc)t=Object.fromEntries(Z.zones[z].enc.t);if(!t)continue;const s=Object.values(t).reduce((a,b)=>a+b,0),o={};
-  for(const q in t){const w=t[q]*100/s;o[q]=w<3?w:Math.round(w*k*10)/10}V.wild[z]=Object.assign(o,N)} // 드문 펫(3% 아래)은 줄이지 않는다
+ // 어디에 나오는지는 모두 data/v38_data.js 의 wild 에 있다 (12-30. 전에는 여기서 섞었다)
 })();

@@ -18,6 +18,7 @@ function mineMark(){if(!S)return;for(const p of S.pets)if(!p.mn){const f=p.hp>0&
 for(const id in TR38.cap||{})if(SP[id])SP[id].cap=TR38.cap[id];
 // 필드 보스의 종은 출현표를 바꾸기 전에 정해 둔 그대로
 {const F={};for(const z in MAPS)if(MAPS[z].enc&&MAPS[z].enc.t.length)F[z]=fbMake(z).id;const f0=fbMake;fbMake=function(z){const r=f0(z);return F[z]?{...r,id:F[z]}:r}}
+for(const k in V38.drops||{})if(SP[k])DROP[k]=[...(DROP[k]||[]),...V38.drops[k]];
 for(const z in V38.wild||{})if(MAPS[z]&&MAPS[z].enc){const t=Object.entries(V38.wild[z]).filter(([k,w])=>SP[k]&&w>0);if(!t.length)continue;ENC0[z]=t.map(e=>[...e]);MAPS[z].enc.t=t.map(e=>[...e])}
 // 그 지역에서 흔히 나오는 짐승만 (「희귀한 짐승」, 발자국, 알에 쓴다)
 function tCom(t){if(!t||!t.length)return t;const n=t.reduce((a,e)=>a+e[1],0),o=t.filter(e=>e[1]/n*100>=(TR38.rare||3)&&!NOEGG.has(e[0]));return o.length?o:t}
