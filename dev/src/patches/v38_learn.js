@@ -86,7 +86,9 @@ const hgN=()=>on()&&!window.GDOFF?Math.max(1,S.fl.hgo|0):99,prog=()=>[S.q,S.ch,S
 {const w0=groundWin;groundWin=function(){const r=w0.apply(this,arguments);if(hgN()<99){const g=$('win').querySelector('.hgg');if(g)[...g.children].forEach((e,i)=>{if(i>=hgN())e.remove()})}return r}}
 /* ----- 살피기 ----- 0.4초마다 */
 let pg='';
-setInterval(()=>{try{if(!S||!S.fl)return;$('ui').classList.toggle('nc39',on()&&!window.GDOFF&&!LRN39.open('chat'));let d=$('menuB').querySelector('.mdot');const w=on()&&!!S.fl.mn;if(w&&!d){d=mkEl('i',null,'mdot');$('menuB').append(d)}if(d)d.hidden=!w;if(!on()||window.GDOFF)return;
+setInterval(()=>{try{if(!S||!S.fl)return;$('ui').classList.toggle('nc39',on()&&!window.GDOFF&&!LRN39.open('chat'));let d=$('menuB').querySelector('.mdot');const w=on()&&!!S.fl.mn;if(w&&!d){d=mkEl('i',null,'mdot');$('menuB').append(d)}if(d)d.hidden=!w;
+ {const c=$('b0');let e=c&&c.querySelector('.mdot');const t=on()&&!!S.fl.ntt&&has('ttw');if(t&&!$('win').hidden&&$('win').querySelector('.tg38'))delete S.fl.ntt;if(c&&t&&!e){e=mkEl('i',null,'mdot');c.append(e)}if(e)e.hidden=!t}
+ if(!on()||window.GDOFF)return;
  if($('gd5')&&$('win').hidden)$('gd5').remove();
  const fr=MAPS[S.map]&&MAPS[S.map].fr39;if(fr&&TR39[fr]){const V=S.fl.vt39||(S.fl.vt39={});if(!V[TR39[fr].id])V[TR39[fr].id]=1;if(!FR39.on()&&S.fl.tr==fr&&S.map==TR39[fr].vm&&moS().fly&&!S.fl.gdf){S.fl.gdf=1;save()}}
  if(!calm()||$('bg39')||BQ.length||document.getElementById('nw38'))return;
@@ -96,6 +98,8 @@ setInterval(()=>{try{if(!S||!S.fl)return;$('ui').classList.toggle('nc39',on()&&!
 {const i0=idle;idle=function(){if(on()&&!window.GDOFF&&S.hero)S.fl.hgs=999;return i0()}}
 /* ----- 퀘스트 창의 「배우기」 ----- 끝낸 것은 체크, 지금 할 것은 밝게, 다음 것은 이름만 */
 const past=n=>!FR39.on()&&S.q>=3||f0()>=n,Q17=[['첫 벗','펫은 늘 함께 싸운다',()=>has('pat')],['첫 사냥','무기는 공격력을 올린다',()=>has('wep')],['짐승 더 이기기','방어구는 방어력을 올린다',()=>has('arm')],['강해지기','레벨이 오르면 점수를 받는다',()=>has('stat')],['지킴이의 부탁','기술은 전투에서 쓴다',()=>has('skl')],['셋을 모으는 부탁','켜 두면 알아서 공격한다',()=>has('auto')],['새 벗 잡기','체력을 줄이면 잘 잡힌다',()=>has('cap')],['펫 등급 보기','같은 펫도 등급이 다르다',()=>has('grd')],['장인의 가르침','재료를 모아 만든다',()=>has('make')||past(5)||S.q==1&&E1()>=3],['함께 갈 사람','여럿이 치면 더 세다',()=>has('pwin')||past(6)],['중간 보스','파티와 함께 이기자',()=>past(6)||S.q==1&&E1()>=4],['먼저 온 신청','싫으면 거절해도 된다',()=>has('out')||has('req')&&!kids()],['첫 칭호','달면 능력치가 오른다',()=>has('ttw')||!!S.fl.ttl],['굴의 보스','장신구를 얻는다',()=>has('acc')||!!S.hero.acc],['돌바람 마을로','가 본 마을만 갈 수 있다',()=>has('fly')||!S.fl.tr&&S.q>=3],['돌바람의 첫 퀘스트','날마다 새로 할 수 있다',()=>has('evt')],['첫 사냥터','다섯 마리씩 나온다',()=>has('hg')]];
+// 새 칭호(버그목록 10번): 칭호를 배운 뒤에 능력치가 붙은 업적을 이루면 화면 위에 짧게 알리고 캐릭터 단추에 노란 점. 이벤트 메뉴가 열리기 전에는 「이벤트에서 보상을 받자」를 말하지 않는다(보상은 그대로 남아 있다)
+{const a0=achNew;achNew=function(){const L=a0();if(!on()||window.GDOFF||!L.length)return L;const T=L.filter(a=>titleBonus(a[0]));if(T.length&&has('ttw')){S.fl.ntt=1;setTimeout(()=>toast('새 칭호: '+T.map(a=>a[1]).join(', '),2600),900)}return LRN39.open('event')?L:[]}}
 LRN39.list=()=>Q17.map(([n,d,f])=>[n,!!f()]);LRN39.tab=()=>on()&&!window.GDOFF&&Q17.some(q=>!q[2]());
 LRN39.draw=box=>{let cur=1;Q17.forEach(([n,d,f],i)=>{const ok=f(),now=!ok&&cur;if(now)cur=0;const r=mkEl('div',null,'ln39'+(ok?' dn':now?' on':''));r.append(mkEl('i',ok?'✔':now?'▶':String(i+1)),mkEl('span',n));if(now){r.append(mkEl('small',d));setTimeout(()=>r.scrollIntoView({block:'center'}),40)}box.append(r)})};
 }
