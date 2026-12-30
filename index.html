@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-30 20:54 KST';window.__FILES='95b8bd443d'</script>
+<script>window.__BUILD='2026-12-30 21:04 KST';window.__FILES='1fcc4b3f2e'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -6297,6 +6297,7 @@ function mineMark(){if(!S)return;for(const p of S.pets)if(!p.mn){const f=p.hp>0&
 for(const id in TR38.cap||{})if(SP[id])SP[id].cap=TR38.cap[id];
 // 필드 보스의 종은 출현표를 바꾸기 전에 정해 둔 그대로
 {const F={};for(const z in MAPS)if(MAPS[z].enc&&MAPS[z].enc.t.length)F[z]=fbMake(z).id;const f0=fbMake;fbMake=function(z){const r=f0(z);return F[z]?{...r,id:F[z]}:r}}
+for(const k in V38.drops||{})if(SP[k])DROP[k]=[...(DROP[k]||[]),...V38.drops[k]];
 for(const z in V38.wild||{})if(MAPS[z]&&MAPS[z].enc){const t=Object.entries(V38.wild[z]).filter(([k,w])=>SP[k]&&w>0);if(!t.length)continue;ENC0[z]=t.map(e=>[...e]);MAPS[z].enc.t=t.map(e=>[...e])}
 // 그 지역에서 흔히 나오는 짐승만 (「희귀한 짐승」, 발자국, 알에 쓴다)
 function tCom(t){if(!t||!t.length)return t;const n=t.reduce((a,e)=>a+e[1],0),o=t.filter(e=>e[1]/n*100>=(TR38.rare||3)&&!NOEGG.has(e[0]));return o.length?o:t}
@@ -8189,7 +8190,9 @@ const moS=()=>S.fl.mo||(S.fl.mo={}),f0=()=>S.fl.f0|0,step=()=>S.q>3?99:S.q==3?sy
 LRN39.open=id=>!on()||window.GDOFF||!MO.some(m=>m[0]==id)||!!moS()[id];
 for(const m of MENU38)if(MO.some(q=>q[0]==m.id)){const o=m.on;m.on=()=>(!o||o())&&LRN39.open(m.id)}
 {const m0=$('menuB').onclick;$('menuB').onclick=function(){const r=m0.apply(this,arguments);if(S.fl.mn){delete S.fl.mn;save()}return r}}
-const flyOK=k=>{const V=S.fl.vt39||{};return k=='start'||(TR39&&Object.values(TR39).some(T=>T.id==k)?!!V[k]||S.fl.tr&&TR39[S.fl.tr].id==k:k=='port'?!!(S.seen&&S.seen.port):k=='morak'?S.q>=4&&S.ch>=12||S.fl.n4!=null:k=='isle'?S.hero.lv>=34||!!(S.seen&&S.seen.isle):S.hero.lv>=52)};
+// 다른 부족의 마을: 배우기를 모두 마치고 레벨 12 부터. 가 본 마을만 보이게 하면 처음 갈 길이 없었다
+const othTr=()=>has('hg')&&S.hero.lv>=12;
+const flyOK=k=>{const V=S.fl.vt39||{};return k=='start'||(TR39&&Object.values(TR39).some(T=>T.id==k)?!!V[k]||S.fl.tr&&TR39[S.fl.tr].id==k||othTr():k=='port'?!!(S.seen&&S.seen.port):k=='morak'?S.q>=4&&S.ch>=12||S.fl.n4!=null:k=='isle'?S.hero.lv>=34||!!(S.seen&&S.seen.isle):S.hero.lv>=52)};
 // 마을 이동을 열기 전에는 새 석상도 쓸 수 없다. 연 뒤에는 가 본 마을(과 이야기가 이르러 처음 가는 대륙)만 보인다
 {const p0=flyPick;flyPick=function(from,all){if(on()&&!window.GDOFF&&!LRN39.open('fly')){toast('아직 갈 수 없다.');return Promise.resolve(null)}const r=p0(from,all);if(on()&&!window.GDOFF){const K=Object.keys(V36.fly).filter(k=>T36.fly[k]);qa($('win'),'.flyr').forEach((e,i)=>{if(K[i]!=from&&!flyOK(K[i]))e.remove()})}return r}}
 // 사냥터: 처음에는 첫 곳 하나. 이야기가 한 걸음 나아갈 때마다 레벨이 맞는 다음 곳이 하나씩
@@ -8204,6 +8207,7 @@ setInterval(()=>{try{if(!S||!S.fl)return;$('ui').classList.toggle('nc39',on()&&!
  const fr=MAPS[S.map]&&MAPS[S.map].fr39;if(fr&&TR39[fr]){const V=S.fl.vt39||(S.fl.vt39={});if(!V[TR39[fr].id])V[TR39[fr].id]=1;if(!FR39.on()&&S.fl.tr==fr&&S.map==TR39[fr].vm&&moS().fly&&!S.fl.gdf){S.fl.gdf=1;save()}}
  if(!calm()||$('bg39')||BQ.length||document.getElementById('nw38'))return;
  for(const[id,n,t,c]of MO)if(!moS()[id]&&c()){moS()[id]=1;S.fl.mn=1;save();const m=MENU38.find(m=>m.id==id);if(m&&id!='chat')LRN39.show({h:'새 메뉴가 열렸다!',ic:()=>uiIco(UISK['menu_'+id]?'menu_'+id:m.ic,'',78),t:n,d:t});break}
+ if(moS().fly&&othTr()&&!S.fl.trv){S.fl.trv=1;S.fl.mn=1;save();toast('이제 다른 부족의 마을에도 갈 수 있다. (메뉴 → 마을 이동)',3600)}
  if(moS().ground&&has('hg')){const p=prog();if(!S.fl.hgo){S.fl.hgo=1;S.fl.hgp=p;save()}else if(p!=S.fl.hgp){const q=HGL[S.fl.hgo];if(q&&S.hero.lv>=q.lv[0]){S.fl.hgp=p;S.fl.hgo++;S.fl.mn=1;save();toast(`새 사냥터 「${q.n}」에 갈 수 있다. (메뉴 → 사냥터)`,3600)}}}}catch(e){console.warn('learn',e)}},400);
 // 예전의 「사냥터가 열렸다」 알림은 배우기 전에는 띄우지 않는다 (hgs 에 알린 레벨을 적어 두면 뜨지 않는다)
 {const i0=idle;idle=function(){if(on()&&!window.GDOFF&&S.hero)S.fl.hgs=999;return i0()}}
