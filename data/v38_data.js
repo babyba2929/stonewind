@@ -27,7 +27,7 @@ window.V38={
     3 랩터 다섯. 그 아래가 나머지 모든 펫 (tests/v38/s118_tier.js 가 순서를 확인한다)
     pow 데리고 있는 펫의 능력치에 곱하는 값 (야생과 보스는 그대로), cap 포획 기본 확률, seal 환생해야 포획할 수 있는 펫, noegg 알과 장터와 선물에서 나오지 않는 펫 */
  /* 레벨 1에서 얻는 펫의 등급 비율 (%) */
- gr1:{S:4,A:14,B:32,C:30,D:20},
+ gr1:{S:4,A:16,B:40,C:28,D:12}, // 12-30 사용자. 화면에는 확률을 보이지 않는다
  /* 전투 차례: 클수록 순발력 차이가 크게 듣는다. 3 이면 100 대 90 은 58%, 100 대 50 은 89% 로 먼저 움직인다 */
  spdK:3,
  /* 파티 다굴. hp 짐승의 체력: 그 레벨 보통 사냥꾼의 한 대를 1로 보고 [바탕, 파티원 한 사람마다 더하는 값]. 나는 보통 장비로 탔을 때 1.7, 좋은 장비 2, 최고 장비 2.5~3 쯤이다
@@ -46,7 +46,8 @@ window.V38={
   cap:{silver_cragdragon:.03,ruby_cragdragon:.05,jade_cragdragon:.07,river_cragdragon:.07,cerulean_frill:.13,cinder_frill:.12,gold_frill:.13,ruby_frill:.12,fern_frill:.13,tidehorn:.16,jadehorn:.16,emberhorn:.15,silverhorn:.14,wyvern:.12,mammoth:.12},
   noegg:['hyeonmu','baekho','jujak','cheongryong','silver_cragdragon','ruby_cragdragon','jade_cragdragon','river_cragdragon','cerulean_frill','cinder_frill','gold_frill','ruby_frill','fern_frill','tidehorn','jadehorn','emberhorn','silverhorn','lion_green','lion_tawny','lion_red','lion_gold','dino_blue','dino_yellow','dino_brown','dino_red','wyvern','mammoth','primelion','sunmane','moonmane','dawnwing','aurorabird'],
   rare:3}, // 지역 출현표에서 이 퍼센트보다 드문 펫은 「희귀한 짐승」, 발자국, 알, 의뢰로 앞당겨 만날 수 없다
- lv1: {rate:{1:.05,2:.04,3:.03,4:.02,5:.015}, wait:10}, // 1레벨 짐승: 희귀도마다 한 마리가 1레벨일 확률(굴과 사냥터는 0), 자동 사냥이 기다리는 초
+ // 1레벨 짐승(굴과 사냥터는 0). rate 희귀도마다 한 마리가 1레벨일 확률. few 그 땅에서 나올 비율이 이보다 낮은 종은 만나기부터 어려우니 up, 그 가운데 라노 넷은 rano (12-30 사용자). wait 자동 사냥이 기다리는 초
+ lv1: {rate:{1:.05,2:.04,3:.03,4:.02,5:.015}, few:.02, up:.2, rano:.05, ranos:['jade_cragdragon','river_cragdragon','ruby_cragdragon','silver_cragdragon'], wait:10},
  // 투구와 신발(12-29): 키:{n 이름, lv 어울리는 레벨, g 등급 1~4, p 값(팔 때는 이것의 40%), v 큰 능력치(투구 방어력, 신발 순발력), 투구 h 체력, 신발 d2 방어력}. 그림은 ui/hat_키, ui/shoe_키 (요청 v15)
  // 초반에는 주지 않는다(사용자 결정). 첫 투구(horn)는 타오름을 이기고 촌장에게, 첫 신발(horn)은 2장 물마루 어른에게 받는다. 나머지는 hsc 의 재료로 만든다 [종류, 키, 재료, 스톤]
  hat:{horn:{n:'뿔 가죽 투구',v:2,h:12,lv:12,g:2,p:260},sand:{n:'모래거북 투구',v:3,h:18,lv:17,g:3,p:600},fur:{n:'설산 털모자',v:4,h:25,lv:24,g:3,p:1100},glacier:{n:'빙하 투구',v:6,h:35,lv:32,g:4,p:2000},fossil:{n:'태고뼈 투구',v:8,h:50,lv:45,g:4,p:3200},sky:{n:'하늘깃 투구',v:11,h:70,lv:58,g:4,p:4800},g80:{n:'뿔왕 투구',v:16,h:100,lv:80,g:4,p:6500},g110:{n:'별밤 투구',v:24,h:150,lv:110,g:4,p:9000}},
@@ -149,16 +150,17 @@ window.V38={
   patch:[[-17,-1,3.2],[17,1,3.2],[-3,-13,2],[9,-13,2],[-5,13,2],[10,14,2.4],[27,11,3],[-33,8,3],[25,-19,3],[-31,-23,3]], // 풀밭 [u, v, 반지름]
   deco:[[14,-13,1],[10,16,-8],[12,20,-8],[12,16,-4],[10,-16,8],[15,[-12,12],-10],[15,[-12,12],10],[16,[-9,-3,9],-27],[16,[-9,-1],25],[16,[11,23],25],[16,[-19,21],-9],[16,[-19,21],9],[13,[-19,-15],-3],[13,[15,19],3],[13,[-4,-2],-12],[13,[8,10],-12],[13,[-6,-4],12],[13,[9,11],13],[8,[-9,8,21],-16],[8,[-19,9,22],23],
    [1,[-18,-16],0],[1,[17,19],1],[1,[26,28],10],[1,[27,29],13],[1,[-34,-32],8],[1,-33,5],[1,[24,26],-20],[1,[-32,-30],-22],[1,[-34,34],-8],[1,[-34,34],16],[1,[-32,32],26],[1,[-18,18],-30],[1,[-20,20],30],[5,[-34,33],-16],[11,[-32,31],24],[7,[-22,-21,-20,-19],29],[7,[22,23,24,25],29],[7,[21,22,23,24],-27]]},
- /* 야생 출현표 (빈도의 합이 100). 초반에는 흔한 펫만, 귀한 펫은 0.3~2. 여기 없는 지역은 balance.js 와 지역 표 그대로 */
+ /* 뚱띠 오형제는 이벤트 펫이라 야생에 넣지 않는다 (12-30 사용자)
+    야생 출현표 (빈도의 합이 100). 초반에는 흔한 펫만, 귀한 펫은 0.3~2. 여기 없는 지역은 balance.js 와 지역 표 그대로 */
  wild:{
   grass:{ppul:34,leaf:34,pond:18,leafcrest:7,brownboar:5,suncrest:2},
-  lake:{pond:42,leaf:22,ppul:16,silver_pig:10,swamp:8,brook:1.2,tongtong:.8},
-  south:{ppul:28,leaf:22,suncrest:20,brownboar:16,apricot_pig:9,vine:3,sand:1.2,ppangppang:.8},
-  jungle:{swamp:34,ember:22,leafcrest:14,greenboar:12,wavecrest:8,vine:6,fang:1.5,lion_green:1,dino_blue:.8,mallang:.7},
-  coast:{pond:30,swamp:26,spotted_pig:16,wavecrest:14,brook:8,sand:4.2,dino_yellow:1,tosil:.8},
+  lake:{pond:42,leaf:22,ppul:16,silver_pig:10,swamp:8,brook:1.2,dino_blue:.8},
+  south:{ppul:28,leaf:22,suncrest:20,brownboar:16,apricot_pig:9,vine:3.1,sand:1.9},
+  jungle:{swamp:34,ember:22,leafcrest:14,greenboar:12,wavecrest:8,vine:6,fang:1.5,lion_green:1.7,dino_blue:.8},
+  coast:{pond:30,swamp:26,spotted_pig:16,wavecrest:14,brook:8.8,sand:4.2,dino_yellow:1},
   volcano:{ember:38,coal:32,rock:16,flamecrest:9,dusk:4,dino_red:1,lion_red:.8},
   cave:{rock:32,coal:32,ember:24,horned_boar:6,dusk:4,dino_brown:1.2,lion_red:.8},
-  dry:{sand:26,ashcrest:20,coal:19,rock:16,goldboar:12,fang:4,lion_tawny:1.2,dino_yellow:1,ttungtti:.8,dino_brown:.8,horned_boar:3},
+  dry:{sand:26,ashcrest:20,coal:19,rock:16,goldboar:12,fang:4,lion_tawny:2,dino_yellow:1,dino_brown:.8,horned_boar:3},
   sandcave:{rock:32,coal:24,sand:20,horned_boar:12,goldboar:6,dusk:4.6,dino_brown:1.4},
   highland:{fang:27,dusk:26,rock:26,brook:18,lion_green:1.5,lion_tawny:1.5},
   windcave:{rock:32,dusk:26,fang:20,coal:20,lion_red:1.5,lion_gold:.5},

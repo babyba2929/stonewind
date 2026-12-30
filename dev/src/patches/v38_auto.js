@@ -20,9 +20,12 @@ function lv1Wait(f){const b=B;let left=LV1W.wait*1000,l=0,done=0;b.man=1;b.lv1=1
  n.textContent=Math.ceil(left/1000);addEventListener('pointerdown',tap,true);addEventListener('keydown',tap,true)}
 {const a0=autoMeet;autoMeet=async function(foes,boss){const f=!boss&&!B.test&&!S.ao.nw1&&autoOn()&&!fzOn()&&S.pets.length<5&&!foes.some(f=>f.shy)&&foes.filter(f=>f.lv==1).sort((a,b)=>rar(b.id)-rar(a.id))[0];if(f)return lv1Wait(f);return a0(foes,boss)}}
 
-/* ---------- 1레벨 짐승 ---------- 포획용이라 드물게만 나온다. 굴, 신전, 사냥터에는 안 나온다(2레벨부터). 귀한 펫일수록 더 드물다 (V38.lv1.rate: 희귀도마다 한 마리가 1레벨일 확률)
+/* ---------- 1레벨 짐승 ---------- 포획용이라 드물게만 나온다. 굴, 신전, 사냥터에는 안 나온다(2레벨부터). 귀한 펫일수록 더 드물다 (V38.lv1.rate: 희귀도마다 한 마리가 1레벨일 확률). 다만 그 땅에서 2% 아래로 나오는 종은 1레벨일 때가 많다(12-30, 두 번 어렵지 않게)
    지역이나 밤 짐승의 표가 정한 레벨 위에 마지막으로 정한다 */
-const lv1Dun=M=>!!(M.cave||M.base38||M.hg||!M.land),lv1P=(M,id)=>lv1Dun(M)?0:LV1W.rate[rar(id)]||0;
+const lv1Dun=M=>!!(M.cave||M.base38||M.hg||!M.land),
+ // 그 땅에서 나올 비율. 밤에만 나오는 것은 밤 짐승의 표에서 본다
+ lv1Sh=(M,id)=>{const f=T=>{const e=T&&T.find(e=>e[0]==id&&e[1]>0);return e?e[1]/T.reduce((a,x)=>a+x[1],0):null};return f(M.enc&&M.enc.t)??f((window.V37&&V37.night||{})[Object.keys(MAPS).find(z=>MAPS[z]===M)])??1},
+ lv1P=(M,id)=>{if(lv1Dun(M))return 0;const r=LV1W.rate[rar(id)]||0;return LV1W.few&&lv1Sh(M,id)<LV1W.few?Math.max(r,LV1W.ranos.includes(id)?LV1W.rano:LV1W.up):r};
 /* 한 무리의 레벨: 무리마다 기준 레벨 하나를 정하고 모두 그 ±1 안으로 맞춘다(15면 14~16). 지역의 레벨 범위도 넘지 않는다. 1레벨만 예외로 lv1P 의 확률로 섞인다
    기준은 이미 뽑힌 짐승의 레벨에서 고른다(초반에 약하게 낮춰 둔 것을 지키려고). 1레벨과 「희귀한 짐승」의 레벨은 기준으로 삼지 않는다 */
 const lvPack=(M,fs)=>{const A=M.enc,up=M.hg?0:shift(S.map),lo=A.lv[0]+up,hi=A.lv[1]+up,C=fs.filter(f=>f.lv>1&&!f.rare).map(f=>f.lv);let L=C.length?pick(C):ri(lo,hi);if(!C.length&&S.hero.lv<=3)L=Math.min(L,S.hero.lv+1);L=Math.max(2,Math.min(LVMAX,L));const a=Math.max(2,Math.min(L,Math.max(L-1,lo))),b=Math.min(LVMAX,Math.max(L,Math.min(L+1,hi)));return[a,b]};
