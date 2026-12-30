@@ -51,7 +51,7 @@
 | 자리 | 내용 |
 |---|---|
 | `dev/src/patches/` | **코드 원본.** `apply26_v38.py`(끼워 넣기, 모듈 차례 `MODS`)와 `v38_*.js` |
-| `data/v38_*.js` | 값과 글: `v38_data.js` 능력치·확률, `v38_fam.js` 새 펫, `v38_crowd.js`·`v38_life.js` 사냥꾼 말, `v38_talk.js` 채팅에서 알아듣고 하는 대답 |
+| `data/v38_*.js` | 값과 글: `v38_data.js` 능력치·확률·**땅마다 나오는 짐승(`wild`, 여기 한곳)**, `v38_fam.js` 새 펫, `v38_crowd.js`·`v38_life.js` 사냥꾼 말, `v38_talk.js` 채팅에서 알아듣고 하는 대답 |
 | `v38_tribe.js` | 부족들이 함께 쓰는 틀(12-30): 드나들기, 그리기, 지도의 섬, 자동 진행, 새 게임. 부족 하나는 `TR39[글자]` |
 | `data/v38_fire.js`, `v38_fire.js` | 불의 부족: 땅 다섯, 이야기, 이벤트 |
 | `data/v38_water.js`, `v38_water.js` | 물의 부족: 땅 다섯, 이야기 |

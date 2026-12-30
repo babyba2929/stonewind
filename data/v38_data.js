@@ -150,23 +150,41 @@ window.V38={
   patch:[[-17,-1,3.2],[17,1,3.2],[-3,-13,2],[9,-13,2],[-5,13,2],[10,14,2.4],[27,11,3],[-33,8,3],[25,-19,3],[-31,-23,3]], // 풀밭 [u, v, 반지름]
   deco:[[14,-13,1],[10,16,-8],[12,20,-8],[12,16,-4],[10,-16,8],[15,[-12,12],-10],[15,[-12,12],10],[16,[-9,-3,9],-27],[16,[-9,-1],25],[16,[11,23],25],[16,[-19,21],-9],[16,[-19,21],9],[13,[-19,-15],-3],[13,[15,19],3],[13,[-4,-2],-12],[13,[8,10],-12],[13,[-6,-4],12],[13,[9,11],13],[8,[-9,8,21],-16],[8,[-19,9,22],23],
    [1,[-18,-16],0],[1,[17,19],1],[1,[26,28],10],[1,[27,29],13],[1,[-34,-32],8],[1,-33,5],[1,[24,26],-20],[1,[-32,-30],-22],[1,[-34,34],-8],[1,[-34,34],16],[1,[-32,32],26],[1,[-18,18],-30],[1,[-20,20],30],[5,[-34,33],-16],[11,[-32,31],24],[7,[-22,-21,-20,-19],29],[7,[22,23,24,25],29],[7,[21,22,23,24],-27]]},
- /* 뚱띠 오형제는 이벤트 펫이라 야생에 넣지 않는다 (12-30 사용자)
-    야생 출현표 (빈도의 합이 100). 초반에는 흔한 펫만, 귀한 펫은 0.3~2. 여기 없는 지역은 balance.js 와 지역 표 그대로 */
+ /* 야생 출현표: 땅마다 나오는 짐승은 모두 여기서 정한다 (12-30 다시 짬. 까닭은 dev/docs/펫배치.md). 부족의 땅은 v38_fire.js, v38_water.js, v38_earth.js, v38_wind.js 의 zones
+    - 땅마다 주제 하나, 다섯에서 일곱 종: 주인공 두셋(합쳐 70쯤), 곁의 짐승 두셋(28쯤), 귀한 짐승 하나나 둘(2 아래). 숫자는 빈도이고 합이 100
+    - 2 아래인 종은 만났을 때 1레벨일 확률이 높다(lv1). 2 로 올리면 그 덕을 못 받는다
+    - 같은 모양의 다른 빛깔을 한 땅에 섞지 않는다(북쪽 고원의 호랑이 셋만 예외). 어느 종도 얻을 길이 없어지면 안 된다: 고친 뒤 bash dev/test.sh s207_zones
+    - 뚱띠 오형제는 이벤트 펫이라 야생에 넣지 않는다(사용자). 퀘스트가 찾는 짐승은 남긴다: 초원의 뿔몽이와 리프래빗, 밀림의 머드크록, 붉은 산 동굴의 록터틀
+    여기 없는 지역은 balance.js 와 지역 표 그대로 */
+ // 덤으로 떨어뜨리는 재료. 질긴 덩굴은 돌바람 대륙에서 그린라키오만 주는데 귀한 자리로 옮겨서, 얻는 양이 줄지 않게 밀림의 리프뿔풍이도 준다
+ drops:{ppulpung_e:[['cord',.13]]},
  wild:{
-  grass:{ppul:34,leaf:34,pond:18,leafcrest:7,brownboar:5,suncrest:2},
-  lake:{pond:42,leaf:22,ppul:16,silver_pig:10,swamp:8,brook:1.2,dino_blue:.8},
-  south:{ppul:28,leaf:22,suncrest:20,brownboar:16,apricot_pig:9,vine:3.1,sand:1.9},
-  jungle:{swamp:34,ember:22,leafcrest:14,greenboar:12,wavecrest:8,vine:6,fang:1.5,lion_green:1.7,dino_blue:.8},
-  coast:{pond:30,swamp:26,spotted_pig:16,wavecrest:14,brook:8.8,sand:4.2,dino_yellow:1},
-  volcano:{ember:38,coal:32,rock:16,flamecrest:9,dusk:4,dino_red:1,lion_red:.8},
-  cave:{rock:32,coal:32,ember:24,horned_boar:6,dusk:4,dino_brown:1.2,lion_red:.8},
-  dry:{sand:26,ashcrest:20,coal:19,rock:16,goldboar:12,fang:4,lion_tawny:2,dino_yellow:1,dino_brown:.8,horned_boar:3},
-  sandcave:{rock:32,coal:24,sand:20,horned_boar:12,goldboar:6,dusk:4.6,dino_brown:1.4},
-  highland:{fang:27,dusk:26,rock:26,brook:18,lion_green:1.5,lion_tawny:1.5},
-  windcave:{rock:32,dusk:26,fang:20,coal:20,lion_red:1.5,lion_gold:.5},
-  icelake:{icegator:30,frostneck:22,snowcrest:22,pond:14,brook:12},
-  steam:{ember:34,vine:20,swamp:22,flamecrest:16,steamback:8},
-  glacier:{frostmane:24,icegator:23,snowbird:23,frosthorn:15,snowtiger:7,rock:7,mammoth:1},
+  // 풀밭의 순한 짐승
+  grass:{ppul:36,leaf:34,dotoram_e:11,dungji_a:10,brownboar:9},
+  // 물가
+  lake:{pond:28,gaegol_w:22,dolpaeng_w:20,dungji_w:10,dotoram_w:9,silver_pig:9.4,dino_blue:1.6},
+  // 초록 숲
+  jungle:{swamp:37,greenboar:33,neurit_e:10,ppulpung_e:9,gaegol_e:7.8,vine:1.7,lion_green:1.5},
+  // 바람 부는 풀 언덕
+  south:{suncrest:36,dodomong_a:34,ttangkko_a:10,dotoram_a:9,apricot_pig:9.1,sand:1.9},
+  // 바닷가
+  coast:{jogaesudal_w:36,sorakong_w:34,wavecrest:10,dodomong_w:9,spotted_pig:9.1,brook:1.9},
+  // 화산
+  volcano:{ember:37,coal:33,ttangkko_f:10,dolpaeng_f:9,sutneogul_f:8.3,dino_red:1.5,lion_red:1.2},
+  // 모래 벌판
+  dry:{sand:36,dolmari_a:33,ashcrest:10,sutneogul_a:9,goldboar:8.5,dino_yellow:1.9,lion_tawny:1.6},
+  // 호랑이의 땅
+  highland:{fang:26,dusk:25,brook:20,rock:10,mungsil_a:9,bamnun_e:8.4,lion_tawny:1.6},
+  // 굴: 붉은 산 동굴은 불의 바위굴, 모래굴은 모래와 박쥐
+  cave:{rock:37,kongbat_f:33,horned_boar:11,dolmari_f:10,sorakong_f:7,dino_brown:1.1,lion_red:.9},
+  sandcave:{sand:37,kongbat_a:34,horned_boar:10,dolpaeng_a:9,bamtol_a:8.4,dino_brown:1.6},
+  windcave:{rock:26.3,dusk:21.4,fang:16.4,coal:16.4,lion_red:1.5,lion_gold:.5,kongbat_w:9.2,bamnun_a:8.3},
+  // 눈 덮인 땅 (고르다고 보아 그대로. 전에는 v38_fam.js 가 섞던 것을 풀어 적었다)
+  snow:{snowbull:70,mungsil_w:12,bamtol_w:9,ttangkko_w:9},
+  pine:{snowbird:70.7,bamnun_w:11.1,sutneogul_w:10.1,ppulpung_w:8.1},
+  icelake:{icegator:24,frostneck:17.6,snowcrest:17.6,pond:11.2,brook:9.6,jogaesudal_a:12,neurit_a:8},
+  steam:{ember:23.6,vine:13.9,swamp:15.2,flamecrest:11.1,steamback:5.6,neurit_f:6.9,ppulpung_f:6,mungsil_f:5.9,bamnun_f:5.9,jogaesudal_f:5.9},
+  glacier:{frostmane:19.3,icegator:18.5,snowbird:18.5,frosthorn:12.1,snowtiger:5.7,rock:5.7,mammoth:1,dolmari_w:10.1,neurit_w:9.1},
   aurora:{snowcrest:20,snowbird:20,frosthorn:20,snowtiger:20,frostneck:19.2,lion_gold:.8},
   icecave:{icegator:28,frostneck:27,frosthorn:18,rock:18,snowtiger:9},
   primal:{fossilcrest:42,amberneck:32,vine:16,boltfang:8.4,jadehorn:.8,fern_frill:.8},
