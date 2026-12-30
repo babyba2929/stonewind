@@ -9,7 +9,7 @@ function hnm(t){const n=window.HN38;return!n||n=='나루'||typeof t!='string'?t:
 /* ----- 주인공 ----- */
 for(const k in HR38||{})if(k!='hero'){NPC0[k]=HR38[k].n;REFH['h_'+k]=refH('h_hero');for(const n in AT)if(n.startsWith('h_hero_'))AT['h_'+k+n.slice(6)]=AT[n]}
 const heroHas=()=>!!HR38&&Object.keys(HR38).some(k=>k!='hero'&&((LZ&&LZ['h_'+k])||CUST0['h_'+k])),heroNow=()=>HR38&&HR38[S.fl&&S.fl.hc]?S.fl.hc:'hero',heroImg=k=>`${EXTD}characters/${k}/portrait.webp`;
-async function heroSet(k){if(!HR38)return;if(!HR38[k])k='hero';if(k=='hero')delete S.fl.hc;else S.fl.hc=k;window.HN38=HR38[k].n;if(k!='hero'&&!CUST0['h_'+k])await extNeed('h_'+k);if(heroNow()!=k)return;PAL.k=k=='hero'||CUST0['h_'+k]?k:'hero';actKey='';save();hud()}
+async function heroSet(k){if(!HR38)return;if(!HR38[k])k='hero';if(k=='hero')delete S.fl.hc;else S.fl.hc=k;window.HN38=HR38[k].n;if(k!='hero'&&!CUST0['h_'+k])await extNeed('h_'+k);extFull('h_'+k); /* 고르는 화면에서 받은 가벼운 그림이면 온전한 것으로 */if(heroNow()!=k)return;PAL.k=k=='hero'||CUST0['h_'+k]?k:'hero';actKey='';save();hud()}
 // 고르는 화면은 v38_new.js 의 newGo. 아직 고른 적 없는 하던 저장은 캐릭터만 고른다
 async function heroPick(){mode='talk';ui();await newGo(['hero'],Promise.race([EXT.mp,extGo(),new Promise(r=>setTimeout(r,6000))]));mode='map';ui();hud()}
 // 새 게임: 필드로 나가기 전에 캐릭터, 원소, 능력치를 모두 고른다

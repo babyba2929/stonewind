@@ -66,6 +66,7 @@
 
 ## 고치는 법
 - 모듈은 모두 한 스크립트 안에 이어 붙는다. 뒤의 모듈이 앞의 함수를 바꿔 끼울 수 있다(`const` 는 안 된다). 새 모듈은 `MODS` 에 넣고 `v38_rec.js` 를 늘 마지막에 둔다. 새 자료 파일은 `apply26_v38.py` 의 스크립트 태그 자리에도 넣는다.
+- `v38_crowd.js` 안의 이름(`crS`, `crKey`, `crIn` …)은 그 파일에서만 보인다. 밖에서는 `CRW.ps()`, `CRW.keyOf(i)`, `CRW.inP(i)` 로 묻는다. `typeof` 로 확인하면 늘 없다고 나와 조용히 빠진다.
 - 앞선 코드의 글자를 바꿀 때는 `apply26_v38.py` 의 `one(찾을 글, 바꿀 글)` 을 쓴다. 찾는 글이 꼭 한 번 있어야 만들어진다. 못 찾으면 `AssertionError` 가 난다.
 - 새 기능에는 검사를 하나 만든다. 모양: `module.exports=async(ev,p,W)=>{…}` (`ev` 는 게임 안에서 실행, `p` 는 화면, `W` 는 기다리기). 가까운 번호의 파일을 본뜬다. 화면은 `/tmp/sw/` 에 찍어 눈으로 본다. 가로 화면 859×396 과 740×342 에서 겹치지 않는지 본다.
 - 그림을 바꿨으면 `python3 dev/serve.py &` 를 띄우고 다시 굽는다: 펫·건물 `node dev/tools/bake_ext.js http://localhost:8790/ .`, 지형 `node dev/tools/bake_map.js http://localhost:8790/ .`, 바닥 `node dev/tools/bake_land.js http://localhost:8790/ . .8`.

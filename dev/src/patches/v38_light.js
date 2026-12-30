@@ -10,15 +10,16 @@ const lgAt=()=>{try{const y=S&&(typeof contY=='function'?contY():S.y);return con
 {const a=der36,b=der37,w=n=>LZ&&LZ[n]&&!LZ[n].bad&&!CUST0[n];der36=function(n){return w(n)?null:a(n)};der37=function(n){return w(n)?null:b(n)}}
 // 공격 칸을 뺀 묶음을 새로 만드는 일은 하지 않는다. 화면에는 조각만 쓰므로 묶음은 받은 그대로 두는 편이 가볍고, 전투가 끝날 때마다 다시 담느라 멈칫하지 않는다. 많아지면 오래 안 쓴 것부터 통째로 비운다(LZMB)
 lzLite=function(q){return q};
-const lgMine=k=>k=='h_'+(typeof heroNow=='function'&&S&&S.hero?heroNow():'hero')||S&&S.fl&&typeof crS=='function'&&crOn()&&crS().ps.some(([i])=>'h_'+crKey(i)==k);
+// (12-30: v38_crowd.js 의 crS, crKey 는 그 파일의 묶음 안에만 있어 여기서는 없는 이름이었다. 그래서 파티원이 가벼운 그림으로 남아 전투에서 휘두르지 않았고, 아래 2초 일도 도중에 멈췄다. CRW 로 묻는다)
+const lgMine=k=>k=='h_'+(typeof heroNow=='function'&&S&&S.hero?heroNow():'hero')||S&&S.fl&&CRW.keyOf&&CRW.on()&&CRW.ps().some(([i])=>'h_'+CRW.keyOf(i)==k);
 function lgHalf(q){const c=mkC(Math.ceil(q.cv.width/2),Math.ceil(q.cv.height/2)),x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(q.cv,0,0,q.cv.width/2,q.cv.height/2);const o={...q,cv:c,H:q.H/2,fr:q.fr.map(f=>f&&f.map(v=>typeof v=='number'?v/2:v)),half:1};if(q.cv.close)try{q.cv.close()}catch(e){}return o}
 {const g0=lzGet;lzGet=async function(k,z){let q=await g0(k,z);if(window.BAKE38||!q)return q;try{if(k[0]=='o'&&k[1]=='_'&&q.H>=200&&refH(k)*(q.o.s||1)<=q.H*.2)q=lgHalf(q);else if(LG38.h0.test(k)&&!z.fp&&!lgMine(k)){q=lzLite(q)}}catch(e){}return q}}
 {const n0=extNeed;extNeed=function(k){const q=CUST0[k];if(q&&q.lite&&LG38.h0.test(k)&&lgMine(k))extFull(k);return n0(k)}}
 // 건너가기 전에 그 대륙의 그림을 받는다 (너무 오래 기다리지는 않는다)
 const lgLoad=c=>LZ===null?null:Promise.race([Promise.all(Object.keys(LZ).filter(k=>lgC(k)==c).map(extNeed)),LZTX(3500)]);
 {const f0=flyTo;flyTo=async function(k,why){const F=T36.fly[k],c=F&&contOf(F.to[1]);if(c&&c!=lgAt()){const p=lgLoad(c);LG38.go=c;try{return await f0(k,why)}finally{LG38.go=0}}return f0(k,why)}}
-// 2초마다: 떠난 대륙의 그림을 비운다. 내 주인공이 가벼운 그림이면 온전한 것으로 바꾼다
-setInterval(()=>{try{if(LZ===null||!S||B||mode!='map'||LG38.go||window.VLBAKE)return;const h='h_'+heroNow();if(CUST0[h]&&CUST0[h].lite)extFull(h);let n=0;for(const k in LZ){const c=lgC(k),q=c&&c!=lgAt()&&CUST0[k];if(q&&q.ext&&LZU.n-(q.u||0)>20&&n++<6)lzDrop(k);else if(LG38.h0.test(k)&&CUST0[k]&&CUST0[k].ext&&LZU.n-(CUST0[k].u||0)>40&&!lgMine(k)&&!CRW.act.some(a=>'h_'+crKey(a.i)==k))lzDrop(k)}lgWear()}catch(e){}},2000);
+// 2초마다: 떠난 대륙의 그림을 비운다. 내 주인공과 파티원이 가벼운 그림이면 온전한 것으로 바꾼다
+setInterval(()=>{try{if(LZ===null||!S||B||mode!='map'||LG38.go||window.VLBAKE)return;let n=0;for(const k in LZ){if(LG38.h0.test(k)&&CUST0[k]&&CUST0[k].lite&&lgMine(k)){extFull(k);continue}const c=lgC(k),q=c&&c!=lgAt()&&CUST0[k];if(q&&q.ext&&LZU.n-(q.u||0)>20&&n++<6)lzDrop(k);else if(LG38.h0.test(k)&&CUST0[k]&&CUST0[k].ext&&LZU.n-(CUST0[k].u||0)>40&&!lgMine(k)&&!(CRW.keyOf&&CRW.act.some(a=>'h_'+CRW.keyOf(a.i)==k)))lzDrop(k)}lgWear()}catch(e){}},2000);
 // 내 주인공의 공격 칸은 전투가 끝나면 비운다
 function lgWear(){for(const L of WRL.values())L.q&&L.q.act&&L.cv.forEach((c,i)=>{if(c&&LZACT.test(L.q.act[i]||'')){L.cv[i]=void 0;bmFree([c])}})}
 
