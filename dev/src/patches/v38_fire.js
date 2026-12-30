@@ -61,15 +61,15 @@ T.ob={fr_stone:(c,n,x,y,tm)=>{if(CUST.o_fr_crack)A(c,'o_fr_crack',x,y+6,104/T.Z.
 const frUp=trUp,frFight=trFight,frLeft=FR39.left,frCnt=FR39.cnt;
 async function frElder(){const s=frS();
  if(s==0){await talk(['화롱: 왔구나, 나루야. 오늘은 네가 사냥꾼이 되는 날이란다.','화롱: 우리 잿불 부족은 세상의 「첫 불」을 지켜 왔지. 저 화로의 불이 바로 그 불이야.','화롱: 이 늑돌이가 너와 함께 불을 지키고 싶다는구나.']);await trPet(T);
-  await talk(['화롱: 좋은 눈빛이구나. 나무 몽둥이와 가죽옷을 가방에 넣어 두었다. 둘 다 장착하고 나서거라.',`화롱: 아래쪽 뼈 문을 나서면 잿빛 들이란다. ${FRD.wins}번만 이기고 돌아오너라.`]);S.fl.f0=1;S.fl.fw=0;save();tip('mark')}
- else if(s==1){if((S.fl.fw|0)<FRD.wins)await talk([`화롱: 잿빛 들에서 늑돌이와 손발을 맞춰 보거라. (${S.fl.fw|0}/${FRD.wins})`]);else{await talk(['화롱: 벌써 이만큼 해냈구나! 장하다. 이제 몽둥이 대신 이 돌도끼를 쓰거라.','휘익… 화로의 불길이 갑자기 잦아들었다.','화롱: 이런, 첫 불이 약해지다니… 태어나 처음 보는 일이야. 불지기 온이에게 가 보거라. 화로 곁에 있을 게다.']);frUp(2,FRD.rw.hunt);gotBar(FRD.rw.hunt)}}
+  await talk([S.fl.gl2?'화롱: 펫은 늘 네 곁에서 함께 싸운단다. 먼저 한번 쓰다듬어 주거라.':'화롱: 좋은 눈빛이구나. 나무 몽둥이와 가죽옷을 가방에 넣어 두었다. 둘 다 장착하고 나서거라.',`화롱: 아래쪽 뼈 문을 나서면 잿빛 들이란다. ${FRD.wins}번만 이기고 돌아오너라.`]);S.fl.f0=1;S.fl.fw=0;save();tip('mark')}
+ else if(s==1){if((S.fl.fw|0)<FRD.wins)await talk([`화롱: 잿빛 들에서 늑돌이와 손발을 맞춰 보거라. (${S.fl.fw|0}/${FRD.wins})`]);else{await talk(['화롱: 벌써 이만큼 해냈구나! 장하다. 이제 몽둥이 대신 이 돌도끼를 쓰거라.','휘익… 화로의 불길이 갑자기 잦아들었다.','화롱: 이런, 첫 불이 약해지다니… 태어나 처음 보는 일이야. 불지기 온이에게 가 보거라. 화로 곁에 있을 게다.']);const r=S.fl.gl2?{gear:FRD.rw.hunt.gear}:FRD.rw.hunt;frUp(2,r);gotBar(r)}}
  else if(s==8){await talk(['화롱: 첫 불이 되살아났구나! 네가 해냈어, 나루야.','화롱: 하지만 불기운을 끌어간 것은 따로 있다. 붉은 산의 주인 타오름이 깨어나 온 땅의 불기운을 모으고 있어.','화롱: 바다 건너 돌바람 마을로 가거라. 네 원소의 부족이 만나는 곳이란다. 이 뼈창이 너를 지켜 줄 게다.']);
   await trDone(T,FRD.rw.leave)}
  else if(s==9&&S.fl.tr=='f')await trAsk(T);
  else if(s==9)await talk(['화롱: 먼 길을 왔구나. 여기는 잠든 화산 속 불씨골, 잿불 부족의 마을이란다.','화롱: 밤이면 짐승들이 첫 불을 노린단다. 불지기 온이를 도와주면 고맙겠구나.']);
  else await talk([['','','화롱: 불지기 온이가 화로 곁에 있을 게다.','화롱: 온이가 말한 불씨 돌은 잿빛 들에 있단다.','화롱: 대장장이 모루에게 들렀느냐? 집 왼쪽에 있단다.','화롱: 불씨 개울은 잿빛 들 끝에 있다. 먹보 달팽이를 조심하거라.','화롱: 불숨 굴 안쪽으로 가 보거라. 약초를 넉넉히 챙기고.','화롱: 어서 온이에게 불숨을 가져다주거라!'][s]]);save()}
 async function frKeeper(){const s=frS();
- if(s==2){await talk(['온이: 큰일이야, 첫 불이 자꾸 작아져. 장작을 아무리 넣어도 소용없어.',`온이: 잿빛 들에 빛이 새어 나오는 「불씨 돌」이 있어. ${FRD.need}개만 찾아다 줄래?`,'온이: 이제 전투가 손에 익었지? 「자동」을 켜면 펫과 알아서 싸울 수 있어. 가는 길에 짐승도 한 마리 더 벗으로 삼아 봐!']);S.fl.f0=3;S.fl.fs=0;snd('buy');save();hud();try{aqUI()}catch(e){}return}
+ if(s==2){await talk(['온이: 큰일이야, 첫 불이 자꾸 작아져. 장작을 아무리 넣어도 소용없어.',`온이: 잿빛 들에 빛이 새어 나오는 「불씨 돌」이 있어. ${FRD.need}개만 찾아다 줄래?`,S.fl.gl2?'온이: 가기 전에 하나 알려 줄게. 숨을 깊게 고르면 싸우다가도 체력이 차올라!':'온이: 이제 전투가 손에 익었지? 「자동」을 켜면 펫과 알아서 싸울 수 있어. 가는 길에 짐승도 한 마리 더 벗으로 삼아 봐!']);if(S.fl.gl2)LRN39.teach();S.fl.f0=3;S.fl.fs=0;snd('buy');save();hud();try{aqUI()}catch(e){}return}
  if(s==3){const n=frCnt();if(n<FRD.need)await talk([`온이: 불씨 돌은 잿빛 들에서 붉게 빛나고 있어. (${n}/${FRD.need})`]);else{await talk(['온이: 고마워! 자, 넣는다…','불씨 돌이 화로 안에서 타닥타닥 튀었다. 하지만 불꽃은 조금밖에 자라지 않았다.','온이: 이걸로는 며칠뿐이야. 불숨 굴에서 올라오던 뜨거운 바람이 끊긴 게 틀림없어.','온이: 굴로 가려면 개울을 건너야 해. 먼저 모루 아저씨에게 새 도끼를 부탁해!']);frUp(4,gOwn('arm','hide')?FRD.rw.stone:{...FRD.rw.stone,gear:[['arm','hide']]})}return}
  if(s==7){await talk(['온이: 그게 「불숨」이야? 따뜻하다… 화로에 넣어 볼게!','화아악! 불길이 하늘 높이 솟구쳤다.','온이: 살아났어! 첫 불이 살아났어! 어서 화롱 할머니께 알려 드려!']);snd('elfire');frUp(8,FRD.rw.mother);return}
  if(s<9){await talk([s<2?'온이: 난 첫 불을 지키는 온이야. 다치면 언제든 불 곁으로 와. 따뜻해지면 금방 나을 거야.':'온이: 조심해서 다녀와. 불은 내가 지키고 있을게.']);healAll();snd('heal');await talk(['첫 불의 온기로 모두 기운을 되찾았다!']);save();hud();return}
@@ -79,9 +79,9 @@ async function frSmith(){if(frS()==4){if(!S.fl.f0m&&!gOwn('wep','flintaxe')){awa
 async function frMade(){if(frS()!=4||!gOwn('wep','flintaxe'))return;await talk(['모루: 하하, 첫 솜씨치고 훌륭하구나!','모루: 개울 건너 굴 앞에 먹보 달팽이가 눌러앉았다. 불씨를 찾는 짐승들까지 몰려들어 야단이야.','모루: 개울의 짐승 무리부터 몰아내고, 먹보도 쫓아내 다오.']);frUp(5,FRD.rw.axe);gotBar(FRD.rw.axe)}
 const frStone=i=>frS()==3?FR39.bit(i,['돌 틈에서 따뜻한 불씨 돌을 꺼냈다!'],['불씨 돌을 다 모았다. 온이에게 가져다주자.']):0;
 async function frGlut(){if(frS()!=5)return;if(frLeft('f0c')){await talk([`먹보 달팽이 둘레에 짐승들이 잔뜩 몰려 있다. 개울의 짐승부터 몰아내자. (${S.fl.f0c|0}/${FRD.herd})`]);return}await talk(['커다란 달팽이가 용암 가의 불씨를 우물우물 먹고 있다.']);if(!await frFight(FRD.glut,{bz:2.1,name:'먹보 달팽이',it:'먹보 달팽이가 껍데기를 세웠다!',sk:[{kind:'atk',w:3},{n:'불씨 뱉기',kind:'all',m:.7,w:1},{n:'껍데기 굴리기',kind:'one',m:1.4,charge:'껍데기 속으로 쏙 들어간다…',w:1}]})){await talk(['달팽이가 다시 불씨를 먹기 시작했다. 체력을 채우고 다시 오자.']);return}
- await talk(['달팽이는 불씨를 토해 내고 느릿느릿 개울로 돌아갔다.','굴 안에서 구슬픈 울음소리가 들려온다…']);frUp(6,FRD.rw.glut,1);gotBar(FRD.rw.glut)}
+ await talk(['달팽이는 불씨를 토해 내고 느릿느릿 개울로 돌아갔다.','굴 안에서 구슬픈 울음소리가 들려온다…']);const r=LRN39.noAcc(FRD.rw.glut);frUp(6,r,1);gotBar(r)}
 async function frMother(){if(frS()!=6)return;if(frLeft('f0v')){await talk([`굴 안에 짐승 떼가 가득해 다가갈 수 없다. 불숨 굴의 짐승부터 몰아내자. (${S.fl.f0v|0}/${FRD.herd})`]);return}await talk(['굴이 무너져 바람길이 막혔다. 그 앞에서 뿔풍이가 거칠게 울부짖는다.','돌 더미 아래 새끼가 갇혀 있다! 하지만 어미는 다가오는 모두를 적으로 여긴다.']);if(!await frFight(FRD.mother,{bz:2.2,name:'성난 뿔풍이',it:'성난 뿔풍이가 땅을 박찼다!',sk:[{kind:'atk',w:3},{n:'뜨거운 콧김',kind:'all',m:.75,w:1},{n:'큰 뿔 들이받기',kind:'one',m:1.5,charge:'뿔을 낮추고 힘을 모은다…',w:1}]})){await talk(['어미 뿔풍이는 아직도 새끼 곁을 지키고 있다. 체력을 채우고 다시 오자.']);return}
- await talk(['지친 어미가 주저앉았다. 나루와 늑돌이는 함께 돌 더미를 치웠다.','새끼가 어미 품으로 달려간다. 막혔던 굴에서 뜨거운 바람이 화악 불어왔다!','어미 뿔풍이가 고개를 숙이고 붉게 빛나는 숨결 하나를 내밀었다. 「불숨」을 받았다!']);S.fl.f0=7;healAll();save();hud();try{aqUI()}catch(e){}
+ await talk(['지친 어미가 주저앉았다. 나루와 늑돌이는 함께 돌 더미를 치웠다.','새끼가 어미 품으로 달려간다. 막혔던 굴에서 뜨거운 바람이 화악 불어왔다!','어미 뿔풍이가 고개를 숙이고 붉게 빛나는 숨결 하나를 내밀었다. 「불숨」을 받았다!']);S.fl.f0=7;LRN39.giveAcc();healAll();save();hud();try{aqUI()}catch(e){}
  log('불씨골로 돌아갈까?');if(AQ.on||await choose(['바로 돌아간다','걸어서 간다'])==0)await FR39.go('fr_vil',21,22,'불씨골',null)}
 // 첫 불 지키기: 하루 한 번, 세 무리. 무리 사이에 조금 쉰다. 지면 그날 다시 할 수 있다
 async function frGuard(){const G=FRD.guard,L=G.t.filter(k=>SP[k]),lv=Math.max(5,S.hero.lv);for(let i=0;i<G.n.length;i++){const f=Array.from({length:G.n[i]},()=>pick(L));if(!await syFight(f,{lv:lv-2+(i>1?1:0),hp:G.hp+lv/150,atk:G.atk+lv/400,z:'fr_vil',it:`${i+1}번째 무리가 첫 불로 달려든다!`,name:'첫 불을 노리는 무리'})){S.map='fr_vil';await talk(['온이: 괜찮아? 불은 내가 지켰어. 숨 돌리고 다시 해 보자.']);return}for(const u of[S.hero,...S.pets])if(u.hp>0){const m=st(u).mhp;u.hp=Math.min(m,Math.round(u.hp+m*G.heal))}hud()}

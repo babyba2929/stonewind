@@ -23,14 +23,16 @@ const shut=()=>{const c=LFC;LFC=null;const d=$('lf38');if(d)d.remove();return c}
 function card(a,o){if(LFC)return;const d=mkEl('div'),p=mkEl('p'),n=mkEl('b',CRD.list[a.i].n),bt=mkEl('div',null,'bt'),u=mkEl('u'),ms=o.ms||13000;d.id='lf38';d.setAttribute('role','dialog');d.setAttribute('aria-label',CRD.list[a.i].n+'의 말');if(isF(a.i)){n.className='f';n.textContent='♥ '+n.textContent}p.append(n,o.t);
  for(const[t,f]of o.b){const b=btn(t,()=>{const c=shut();if(c)f();setTimeout(()=>free(a),2600)});bt.append(b)}u.style.animationDuration=ms+'ms';d.append(p,bt,u);for(const n of['pointerdown','pointerup','click'])d.addEventListener(n,e=>e.stopPropagation());$('ui').append(d);LFC={a,o,end:lfT()+ms};bub(a.i,P1(LF.hey),3000);snd('tap')}
 // 다가와서 말을 건다
-function come(a,mk0){a.lw={f:mk0,end:lfT()+8000};LFW=a}
+function come(a,mk0,fs){a.lw={f:mk0,end:lfT()+8000,fs};LFW=a}
 const say=(i,L,o)=>bub(i,T(P1(L),o)),later=(ms,f)=>CRW.later(ms,f);
 // 무엇을 물을지. 조건이 안 맞으면 null
 const ASK={
  pt:i=>room()<1||Math.abs(CRW.lvOf(i)-S.hero.lv)>8?null:{t:T(P1(LF.bz==i?LF.pt.again:isF(i)?LF.pt.fr:LF.pt.q)),b:[['수락',()=>{LF.bz=null;CRW.join(i);up(i)}],['거절',()=>{LF.bz=null;say(i,LF.pt.no);LFT.no=lfT()+600000}]]}};
 // 파티 신청만 한다. 가위바위보, 퀴즈, 사진, 길 묻기, 사고팔기, 대련 신청 따위는 뺐다(12-30 사용자: 쓸데없다). 거절하면 10분은 묻지 않는다
-function askNow(tm){const L=near(12).filter(a=>a.st!='fight').sort((a,b)=>(b.i==LF.bz)-(a.i==LF.bz)||isF(b.i)-isF(a.i)||dist(a)-dist(b)).slice(0,3);if(!L.length)return 0;const a=L.find(q=>q.i==LF.bz)||P1(L);
+function askNow(tm){if(window.LRN39&&LRN39.noask())return 0;const L=near(12).filter(a=>a.st!='fight').sort((a,b)=>(b.i==LF.bz)-(a.i==LF.bz)||isF(b.i)-isF(a.i)||dist(a)-dist(b)).slice(0,3);if(!L.length)return 0;const a=L.find(q=>q.i==LF.bz)||P1(L);
  const o=(a.i==LF.bz||lfT()>(LFT.no||0))&&ASK.pt(a.i);if(!o)return 0;come(a,()=>card(a,o));return 1}
+// 처음 배울 때: 정해 둔 사냥꾼이 먼저 신청한다. 받든 거절하든 f 를 부른다 (v38_learn.js)
+CRW.ask1=(i,f)=>{const a=CRW.at(i);if(!a||LFC)return 0;const o=ASK.pt(i)||{t:T(P1(LF.pt.q)),b:[['수락',()=>CRW.join(i)],['거절',()=>say(i,LF.pt.no)]]};come(a,()=>card(a,{...o,ms:60000,b:o.b.map(([t,g])=>[t,()=>{g();f()}])}),1);return 1};
 function befriend(i){const s=lfS();if(!s.f.includes(i))s.f.push(i);s.f=s.f.slice(-12);up(i,3);say(i,LF.fr.yes);toast(`${CRD.list[i].n} 님과 친구가 되었다.`,2200);snd('level');CRW.strip()}
 CRW.befriend=befriend;CRW.unfriend=i=>{const s=lfS();s.f=s.f.filter(q=>q!=i);save();CRW.strip()};
 // ----- 대련: 결투장과 같은 상대. 얻는 것도 잃는 것도 없고 체력은 돌아온다 -----
@@ -76,7 +78,7 @@ function chatter(tm){const P=CRW.ps().map(p=>p[0]).filter(i=>CRW.at(i));if(!P.le
 function lifeTick(tm){if(tm<LFT.tk)return;LFT.tk=tm+110;if(LFT.px!=S.x||LFT.py!=S.y){LFT.px=S.x;LFT.py=S.y;LFT.still=tm}
  if(LFC&&(tm>LFC.end||!calm()||!LFC.a.far&&(!CRW.act.includes(LFC.a)||dist(LFC.a)>13))){const c=shut();if(c&&tm>c.end&&calm())say(c.a.i,LF.gone);if(c)free(c.a)}
  // 다가오는 중 (나에게, 또는 다른 사냥꾼에게)
- for(const a of CRW.act)if(a.lw){const g=a.lw.at||S,w=a.lw;if(a.fol||w.at&&!CRW.act.includes(w.at)){a.lw=null;if(w.at)free(w.at);continue}if(dist(a,g)<2.6){if(tm<a.t0+a.dur)continue;a.lw=null;if(!w.at){if(calm()&&!LFC&&!AQ.on){hold(a,S.x,S.y);w.f()}}else w.f()}else if(tm>w.end){a.lw=null;if(w.at){free(w.at)}else if(dist(a)<7&&calm()&&!LFC&&!AQ.on){hold(a,S.x,S.y);w.f()}else if(a.st=='walk')a.n=2}else if(a.st!='walk'||Math.hypot(a.go[0]-g.x,a.go[1]-g.y)>1.5){a.st='walk';a.go=[g.x,g.y];a.n=26;a.px=null}}
+ for(const a of CRW.act)if(a.lw){const g=a.lw.at||S,w=a.lw;if(a.fol||w.at&&!CRW.act.includes(w.at)){a.lw=null;if(w.at)free(w.at);continue}if(dist(a,g)<2.6){if(tm<a.t0+a.dur)continue;a.lw=null;if(!w.at){if(calm()&&!LFC&&(!AQ.on||w.fs)){hold(a,S.x,S.y);w.f()}}else w.f()}else if(tm>w.end){a.lw=null;if(w.at){free(w.at)}else if(dist(a)<7&&calm()&&!LFC&&(!AQ.on||w.fs)){hold(a,S.x,S.y);w.f()}else if(a.st=='walk')a.n=2}else if(a.st!='walk'||Math.hypot(a.go[0]-g.x,a.go[1]-g.y)>1.5){a.st='walk';a.go=[g.x,g.y];a.n=26;a.px=null}}
  tickG(tm);if(!lfOn()||!calm()||document.hidden)return;const k=CRW.kind(),hg=MAPS[S.map].hg||/^b_|home|rebirth/.test(S.map);
  if(!LFT.ask)Object.assign(LFT,{ask:tm+LF.ask0*1000,sc:tm+7000,pt:tm+25000,gp:tm+6000,hl:tm+60000,fr:tm+25000+Math.random()*50000,still:tm});if(hg)return;
  if(tm>LFT.gp&&!LFG&&k!='town'&&!UI.q){LFT.gp=tm+(spawnG(tm)?0:9000)}
