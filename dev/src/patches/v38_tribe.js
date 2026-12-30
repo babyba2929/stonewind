@@ -1,11 +1,11 @@
 /* ---------- 네 원소의 부족: 함께 쓰는 틀 (12-30, 불의 부족 v38_fire.js 에서 떼어 냈다) ----------
-   부족 하나는 TR39[글자] 에 적는다: f 불, w 물 (땅 e 와 바람 a 는 아직). 각 부족 파일(v38_fire.js, v38_water.js)이 trMk(T) 로 이름을 올리고 땅, 사람, 이야기를 만든다
+   부족 하나는 TR39[글자] 에 적는다: f 불, w 물, e 땅 (바람 a 는 아직). 각 부족 파일(v38_fire.js, v38_water.js)이 trMk(T) 로 이름을 올리고 땅, 사람, 이야기를 만든다
    원소를 고른 새 게임은 그 부족 마을에서 시작해 Lv1~7 이야기를 마치고 돌바람 마을의 「재가 내린 샘」(S.q 3)으로 이어진다. 다른 원소와 하던 저장은 그대로이고, 하던 저장은 「마을 이동」으로 놀러 갈 수 있다
    - 땅은 대륙 지도에 붙지 않은 따로 된 지도다. M.fr39 가 부족 글자. 큰 그림(집, 나무, 바위)은 M.fr 에 [무엇, 자리, 너비]로 적어 두고 trDraw 가 그린다. 막힌 칸은 22(보이지 않음)
    - 그림과 바닥은 그 땅에 있을 때만 받고, 떠나면 비운다 (resource-pack.json 의 "lazy", 바닥은 T.tex)
    저장: S.fl.tr 부족 글자, S.fl.f0 이야기 단계 (0 첫 펫 ~ 8 떠나기, 9 끝), S.fl.fw 첫 사냥에서 이긴 수, S.fl.fs 셋을 모으는 일(비트), S.fl.f0c·f0v 들판과 굴에서 이긴 수, S.fl.f0m 장인에게 재료를 받음, S.fl.fh 돌바람 마을에 처음 닿음, S.fl.fg 불의 부족 하루 한 번
    「레벨 올리기」로 멈춰 세우는 단계는 없다(12-29 사용자). 펫과 장비를 하나씩 받고 쓰는 법을 익히는 가이드 퀘스트(v38_guide.js)와 이야기 속 사냥으로 저절로 레벨이 오른다
-   T 에 적는 것: k 글자, id 이동 이름, p 그림 앞 글자, el 원소, nm 부족 이름, vil 마을, vm 마을 지도, land 땅 이름, D 자료, Z 그림 크기, P 사람, pet 첫 펫, home [x,y], fly [x,y], lose [x,y], lost 진 뒤의 글, z1·z2 첫·둘째 들판, maps, capz, tx, tex, bt·rim·inn 들판의 물건, glow, veil, herds, first, rdy, plan(), open(k), isl 세계 지도의 섬, hello */
+   T 에 적는 것: k 글자, id 이동 이름, p 그림 앞 글자, el 원소, nm 부족 이름, vil 마을, vm 마을 지도, land 땅 이름, D 자료, Z 그림 크기, P 사람, pet 첫 펫, home [x,y], fly [x,y], lose [x,y], lost 진 뒤의 글, by 돌바람 대륙으로 갈 때의 글(없으면 배), z1·z2 첫·둘째 들판, maps, capz, tx, tex, bt·rim·inn 들판의 물건, glow, veil, herds, first, rdy, plan(), open(k), isl 세계 지도의 섬, hello */
 const TR39=window.TR39={},FR39=window.FR39={},myT=()=>S&&S.fl&&TR39[S.fl.tr]||null,trOn=()=>!!myT()&&(S.fl.f0|0)<9,trS=k=>trOn()&&S.fl.tr==k?S.fl.f0|0:9,frAt=(m=S.map)=>{const M=MAPS[m];return M&&M.fr39&&TR39[M.fr39]||null};
 FR39.on=trOn;FR39.s=()=>trOn()?S.fl.f0|0:9;
 if(LAND&&W34.ok){
@@ -64,7 +64,7 @@ globalThis.trDone=async(T,r)=>{S.kills=Math.max(S.kills|0,6);S.fl.e1=4;S.fl.thf=
 globalThis.trAsk=async T=>{mode='talk';ui();log(T.ask[0]);const i=AQ.on?0:await choose(['돌바람 마을로 간다','조금 더 있다 간다']);if(i!=0){await talk([T.ask[1]]);return}const p=home();await FR39.go('village',p[0],p[1],'돌바람 마을',null);mode='talk';ui();await trLand(T)};
 const trLand=async T=>{if(!S.fl.fh){S.fl.fh=1;save();await talk(T.first3)}};
 // 배: 부족 땅의 물가에서 돌바람 대륙으로
-{const a0=arrive;arrive=function(){const M=MAPS[S.map],T=frAt(),e=T&&M.exits.find(e=>e.boat&&e.x==S.x&&e.y==S.y);if(!e)return a0.apply(this,arguments);path=[];dest=null;held=null;JD=null;mode='talk';ui();const p=home();FR39.go('village',p[0],p[1],'배를 타고 돌바람 대륙으로',null).then(async()=>{mode='talk';ui();if(S.fl.tr==T.k)await trLand(T);mode='map';ui();idle();toast('돌바람 마을')})}}
+{const a0=arrive;arrive=function(){const M=MAPS[S.map],T=frAt(),e=T&&M.exits.find(e=>e.boat&&e.x==S.x&&e.y==S.y);if(!e)return a0.apply(this,arguments);path=[];dest=null;held=null;JD=null;mode='talk';ui();const p=home();FR39.go('village',p[0],p[1],T.by||'배를 타고 돌바람 대륙으로',null).then(async()=>{mode='talk';ui();if(S.fl.tr==T.k)await trLand(T);mode='map';ui();idle();toast('돌바람 마을')})}}
 const herdN=T=>T.D.herd;FR39.left=k=>(S.fl[k]|0)<herdN(myT()||TR39.f);FR39.herd=(k,z)=>`${MAPS[z].n}의 짐승 무리 몰아내기 (${Math.min(herdN(myT()),S.fl[k]|0)}/${herdN(myT())})`;
 // 셋을 모으는 일
 FR39.cnt=()=>{let n=0;for(let i=0;i<3;i++)n+=(S.fl.fs|0)>>i&1;return n};FR39.bit=async(i,a,b)=>{if((S.fl.fs|0)>>i&1)return;await talk(a);S.fl.fs=(S.fl.fs|0)|1<<i;snd('level');save();hud();try{aqUI()}catch(e){}if(FR39.cnt()>=myT().D.need)await talk(b)};
