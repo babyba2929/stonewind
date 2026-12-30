@@ -55,7 +55,7 @@ window.V38={
  hsc:[['hat','sand',{sandglass:4,scale:4},380],['shoe','sand',{sandglass:3,hide:5},340],['hat','fur',{hide:8,down:8,frost:3},700],['shoe','fur',{hide:8,frost:3,cord:4},620],['hat','glacier',{iceshard:8,warmstone:4},2000],['shoe','glacier',{iceshard:6,hide:8},1800],['hat','fossil',{fossil:6,starstone:2},5500],['shoe','fossil',{fossil:5,starstone:1,hide:10},5000],
   ['hat','sky',{cloudwool:6,bloomdew:5,starstone:2},9000],['shoe','sky',{cloudwool:6,bloomdew:4,starstone:2},8000],['hat','g80',{hmark:70},0],['shoe','g80',{hmark:60},0],['hat','g110',{hmark:190},0],['shoe','g110',{hmark:170},0]],
  // 처음 사냥터(바람풀 초원, 잿빛 들): 1레벨 짐승이 흔하고 모두 약하다. 여기서는 「1레벨 발견」을 알리지 않는다(흔한 펫뿐이라). one 캐릭터 레벨마다 한 마리가 1레벨일 확률, hp·atk 체력과 공격력 배수, xp 경험치 배수(레벨이 낮아 줄어든 만큼)
- first: {maps:['grass','fr_ash','wa_beach','ea_hill'], one:[.85,.65,.45,.3], hp:.85, atk:.72, xp:1.3},
+ first: {maps:['grass','fr_ash','wa_beach','ea_hill','ai_hill'], one:[.85,.65,.45,.3], hp:.85, atk:.72, xp:1.3},
  // 마을 복권: 한 장 값, 하루에 살 수 있는 수(0 이면 제한 없음), 등수마다 [확률, 상]. 1등은 골드레오, 2등은 타이거 넷 가운데 하나 (1레벨, 성장률 무작위. 파이어러너는 12-30 에 뺐다)
  lotto: {price:200, day:0, rank:[
   {p:.003,pets:['lion_gold']},{p:.01,pets:['dusk','brook','sand','fang']},
