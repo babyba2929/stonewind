@@ -15,15 +15,16 @@ async function flGet(k,z){const r=z.r;let p=null,b=null,ck=null;const e=!z.raw&&
  if(e&&e.s==lzSig(r)){p=e.p;if(!flPlan(p))return null;b=await lzSlot(async()=>{const o=extOpt();o.cache='default';const a=await fetch(`${EXTD}baked/${e.f}?h=${e.h}`,o);return a.ok?a.blob():null});ck=[e.z]}
  else if(!z.raw){const c=await cutTx('readonly',s=>s.get(r.id)).catch(()=>null);if(c&&c.s==lzSig(r)&&c.b){p=c.p;b=c.b;ck=[c.z,()=>cutTx('readwrite',s=>s.delete(r.id))]}}
  const P=p&&b&&flPlan(p);if(!P)return null;const im=await flCut(b,P);if(!im)return null;if(!z.ck){z.ck=1;lzCheck(k,...ck)}FL38.made++;const q=lzRec({...p,fr:P.fr},im);q.lite=1;return q}
-{const g0=lzGet;lzGet=async function(k,z){if(z.wl){z.wl=0;if(!FL38.off&&!window.BAKE38)try{const q=await flGet(k,z);if(q){if(z.lt&&z.lt!==q)lzShut(z.lt);z.lt=q;return q}}catch(e){}}FL38.full++;return g0(k,z)};
+{const g0=async(k,z)=>wrSway(k,await g1(k,z)),g1=lzGet;lzGet=async function(k,z){if(z.wl){z.wl=0;if(!FL38.off&&!window.BAKE38)try{const q=wrSway(k,await flGet(k,z));if(q){if(z.lt&&z.lt!==q)lzShut(z.lt);z.lt=q;return q}}catch(e){}}FL38.full++;return g0(k,z)};
  const n0=extNeed;extNeed=function(k){const z=LZ&&LZ[k];if(z&&!z.p&&(k[1]!='_'||LG38.h0.test(k)&&!lgMine(k)))z.wl=1;try{return n0(k)}finally{if(z)z.wl=0}};
  const d0=lzDrop;lzDrop=function(k){const z=LZ[k],t=z&&z.lt,q=CUST0[k];if(z)z.lt=null;d0(k);if(t&&t!==q)lzShut(t)}}
-// 전투에서 받은 온전한 묶음은 필드로 돌아온 뒤 받아 두었던 필드 묶음으로 되돌린다. 데리고 나가는 펫은 그대로 둔다
-{const b0=lzBack;lzBack=function(){if(LZ===null||B||mode!='map'||!$('win').hidden)return;const own=S&&S.pets&&S.pets[S.act];for(const k in LZ){const z=LZ[k],q=CUST0[k];if(!z.lt||!q||q===z.lt||!q.ext||own&&k==own.id||z.fp||z.raw||LZU.n-(q.fu||0)<4)continue;const t=z.lt;t.u=q.u;t.gc=q.gc;t.lm=q.lm;q.gc=q.lm=null;CUST0[k]=t;EXT.items[k]=t;lzShut(q);return}return b0()}}
+// 전투에서 받은 온전한 묶음은 필드로 돌아온 뒤 받아 두었던 필드 묶음으로 되돌린다. 데리고 나가는 펫과 내 캐릭터, 파티원은 그대로 둔다
+// (12-30: 내 캐릭터까지 되돌려서 v38_light.js 의 2초 일과 5초마다 번갈아 바꾸고 있었다. 옷이 벗겨졌다 돌아오고 전투에서 휘두르지 않던 까닭)
+{const b0=lzBack;lzBack=function(){if(LZ===null||B||mode!='map'||!$('win').hidden)return;const own=S&&S.pets&&S.pets[S.act];for(const k in LZ){const z=LZ[k],q=CUST0[k];if(!z.lt||!q||q===z.lt||!q.ext||own&&k==own.id||LG38.h0.test(k)&&lgMine(k)||z.fp||z.raw||LZU.n-(q.fu||0)<4)continue;const t=z.lt;t.u=q.u;t.gc=q.gc;t.lm=q.lm;q.gc=q.lm=null;CUST0[k]=t;EXT.items[k]=t;lzShut(q);return}return b0()}}
 // 데리고 나가는 펫은 미리 온전한 묶음으로 둔다
 setInterval(()=>{try{if(LZ===null||!S||!S.pets||B||mode!='map'||mv)return;const o=S.pets[S.act],q=o&&CUST0[o.id];if(q&&q.lite){q.fu=LZU.n;extFull(o.id)}}catch(e){}},1500);
 // 전투로 들어가는 검은 화면 동안 온전한 묶음도 조금 기다린다
-{const e0=encIn;encIn=async function(foes,boss,opt){const ids=LZ===null?[]:[...new Set(foes.map(f=>f.id))].filter(k=>LZ[k]),w=Promise.race([Promise.all(ids.map(k=>extNeed(k).then(()=>extFull(k)))),LZTX(900)]).catch(()=>{});const d=await e0(foes,boss,opt);await w;return d}}
+{const e0=encIn;encIn=async function(foes,boss,opt){const ids=LZ===null?[]:[...new Set(foes.map(f=>f.id)),...Object.keys(LZ).filter(k=>LG38.h0.test(k)&&CUST0[k]&&CUST0[k].lite&&lgMine(k))].filter(k=>LZ[k]),w=Promise.race([Promise.all(ids.map(k=>extNeed(k).then(()=>extFull(k)))),LZTX(900)]).catch(()=>{});const d=await e0(foes,boss,opt);await w;return d}}
 
 /* ---------- 걷는 그림과 꼬리 그림을 워커에서 만들기 ----------
    펫이나 사람이 처음 보는 방향으로 걸으면 여덟 장(gait)을 만드는데 PC 에서도 15ms, 폰에서는 60ms 넘게 걸려 그 순간 멈칫했다. 둘 수 있는 양(GTMB 32MB)도 열일곱 방향뿐이라

@@ -86,7 +86,7 @@ function crTick(tm){if(tm<CRW.tk)return;CRW.tk=tm+90;const b=crBase();if(CRW.b!=
  for(const a of CRW.act)if(a.fol){const r=pyRideOf(a.i);if(a.ride!=r){a.ride=r;if(r)extNeed(r)}}
  if(CRW.sx<tm){CRW.sx=tm+1700;CRW.act=CRW.act.filter(a=>a.fol?crIn(a.i)&&crOn():crOn()&&Math.hypot(a.x-S.x,a.y-S.y)<19);if(CRW.act.filter(a=>!a.fol).length<crMax())crSpawn(0);
   // 파티원은 가진 장비가 보인다 (넷까지)
-  CRW.lk={};if(window.WR38!==undefined||typeof wearLook=='function')for(const[i]of crS().ps){const q=crU(i),k=crKey(i);if(CUST0['h_'+k])CRW.lk[i]=wearLook(k,q.u.wep,q.u.arm)}}
+  /* 다 정할 때까지 앞의 것을 둔다(비우면 지금 쓰는 모습을 버린다) */if(typeof wearLook=='function'){const o=CRW.lk=CRW.lk||{},P=crS().ps;for(const[i]of P){const q=crU(i),k=crKey(i);if(CUST0['h_'+k])o[i]=wearLook(k,q.u.wep,q.u.arm,0,o[i]);else delete o[i]}for(const i in o)if(!P.some(([j])=>j==i))delete o[i]}}
  if(mode!='map'&&mode!='talk'&&mode!='menu')return;
  for(const a of CRW.act){if(a.fol||tm<a.t0+a.dur)continue;if(a.st=='walk'){const g=a.go,c=D8.map(([p,q])=>[a.x+p,a.y+q,p&&q]).filter(([x,y,dg])=>crOK(x,y)&&!(x==a.px&&y==a.py)&&(!dg||crOK(x,a.y)&&crOK(a.x,y))&&!CRW.act.some(o=>o!=a&&o.x==x&&o.y==y)&&!MAPS[S.map].exits.some(e=>e.x==x&&e.y==y)).sort((p,q)=>Math.hypot(p[0]-g[0],p[1]-g[1])-Math.hypot(q[0]-g[0],q[1]-g[1]))[0];
    if(!c||--a.n<0||Math.hypot(a.x-g[0],a.y-g[1])<1){a.st='idle';a.u=tm+900+Math.random()*4200;if(crKind()!='town'&&Math.random()<.42){a.st='fight';a.u=tm+7000+Math.random()*8000}continue}crStep(a,Math.max(a.t0+a.dur,tm-90),c[0],c[1])}

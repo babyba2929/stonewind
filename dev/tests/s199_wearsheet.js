@@ -1,0 +1,7 @@
+// 입은 모습 모아 보기: 다섯 캐릭터의 걷기(여덟 방향 × 네 칸)와 서기·공격을 무기별로 한 장에. H=hero5 WEP=axe ARM=hide ACT=walk → /tmp/sw/ws_<캐릭터>_<무기>_<동작>.png
+module.exports=async(ev,p,W)=>{const L=(process.env.H||'hero,hero2,hero3,hero4,hero5').split(','),WP=(process.env.WEP||'axe').split(','),AR=process.env.ARM||'hide',AC=(process.env.ACT||'walk').split(','),Z=+process.env.Z||1;
+ for(const k of L)for(const w of WP)for(const a of AC){const u=await ev(async([k,w,arm,act,Z])=>{window.GDOFF=1;if(!CUST0['h_'+k])await extNeed('h_'+k);await extFull('h_'+k);let n=k;for(let i=0;i<60;i++){n=wearLook(k,w,arm,1);if(/^w38_/.test(n))break;await new Promise(r=>setTimeout(r,100))}
+   const q=CUST0['h_'+n],D=['s','sw','w','nw','n','ne','e','se'],R=[];for(const d of D){const ix=q.fr.map((f,i)=>f&&q.act[i]==act&&q.map[i]==d?i:-1).filter(i=>i>=0);if(ix.length)R.push([d,ix])}
+   const CW=230*Z,CH=230*Z,c=mkC(CW*Math.max(...R.map(r=>r[1].length))*(R.length>4?2:1),CH*(R.length>4?4:R.length)),x=c.getContext('2d');x.fillStyle='#5a7a55';x.fillRect(0,0,c.width,c.height);x.font='16px sans-serif';const nc=Math.max(...R.map(r=>r[1].length));
+   R.forEach(([d,ix],r)=>ix.forEach((i,j)=>{const f=q.fr[i],v=f.cv,X=(j+(r>3?nc:0))*CW,Y=(r%4)*CH;x.drawImage(v||q.cv,v?0:f[0],v?0:f[1],v?v.width:f[2],v?v.height:f[3],X+CW/2-f[4]*Z,Y+CH*.9-f[5]*Z,(v?v.width:f[2])*Z,(v?v.height:f[3])*Z);x.fillStyle='#fff';x.fillText(d+' '+i,X+4,Y+18)}));return[n,c.toDataURL('image/png')]},[k,w,AR,a,Z]);
+  require('fs').writeFileSync(`/tmp/sw/ws_${k}_${w}_${a}.png`,Buffer.from(u[1].split(',')[1],'base64'));console.log(k,w,a,u[0])}}
