@@ -73,7 +73,7 @@ LRN39.tabs=L=>on()&&!window.GDOFF?L.filter(([k])=>!(k=='tt'&&lock('ttw')&&!(GD39
 const V1=['pat','atk','wep','atk2','arm','stat'],VF=['pat','gwep','wep','atk','garm','arm','atk2','stat'],V3=['skl','auto','cap','grd'];
 GD39.L2={'':['aq'],f0:['aq'],f1:VF,f2:['stat'],f3:V3,f4:['make'],f5:['inv','pwin'],f6:['req','out','ttl','ttw'],f7:['acc'],f8:['acc'],b0:V1,b1:['stat',...V3],b2:[],b3:['inv','pwin'],b4:['req','out','ttl','ttw','acc'],p:['fly','evt','hg']};
 GD39.rw2={pat:{sh:30},get atk(){return FR39.on()?{sh:30}:{gear:[['wep','club']]}},wep:{item:[['herb',1]]},get atk2(){return FR39.on()?{sh:30}:{gear:[['arm','hide']]}},arm:{item:[['herb',1]]},stat:{sh:50},skl:{item:[['herb',2]]},auto:{sh:50},cap:{item:[['big',1]]},grd:{sh:50},inv:{sh:50},pwin:{item:[['big',1]]},req:{sh:50},out:{sh:30},ttl:{sh:50},ttw:{item:[['tonic',1]]},fly:{sh:100},evt:{sh:100},hg:{item:[['big',2]]}};
-GD39.po=()=>on()&&!FR39.on()&&!S.fl.rb&&S.q>=3&&!has('hg')&&contOf(contY())==1;
+GD39.po=()=>on()&&!FR39.on()&&!ST40.at()&&!S.fl.rb&&S.q>=3&&!has('hg')&&contOf(contY())==1;
 // 다굴은 처음 저절로 나왔을 때 한 줄로 알린다
 {const g0=gang;gang=async function(us,t){if(on()&&!S.fl.gdg&&us.some(u=>u.hero)){S.fl.gdg=1;toast(`함께 공격! 순발력이 비슷하면 펫과 같이 친다. 경험치 ×${window.V38&&V38.gangXp||1.2}`,3000)}return g0(us,t)}}
 // 기술 배우기는 체력이 조금 준 채로. 파티로 이긴 것을 적는다
@@ -84,7 +84,7 @@ GD39.po=()=>on()&&!FR39.on()&&!S.fl.rb&&S.q>=3&&!has('hg')&&contOf(contY())==1;
 const moS=()=>S.fl.mo||(S.fl.mo={}),f0=()=>S.fl.f0|0,step=()=>S.q>3?99:S.q==3?syI():-1,MO=[
  ['craft','제작','재료를 모아 장비를 만든다',()=>FR39.on()?f0()>4||!!S.fl.f0m:S.q>1||S.q==1&&E1()>=3],
  ['chat','채팅·파티','함께 갈 사냥꾼을 찾고 이야기한다',()=>!lock('inv')&&(!FR39.on()||f0()>=5)],
- ['fly','마을 이동','가 본 마을로 바로 간다',()=>!FR39.on()&&S.q>=3],
+ ['fly','마을 이동','가 본 마을로 바로 간다',()=>!FR39.on()&&S.q>=3&&!ST40.at()],
  ['event','이벤트','날마다 새로 할 수 있다',()=>!FR39.on()&&step()>=1],
  ['ground','사냥터','짐승이 다섯 마리씩 나온다',()=>!FR39.on()&&step()>=2&&(has('evt')||step()>3)],
  ['duel','결투장','다른 사냥꾼과 겨룬다',()=>!FR39.on()&&step()>=3&&has('hg')||step()>8],
