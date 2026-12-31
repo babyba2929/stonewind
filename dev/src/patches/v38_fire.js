@@ -100,6 +100,6 @@ T.plan=s=>{const N=FRN,to=(n,txt,o)=>({to:n,txt,...o}),frWin=FR39.herd;switch(s)
   case 4:return to(N.fr_smithman,'대장장이 모루에게 가기');case 5:return frLeft('f0c')?{hunt:'fr_creek',txt:frWin('f0c','fr_creek')}:to(N.glut,'불씨 개울의 먹보 달팽이 쫓아내기',{boss:1});case 6:return frLeft('f0v')?{hunt:'fr_cave',txt:frWin('f0v','fr_cave')}:to(N.mother,'불숨 굴 안쪽 살펴보기',{boss:1});case 7:return to(N.fr_keeper,'온이에게 불숨 가져다주기');case 8:return to(N.fr_elder,'족장 화롱에게 알리기')}return null};
 T.made=frMade;FR39.guard=frGuard;T.day=()=>S.fl.fg!=today()?(ST40.did('f','f3b')?FRN.fr_smithman:FRN.fr_keeper).n:null;
 // 이야기를 마치면 잿빛 들의 배로 바람재에도 갈 수 있다
-T.sail=async()=>{if(!ST40.did('f','f3b')||!TR39.a)return false;log('어디로 갈까?');const i=await choose(['바람재로 간다','돌바람 마을로 간다','더 있다 간다']);if(i==0){await flyTo(TR39.a.id,'')}else if(i==1)return false;else{S.y=S.fy=S.y+1}return true};
+T.sail=async auto=>{if(!ST40.did('f','f3b')||!TR39.a)return false;if(auto){const P=ST40.f.leave&&ST40.f.leave();if(!P)return false;await flyTo(P.sail);return true}log('어디로 갈까?');const i=await choose(['바람재로 간다','돌바람 마을로 간다','더 있다 간다']);if(i==0){await flyTo(TR39.a.id,'')}else if(i==1)return false;else{S.y=S.fy=S.y+1}return true};
 FR39.ready(T);
 }

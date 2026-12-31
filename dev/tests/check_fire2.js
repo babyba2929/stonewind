@@ -1,4 +1,4 @@
-// 부족 이야기 자료(data/v38_fire2.js, dev/docs/바람이야기.js, 땅이야기.js, 물이야기.js) 살펴보기: node dev/tests/check_fire2.js [파일]. 글 길이, 말하는 사람, 종류가 이어지는지, 레벨 차례, 짐승과 상의 이름이 맞는지
+// 부족 이야기 자료(data/v38_fire2.js, data/v38_wind2.js, 땅이야기.js, 물이야기.js) 살펴보기: node dev/tests/check_fire2.js [파일]. 글 길이, 말하는 사람, 종류가 이어지는지, 레벨 차례, 짐승과 상의 이름이 맞는지
 global.window={};const F=require(require('path').resolve(process.argv[2]||'data/v38_fire2.js')),fs=require('fs'),bad=[],W=new Set(['화롱','온이','모루','보따리','불티','재 가면','가람','마루','재 가면 대장',...(F.who||[])]);
 const src=fs.readFileSync('dev/index.html','utf8')+fs.readdirSync('data').map(f=>fs.readFileSync('data/'+f,'utf8')).join('\n');let n=0,fight=0;
 const say=(q,L)=>{for(let t of L||[]){n++;t=t.replace(/^\*/,'');const m=/^([가-힣 ]{1,8}): ([^]*)$/.exec(t),b=m?m[2]:t;if(m&&!W.has(m[1]))bad.push(`${q} 모르는 사람 ${m[1]}`);if(b.length>62)bad.push(`${q} 길다 ${b.length}: ${b}`);if(/[“”"]/.test(t))bad.push(`${q} 따옴표`)}},sp=(q,k)=>{if(k!='bulme'&&!(F.news||[]).includes(k)&&!new RegExp(`\\b${k.replace(/_[ewfa]$/,'')}\\b`).test(src))bad.push(`${q} 없는 짐승 ${k}`)};
