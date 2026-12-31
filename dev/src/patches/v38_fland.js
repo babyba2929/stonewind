@@ -13,13 +13,13 @@ const deco=(M,L,p=.045)=>{const w=M.m[0].length;for(let y=1;y<M.m.length-1;y++)f
 const pickW=(rim,inn,low,edge)=>{const C=new Map;let k0='';return(h,M,x,y)=>{const st=S&&S.fl?S.fl.f2|0:0;if(st!==k0){k0=st;C.clear()}const k=y*99+x;let v=C.get(k);if(!v){const w=M.m[0].length,e=M.m.length,q=hs(x,y),R=x<=0||y<=0||x>=w-1||y>=e-1,p=(a,b)=>M.m[b]?.[a]==4;v=R?x>=w-1||y>=e-1?edge(q):rim(q,x,y):[1,2,3,4].some(i=>p(x-i,y-i)||p(x-i+1,y-i)||p(x-i,y-i+1))?low(q):inn(q,x,y);C.set(k,v)}return v}};
 /* ----- 숯잎숲 ----- 까만 재를 뒤집어쓴 숲. 바위 밑에 짐승들이 자는 굴, 안쪽에 쓰러진 큰 나무 */
 {const RED=[[15,9],[26,23],[36,12]],all=()=>did('f3a'),some=()=>did('f24'),near=(x,y)=>RED.some(([a,b])=>(a-x)**2+(b-y)**2<11),
- m=gen(46,28,527,{grass:0,water:0,wall:.082,path:[[3,20],[12,20],[12,12],[22,12],[22,19],[33,19],[33,8],[42,8]]}),
+ m=gen(46,28,527,{grass:0,water:0,wall:.062,path:[[3,20],[12,20],[12,12],[22,12],[22,19],[33,19],[33,8],[42,8]]}),
  M=mk0('fr_wood',{m,gr:'#8f8688',gr2:'#5c5558',pc:'#7a4a44',bgm:'jungle',tx:['dirt','stone','cv_firep','lava'],tx2:['fr2_ash','fr2_leaf','cv_firep','lava'],tex39:['fr2_ash','fr2_leaf'],ks39:K(['fw_tree','fw_sapling','fw_redtree','fw_bush','fw_rock','fw_den','fw_log']),mixAt:(x,y)=>all()?.58:some()&&near(x,y)?.3:9,
   bt39:[['fw_rock',84],['fw_sapling',96],['fw_tree',170],['fw_bush',96],['fw_rock',74],['fw_tree',150],['fw_sapling',90],['fw_bush',88],['fw_rock',90]],
   rim39:pickW(q=>all()?q<.75?['fw_redtree',215+q*50]:['fw_rock',150]:q<.62?['fw_tree',205+q*80]:q<.8?['fw_rock',170]:['fw_sapling',130],(q,x,y)=>q<.42?[all()||some()&&near(x,y)?'fw_redtree':'fw_tree',150+q*90]:q<.6?['fw_sapling',92]:q<.82?['fw_bush',96]:['fw_rock',92],q=>q<.6?['fw_bush',76]:['fw_rock',72],q=>q<.55?['fw_bush',104]:q<.85?['fw_rock',112]:['fw_sapling',88])});M.inn39=M.rim39;
  for(const[x,y,r]of[[6,18,2.8],[18,16,3.4],[38,11,3.4],[36,5,2]])clear(M,x,y,r);
  for(const[x,y]of RED){clear(M,x,y,2.2);dyn(M,x,y,()=>[all()||some()?'fw_redtree':'fw_tree',210],{r:.9})}
- put(M,'fw_den',18,16,236,{r:2});deco(M,[['fw_bush',54],['fw_bush',62],['fw_rock',46]]);
+ put(M,'fw_den',18,16,236,{r:2});deco(M,[['fw_bush',54],['fw_bush',62],['fw_rock',46]],.028);
  // 쓰러진 큰 나무: 치우고 나면(f27) 없다
  {put(M,'fw_log',38,11,300,{oy:26});M.fr[M.fr.length-1].hd=()=>did('f27')}
  M.exits.push({x:3,y:20,to:'fr_ash',tx:3,ty:5},{x:42,y:8,to:'fr_spring',tx:4,ty:23,lk:()=>did('f27'),msg:'쓰러진 큰 나무가 길을 막고 있다.'})}
