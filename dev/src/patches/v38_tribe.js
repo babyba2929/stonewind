@@ -64,7 +64,7 @@ globalThis.trFight=(q,o)=>syFight([q.sp],{lv:Math.max(q.lv-1,Math.min(q.lv+1,S.h
 globalThis.trPet=async T=>{if(!S.fl.st0){const p0=ST38.pet;if(SP[T.pet])ST38.pet=T.pet;try{await starterWin()}finally{ST38.pet=p0}}mode='talk';ui()};
 // stay: 바로 떠나지 않고 부족의 큰 이야기(v38_fire2.js)로 이어 간다
 // 부족 이야기를 마치면 1장 첫머리(첫 사냥, 열매 도둑, 도끼, 대왕 퐁당이, 밀림)를 한 것으로 치고 「재가 내린 샘」부터 이어 간다
-globalThis.trDone=async(T,r,stay)=>{S.kills=Math.max(S.kills|0,6);S.fl.e1=4;S.fl.thf=4;S.fl.m1=0;S.fl.ms=0;S.fl.mp=0;S.q=Math.max(S.q,3);trUp(9,r);if(stay)return;gotBig({...r},()=>{});await sleep(60);await trAsk(T)};
+globalThis.trDone=async(T,r,stay)=>{r=RG40.rw(r);S.kills=Math.max(S.kills|0,6);S.fl.e1=4;S.fl.thf=4;S.fl.m1=0;S.fl.ms=0;S.fl.mp=0;S.q=Math.max(S.q,3);trUp(9,r);if(stay)return;gotBig({...r},()=>{});await sleep(60);await trAsk(T)};
 globalThis.trAsk=async T=>{mode='talk';ui();log(T.ask[0]);const i=AQ.on?0:await choose(['돌바람 마을로 간다','조금 더 있다 간다']);if(i!=0){await talk([T.ask[1]]);return}const p=home();await FR39.go('village',p[0],p[1],'돌바람 마을',null);mode='talk';ui();await trLand(T)};
 const trLand=async T=>{if(!S.fl.fh){S.fl.fh=1;save();await talk(T.first3)}};
 // 배: 부족 땅의 물가에서 돌바람 대륙으로

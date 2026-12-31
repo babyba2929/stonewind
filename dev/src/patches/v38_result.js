@@ -9,7 +9,7 @@
   for(const[n,x,u]of o.xs||[]){const up=u&&L.some(t=>t.startsWith(n+(u.hero?'의 레벨이 ':' Lv')));if(x||up)X.push([n,'+'+n0(x),'x',up?'레벨업':''])}
   if(!X.length)X.push([nm(S.hero),'+0','x']);
   for(const[t,k]of o.gear||[])I.push([GT[t][k].n,'×1','g']);
-  for(const k in o.got||{})I.push([MAT[k].n,'×'+o.got[k]]);if(o.herb)I.push(['약초','×1']);
+  for(const k of window.RG40&&RG40.got||[])I.push([RG40.BY[k].n,'×1','g']);for(const k in o.got||{})I.push([MAT[k].n,'×'+o.got[k]]);if(o.herb)I.push(['약초','×1']);
   const r=mkEl('div',null,'rs38');r.setAttribute('role','status');r.setAttribute('aria-label','사냥 결과');
   for(const[h,R]of[['경험치',X],['얻은 것',I]])R.forEach(([n,v,c,s],i)=>{const e=mkEl('div',null,'r '+(c||'')+(i?'':' h')),a=mkEl('span',n,'n');if(s)a.append(mkEl('i',s));e.append(mkEl('span',i?'':h,'k'),a,mkEl('b',v));r.append(e)});
   return r}

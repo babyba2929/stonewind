@@ -69,7 +69,7 @@ async function frElder(){const s=frS();
  else if(s==1&&await LRN39.gift(T));
  else if(s==1){if((S.fl.fw|0)<FRD.wins)await talk([`화롱: 잿빛 들에서 늑돌이와 손발을 맞춰 보거라. (${S.fl.fw|0}/${FRD.wins})`]);else{await talk(['화롱: 벌써 이만큼 해냈구나! 장하다.','휘익… 화로의 불길이 갑자기 잦아들었다.','화롱: 이런, 첫 불이 약해지다니… 태어나 처음 보는 일이야. 불지기 온이에게 가 보거라. 화로 곁에 있을 게다.']);const r=S.fl.gl2?{sh:FRD.rw.hunt.sh}:FRD.rw.hunt;frUp(2,r);gotBar(r)}}
  else if(s==8){await talk(['화롱: 첫 불이 되살아났구나! 네가 해냈어, 나루야.','화롱: 하지만 불기운을 끌어간 것은 따로 있다. 붉은 산의 주인 타오름이 깨어나 온 땅의 불기운을 모으고 있어.','화롱: 바다 건너 돌바람 마을로 가거라. 네 원소의 부족이 만나는 곳이란다. 이 뼈창이 너를 지켜 줄 게다.',...(ST40.f?['화롱: 배는 열어 두었단다. 하지만 이 땅의 일부터 살펴 주겠니?']:[])]);
-  await talk([RING.smash.f]);await trDone(T,{...FRD.rw.leave,ring:'smash'},!!ST40.f);if(ST40.f)ST40.f.hint()}
+  if(!RG40.has('smash'))await talk([RING.smash.f]);await trDone(T,{...FRD.rw.leave,ring:'smash'},!!ST40.f);if(ST40.f)ST40.f.hint()}
  else if(s==9&&S.fl.tr=='f')await trAsk(T);
  else if(s==9)await talk(['화롱: 먼 길을 왔구나. 여기는 잠든 화산 속 불씨골, 잿불 부족의 마을이란다.','화롱: 밤이면 짐승들이 첫 불을 노린단다. 불지기 온이를 도와주면 고맙겠구나.']);
  else await talk([['','','화롱: 불지기 온이가 화로 곁에 있을 게다.','화롱: 온이가 말한 불씨 돌은 잿빛 들에 있단다.','화롱: 대장장이 모루에게 들렀느냐? 집 왼쪽에 있단다.','화롱: 불씨 개울은 잿빛 들 끝에 있다. 먹보 달팽이를 조심하거라.','화롱: 불숨 굴 안쪽으로 가 보거라. 약초를 넉넉히 챙기고.','화롱: 어서 온이에게 불숨을 가져다주거라!'][s]]);save()}
