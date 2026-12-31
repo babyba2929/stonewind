@@ -1,7 +1,8 @@
 // 처음부터 사람처럼 해 보며 화면에 뜨는 것(창, 알림, 받은 것, 대화)을 시간 차례로 적는다. 잔버그 찾기용 (12-31)
+// 뒤 이야기: SAVE=파일 끝날 때 저장을 남긴다, CONT=1 넘겨준 저장으로 이어서 한다(새 게임을 만들지 않는다), UNTIL='S.q>3' 이 참이면 끝낸다, BOOST=1 레벨을 올려야 하면 바로 올리고 능력치도 준다, K=2 두 배로 빠르게
 // EL=0 땅 1 물 2 불 3 바람, AQM=1 자동 진행(0 손으로), MAX=초, HUM=누르기 전에 쉬는 시간(ms), DBL=1 두 번씩 빠르게 누름, MIS=1 가끔 창을 그냥 닫거나 다른 단추를 누름, END=17 까지. 겹침·두 번 열림·오래 멈춤은 「!!」 로 적고 화면을 /tmp/sw/q_*.png 로 찍는다
 module.exports=async(ev,p,W)=>{const E=process.env,EL=+(E.EL||1),AM=+(E.AQM||0),MAX=+(E.MAX||240),HUM=+(E.HUM||350),t0=Date.now(),T=()=>((Date.now()-t0)/1000).toFixed(1);let sn=0;const shot=async n=>{const f=`q_${E.TAG||EL+'_'+AM}_${String(++sn).padStart(3,'0')}_${n}.png`;await p.screenshot({path:'/tmp/sw/'+f});return f};
- await ev(()=>{localStorage.clear();window.HERO_OFF=0;S=fresh();save();boot()});
+ if(!E.CONT)await ev(()=>{localStorage.clear();window.HERO_OFF=0;S=fresh();save();boot()});
  await ev(()=>{const L=window.__ev=[],P={},now=()=>performance.now(),V=e=>{if(!e||e.hidden||!e.isConnected)return 0;const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>4&&r.height>4&&s.visibility!='hidden'&&s.display!='none'&&+s.opacity>.05},tx=e=>(e.textContent||'').replace(/\s+/g,' ').trim().slice(0,70);
   const put=(k,v)=>{if(P[k]===v)return;P[k]=v;if(v!=null&&v!=='')L.push([now(),k,v]);else if(v==='')L.push([now(),k,'(닫힘)'])};let lastWin='',lastAt=0;
   setInterval(()=>{try{const w=$('win'),wo=V(w),h=w.querySelector('h2');put('창',wo?(h?tx(h):w.querySelector('.rs38')?'결과':w.querySelector('.gotb')?'받은 것':'이름 없음 '+tx(w)):P['창']==null?null:'');
@@ -12,7 +13,7 @@ module.exports=async(ev,p,W)=>{const E=process.env,EL=+(E.EL||1),AM=+(E.AQM||0),
   window.addEventListener('error',e=>L.push([now(),'오류',e.message]))});
  const flush=async()=>{const L=await ev(()=>__ev.splice(0));let b=0;for(const[t,k,v]of L){console.log(T(),k.padEnd(4),v);if(k=='!!'&&v!='(닫힘)'||k=='오류')b=1}if(b)console.log('      화면',await shot('bad'))};
  const nw=()=>p.evaluate(EL=>{const h=document.getElementById('nw38');if(!h)return 0;const g=[...h.querySelectorAll('.ft button')].pop(),q=[...h.querySelectorAll('button[aria-label$="올리기"]')].filter(b=>!b.disabled),c=[...h.querySelectorAll('.elc')];if(h.dataset.go){if(g.disabled&&c.length)c[EL].click();else if(g.disabled&&q.length)q[Math.random()*q.length|0].click();else g.click()}return 1},EL);
- for(let i=0;i<200;i++){await W(180);await nw();if(await ev(()=>S.hero.a.some(v=>v)&&!document.getElementById('nw38')))break}
+ if(!E.CONT)for(let i=0;i<200;i++){await W(180);await nw();if(await ev(()=>S.hero.a.some(v=>v)&&!document.getElementById('nw38')))break}
  await ev(()=>{S.bs=3});let idleT=0,sig='';
  while((Date.now()-t0)/1000<MAX){await W(HUM);await flush();if(await nw())continue;
   const g=await ev(()=>{const m=document.getElementById('gd39');if(!m||m.hidden)return null;const r=m.getBoundingClientRect(),many=m.classList.contains('mn');return[r.left+r.width/2,r.top+(many?r.height*.12:r.height/2),m.querySelector('b').textContent]});
@@ -24,5 +25,7 @@ module.exports=async(ev,p,W)=>{const E=process.env,EL=+(E.EL||1),AM=+(E.AQM||0),
     if(!$('win').hidden){if(!AQ.on){window.__w=(window.__w||0)+1;if(window.__w>6){const x=$('win').querySelector('.xbtn');if(x){__ev.push([0,'손으로 닫음',$('win').querySelector('h2')?.textContent||'']);x.click()}window.__w=0}}return}window.__w=0;
     if(AQ.on||mv||path.length||!$('menu').hidden)return;if(AM){$('goal').click();return}const P=aqMain();if(!P)return;if(P.hunt&&S.map==P.hunt)return hunt();const z=P.hunt||P.zone;if(z){const M=MAPS[z];return M.land?(q=>aqTo(null,q.x,q.y))(zonePt(z)):aqTo(z,M.exits[0].x,M.exits[0].y)}if(P.to){const n=P.to,m=Object.keys(MAPS).find(k=>!MAPS[k].land&&MAPS[k].npcs.includes(n))||null;if(S.map==(m||S.map)&&Math.max(Math.abs(n.x-S.x),Math.abs(n.y-S.y))==1+(n.big|0))return talkTo(n);aqTo(m,n.x,n.y,n)}},AM);
   const s=await ev(()=>[S.map,S.x,S.y,S.hero.lv,S.hero.xp,goal(),!!B,B&&B.r,$('log').textContent.slice(0,40),$('win').hidden].join());if(s!=sig){sig=s;idleT=Date.now()}else if(Date.now()-idleT>9000){console.log(T(),'!! 9초 넘게 그대로',s,await shot('stuck'));idleT=Date.now()}
-  if(await ev(E=>E>14?LRN39.list().every(q=>q[1])||S.q>3:!FR39.on()&&S.q>=2,+(E.END||14)))break}
- await flush();console.log('끝',T(),await ev(()=>[S.q,S.hero.lv,Object.keys(S.fl.gd||{}).join('.')].join(' ')))}
+  if(+E.BOOST){const m=await ev(()=>{const m=/레벨 올리기 \(Lv\d+\/(\d+)\)/.exec(AQ.txt||'');let r='';if(m&&!B&&mode=='map')while(S.hero.lv<+m[1]){gain(S.hero,need(S.hero.lv)-S.hero.xp);r='Lv'+S.hero.lv}for(const p of S.pets)while(!B&&p.lv<S.hero.lv-1)gain(p,need(p.lv)-p.xp);if(S.hero.pts&&!B&&$('win').hidden){const n=S.hero.pts;S.hero.pts=0;S.hero.a=S.hero.a.map((v,i)=>v+(n*[1,1.6,.8,.6][i]|0));S.hero.hp=st(S.hero).mhp;for(const p of S.pets)p.hp=st(p).mhp;save();hud()}return r});if(m)console.log(T(),'올림  ',m)}
+  if(E.UNTIL&&await ev(c=>!!eval(c),E.UNTIL))break;
+  if(!E.UNTIL&&await ev(E=>E>14?LRN39.list().every(q=>q[1])||S.q>3:!FR39.on()&&S.q>=2,+(E.END||14)))break}
+ await flush();if(E.SAVE)require('fs').writeFileSync(E.SAVE,await ev(()=>{save();return localStorage.getItem('stonewind-tribe-save-1')}));console.log('끝',T(),await ev(()=>[S.q,S.ch,S.fl.n4,S.hero.lv,Object.keys(S.fl.gd||{}).join('.')].join(' ')))}
