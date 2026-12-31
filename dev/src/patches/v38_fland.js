@@ -59,8 +59,13 @@ const cave=(id,w,h,seed,path,o)=>{const m=gen(w,h,seed,{grass:0,water:o.lava||0,
  put(M,'fv_channel',19.5,18.4,250,{oy:8,dd:-3});put(M,'fv_altar',18.4,11.4,176,{r:1.3});
  M.exits.push({x:3,y:19,to:'fr_roar',tx:31,ty:8,st38:1})}
 {const e=MAPS.fr_spring.exits[1];Object.assign(e,{to:'fr_river',tx:4,ty:6,lk:()=>did('f32')});delete e.lb}
+/* ----- 불메 ----- 싸움이 끝나면 엎드리고, 불을 돌려받은 뒤에는 잠들어 있다 */
+{const M=MAPS.fr_heart,F=()=>window.ST40&&ST40.f?ST40.f.fx:{},zz=()=>did('f3a')||!!F().sleep;M.ks39.push(...K(['bulme_lie','bulme_sleep']));for(let y=3;y<9;y++)for(let x=6;x<14;x++)if(M.m[y][x]==1&&Math.hypot((x-14.5)/13.6,(y-12)/11.2)<1)M.m[y][x]=0;
+ const e=dyn(M,FS40.pos.f3a[0][0],FS40.pos.f3a[0][1],()=>[zz()?'bulme_sleep':'bulme_lie',300],{oy:30});e.hd=()=>!(zz()||F().lie)}
 /* ----- 불씨골의 옛 벽화 ----- 옛 문 곁의 돌. 돌려주는 모습만 긁혀 있다가(f31), 불을 돌려준 뒤(f3a) 온전해진다 */
-{const V=MAPS.fr_vil;V.ks39=K(['fv_mural','fv_mural2']);dyn(V,30.2,24.2,()=>[did('f3a')?'fv_mural':'fv_mural2',170],{r:1.4})}
+{const V=MAPS.fr_vil;V.ks39=K(['fv_mural','fv_mural2']);dyn(V,30.2,24.2,()=>[did('f3a')?'fv_mural':'fv_mural2',170],{r:1.4});
+ // 바람도 없는데 우는 뼈 풍경: 문에 걸려 있다 (f3b)
+ V.ks39.push(...K(['fv_chime']));put(V,'fv_chime',29.2,29.2,58,{oy:-62,dd:.2});V.fr[V.fr.length-1].hd=()=>!did('f3a')}
 /* ----- 드나드는 길 ----- */
 {const A=MAPS.fr_ash;way(A,[[3,16],[3,3]],.6);for(let y=2;y<6;y++)for(let x=1;x<6;x++)if(A.m[y][x]==1)A.m[y][x]=0;A.exits.push({x:3,y:3,to:'fr_wood',tx:4,ty:20,lk:()=>did('f21'),msg:'북쪽 숲에서 까만 재가 날아온다. 아직은 갈 때가 아니다.'})}
 T.maps.push('fr_wood','fr_spring','fr_river','fr_roar','fr_heart'); // 강은 열린 채로 시작해 자리를 잡고(ST40.spot), 1초마다 이야기에 맞춰 막거나 연다
