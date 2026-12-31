@@ -26,7 +26,7 @@ T.N.ai_tailor.hide=()=>on()&&out('ai_tailor'); // 땅에 나와 있는 동안에
 /* ----- 이야기 ----- */
 const E=ST40.mk({k:'a',D:WS40,p:'w2',may:guest,svc:/무두|보따리/,field:/tailor/,keep:()=>['h_fr_oni','h_ai_sandeul','kongbat_f','dungji_a']});
 // 배: 바람 나루에서 불씨골과 돌바람으로 (손님만)
-T.sail=async auto=>{if(!guest())return false;if(auto){const P=E.leave&&E.leave();if(!P)return false;await flyTo(P.sail);return true}const e=did('w38')&&TR39.e?1:0;log('어디로 갈까?');const i=await choose([...(e?['뿌리터로 간다']:[]),'불씨골로 간다','돌바람 마을로 간다','더 있다 간다'])-e;if(i==-1)await flyTo(TR39.e.id,'');else if(i==0)await flyTo(TR39.f.id,'');else if(i==1)return false;else{S.x=S.fx=S.x-1}return true};
+T.sail=async auto=>{if(!guest())return false;if(auto)return FR39.auto();const q=await FR39.boat([...(did('w38')&&TR39.e?[[TR39.e.id,'뿌리터로 간다']]:[]),[TR39.f.id,'불씨골로 간다']]);if(q=='start')return false;if(q)await flyTo(q,'');else S.x=S.fx=S.x-1;return true};
 E.op.w38=()=>setTimeout(()=>{if(mode=='map')toast('바람 나루에서 뿌리터까지 갈 수 있다',3200)},2600);
 // 불의 부족 이야기가 끝나면 다음 할 일은 배를 타고 바람재로 가는 것
 ST40.f.leave=()=>guest()&&E.Q()?{to:T.N.fr_oni,txt:'배를 타고 바람재로 가기',gt:'배를 타고 바람재로 가기',sail:T.id,mk:[]}:null;ST40.f.op.f3b=()=>setTimeout(()=>{if(mode=='map')toast('잿빛 들의 배가 바람재까지 간다',3200)},2600);
