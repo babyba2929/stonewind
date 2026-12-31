@@ -14,7 +14,7 @@ for(const k in ES40.maps){const own=TOUGH[k],t={hp:ES40.tw[0],atk:ES40.tw[1],up:
  gate('ea_hill','ea_vale','e15','골짜기로 건너가는 뿌리 다리 앞이다. 아직 갈 일이 없다.');gate('ea_vale','ea_cave','e24','굴 앞이 조용하다. 아직 들어갈 일이 없다.');gate('ea_cave','ea_cave2','e26','굴 안쪽에서 흙이 우르르 쏟아진다. 아직 들어갈 수 없다.');const o0=T.open;T.open=k=>o0(k)&&(!guest()||(k=='ea_vale'?did('e15'):k=='ea_cave'?did('e24'):k=='ea_cave2'?did('e26'):1))}
 const on=()=>guest()&&!!ST40.e,out=k=>ST40.e.out(k),fx=()=>ST40.e?ST40.e.fx:{};
 /* ----- 뿌리터의 물건 ----- 씨앗 곳간은 누구에게나 보인다. 나머지는 손님에게만 */
-{const P=(k,h,v,w,o,f)=>{const[x,y]=vp(h,v);put(V,k,x,y,w,o);if(f)V.fr[V.fr.length-1].hd=()=>!f()};V.ks39=K(['es_store','es_basket','es_planks','es_mark']);
+{const P=(k,h,v,w,o,f)=>{const[x,y]=vp(h,v);put(V,k,x,y,w,o);if(f)V.fr[V.fr.length-1].hd=()=>!f()};V.ks39=(V.ks39||[]).concat(K(['es_store','es_basket','es_planks','es_mark','es_sprout','es_young']));
  P('es_store',5.9,.7,126,{r:.6,oy:10});P('es_basket',3.7,.9,46,{oy:4},on);P('es_planks',2,12,126,{oy:8,dd:-.6},()=>on()&&!did('e17')&&!fx().mark);P('es_mark',2.4,11.4,40,{oy:4},()=>on()&&(did('e17')||!!fx().mark))}
 // 도토리 언덕: 기운 받침대(e13 에서 고친다), 도담이 꽂아 둔 붉은 표시들(e17 뒤)
 {const M=MAPS.ea_hill,p=ST40.spot('ea_hill',.2);M.ks39=K(['es_prop','es_prop2','es_mark']);if(p){const e=dyn(M,p[0]-.8,p[1]-2,()=>[did('e13')||fx().prop?'es_prop2':'es_prop',128],{oy:8});e.hd=()=>!on()}
@@ -29,11 +29,17 @@ T.ob=T.ob||{};T.ob.dw40=(c,n,x,y)=>{if(!DW.p)DW.p=uiImg(EXTD+'pets/dwijip/play.w
  T.ob.wm40=(c,n,x,y,tm)=>{const st=!!fx().nose;if(CUST.o_ea_mush)A(c,'o_ea_mush',x+(st||reduce?0:Math.sin(tm/1100)*20),y+4-(st?10:reduce?0:Math.abs(Math.sin(tm/170))*4),.3)}}
 // 막아 세운 뒤(e26): 새 굴을 파다가, 버섯을 먹고 등을 비빈다
 {const p=ES40.pos.e26[0];dwij('ea_cave',p[0]+1.6,p[1]-.8,2,190,()=>!!fx().dig&&!fx().rub);dwij('ea_cave',p[0]+1.6,p[1]-.8,5,190,()=>!!fx().rub)}
+// 몽글밭: 도담의 밭 반대편을 신나게 판다(e33). 바위를 옮겨 놓은 뒤에는 볕 드는 데서 등을 비빈다(e36 뒤). 언덕에서는 가끔 코만 내민다(e38 뒤)
+{const now=()=>on()&&ST40.e.Q()?ST40.e.Q().id:'';dwij('ea_loam',21,16.6,2,184,()=>!!fx().dig2||on()&&did('e33')&&!did('e35')&&!/e36/.test(now()));dwij('ea_loam',40,12.6,6,196,()=>on()&&(did('e36')||!!fx().moved));
+ dwij('ea_hill',26.4,15.6,0,110,()=>on()&&did('e38')&&Math.floor(Date.now()/90000)%2==0);dwij('ea_loam',21,16.6,7,184,()=>on()&&did('e38')&&Math.floor(Date.now()/60000)%3==0)}
+/* ----- 볕 드는 자리와 첫 씨앗의 나무 ----- 가지를 내린 뒤(e37) 마을 한가운데에 밝은 빛 한 겹. 첫 씨앗(e38)은 싹에서 어린 나무로 자란다 */
+{const sun=()=>on()&&(did('e37')||!!fx().sun),SP2=[28.6,26.6];V.npcs.push({x:SP2[0],y:SP2[1]-1,n:'',ob:'sun40',v34:'ea_sun',hide:()=>!sun(),f(){}});T.ob.sun40=(c,n,x,y)=>{c.save();c.globalCompositeOperation='lighter';c.translate(x,y+16);c.scale(1,.5);const r=190,G=c.createRadialGradient(0,0,10,0,0,r);G.addColorStop(0,'rgba(255,226,140,.42)');G.addColorStop(.55,'rgba(255,214,120,.2)');G.addColorStop(1,'rgba(255,206,110,0)');c.fillStyle=G;c.beginPath();c.arc(0,0,r,0,7);c.fill();c.restore()};
+ dyn(V,SP2[0],SP2[1],()=>[did('e38')&&!fx().plant?'es_young':'es_sprout',did('e38')&&!fx().plant?96:44],{oy:4});V.fr[V.fr.length-1].hd=()=>!(on()&&(did('e38')||!!fx().sprout))}
 // 갈라진 흙과 마지막 웅덩이(e22), 굴 안쪽의 마른 뿌리 더미(e27)
 {const H=MAPS.ea_hill,D=MAPS.ea_cave2,s2=()=>on()&&did('e18');H.ks39.push(...K(['el_dry','el_pool']));put(H,'el_dry',13.4,13.4,150,{dd:-1.6,oy:14});H.fr[H.fr.length-1].hd=()=>!s2()||did('e38');put(H,'el_pool',23.2,16.2,150,{oy:18});H.fr[H.fr.length-1].hd=()=>!s2();
- clear(MAPS.ea_cave,20,5,2.6);clear(MAPS.ea_vale,33,9,3);clear(MAPS.ea_vale,17,12,2.4);clear(MAPS.ea_vale,27,12,2.4);clear(D,15,5,3);clear(D,22,10,2.4);D.ks39=K(['el_roots']);for(const[x,y,w]of[[23.4,9.4,140],[22.2,8.2,120],[24.4,10.8,120]]){put(D,'el_roots',x,y,w,{oy:14});D.fr[D.fr.length-1].hd=()=>!on()||did('e27')||!!fx().roots}}
+ clear(MAPS.ea_cave,20,5,2.6);clear(MAPS.ea_vale,33,9,3);clear(MAPS.ea_vale,17,12,2.4);clear(MAPS.ea_vale,27,12,2.4);clear(D,15,5,3);clear(D,22,10,2.4);D.ks39=(D.ks39||[]).concat(K(['el_roots']));for(const[x,y,w]of[[23.4,9.4,140],[22.2,8.2,120],[24.4,10.8,120]]){put(D,'el_roots',x,y,w,{oy:14});D.fr[D.fr.length-1].hd=()=>!on()||did('e27')||!!fx().roots}}
 /* ----- 온이와 산들, 도담 ----- 이야기에서 다른 자리에 나와 있으면 마을에는 없다. 다 끝나면(e38) 함께 떠난다 */
-{const a=man(V,'fr_oni',26,30,async()=>{await talk(['온이: 저게 전부 나무 한 그루라니, 봐도 봐도 안 믿겨.'])}),b=man(V,'ai_sandeul',29,25,async()=>{await talk(['산들: 꼭대기까지 올라가 보고 싶다!'])}),c=man(V,'ea_dodam',25,20,async()=>{await talk([did('e18')?'도담: …오늘은 콩굴이가 더 많이 팠어.':'도담: …응. 발밑 조심해.'])});
+{const a=man(V,'fr_oni',26,30,async()=>{await talk(['온이: 저게 전부 나무 한 그루라니, 봐도 봐도 안 믿겨.'])}),b=man(V,'ai_sandeul',30,24,async()=>{await talk(['산들: 꼭대기까지 올라가 보고 싶다!'])}),c=man(V,'ea_dodam',25,20,async()=>{await talk([did('e18')?'도담: …오늘은 콩굴이가 더 많이 팠어.':'도담: …응. 발밑 조심해.'])});
  a.hide=()=>!on()||did('e38')||out('fr_oni');b.hide=()=>!on()||did('e38')||out('ai_sandeul');c.hide=()=>!on()||did('e38')||out('ea_dodam')}
 // 콩굴이: 도담 곁에 붙어 다니는 작은 땅꼬마
 {const p0=person;person=function(c,x,y,dir,t,p,...r){if(c===g&&!B&&p&&p.k=='ea_dodam'){if(!CUST0.ttangkko_e)extNeed('ttangkko_e');else mon(c,'ttangkko_e',x-24,y+6,.5,1,t)}return p0(c,x,y,dir,t,p,...r)}}
@@ -42,9 +48,26 @@ T.ob=T.ob||{};T.ob.dw40=(c,n,x,y)=>{if(!DW.p)DW.p=uiImg(EXTD+'pets/dwijip/play.w
  for(const k in say){const n=T.N[k],f0=n.f;n.f=async function(){if(!on())return f0.apply(this,arguments);await talk(did('e38')&&ES40.later[n.n]||[say[k]]);if(k=='ea_keeper')await heal()}}
  let sd={};for(const k of['ea_smithw','ea_trader']){const n=T.N[k],f0=n.f;n.f=async function(){if(on()&&did('e38')&&sd[k]!=today()){sd[k]=today();await talk(ES40.later[n.n])}return f0.apply(this,arguments)}}}
 /* ----- 이야기 ----- */
-const E=ST40.mk({k:'e',D:ES40,p:'e2',may:guest,svc:/옹이|광주리/,keep:()=>['h_fr_oni','h_ai_sandeul','h_ea_dodam','kongbat_f','dungji_a','ttangkko_e']});
+T.N.ea_smithw.hide=()=>on()&&out('ea_smithw'); // 몽글밭에 나와 있는 동안에는(e36) 거기서 만들기와 강화를 해 준다
+const E=ST40.mk({k:'e',D:ES40,p:'e2',may:guest,svc:/옹이|광주리/,field:/ea_smithw/,keep:()=>['h_fr_oni','h_ai_sandeul','h_ea_dodam','kongbat_f','dungji_a','ttangkko_e']});
 // 굴길: 뿌리터에서 바람재, 불씨골, 돌바람으로 (손님만)
-T.sail=async auto=>{if(!guest())return false;if(auto){const P=E.leave&&E.leave();if(!P)return false;await flyTo(P.sail);return true}log('어디로 갈까?');const i=await choose(['바람재로 간다','불씨골로 간다','돌바람 마을로 간다','더 있다 간다']);if(i==0)await flyTo(TR39.a.id,'');else if(i==1)await flyTo(TR39.f.id,'');else if(i==2)return false;else{S.x=S.fx=S.x-1}return true};
+T.sail=async auto=>{if(!guest())return false;if(auto){const P=E.leave&&E.leave();if(!P)return false;await flyTo(P.sail);return true}log('어디로 갈까?');const w=did('e38')&&TR39.w?1:0,i=await choose([...(w?['물너울로 간다']:[]),'바람재로 간다','불씨골로 간다','돌바람 마을로 간다','더 있다 간다'])-w;if(i==-1)await flyTo(TR39.w.id,'');else if(i==0)await flyTo(TR39.a.id,'');else if(i==1)await flyTo(TR39.f.id,'');else if(i==2)return false;else{S.x=S.fx=S.x-1}return true};
+E.op.e38=()=>setTimeout(()=>{if(mode=='map')toast('뿌리터의 굴길에서 물너울까지 갈 수 있다',3200)},2600);
 // 바람의 부족 이야기가 끝나면 다음 할 일은 배를 타고 뿌리터로 가는 것
 ST40.a.leave=()=>guest()&&E.Q()?{to:T.N.fr_oni,txt:'배를 타고 뿌리터로 가기',gt:'배를 타고 뿌리터로 가기',sail:T.id,mk:[]}:null;
+/* ----- 하루 한 번 ----- 뒤집이를 만난 뒤(e26)에는 뒷정리, 첫 씨앗을 심은 뒤(e38)에는 작은 밭. 둘이 함께 나오지 않는다. 저장 S.fl.e2g 마친 날, e2gn 마친 수, e2gs 오늘 어디까지 [날, 단계, 센 수] */
+{const mhp=u=>st(u).mhp;{const sg=()=>{const q=S.fl.e2gs;return q&&q[0]==today()?q:[today(),0,0]},put2=(a,b=0)=>{S.fl.e2gs=[today(),a,b];save();hud();try{aqUI()}catch(e){}},no=()=>S.fl.e2gn|0,free=()=>S.fl.e2g!=today(),npc=n=>Object.values(T.N).find(p=>p.n==n),RW=[['meat',2],['big',1],['honey',1],['tonic',1]],rw=()=>({sh:6*Math.max(8,S.hero.lv),xp:Math.round(need(S.hero.lv)*.08),item:[RW[no()%RW.length]]}),
+  done=async L=>{await talk(L);S.fl.e2g=today();S.fl.e2gn=no()+1;delete S.fl.e2gs;E.pay(RW,no())},take=async L=>{if(!AQ.on){log(L[L.length-1]);if(L.length>1)await talk(L.slice(0,-1));log(L[L.length-1]);if(await choose(Object.assign(['맡는다'],{x:-1}))!=0)return false}else await talk(L);return true};
+ // 뒷정리: 뒤집이 때문에 놀란 짐승 셋을 이기거나 포획
+ const D=ES40.tidy,td=()=>D.list[no()%D.list.length],tidyOn=()=>on()&&did(D.from)&&!did(D.till)&&free(),n3=()=>Math.min(D.k,sg()[2]);
+ E.days.push({id:'tidy',busy:()=>sg()[1]>0,t:'옹이: '+D.n,d:'하루 한 번 뒤집이 때문에 놀란 짐승을 진정시킨다.',on:tidyOn,marks:()=>sg()[1]==1?[]:[[D.who,sg()[1]?'ready':'new']],plan:()=>{const s=sg()[1],q=td();return s==1?{hunt:q[1],mk:[],txt:`${SP[q[0]].n} 이기거나 포획하기 (${n3()}/${D.k})`}:{to:npc(D.who),txt:s?'옹이에게 돌아가기':'옹이에게 가기'}},rw,
+  meet:async n=>{if(n!=D.who)return false;const s=sg()[1],q=td();if(!s){if(await take([D.hi,`${SP[q[0]].n} · ${MAPS[q[1]].n}\n${q[2]}`])){put2(1);snd('buy')}return true}if(s==2){await done([D.bye]);return true}return false}});
+ const at=()=>tidyOn()&&sg()[1]==1&&S.map==td()[1]?td()[0]:'';
+ {const w0=wild;wild=function(M){const f=w0(M),k=at();if(!k||!f.length||f.some(u=>u.id==k)||Math.random()<.2)return f;const n=mk(k,f[0].lv);n.w=1;n.t=f[0].t;n.hp=mhp(n);f[0]=n;return f}}
+ {const b0=battle;battle=async function(f,b,o){const k=o&&o.id?'':at(),n=k&&Array.isArray(f)?f.filter(u=>u.id==k).length:0,r=await b0.apply(this,arguments);if(n&&r=='win'&&at()==k){const c=sg()[2]+n;put2(c>=D.k?2:1,c);setTimeout(()=>{if(mode=='map')toast(c>=D.k?'옹이에게 돌아가자.':`${SP[k].n} ${c}/${D.k}`,2400)},900)}return r}}
+ // 작은 밭: 재료 셋을 모아 오면 함께 돌본다. 땅의 부족 땅에서 이길 때마다 모자란 재료가 하나는 나온다
+ const B2=ES40.bed,bd=()=>B2.list[no()%B2.list.length],bedOn=()=>on()&&did(B2.from)&&free(),mats=()=>Object.keys(bd()[1]).map(m=>[m,Math.min(bd()[1][m],matN(m)),bd()[1][m]]),full=()=>mats().every(q=>q[1]>=q[2]),mt=()=>mats().map(([m,a,b])=>`${MAT[m].n} ${a}/${b}`).join(', ');
+ E.days.push({id:'bed',busy:()=>sg()[1]>0,t:'새움: '+B2.n,d:'하루 한 번 첫 씨앗 곁의 작은 밭을 돌본다.',on:bedOn,marks:()=>[[B2.who,!sg()[1]?'new':full()?'ready':'']].filter(q=>q[1]),plan:()=>{const s=sg()[1];return s&&!full()?{hunt:'ea_loam',mk:[],txt:`${bd()[0]} (${mt()})`}:{to:npc(B2.who),txt:s?'새움에게 돌아가기':'새움에게 가기'}},rw,
+  meet:async n=>{if(n!=B2.who)return false;const s=sg()[1],q=bd();if(!s){if(await take([B2.hi,`${q[0]} (${mt()})`])){put2(1);snd('buy');if(!full())return true}else return true}if(!full()){await talk([`새움: 오늘은 ${q[0]}예요. (${mt()})`]);return false}for(const m in q[1])S.mat[m]=matN(m)-q[1][m];snd('heal');await done([q[2],B2.bye]);return true}});
+ {const d0=dropRoll;dropRoll=function(f){const g=d0(f);if(bedOn()&&sg()[1]==1&&T.maps.includes(S.map)){const R=mats().filter(q=>q[1]<q[2]);if(R.length&&!R.some(q=>g[q[0]])){const k=R[0][0];g[k]=1;S.mat[k]=matN(k)+1}}return g}}}}
 }
