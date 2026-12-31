@@ -17,7 +17,7 @@ const T=trMk&&{k:'f',id:'fire',p:'fr',el:'불',nm:'불의 부족',vil:FRD.vil,vm
  open:k=>k=='fr_creek'?trS('f')>=5:/cave/.test(k)?trS('f')>=6:1,
  chief:'fr_elder',give:{wep:[`화롱: 벌써 정이 들었구나. 그런데 빈손으로 나설 셈이냐?`,`화롱: 첫 불에 그을려 단단하게 만든 나무 몽둥이란다. 이제 네가 쓰거라.`,`화롱: 장착하고 아래쪽 뼈 문을 나서면 잿빛 들이란다. 한 번 이기면 나에게 알려 주렴.`],arm:[`화롱: 첫 사냥에서 이겼다고? 장하구나!`,`화롱: 그런데 옷이 다 해졌구나. 잿불 부족은 첫 사냥을 마친 사냥꾼에게 가죽옷을 지어 준단다.`,`화롱: 입고 다시 나가 보거라. ${FRD.wins}번은 이겨 봐야 어엿한 사냥꾼이지.`]},
  ask:['화롱: 돌바람 마을까지 하얀 새가 데려다줄 게다. 떠날 준비가 되었느냐?','화롱: 준비가 되면 말하거라. 「새 석상」이나 잿빛 들 물가의 배로도 갈 수 있단다.'],
- first3:['돌바람 대륙의 돌바람 마을. 네 원소의 부족이 만나는 가운데 땅이다.','화롱 할머니의 말대로 이곳 하늘에도 붉은 산의 재가 날린다. 먼저 약초꾼을 찾아가 보자.','불의 땅에는 새 석상이나 메뉴의 「마을 이동」으로 언제든 돌아갈 수 있다.'],
+ first3:['돌바람 대륙의 돌바람 마을. 네 원소의 부족이 만나는 가운데 땅이다.','화롱 할머니의 말대로 이곳 하늘에도 붉은 산의 재가 날린다. 먼저 약초꾼을 찾아가 보자.','불의 땅에는 새 석상으로 언제든 돌아갈 수 있다.'],
  hello:['바다 건너 불의 땅. 잠든 화산의 품속에 불씨골이 있다. 오늘은 나루가 처음으로 사냥꾼의 길에 나서는 날이다.','먼저 화로 위쪽 큰 집 앞에 서 있는 족장 화롱을 찾아가 보자. 왼쪽 아래 둥근 패드를 밀거나 땅을 누르면 걸어간다.'],
  isl:{src:'assets/maps/fire_land.webp',x:.632,y:.7,z:.76,w:720,h:400,vil:[165,306],cave:[582,278],name:[385,378],at:{fr_vil:(x,y)=>[165+(x-y)*4.6,254+(x+y-36)*3],fr_ash:trAff([[3,18],[226,316]],[[36,21],[448,294]],[[27,7],[402,168]]),fr_creek:trAff([[3,8],[436,294]],[[36,8],[574,280]],[[20,0],[528,222]]),fr_cave:()=>[582,268],fr_cave2:()=>[592,228]}}},
  {mk0,put,man,way,ring,ob,inn,bird}=trMk(T),FRN=T.N,frS=()=>trS('f');
@@ -68,7 +68,7 @@ async function frElder(){const s=frS();
   await talk([S.fl.gl2?'화롱: 펫은 늘 네 곁에서 함께 싸운단다. 먼저 한번 쓰다듬어 주거라.':'화롱: 좋은 눈빛이구나. 나무 몽둥이와 가죽옷을 가방에 넣어 두었다. 둘 다 장착하고 나서거라.',S.fl.gl2?'화롱: 그러고 나면 다시 나에게 오너라. 줄 것이 있단다.':`화롱: 아래쪽 뼈 문을 나서면 잿빛 들이란다. ${FRD.wins}번만 이기고 돌아오너라.`]);S.fl.f0=1;S.fl.fw=0;save();tip('mark')}
  else if(s==1&&await LRN39.gift(T));
  else if(s==1){if((S.fl.fw|0)<FRD.wins)await talk([`화롱: 잿빛 들에서 늑돌이와 손발을 맞춰 보거라. (${S.fl.fw|0}/${FRD.wins})`]);else{await talk(['화롱: 벌써 이만큼 해냈구나! 장하다.','휘익… 화로의 불길이 갑자기 잦아들었다.','화롱: 이런, 첫 불이 약해지다니… 태어나 처음 보는 일이야. 불지기 온이에게 가 보거라. 화로 곁에 있을 게다.']);const r=S.fl.gl2?{sh:FRD.rw.hunt.sh}:FRD.rw.hunt;frUp(2,r);gotBar(r)}}
- else if(s==8){await talk(['화롱: 첫 불이 되살아났구나! 네가 해냈어, 나루야.','화롱: 하지만 불기운을 끌어간 것은 따로 있다. 붉은 산의 주인 타오름이 깨어나 온 땅의 불기운을 모으고 있어.','화롱: 바다 건너 돌바람 마을로 가거라. 네 원소의 부족이 만나는 곳이란다. 이 뼈창이 너를 지켜 줄 게다.',...(ST40.f?['화롱: 배는 열어 두었단다. 하지만 이 땅의 일부터 살펴 주겠니?']:[])]);
+ else if(s==8){await talk(['화롱: 첫 불이 되살아났구나! 네가 해냈어, 나루야.','화롱: 하지만 불기운을 끌어간 것은 따로 있다. 붉은 산의 주인 타오름이 깨어나 온 땅의 불기운을 모으고 있어.',`${FAR40.shut()?'화롱: 언젠가 바다 건너 돌바람 마을로 가야 한다. 네 원소의 부족이 만나는 곳이란다. 이 뼈창이 너를 지켜 줄 게다.':'화롱: 바다 건너 돌바람 마을로 가거라. 네 원소의 부족이 만나는 곳이란다. 이 뼈창이 너를 지켜 줄 게다.'}`,...(ST40.f?[FAR40.shut()?'화롱: 하지만 먼 길을 가려면 더 단단해져야지. 이 땅의 일부터 살펴 주겠니?':'화롱: 배는 열어 두었단다. 하지만 이 땅의 일부터 살펴 주겠니?']:[])]);
   if(!RG40.has('smash'))await talk([RING.smash.f]);await trDone(T,{...FRD.rw.leave,ring:'smash'},!!ST40.f);if(ST40.f)ST40.f.hint()}
  else if(s==9&&S.fl.tr=='f')await trAsk(T);
  else if(s==9)await talk(['화롱: 먼 길을 왔구나. 여기는 잠든 화산 속 불씨골, 잿불 부족의 마을이란다.','화롱: 밤이면 짐승들이 첫 불을 노린단다. 불지기 온이를 도와주면 고맙겠구나.']);
@@ -102,6 +102,6 @@ T.plan=s=>{const N=FRN,to=(n,txt,o)=>({to:n,txt,...o}),frWin=FR39.herd;switch(s)
   case 4:return to(N.fr_smithman,'대장장이 모루에게 가기');case 5:return frLeft('f0c')?{hunt:'fr_creek',txt:frWin('f0c','fr_creek')}:to(N.glut,'불씨 개울의 먹보 달팽이 쫓아내기',{boss:1});case 6:return frLeft('f0v')?{hunt:'fr_cave',txt:frWin('f0v','fr_cave')}:to(N.mother,'불숨 굴 안쪽 살펴보기',{boss:1});case 7:return to(N.fr_keeper,'온이에게 불숨 가져다주기');case 8:return to(N.fr_elder,'족장 화롱에게 알리기')}return null};
 T.made=frMade;FR39.guard=frGuard;T.day=()=>S.fl.fg!=today()?(frAway()?FRN.fr_smithman:FRN.fr_keeper).n:null;
 // 이야기를 마치면 잿빛 들의 배로 바람재에도 갈 수 있다
-T.sail=async auto=>{if(!ST40.did('f','f3b')||!TR39.a)return false;if(auto){const P=ST40.f.leave&&ST40.f.leave();if(!P)return false;await flyTo(P.sail);return true}log('어디로 갈까?');const i=await choose(['바람재로 간다','돌바람 마을로 간다','더 있다 간다']);if(i==0){await flyTo(TR39.a.id,'')}else if(i==1)return false;else{S.y=S.fy=S.y+1}return true};
+T.sail=async auto=>{if(!ST40.did('f','f3b')||!TR39.a)return false;if(auto)return FR39.auto();const q=await FR39.boat([[TR39.a.id,'바람재로 간다']]);if(q=='start')return false;if(q)await flyTo(q,'');else S.y=S.fy=S.y+1;return true};
 FR39.ready(T);
 }

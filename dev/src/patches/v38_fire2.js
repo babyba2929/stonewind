@@ -81,7 +81,7 @@ ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=
  // 끝말을 읽는 도중에 껐다 켜면 싸움을 다시 하지 않고 끝말부터 이어진다. 저장 S.fl[f2e] [번호, 땅, x, y]
  const Ke=K+'e';let busy=0;
  async function end(Q,lost){/* lost: 져도 이어지는 싸움(lose:1)에서 졌다. 끝말만 다르고 상은 같다 */if(!live(Q)||busy)return;busy=1;S.fl[Ke]=[Q.id,S.map,S.x,S.y,...(lost?[1]:[])];save();try{await play(Q,[...(lost&&Q.end2||Q.end),...(Q.after||[])]);if(Q.rs&&!(Q.rw&&Q.rw.ring&&RG40.has(Q.rw.ring)))await talk([Q.rs])/* 반지를 주며 하는 말 */}finally{busy=0}delete S.fl[Ke];if(Q.ty=='mat')for(const m in Q.need)S.mat[m]=matN(m)-Q.need[m];const go=!Q.sd&&(L[i()+1]||{}).go;if(!go)clear();const w=RG40.rw(E.rw(Q));if(Q.sd){setS(Q,3);delete X()[Q.id+'_']}else{S.fl[K]=i()+1;S.fl[Ks]=0;S.fl[Kp]=0}rwd(w);wearUp(w);snd('level');AQ.sig='';AQ.hit=0;/* 같은 사람이 바로 이어 싸움을 맡겨도 자동 진행이 멈추지 않게 */upd();if(E.op[Q.id])E.op[Q.id]();
-  if(Q.sd)return;const N=Q0();if(N&&N.go){/* 함께 있던 사람이 그 자리에서 바로 이어 맡긴다 */await sleep(reduce?80:700);await talk(N.ask);clear();if(live(N)&&!raw(N)){setS(N,1);setP(N,0);snd('buy');upd()}return}if(N)E.hint();else if(E.leave&&E.leave());else if(AQ.on)aqStop('다음 이야기는 곧 이어진다.');else setTimeout(()=>toast('다음 이야기는 곧 이어진다.',3000),2600)}
+  if(Q.sd)return;const N=Q0();if(N&&N.go){/* 함께 있던 사람이 그 자리에서 바로 이어 맡긴다 */await sleep(reduce?80:700);await talk(N.ask);clear();if(live(N)&&!raw(N)){setS(N,1);setP(N,0);snd('buy');upd()}return}if(N)E.hint();else if(E.leave&&E.leave());else{const m=E.fin&&E.fin()||'다음 이야기는 곧 이어진다.';if(AQ.on)aqStop(m);else setTimeout(()=>toast(m,3000),2600)}}
  setInterval(()=>{try{const e=S&&S.fl&&S.fl[Ke];if(!e||busy||mode!='map'||B||pending||mv||!$('win').hidden||!$('menu').hidden)return;const Q=[...L,...SD].find(q=>q.id==e[0]);if(!Q||!live(Q)){delete S.fl[Ke];return}(async()=>{mode='talk';ui();at40(e[1],e[2],e[3]);ST40.hush=0;await end(Q,e[4]);mode='map';ui();save();idle()})()}catch(x){}},700);
  /* ----- 사람 ----- 이야기를 맡기거나 끝내는 사람은 먼저 이야기부터 한다. 큰 이야기 → 작은 퀘스트 → 전에 하던 말과 일(화로, 만들기, 상점) */
  async function meet(n,Q){if(!Q)return false;const s=st0(Q);
@@ -96,7 +96,7 @@ ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=
  // 하루 한 번 하는 일(E.days): {id, t 이름, d 한 줄, on() 오늘 할 수 있나, marks() 느낌표, plan() 할 일, meet(이름) 말을 걸었을 때, rw() 상}. 부족마다의 모듈에서 넣는다(v38_wind2.js)
  const dayMeet=async(n,go)=>{for(const d of E.days)if(d.on()&&(!go||d.busy())&&await d.meet(n))return true;return false}; // 하던 심부름은 다른 이야기보다 먼저 받아 준다
  E.pay=(r,k)=>{rwd({sh:6*Math.max(8,S.hero.lv),xp:Math.round(need(S.hero.lv)*.08),item:[r[k%r.length]]});snd('level');upd()};
- const greet=async n=>await dayMeet(n,1)||await meet(n,Q0())||await meet(n,X0())||await dayMeet(n)||S.fl.tr==T.k&&!!Q0()&&n==T.N[T.chief].n&&await boat(Q0());
+ const greet=async n=>await dayMeet(n,1)||await meet(n,Q0())||await meet(n,X0())||await dayMeet(n)||S.fl.tr==T.k&&!!Q0()&&n==T.N[T.chief].n&&!FAR40.shut()&&await boat(Q0());
  // 족장: 배는 열려 있지만 먼저 이 땅의 일을 부탁한다
  async function boat(Q){log(o.stay);const c=await choose(['이 땅의 일을 한다','돌바람 마을로 간다']);if(c==1)await trAsk(T);else toast(`「${Q.t}」 ${goal(Q)}`,2600);return true}
  // 땅에 나와 있는 사람 {k 사람, z 땅, at [x,y], ids 그 이야기를 하는 동안}
@@ -145,7 +145,9 @@ ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=
 // 자동으로 하던 작은 퀘스트의 사람이 땅에 나가 있으면 「끝냈다」가 아니라 누가 없는지 알려 준다
 {const p0=aqPlan;aqPlan=function(){const r=p0.apply(this,arguments),j=AQ.job,E=ST40.at();if(!r||!r.stop||!E||!j||j.slice(0,2)!='k_')return r;const Q=E.SD.find(q=>'k_'+q.id==j),x=(S.fl[E.K+'x']||{});if(!Q||x[Q.id]==3)return r;const off=n=>{if(E.posted(n))return false;const p=Object.values(E.T.N).find(z=>z&&z.n==n);return!!(p&&p.hide&&p.hide())},n=[Q.who,...(Q.to||[]).map(t=>t[0])].find(off);return n?{stop:`지금은 ${n.split(' ').pop()} 없이 할 수 없다. 마을에 돌아오면 이어서 한다.`}:r}}
 if(typeof aqMat=='function'){const m0=aqMat;aqMat=function(m,txt){const E=ST40.at();if(!E)return m0.apply(this,arguments);const T=E.T,c=T.maps.includes(S.map)?S.map:T.vm,Q=[c],D=[];for(const k of Q){const A=MAPS[k].enc;if(A&&A.lv[0]<=S.hero.lv+2){const w=A.t.reduce((a,e)=>a+e[1],0),p=A.t.reduce((a,e)=>a+e[1]/w*((DROP[e[0]]||[]).filter(d=>d[0]==m).reduce((x,d)=>x+d[1],0)),0);if(p>0)D.push([p,k])}for(const e of MAPS[k].exits)if(T.maps.includes(e.to)&&!Q.includes(e.to)&&!(e.lk&&!e.lk()))Q.push(e.to)}D.sort((a,b)=>b[0]-a[0]);return D.length?{hunt:D[0][1],txt}:{stop:`${MAT[m].n}${j(MAT[m].n,'은','는')} 이 땅에서 나지 않는다. ${matWhere(m)}`}}}
-{const p0=FR39.plan;FR39.plan=()=>{const E=ST40.at();return E&&(E.plan()||E.leave&&E.leave())||p0()}}
+// 돌바람에 아직 못 가는 동안 지난 부족에 놀러 왔으면, 다음 할 일은 이야기가 남은 부족으로 돌아가는 것
+ST40.next=E=>{const X=ST40.A.find(X=>X!==E&&X.may()&&(X.Q()||X.leave&&(X.leave()||{}).hunt));if(!X)return null;const txt=`배를 타고 ${X.T.vil}로 가기`;return{to:X.T.N[X.T.chief],txt,gt:txt,sail:X.T.id,mk:[]}};
+{const p0=FR39.plan;FR39.plan=()=>{const E=ST40.at();return E&&(E.plan()||E.leave&&E.leave()||FAR40.shut()&&ST40.next(E))||p0()}}
 // 퀘스트 창의 「이야기」
 {const q0=qwMain;qwMain=function(){const E=ST40.at(),Q=E&&E.Q();if(!Q)return q0();return{t:Q.t,d:Q.d,g:E.goal(Q),r:E.rw(Q),c:`${E.T.nm} ${Q.c}장`,n:`${E.i()+1}/${E.D.list.length}`}}}
 /* ----- 불의 부족 ----- */
