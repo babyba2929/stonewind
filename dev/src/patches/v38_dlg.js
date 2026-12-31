@@ -52,5 +52,5 @@ talk=async function(lines){if(B){for(const l of lines){log(l);if(skipT)continue;
 /* ----- 자동 진행: 남은 시간 막대 ----- v35_quest.js 의 choose 가 넘기는 시간과 같은 셈(aqRead) */
 {const c0=choose;choose=function(opts,top){const p=c0(opts,top);if(AQ.on&&dlgOne()){const n=$('dn39');n.className='';void n.offsetWidth;n.style.setProperty('--t',aqRead()+'ms');n.className='t'}return p}}
 /* ----- 졌을 때 ----- 쓰러지면 자동이 모두 꺼지고 저장한 마을로 간다(v38_statue.js, 01-01 사용자. 「한 번 더 도전」과 「레벨 올리고 다시 도전」은 뺐다). 여기로 오는 것은 져도 잃는 것이 없는 싸움뿐: 세 번 내리 지면 자동 진행을 멈춘다 */
-function aqLose(){AQ.sig='';AQ.hit=0;AUTO.go=0;AQ.nx=performance.now()+1500;AQ.ls=(AQ.ls|0)+1;if(AQ.ls>=3)aqStop('여러 번 졌다. 장비와 펫을 살펴보고 다시 누르자.'+(S.hero.pts>0?` 쓰지 않은 능력치 점수 ${S.hero.pts}점이 있다.`:''))}
+function aqLose(){AQ.sig='';AQ.hit=0;AUTO.go=0;AQ.nx=performance.now()+1500;AQ.ls=(AQ.ls|0)+1;if(AQ.ls>=3)aqStop('여러 번 졌다. 장비와 펫을 살펴보고 다시 누르자.'+(S.hero.pts>0?` 올릴 수 있는 점수가 ${S.hero.pts}점 있다.`:''))}
 {const a0=aqStart;aqStart=function(){AQ.ls=0;return a0.apply(this,arguments)}}

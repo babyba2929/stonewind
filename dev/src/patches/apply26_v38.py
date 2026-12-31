@@ -217,7 +217,7 @@ rep("const eaOf=id=>{const s=SP[id]", "let eaOf=id=>{const s=SP[id]")
 
 # ---- 다른 사냥꾼들 (v38_crowd.js) ----
 rep(" spots(S.map).forEach(([x,y],i)=>{if(!grown(S.map,i))return;const[cx,cy]=iso(x,y);if(vis(cx,cy))L.push(", " CRW.draw&&CRW.draw(L,tm,vis);\n spots(S.map).forEach(([x,y],i)=>{if(!grown(S.map,i))return;const[cx,cy]=iso(x,y);if(vis(cx,cy))L.push(")
-rep(" if(n)return goTo(n.x,n.y,n);goTo(Math.round((wx/32+wy/16)/2)", " if(n)return goTo(n.x,n.y,n);if(CRW.tap&&CRW.tap(wx,wy))return;goTo(Math.round((wx/32+wy/16)/2)")
+rep(" if(n)return goTo(n.x,n.y,n);goTo(Math.round((wx/32+wy/16)/2)", " if(window.GD39&&GD39.tap&&GD39.tap(wx,wy))return;if(n)return goTo(n.x,n.y,n);if(CRW.tap&&CRW.tap(wx,wy))return;goTo(Math.round((wx/32+wy/16)/2)")
 rep("const exAct=(u,al)=>", "let exAct=(u,al)=>")
 rep("   else if(a.t=='guard'){snd('guard');", "   else if(a.t=='ph38')await ph38(u,a,tf);\n   else if(a.t=='guard'){snd('guard');")
 rep("if(!jo[0]&&!jo[1])BARS.push(()=>{bBar(u,b,foe,s);", "if(u.ci!=null&&!jo[0]&&u.hp>0)BARS.push(()=>label(g,u.name,b.x,b.y-74));\n  if(!jo[0]&&!jo[1])BARS.push(()=>{bBar(u,b,foe,s);")
@@ -378,7 +378,7 @@ one("function save(){if(noSave)return;", "function save(){if(noSave||window.LK38
 one("const end=async r=>{\n  if(B.test)", "const end=async r=>{\n  if(r!='win')await lookEnd(r);\n  if(B.test)")
 one("foes.forEach(f=>delete f.nick);B=null;", "await lookEnd(r);foes.forEach(f=>delete f.nick);B=null;")
 one("function charWin(tab0){if(mode!='map'||mv||pending)return;mode='menu';path=[];dest=null;ui();", "function charWin(tab0){if(!window.LK38){if(mode!='map'||mv||pending)return;mode='menu';path=[];dest=null;ui()}")
-one("const shut=()=>{const left=PD.some(x=>x);winShut();save();mode='map';idle();", "const shut=()=>{const left=PD.some(x=>x);if(window.LK38){winShut();window.LK38.end();if(left)toast('저장하지 않은 성장 점수는 그대로 남아 있다.');return}winShut();save();mode='map';idle();")
+one("const shut=()=>{const left=PD.some(x=>x);winShut();save();mode='map';idle();", "const shut=()=>{const left=PD.some(x=>x);if(window.LK38){winShut();window.LK38.end();if(left)toast('저장하지 않은 점수는 그대로 남아 있다.');return}winShut();save();mode='map';idle();")
 # 1장이 끝나기 전에는 알이 나오지 않는다 (v38_gift.js eggOK)
 one("else if(r<.94&&typeof eggAdd=='function'){", "else if(r<.94&&typeof eggAdd=='function'&&eggOK()){")
 one("if(B&&!B.test&&!B.opt.soft&&Math.random()<(EGG.drop||0)", "if(B&&!B.test&&!B.opt.soft&&eggOK()&&Math.random()<(EGG.drop||0)")
@@ -613,6 +613,7 @@ one(",{t:'방어',ic:'pguard'},{t:'교체',ic:'swap',dis:!others.length}]", ",{t
 one("if(jo[3]==3&&!mtd){window.HATK=0;person(g,x,y,0,tm,u.pal||PAL,false,HS,false,1,jo[4]>.12&&jo[4]<.88?'atk1':0)}", "if(jo[3]==3&&!mtd){window.HATK=0;person(g,x,y,0,tm,u.pal||PAL,false,HS,false,1,jo[4]>.12&&jo[4]<.88?'atk1':0)}else if(b.cs40>tm&&!mtd&&!reduce&&u.hp>0&&!(u.rm&&u.rm.hp>0)){window.HATK=0;CA=null;person(g,x,y,3,tm,u.pal||PAL,false,HS,false,-1,'atk1')}")
 # 반지의 기술은 v38_ring.js 가 맡는다
 one("else if(a.t=='skill'){const s=a.sk;if(s.heal){", "else if(a.t=='skill'){const s=a.sk;if(s.ring)await RG40.use(u,s,tf);else if(s.heal){")
+one("level:'성장 점수를 얻었습니다.", "level:'올릴 수 있는 점수를 얻었습니다.")
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from elem_text import elem_text
 s = elem_text(s)

@@ -111,7 +111,7 @@ const hgN=()=>on()&&!window.GDOFF?Math.max(1,S.fl.hgo|0):99,prog=()=>[S.q,S.ch,S
 /* ----- 살피기 ----- 0.4초마다 */
 let pg='';
 setInterval(()=>{try{if(!S||!S.fl)return;$('ui').classList.toggle('nc39',on()&&!window.GDOFF&&!LRN39.open('chat'));let d=$('menuB').querySelector('.mdot');const w=on()&&!!S.fl.mn;if(w&&!d){d=mkEl('i',null,'mdot');$('menuB').append(d)}if(d)d.hidden=!w;
- {const c=$('b0');let e=c&&c.querySelector('.mdot');const t=on()&&!!S.fl.ntt&&has('ttw');if(t&&!$('win').hidden&&$('win').querySelector('.tg38'))delete S.fl.ntt;if(c&&t&&!e){e=mkEl('i',null,'mdot');c.append(e)}if(e)e.hidden=!t}
+ {const c=$('b0');let e=c&&c.querySelector('.mdot');const t=on()&&!!S.fl.ntt&&has('ttw');if(t&&!$('win').hidden&&$('win').querySelector('.tg38'))delete S.fl.ntt;if(c&&t&&!e){e=mkEl('i',null,'mdot');c.append(e)}if(e)e.hidden=!t||S.hero.pts>0;if(window.PTDOT)PTDOT()}
  if(!on()||window.GDOFF)return;
  if($('gd5')&&$('win').hidden)$('gd5').remove();
  const fr=MAPS[S.map]&&MAPS[S.map].fr39;if(fr&&TR39[fr]){const V=S.fl.vt39||(S.fl.vt39={});if(!V[TR39[fr].id])V[TR39[fr].id]=1;if(!FR39.on()&&S.fl.tr==fr&&S.map==TR39[fr].vm&&moS().fly&&!S.fl.gdf){S.fl.gdf=1;save()}}

@@ -69,6 +69,8 @@ const ML=M.querySelector('b');let sig='';
 // 자동 진행이 배우기를 기다리는 중(WT.k)이면 자동 진행이 켜진 채로도 지도에서 가리킨다. WT.n 은 화면이 마지막으로 바빴던 때: 하나가 끝나고 숨을 둔다 (01-01 사용자: 창이 먼저 훅 뜨지 않게)
 const WT={k:'',at:0,n:0,on:0},wait=g=>AQ.on&&!AQ.job&&!!g&&WT.k==g.k,calm1=()=>{const t=performance.now();return t-WT.n>1000&&(!AQ.on||t-WT.at>600)};
 GD39.hold=e=>{if(!wait(pick1())||M.hidden)return false;const r=M.getBoundingClientRect();return e.clientX>r.left-22&&e.clientX<r.right+22&&e.clientY>r.top-22&&e.clientY<r.bottom+22}; // 가리킨 곳을 누른 것이면 자동 진행을 멈추지 않는다
+// 손가락이 사냥꾼을 가리킬 때는 바로 곁의 마을 사람보다 그 사냥꾼이 먼저 눌린다 (버그 44: 장인 옆에 선 사냥꾼을 누르면 제작 창이 열려 배우기가 멈췄다)
+GD39.tap=(x,y)=>{const g=pick1();if(!g||g.k!='inv'||M.hidden)return 0;const a=g.walk();if(!a||a.cx==null||Math.abs(x-a.cx)>26||y-a.cy>12||y-a.cy<-(a.H||70)-6)return 0;snd('tap');if(a.st=='walk')a.st='idle';g.go();return 1};
 // 여럿을 주면 모두를 한 테두리로 묶는다 (스크롤로 가려진 부분은 뺀다)
 const rcOf=L=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const e of L){const q=e.getBoundingClientRect(),z=e.closest('.sc'),k=z?z.getBoundingClientRect():null,l=Math.max(q.left,k?k.left:-1e9),t=Math.max(q.top,k?k.top:-1e9),r=Math.min(q.right,k?k.right:1e9),o=Math.min(q.bottom,k?k.bottom:1e9);if(r-l<4||o-t<4)continue;a=Math.min(a,l);b=Math.min(b,t);c=Math.max(c,r);d=Math.max(d,o)}return{left:a,top:b,right:c,bottom:d,width:c-a,height:d-b}};
 // 전투에서 상대가 서 있는 자리
