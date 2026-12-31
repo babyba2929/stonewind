@@ -6,6 +6,8 @@
    - 다섯 마리는 한꺼번에 덤벼든다 (pack38). 그래서 싸움이 짧다
    저장: S.fl.hg {사냥터: {w 이긴 횟수, b 우두머리를 쓰러뜨린 횟수}}, S.fl.hgw 사냥터에서 이긴 모든 횟수, S.fl.hgb 들어오기 전에 있던 자리 {m,x,y}, S.fl.hgs 안내한 가장 높은 사냥터
    레벨 한도는 V37.lvmax(120), 돌탑은 V35.towerMax(100층) */
+// 80레벨 전에는 사냥터가 없다. 80이 되고 돌바람에 있으면 열린다 (01-01 사용자)
+const HGLV=80,hgOK=()=>!!S&&!!S.hero&&S.hero.lv>=HGLV&&!frAt();
 const HG38=window.V38&&V38.ground||null,HGL=HG38?HG38.list:[],hgOf=k=>HGL.find(q=>q.id==k)||HGC.find(q=>q.id==k),hgHere=()=>MAPS[S.map]&&MAPS[S.map].hg?hgOf(S.map):null;
 const hgS=k=>{const A=S.fl.hg&&typeof S.fl.hg=='object'?S.fl.hg:(S.fl.hg={});return A[k]||(A[k]={w:0,b:0})};
 for(const q of HGL){const T=q.t.filter(e=>SP[e[0]]);if(!T.length)continue;const w=24,h=18,m=gen(w,h,q.seed,{grass:7,water:q.water==null?1:q.water,wall:.035,path:[[2,9],[9,9],[9,5],[16,5],[16,12],[21,12]]});for(let y=8;y<=10;y++)for(let x=2;x<=4;x++)if(m[y][x]!=4)m[y][x]=0;
@@ -59,7 +61,7 @@ function groundWin(){dlgOff();return new Promise(res=>{const shut=v=>{winShut();
  for(const q of HGL){if(!MAPS[q.id])continue;const ok=S.hero.lv>=q.lv[0]-2,s=(S.fl.hg||{})[q.id]||{w:0,b:0},c=mkEl('div',null,'hgc'+(q==best?' best':ok?'':' no')),pp=mkEl('div',null,'pp');for(const e of MAPS[q.id].enc.t.slice(0,5))pp.append(petMini(e[0],true,32));if(q==best)c.append(mkEl('em','추천'));
   c.append(mkEl('b',q.n),mkEl('small',`Lv${q.lv[0]}~${q.lv[1]} · 우두머리 ${s.w%HG38.bossAt}/${HG38.bossAt}${s.b?` · ${s.b}번 쓰러뜨림`:''}`),pp);const b=btn(here==q?'지금 여기':ok?'가기':`Lv${q.lv[0]-2}부터`,()=>{snd('tap');shut(q.id)},!ok||here==q);if(q==best&&here!=q)b.className='go';c.append(b);g.append(c);if(q==best)to=c}
  w.append(g);const a=mkEl('div',null,'acts');a.style.marginTop='8px';if(here)a.append(btn(here.cave?'굴 밖으로 나가기':'사냥터에서 나가기',()=>shut('out')));a.append(btn(`징표 바꾸기 (${matN('hmark')}개)`,()=>shut('mark')),btn('닫기',()=>shut()));w.append(a);if(to)setTimeout(()=>{try{w.scrollTop=Math.max(0,to.offsetTop-w.clientHeight/2+to.offsetHeight/2)}catch(e){}},30)})}
-async function groundGo(){const v=await groundWin();if(v=='mark')return markWin();if(v=='out'){setTimeout(()=>{if(mode=='map')hgLeave()},60);return}if(v)setTimeout(()=>{if(mode=='map'&&!B)hgEnter(v)},60)}
+async function groundGo(){if(!hgOK())return toast('사냥터는 80레벨이 되면 돌바람에서 갈 수 있다.',2600);const v=await groundWin();if(v=='mark')return markWin();if(v=='out'){setTimeout(()=>{if(mode=='map')hgLeave()},60);return}if(v)setTimeout(()=>{if(mode=='map'&&!B)hgEnter(v)},60)}
 // 사냥 징표를 장비와 알로 바꾸기
 function markWin(){dlgOff();return new Promise(res=>{let note='';const shut=()=>{winShut();save();hud();res()},draw=()=>{const w=winOpen('사냥 징표 바꾸기',1,shut),n=mkEl('p',note||`사냥터에서 이길 때마다 얻는 징표다. (가진 징표 ${matN('hmark')}개)`,'note');n.style.margin='0 46px 6px 0';if(note)n.style.color='#ffe066';n.setAttribute('role','status');w.append(n);const top=w.scrollTop;
   for(const[c,R]of HG38.trade){const g=(R.gear||[])[0],T=g&&g[0],k=g&&g[1];if(g&&(!GT[T]||!GT[T][k]))continue;const own=g&&gOwn(T,k),r=mkEl('div',null,'mkr'),t=mkEl('div'),lv=g?gLv(T,k):0;t.append(mkEl('b',g?GT[T][k].n:rw35Txt(R)),mkEl('small',g?`${gDesc(T,k)} · Lv${lv}부터`:R.d||''));t.firstChild.style.cssText="font-weight:400;font-family:'Jua',sans-serif;font-size:15.5px";
@@ -67,10 +69,10 @@ function markWin(){dlgOff();return new Promise(res=>{let note='';const shut=()=>
   const x=btn('닫기',shut);x.style.cssText='width:100%;margin-top:8px';w.append(x)};draw()})}
 if(HG38){// 메뉴와 「자동 이동」
  const box=$('menu').firstElementChild,ref=$('m5'),b=mkEl('button','사냥터');b.id='mhg';b.setAttribute('role','menuitem');b.onclick=()=>{snd('tap');menuShut();sys(groundGo)};box.insertBefore(b,ref);
- const a0=autoSet;autoSet=function(v,why){if(v&&!AUTO.on&&!B&&mode=='map'&&!pending&&!MAPS[S.map].enc&&S.pets.length){later(()=>sys(groundGo));return}return a0(v,why)};
+ const a0=autoSet;autoSet=function(v,why){if(v&&!AUTO.on&&!B&&mode=='map'&&!pending&&!MAPS[S.map].enc&&S.pets.length&&hgOK()){later(()=>sys(groundGo));return}return a0(v,why)};
  const q0=aqStart;aqStart=function(job){if(hgHere()&&!(window.LRN39&&LRN39.hgOn())&&!MAPS[S.map].base38&&mode=='map'&&!B&&!pending){hgLeave();setTimeout(()=>{if(mode=='map'&&!B)q0(job)},500);return}return q0(job)};
  // 알맞은 사냥터가 새로 열리면 알려 준다
- const i0=idle;idle=function(){i0();try{const q=hgBest();if(mode!='map'||!q||S.hero.lv<q.lv[0]||!S.pets.length||S.q<2||AUTO.on||AQ.on||(S.fl.hgs|0)>=q.lv[0])return;const first=!S.fl.hgs;S.fl.hgs=q.lv[0];if(hgHere())return;setTimeout(()=>{if(mode=='map'&&!B)toast(first?`레벨업 사냥터가 열렸다! 짐승이 다섯 마리씩 나온다.\n메뉴의 「사냥터」를 눌러 보자. (추천: ${q.n})`:`새 사냥터 「${q.n}」에 갈 수 있다. (메뉴 → 사냥터)`,4600)},first?9000:3200)}catch(e){}}}
+ const i0=idle;idle=function(){i0();try{const q=hgBest();if(mode!='map'||!q||!hgOK()||S.hero.lv<q.lv[0]||!S.pets.length||S.q<2||AUTO.on||AQ.on||(S.fl.hgs|0)>=q.lv[0])return;const first=!S.fl.hgs;S.fl.hgs=q.lv[0];if(hgHere())return;setTimeout(()=>{if(mode=='map'&&!B)toast(first?`레벨업 사냥터가 열렸다! 짐승이 다섯 마리씩 나온다.\n메뉴의 「사냥터」를 눌러 보자. (추천: ${q.n})`:`새 사냥터 「${q.n}」에 갈 수 있다. (메뉴 → 사냥터)`,4600)},first?9000:3200)}catch(e){}}}
 
 /* ----- 업적 ----- */
 if(HG38)ACH.push(['hg100','사냥터 단골','사냥터에서 100번 이기기',()=>S.fl.hgw|0,100],['hg1000','사냥터의 주인','사냥터에서 1000번 이기기',()=>S.fl.hgw|0,1000],['hgb','우두머리 사냥꾼','사냥터의 우두머리를 모두 쓰러뜨리기',()=>HGL.filter(q=>((S.fl.hg||{})[q.id]||{}).b>0).length,()=>HGL.length],['lv90','아흔 고개','나루의 레벨을 90까지 올리기',()=>S.hero.lv,90],['lv120','끝까지 자란 자','나루의 레벨을 120까지 올리기',()=>S.hero.lv,120]);
