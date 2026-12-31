@@ -1,6 +1,7 @@
 """오린 바람의 부족 이야기 그림(v23)을 ext/ 의 제자리에 넣고 resource-pack.json 에 적는다. 부른 이름만 넣는다. 짜임은 art_v21/put.py 와 같다
 쓰는 법: python3 dev/tools/art_v23/put.py /tmp/sw/cut23 <이름> [이름 …]   그다음 bake_ext.js 로 굽는다
 사람(byeori sandeul): npcs/ai_<이름>/idle.png 와 fight.webp. 물건(ak_ ar_): environment/ai_<이름>/main.png
+gureum: 구름뿔. pets/gureum/idle·attack·react.png (pets/bulme 와 같은 짜임, 발 자리 0.91)와 걷는 여덟 칸 pets/gureum/walk.webp (목록에 적지 않고 v38_wind2.js 가 하늘등에서만 받는다. 고개 숙인 두 칸은 react 에서 옮겨 둘째 장 nose.webp)
 floors: 바닥 넷을 네 변이 이어지는 무늬로 만들어 textures/ai3_*.jpg 에 (이끼 바위 moss, 다져진 흙 earth, 은백색 풀 reed, 잔돌 흙 grit). 이때는 <오린 폴더> 대신 원본 폴더를 준다"""
 import json,os,sys,cv2,numpy as np
 from PIL import Image
@@ -20,6 +21,12 @@ if sys.argv[2:]==['floors']:
     for i,(k,g,s) in enumerate([('moss',(.98,.95,.95),.72),('earth',(.95,.95,.95),.85),('reed',(1.0,.99,.98),.42),('grit',(.97,.97,.97),.8)]):
         a=soft(tile(im[i//2*h+3:(i//2+1)*h-3,i%2*h+3:(i%2+1)*h-3]),g,s);a=cv2.resize(np.tile(a,(3,3,1)),(1536,1536),interpolation=cv2.INTER_CUBIC)[512:1024,512:1024];cv2.imwrite(R+f'textures/ai3_{k}.jpg',a,[cv2.IMWRITE_JPEG_QUALITY,88]);print(k)
     raise SystemExit
+if 'gureum' in sys.argv[2:]:
+    P='pets/gureum/';os.makedirs(R+P,exist_ok=True)
+    for k in('idle','attack','react'): cv2.imwrite(R+P+k+'.png',cv2.imread(C+f'gureum_{k}.png',-1),[cv2.IMWRITE_PNG_COMPRESSION,9])
+    Image.open(C+'gureum_walk.png').save(R+P+'walk.webp','WEBP',quality=90,method=6);Image.open(C+'gureum_react.png').crop((1152,0,1536,768)).save(R+P+'nose.webp','WEBP',quality=90,method=6)
+    A=[.5,.91];S8=lambda act,d,f='react':{'file':P+f+'.png','rows':2,'cols':4,'action':act,'directions':d,'cellAnchor':A}
+    E.append({'id':'pets/gureum','name':'구름뿔','sheets':[{'file':P+'idle.png','layout':'dir8','action':'idle','directions':['sw','s','se','e','w','nw','n','ne'],'cellAnchor':A},S8('attack',['se','nw'],'attack'),S8('hit',['se','','','','nw','','','']),S8('death',['','se','se','','','nw','nw','']),S8('victory',['','','','se','','','','nw'])],'flip':False,'source':SRC,'license':LIC});sys.argv.remove('gureum')
 for k in sys.argv[2:]:
     a=cv2.imread(C+k+'.png',-1)
     if k in MAN:
