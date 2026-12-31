@@ -5,7 +5,7 @@ if(window.V38)V38.water={vil:'물너울',tribe:'물결 부족',pet:'neukdae_w',w
   wa_coral:{n:'산호 숲',lv:[3,6],n0:[1,3],t:[['sorakong_w',4],['gaegol_w',3],['bamtol_w',4],['ttangkko_w',3],['sutneogul_w',.8]]},
   wa_cave:{n:'달물 굴',lv:[5,7],n0:[1,2],t:[['kongbat_w',4],['sorakong_w',4],['ttangkko_w',3],['bamnun_w',1]]},
   wa_cave2:{n:'달물 굴 안쪽',lv:[6,7],n0:[1,3],t:[['kongbat_w',4],['bamnun_w',2],['neurit_w',2]]}},
- rw:{hunt:{gear:[['wep','axe']],item:[['herb',3]]},dam:{item:[['big',1]],sh:60},otter:{sh:150,item:[['big',2]],gear:[['acc','fern']]},make:{mat:[['flint',4],['cord',2]],sh:60},axe:{sh:50},fc:{sh:60,item:[['herb',2]]},fv:{sh:80,item:[['big',1]]},spring:{sh:100,item:[['herb',3],['tonic',1]]},leave:{sh:100,item:[['big',2]],gear:[['wep','spear']]}},
+ rw:{hunt:{sh:40,item:[['herb',3]]},dam:{item:[['big',1]],sh:60},otter:{sh:150,item:[['big',2]],gear:[['acc','fern']]},make:{mat:[['flint',4],['cord',2]],sh:60},axe:{sh:50},fc:{sh:60,item:[['herb',2]]},fv:{sh:80,item:[['big',1]]},spring:{sh:100,item:[['herb',3],['tonic',1]]},leave:{sh:100,item:[['big',2]],gear:[['wep','spear']]}},
  otter:{sp:'jogaesudal_w',lv:5,t:{hp:1.95,atk:.76}},sleeper:{sp:'dolmari_w',lv:7,t:{hp:2.4,atk:.93}},
  shop:{n:'망태',hi:'방금 건져 올린 물건이라 싱싱해요!',item:['herb','big','tonic'],wep:['axe','flintaxe'],arm:['hide','vinecoat']}};
 // 물너울 음악 (사용자가 고른 시안 3, 밝은 왈츠). 만드는 법은 dev/tools/music/water_town.py. 파일 끝에 처음 0.8초를 덧붙여 두어 ls 부터 len 만큼 되풀이하면 이음매가 없다

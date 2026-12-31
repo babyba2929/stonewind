@@ -101,7 +101,7 @@ async function aiElder(){const s=aiS();
  if(s==0){await talk(['높새: 후후, 왔구나 나루야! 오늘은 네가 사냥꾼이 되는 날이지.','높새: 우리 깃바람 부족은 「멈추지 않는 풍경」을 지켜 왔단다. 바람이 사는 한 저 소리는 끊긴 적이 없어.','높새: 이 늑돌이가 아침부터 네 곁을 떠나지 않더구나. 함께 가겠다는 뜻이지.']);await trPet(T);
   await talk([S.fl.gl2?'높새: 펫은 늘 네 곁에서 함께 싸운단다. 먼저 한번 쓰다듬어 주거라.':'높새: 좋은 눈빛이다. 나무 몽둥이와 가죽옷을 가방에 넣어 두었다. 둘 다 장착하고 나서거라.',S.fl.gl2?'높새: 그러고 나면 다시 내게 오너라. 줄 것이 있다.':`높새: 돌층계를 내려가 아래쪽 문을 나서면 깃털 언덕이다. ${AID.wins}번만 이기고 돌아오너라.`]);S.fl.f0=1;S.fl.fw=0;save();tip('mark')}
  else if(s==1&&await LRN39.gift(T));
- else if(s==1){if((S.fl.fw|0)<AID.wins)await talk([`높새: 깃털 언덕에서 늑돌이와 손발을 맞춰 보거라. (${S.fl.fw|0}/${AID.wins})`]);else{await talk(['높새: 벌써 이만큼 해냈구나! 장하다. 이제 몽둥이 대신 이 돌도끼를 쓰거라.','뚝… 쉬지 않고 울리던 풍경 소리가 갑자기 그쳤다.','높새: 바람이 멎다니… 평생 처음 겪는 일이다. 풍경지기 소슬에게 가 보거라. 바람개비 곁에 있을 거다.']);const r=S.fl.gl2?{gear:AID.rw.hunt.gear}:AID.rw.hunt;trUp(2,r);gotBar(r)}}
+ else if(s==1){if((S.fl.fw|0)<AID.wins)await talk([`높새: 깃털 언덕에서 늑돌이와 손발을 맞춰 보거라. (${S.fl.fw|0}/${AID.wins})`]);else{await talk(['높새: 벌써 이만큼 해냈구나! 장하다.','뚝… 쉬지 않고 울리던 풍경 소리가 갑자기 그쳤다.','높새: 바람이 멎다니… 평생 처음 겪는 일이다. 풍경지기 소슬에게 가 보거라. 바람개비 곁에 있을 거다.']);const r=S.fl.gl2?{sh:AID.rw.hunt.sh}:AID.rw.hunt;trUp(2,r);gotBar(r)}}
  else if(s==8){await talk(['높새: 풍경이 다시 우는구나! 네가 해냈다, 나루야.','높새: 하지만 바람에 실려 온 이 검은 재는 바다 건너 붉은 산의 것이다. 산의 주인 타오름이 깨어난 모양이야.','높새: 돌바람 마을로 가거라. 네 원소의 부족이 만나는 곳이란다. 이 뼈창이 너를 지켜 줄 거다.']);await trDone(T,AID.rw.leave)}
  else if(s==9&&S.fl.tr=='a')await trAsk(T);
  else if(s==9)await talk(['높새: 먼 길을 왔구나! 여기는 억새 언덕의 바람재, 깃바람 부족의 마을이란다.','높새: 풍경 소리를 들으며 푹 쉬다 가거라. 지친 몸이 금세 가벼워질 거다.']);
@@ -112,7 +112,7 @@ async function aiKeeper(){const s=aiS(),rest=async()=>{healAll();snd('heal');awa
  if(s==7){await talk(['소슬: 그 깃털 속에 든 게 「첫 바람」이에요? 바람개비에 달아 볼게요!','휘이잉! 커다란 바람개비가 힘차게 돌기 시작했다.','소슬: 살아났어요, 풍경이 다시 울어요! 그런데… 바람에 검은 재가 섞여 있어요. 어서 높새 족장님께 알려 주세요!']);snd('heal');trUp(8,AID.rw.wind);return}
  await talk([s<2?'소슬: 저는 풍경을 돌보는 소슬이에요. 다치면 언제든 오세요. 풍경 소리를 들으면 금방 나아요.':s<9?'소슬: 조심해서 다녀오세요. 바람개비는 제가 지키고 있을게요.':'소슬: 덕분에 풍경이 하루도 쉬지 않고 울어요. 한 곡 듣고 가세요!']);await rest()}
 // 만드는 것을 배우기 전(새 게임)에는 제작 창을 열지 않는다 (12-31)
-async function aiTailor(){if(LRN39.on()&&!window.GDOFF&&aiS()<4){await talk(['무두: 지금은 밧줄을 꼬느라 바빠. 때가 되면 무기 만드는 법을 가르쳐 줄게!']);return}if(aiS()==4){if(!S.fl.f0m&&!gOwn('wep','flintaxe')){await talk(['무두: 소슬이가 보냈다고? 어디 보자… 이 도끼로는 밧줄 하나 못 끊겠는데.','무두: 재료는 내가 줄게. 사냥꾼이라면 제 무기는 제 손으로 만들 줄 알아야지!']);S.fl.f0m=1;rwd(AID.rw.make);snd('buy');save();hud();gotBar(AID.rw.make);try{aqUI()}catch(e){}}if(!gOwn('wep','flintaxe'))await craftWin('무두','wep');mode='talk';ui();await aiMade();return}await forgeWin('무두')}
+async function aiTailor(){if(LRN39.on()&&!window.GDOFF&&aiS()<4){await talk(['무두: 지금은 밧줄을 꼬느라 바빠. 때가 되면 무기 만드는 법을 가르쳐 줄게!']);return}if(aiS()==4){if(!S.fl.f0m&&!gOwn('wep','flintaxe')){await talk(['무두: 소슬이가 보냈다고? 어디 보자… 그 무기로는 밧줄 하나 못 끊겠는데.','무두: 재료는 내가 줄게. 사냥꾼이라면 제 무기는 제 손으로 만들 줄 알아야지!']);S.fl.f0m=1;rwd(AID.rw.make);snd('buy');save();hud();gotBar(AID.rw.make);try{aqUI()}catch(e){}}if(!gOwn('wep','flintaxe'))await craftWin('무두','wep');mode='talk';ui();await aiMade();return}await forgeWin('무두')}
 // 부싯돌 도끼를 만들었으면 다음 이야기로 (퀘스트 칸에서 연 제작 창을 닫을 때도 부른다)
 async function aiMade(){if(aiS()!=4||!gOwn('wep','flintaxe'))return;await talk(['무두: 하하, 첫 솜씨치고 훌륭한걸! 그 도끼로 널을 몇 장만 다듬어 줘.','영차영차! 무두와 함께 끊어진 밧줄 다리를 다시 이었다.','무두: 메아리 벼랑에 너굴이 한 마리가 눌러앉았대. 우리가 모아 둔 깃털을 몽땅 제 둥지에 깔았지 뭐야.','무두: 사나워진 벼랑의 짐승 무리부터 몰아내고, 깃털도 찾아와 줘.']);trUp(5,AID.rw.axe);gotBar(AID.rw.axe)}
 const aiPiece=i=>aiS()==3?FR39.bit(i,['돌무더기에 걸린 풍경 조각을 찾았다!'],['풍경 조각을 모두 찾았다. 소슬에게 가져가자.']):0;

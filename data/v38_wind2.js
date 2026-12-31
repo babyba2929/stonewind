@@ -19,7 +19,7 @@ scene:{w14:[[0,'man','ai_tailor',0,0,['ai_hill',34,19.6]],[0,'go','ai_hill',33,2
  w34:[[0,'at',21,11],[0,'gone'],[0,'flag','run']],w35:[[2,'man','ai_tailor',0,0,['ai_hill',34,19.6]],[2,'mon','dotoram_a',.9,0,0,['ai_hill',34.8,18.4]],[2,'flag','cut'],[2,'go','ai_hill',33,21],[4,'go','ai_vil',17,28]],
  w36:[[0,'at',21,11],[0,'prop','ar_rope',56,-.2,1.6],[1,'man','ai_byeori',3.4,-.6],[3,'man','ai_tailor',0,0,['ai_ridge',18.8,14.4]],[5,'flag','cut']],
  w37:[[0,'at',21,11],[1,'flag','stop'],[2,'flag','nose'],[4,'flag','maru'],[5,'prop','ar_rope',56,2.2,-1],[7,'flag','leave'],[9,'mv','fr_oni',25.2,9.4]],
- w38:[[0,'flag','wind'],[3,'go','ai_vil',22,17],[9,'man','fr_maru_m',0,0,['fr_ash',25,9.8]],[9,'man','fr_garam',0,0,['fr_ash',26.2,8.8]],[9,'man','ai_byeori',0,0,['fr_ash',23.8,11]],[9,'go','fr_ash',25,10,1],[15,'go','ai_vil',22,17]]},
+ w38:[[0,'flag','wind'],[3,'go','ai_vil',22,18],[9,'man','fr_maru_m',0,0,['fr_ash',25,9.8]],[9,'man','fr_garam',0,0,['fr_ash',26.2,8.8]],[9,'man','ai_byeori',0,0,['fr_ash',26.8,10.4]],[9,'go','fr_ash',25,10,1],[15,'go','ai_vil',22,18]]},
 news:['gureum'],who:['높새','소슬','무두','보따리','팔랑','온이','산들','벼리','가람','마루','옛 목소리'],
 maps:{ // t 는 나오는 짐승과 비율
  ai_hill:{n:'깃털 언덕',lv:[30,33],t:[['dungji_a',4],['dotoram_a',4],['dodomong_a',4],['gaegol_a',2],['sutneogul_a',2]]},
