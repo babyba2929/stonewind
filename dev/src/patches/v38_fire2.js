@@ -65,7 +65,7 @@ ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=
  async function meet(n,Q){if(!Q)return false;const s=st0(Q);
   if(Q.ty=='talks'&&s==1){const k=Q.to.findIndex(q=>q[0]==n);if(k>=0&&!bit(Q,k)){await talk(Q.to[k][1]);rwd(Q.to[k][2]);snd('level');mark(k,Q);await back(Q);return true}}
   if(Q.who!=n)return false;
-  if(s==0){await talk(Q.ask);if(Q.sd&&!AQ.on){log(Q.ask[Q.ask.length-1]);if(await choose(['도와준다','다음에 한다'])!=0)return!/온이|모루|보따리/.test(n)}setS(Q,1);setP(Q,0);snd('buy');upd();if(Q.ty!='waves'&&st0(Q)!=2)return true}
+  if(s==0){await talk(Q.ask);if(Q.sd&&!AQ.on){log(Q.ask[Q.ask.length-1]);if(await choose(['도와준다','다음에 한다'])!=0)return!/온이|모루|보따리/.test(n)&&n!=T.N[T.chief].n}setS(Q,1);setP(Q,0);snd('buy');upd();if(Q.ty!='waves'&&st0(Q)!=2)return true}
   if(st0(Q)==2&&Q.back!==0){await end(Q);return true}
   if(Q.ty=='waves'){if(s==1&&!AQ.on){log(Q.ask[Q.ask.length-1]);if(await choose(['막아 낸다','준비하고 온다'])!=0)return true}await waves(Q);return true}
   await talk([Q.ask[Q.ask.length-1]]);return!/온이|모루|보따리/.test(n)}
@@ -85,7 +85,7 @@ ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=
  {const d0=dropRoll;dropRoll=function(f){const g=d0(f);if(ST40.at()===E)for(const Q of[Q0(),X0()])if(Q&&Q.ty=='mat'&&raw(Q)==1){const R=mats(Q).filter(q=>q[1]<q[2]).sort((a,b)=>a[1]/a[2]-b[1]/b[2]);if(R.length&&!Object.keys(Q.need).some(k=>g[k])){const k=R[0][0];g[k]=1;S.mat[k]=matN(k)+1}}return g}}
  /* ----- 오늘의 손님 ----- 하루 한 번, 화로 곁의 짐승 하나를 달랜다. 차례대로 돌아온다. 저장 S.fl[f2g] 만난 날, f2gn 만난 수 */
  const G=D.guest,gN=()=>(S.fl[Kg+'n']|0)%G.list.length,gOn=()=>!!G&&i()>=G.from&&S.fl[Kg]!=today();
- if(G){const n=E.guest={x:G.at[1],y:G.at[2],n:'오늘의 손님',get mon(){return G.list[gN()][0]},ms:1.35,lh:62,v34:'st_guest',hide:()=>!gOn(),f:async()=>{const q=G.list[gN()],r=G.rw[gN()%G.rw.length];await talk([G.hi]);if(!await soothe(q))return;await talk([G.bye]);S.fl[Kg]=today();S.fl[Kg+'n']=(S.fl[Kg+'n']|0)+1;rwd({sh:G.sh*Math.max(8,S.hero.lv),item:[r],xp:Math.round(need(S.hero.lv)*G.xp)});snd('level');upd()}};MAPS[G.at[0]].npcs.push(n)}
+ if(G){const n=E.guest={x:G.at[1],y:G.at[2],n:'오늘의 손님',get mon(){return G.list[gN()][0]},ms:1.15,lh:62,v34:'st_guest',hide:()=>!gOn(),f:async()=>{const q=G.list[gN()],r=G.rw[gN()%G.rw.length];await talk([G.hi]);if(!await soothe(q))return;await talk([G.bye]);S.fl[Kg]=today();S.fl[Kg+'n']=(S.fl[Kg+'n']|0)+1;rwd({sh:G.sh*Math.max(8,S.hero.lv),item:[r],xp:Math.round(need(S.hero.lv)*G.xp)});snd('level');upd()}};MAPS[G.at[0]].npcs.push(n)}
  /* ----- 할 일 ----- */
  const near=L=>L.map(n=>[S.map==frM(n)?Math.hypot(n.x-S.x,n.y-S.y):999,n]).sort((a,b)=>a[0]-b[0]).map(q=>q[1])[0]||null,frM=n=>T.maps.find(m=>MAPS[m].npcs.includes(n));
  const planOf=Q=>{const s=st0(Q),txt=`「${Q.t}」 ${goal(Q)}`,o={txt,gt:txt},who=k=>({...o,to:giver(Q),mk:[[Q.who,k]]});if(s==0)return{...who('new'),...(Q.ty=='waves'?{boss:1}:{})};if(s==2&&Q.back!==0)return who('ready');if(Q.ty=='waves')return{...who('new'),boss:1};
@@ -109,5 +109,5 @@ if(TR39.f&&window.FS40){const E=ST40.mk({k:'f',D:FS40,p:'f2',stay:'화롱: 배�
  E.op.f11=()=>{if(!S.fl.fg)LRN39.show({h:'새로 할 수 있는 일',ic:()=>uiIco('mat_cinder','',74),t:'첫 불 지키기',d:'하루 한 번, 온이에게 말을 건다'})};
  E.op.f13=()=>LRN39.show({h:'새로 할 수 있는 일',ic:()=>petMini(FS40.guest.list[0][0],true,84),t:'오늘의 손님',d:'하루 한 번, 화로 곁의 짐승을 달랜다'});
  // 숯콩이: 온이의 어깨에 앉은 파이어콩박쥐. 큰 이야기를 하는 동안 늘 함께 있다
- {const p0=person;person=function(c,x,y,dir,t,p,...r){p0(c,x,y,dir,t,p,...r);if(c===g&&!B&&p&&p.k=='fr_keeper'&&ST40.at()===E){if(!CUST0.kongbat_f){extNeed('kongbat_f');return}mon(c,'kongbat_f',x+E.bat[0],y+E.bat[1],E.bat[2],-1,t,false,true)}}};E.bat=[11,-52,.34]}
+ {const p0=person;person=function(c,x,y,dir,t,p,...r){p0(c,x,y,dir,t,p,...r);if(c===g&&!B&&p&&p.k=='fr_keeper'&&ST40.at()===E){if(!CUST0.kongbat_f){extNeed('kongbat_f');return}mon(c,'kongbat_f',x+E.bat[0],y+E.bat[1],E.bat[2],-1,t,false,true)}}};E.bat=[12,-43,.34]}
 }
