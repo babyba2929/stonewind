@@ -1,7 +1,7 @@
 // 불의 부족을 새 게임부터 이야기의 끝(30레벨쯤)까지 한 번에. s209_watch 로 하면서 이야기마다 레벨, 장비, 싸움을 적는다. AQM=1 자동 진행만 눌러서, AQM=0 손으로(처음 배우기가 끝나면 자동 진행과 자동 전투를 쓰지 않는다. 전투도 직접 「공격」만). PTS=1 이면 오른 능력치 점수를 지도에서 고르게 쓴다(없으면 하나도 안 쓴 사람). 오래 걸린다: LIMIT=3500 K=3
 // 마지막에 이야기별 표가 나온다: 시작 레벨, 걸린 시간(게임 시간), 전투 수, 진 수, 이긴 뒤 남은 체력의 가운데 값
 // TR=a 이면 불의 이야기를 끝낸 저장(30레벨, 그때 장비)에서 시작해 바람의 손님 이야기 끝까지. 땅(e)과 물(w)도 G 에 한 줄 넣어 쓴다. FROM=몇째 이야기부터, LV=레벨
-const G={a:{k:'a',lv:30,wep:'galespear',arm:'drakemail',acc:'steamshell',hat:'horn',shoe:'horn'}};
+const G={a:{k:'a',lv:30,wep:'galespear',arm:'drakemail',acc:'steamshell',hat:'horn',shoe:'horn'},e:{k:'e',lv:45,wep:'fossilblade',arm:'auroramail',acc:'aurorafeather',hat:'fur',shoe:'fur'}};
 module.exports=async(ev,p,W)=>{const E=process.env,K=+E.K||1,TR=E.TR||'f',FK={f:'f2',a:'w2',e:'e2',w:'s2'}[TR];Object.assign(E,{EL:'2',AQM:E.AQM||'1',MAX:E.MAX||'3400',HUM:E.HUM||'160',TAG:TR+'30_'+(E.AQM||'1')});
  if(TR!='f'){await require('./story_lib.js').start(ev,W,{...G[TR],i:+E.FROM||0,...(E.LV?{lv:+E.LV}:{})});E.CONT='1'}
  const END=await ev(TR=>ST40[TR].L.length,TR);E.UNTIL=E.UNTIL||`S.fl.${FK}>=${END}&&mode=="map"&&!B`;await ev(([a,b,c])=>{window.__tr=a;window.__fk=b;window.__end=c},[TR,FK,END]);
