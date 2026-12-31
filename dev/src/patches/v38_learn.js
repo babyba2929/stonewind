@@ -65,6 +65,8 @@ let ttS=null,evT=0,askN=0;for(const k in G)G[k].k=k;
 function gradeCard(w,p){let c=$('gd5');if(c)return c.querySelector('button');c=mkEl('div');c.id='gd5';const g=mkEl('div',null,'g');for(const k of['S','A','B','C','D']){const d=mkEl('div',null,k==grade(p)?'on':'');d.append(gr38(k));g.append(d)}const b=btn('알겠다',()=>{snd('tap');c.remove();GD39.seen=1;const x=$('win').querySelector('.xbtn');if(x)x.click()});c.append(mkEl('p','1레벨 짐승을 잡으면 S, A, B, C, D 가운데 하나가 나온다.'),g,mkEl('p','등급마다 성장률이 다르다. 높을수록 레벨이 오를 때 더 많이 강해진다.'),b);w.append(c);return b}
 function ask1(){if($('lf38')||$('got38')||!calm()||performance.now()<askN)return;const a=buddy();if(!a||!CRW.ask1)return;askN=performance.now()+3500;CRW.ask1(a.i,()=>{S.fl.gdr=1;save()})}
 LRN39.noask=()=>on()&&!window.GDOFF&&!has('req')&&LS2('req');const LS2=k=>lock(k)||GD39.cur()&&GD39.cur().k==k;
+// 초대를 배우는 동안에는 거절하지 않는다. 배우고 나면 명성에 따른다 (12-31)
+LRN39.sure=()=>{const c=on()&&!window.GDOFF&&!has('inv')&&GD39.cur();return!!c&&c.k=='inv'};
 // 칭호 탭과 이름 위의 리본, 기술 탭
 LRN39.tabs=L=>on()&&!window.GDOFF?L.filter(([k])=>!(k=='tt'&&lock('ttw')&&!(GD39.cur()||{k:''}).k.startsWith('ttw')||k=='sk'&&!S.fl.hs39)):L;LRN39.noTt=()=>on()&&lock('ttw');
 /* ----- 차례와 보상 ----- */

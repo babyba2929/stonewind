@@ -5,7 +5,7 @@
  const near=[2,-1,0,3,-3,1,-2,4,-4,0,2,-5,1,-1,5,3];
  W.crowd={list:N.map((n,i)=>({n,k:['hero2','hero3','hero4','hero5','hero'][i*7%5],...(i<near.length?{near:near[i]}:{lv:[3,6,9,13,17,22,27,32,38,44,50,56,62,68,75,82,88,94,99,104,109,113,116,118][i-near.length]})})),
   max:{town:5,field:3,cave:2},party:4,stay:[28,46], // 화면 가까이에 두는 사람 수, 파티에 부를 수 있는 사람 수(나까지 다섯), 파티에 머무는 전투 수
-  test:1, // 시험용(12-29 사용자 요청): 1 이면 파티원이 스스로 나가지 않고 초대를 무조건 바로 수락한다. 시험이 끝나면 0 으로 되돌린다
+  test:0, // 시험용 스위치. 1 이면 파티원이 스스로 나가지 않고 초대를 무조건 바로 수락한다. 시험이 끝나 껐다(12-31 사용자 결정)
   fame:{no:[.5,.38,.26,.15,.06,0],far:[6,8,10,13,17,22]}, // 명성 등급(떠돌이~돌바람의 전설)마다: 초대를 거절할 확률, 받아 주는 레벨 차이. 친구는 거절하지 않는다
   boss:1,boss2:2.3,add:1,                                   // 한 사람마다: 보스 체력이 더 늘어나는 비율(셋째, 넷째 사람은 boss2), 짐승이 더 나오는 수
   pets:[[1,['leaf','vine','fang','sand','swamp']],[12,['fang','brook','dino_blue','dino_brown','leafcrest','lion_green','tidehorn']],[28,['lion_red','lion_tawny','dino_red','flamecrest','emberhorn','jadehorn','icegator','frostmane']],[48,['snowtiger','silverhorn','frosthorn','aurorabird','shadefang','starhorn','amberneck']],[70,['moonmane','magmahorn','boltfang','primelion','skyfang','goldhorn','cloudcrest']]],
