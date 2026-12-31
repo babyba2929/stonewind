@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-31 00:23 KST';window.__FILES='1fcc4b3f2e'</script>
+<script>window.__BUILD='2026-12-31 09:27 KST';window.__FILES='1fcc4b3f2e'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -5174,6 +5174,9 @@ shopSlot=function(gr,ic,top,cnt,on,off,lab,f){const b=mkEl('button',null,'i38'+(
 shopSide=function(R,o){const B1=mkEl('div',null,'sc'),ac=mkEl('div',null,'ac');if(o.name){const hd=mkEl('div',null,'hd'),t=mkEl('div'),[a,...L]=(o.lines||[]).filter(Boolean);t.append(mkEl('b',o.name));if(a)t.append(mkEl('small',a));if(o.ic)hd.append(o.ic);hd.append(t);B1.append(hd);for(const l of L)B1.append(mkEl('p',l))}else if(o.empty)B1.append(mkEl('p',o.empty,'note'));if(o.note)B1.append(mkEl('p',o.note,'say'));
  for(const[t,f,dis]of o.btns||[])ac.append(btn(t,f,dis));if(!ac.children.length)ac.append(btn('닫기',o.shut));R.append(B1,ac)};
 
+/* ----- 창을 닫은 바로 뒤의 누름은 받지 않는다 ----- (12-31) ✕ 를 빠르게 두 번 누르면 두 번째가 창 뒤의 작은 지도나 단추를 눌러 엉뚱한 창이 떴다. 0.3초만 막고, 새로 열린 창 안은 그대로 눌린다 */
+{let t=0;const w=$('win');new MutationObserver(()=>{if(w.hidden)t=performance.now()}).observe(w,{attributes:true,attributeFilter:['hidden']});for(const n of['pointerdown','click'])stage.addEventListener(n,e=>{if(!e.isTrusted||performance.now()-t>300||w.contains(e.target)||B||pending)return;e.stopPropagation();e.preventDefault()},true)}
+
 /* ---------- v3.8 환생 ----------
    땅속 깊은 굴 10층의 굴 주인을 이기면 그 뒤에 문이 열리고 「환생의 방」으로 들어간다. 레벨이 V38.rebirth.lv 이상이면 제단에서 환생한다.
    - 나루만 레벨 1로 돌아간다. 레벨과 성장 점수로 올린 능력치의 rate(5분의 1)만큼을 점수로 영원히 물려받고, 할 때마다 쌓인다. 환생한 뒤 퍼센트로 다시 나눈다 (rbSplit). 펫, 장비, 스톤, 이야기, 명성은 그대로다
@@ -5287,7 +5290,8 @@ if(SKY){window.skyTalk=skyTalk;
    여기에 없는 방어구는 예전처럼 옷에 무늬를 입힌다. 내 주인공만 쓴다. 다른 사냥꾼까지 쓰면 메모리가 늘어난다. 자리는 tools/wear/wear_armor.py 가 만든다 */
 const WA38={bone:['a1'],fossilmail:['a1',[196,150,70]],drakemail:['a1',[190,62,38]],sandplate:['a1',[205,142,62]],galeplate:['a1',[112,140,148]],glacierplate:['a1',[84,160,232]],starmail:['a1',[122,88,222]],taesan_a:['a1',[150,142,110]],taesan_d:['a1',[190,40,66]],g80:['a1',[222,132,34]],g110:['a1',[108,56,200]],
  sunmail:['a2'],g95:['a2',[246,184,40]],godmail:['a2',[200,84,52]],auroramail:['a2',[136,92,236]],skymail:['a2',[74,176,112]],taesan_b:['a2',[140,188,66]],taesan_c:['a2',[236,100,40]],g65:['a2',[28,168,146]]};
-const WR38=window.WEAR38||null,WRL=new Map,WRM={},WRI=new Map,WSP=new Set(['spear','galespear','godspear','sunspear','auroraspear','byeorak_a','byeorak_b','byeorak_c','byeorak_d','harpoon','icicle','g65','g110']);let WRN=0;
+const WR38=window.WEAR38||null,WRL=new Map,WRM={},WRI=new Map,WUP=new Set(['club','axe','flintaxe','glacieraxe','staraxe','g80','blade','fangblade','fossilblade','frostblade','moonblade','sunblade','g95']), // 위로 드는 무기: 몽둥이, 도끼, 칼(창은 원래 세워 든다) (12-31 사용자)
+ WSP=new Set(['spear','galespear','godspear','sunspear','auroraspear','byeorak_a','byeorak_b','byeorak_c','byeorak_d','harpoon','icicle','g65','g110']);let WRN=0;
 const wrOK=k=>{const q=CUST0['h_'+k],b=EXT.bk&&EXT.bk['characters/'+k];return!!(WR38&&WR38[k]&&q&&q.ext&&b&&b.h==WR38[k].h&&LZ&&LZ['h_'+k]&&!LZ['h_'+k].raw&&q.fr.length==WR38[k].c.length)};
 // 가림판 읽기 (가림판만 고치면 g 를 올린다. 그림의 h 는 그대로라서 예전 것이 기억에 남아 있을 수 있다)
 function wrMask(k){return WRM[k]||(WRM[k]=(async()=>{const r=await fetch(`${EXTD}baked/wear_${k}.png?h=${WR38[k].h}&g=8`);if(!r.ok)throw new Error('wear');const b=await lzImg(await r.blob()),c=mkC(b.width,b.height),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);const W=b.width,H=b.height,o=new Uint8Array(W*H);for(let y=0;y<H;y+=64){const n=Math.min(64,H-y),d=x.getImageData(0,y,W,n).data;for(let k=0,j=y*W;k<d.length;k+=4,j++)o[j]=(d[k]>128?1:0)|(d[k+1]>128?2:0)|(d[k+2]>128?4:0)}c.width=c.height=1;b.close&&b.close();return{o,W}})().catch(()=>{WRM[k]=null;return null}))}
@@ -5312,13 +5316,13 @@ function wrDraw(L,i){const q=L.base,f=q.fr[i],[w,h]=[f[2],f[3]],o=mkC(w+WRP*2,h+
   for(let k=0;k<w*h;k++)if(m[k]&1){const X=k%w-X0,Y=(k/w|0)-Y0,s=Math.max(.2,Math.min(1.18,.45+.62*Math.max(d[k*4],d[k*4+1],d[k*4+2])/rf)),j=X>=0&&Y>=0&&X<W1&&Y<H1?(Y*W1+X)*4:-1;for(let t=0;t<3;t++)d[k*4+t]=Math.min(255,(j<0?cl.m[t]:T[j+t])*s)}}
  // 원래 돌칼을 지운다. 칼이 몸을 가리던 자리(m 3)는 둘레의 가장 가까운 빛깔로 메운다
  if((wi||bare)&&act<2){const F=[];for(let k=0;k<w*h;k++)if(m[k]&2){if((m[k]&3)==3)F.push(k);else d[k*4+3]=0}const N=F.map(k=>{const X=k%w,Y=k/w|0;for(let r=1;r<26;r++)for(const[a,b]of[[-r,0],[r,0],[0,-r],[0,r],[-r,-r],[r,-r],[-r,r],[r,r]]){const u=X+a,v=Y+b;if(u<0||v<0||u>=w||v>=h)continue;const j=v*w+u;if(!(m[j]&2)&&d[j*4+3]>200&&d[j*4]+d[j*4+1]+d[j*4+2]>150)return j}return-1});F.forEach((k,i)=>{const j=N[i];if(j<0)d[k*4+3]=0;else for(let t=0;t<4;t++)d[k*4+t]=d[j*4+t]})}
- b.putImageData(D,0,0);const sp=WSP.has(L.wep),[gx,gy,zz]=L.wep=='club'&&!act?L.k.startsWith('hero5')?[.35,.65,72]:[.28,.72,68]:WGP[L.wep]||(sp?WGP.sp:WGP.bl),z=zz*(L.k.startsWith('hero5')?1.14:1)*(q.H/180),dir=q.map[i],bk=dir=='n'||dir=='nw'||dir=='ne',mr=!sp&&(act==1?/w/.test(dir):hx<f[4]), // 도끼의 찍는 날이 땅 쪽(휘두르는 쪽)을 보게, 무기를 왼쪽으로 들면 자루를 축으로 뒤집는다
+ b.putImageData(D,0,0);const sp=WSP.has(L.wep),g0=WGP[L.wep]||(sp?WGP.sp:WGP.bl),[gx,gy,zz]=WUP.has(L.wep)&&!act?L.k.startsWith('hero5')?[.35,.65,g0[2]]:[.28,.72,g0[2]-3]:g0,z=zz*(L.k.startsWith('hero5')?1.14:1)*(q.H/180),dir=q.map[i],bk=dir=='n'||dir=='nw'||dir=='ne',mr=!sp&&(act==1?/w/.test(dir):hx<f[4]), // 도끼의 찍는 날이 땅 쪽(휘두르는 쪽)을 보게, 무기를 왼쪽으로 들면 자루를 축으로 뒤집는다
   wd=(px,py,a,up)=>{x.save();x.translate(WRP+px,WRP+py);x.rotate((a+45)*Math.PI/180);if(mr)x.transform(0,-1,-1,0,0,0);if(up){x.beginPath();x.moveTo(-z,-z);x.lineTo(z,z);x.lineTo(z,-z);x.closePath();x.clip()}x.drawImage(wi,-gx*z,-gy*z,z,z);x.restore()};
  if(!wi)x.drawImage(body,WRP,WRP);
  else if(act==2){const l=dir=='sw'||dir=='s'||dir=='w'||dir=='nw',px=(x0+x1)/2+(l?-14:14),py=(y0+y1)/2+14,a=l?-62:-118;if(!bk)wd(px,py,a);x.drawImage(body,WRP,WRP);if(bk)wd(px,py,a)}
  // 주먹을 지나는 무기: 자루 끝 쪽은 몸 뒤로, 머리 쪽은 앞으로, 그 위에 주먹
- else{const a=sp&&!act?hx<f[4]?-100:-80:L.wep=='club'&&!act?(k=>hx<f[4]?-90-k:k-90)(dir=='w'||dir=='e'?46:32):an;wd(hx,hy,a); // 몽둥이는 다리 쪽으로 늘어뜨리지 않고 위로 든다. 옆모습은 얼굴을 가리지 않게 더 눕힌다. 우루는 자루를 길게 남겨 원래 돌칼을 지운 자국을 덮는다 (12-31 사용자)
-x.drawImage(body,WRP,WRP);wd(hx,hy,a,L.wep=='club'&&!act&&L.k.startsWith('hero5')?0:1);const hc=mkC(w,h);hc.getContext('2d',{willReadFrequently:true}).putImageData(hand,0,0);x.drawImage(hc,WRP,WRP)}
+ else{const a=sp&&!act?hx<f[4]?-100:-80:WUP.has(L.wep)&&!act?(k=>hx<f[4]?-90-k:k-90)(dir=='w'||dir=='e'?46:32):an;wd(hx,hy,a); // 몽둥이는 다리 쪽으로 늘어뜨리지 않고 위로 든다. 옆모습은 얼굴을 가리지 않게 더 눕힌다. 우루는 자루를 길게 남겨 원래 돌칼을 지운 자국을 덮는다 (12-31 사용자)
+x.drawImage(body,WRP,WRP);wd(hx,hy,a,WUP.has(L.wep)&&!act&&L.k.startsWith('hero5')?0:1);const hc=mkC(w,h);hc.getContext('2d',{willReadFrequently:true}).putImageData(hand,0,0);x.drawImage(hc,WRP,WRP)}
  return o}
 /* 12-30 고침: 옷과 무기가 원래 그림으로 돌아갔다 오던 것.
    바탕 그림(CUST0.h_heroN)은 가벼운 묶음(전투 칸 없음)과 온전한 묶음이 서로 바뀔 수 있다. 예전에는 그때마다 모습을 버리고 새로 만들어서, 만드는 동안 원래 옷이 보이고 버린 모습은 메모리에 남았다.
@@ -5788,7 +5792,7 @@ let GOTT=0,GOTQ=null;function gotBar(r){const w=$('win');if(!w.hidden&&w.querySe
 {const r0=rwd;rwd=function(r){const t=r0(r);try{if(r)gotBar(r)}catch(e){}return t}}
 // ----- 스톤 글자를 그림으로 -----
 const STRE=/(?:가진 |맡긴 )?스톤 ?([+-]?\d[\d,]*)개?|([+-]?\d[\d,]*) ?스톤/,STHV=/ ?\(가진 스톤 (\d[\d,]*)\)/;
-function stWrap(n){let m;if(n.nodeValue&&STHV.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(STHV,'');const t=n.nodeValue;if(!t||t.indexOf('스톤')<0||!(m=STRE.exec(t))||!UISK.stone)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/.test(p.nodeName))return;const f=document.createDocumentFragment(),i=mkEl('img');i.src=UISK.stone.src;i.alt='스톤 ';i.className='stic';i.draggable=false;const pre=t.slice(0,m.index)+(/^맡긴/.test(m[0])?'맡긴 ':''),post=t.slice(m.index+m[0].length);if(pre)f.append(pre);const s=mkEl('span',null,'sw');s.append(i,m[1]||m[2]);f.append(s);const q=post?document.createTextNode(post):null;if(q)f.append(q);p.replaceChild(f,n);if(q)stWrap(q)}
+function stWrap(n){let m;if(n.nodeValue&&STHV.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(STHV,'');const t=n.nodeValue;if(!t||t.indexOf('스톤')<0||!(m=STRE.exec(t))||!UISK.stone)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/.test(p.nodeName))return;const f=document.createDocumentFragment(),i=mkEl('img');i.src=UISK.stone.src;i.alt='스톤 ';i.className='stic';i.draggable=false;const pre=t.slice(0,m.index)+(/^맡긴/.test(m[0])?'맡긴 ':''),post=t.slice(m.index+m[0].length).replace(/^[을를](?=[ .,!])/,'');if(pre)f.append(pre);const s=mkEl('span',null,'sw');s.append(i,m[1]||m[2]);f.append(s);const q=post?document.createTextNode(post):null;if(q)f.append(q);p.replaceChild(f,n);if(q)stWrap(q)}
 function stScan(r){if(r.nodeType==3)return stWrap(r);if(r.nodeType!=1||!r.textContent.includes('스톤'))return;const w=document.createTreeWalker(r,4),L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(stWrap)}
 new MutationObserver(M=>{for(const m of M){if(m.type=='characterData')stScan(m.target);else for(const n of m.addedNodes)if(n.parentNode)stScan(n)}}).observe($('ui'),{childList:true,subtree:true,characterData:true});
 // ----- 이벤트 창 -----
@@ -7842,8 +7846,10 @@ GD39.lockA=lockA;GD39.hand=hand;GD39.lock=lock;
 // 새 게임이면 처음부터 배운다
 {const n0=newGo;newGo=async function(need,ready){const f=!window.GDOFF&&S.q==0&&!S.fl.st0&&!S.pets.length&&S.hero.lv==1&&!S.fl.rb,r=await n0(need,ready);if(f&&(need.includes('el')||need.includes('st'))){S.fl.gl=1;S.fl.gl2=1;S.ao.bt=0;save();try{aqUI()}catch(e){}}return r}}
 /* ----- 끝내기 ----- */
-function fin(g){(S.fl.gd=S.fl.gd||{})[g.k]=1;CUR=null;if(g.k=='auto'&&S.fl.aq0)S.fl.aq0[0]=1;const r=S.fl.gl2&&GD39.rw2&&g.k in GD39.rw2?GD39.rw2[g.k]:FRD.gd[g.k],w=r?{...r,xp:Math.round(need(S.hero.lv)*FRD.gxp)}:null;snd('level');const now2=S.fl.gl2&&w;if(now2)rwd(w);save(); // 새 차례에서는 상을 바로 넣는다(다음 할 일이 그 물건을 장착하는 것이라서). 보여 주는 것은 창이 닫힌 뒤
- const shut=()=>{const x=$('win').querySelector('.xbtn');if(!$('win').hidden&&x)x.click()};setTimeout(()=>{shut();if(w){if(!now2)rwd(w);save();hud();if(S.fl.gl2&&w.gear&&GD39.big)GD39.big(w);else gotBar(w)}if(g.fin)try{g.fin()}catch(e){console.warn('guide',e)}try{aqUI()}catch(e){}},g.k=='pet'?60:750)}
+let FIN=0;GD39.fin=()=>FIN>performance.now();GD39.busy=()=>GD39.fin()||!!(window.LRN39&&LRN39.busy&&LRN39.busy());
+function fin(g){const op=!$('win').hidden,ms=g.k=='pet'?60:750;FIN=performance.now()+ms+120; // 마무리하는 동안에는 다음 창을 열지 않는다. 전에는 자동 진행이 다음 창을 먼저 열고 여기서 그 창을 닫아, 펫 창이 두 번 떴다(12-31)
+ (S.fl.gd=S.fl.gd||{})[g.k]=1;CUR=null;if(g.k=='auto'&&S.fl.aq0)S.fl.aq0[0]=1;const r=S.fl.gl2&&GD39.rw2&&g.k in GD39.rw2?GD39.rw2[g.k]:FRD.gd[g.k],w=r?{...r,xp:Math.round(need(S.hero.lv)*FRD.gxp)}:null;snd('level');const now2=S.fl.gl2&&w;if(now2){window.GOTX=1;try{rwd(w)}finally{window.GOTX=0}}save(); // 새 차례에서는 상을 바로 넣는다(다음 할 일이 그 물건을 장착하는 것이라서). 보여 주는 것은 창이 닫힌 뒤
+ const shut=()=>{const x=$('win').querySelector('.xbtn');if(!$('win').hidden&&x)x.click()};setTimeout(()=>{if(op)shut();if(w){if(!now2)rwd(w);save();hud();if(S.fl.gl2&&w.gear&&GD39.big)GD39.big(w);else gotBar(w)}if(g.fin)try{g.fin()}catch(e){console.warn('guide',e)}try{aqUI()}catch(e){}},ms)}
 // 전투로 배우는 것: 첫 전투를 이기기, 함께 공격하기
 {const b0=battle;battle=async function(f,b,o){if(lockA())S.ao.bt=0;const a=!(o&&o.id)&&GD39.is('atk'),a2=!(o&&o.id)&&GD39.is('atk2'),r=await b0(f,b,o);if(a&&r=='win'){S.fl.gda=1;save()}if(a2&&r=='win'){S.fl.gda2=1;save()}return r}}
 {const g0=gang;gang=async function(us,t){if(!S.fl.gdg&&GD39.is('gang')&&us.some(u=>u.hero)){S.fl.gdg=1;toast(`함께 공격! 함께 잡으면 경험치 ×${window.V38&&V38.gangXp||1.2}`,2800)}return g0(us,t)}}
@@ -7870,7 +7876,7 @@ function show(el,t){const many=Array.isArray(el);if(!el||!(many?el[0]:el)?.isCon
 function tick(){try{if(!S||!S.fl||!ON()||window.BAKE38)return show(null);const g=pick1();if(CUR&&CUR!==g)CUR=null;if(!g)return show(null);if(!CUR){CUR=g;GD39.seen=0;aqUI()}
   if(g.done()&&!B&&!pending)return show(null),fin(g);
   if(!$('menu').hidden&&g.mn&&!B)return show(MBOX.querySelector(`[data-m=${g.mn}]`),'여기!');
-  if(document.getElementById('nw38')||!$('menu').hidden||$('fr39').classList.contains('on'))return show(null);
+  if(document.getElementById('nw38')||!$('menu').hidden||$('fr39').classList.contains('on')||!B&&$('win').hidden&&GD39.busy())return show(null);
   if(B){if(!pending||B.boss)return show(null);if($('got38'))$('got38').remove();const bt=t=>qa($('btns'),'button').find(b=>T1(b).startsWith(t)&&!b.disabled)||null,pt=!!(B.cur&&!B.cur.hero);
    if(g.inB){const a=g.inB(bt,pt);return show(a&&a[0],a&&a[1])}
    if(g.k=='cap')return B.tg&&!B.mm39?show(foeR(B.tg[0]),'이 짐승!'):show(bt('포획'),'포획!');
@@ -7888,7 +7894,12 @@ setInterval(tick,200);
 {const g0=goal;goal=function(){const p=!FRo()&&ON()&&GD39.now();return p?p.txt:g0()}}
 {const l0=landGuide;landGuide=function(){const p=!FRo()&&ON()&&GD39.now();return p?p.hunt?S.map==p.hunt?null:zonePt(p.hunt):null:l0()}}
 // 자동 진행 중이면 창을 열어 주고 기다린다. 두 번 열어 주어도 안 하면 멈춘다
-{let k='',n=0;const s0=aqStep;aqStep=function(tm){if(tm<AQ.nx||!$('menu').hidden||!$('win').hidden)return;const p=!AQ.job&&GD39.now();if(!p||p.hunt||p.to)return s0(tm);if(has(p.gd.k))return;if(k!=p.gd.k){k=p.gd.k;n=0}AQ.txt=p.txt;aqUI();AQ.nx=tm+900;if(!p.gd.stay&&n++>=2){n=0;return aqStop(p.txt+'. 반짝이는 곳을 눌러 보자.')}AUTO.go=0;p.gd.go()}}
+{let k='',n=0,wo=0;const s0=aqStep;aqStep=function(tm){if(!$('win').hidden){wo=1;return}if(wo){wo=0;AQ.nx=Math.max(AQ.nx||0,tm+(GD39.now()&&!AQ.job?1500:0))} // 창이 막 닫혔으면 끝난 것이 적힐 틈을 준다(파티 초대는 대답이 조금 늦게 온다). 안 그러면 같은 창을 또 연다
+  if(tm<AQ.nx||!$('menu').hidden)return;const p=!AQ.job&&GD39.now();if(!AQ.job&&GD39.busy())return;if(!p||p.hunt||p.to)return s0(tm);if(has(p.gd.k)||p.gd.done())return; // 다 했으면 마무리(tick)를 기다린다. 창을 다시 열지 않는다
+  if(k!=p.gd.k){k=p.gd.k;n=0}AQ.txt=p.txt;aqUI();AQ.nx=tm+900;if(!p.gd.stay&&n++>=2){n=0;return aqStop(p.txt+'. 반짝이는 곳을 눌러 보자.')}AUTO.go=0;p.gd.go()}}
+// 「자동」과 퀘스트 칸은 켜고 끄는 단추라, 빠르게 두 번 누르면 켜졌다가 바로 꺼졌다. 0.45초 안의 두 번째는 받지 않는다 (12-31)
+{let t=0;$('goal').addEventListener('click',e=>{const n=performance.now();if(n-t<450){e.stopImmediatePropagation();e.preventDefault();return}t=n},true)}
+{const a0=window.apTap;let t=0;window.apTap=function(){const n=performance.now();if(n-t<450)return true;t=n;return a0?a0():false}} // autoTap 이 맨 먼저 묻는다
 /* ----- 포획 배우기 ----- 자동 전투를 잠깐 멈춰 직접 「포획」을 누르게 한다 (하던 저장의 자동 진행이면 알아서 포획한다) */
 {const h0=autoHero;autoHero=function(al){if(GD39.cap()&&!B.boss&&S.pets.length<5){const f=[...al].sort((a,b)=>capRate(b)-capRate(a))[0];if(f)return{t:'cap',tg:f}}return h0(al)}}
 {const a0=autoMeet;autoMeet=async function(foes,boss){if(!boss&&!(AQ.on&&!new1())&&!B.test&&(GD39.cap()||GD39.is('gang'))&&autoOn()){B.man=1;ui()}return a0(foes,boss)}}
@@ -8139,7 +8150,10 @@ const calm=()=>mode=='map'&&!B&&!pending&&$('win').hidden&&$('menu').hidden&&!re
 #ui.nc39 #cr38{display:none!important}#menuB .mdot{position:absolute;right:1px;top:1px}
 #gd5{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;width:min(430px,92%);box-sizing:border-box;padding:14px 18px;border-radius:14px;background:rgba(38,23,13,.985);border:2px solid #ffd257;box-shadow:0 6px 26px rgba(0,0,0,.7);display:grid;gap:10px;justify-items:center;text-align:center;color:#fff3da;font:400 15.5px/1.45 'Jua',sans-serif;word-break:keep-all}#gd5 p{margin:0}#gd5 .g{display:flex;gap:8px}#gd5 .g>div{width:52px;height:52px;display:grid;place-items:center;border-radius:11px;background:rgba(0,0,0,.35);border:2px solid rgba(201,162,94,.4)}#gd5 .g>div.on{border-color:#ffe066;box-shadow:0 0 12px 2px rgba(255,205,60,.7);background:rgba(255,211,77,.16)}#gd5 button{min-width:120px;margin-top:30px}#gd5 .gr{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font:400 21px/1 'Jua',sans-serif;color:#fff;font-style:normal}
 #win .ln39{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 8px;align-items:center;padding:7px 11px;border-radius:9px;background:rgba(0,0,0,.24);color:#bfae90;font:400 15.5px/1.35 'Jua',sans-serif}#win .ln39 i{font-style:normal;color:#8fd06a;text-align:center}#win .ln39 small{grid-column:2;color:#eadbbd;font-size:13.5px}#win .ln39.on{background:rgba(255,211,77,.14);border:1px solid rgba(255,211,77,.6);color:#ffe066}#win .ln39.on i{color:#ffe066}#win .ln39.dn{color:#d9cbb0}`;document.head.append(e)}
-const BQ=[];let bgT=0;
+const BQ=[];let bgT=0;LRN39.busy=()=>on()&&(BQ.length>0||!!$('bg39'));
+// 작은 보상 줄: 같은 것을 두 번 띄우지 않고, 창이나 큰 알림이나 전투와 겹치지 않게 기다린다 (12-31)
+{const g0=gotBar;let lk='',lt=0;const free=()=>$('win').hidden&&!B&&!$('bg39')&&!BQ.length&&!$('lf38');gotBar=function(r){if(window.GOTX)return;if(!on()||window.GDOFF||!r)return g0(r);const k=JSON.stringify(r),t=performance.now();if(k==lk&&t-lt<4500)return;lk=k;lt=t;const go=n=>{if(free()){lt=performance.now();AQ.nx=Math.max(AQ.nx||0,lt+1400);return g0(r)}if(n<60)setTimeout(()=>go(n+1),250)};go(0)};
+setInterval(()=>{const e=$('got38');if(e&&on()&&!free())e.remove()},120)}
 function bigNext(){if($('bg39')||!BQ.length)return;if(!calm()){return void setTimeout(bigNext,250)}if($('got38'))$('got38').remove();const o=BQ.shift(),d=mkEl('div'),c=mkEl('div'),shut=()=>{clearTimeout(bgT);d.remove();setTimeout(bigNext,180)};d.id='bg39';d.setAttribute('role','status');if(o.h)c.append(mkEl('h3',o.h));c.append(o.ic());if(o.t)c.append(mkEl('b',o.t));if(o.d)c.append(mkEl('p',o.d));d.append(c);for(const n of['pointerdown','pointerup'])d.addEventListener(n,e=>e.stopPropagation());d.onclick=e=>{e.stopPropagation();shut()};$('ui').append(d);snd('level');AQ.nx=Math.max(AQ.nx||0,performance.now()+2300);bgT=setTimeout(shut,AQ.on?2200:4200)}
 LRN39.show=o=>{BQ.push(o);bigNext()};GD39.big=LRN39.big=r=>{const g=r.gear&&r.gear[0],d=g?{wep:'무기는 공격력을 올린다',arm:'방어구는 방어력을 올린다',acc:'장신구도 능력치를 올린다'}[g[0]]:'';LRN39.show({h:'받았다!',ic:()=>rwCells(g?{gear:r.gear}:r,78,1),d})};
 /* ----- 체력을 채우는 기술 ----- 있는 기술 「숨 고르기」를 일찍 배운다. 배우기 전에는 기술이 하나도 없고, 다른 기술은 배운 다음 레벨부터 하나씩 */
@@ -8182,7 +8196,7 @@ LRN39.hgOn=()=>on()&&!has('hg')&&!!GD39.cur()&&GD39.cur().k=='hg';
 let ttS=null,evT=0,askN=0;for(const k in G)G[k].k=k;
 // 등급 설명 카드: 글은 둘만, 다섯 칸 가운데 내 펫의 등급에 테두리. 확률은 말하지 않는다
 function gradeCard(w,p){let c=$('gd5');if(c)return c.querySelector('button');c=mkEl('div');c.id='gd5';const g=mkEl('div',null,'g');for(const k of['S','A','B','C','D']){const d=mkEl('div',null,k==grade(p)?'on':'');d.append(gr38(k));g.append(d)}const b=btn('알겠다',()=>{snd('tap');c.remove();GD39.seen=1;const x=$('win').querySelector('.xbtn');if(x)x.click()});c.append(mkEl('p','1레벨 짐승을 잡으면 S, A, B, C, D 가운데 하나가 나온다.'),g,mkEl('p','등급마다 성장률이 다르다. 높을수록 레벨이 오를 때 더 많이 강해진다.'),b);w.append(c);return b}
-function ask1(){if($('lf38')||!calm()||performance.now()<askN)return;const a=buddy();if(!a||!CRW.ask1)return;askN=performance.now()+3500;CRW.ask1(a.i,()=>{S.fl.gdr=1;save()})}
+function ask1(){if($('lf38')||$('got38')||!calm()||performance.now()<askN)return;const a=buddy();if(!a||!CRW.ask1)return;askN=performance.now()+3500;CRW.ask1(a.i,()=>{S.fl.gdr=1;save()})}
 LRN39.noask=()=>on()&&!window.GDOFF&&!has('req')&&LS2('req');const LS2=k=>lock(k)||GD39.cur()&&GD39.cur().k==k;
 // 칭호 탭과 이름 위의 리본, 기술 탭
 LRN39.tabs=L=>on()&&!window.GDOFF?L.filter(([k])=>!(k=='tt'&&lock('ttw')&&!(GD39.cur()||{k:''}).k.startsWith('ttw')||k=='sk'&&!S.fl.hs39)):L;LRN39.noTt=()=>on()&&lock('ttw');

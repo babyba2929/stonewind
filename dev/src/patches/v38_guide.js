@@ -99,7 +99,8 @@ setInterval(tick,200);
   if(tm<AQ.nx||!$('menu').hidden)return;const p=!AQ.job&&GD39.now();if(!AQ.job&&GD39.busy())return;if(!p||p.hunt||p.to)return s0(tm);if(has(p.gd.k)||p.gd.done())return; // 다 했으면 마무리(tick)를 기다린다. 창을 다시 열지 않는다
   if(k!=p.gd.k){k=p.gd.k;n=0}AQ.txt=p.txt;aqUI();AQ.nx=tm+900;if(!p.gd.stay&&n++>=2){n=0;return aqStop(p.txt+'. 반짝이는 곳을 눌러 보자.')}AUTO.go=0;p.gd.go()}}
 // 「자동」과 퀘스트 칸은 켜고 끄는 단추라, 빠르게 두 번 누르면 켜졌다가 바로 꺼졌다. 0.45초 안의 두 번째는 받지 않는다 (12-31)
-for(const id of['auto','goal']){let t=0;$(id).addEventListener('click',e=>{const n=performance.now();if(n-t<450){e.stopImmediatePropagation();e.preventDefault();return}t=n},true)}
+{let t=0;$('goal').addEventListener('click',e=>{const n=performance.now();if(n-t<450){e.stopImmediatePropagation();e.preventDefault();return}t=n},true)}
+{const a0=window.apTap;let t=0;window.apTap=function(){const n=performance.now();if(n-t<450)return true;t=n;return a0?a0():false}} // autoTap 이 맨 먼저 묻는다
 /* ----- 포획 배우기 ----- 자동 전투를 잠깐 멈춰 직접 「포획」을 누르게 한다 (하던 저장의 자동 진행이면 알아서 포획한다) */
 {const h0=autoHero;autoHero=function(al){if(GD39.cap()&&!B.boss&&S.pets.length<5){const f=[...al].sort((a,b)=>capRate(b)-capRate(a))[0];if(f)return{t:'cap',tg:f}}return h0(al)}}
 {const a0=autoMeet;autoMeet=async function(foes,boss){if(!boss&&!(AQ.on&&!new1())&&!B.test&&(GD39.cap()||GD39.is('gang'))&&autoOn()){B.man=1;ui()}return a0(foes,boss)}}
