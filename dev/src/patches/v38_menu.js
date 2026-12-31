@@ -19,8 +19,7 @@ const MENU38=[
  {id:'quest',o:10,t:'퀘스트',ic:'item_book',f:()=>sys(questWin)},
  {id:'event',o:20,t:'이벤트',ic:'item_hotegg',f:()=>EVB.onclick(),dot:()=>/●/.test(EVB.textContent)},
  {id:'map',o:30,t:'지도',ic:'icon_map',f:()=>sys(mapWin)},
- {id:'ground',o:40,t:'사냥터',ic:'icon_attack',f:()=>sys(groundGo),on:()=>!!HG38},
- {id:'fly',o:50,t:'마을 이동',ic:'item_feather',f:()=>sys(flyMenu),on:()=>!!$('mfly')}];
+ {id:'ground',o:40,t:'사냥터',ic:'icon_attack',f:()=>sys(groundGo),on:()=>!!HG38&&hgOK()}];
 const MBOX=$('menu').firstElementChild,MOLD=mkEl('section');MOLD.id='oldmenu';MOLD.append(...MBOX.children);$('menu').append(MOLD);
 function menuDraw(){for(const e of[...MBOX.querySelectorAll('.mt,.ms,.mh')])e.remove();const ref=MBOX.firstChild,L=MENU38.filter(m=>!m.on||m.on()).sort((a,b)=>a.o-b.o);
  {const h=mkEl('section',null,'mh'),x=mkEl('button','✕','xbtn');x.type='button';x.setAttribute('aria-label','메뉴 닫기');x.onclick=()=>{snd('tap');menuShut()};h.append(mkEl('span','메뉴'),x);MBOX.insertBefore(h,ref)}
