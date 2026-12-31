@@ -1,5 +1,7 @@
 # GPT 그림 요청 v23: 바람의 부족 30~45레벨 이야기 (2026-12-31)
 
+**왔다(12-31 14:05). 11장 모두 쓴다.** 원본 `dev/art_src/v23/`, 견본 `보기.webp`, 오리기 `dev/tools/art_v23/cut.py`. 넣는 법은 `기획_바람부족.md` 의 「그림 11장」.
+
 그림 11장. 줄거리는 `기획_바람부족.md`, 대사는 `바람이야기.js`. 묶음은 `python3 dev/tools/make_gptreq23.py <화면 폴더> <v21 오린 폴더> <zip>` 이 만든다(`stonewind_gpt_request_v23.zip`). 직접 넣은 18종은 묶음에 없다.
 
 쓰는 법: ZIP 을 GPT에 붙이고 아래 글을 넣는다. 멈추면 「계속」. 받은 ZIP 은 원본 그대로 `dev/art_src/v23/` 에 넣는다(무손실 webp). 오리기는 `dev/tools/art_v21/cut.py` 를 본뜨되 바탕이 분홍 #c98fa6 이다(깃털과 억새가 청록이라 바꿨다).
