@@ -120,7 +120,7 @@ ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=
  const near=L=>L.map(n=>[S.map==frM(n)?Math.hypot(n.x-S.x,n.y-S.y):999,n]).sort((a,b)=>a[0]-b[0]).map(q=>q[1])[0]||null,frM=n=>T.maps.find(m=>MAPS[m].npcs.includes(n));
  const planOf=Q=>{const s=st0(Q),txt=`「${Q.t}」 ${goal(Q)}`,o={txt,gt:txt},who=k=>({...o,to:giver(Q),mk:[[Q.who,k]]});if(s==0)return{...who('new'),...(/waves|hunter/.test(Q.ty)?{boss:1}:{})};if(s==2&&Q.back!==0)return who('ready');if(Q.ty=='waves')return{...who('new'),boss:1};
   if(Q.ty=='hunter'&&Q.h.n==Q.who)return{...who('new'),boss:1};
-  if(Q.ty=='talks'){const R=Q.to.filter((q,k)=>!bit(Q,k)).map(q=>q[0]);return{...o,to:near(R.map(npc)),mk:R.map(n=>[n,'ready'])}}
+  if(Q.ty=='talks'){const R=Q.to.filter((q,k)=>!bit(Q,k)).map(q=>q[0]);return{...o,to:near(R.map(n=>{const q=PO.find(q=>q.ids.includes(Q.id)&&q.n.n==n);return q?q.n:npc(n)})),mk:R.map(n=>[n,'ready'])}}
   if(Q.ty=='catch'&&s==1)return{...o,mk:[],hunt:Q.z};if(Q.ty=='mat')return{...o,mk:[],hunt:D.hz&&D.hz[Q.id]||T.z2};
   return{...o,mk:[],...(/hunter|boss/.test(Q.ty)?{boss:1}:{}),to:near(OB.filter(([q,k,n])=>q==Q&&!n.hide()).map(q=>q[2]))}};
  E.plan=()=>{const Q=Q0();return Q?planOf(Q):null};
