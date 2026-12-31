@@ -3,7 +3,7 @@
    엔진은 부족을 가리지 않는다: ST40.mk({k 부족 글자, D 자료, p 저장 이름의 앞 글자}). 짜임은 돌바람 1장의 이야기(v38_story.js)와 같고, 그쪽은 돌바람 대륙에서만, 이쪽은 부족의 땅에서만 돈다
    - 자기 부족의 땅에 있을 때만 할 일, 화살표, 느낌표, 자동 진행을 맡는다(FR39.plan 을 바꿔 끼운다). 배를 타고 나가면 전처럼 돌바람의 이야기다
    - 자료의 made 까지만 나온다. 거기까지 끝나면 「다음 이야기는 곧 이어진다.」
-   - 저장(p 가 f2 일 때): S.fl.f2 몇째 이야기인지, f2s 0 맡으러 가기 · 1 하는 중 · 2 돌아가기, f2p 한 일(자리마다 한 비트, 또는 센 수), f2x 작은 퀘스트 {번호: 0~3, 번호_: 한 일}, f2g·f2gn 오늘의 손님을 만난 날과 수
+   - 저장(p 가 f2 일 때): S.fl.f2 몇째 이야기인지, f2s 0 맡으러 가기 · 1 하는 중 · 2 돌아가기, f2p 한 일(자리마다 한 비트, 또는 센 수), f2x 작은 퀘스트 {번호: 0~3, 번호_: 한 일}, f2g·f2gn 오늘의 손님을 만난 날과 수, f2o 강화해 볼 재료를 받음
    - 자료의 cast: 그 이야기를 하는 동안 자리에 나와 있는 사람 {번호:[[사람, 옆 칸, 아래 칸], …]}. 첫째가 상대(hunter)이고 나머지는 곁에 선다. scene: 끝나는 글의 몇째 줄 앞에서 [줄, 'gone' 사람이 떠난다] [줄, 'prop', 물건, 너비, 옆 칸, 아래 칸], [줄, 'swap', 사람, 다른 사람] 가면을 벗는다, [줄, 'flag', 이름] 땅의 모습이 바뀐다(E.fx, v38_fland.js 가 본다)
    - 상대 사냥꾼은 여덟 칸 그림 ext/npcs/<앞 글자>_<이름>/fight.webp 로 싸운다(윗줄 정면·서기·들기·내리치기, 아랫줄 무릎·뒷모습 셋). 전투원 h38 에 hk 가 있으면 여기서 그린다. 지면 무릎을 꿇는다
    ST40.at() 자기 땅에 있나 (그동안 돌바람 마을에서 배울 것은 미룬다. v38_learn.js), ST40.here() 거기서 이야기를 하는 중인가, ST40.f 불의 이야기 */
@@ -126,7 +126,7 @@ if(TR39.f&&window.FS40){const E=ST40.mk({k:'f',D:FS40,p:'f2',stay:'화롱: 배�
  // 탑승서: 명성을 보지 않고 초급을 준다. 새 게임은 그때까지 「조련사를 찾아가 보자」 알림도 띄우지 않는다
  E.op.f21=()=>{if(!RD38||licS().g>0)return;const r=licS();r.g=1;r.t=1;save();LRN39.show({h:'받았다!',ic:()=>uiIco(UISK.icon_ride?'icon_ride':'mark_mount','',74),t:RD38.tiers[0].n,d:`이제 ${RD38.tiers[0].d}를 탈 수 있다`})};
  // 강화를 해 볼 재료
- E.op.f24=()=>{if(LRN39.on())rwd({sh:300,mat:[['ore',2]]})};
+ E.enhGive=()=>{if(!LRN39.on()||S.fl.f2o)return;S.fl.f2o=1;rwd({sh:300,mat:[['ore',2]]})};E.op.f24=E.enhGive;
  {const l0=licReady;licReady=function(){return ST40.at()&&LRN39.on()?false:l0()}}
  // 숯콩이: 온이의 어깨에 앉은 파이어콩박쥐. 큰 이야기를 하는 동안 늘 함께 있다
  {const p0=person;person=function(c,x,y,dir,t,p,...r){p0(c,x,y,dir,t,p,...r);if(c===g&&!B&&p&&p.k=='fr_keeper'&&ST40.at()===E){if(!CUST0.kongbat_f){extNeed('kongbat_f');return}mon(c,'kongbat_f',x+E.bat[0],y+E.bat[1],E.bat[2],-1,t,false,true)}}};E.bat=[12,-43,.34]}
