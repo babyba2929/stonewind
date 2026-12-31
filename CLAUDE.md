@@ -54,6 +54,7 @@
 | `data/v38_*.js` | 값과 글: `v38_data.js` 능력치·확률·**땅마다 나오는 짐승(`wild`, 여기 한곳)**, `v38_fam.js` 새 펫, `v38_crowd.js`·`v38_life.js` 사냥꾼 말, `v38_talk.js` 채팅에서 알아듣고 하는 대답 |
 | `v38_tribe.js` | 부족들이 함께 쓰는 틀(12-30): 드나들기, 그리기, 지도의 섬, 자동 진행, 새 게임. 부족 하나는 `TR39[글자]` |
 | `data/v38_fire.js`, `v38_fire.js` | 불의 부족: 땅 다섯, 이야기, 이벤트 |
+| `v38_fire2.js`, `data/v38_fire2.js` | 부족의 큰 이야기 엔진 `ST40`(12-31. 부족을 가리지 않는다. 자료만 바꿔 `ST40.mk` 로 올린다)과 불의 이야기 8~30레벨. 자료의 `made` 까지만 나온다. 검사는 `dev/tests/story_lib.js` 를 함께 쓴다 |
 | `data/v38_water.js`, `v38_water.js` | 물의 부족: 땅 다섯, 이야기 |
 | `data/v38_earth.js`, `v38_earth.js` | 땅의 부족(12-30): 땅 다섯, 이야기. 만들며 정한 것은 `dev/docs/이어하기.md` 끝 |
 | `data/v38_wind.js`, `v38_wind.js` | 바람의 부족(12-30): 땅 다섯, 이야기 |

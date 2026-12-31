@@ -2,7 +2,7 @@
 
 **왔다(12-31 오후). 16장 모두 쓴다.** 넣는 법은 `기획_불부족.md` 의 「그림 16장」.
 
-그림 16장. 줄거리는 `기획_불부족.md`, 대사는 `불이야기.js`. 묶음은 `python3 dev/tools/make_gptreq21.py <화면 폴더> <zip>` 이 만든다(`stonewind_gpt_request_v21.zip`). 직접 넣은 18종은 묶음에 없다.
+그림 16장. 줄거리는 `기획_불부족.md`, 대사는 `data/v38_fire2.js`. 묶음은 `python3 dev/tools/make_gptreq21.py <화면 폴더> <zip>` 이 만든다(`stonewind_gpt_request_v21.zip`). 직접 넣은 18종은 묶음에 없다.
 
 쓰는 법: ZIP 을 GPT에 붙이고 아래 글을 넣는다. 멈추면 「계속」. 받은 ZIP 은 원본 그대로 `dev/art_src/v21/` 에 넣는다.
 
