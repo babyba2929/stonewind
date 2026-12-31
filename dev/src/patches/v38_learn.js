@@ -40,7 +40,7 @@ const Z2=()=>FR39.on()?Object.keys(TR39[S.fl.tr].D.zones)[1]:'grass',kids=()=>CR
 const chiefN=()=>{const T=myHome();return T&&T.N[T.chief]||null},noWep=()=>FR39.on()&&!S.eq.wep.some(k=>k!='none'),noArm=()=>FR39.on()&&!S.eq.arm.includes('hide')&&ARM[S.hero.arm].v<ARM.hide.v;
 LRN39.gift=async T=>{if(!on()||window.GDOFF||!T.give)return false;const a=noWep()?['wep','club']:has('atk')&&noArm()?['arm','hide']:null;if(!a)return false;await talk(T.give[a[0]]);const r={gear:[a]};rwd(r);(S.fl.gd=S.fl.gd||{})[a[0]=='wep'?'gwep':'garm']=1; // 바로 끝난 것으로 적는다. 안 그러면 자동 진행이 나아간 것이 없다고 보고 멈춘다
  if($('got38'))$('got38').remove();save();hud();LRN39.big(r);try{aqUI()}catch(e){}return true};
-const myHome=()=>S.fl.tr&&TR39[S.fl.tr]||null,evOpen=()=>/^이벤트/.test(wT($('win')));
+const enhAny=()=>Object.values(S.enh||{}).some(v=>v>0),myHome=()=>S.fl.tr&&TR39[S.fl.tr]||null,evOpen=()=>/^이벤트/.test(wT($('win')));
 Object.assign(G,{
  // 무기와 방어구는 들판에서 갑자기 생기지 않는다. 족장을 찾아가 받는다 (12-31 사용자). 말은 부족 파일의 T.give, 주는 것은 LRN39.gift
  gwep:{t:'족장에게 무기 받기',d:'사냥을 나가려면 무기가 있어야 한다',to:()=>chiefN(),when:()=>on()&&noWep(),done:()=>!noWep()},
@@ -58,7 +58,11 @@ Object.assign(G,{
  evt:{t:'이벤트 창 열어 보기',d:'날마다 새로 할 수 있다',when:()=>on()&&moS().event,done:()=>GD39.seen&&$('win').hidden,go:()=>EVB.onclick(),b:'menuB',bt:'메뉴',mn:'event',at:w=>{if(!evOpen())return null;if(!evT)evT=performance.now();if(performance.now()-evT<2200)return[qa(w,'.tabs button'),'날마다 새로 할 수 있다'];GD39.seen=1;return[w.querySelector('.xbtn'),'닫기']},fin:()=>{evT=0}},
  // 불의 이야기 f15 뒤: 이벤트 창의 「도전」에서 한 번 겨루어 본다
  tm:{t:'사냥꾼 파티와 겨루어 보기',d:'우리와 같은 수가 나온다. 져도 잃는 것이 없다',when:()=>on()&&moS().event&&!!window.TM39&&ST40.did('f','f15'),done:()=>!!S.fl.tmo,go:()=>sys(async()=>{const G=await eventWin('e');if(G)await evStage(G)}),b:'menuB',bt:'메뉴',mn:'event',at:w=>{if(!evOpen())return null;const t=qt(w,'.tabs button',/^도전/);if(t&&!t.classList.contains('on'))return[t,'도전'];const r=qa(w,'.er').find(r=>/사냥꾼 파티와 겨루기/.test(T1(r)));return r?[r.querySelector('button'),'겨루기']:null}},
+ // 불의 이야기 f24 뒤: 모루에게서 장비 강화. f2b 뒤: 결투장
+ enh:{t:'장비 한 번 강화해 보기',d:'강화하면 장비가 더 세진다',when:()=>on()&&!!ST40.at()&&ST40.did('f','f24'),done:enhAny,go:()=>sys(()=>craftWin('모루','enh')),b:'menuB',bt:'메뉴',mn:'craft',at:w=>{if(wT(w)!='제작')return null;const t=qt(w,'.tabs button',/^강화/);if(t&&!t.classList.contains('on'))return[t,'강화 탭'];const b=qt(w,'.ac button',/^강화/);return b?[b,'강화!']:[qa(w,'.i38')[0],'장비']}},
+ duel:{t:'결투장에서 겨루어 보기',d:'다른 사냥꾼과 순위를 겨룬다. 져도 잃는 것이 없다',when:()=>on()&&!!ST40.at()&&moS().duel&&ST40.did('f','f2b'),done:()=>!!(S.fl.dl&&S.fl.dl.n>0),go:()=>sys(duelWin),b:'menuB',bt:'메뉴',mn:'duel',at:w=>/결투장/.test(wT(w))?[qt(w,'.er button',/^결투/),'결투']:null},
  hg:{t:'첫 사냥터에서 이기기',d:'짐승이 다섯 마리씩 나온다. 져도 잃는 것이 없다',when:()=>on()&&moS().ground&&!!HG38,done:()=>(S.fl.hgw|0)>0,get hunt(){return hgHere()?1:0},z:()=>S.map,go:()=>{if(hgHere())return;sys(groundGo)},b:'menuB',bt:'메뉴',mn:'ground',nb:()=>!!hgHere(),fin:()=>{if(AQ.on&&hgHere()){aqStop();aqStart()}},at:w=>/사냥터/.test(wT(w))?[qa(w,'.hgg button').find(b=>!b.disabled),'들어가기']:null}});
+LRN39.noEnh=()=>on()&&!window.GDOFF&&!!ST40.at()&&!ST40.did('f','f24')&&!enhAny();
 LRN39.hgOn=()=>on()&&!has('hg')&&!!GD39.cur()&&GD39.cur().k=='hg';
 // 자동 진행으로 사냥터에 들어왔으면 거기서도 이어 간다
 {const h0=hgEnter;hgEnter=function(id){const w=AQ.on&&LRN39.hgOn(),r=h0.apply(this,arguments);if(w)setTimeout(()=>{if(hgHere()&&!AQ.on&&calm()&&LRN39.hgOn())aqStart()},1500);return r}}
@@ -73,9 +77,9 @@ LRN39.sure=()=>{const c=on()&&!window.GDOFF&&!has('inv')&&GD39.cur();return!!c&&
 LRN39.tabs=L=>on()&&!window.GDOFF?L.filter(([k])=>!(k=='tt'&&lock('ttw')&&!(GD39.cur()||{k:''}).k.startsWith('ttw')||k=='sk'&&!S.fl.hs39)):L;LRN39.noTt=()=>on()&&lock('ttw');
 /* ----- 차례와 보상 ----- */
 const V1=['pat','atk','wep','atk2','arm','stat'],VF=['pat','gwep','wep','atk','garm','arm','atk2','stat'],V3=['skl','auto','cap','grd'];
-GD39.L2={'':['aq'],f0:['aq'],f1:VF,f2:['stat'],f3:V3,f4:['make'],f5:['inv','pwin'],f6:['req','out','ttl','ttw'],f7:['acc'],f8:['acc'],b0:V1,b1:['stat',...V3],b2:[],b3:['inv','pwin'],b4:['req','out','ttl','ttw','acc'],p:['fly','evt','tm','hg']};
-GD39.rw2={pat:{sh:30},get atk(){return FR39.on()?{sh:30}:{gear:[['wep','club']]}},wep:{item:[['herb',1]]},get atk2(){return FR39.on()?{sh:30}:{gear:[['arm','hide']]}},arm:{item:[['herb',1]]},stat:{sh:50},skl:{item:[['herb',2]]},auto:{sh:50},cap:{item:[['big',1]]},grd:{sh:50},inv:{sh:50},pwin:{item:[['big',1]]},req:{sh:50},out:{sh:30},ttl:{sh:50},ttw:{item:[['tonic',1]]},fly:{sh:100},evt:{sh:100},tm:{sh:100},hg:{item:[['big',2]]}};
-GD39.po=()=>on()&&!FR39.on()&&!S.fl.rb&&S.q>=3&&!has('hg')&&contOf(contY())==1;
+GD39.L2={'':['aq'],f0:['aq'],f1:VF,f2:['stat'],f3:V3,f4:['make'],f5:['inv','pwin'],f6:['req','out','ttl','ttw'],f7:['acc'],f8:['acc'],b0:V1,b1:['stat',...V3],b2:[],b3:['inv','pwin'],b4:['req','out','ttl','ttw','acc'],p:['fly','evt','tm','hg','enh','duel']};
+GD39.rw2={pat:{sh:30},get atk(){return FR39.on()?{sh:30}:{gear:[['wep','club']]}},wep:{item:[['herb',1]]},get atk2(){return FR39.on()?{sh:30}:{gear:[['arm','hide']]}},arm:{item:[['herb',1]]},stat:{sh:50},skl:{item:[['herb',2]]},auto:{sh:50},cap:{item:[['big',1]]},grd:{sh:50},inv:{sh:50},pwin:{item:[['big',1]]},req:{sh:50},out:{sh:30},ttl:{sh:50},ttw:{item:[['tonic',1]]},fly:{sh:100},evt:{sh:100},tm:{sh:100},enh:{item:[['big',2]]},duel:{sh:200},hg:{item:[['big',2]]}};
+GD39.po=()=>on()&&!FR39.on()&&!S.fl.rb&&S.q>=3&&(!has('hg')||['enh','duel'].some(k=>!has(k)&&G[k].when()))&&contOf(contY())==1;
 // 다굴은 처음 저절로 나왔을 때 한 줄로 알린다
 {const g0=gang;gang=async function(us,t){if(on()&&!S.fl.gdg&&us.some(u=>u.hero)){S.fl.gdg=1;toast(`함께 공격! 순발력이 비슷하면 펫과 같이 친다. 경험치 ×${window.V38&&V38.gangXp||1.2}`,3000)}return g0(us,t)}}
 // 기술 배우기는 체력이 조금 준 채로. 파티로 이긴 것을 적는다
@@ -88,8 +92,8 @@ const moS=()=>S.fl.mo||(S.fl.mo={}),f0=()=>S.fl.f0|0,step=()=>S.q>3?99:S.q==3?sy
  ['chat','채팅·파티','함께 갈 사냥꾼을 찾고 이야기한다',()=>!lock('inv')&&(!FR39.on()||f0()>=5)],
  ['fly','마을 이동','가 본 마을로 바로 간다',()=>!FR39.on()&&S.q>=3&&!ST40.at()],
  ['event','이벤트','날마다 새로 할 수 있다',()=>!FR39.on()&&step()>=1||ST40.did('f','f15')],
- ['ground','사냥터','짐승이 다섯 마리씩 나온다',()=>!FR39.on()&&step()>=2&&(has('evt')||step()>3)],
- ['duel','결투장','다른 사냥꾼과 겨룬다',()=>!FR39.on()&&step()>=3&&has('hg')||step()>8],
+ ['ground','사냥터','짐승이 다섯 마리씩 나온다',()=>!FR39.on()&&step()>=2&&(has('evt')||step()>3)||has('evt')&&ST40.did('f','f23')],
+ ['duel','결투장','다른 사냥꾼과 겨룬다',()=>!FR39.on()&&step()>=3&&has('hg')||step()>8||ST40.did('f','f2b')],
  ['market','장터','사냥꾼들과 물건을 사고판다',()=>!FR39.on()&&step()>=4&&has('hg')||step()>8]];
 LRN39.open=id=>!on()||window.GDOFF||!MO.some(m=>m[0]==id)||!!moS()[id];
 for(const m of MENU38)if(MO.some(q=>q[0]==m.id)){const o=m.on;m.on=()=>(!o||o())&&LRN39.open(m.id)}
