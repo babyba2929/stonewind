@@ -5,7 +5,7 @@ if(window.V38)V38.earth={vil:'뿌리터',tribe:'뿌리 부족',pet:'neukdae_e',w
   ea_vale:{n:'버섯 골짜기',lv:[3,6],n0:[1,3],t:[['bamtol_e',4],['mungsil_e',4],['sorakong_e',3],['jogaesudal_e',3],['sutneogul_e',.8]]},
   ea_cave:{n:'뿌리 굴',lv:[5,7],n0:[1,2],t:[['kongbat_e',4],['ttangkko_e',4],['sorakong_e',3],['bamnun_e',1]]},
   ea_cave2:{n:'뿌리 굴 안쪽',lv:[6,7],n0:[1,3],t:[['kongbat_e',4],['bamnun_e',2],['dolmari_e',2]]}},
- rw:{hunt:{gear:[['wep','axe']],item:[['herb',3]]},sprout:{item:[['big',1]],sh:60},otter:{sh:150,item:[['big',2]],gear:[['acc','fern']]},make:{mat:[['flint',4],['cord',2]],sh:60},axe:{sh:50},fc:{sh:60,item:[['herb',2]]},fv:{sh:80,item:[['big',1]]},tree:{sh:100,item:[['herb',3],['tonic',1]]},leave:{sh:100,item:[['big',2]],gear:[['wep','spear']]}},
+ rw:{hunt:{sh:40,item:[['herb',3]]},sprout:{item:[['big',1]],sh:60},otter:{sh:150,item:[['big',2]],gear:[['acc','fern']]},make:{mat:[['flint',4],['cord',2]],sh:60},axe:{sh:50},fc:{sh:60,item:[['herb',2]]},fv:{sh:80,item:[['big',1]]},tree:{sh:100,item:[['herb',3],['tonic',1]]},leave:{sh:100,item:[['big',2]],gear:[['wep','spear']]}},
  otter:{sp:'jogaesudal_e',lv:5,t:{hp:1.95,atk:.76}},sleeper:{sp:'dolmari_e',lv:7,t:{hp:2.4,atk:.93}},
  shop:{n:'광주리',hi:'오늘 아침에 딴 버섯도 있단다. 천천히 골라 보렴!',item:['herb','big','tonic'],wep:['axe','flintaxe'],arm:['hide','vinecoat']}};
 // 뿌리터 음악 (사용자가 고른 시안 2, 북이 주인공). 만드는 법은 dev/tools/music/earth_town.py. 파일 끝에 처음 0.8초를 덧붙여 두어 ls 부터 len 만큼 되풀이하면 이음매가 없다

@@ -107,7 +107,7 @@ async function eaElder(){const s=eaS();
  if(s==0){await talk(['아름: 허허, 왔구나 나루야! 오늘은 네가 사냥꾼이 되는 날이지.','아름: 우리 뿌리 부족은 「가장 오래된 씨앗」에서 자란 큰 나무를 지켜 왔단다. 이제껏 한 번도 시든 적이 없는 나무야.','아름: 이 늑돌이가 아침부터 네 곁을 떠나지 않더구나. 함께 가겠다는 뜻이지.']);await trPet(T);
   await talk([S.fl.gl2?'아름: 펫은 늘 네 곁에서 함께 싸운단다. 먼저 한번 쓰다듬어 주거라.':'아름: 좋은 눈빛이다. 나무 몽둥이와 가죽옷을 가방에 넣어 두었다. 둘 다 장착하고 나서거라.',S.fl.gl2?'아름: 그러고 나면 다시 내게 오너라. 줄 것이 있다.':`아름: 층계를 내려가 아래쪽 문을 나서면 도토리 언덕이다. ${EAD.wins}번만 이기고 돌아오너라.`]);S.fl.f0=1;S.fl.fw=0;save();tip('mark')}
  else if(s==1&&await LRN39.gift(T));
- else if(s==1){if((S.fl.fw|0)<EAD.wins)await talk([`아름: 도토리 언덕에서 늑돌이와 손발을 맞춰 보거라. (${S.fl.fw|0}/${EAD.wins})`]);else{await talk(['아름: 벌써 이만큼 해냈구나! 장하다. 이제 몽둥이 대신 이 돌도끼를 쓰거라.','우수수… 머리 위에서 마른 잎이 쏟아져 내렸다.','아름: 나무가 시들다니… 평생 처음 보는 일이다. 씨앗지기 새움에게 가 보거라. 나무 밑에 있을 거다.']);const r=S.fl.gl2?{gear:EAD.rw.hunt.gear}:EAD.rw.hunt;trUp(2,r);gotBar(r)}}
+ else if(s==1){if((S.fl.fw|0)<EAD.wins)await talk([`아름: 도토리 언덕에서 늑돌이와 손발을 맞춰 보거라. (${S.fl.fw|0}/${EAD.wins})`]);else{await talk(['아름: 벌써 이만큼 해냈구나! 장하다.','우수수… 머리 위에서 마른 잎이 쏟아져 내렸다.','아름: 나무가 시들다니… 평생 처음 보는 일이다. 씨앗지기 새움에게 가 보거라. 나무 밑에 있을 거다.']);const r=S.fl.gl2?{sh:EAD.rw.hunt.sh}:EAD.rw.hunt;trUp(2,r);gotBar(r)}}
  else if(s==8){await talk(['아름: 새잎이 돋았구나! 네가 해냈다, 나루야.','아름: 하지만 뿌리에 묻은 이 검은 재는 바다 건너 붉은 산의 것이다. 산의 주인 타오름이 깨어난 모양이야.','아름: 돌바람 마을로 가거라. 네 원소의 부족이 만나는 곳이란다. 이 뼈창이 너를 지켜 줄 거다.']);await trDone(T,EAD.rw.leave)}
  else if(s==9&&S.fl.tr=='e')await trAsk(T);
  else if(s==9)await talk(['아름: 먼 길을 왔구나! 여기는 큰 나무 앞의 뿌리터, 뿌리 부족의 마을이란다.','아름: 나무 그늘에서 푹 쉬다 가거라. 지친 몸이 금세 가벼워질 거다.']);
@@ -118,7 +118,7 @@ async function eaKeeper(){const s=eaS(),rest=async()=>{healAll();snd('heal');awa
  if(s==7){await talk(['새움: 그게 「첫 씨앗」이에요? 나무 밑에 묻어 볼게요!','솨아아! 가지마다 새잎이 한꺼번에 돋아났다.','새움: 살아났어요, 나무가 살아났어요! 그런데… 뿌리 끝에 검은 재가 묻어 있어요. 어서 아름 족장님께 알려 주세요!']);snd('heal');trUp(8,EAD.rw.tree);return}
  await talk([s<2?'새움: 저는 나무와 씨앗을 돌보는 새움이에요. 다치면 언제든 오세요. 나무 그늘에서 쉬면 금방 나아요.':s<9?'새움: 조심해서 다녀오세요. 나무는 제가 지키고 있을게요.':'새움: 덕분에 나무가 하루가 다르게 푸르러져요. 쉬었다 가세요!']);await rest()}
 // 만드는 것을 배우기 전(새 게임)에는 제작 창을 열지 않는다 (12-31)
-async function eaSmith(){if(LRN39.on()&&!window.GDOFF&&eaS()<4){await talk(['옹이: 지금은 발판을 고치느라 바빠. 때가 되면 무기 만드는 법을 가르쳐 줄게!']);return}if(eaS()==4){if(!S.fl.f0m&&!gOwn('wep','flintaxe')){await talk(['옹이: 새움이가 보냈다고? 어디 보자… 이 도끼로는 나뭇가지 하나 못 베겠는데.','옹이: 재료는 내가 줄게. 사냥꾼이라면 제 무기는 제 손으로 만들 줄 알아야지!']);S.fl.f0m=1;rwd(EAD.rw.make);snd('buy');save();hud();gotBar(EAD.rw.make);try{aqUI()}catch(e){}}if(!gOwn('wep','flintaxe'))await craftWin('옹이','wep');mode='talk';ui();await eaMade();return}await forgeWin('옹이')}
+async function eaSmith(){if(LRN39.on()&&!window.GDOFF&&eaS()<4){await talk(['옹이: 지금은 발판을 고치느라 바빠. 때가 되면 무기 만드는 법을 가르쳐 줄게!']);return}if(eaS()==4){if(!S.fl.f0m&&!gOwn('wep','flintaxe')){await talk(['옹이: 새움이가 보냈다고? 어디 보자… 그 무기로는 나뭇가지 하나 못 베겠는데.','옹이: 재료는 내가 줄게. 사냥꾼이라면 제 무기는 제 손으로 만들 줄 알아야지!']);S.fl.f0m=1;rwd(EAD.rw.make);snd('buy');save();hud();gotBar(EAD.rw.make);try{aqUI()}catch(e){}}if(!gOwn('wep','flintaxe'))await craftWin('옹이','wep');mode='talk';ui();await eaMade();return}await forgeWin('옹이')}
 // 부싯돌 도끼를 만들었으면 다음 이야기로 (퀘스트 칸에서 연 제작 창을 닫을 때도 부른다)
 async function eaMade(){if(eaS()!=4||!gOwn('wep','flintaxe'))return;await talk(['옹이: 하하, 첫 솜씨치고 훌륭한걸! 그 도끼로 굵은 가지 몇 개만 다듬어 줘.','뚝딱뚝딱! 옹이와 함께 끊어진 뿌리 다리를 다시 이었다.','옹이: 버섯 골짜기에 덩치 큰 수달이 눌러앉았대. 마을에서 모아 둔 버섯 바구니까지 들고 갔지 뭐야.','옹이: 사나워진 골짜기의 짐승 무리부터 몰아내고, 바구니도 찾아와 줘.']);trUp(5,EAD.rw.axe);gotBar(EAD.rw.axe)}
 const eaSprout=i=>eaS()==3?FR39.bit(i,['흙을 북돋아 주자 시든 싹이 고개를 들었다!'],['시든 싹을 모두 깨웠다. 새움에게 알리자.']):0;

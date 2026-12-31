@@ -1,0 +1,12 @@
+// 지도의 자동 진행 표시(12-31, 할 일 0-2): 자동 진행 중에만 오른쪽 아래에서 돈다. 대화, 창, 메뉴, 전투에서는 없다. 누르면 멈춘다. 다른 단추, 조이스틱, 퀘스트 칸과 겹치지 않는다. 화면 /tmp/sw/aqm_*.png
+const L=require('./story_lib.js');
+module.exports=async(ev,p,W)=>{const bad=[],ck=(n,v,x='')=>{console.log(v?'  좋음':'  나쁨',n,x);if(!v)bad.push(n)},sh=n=>p.screenshot({path:`/tmp/sw/aqm_${n}.png`}),on=()=>ev(()=>{const r=document.querySelector('#aqk38 button').getBoundingClientRect();return r.width>5});
+ await L.start(ev,W,{i:1,lv:9});await ev(()=>{for(const k of['evt','tm','hg','enh','duel'])S.fl.gd[k]=1;S.fl.tmo=1;idle()});await W(1200);ck('꺼져 있으면 없다',!await on());
+ await ev(()=>aqStart());await W(500);ck('켜면 보인다',await on());await sh('on');
+ const hit=await ev(()=>{const R=e=>e.getBoundingClientRect(),a=R(document.querySelector('#aqk38 button')),o=[];for(const s of['#act button','#goal','#pad','#joy','#mini','#chat38','.hbtn'])for(const e of document.querySelectorAll(s)){if(e.closest('#aqk38')||e.hidden||!e.offsetParent)continue;const b=R(e);if(b.width>2&&b.left<a.right-1&&b.right>a.left+1&&b.top<a.bottom-1&&b.bottom>a.top+1)o.push(s+' '+e.textContent.slice(0,8))}return[o,Math.round(a.left),Math.round(a.top),Math.round(a.width)]});ck('겹치지 않는다',!hit[0].length,JSON.stringify(hit));
+ await ev(()=>{$('menu').hidden=false});await W(60);ck('메뉴가 열리면 없다',!await on());await ev(()=>{$('menu').hidden=true});await W(60);
+ // 이야기를 하나쯤 자동으로 하며 대화와 전투에서 숨고 돌아오면 다시 나오는지, 깜빡이지 않는지
+ const r=await ev(()=>new Promise(res=>{const t0=performance.now(),e=document.querySelector('#aqk38'),o={bad:0,fight:0,talk:0,map:0,flick:0};let l=null,at=0;const f=()=>{const v=getComputedStyle(e).display!='none',t=performance.now();if(B){o.fight++;if(v)o.bad++}else if(pending){o.talk++;if(v)o.bad++}else if(mode=='map'&&AQ.on&&$('win').hidden){if(v)o.map++}if(v!=l){if(l!=null&&t-at<120&&!B&&!pending)o.flick++;l=v;at=t}if(resShut)resShut(1);if(t-t0<14000)requestAnimationFrame(f);else res(o)};f()}));
+ ck('대화와 전투에서는 없고 지도에서는 있다',!r.bad&&r.map>20&&r.talk+r.fight>5,JSON.stringify(r));await sh('later');
+ await ev(()=>{if(!AQ.on)aqStart()});for(let k=0;k<30&&!await on();k++)await W(200);const b=await ev(()=>{const r=document.querySelector('#aqk38 button').getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]});await p.mouse.click(b[0],b[1]);await W(200);ck('누르면 멈춘다',await ev(()=>!AQ.on)&&!await on());await sh('off');
+ console.log(bad.length?'나쁨: '+bad.join(' / '):'모두 좋음')};

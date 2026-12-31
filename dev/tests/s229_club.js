@@ -1,0 +1,4 @@
+// 첫 돌도끼를 뺀 뒤(12-31, 할 일 0-1) 새 게임의 처음(f0 5 까지: 부싯돌 도끼를 만들 때까지)을 자동으로 하며 싸움을 잰다. EL=0 땅 1 물 2 불 3 바람. 싸움마다 단계, 레벨, 무기, 턴, 남은 체력
+module.exports=async(ev,p,W)=>{const E=process.env;Object.assign(E,{AQM:E.AQM||'1',MAX:E.MAX||'500',HUM:E.HUM||'200',UNTIL:'S.fl.f0>=5&&mode=="map"&&!B',TAG:'club'+E.EL});
+ await ev(()=>{const R=window.__fw=[],b0=battle;battle=async function(f,b,x={}){let n=0;const t=setInterval(()=>{if(B)n=Math.max(n,B.round|0)},60),w=S.hero.wep,k=S.fl.f0|0,lv=S.hero.lv,r=await b0(f,b,x);clearInterval(t);R.push([k,'Lv'+lv,w,[...[f].flat()].map(u=>(u.lv||'?')).join('+'),(b?'보스 ':'')+r,n+'턴',Math.round(S.hero.hp/st(S.hero).mhp*100)+'%']);return r}});
+ await require('./s209_watch.js')(ev,p,W);const R=await ev(()=>[__fw,S.fl.f0,S.hero.lv,S.eq.wep,S.sh,!!(S.eq.wep||[]).includes('axe')]);console.log('\n결과',JSON.stringify(R.slice(1)));for(const q of R[0])console.log('  ',q.join(' '))};
