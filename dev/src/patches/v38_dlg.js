@@ -40,7 +40,7 @@ const DLGM=mkC(1,1).getContext('2d');
 function dlgPages(t){t=hnm(String(t));const m=/^([가-힣 ]{1,8}): ([^]*)$/.exec(t),nm=m?m[1]+': ':'',body=m?m[2]:t,small=$('ui').clientHeight<=360,w=dlgW()-(m?(small?64:72)+14+12:18)-40-10;DLGM.font=`400 ${small?17:18}px Jua,sans-serif`;
  // 한 덩어리가 몇 줄인가 (낱말 사이에서만 줄을 바꾼다)
  const rows=s=>{let n=0;for(const L of s.split('\n')){let x='';n++;for(const k of L.split(' ')){const y=x?x+' '+k:k;if(DLGM.measureText(y).width>w&&x){n++;x=k}else x=y}}return n},out=[];let cur='';const push=()=>{if(cur.trim())out.push(cur.trim());cur=''};
- for(const L of body.split('\n')){for(const s of L.match(/[^.!?…]+(?:[.!?…]+[」』)"']*|$)\s*/g)||[L]){if(rows((cur+s).trim())<=2){cur+=s;continue}push();if(rows(s.trim())<=2){cur=s;continue}for(const k of s.trim().split(' ')){if(rows(cur?cur.trim()+' '+k:k)>2)push();cur=cur?cur.trimEnd()+' '+k:k}cur+=' '}if(cur)cur=rows(cur.trim()+'\nㄱ')<=2?cur.trim()+'\n':(push(),'')}push();
+ for(const L of body.split('\n')){for(const s of L.match(/…*[^.!?…]+(?:[.!?…]+[」』)"']*|$)\s*/g)||[L]){if(rows((cur+s).trim())<=2){cur+=s;continue}push();if(rows(s.trim())<=2){cur=s;continue}for(const k of s.trim().split(' ')){if(rows(cur?cur.trim()+' '+k:k)>2)push();cur=cur?cur.trimEnd()+' '+k:k}cur+=' '}if(cur)cur=rows(cur.trim()+'\nㄱ')<=2?cur.trim()+'\n':(push(),'')}push();
  return out.length?out.map(s=>nm+s):[t]}
 // 말하는 이가 없는 한 줄짜리 알림
 const dlgNote=t=>!/^[가-힣 ]{1,14}: /.test(t)&&!t.includes('\n')&&t.length<=74&&/(자|되찾았다)[.!…]?(\s*\([^()]*\))?$/.test(t);
