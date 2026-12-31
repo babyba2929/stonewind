@@ -51,13 +51,13 @@ T.ob=T.ob||{};T.ob.dw40=(c,n,x,y)=>{if(!DW.p)DW.p=uiImg(EXTD+'pets/dwijip/play.w
 T.N.ea_smithw.hide=()=>on()&&out('ea_smithw'); // 몽글밭에 나와 있는 동안에는(e36) 거기서 만들기와 강화를 해 준다
 const E=ST40.mk({k:'e',D:ES40,p:'e2',may:guest,svc:/옹이|광주리/,field:/ea_smithw/,keep:()=>['h_fr_oni','h_ai_sandeul','h_ea_dodam','kongbat_f','dungji_a','ttangkko_e']});
 // 굴길: 뿌리터에서 바람재, 불씨골, 돌바람으로 (손님만)
-T.sail=async auto=>{if(!guest())return false;if(auto){const P=E.leave&&E.leave();if(!P)return false;await flyTo(P.sail);return true}log('어디로 갈까?');const w=did('e38')&&TR39.w?1:0,i=await choose([...(w?['물너울로 간다']:[]),'바람재로 간다','불씨골로 간다','돌바람 마을로 간다','더 있다 간다'])-w;if(i==-1)await flyTo(TR39.w.id,'');else if(i==0)await flyTo(TR39.a.id,'');else if(i==1)await flyTo(TR39.f.id,'');else if(i==2)return false;else{S.x=S.fx=S.x-1}return true};
+T.sail=async auto=>{if(!guest())return false;if(auto)return FR39.auto();const q=await FR39.boat([...(did('e38')&&TR39.w?[[TR39.w.id,'물너울로 간다']]:[]),[TR39.a.id,'바람재로 간다'],[TR39.f.id,'불씨골로 간다']]);if(q=='start')return false;if(q)await flyTo(q,'');else S.x=S.fx=S.x-1;return true};
 E.op.e38=()=>setTimeout(()=>{if(mode=='map')toast('뿌리터의 굴길에서 물너울까지 갈 수 있다',3200)},2600);
 // 바람의 부족 이야기가 끝나면 다음 할 일은 배를 타고 뿌리터로 가는 것
 ST40.a.leave=()=>guest()&&E.Q()?{to:T.N.fr_oni,txt:'배를 타고 뿌리터로 가기',gt:'배를 타고 뿌리터로 가기',sail:T.id,mk:[]}:null;
 /* ----- 하루 한 번 ----- 뒤집이를 만난 뒤(e26)에는 뒷정리, 첫 씨앗을 심은 뒤(e38)에는 작은 밭. 둘이 함께 나오지 않는다. 저장 S.fl.e2g 마친 날, e2gn 마친 수, e2gs 오늘 어디까지 [날, 단계, 센 수] */
 {const mhp=u=>st(u).mhp;{const sg=()=>{const q=S.fl.e2gs;return q&&q[0]==today()?q:[today(),0,0]},put2=(a,b=0)=>{S.fl.e2gs=[today(),a,b];save();hud();try{aqUI()}catch(e){}},no=()=>S.fl.e2gn|0,free=()=>S.fl.e2g!=today(),npc=n=>Object.values(T.N).find(p=>p.n==n),RW=[['meat',2],['big',1],['honey',1],['tonic',1]],rw=()=>({sh:6*Math.max(8,S.hero.lv),xp:Math.round(need(S.hero.lv)*.08),item:[RW[no()%RW.length]]}),
-  done=async L=>{await talk(L);S.fl.e2g=today();S.fl.e2gn=no()+1;delete S.fl.e2gs;E.pay(RW,no())},take=async L=>{if(!AQ.on){log(L[L.length-1]);if(L.length>1)await talk(L.slice(0,-1));log(L[L.length-1]);if(await choose(Object.assign(['맡는다'],{x:-1}))!=0)return false}else await talk(L);return true};
+  done=async L=>{await talk(L);S.fl.e2g=today();S.fl.e2gn=no()+1;delete S.fl.e2gs;E.pay(RW,no())},take=async L=>{if(!AQ.on){log(L[L.length-1]);if(L.length>1)await talk(L.slice(0,-1));log(L[L.length-1]);if(await choose(['맡는다','다음에 한다'])!=0)return false}else await talk(L);return true};
  // 뒷정리: 뒤집이 때문에 놀란 짐승 셋을 이기거나 포획
  const D=ES40.tidy,td=()=>D.list[no()%D.list.length],tidyOn=()=>on()&&did(D.from)&&!did(D.till)&&free(),n3=()=>Math.min(D.k,sg()[2]);
  E.days.push({id:'tidy',busy:()=>sg()[1]>0,t:'옹이: '+D.n,d:'하루 한 번 뒤집이 때문에 놀란 짐승을 진정시킨다.',on:tidyOn,marks:()=>sg()[1]==1?[]:[[D.who,sg()[1]?'ready':'new']],plan:()=>{const s=sg()[1],q=td();return s==1?{hunt:q[1],mk:[],txt:`${SP[q[0]].n} 이기거나 포획하기 (${n3()}/${D.k})`}:{to:npc(D.who),txt:s?'옹이에게 돌아가기':'옹이에게 가기'}},rw,
