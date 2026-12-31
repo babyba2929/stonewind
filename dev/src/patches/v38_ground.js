@@ -46,7 +46,7 @@ async function pack38(fs){const L=[],sm=new Map;for(const f of fs)f.used=1;for(c
  for(const[u,t]of L){if(t.hp<=0)continue;const a=bSt(u),d=bSt(t);if(bDodge(u,t,a,d))continue;const e=a.ea&&d.ea?emul2(a.ea,d.ea):1,cr=Math.random()<bCrit(a,d);let dm=Math.max(1,Math.round((a.atk*e-d.def*.4)*rnd(.9,1.1)*([.9,.85,.78,.7,.62][B.foes.length-1]||.6)));if(cr)dm=Math.round(dm*1.5);if(bx(t).guard)dm=Math.ceil(dm/2);const rs=rideSplit(u,t,a,1,e,cr,dm);dm=rs[0];t.hp=Math.max(0,t.hp-dm);bWake(t);sm.set(t,sm.get(t)+dm);B.fx.push({u:t,t0:now()+bk.length*50,el:0,by:u,cr,ko:t.hp<=0});bk.push([u,t,dm+(rs[2]?rs[1]:0)]);if(rs[2]){rs[2].hp=Math.max(0,rs[2].hp-rs[1]);mt+=rs[1];if(rs[2].hp<=0){fell=rs[2];rideOff(rs[2])}}}
  for(const[t,v]of sm){const b=bx(t);if(v){b.fl=now();b.rx=reduce?8:13;B.ft.push({u:t,t:'-'+v,t0:now(),c:'#fff'})}else B.ft.push({u:t,t:'모두 피했다!',t0:now(),c:'#cfe3ff'})}if(mt)B.ft.push({u:S.hero,t:'-'+mt,t0:now(),c:'#ffc680',dy:24});snd(bk.length?'hit':'miss');hud();await sleep(600);
  if(fell&&S.hero.hp>0){snd('faint');await msg(`${nm(fell)}${j(nm(fell),'이','가')} 쓰러졌다. 나루는 땅으로 내려섰다.`,900)}for(const t of sm.keys())if(t.hp<=0){bx(t).dt=now();snd('faint');await msg(`${nm(t)}${j(nm(t),'이','가')} 쓰러졌다.`,600)}
- if(RG40)await RG40.back(bk.map(q=>[q[0],q[2]])); // 반사 반지
+ if(RG40)await RG40.back(bk.map(q=>[q[0],q[2]]),bk.map(q=>q[1])); // 반사 반지
  if(SKL)for(const[u,t]of bk)if(t!==S.hero&&t.hp>0&&u.hp>0&&skHas(t,'counter')&&Math.random()<SKL.counter.k.p*.7){await hit(t,u,SKL.counter.k.m,'반격');break}}
 
 /* ----- 창 ----- */

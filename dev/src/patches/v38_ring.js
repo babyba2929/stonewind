@@ -4,12 +4,14 @@
    - 저장: S.rings 가진 반지, hero.rg 낀 것 둘(빈 칸은 null), hero.ki 남은 기력(없으면 100). 예전 hero.mp 는 쓰지 않는다
    - 하던 저장: due() 가 이미 받았어야 할 반지를 알려 주고, 없으면 idle 에서 한 번만 넣어 준다
    - 자동 전투는 회복 반지와 전체 회복 반지만 쓴다. 다른 반지는 직접 싸울 때만
-   - 상에는 ring:'키'. 그림은 ring_<키> 가 오면 그것을, 없으면 item_acc 를 쓴다 */
+   - 상에는 ring:'키'. 그림은 ext/ui/ring_<키>.png 와 빈칸 item_ring.png, 효과는 fx2_stone, fx2_mirror (dev/tools/art_v36/cut.py) */
 const RG40=window.RG40=window.RING?(()=>{const D=RING,L=D.list,BY={};for(const r of L)BY[r.k]=r;
 const own=()=>S.rings||[],on=()=>S.hero.rg||(S.hero.rg=[null,null]),has=k=>own().includes(k),worn=k=>on().includes(k),any=()=>on().some(Boolean);
 const val=(k,lv=S.hero.lv)=>{let v=0;for(const[l,x]of BY[k].tb)if(lv>=l)v=x;return v},num=(k,lv)=>BY[k].pc?Math.round(val(k,lv)*100)+'%':''+val(k,lv),txt=k=>BY[k].d.replace('{v}',num(k));
 const ki=()=>S.hero.ki==null?D.ki.max:S.hero.ki,add=n=>{S.hero.ki=Math.max(0,Math.min(D.ki.max,ki()+n))};
-const ic=(k,sz=42)=>uiIco(UISK['ring_'+k]?'ring_'+k:'item_acc',PIC.acc,sz);
+for(const r of L)UIT['ring_'+r.k]=['c',96,96];UIT.item_ring=['c',96,96]; // 그림(v36). 빈칸은 item_ring
+const ic=(k,sz=42)=>uiIco(k&&UISK['ring_'+k]?'ring_'+k:UISK.item_ring?'item_ring':'item_acc',PIC.acc,sz);
+MGD.stone=1100;MGD.mirror=950;MGC.stone='#cdbfa2';MGC.mirror='#ff6a5a';
 const give=(k,wear=1)=>{if(!BY[k]||has(k))return'';(S.rings||(S.rings=[])).push(k);if(wear){const i=on().indexOf(null);if(i>=0)on()[i]=k}return BY[k].n};
 const put=(k,i)=>{const o=on();if(!has(k)||o.includes(k))return;if(i==null)i=o.indexOf(null);o[i<0?0:i]=k},off=k=>{const i=on().indexOf(k);if(i>=0)on()[i]=null};
 // 지금까지 한 것으로 보아 가지고 있어야 할 반지
@@ -19,6 +21,8 @@ HSK.length=0;for(const r of L)HSK.push({n:r.s,ring:r.k,tgt:r.tgt,get lv(){return
 /* ----- 전투에서 쓰기 ----- */
 // 이번 차례에 이미 움직인 짐승. 늦게 걸어도 두 차례를 다 쉬게 한다
 const mark=u=>{if(!B)return;const d=B.dn40;if(!d||d.r!=B.round)B.dn40={r:B.round,s:new Set};B.dn40.s.add(u)},acted=u=>!!B.dn40&&B.dn40.r==B.round&&B.dn40.s.has(u)?1:0;
+// 이미 움직인 뒤에 걸리면 이번 차례 끝에는 줄지 않는다
+const hold=(t,k,n)=>{sfx(t)[k]=n;if(acted(t))(B.kp40=B.kp40||[]).push([t,k])};
 const mir=()=>B&&B.mir40&&B.round<=B.mir40?B.mir40-B.round+1:0,foes=()=>B.foes.filter(f=>f.hp>0);
 // 못 쓰는 까닭: 기력이 모자라거나 보스에게 안 듣는다
 const no=k=>{const r=BY[k];if(ki()<r.c)return'ki';if(!B)return'';const F=foes();if(r.noBoss&&F.every(bossOf))return'boss';if(k=='stone'&&B.st40&&F.every(bossOf))return'boss';return''};
@@ -28,18 +32,19 @@ async function use(u,s,tf){const r=BY[s.ring],k=r.k,v=val(k);if(no(k)){await msg
  else if(k=='healall'){await cast38(u,r.s,'heal');for(const t of bAl())fill(t,v);snd('heal');hud();await msg('우리 편 모두의 체력이 회복되었다.',850)}
  else if(k=='smash')await hit(u,tf(),v,r.s,1);
  else if(k=='sweep'){const F=foes();if(F.length==1)await hit(u,F[0],v,r.s,1);else await sweep38(u,F,v,r.s)}
- else if(k=='mirror'){await cast38(u,r.s,'fire');B.mir40=B.round+D.turns-1+(foes().some(acted)?1:0);for(const t of[...bAl()]){B.ft.push({u:t,t:'반사!',t0:now(),c:'#ffb04a',dy:-18})}snd('guard');await msg('우리 편이 맞은 피해를 되돌려 준다.',800)}
- else if(k=='sleep'){await cast38(u,r.s,'sleep');let n=0;for(const t of foes()){if(bossOf(t)||Math.random()>=v)continue;sfx(t).sleep=D.sleep[1]+acted(t);B.ft.push({u:t,t:SFX.sleep.n,t0:now(),c:SFX.sleep.c,dy:-18});n++}snd(n?'heal':'miss');await msg(n?`짐승 ${n}마리가 잠들었다!`:'아무도 잠들지 않았다.',750)}
- else if(k=='stone'){const t=tf(),b=bossOf(t);await cast38(u,r.s,'earth');if(b)B.st40=1;sfx(t).stone=D.stone[b?1:0]+acted(t);B.ft.push({u:t,t:'석화!',t0:now(),c:SFX.stone.c,dy:-18});snd('guard');await msg(`${nm(t)}${j(nm(t),'이','가')} 돌이 되었다!`,750)}}
-// 반사: [때린 쪽, 준 피해] 마다 절반을 되돌린다
-async function back(Q){if(!mir())return;const dn=[];let n=0;for(const[u,d]of Q){if(u.hp<=0||d<=0)continue;const x=Math.max(1,Math.round(d*D.back)),b=bx(u);u.hp=Math.max(bMercy(u),u.hp-x);b.fl=now();n++;B.ft.push({u,t:'-'+x,t0:now(),c:'#ffb04a'});mgAdd('fire',u);if(u.hp<=0){bKill([S.hero],u);b.dt=now()+120;dn.push(u)}}
- if(!n)return;snd('hit');hud();await sleep(420);if(dn.length){snd('faint');await msg(dn.length>1?`짐승 ${dn.length}마리가 쓰러졌다!`:`${nm(dn[0])}${j(nm(dn[0]),'이','가')} 쓰러졌다.`,520)}}
+ else if(k=='mirror'){await cast38(u,r.s,'fire');B.mir40=B.round+D.turns-1+(foes().some(acted)?1:0);for(const t of bAl()){B.ft.push({u:t,t:'반사!',t0:now(),c:'#ffb04a',dy:-18});mgAdd('mirror',t)}snd('guard');await msg('우리 편이 맞은 피해를 되돌려 준다.',800)}
+ else if(k=='sleep'){await cast38(u,r.s,'sleep');let n=0;for(const t of foes()){if(bossOf(t)||Math.random()>=v)continue;hold(t,'sleep',D.sleep[1]);B.ft.push({u:t,t:SFX.sleep.n,t0:now(),c:SFX.sleep.c,dy:-18});n++}snd(n?'heal':'miss');await msg(n?`짐승 ${n}마리가 잠들었다!`:'아무도 잠들지 않았다.',750)}
+ else if(k=='stone'){const t=tf(),b=bossOf(t);await cast38(u,r.s,'earth');if(b)B.st40=1;hold(t,'stone',D.stone[b?1:0]);B.ft.push({u:t,t:'석화!',t0:now(),c:SFX.stone.c,dy:-18});mgAdd('stone',t);snd('guard');await msg(`${nm(t)}${j(nm(t),'이','가')} 돌이 되었다!`,750)}}
+// 반사: [때린 쪽, 준 피해] 마다 절반을 되돌린다. V 는 맞은 우리 편(막이 잠깐 보인다)
+async function back(Q,V){if(!mir())return;const dn=[];let n=0;for(const[u,d]of Q){if(u.hp<=0||d<=0)continue;const x=Math.max(1,Math.round(d*D.back)),b=bx(u);u.hp=Math.max(bMercy(u),u.hp-x);b.fl=now();n++;B.ft.push({u,t:'-'+x,t0:now(),c:'#ffb04a'});mgAdd('fire',u);if(u.hp<=0){bKill([S.hero],u);b.dt=now()+120;dn.push(u)}}
+ if(!n)return;for(const t of new Set(V||[]))if(t.hp>0)mgAdd('mirror',t,{dl:-200});snd('hit');hud();await sleep(420);if(dn.length){snd('faint');await msg(dn.length>1?`짐승 ${dn.length}마리가 쓰러졌다!`:`${nm(dn[0])}${j(nm(dn[0]),'이','가')} 쓰러졌다.`,520)}}
 SFX.stone={n:'석화',c:'#cdbfa2',t:2};
-{const s0=bSkip;bSkip=async function(u){if(sfx(u).stone){mark(u);await msg(`${nm(u)}${j(nm(u),'은','는')} 돌이 되어 움직이지 못한다.`,600);return true}const r=await s0(u);if(r)mark(u);return r};
+{const e0=bRoundEnd;bRoundEnd=async function(f){for(const[u,k]of B&&B.kp40||[])if(sfx(u)[k])sfx(u)[k]++;if(B)B.kp40=null;return e0(f)};
+ const s0=bSkip;bSkip=async function(u){if(sfx(u).stone){mark(u);await msg(`${nm(u)}${j(nm(u),'은','는')} 돌이 되어 움직이지 못한다.`,600);return true}const r=await s0(u);if(r)mark(u);return r};
  const f0=foeAct;foeAct=async function(u,...a){mark(u);return f0(u,...a)};const p0=pack38;pack38=async function(fs){const r=p0(fs);for(const f of fs)mark(f);return r};
  const d0=bDodge;bDodge=function(u,t,a,d){return sfx(t).stone?false:d0(u,t,a,d)};
  const h0=hit;hit=async function(u,t,m,l,p){if(!B)return h0(u,t,m,l,p);if(u===S.hero&&(!l||l=='공격'))add(D.ki.atk);if(!B.foes.includes(u)||!mir())return h0(u,t,m,l,p);
-  const T=[...bAl(),...bRp()],b=T.map(q=>q.hp),r=await h0(u,t,m,l,p);if(B)await back([[u,T.reduce((x,q,i)=>x+Math.max(0,b[i]-q.hp),0)]]);return r};
+  const T=[...bAl(),...bRp()],b=T.map(q=>q.hp),r=await h0(u,t,m,l,p);if(B)await back([[u,T.reduce((x,q,i)=>x+Math.max(0,b[i]-q.hp),0)]],T.filter((q,i)=>b[i]>q.hp));return r};
  const g0=gang;gang=async function(us,t){if(us.includes(S.hero))add(D.ki.atk);return g0(us,t)};
  const b0=battle;battle=async function(...a){const r=await b0(...a);add(D.ki.end);return r};
  const a0=healAll;healAll=function(){const r=a0();S.hero.ki=D.ki.max;return r}}
@@ -52,8 +57,8 @@ let UPQ=[];{const g0=gain;gain=function(u,x){if(!u||!u.hero)return g0(u,x);const
 {const c0=choose;choose=function(o,top){const p=c0(o,top);if(B&&pending&&!any()&&o.some(q=>q&&q.ic=='skill'))[...pending.children].forEach((b,i)=>{if(o[i]&&o[i].ic=='skill')b.style.display='none'});return p}}
 /* ----- 전투의 기력 막대 ----- 체력 막대 바로 아래의 얇은 파란 막대. 반사가 이어지는 동안은 남은 차례를 우리 편 위에 */
 const bar=()=>own().length>0;
-{const b0=bBar;bBar=function(u,b,foe,s){b0(u,b,foe,s);if(foe)return;if(u===S.hero&&bar()){const fq=UISK.bar_frame_foe,bw=46,bh=fq&&UISK.bar_hp?fq.h*bw/fq.w:7,x=b.x-bw/2,y=b.y+9+bh+1;g.fillStyle='#1c1410';g.fillRect(x+1,y,bw-2,4);g.fillStyle='#4aa8f0';g.fillRect(x+2,y+1,(bw-4)*ki()/D.ki.max,2)}
- const m=mir();if(m&&u.hp>0){const y=b.y-4;g.font='bold 9px '+FONT;g.textAlign='center';g.fillStyle='rgba(30,16,8,.85)';g.fillRect(b.x-9,y-9,18,11);g.fillStyle='#ffb04a';g.fillText('반'+m,b.x,y)}}}
+{const b0=bBar;bBar=function(u,b,foe,s){b0(u,b,foe,s);if(u.hp>0&&b.fx&&b.fx.stone&&!reduce){const z=mgZ(u);g.save();g.globalAlpha=.6;mgSheet('stone',b.x,b.y+8*z,138*z,.56);g.restore()}/* 돌이 된 동안 */if(foe)return;if(u===S.hero&&bar()){const fq=UISK.bar_frame_foe,bw=46,bh=fq&&UISK.bar_hp?fq.h*bw/fq.w:7,x=b.x-bw/2,y=b.y+9+bh+1;g.fillStyle='#1c1410';g.fillRect(x+1,y,bw-2,4);g.fillStyle='#4aa8f0';g.fillRect(x+2,y+1,(bw-4)*ki()/D.ki.max,2)}
+ const m=mir();if(m&&u.hp>0){const y=b.y-4;g.font='bold 9px '+FONT;g.textAlign='center';g.fillStyle='rgba(30,16,8,.85)';g.fillRect(b.x-9,y-9,18,11);g.fillStyle='#ffb04a';g.fillText('반'+Math.min(D.turns,m),b.x,y)}}}
 /* ----- 상 ----- */
 {const r0=rwd;rwd=function(r,...z){const n=r&&r.ring?give(r.ring):'',t=r0(r,...z);return n?[t,n].filter(Boolean).join(', '):t};
  const c0=rwCells;rwCells=function(r,sz=40,nm0){const o=c0(r,sz,nm0);if(r&&r.ring&&BY[r.ring]){const d=mkEl('div',null,'rwc'),n=BY[r.ring].n;d.title=n;d.setAttribute('role','img');d.setAttribute('aria-label',n);d.append(ic(r.ring,sz));if(nm0)d.append(mkEl('b',n));o.prepend(d)}return o}}
