@@ -48,7 +48,7 @@ window.V37 = {
 
  /* ----- 후반 성장 ----- */
  lvmax: 60,
- // 강화: +5 까지는 전과 같다. 그 위로는 별쇠돌이 더 든다. up: +6 부터 한 번에 오르는 값
+ // 강화: 드는 강화석은 v38_data.js 의 ore.enh (01-01. 별 조각은 강화에서 뺐다). up: +6 부터 한 번에 오르는 값
  enh: {max: 10, up: 3, sh: 240, ore: 2, star: [1, 2, 3, 4, 6]},
  // 나루의 새 기술
  skill: [{lv: 34, n: '급소 꿰뚫기', tgt: 1, m: 1.95, fx: 'brk'}, {lv: 42, n: '땅울림 베기', all: 1, m: 1.5}, {lv: 50, n: '부족의 함성', buff: 'wall'}, {lv: 56, n: '태고의 일격', tgt: 1, m: 2.7}],
@@ -67,7 +67,7 @@ window.V37 = {
 /* ---------- 아래는 앞선 자료 표에 새 줄을 더하는 부분 ---------- */
 (() => {
  const A = window.V34, B = window.V35, C = window.V36, V = window.V37; if (!A || !B || !C) return;
- Object.assign(A.mat, {moonshard: {n: '달빛 조각', p: 40}, fossil: {n: '태고의 뼈', p: 70}, starstone: {n: '별쇠돌', p: 120}, giantheart: {n: '거인의 심장', p: 500}});
+ Object.assign(A.mat, {moonshard: {n: '달빛 조각', p: 40}, fossil: {n: '태고의 뼈', p: 70}, starstone: {n: '별 조각', p: 120}, giantheart: {n: '거인의 심장', p: 500}});
  Object.assign(A.wep, {fossilblade: {n: '태고뼈 칼', v: 78, lv: 45, g: 4}, staraxe: {n: '별쇠 도끼', v: 90, lv: 52, g: 4},
   byeorak_a: {n: '벼락 뿔칼', v: 33, lv: 18, g: 3}, byeorak_b: {n: '벼락 뿔창', v: 65, lv: 36, g: 4}, byeorak_c: {n: '벼락왕의 뿔창', v: 98, lv: 52, g: 4}});
  Object.assign(A.arm, {fossilmail: {n: '태고뼈 갑옷', v: 68, lv: 45, g: 4}, starmail: {n: '별쇠 갑주', v: 79, lv: 52, g: 4},
