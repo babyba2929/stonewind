@@ -8,7 +8,8 @@
    여기에 없는 방어구는 예전처럼 옷에 무늬를 입힌다. 내 주인공만 쓴다. 다른 사냥꾼까지 쓰면 메모리가 늘어난다. 자리는 tools/wear/wear_armor.py 가 만든다 */
 const WA38={bone:['a1'],fossilmail:['a1',[196,150,70]],drakemail:['a1',[190,62,38]],sandplate:['a1',[205,142,62]],galeplate:['a1',[112,140,148]],glacierplate:['a1',[84,160,232]],starmail:['a1',[122,88,222]],taesan_a:['a1',[150,142,110]],taesan_d:['a1',[190,40,66]],g80:['a1',[222,132,34]],g110:['a1',[108,56,200]],
  sunmail:['a2'],g95:['a2',[246,184,40]],godmail:['a2',[200,84,52]],auroramail:['a2',[136,92,236]],skymail:['a2',[74,176,112]],taesan_b:['a2',[140,188,66]],taesan_c:['a2',[236,100,40]],g65:['a2',[28,168,146]]};
-const WR38=window.WEAR38||null,WRL=new Map,WRM={},WRI=new Map,WSP=new Set(['spear','galespear','godspear','sunspear','auroraspear','byeorak_a','byeorak_b','byeorak_c','byeorak_d','harpoon','icicle','g65','g110']);let WRN=0;
+const WR38=window.WEAR38||null,WRL=new Map,WRM={},WRI=new Map,WUP=new Set(['club','axe','flintaxe','glacieraxe','staraxe','g80','blade','fangblade','fossilblade','frostblade','moonblade','sunblade','g95']), // 위로 드는 무기: 몽둥이, 도끼, 칼(창은 원래 세워 든다) (12-31 사용자)
+ WSP=new Set(['spear','galespear','godspear','sunspear','auroraspear','byeorak_a','byeorak_b','byeorak_c','byeorak_d','harpoon','icicle','g65','g110']);let WRN=0;
 const wrOK=k=>{const q=CUST0['h_'+k],b=EXT.bk&&EXT.bk['characters/'+k];return!!(WR38&&WR38[k]&&q&&q.ext&&b&&b.h==WR38[k].h&&LZ&&LZ['h_'+k]&&!LZ['h_'+k].raw&&q.fr.length==WR38[k].c.length)};
 // 가림판 읽기 (가림판만 고치면 g 를 올린다. 그림의 h 는 그대로라서 예전 것이 기억에 남아 있을 수 있다)
 function wrMask(k){return WRM[k]||(WRM[k]=(async()=>{const r=await fetch(`${EXTD}baked/wear_${k}.png?h=${WR38[k].h}&g=8`);if(!r.ok)throw new Error('wear');const b=await lzImg(await r.blob()),c=mkC(b.width,b.height),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);const W=b.width,H=b.height,o=new Uint8Array(W*H);for(let y=0;y<H;y+=64){const n=Math.min(64,H-y),d=x.getImageData(0,y,W,n).data;for(let k=0,j=y*W;k<d.length;k+=4,j++)o[j]=(d[k]>128?1:0)|(d[k+1]>128?2:0)|(d[k+2]>128?4:0)}c.width=c.height=1;b.close&&b.close();return{o,W}})().catch(()=>{WRM[k]=null;return null}))}
@@ -33,13 +34,13 @@ function wrDraw(L,i){const q=L.base,f=q.fr[i],[w,h]=[f[2],f[3]],o=mkC(w+WRP*2,h+
   for(let k=0;k<w*h;k++)if(m[k]&1){const X=k%w-X0,Y=(k/w|0)-Y0,s=Math.max(.2,Math.min(1.18,.45+.62*Math.max(d[k*4],d[k*4+1],d[k*4+2])/rf)),j=X>=0&&Y>=0&&X<W1&&Y<H1?(Y*W1+X)*4:-1;for(let t=0;t<3;t++)d[k*4+t]=Math.min(255,(j<0?cl.m[t]:T[j+t])*s)}}
  // 원래 돌칼을 지운다. 칼이 몸을 가리던 자리(m 3)는 둘레의 가장 가까운 빛깔로 메운다
  if((wi||bare)&&act<2){const F=[];for(let k=0;k<w*h;k++)if(m[k]&2){if((m[k]&3)==3)F.push(k);else d[k*4+3]=0}const N=F.map(k=>{const X=k%w,Y=k/w|0;for(let r=1;r<26;r++)for(const[a,b]of[[-r,0],[r,0],[0,-r],[0,r],[-r,-r],[r,-r],[-r,r],[r,r]]){const u=X+a,v=Y+b;if(u<0||v<0||u>=w||v>=h)continue;const j=v*w+u;if(!(m[j]&2)&&d[j*4+3]>200&&d[j*4]+d[j*4+1]+d[j*4+2]>150)return j}return-1});F.forEach((k,i)=>{const j=N[i];if(j<0)d[k*4+3]=0;else for(let t=0;t<4;t++)d[k*4+t]=d[j*4+t]})}
- b.putImageData(D,0,0);const sp=WSP.has(L.wep),[gx,gy,zz]=L.wep=='club'&&!act?L.k.startsWith('hero5')?[.35,.65,72]:[.28,.72,68]:WGP[L.wep]||(sp?WGP.sp:WGP.bl),z=zz*(L.k.startsWith('hero5')?1.14:1)*(q.H/180),dir=q.map[i],bk=dir=='n'||dir=='nw'||dir=='ne',mr=!sp&&(act==1?/w/.test(dir):hx<f[4]), // 도끼의 찍는 날이 땅 쪽(휘두르는 쪽)을 보게, 무기를 왼쪽으로 들면 자루를 축으로 뒤집는다
+ b.putImageData(D,0,0);const sp=WSP.has(L.wep),g0=WGP[L.wep]||(sp?WGP.sp:WGP.bl),[gx,gy,zz]=WUP.has(L.wep)&&!act?L.k.startsWith('hero5')?[.35,.65,g0[2]]:[.28,.72,g0[2]-3]:g0,z=zz*(L.k.startsWith('hero5')?1.14:1)*(q.H/180),dir=q.map[i],bk=dir=='n'||dir=='nw'||dir=='ne',mr=!sp&&(act==1?/w/.test(dir):hx<f[4]), // 도끼의 찍는 날이 땅 쪽(휘두르는 쪽)을 보게, 무기를 왼쪽으로 들면 자루를 축으로 뒤집는다
   wd=(px,py,a,up)=>{x.save();x.translate(WRP+px,WRP+py);x.rotate((a+45)*Math.PI/180);if(mr)x.transform(0,-1,-1,0,0,0);if(up){x.beginPath();x.moveTo(-z,-z);x.lineTo(z,z);x.lineTo(z,-z);x.closePath();x.clip()}x.drawImage(wi,-gx*z,-gy*z,z,z);x.restore()};
  if(!wi)x.drawImage(body,WRP,WRP);
  else if(act==2){const l=dir=='sw'||dir=='s'||dir=='w'||dir=='nw',px=(x0+x1)/2+(l?-14:14),py=(y0+y1)/2+14,a=l?-62:-118;if(!bk)wd(px,py,a);x.drawImage(body,WRP,WRP);if(bk)wd(px,py,a)}
  // 주먹을 지나는 무기: 자루 끝 쪽은 몸 뒤로, 머리 쪽은 앞으로, 그 위에 주먹
- else{const a=sp&&!act?hx<f[4]?-100:-80:L.wep=='club'&&!act?(k=>hx<f[4]?-90-k:k-90)(dir=='w'||dir=='e'?46:32):an;wd(hx,hy,a); // 몽둥이는 다리 쪽으로 늘어뜨리지 않고 위로 든다. 옆모습은 얼굴을 가리지 않게 더 눕힌다. 우루는 자루를 길게 남겨 원래 돌칼을 지운 자국을 덮는다 (12-31 사용자)
-x.drawImage(body,WRP,WRP);wd(hx,hy,a,L.wep=='club'&&!act&&L.k.startsWith('hero5')?0:1);const hc=mkC(w,h);hc.getContext('2d',{willReadFrequently:true}).putImageData(hand,0,0);x.drawImage(hc,WRP,WRP)}
+ else{const a=sp&&!act?hx<f[4]?-100:-80:WUP.has(L.wep)&&!act?(k=>hx<f[4]?-90-k:k-90)(dir=='w'||dir=='e'?46:32):an;wd(hx,hy,a); // 몽둥이는 다리 쪽으로 늘어뜨리지 않고 위로 든다. 옆모습은 얼굴을 가리지 않게 더 눕힌다. 우루는 자루를 길게 남겨 원래 돌칼을 지운 자국을 덮는다 (12-31 사용자)
+x.drawImage(body,WRP,WRP);wd(hx,hy,a,WUP.has(L.wep)&&!act&&L.k.startsWith('hero5')?0:1);const hc=mkC(w,h);hc.getContext('2d',{willReadFrequently:true}).putImageData(hand,0,0);x.drawImage(hc,WRP,WRP)}
  return o}
 /* 12-30 고침: 옷과 무기가 원래 그림으로 돌아갔다 오던 것.
    바탕 그림(CUST0.h_heroN)은 가벼운 묶음(전투 칸 없음)과 온전한 묶음이 서로 바뀔 수 있다. 예전에는 그때마다 모습을 버리고 새로 만들어서, 만드는 동안 원래 옷이 보이고 버린 모습은 메모리에 남았다.
