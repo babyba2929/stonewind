@@ -1,5 +1,7 @@
 # GPT 그림 요청 v25: 땅의 부족 45~60레벨 이야기 (2026-12-31)
 
+**왔다(12-31 14:42). 11장 모두 쓴다.** 원본 `dev/art_src/v25/`, 견본 `보기.webp`, 오리기 `dev/tools/art_v25/cut.py`. 넣는 법은 `기획_땅부족.md` 의 「그림 11장」.
+
 그림 11장. 줄거리는 `기획_땅부족.md`, 대사는 `땅이야기.js`. 묶음은 `python3 dev/tools/make_gptreq25.py <화면 폴더> <v21 오린 폴더> <zip>` 이 만든다(`stonewind_gpt_request_v25.zip`). 직접 넣은 18종은 묶음에 없다.
 
 쓰는 법: ZIP 을 GPT에 붙이고 아래 글을 넣는다. 멈추면 「계속」. 받은 ZIP 은 원본 그대로 `dev/art_src/v25/` 에 넣는다(무손실 webp). 오리기는 `dev/tools/cutlib.py` 를 쓴다(`art_v23/cut.py` 를 본뜬다). 바탕은 보라 #8a74b8 이다(땅꼬마의 코와 손이 분홍, 웅덩이가 청록이라 바꿨다).

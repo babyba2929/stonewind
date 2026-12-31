@@ -39,8 +39,11 @@ class Cut:
                 c=o[j*384:j*384+384,i*384:i*384+384,3]>40;ys,xs=np.where(c);foot=np.where(c[max(0,ys.max()-26):ys.max()+1].any(0))[0];L.append(f'{(ys.max()+1)/384:.2f}/{ys.max()-ys.min()+1}')
                 if c[0].any() or c[-1].any() or c[:,0].any() or c[:,-1].any():bad.append(j*4+i+1)
         print(k,'발 자리/키',*L,'· 칸을 넘은 곳',bad or '없음')
-    def items(s,n,names,near=4,cast=.85):
-        a=s.load(n);H,W=a.shape[:2];o=s.uncast(s.alpha(a),cast,near)
+    def spill(s,o,t=14):
+        """잎과 나무 그림에 남은 바탕빛 얼룩을 지운다. 바탕과 색 방향이 비슷한 곳만(바탕이 물건에 없는 색일 때만 쓴다)"""
+        f=o[...,:3].astype(np.float32);u=s.B-s.B.mean();L=np.linalg.norm(u);u=u/L;c=f-f.mean(2,keepdims=True);p=c@u;q=np.linalg.norm(c,axis=2);m=(p>t)&(p>q*.8)&(np.abs(f.mean(2)-s.B.mean())<75);r=o.copy();r[m]=0;return r
+    def items(s,n,names,near=4,cast=.85,spill=0):
+        a=s.load(n);H,W=a.shape[:2];o=s.uncast(s.alpha(a),0 if spill else cast,near);o=s.spill(o,spill) if spill else o
         for i,k in enumerate(names):
             r,c=divmod(i,3);p=o[round(r*H/3):round((r+1)*H/3),round(c*W/3):round((c+1)*W/3)];m=p[...,3]>10;ys,xs=np.where(m);q=p[ys.min():ys.max()+1,xs.min():xs.max()+1]
             cut=[t for t,v in(('위',m[0]),('아래',m[-1]),('왼',m[:,0]),('오른',m[:,-1])) if v.sum()>3];s.save(k,q);print(' ',k,q.shape[1],q.shape[0],'칸 끝에 닿음 '+','.join(cut) if cut else '')
