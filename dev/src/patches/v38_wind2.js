@@ -6,11 +6,12 @@ if(TR39.a&&TR39.a.tool&&window.WS40&&ST40.f){
 const T=TR39.a,{put,man}=T.tool,guest=()=>ST40.did('f','f3b'),did=id=>ST40.did('a',id),V=MAPS.ai_vil,K=L=>L.map(k=>'o_ai_'+k);
 T.fig={oni:'fr_oni',garam:'fr_garam',garam_m:'fr_garam_m',maru:'fr_maru',maru_m:'fr_maru_m'}; // 불의 부족에서 온 사람은 그쪽 그림을 쓴다
 /* ----- 짐승 ----- 손님에게는 그 땅의 짐승과 레벨이 다르다. 태어난 저장은 그대로 */
-for(const k in WS40.maps){const M=MAPS[k],q=WS40.maps[k];if(!M||!M.enc)continue;const own=M.enc,t=q.t.filter(e=>SP[e[0]]).map(e=>[...e]),g={lv:q.lv,n:q.n0||[1,3],rows:own.rows,get t(){return t},set t(v){}};Object.defineProperty(M,'enc',{configurable:true,enumerable:true,get:()=>guest()?g:own,set(){}})}
+for(const k in WS40.maps){const M=MAPS[k],q=WS40.maps[k];if(!M||!M.enc||M.ks39&&M.tx2)continue;/* 새 땅은 손님만 간다 */const own=M.enc,t=q.t.filter(e=>SP[e[0]]).map(e=>[...e]),g={lv:q.lv,n:q.n0||[1,3],rows:own.rows,get t(){return t},set t(v){}};Object.defineProperty(M,'enc',{configurable:true,enumerable:true,get:()=>guest()?g:own,set(){}})}
 {const M=MAPS.ai_hill;let v=M.xp38;Object.defineProperty(M,'xp38',{configurable:true,enumerable:true,get:()=>guest()?1:v,set(q){v=q}})} // 첫 사냥터의 덤 경험치도 태어난 저장만
+for(const k in WS40.maps){const own=TOUGH[k],t={hp:WS40.tw[0],atk:WS40.tw[1],up:99,max:0};Object.defineProperty(TOUGH,k,{configurable:true,enumerable:true,get:()=>guest()?t:own,set(){}})} // 야생 짐승의 세기
 /* ----- 문 ----- */
 {const gate=(m,to,id,msg)=>{const e=MAPS[m].exits.find(e=>e.to==to),k0=e.lk,m0=e.msg;e.lk=()=>(!k0||k0())&&(!guest()||did(id));Object.defineProperty(e,'msg',{get:()=>guest()?msg:m0})};
- gate('ai_hill','ai_cliff','w21','벼랑으로 가는 다리 앞에 밧줄이 쳐져 있다.');gate('ai_cliff','ai_cave','w25','굴 앞이 조용하다. 아직 들어갈 일이 없다.');const o0=T.open;T.open=k=>o0(k)&&(!guest()||(k=='ai_cliff'?did('w21'):/cave/.test(k)?did('w25'):1))}
+ gate('ai_hill','ai_cliff','w21','벼랑으로 가는 다리 앞에 밧줄이 쳐져 있다.');gate('ai_cliff','ai_cave','w25','굴 앞이 조용하다. 아직 들어갈 일이 없다.');gate('ai_cave','ai_cave2','w31','굴 안쪽으로 가는 길에 줄이 겹겹이 쳐져 있다.');const o0=T.open;T.open=k=>o0(k)&&(!guest()||(k=='ai_cliff'?did('w21'):k=='ai_cave'?did('w25'):k=='ai_cave2'?did('w31'):1))}
 /* ----- 깃털 언덕 끝의 긴 밧줄 울타리 ----- 화면에서 가로로 놓인다 */
 {const M=MAPS.ai_hill;M.ks39=K(['ak_fence','ak_post']);for(let i=0;i<4;i++){const x=31.4+i*2.2,y=20-i*2.2;put(M,'ak_fence',x,y,150,{oy:10});for(let q=-1;q<=1;q+=.5){const a=Math.round(x+q),b=Math.round(y-q);if(M.m[b]&&(M.m[b][a]===0||M.m[b][a]===1))M.m[b][a]=22}}}
 /* ----- 온이와 산들 ----- 풍경 곁에 서 있다. 이야기에서 다른 자리에 나와 있으면 마을에는 없다 */

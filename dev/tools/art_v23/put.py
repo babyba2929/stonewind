@@ -1,6 +1,7 @@
 """오린 바람의 부족 이야기 그림(v23)을 ext/ 의 제자리에 넣고 resource-pack.json 에 적는다. 부른 이름만 넣는다. 짜임은 art_v21/put.py 와 같다
 쓰는 법: python3 dev/tools/art_v23/put.py /tmp/sw/cut23 <이름> [이름 …]   그다음 bake_ext.js 로 굽는다
-사람(byeori sandeul): npcs/ai_<이름>/idle.png 와 fight.webp. 물건(ak_ ar_): environment/ai_<이름>/main.png"""
+사람(byeori sandeul): npcs/ai_<이름>/idle.png 와 fight.webp. 물건(ak_ ar_): environment/ai_<이름>/main.png
+floors: 바닥 넷을 네 변이 이어지는 무늬로 만들어 textures/ai3_*.jpg 에 (이끼 바위 moss, 다져진 흙 earth, 은백색 풀 reed, 잔돌 흙 grit). 이때는 <오린 폴더> 대신 원본 폴더를 준다"""
 import json,os,sys,cv2,numpy as np
 from PIL import Image
 C=sys.argv[1].rstrip('/')+'/';R=os.path.abspath(os.path.join(os.path.dirname(__file__),'../../..'))+'/ext/'
@@ -12,6 +13,13 @@ def one(a,id,f,nm,m):
     if 'gnawed' in id or 'knot2' in id: b=W/2
     w=int(2*np.ceil(max(b,W-b)+m));h=H+2*m;by=h-m;o=np.zeros((h,w,4),np.uint8);x=int(round(w/2-b));o[by-H:by,x:x+W]=a;os.makedirs(os.path.dirname(R+f),exist_ok=True);cv2.imwrite(R+f,o,[cv2.IMWRITE_PNG_COMPRESSION,9])
     E.append({'id':id,'name':nm,'sheets':[{'file':f,'rows':1,'cols':1,'action':'idle','directions':['sw'],'cellAnchor':[.5,round((by-H*.02)/h,4)]}],'source':SRC,'lazy':'wind','license':LIC});print(id,W,H)
+if sys.argv[2:]==['floors']:
+    src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../art_v21/put.py'),encoding='utf8').read();i=src.index('def seam');exec(src[i:src.index("if sys.argv[2:]==['floors']")]) # seam, tile 은 art_v21/put.py 의 것
+    soft=lambda a,g,k:(lambda f,m:np.clip((m+(f-m)*k)*np.array(g,np.float32),0,255).astype(np.uint8))(a.astype(np.float32),a.astype(np.float32).reshape(-1,3).mean(0))
+    im=cv2.cvtColor(np.array(Image.open(C+'7_floors.webp').convert('RGB')),cv2.COLOR_RGB2BGR);h=im.shape[0]//2
+    for i,(k,g,s) in enumerate([('moss',(.98,.95,.95),.72),('earth',(.95,.95,.95),.85),('reed',(1.0,.99,.98),.42),('grit',(.97,.97,.97),.8)]):
+        a=soft(tile(im[i//2*h+3:(i//2+1)*h-3,i%2*h+3:(i%2+1)*h-3]),g,s);a=cv2.resize(np.tile(a,(3,3,1)),(1536,1536),interpolation=cv2.INTER_CUBIC)[512:1024,512:1024];cv2.imwrite(R+f'textures/ai3_{k}.jpg',a,[cv2.IMWRITE_JPEG_QUALITY,88]);print(k)
+    raise SystemExit
 for k in sys.argv[2:]:
     a=cv2.imread(C+k+'.png',-1)
     if k in MAN:
