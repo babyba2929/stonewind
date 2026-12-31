@@ -3,7 +3,7 @@
      바깥의 「다음」과 닫기 단추는 숨기고 화면 아무 데나 누르면 넘어간다. 덮개(#dc39)가 화면을 다 덮어서, 넘기다가 조이스틱이나 지도를 눌러 자동 진행이 꺼지는 일이 없다. 끝난 뒤 0.35초까지 막는다
      말하는 이가 없는 한 줄짜리 알림(「…다시 오자.」, 「…기운을 되찾았다!」)은 대화창 대신 화면 위에 짧게 알린다
    흐름: 자동 진행 중에는 글 길이에 맞춰 1.5~3초 뒤 스스로 넘어간다(v35_quest.js 의 choose, 값은 V35.quest). 남은 시간은 ▼ 자리의 막대로 보인다
-     지면 꺼지지 않는다: 체력을 채우고 한 번 더 도전하고, 같은 레벨에서 또 지면 가까운 사냥터에서 레벨을 하나 올린 뒤 다시 간다(aqLose, AQ.up). 모두 열 번 지면 멈춘다
+     지면 자동은 모두 꺼지고 저장한 마을의 석상 앞에서 일어난다(v38_statue.js)
    log 는 const 라서 apply26_v38.py 가 dlgSkin 을 부르게 고친다. 고르는 창(둘 이상)은 전처럼 가운데 창이다 */
 const DLG39={auto:0,sp:'',fs:18,fc:72},dlgW=()=>{const w=$('ui').clientWidth||800;return Math.round(Math.min(640,Math.max(Math.min(420,w-24),w*.6)))};
 {const s=mkEl('style');s.textContent=`#dc39{position:absolute;inset:0;z-index:7;touch-action:none;cursor:pointer}#dc39[hidden]{display:none}
@@ -51,10 +51,6 @@ talk=async function(lines){if(B){for(const l of lines){log(l);if(skipT)continue;
  const k=dlgT;setTimeout(()=>{if(!pending&&!B&&dlgT==k&&mode!='map'){DLG39.done=1;$('dlg').hidden=true}},140)};
 /* ----- 자동 진행: 남은 시간 막대 ----- v35_quest.js 의 choose 가 넘기는 시간과 같은 셈(aqRead) */
 {const c0=choose;choose=function(opts,top){const p=c0(opts,top);if(AQ.on&&dlgOne()){const n=$('dn39');n.className='';void n.offsetWidth;n.style.setProperty('--t',aqRead()+'ms');n.className='t'}return p}}
-/* ----- 졌을 때: 꺼지지 않고 다시 도전한다 ----- */
-function aqLose(boss){const pt=S.hero.pts>0?` 쓰지 않은 능력치 점수 ${S.hero.pts}점이 있다.`:'',lv=S.hero.lv,again=boss&&AQ.lsLv!=lv;AQ.sig='';AQ.hit=0;AUTO.go=0;AQ.nx=performance.now()+1500;AQ.ls=(AQ.ls|0)+1;AQ.lsLv=lv;if(AQ.ls>=10||!again&&lv>=LVMAX)return aqStop('여러 번 졌다. 장비와 펫을 살펴보고 다시 누르자.'+pt);if(!again){AQ.up=lv+1;AQ.upe=!boss;if(!boss)AQ.easy=Math.min(3,(AQ.easy|0)+1)}
- setTimeout(()=>{if(AQ.on)toast(again?'한 번 더 도전!'+pt:`레벨을 하나 올리고 다시 도전!`+pt,3000)},again?1200:900)}
-// 레벨을 올릴 가까운 사냥터: 진 자리가 너무 세지 않으면 거기, 아니면 부족의 첫 사냥터나 대륙의 알맞은 곳
-function aqUpZone(P){if(window.ST40&&ST40.at()){const z=ST40.train(AQ.upe);if(z)return z}const n=P.to,m=n&&(aqMap(n)||(typeof zkey=='function'&&MAPS[S.map].land?zkey(n.x,n.y):null)),ok=z=>z&&MAPS[z]&&MAPS[z].enc&&MAPS[z].enc.t&&!MAPS[z].hg&&MAPS[z].enc.lv[0]<=S.hero.lv+1;const T0=window.FR39&&FR39.on()&&TR39[S.fl.tr];if(AQ.upe)return T0?T0.z1:aqZone();if(P.hunt&&ok(P.hunt)&&MAPS[P.hunt].enc.lv[1]<=S.hero.lv+2)return P.hunt;if(ok(m))return m;if(ok(S.map))return S.map;return T0?T0.z1:aqZone()}
-{const p0=aqPlan;aqPlan=function(){const P=p0();if(!AQ.up)return P;if(S.hero.lv>=AQ.up){AQ.up=0;return P}if(!P||P.stop||P.wait||P.gd)return P;return{hunt:aqUpZone(P),txt:`레벨 올리고 다시 도전하기 (Lv${S.hero.lv}/${AQ.up})`}}}
-{const a0=aqStart;aqStart=function(){AQ.up=0;AQ.ls=0;AQ.lsLv=0;return a0.apply(this,arguments)};const s0=aqStop;aqStop=function(){AQ.up=0;return s0.apply(this,arguments)}}
+/* ----- 졌을 때 ----- 쓰러지면 자동이 모두 꺼지고 저장한 마을로 간다(v38_statue.js, 01-01 사용자. 「한 번 더 도전」과 「레벨 올리고 다시 도전」은 뺐다). 여기로 오는 것은 져도 잃는 것이 없는 싸움뿐: 세 번 내리 지면 자동 진행을 멈춘다 */
+function aqLose(){AQ.sig='';AQ.hit=0;AUTO.go=0;AQ.nx=performance.now()+1500;AQ.ls=(AQ.ls|0)+1;if(AQ.ls>=3)aqStop('여러 번 졌다. 장비와 펫을 살펴보고 다시 누르자.'+(S.hero.pts>0?` 쓰지 않은 능력치 점수 ${S.hero.pts}점이 있다.`:''))}
+{const a0=aqStart;aqStart=function(){AQ.ls=0;return a0.apply(this,arguments)}}
