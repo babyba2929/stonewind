@@ -19,6 +19,19 @@ const on=()=>guest()&&!!ST40.e,out=k=>ST40.e.out(k),fx=()=>ST40.e?ST40.e.fx:{};
 // 도토리 언덕: 기운 받침대(e13 에서 고친다), 도담이 꽂아 둔 붉은 표시들(e17 뒤)
 {const M=MAPS.ea_hill,p=ST40.spot('ea_hill',.2);M.ks39=K(['es_prop','es_prop2','es_mark']);if(p){const e=dyn(M,p[0]-.8,p[1]-2,()=>[did('e13')||fx().prop?'es_prop2':'es_prop',128],{oy:8});e.hd=()=>!on()}
  clear(MAPS.ea_vale,8,9,3.2);/* e16 의 온이가 큰 버섯에 가리지 않게 */const w=M.m[0].length;let n=0;for(let i=0;i<240&&n<26;i++){const x=Math.round(3+hash(i,31)*(w-6)),y=Math.round(3+hash(i,47)*22);if(M.m[y]?.[x]!==0||x<20&&y>14)continue;n++;put(M,'es_mark',x+hash(i,3)*.5-.25,y,34+hash(i,5)*8,{oy:4,fl:i%2==0});M.fr[M.fr.length-1].hd=()=>!(on()&&did('e17'))}}
+/* ----- 뒤집이 ----- 도감과 야생에 나오지 않는 이야기 속의 커다란 땅꼬마. 포획할 수 없다
+   우스운 여덟 모습(0 코만 1 두리번 2 땅 파기 3 말뚝 4 버섯 5 등 비비기 6 바위에 긁기 7 잠자기)은 ext/pets/dwijip/play.webp 한 장. 쓸 때 받아 그 칸을 그대로 세워 둔다 */
+Object.defineProperty(SP,'dwijip',{enumerable:false,value:{...SP.ttangkko_e,n:'뒤집이',z:1.25,cap:0,solo:1,boss36:1,f:{}}});Object.defineProperty(PSK,'dwijip',{enumerable:false,value:[]});
+const DW={im:null,p:null},dwij=(z,x,y,f,w,see)=>{MAPS[z].npcs.push({x,y,n:'',ob:'dw40',f40:f,w40:w,v34:'ea_dw'+z+f,hide:()=>!see(),f(){}})};
+T.ob=T.ob||{};T.ob.dw40=(c,n,x,y)=>{if(!DW.p)DW.p=uiImg(EXTD+'pets/dwijip/play.webp').then(im=>{DW.im=im;if(!im)DW.p=null});const im=DW.im;if(!im)return;const k=n.f40,w=n.w40;c.save();if(k){c.fillStyle='rgba(40,26,8,.26)';el(c,x,y+4,w*.33,w*.09)}c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(im,k%4*384,(k>>2)*384,384,384,x-w/2,y+8-w*.91,w,w);c.restore()};
+// 저 혼자 걸어가는 버섯(e23). 끝에 그 밑에서 코가 나온다
+{const p=ES40.pos.e23[0],Q=()=>on()&&ST40.e.Q(),at=()=>{const q=Q();return!!q&&q.id=='e23'&&(S.fl.e2s==2||!!fx().walk)};MAPS.ea_vale.npcs.push({x:p[0]+1,y:p[1]-1,n:'',ob:'wm40',v34:'ea_wm',hide:()=>!at(),f(){}});dwij('ea_vale',p[0]+1.1,p[1]-.9,0,104,()=>at()&&!!fx().nose);
+ T.ob.wm40=(c,n,x,y,tm)=>{const st=!!fx().nose;if(CUST.o_ea_mush)A(c,'o_ea_mush',x+(st||reduce?0:Math.sin(tm/1100)*20),y+4-(st?10:reduce?0:Math.abs(Math.sin(tm/170))*4),.3)}}
+// 막아 세운 뒤(e26): 새 굴을 파다가, 버섯을 먹고 등을 비빈다
+{const p=ES40.pos.e26[0];dwij('ea_cave',p[0]+1.6,p[1]-.8,2,190,()=>!!fx().dig&&!fx().rub);dwij('ea_cave',p[0]+1.6,p[1]-.8,5,190,()=>!!fx().rub)}
+// 갈라진 흙과 마지막 웅덩이(e22), 굴 안쪽의 마른 뿌리 더미(e27)
+{const H=MAPS.ea_hill,D=MAPS.ea_cave2,s2=()=>on()&&did('e18');H.ks39.push(...K(['el_dry','el_pool']));put(H,'el_dry',13.4,13.4,150,{dd:-1.6,oy:14});H.fr[H.fr.length-1].hd=()=>!s2()||did('e38');put(H,'el_pool',23.2,16.2,150,{oy:18});H.fr[H.fr.length-1].hd=()=>!s2();
+ clear(MAPS.ea_cave,20,5,2.6);clear(MAPS.ea_vale,33,9,3);clear(MAPS.ea_vale,17,12,2.4);clear(MAPS.ea_vale,27,12,2.4);clear(D,15,5,3);clear(D,22,10,2.4);D.ks39=K(['el_roots']);for(const[x,y,w]of[[23.4,9.4,140],[22.2,8.2,120],[24.4,10.8,120]]){put(D,'el_roots',x,y,w,{oy:14});D.fr[D.fr.length-1].hd=()=>!on()||did('e27')||!!fx().roots}}
 /* ----- 온이와 산들, 도담 ----- 이야기에서 다른 자리에 나와 있으면 마을에는 없다. 다 끝나면(e38) 함께 떠난다 */
 {const a=man(V,'fr_oni',26,30,async()=>{await talk(['온이: 저게 전부 나무 한 그루라니, 봐도 봐도 안 믿겨.'])}),b=man(V,'ai_sandeul',29,25,async()=>{await talk(['산들: 꼭대기까지 올라가 보고 싶다!'])}),c=man(V,'ea_dodam',25,20,async()=>{await talk([did('e18')?'도담: …오늘은 콩굴이가 더 많이 팠어.':'도담: …응. 발밑 조심해.'])});
  a.hide=()=>!on()||did('e38')||out('fr_oni');b.hide=()=>!on()||did('e38')||out('ai_sandeul');c.hide=()=>!on()||did('e38')||out('ea_dodam')}
