@@ -59,6 +59,7 @@
 | `v38_dlg.js` | 대화창 모습과 넘기기, 자동 진행 중에 졌을 때 다시 도전하기(12-30) |
 | `v38_learn.js`, `v38_guide.js` | 처음에 하나씩 배우기 17단계(12-30): 차례 `L2`, 메뉴 여는 때 `MO`, 퀘스트 창의 「배우기」. 새 게임(`S.fl.gl2`)에만. 표는 `dev/docs/처음퀘스트.md` |
 | `v38_wall.js` | 캐릭터 창과 펫 창의 벽화 석판 꾸밈(12-30). 두 창에만 `#win.wall` 이 붙는다. 그림은 `ext/ui/wall/`, 만드는 법 `dev/tools/art_v19/cut.py`. 밝은 바탕이라 이 두 창에 글자를 더할 때는 짙은 갈색으로 |
+| `v38_team.js` | 이벤트 「사냥꾼 파티와 겨루기」(12-31): 상대 사냥꾼과 그 펫. 자리는 `V38.form` 의 `tg`, `ts`, `tx`(사용자가 보고 정한 값) |
 | `v38_again.js` | 수동 전투에서 한 번 누른 「공격」을 다음 턴부터 눌린 채로 시작하기 |
 | `v38_slice.js`, `v38_cut.js`, `v38_boot.js` | 속도(12-30). 대륙이 아닌 지도의 바닥을 조각으로 굽기(`bkShow`, `bkFree`, `bake(M,조각)`), 칸 나누기를 워커에서, 켤 때 덜 받기 |
 | `dev/tools/pwa/sw.js`, `files.json` | 폰이 바뀐 파일만 받게 하는 서비스 워커와 파일표. 파일표는 `deploy.sh` 가 만든다. 그래서 **`ext`, `assets`, `data` 를 고쳤으면 꼭 `deploy.sh` 로 올린다**(그냥 push 하면 폰에 안 보인다). 고쳤으면 `node dev/tests/sw_launch.js` |

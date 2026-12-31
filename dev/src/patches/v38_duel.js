@@ -2,10 +2,11 @@
    결투장: 다른 사냥꾼(v38_crowd.js)과 사람+펫끼리 겨뤄 순위를 올린다. 하루 V38.duel.day 번. 월요일마다 지난주 순위로 보상을 받고 순위가 조금 내려간다. 저장 S.fl.dl {r 순위, n 오늘 한 수, d 날짜, w 이번 주, p 받을 지난주 순위, m 가장 높은 순위}
    상대 사냥꾼은 SP.h38 이라는 숨은 종(목록에 안 나온다)으로 싸우고 mon() 이 사람 그림으로 그린다
    장터: 사기는 V38.market.every 시간마다 물건이 바뀐다. 팔기는 네 칸까지 올리면 잠시 뒤 누가 사 간다. 저장 S.fl.mk {b 물건이 바뀐 때, L 파는 물건, S 내가 올린 것 [{T,k,n,p,t 팔리는 시각,by}]} */
+let HU38=null; // 지금 그리는 전투원. 상대 사냥꾼이 여럿이어도 저마다 제 모습으로 그린다
 const DU38=CRD&&V38.duel||null,MKT=CRD&&V38.market||null;
 if(CRD&&DU38){
  Object.defineProperty(SP,'h38',{enumerable:false,value:{...SP.fang,n:'사냥꾼',z:1,el:'바람',ea:[0,0,0,10],xp:7,sh:0,cap:0,solo:0,f:{},boss36:1}});Object.defineProperty(PSK,'h38',{enumerable:false,value:[]});
- {const e0=eaOf;eaOf=id=>id=='h38'?null:e0(id);const m0=mon;mon=function(c,id,x,y,s,dir,t,white,...a){if(id!='h38')return m0(c,id,x,y,s,dir,t,white,...a);const u=B&&B.foes.find(f=>f.id=='h38'),b=u&&bx(u),k=b&&b.at?t-b.at:-1;if(white)return;person(c,x,y,0,t,CRW.palOf(u?u.ci:0),false,1.25,false,1,k>=130&&k<330?'atk1':k>=330&&k<520?'atk2':0,'se')}}
+ {const e0=eaOf;eaOf=id=>id=='h38'?null:e0(id);const m0=mon;mon=function(c,id,x,y,s,dir,t,white,...a){if(id!='h38')return m0(c,id,x,y,s,dir,t,white,...a);const u=HU38&&HU38.id=='h38'?HU38:B&&B.foes.find(f=>f.id=='h38'),b=u&&bx(u),k=b&&b.at?t-b.at:-1;if(white)return;person(c,x,y,0,t,CRW.palOf(u?u.ci:0),false,1.25,false,1,k>=130&&k<330?'atk1':k>=330&&k<520?'atk2':0,'se')}}
  const wk=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()},N=CRD.list.length+1,ord=()=>[...CRD.list.keys()].sort((a,b)=>CRW.lvOf(b)-CRW.lvOf(a)||a-b);
  const duS=()=>{let q=S.fl.dl;if(!q){q=S.fl.dl={r:Math.min(N,1+CRD.list.filter((_,i)=>CRW.lvOf(i)>=S.hero.lv-5).length),n:0,d:today(),w:wk()}}if(q.d!==today()){q.d=today();q.n=0}if(q.w!==wk()){if(q.m)q.p=q.r;q.w=wk();q.r=Math.min(N,q.r+DU38.drop);delete q.m}return q},tier=r=>DU38.rw.find(([n])=>r<=n);
  window.duelS=()=>S.fl.dl?duS():null;
