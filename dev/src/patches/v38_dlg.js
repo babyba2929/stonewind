@@ -24,7 +24,7 @@ const dlgOne=()=>!B&&!!pending&&pending===$('btns')&&pending.children.length==1&
 /* ----- 누가 말하나 ----- 이름으로 찾는다. 가까운 사람부터, 말을 건 상대가 먼저 */
 {const t0=talkTo;talkTo=function(n){DLG39.at=n;return t0.apply(this,arguments)}}
 function dlgWho(nm){if(!nm)return null;const last=s=>String(s||'').split(' ').pop(),hit=n=>n&&n.n&&(n.n==nm||last(n.n)==last(nm)),M=MAPS[S.map],near=n=>Math.hypot((n.x||0)-S.x,(n.y||0)-S.y);if(hit(DLG39.at))return DLG39.at;
- const L=(M&&M.npcs||[]).filter(n=>hit(n)&&(n.p||n.mon)).sort((a,b)=>near(a)-near(b));if(L[0])return L[0];const A=[...(typeof LNPC!='undefined'?LNPC:[]),...Object.values(W34.npc||{})].find(n=>hit(n)&&(n.p||n.mon));return A||null}
+ const L=(M&&M.npcs||[]).filter(n=>hit(n)&&(n.p||n.mon)).sort((a,b)=>near(a)-near(b));if(L[0])return L[0];/* 이 땅에 없는 사람이 말할 때(길 위의 이야기)는 그 부족의 사람들에서 먼저 찾는다. 돌바람의 「펫 기술 상점 도담」 얼굴이 나오던 것 */{const T=typeof frAt=='function'&&frAt(),k=T&&Object.keys(T.P).filter(k=>last(T.P[k][0])==last(nm)).sort((a,b)=>(CUST0['h_'+b]?1:0)-(CUST0['h_'+a]?1:0))[0];if(k){extNeed('h_'+k);return{n:T.P[k][0],p:{k,...T.doll}}}}const A=[...(typeof LNPC!='undefined'?LNPC:[]),...Object.values(W34.npc||{})].find(n=>hit(n)&&(n.p||n.mon));return A||null}
 // 얼굴: 온몸을 그려 보고 맨 위에서부터 네모로 잘라 낸다(키가 달라도 얼굴이 맞는다). 짐승은 온몸을 칸에 맞춘다
 function dlgFace(n){const c=$('df39'),x=c.getContext('2d'),z=c.width;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,z,z);if(!n)return false;try{
  if(n.mon&&SP[n.mon]){x.save();const ok=monFit(x,n.mon,z,z);x.restore();if(ok===false){x.save();x.scale(2,2);mon(x,n.mon,z/4,z*.42,.9/Math.max(1,SP[n.mon].z),0,0);x.restore()}return true}
