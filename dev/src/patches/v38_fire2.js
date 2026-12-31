@@ -79,10 +79,15 @@ ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=
  const where=(Q,k,z,fr)=>D.pos&&D.pos[Q.id]&&D.pos[Q.id][k]||ST40.spot(z,fr),put=(z,Q,k,n)=>{MAPS[z].npcs.push(n);OB.push([Q,k,n])};
  for(const Q of[...L,...SD]){if(/spots|track|calm/.test(Q.ty))Q.at.forEach((a,k)=>{const p=where(Q,k,a[0],a[1]);if(!p){console.warn('이야기의 자리',Q.id,k);return}
    put(a[0],Q,k,{x:p[0],y:p[1],v34:`st_${Q.id}_${k}`,hide:()=>!(live(Q)&&raw(Q)==1&&!bit(Q,k)&&(Q.ty!='track'||cnt(Q)==k)),...(Q.ty=='calm'?{n:Q.on||'겁먹은 '+SP[a[2]].n,mon:a[2],ms:Q.ms||1.5,lh:70,f:()=>calm(Q,k)}:{n:Q.on,ob:Q.ty=='track'?'trk39':Q.ob,hy:56,f:()=>spot(Q,k)})})});
+  if(Q.ty=='catch'){const p=where(Q,0,Q.z,Q.fr);if(p)put(Q.z,Q,0,{x:p[0],y:p[1],n:Q.on,ob:'spot',hy:56,v34:`st_${Q.id}_0`,hide:()=>!(live(Q)&&raw(Q)==2),f:()=>end(Q)})}
   // 나와 있는 사람들. 첫째가 상대이고 나머지는 곁에 선다
   const C=D.cast&&D.cast[Q.id];if(C){const p=where(Q,0,Q.z,Q.fr);if(!p){console.warn('이야기의 자리',Q.id);continue}at0[Q.id]=[Q.z,...p];C.forEach(([k,dx,dy],c)=>{const P=T.P[k],n={x:p[0]+dx,y:p[1]+dy,n:c?P[0]:Q.h?Q.h.n:P[0],p:{k,...T.doll},v34:`st_${Q.id}_c${c}`,hide:()=>!(live(Q)&&raw(Q)==1)||!c&&!!gone,f:c?()=>talk([Q.ask[Q.ask.length-1]]):()=>hunt(Q)};if(c)MAPS[Q.z].npcs.push(n);else put(Q.z,Q,0,n)})}}
  // 재료를 모으는 동안에는 자기 땅에서 이길 때마다 모자란 재료가 하나는 나온다
  {const d0=dropRoll;dropRoll=function(f){const g=d0(f);if(ST40.at()===E)for(const Q of[Q0(),X0()])if(Q&&Q.ty=='mat'&&raw(Q)==1){const R=mats(Q).filter(q=>q[1]<q[2]).sort((a,b)=>a[1]/a[2]-b[1]/b[2]);if(R.length&&!Object.keys(Q.need).some(k=>g[k])){const k=R[0][0];g[k]=1;S.mat[k]=matN(k)+1}}return g}}
+ /* 정해진 짐승 이기기나 포획(catch): 그 땅에서 이긴 전투마다 그 짐승의 수를 센다. 그동안 그 짐승이 더 자주 나온다. 다 채우면 fr 자리로 */
+ const hunting=()=>{const Q=Q0();return Q&&Q.ty=='catch'&&raw(Q)==1&&S.map==Q.z&&ST40.at()===E?Q:null};
+ {const w0=wild;wild=function(M){const f=w0(M),Q=hunting();if(!Q||!f.length||f.some(u=>u.id==Q.sp)||Math.random()<.2)return f;const n=mk(Q.sp,f[0].lv);n.w=1;n.t=f[0].t;n.hp=st(n).mhp;f[0]=n;return f}}
+ {const b0=battle;battle=async function(f,b,o){const Q=o&&o.id?null:hunting(),n=Q&&Array.isArray(f)?f.filter(u=>u.id==Q.sp).length:0,r=await b0.apply(this,arguments);if(n&&r=='win'&&live(Q)&&raw(Q)==1){setP(Q,prg(Q)+n);if(prg(Q)>=Q.n)setS(Q,2);upd();setTimeout(()=>{if(live(Q)&&mode=='map')toast(raw(Q)==2?`이제 ${Q.on}${j(Q.on,'을','를')} 살펴보자.`:`${SP[Q.sp].n} ${cnt(Q)}/${Q.n}`,2400)},900)}return r}}
  /* ----- 오늘의 손님 ----- 하루 한 번, 화로 곁의 짐승 하나를 달랜다. 차례대로 돌아온다. 저장 S.fl[f2g] 만난 날, f2gn 만난 수 */
  const G=D.guest,gN=()=>(S.fl[Kg+'n']|0)%G.list.length,gOn=()=>!!G&&i()>=G.from&&S.fl[Kg]!=today();
  if(G){const n=E.guest={x:G.at[1],y:G.at[2],n:'오늘의 손님',get mon(){return G.list[gN()][0]},ms:1.15,lh:62,v34:'st_guest',hide:()=>!gOn(),f:async()=>{const q=G.list[gN()],r=G.rw[gN()%G.rw.length];await talk([G.hi]);if(!await soothe(q))return;await talk([G.bye]);S.fl[Kg]=today();S.fl[Kg+'n']=(S.fl[Kg+'n']|0)+1;rwd({sh:G.sh*Math.max(8,S.hero.lv),item:[r],xp:Math.round(need(S.hero.lv)*G.xp)});snd('level');upd()}};MAPS[G.at[0]].npcs.push(n)}
@@ -90,7 +95,7 @@ ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=
  const near=L=>L.map(n=>[S.map==frM(n)?Math.hypot(n.x-S.x,n.y-S.y):999,n]).sort((a,b)=>a[0]-b[0]).map(q=>q[1])[0]||null,frM=n=>T.maps.find(m=>MAPS[m].npcs.includes(n));
  const planOf=Q=>{const s=st0(Q),txt=`「${Q.t}」 ${goal(Q)}`,o={txt,gt:txt},who=k=>({...o,to:giver(Q),mk:[[Q.who,k]]});if(s==0)return{...who('new'),...(Q.ty=='waves'?{boss:1}:{})};if(s==2&&Q.back!==0)return who('ready');if(Q.ty=='waves')return{...who('new'),boss:1};
   if(Q.ty=='talks'){const R=Q.to.filter((q,k)=>!bit(Q,k)).map(q=>q[0]);return{...o,to:near(R.map(npc)),mk:R.map(n=>[n,'ready'])}}
-  if(Q.ty=='mat')return{...o,mk:[],hunt:D.hz&&D.hz[Q.id]||T.z2};
+  if(Q.ty=='catch'&&s==1)return{...o,mk:[],hunt:Q.z};if(Q.ty=='mat')return{...o,mk:[],hunt:D.hz&&D.hz[Q.id]||T.z2};
   return{...o,mk:[],...(Q.ty=='hunter'?{boss:1}:{}),to:near(OB.filter(([q,k,n])=>q==Q&&!n.hide()).map(q=>q[2]))}};
  E.plan=()=>{const Q=Q0();return Q?planOf(Q):null};
  // 작은 퀘스트와 손님: 느낌표, 퀘스트 창의 「부탁」, 하나만 자동으로 하기
@@ -108,6 +113,9 @@ if(TR39.f&&window.FS40){const E=ST40.mk({k:'f',D:FS40,p:'f2',stay:'화롱: 배�
  // 첫 불 지키기를 처음 하는 사람에게만 알린다
  E.op.f11=()=>{if(!S.fl.fg)LRN39.show({h:'새로 할 수 있는 일',ic:()=>uiIco('mat_cinder','',74),t:'첫 불 지키기',d:'하루 한 번, 온이에게 말을 건다'})};
  E.op.f13=()=>LRN39.show({h:'새로 할 수 있는 일',ic:()=>petMini(FS40.guest.list[0][0],true,84),t:'오늘의 손님',d:'하루 한 번, 화로 곁의 짐승을 달랜다'});
+ // 탑승서: 명성을 보지 않고 초급을 준다. 새 게임은 그때까지 「조련사를 찾아가 보자」 알림도 띄우지 않는다
+ E.op.f21=()=>{if(!RD38||licS().g>0)return;const r=licS();r.g=1;r.t=1;save();LRN39.show({h:'받았다!',ic:()=>uiIco(UISK.icon_ride?'icon_ride':'mark_mount','',74),t:RD38.tiers[0].n,d:`이제 ${RD38.tiers[0].d}를 탈 수 있다`})};
+ {const l0=licReady;licReady=function(){return ST40.at()&&LRN39.on()?false:l0()}}
  // 숯콩이: 온이의 어깨에 앉은 파이어콩박쥐. 큰 이야기를 하는 동안 늘 함께 있다
  {const p0=person;person=function(c,x,y,dir,t,p,...r){p0(c,x,y,dir,t,p,...r);if(c===g&&!B&&p&&p.k=='fr_keeper'&&ST40.at()===E){if(!CUST0.kongbat_f){extNeed('kongbat_f');return}mon(c,'kongbat_f',x+E.bat[0],y+E.bat[1],E.bat[2],-1,t,false,true)}}};E.bat=[12,-43,.34]}
 }
