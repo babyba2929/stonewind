@@ -1,0 +1,9 @@
+// 불의 부족 3장 앞 다섯(f31~f35)과 붉은내, 울림굴, 화산의 심장. 용암 강은 f34 가 끝나야 건넌다. 새 땅의 문과 자리에 닿는지. 화면은 /tmp/sw/rv_*.png
+const L=require('./story_lib.js');
+module.exports=async(ev,p,W)=>{const bad=[],ck=(n,v,x='')=>{console.log(v?'  좋음':'  나쁨',n,x);if(!v)bad.push(n)},sh=n=>p.screenshot({path:`/tmp/sw/rv_${n}.png`});
+ await L.start(ev,W,{i:16,lv:20,wep:'sunspear',arm:'drakemail',acc:'steamshell',hat:'horn'});await ev(()=>{for(const k of['evt','tm','hg','enh','duel'])S.fl.gd[k]=1;S.fl.mo.event=S.fl.mo.ground=S.fl.mo.duel=1;S.fl.tmo=1;idle()});await W(1500);
+ const cross=()=>ev(()=>{const M=MAPS.fr_river,o=[S.map,S.x,S.y];S.map='fr_river';S.x=16;S.y=14;const r=aqPath(M,29,14,0);[S.map,S.x,S.y]=o;return!!r&&r.length>0});ck('강은 아직 못 건넌다',!await cross());
+ const seen={};let k=0;const r=await L.auto(ev,p,W,{until:'S.fl.f2>=21&&mode=="map"',stuck:150,see:async s=>{const t=s.q.slice(0,3)+s.s+(s.dlg?s.dlg.slice(0,8):'');if(s.dlg&&!seen[t]){seen[t]=1;await sh('s'+String(++k).padStart(2,'0'))}}});
+ ck('자동으로 f35 까지',!r.stuck);ck('퀘스트 칸을 한 번만 눌렀다',r.tap<=1,r.tap);const b=r.filter(q=>q[2]=='win'||q[2]=='lose');console.log('  싸움',b.length,'짐',b.filter(q=>q[2]=='lose').length);await ev(()=>{if(AQ.on)aqStop()});await W(1500);ck('이제 건넌다',await cross());ck('신발을 받는다',await ev(()=>S.eq.shoe.includes('horn')));
+ for(const m of['fr_river','fr_roar','fr_heart']){const q=await ev(m=>{const M=MAPS[m],e=M.exits[0],o=[S.map,S.x,S.y];S.map=m;S.x=e.x;S.y=e.y;const far=[...M.exits.slice(1),...M.npcs].filter(n=>!(n.v34||'').startsWith('st_bf34')&&!aqPath(M,n.x,n.y,n.to?0:1)).map(n=>n.n||n.to),C={};for(let i=0;i<600;i++)for(const u of wild(M))C[u.id]=(C[u.id]||0)+1;[S.map,S.x,S.y]=o;return{far,C}},m);ck(m+' 문과 자리에 모두 닿는다',!q.far.length,q.far.join());console.log('  짐승',JSON.stringify(q.C))}
+ console.log(bad.length?'나쁨: '+bad.join(' / '):'모두 좋음')};
