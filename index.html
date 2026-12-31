@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2027-01-01 03:09 KST';window.__FILES='637eaa752a'</script>
+<script>window.__BUILD='2027-01-01 03:36 KST';window.__FILES='0f076b8cb3'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -8030,6 +8030,7 @@ ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=
  async function calm(Q,k){if(!live(Q)||bit(Q,k))return;if(await soothe(Q.at[k].slice(2))){mark(k,Q);await back(Q)}}
  // bout: 전투만 한다. 이기면 참. 검사(story_lib.js 의 rate)가 이것만 여러 번 돌려 이기는 비율을 잰다
  const bout=E.bout={waves:async Q=>{for(let n=0;n<Q.wv.length;n++){if(!await fight(Q.wv[n],{lv:lvOf(Q),hp:Q.hp,atk:Q.atk,z:Q.z,name:'몰려온 짐승들',it:`${n+1}번째 무리가 몰려온다!`}))return false;rest(.5)}return true}};
+ bout.spots=bout.track=async Q=>{const a=Q.at.find(a=>a[3]),e=a[3];return fight(e.f,{lv:lvOf(Q),hp:e.hp||D.tf&&D.tf[0],atk:e.atk||D.tf&&D.tf[1],z:a[0],name:e.n,it:e.n})}; // 검사가 비율을 잴 때만 쓴다
  async function waves(Q){if(await bout.waves(Q))await end(Q);else await talk(['숨을 고르고 다시 오자.'])}
  /* 사냥꾼과 1대1: 앞에 펫, 뒤에 주인. 세기는 그 레벨의 보통 장비를 갖춘 사냥꾼에 h.hp, h.atk 를 곱한다. 우리 파티원은 쉰다. 져도 잃는 것이 없다 */
  const two=h=>{const lv=Math.max(h.lv-1,Math.min(h.lv+1,S.hero.lv)),p=(lv-1)*3,q=st({hero:1,vp:1,lv,a:[.3,.36,.3,.04].map(v=>Math.round(p*v)),wep:CRW.gear('wep',lv),arm:CRW.gear('arm',lv),acc:null}),u={id:'h38',ci:-1,hk:h.k,lv,g:[1,1,1,1],xp:0,name:h.n,v:[q.mhp*h.hp,q.atk*h.atk,q.def,q.spd],v0:[1,1,1,1]},m=mk(h.pet,Math.max(h.plv-1,Math.min(h.plv+1,S.hero.lv)));m.mn=1;m.w=0;if(h.pz)m.pz=h.pz;m.name=h.pn;m.g=[1,1,1,1];m.t={hp:h.hp,atk:h.atk};m.hp=st(m).mhp;u.hp=st(u).mhp;return[m,u]};
@@ -8275,6 +8276,19 @@ const on=()=>guest()&&!!ST40.e,out=k=>ST40.e.out(k),fx=()=>ST40.e?ST40.e.fx:{};
 // 도토리 언덕: 기운 받침대(e13 에서 고친다), 도담이 꽂아 둔 붉은 표시들(e17 뒤)
 {const M=MAPS.ea_hill,p=ST40.spot('ea_hill',.2);M.ks39=K(['es_prop','es_prop2','es_mark']);if(p){const e=dyn(M,p[0]-.8,p[1]-2,()=>[did('e13')||fx().prop?'es_prop2':'es_prop',128],{oy:8});e.hd=()=>!on()}
  clear(MAPS.ea_vale,8,9,3.2);/* e16 의 온이가 큰 버섯에 가리지 않게 */const w=M.m[0].length;let n=0;for(let i=0;i<240&&n<26;i++){const x=Math.round(3+hash(i,31)*(w-6)),y=Math.round(3+hash(i,47)*22);if(M.m[y]?.[x]!==0||x<20&&y>14)continue;n++;put(M,'es_mark',x+hash(i,3)*.5-.25,y,34+hash(i,5)*8,{oy:4,fl:i%2==0});M.fr[M.fr.length-1].hd=()=>!(on()&&did('e17'))}}
+/* ----- 뒤집이 ----- 도감과 야생에 나오지 않는 이야기 속의 커다란 땅꼬마. 포획할 수 없다
+   우스운 여덟 모습(0 코만 1 두리번 2 땅 파기 3 말뚝 4 버섯 5 등 비비기 6 바위에 긁기 7 잠자기)은 ext/pets/dwijip/play.webp 한 장. 쓸 때 받아 그 칸을 그대로 세워 둔다 */
+Object.defineProperty(SP,'dwijip',{enumerable:false,value:{...SP.ttangkko_e,n:'뒤집이',z:1.25,cap:0,solo:1,boss36:1,f:{}}});Object.defineProperty(PSK,'dwijip',{enumerable:false,value:[]});
+const DW={im:null,p:null},dwij=(z,x,y,f,w,see)=>{MAPS[z].npcs.push({x,y,n:'',ob:'dw40',f40:f,w40:w,v34:'ea_dw'+z+f,hide:()=>!see(),f(){}})};
+T.ob=T.ob||{};T.ob.dw40=(c,n,x,y)=>{if(!DW.p)DW.p=uiImg(EXTD+'pets/dwijip/play.webp').then(im=>{DW.im=im;if(!im)DW.p=null});const im=DW.im;if(!im)return;const k=n.f40,w=n.w40;c.save();if(k){c.fillStyle='rgba(40,26,8,.26)';el(c,x,y+4,w*.33,w*.09)}c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(im,k%4*384,(k>>2)*384,384,384,x-w/2,y+8-w*.91,w,w);c.restore()};
+// 저 혼자 걸어가는 버섯(e23). 끝에 그 밑에서 코가 나온다
+{const p=ES40.pos.e23[0],Q=()=>on()&&ST40.e.Q(),at=()=>{const q=Q();return!!q&&q.id=='e23'&&(S.fl.e2s==2||!!fx().walk)};MAPS.ea_vale.npcs.push({x:p[0]+1,y:p[1]-1,n:'',ob:'wm40',v34:'ea_wm',hide:()=>!at(),f(){}});dwij('ea_vale',p[0]+1.1,p[1]-.9,0,104,()=>at()&&!!fx().nose);
+ T.ob.wm40=(c,n,x,y,tm)=>{const st=!!fx().nose;if(CUST.o_ea_mush)A(c,'o_ea_mush',x+(st||reduce?0:Math.sin(tm/1100)*20),y+4-(st?10:reduce?0:Math.abs(Math.sin(tm/170))*4),.3)}}
+// 막아 세운 뒤(e26): 새 굴을 파다가, 버섯을 먹고 등을 비빈다
+{const p=ES40.pos.e26[0];dwij('ea_cave',p[0]+1.6,p[1]-.8,2,190,()=>!!fx().dig&&!fx().rub);dwij('ea_cave',p[0]+1.6,p[1]-.8,5,190,()=>!!fx().rub)}
+// 갈라진 흙과 마지막 웅덩이(e22), 굴 안쪽의 마른 뿌리 더미(e27)
+{const H=MAPS.ea_hill,D=MAPS.ea_cave2,s2=()=>on()&&did('e18');H.ks39.push(...K(['el_dry','el_pool']));put(H,'el_dry',13.4,13.4,150,{dd:-1.6,oy:14});H.fr[H.fr.length-1].hd=()=>!s2()||did('e38');put(H,'el_pool',23.2,16.2,150,{oy:18});H.fr[H.fr.length-1].hd=()=>!s2();
+ clear(MAPS.ea_cave,20,5,2.6);clear(MAPS.ea_vale,33,9,3);clear(MAPS.ea_vale,17,12,2.4);clear(MAPS.ea_vale,27,12,2.4);clear(D,15,5,3);clear(D,22,10,2.4);D.ks39=K(['el_roots']);for(const[x,y,w]of[[23.4,9.4,140],[22.2,8.2,120],[24.4,10.8,120]]){put(D,'el_roots',x,y,w,{oy:14});D.fr[D.fr.length-1].hd=()=>!on()||did('e27')||!!fx().roots}}
 /* ----- 온이와 산들, 도담 ----- 이야기에서 다른 자리에 나와 있으면 마을에는 없다. 다 끝나면(e38) 함께 떠난다 */
 {const a=man(V,'fr_oni',26,30,async()=>{await talk(['온이: 저게 전부 나무 한 그루라니, 봐도 봐도 안 믿겨.'])}),b=man(V,'ai_sandeul',29,25,async()=>{await talk(['산들: 꼭대기까지 올라가 보고 싶다!'])}),c=man(V,'ea_dodam',25,20,async()=>{await talk([did('e18')?'도담: …오늘은 콩굴이가 더 많이 팠어.':'도담: …응. 발밑 조심해.'])});
  a.hide=()=>!on()||did('e38')||out('fr_oni');b.hide=()=>!on()||did('e38')||out('ai_sandeul');c.hide=()=>!on()||did('e38')||out('ea_dodam')}
@@ -8692,7 +8706,7 @@ const dlgOne=()=>!B&&!!pending&&pending===$('btns')&&pending.children.length==1&
 /* ----- 누가 말하나 ----- 이름으로 찾는다. 가까운 사람부터, 말을 건 상대가 먼저 */
 {const t0=talkTo;talkTo=function(n){DLG39.at=n;return t0.apply(this,arguments)}}
 function dlgWho(nm){if(!nm)return null;const last=s=>String(s||'').split(' ').pop(),hit=n=>n&&n.n&&(n.n==nm||last(n.n)==last(nm)),M=MAPS[S.map],near=n=>Math.hypot((n.x||0)-S.x,(n.y||0)-S.y);if(hit(DLG39.at))return DLG39.at;
- const L=(M&&M.npcs||[]).filter(n=>hit(n)&&(n.p||n.mon)).sort((a,b)=>near(a)-near(b));if(L[0])return L[0];const A=[...(typeof LNPC!='undefined'?LNPC:[]),...Object.values(W34.npc||{})].find(n=>hit(n)&&(n.p||n.mon));return A||null}
+ const L=(M&&M.npcs||[]).filter(n=>hit(n)&&(n.p||n.mon)).sort((a,b)=>near(a)-near(b));if(L[0])return L[0];/* 이 땅에 없는 사람이 말할 때(길 위의 이야기)는 그 부족의 사람들에서 먼저 찾는다. 돌바람의 「펫 기술 상점 도담」 얼굴이 나오던 것 */{const T=typeof frAt=='function'&&frAt(),k=T&&Object.keys(T.P).filter(k=>last(T.P[k][0])==last(nm)).sort((a,b)=>(CUST0['h_'+b]?1:0)-(CUST0['h_'+a]?1:0))[0];if(k){extNeed('h_'+k);return{n:T.P[k][0],p:{k,...T.doll}}}}const A=[...(typeof LNPC!='undefined'?LNPC:[]),...Object.values(W34.npc||{})].find(n=>hit(n)&&(n.p||n.mon));return A||null}
 // 얼굴: 온몸을 그려 보고 맨 위에서부터 네모로 잘라 낸다(키가 달라도 얼굴이 맞는다). 짐승은 온몸을 칸에 맞춘다
 function dlgFace(n){const c=$('df39'),x=c.getContext('2d'),z=c.width;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,z,z);if(!n)return false;try{
  if(n.mon&&SP[n.mon]){x.save();const ok=monFit(x,n.mon,z,z);x.restore();if(ok===false){x.save();x.scale(2,2);mon(x,n.mon,z/4,z*.42,.9/Math.max(1,SP[n.mon].z),0,0);x.restore()}return true}
