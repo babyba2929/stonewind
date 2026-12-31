@@ -51,7 +51,7 @@ function forgeWin(){eqSync();dlgOff();return new Promise(res=>{let tab='make',se
   if(!list.length)gr.append(mkEl('p',mk?'만들 수 있는 것이 없다.':'강화할 장비를 들고 있지 않다.','note'));
   if(mk)shopSide(R,{shut,note,ic:cur&&icoOf(cur.out[0],cur.out[1],40),name:cur&&GT[cur.out[0]][cur.out[1]].n,lines:cur?[gDesc(cur.out[0],cur.out[1])+(h.lv<(cur.lv||1)?` · Lv${cur.lv}부터`:''),'재료: '+needTxt(cur.need),`조개 ${cur.sh||0}`+(has(cur)?' · 가지고 있다':'')]:[],
    btns:cur?[['만들기',()=>{const r=cur;for(const k in r.need)S.mat[k]=matN(k)-r.need[k];S.sh-=r.sh||0;const t=gearGet(r.out[0],r.out[1]);if(r.out[0]!='item')gearAuto(r.out[0],r.out[1]);snd('level');note=`무쇠: 좋아, 다 됐다! ${t}${j(t,'을','를')} 얻었다.`;hud();draw()},!can(cur)]]:[]});
-  else{const q=cur&&cost(...cur);shopSide(R,{shut,note,empty:'강화할 장비를 들고 있지 않다.',ic:cur&&icoOf(cur[0],cur[1],40),name:cur&&gName(cur[0],cur[1]),lines:cur?[gDesc(cur[0],cur[1])+' · 강화하면 2씩 오른다 (최대 +'+ENHMAX+')',q.e>=ENHMAX?'더 강화할 수 없다':`조개 ${q.sh} · 단단한 광석 ${matN('ore')}/${q.ore}`,'단단한 광석은 붉은 산과 굴의 바위에서 캔다.']:[],
+  else{const q=cur&&cost(...cur);shopSide(R,{shut,note,empty:'강화할 장비를 들고 있지 않다.',ic:cur&&icoOf(cur[0],cur[1],40),name:cur&&gName(cur[0],cur[1]),lines:cur?[gDesc(cur[0],cur[1])+' · 강화하면 2씩 오른다 (최대 +'+ENHMAX+')',q.e>=ENHMAX?'더 강화할 수 없다':`조개 ${q.sh} · 강화석 ${matN('ore')}/${q.ore}`,'강화석은 어디서든 짐승을 이기면 가끔 나온다.']:[],
    btns:cur?[['강화',()=>{const[t,k,p]=cur;S.sh-=q.sh;S.mat.ore=matN('ore')-q.ore;S.enh[p+k]=q.e+1;snd('level');note=`무쇠: 쾅, 쾅! …됐다. ${gName(t,k)}${j(GT[t][k].n,'이','가')} 되었다.`;hud();draw()},q.e>=ENHMAX||S.sh<q.sh||matN('ore')<q.ore]]:[]})}};draw()})}
 if(W34.npc.smith)W34.npc.smith.f=forgeWin;
 

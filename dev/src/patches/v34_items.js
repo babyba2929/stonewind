@@ -68,7 +68,7 @@ async function forge34(){eqSync();await talk(['무쇠: 어서 와. 재료만 가
     log('만들 수 있는 것\n'+R.map(r=>`${GT[r.out[0]][r.out[1]].n} · ${gDesc(r.out[0],r.out[1])} · ${needTxt(r.need)}, 조개 ${r.sh||0}${S.hero.lv<(r.lv||1)?` · Lv${r.lv}부터`:''}${r.out[0]!='item'&&gOwn(r.out[0],r.out[1])?' · 가지고 있다':''}`).join('\n'));
     const c=await choose([...R.map(r=>({t:GT[r.out[0]][r.out[1]].n,dis:!can(r)})),'뒤로']);if(c<0||c==R.length)break;const r=R[c];for(const k in r.need)S.mat[k]=matN(k)-r.need[k];S.sh-=r.sh||0;const t=gearGet(r.out[0],r.out[1]);if(r.out[0]!='item')gearAuto(r.out[0],r.out[1]);snd('level');await talk([`무쇠: 좋아, 다 됐다!\n${t}${j(t,'을','를')} 얻었다.`]);hud()}
   else for(;;){const h=S.hero,L=[['wep',h.wep,'w_'],['arm',h.arm,'a_']].filter(x=>x[1]!='none'),cost=(t,k,p)=>{const e=enhN(p+k);return{sh:120*(e+1)*gGr(t,k),ore:e+1,e}};
-    log('강화하면 무기는 공격, 갑옷은 방어가 2씩 오른다 (최대 +5).\n'+L.map(([t,k,p])=>{const c=cost(t,k,p);return`${gName(t,k)} · ${c.e>=ENHMAX?'더 강화할 수 없다':`조개 ${c.sh}, 단단한 광석 ${matN('ore')}/${c.ore}`}`}).join('\n')+'\n단단한 광석은 붉은 산과 굴의 바위에서 캔다.');
+    log('강화하면 무기는 공격, 갑옷은 방어가 2씩 오른다 (최대 +5).\n'+L.map(([t,k,p])=>{const c=cost(t,k,p);return`${gName(t,k)} · ${c.e>=ENHMAX?'더 강화할 수 없다':`조개 ${c.sh}, 강화석 ${matN('ore')}/${c.ore}`}`}).join('\n')+'\n강화석은 어디서든 짐승을 이기면 가끔 나온다.');
     const c=await choose([...L.map(([t,k,p])=>{const q=cost(t,k,p);return{t:gName(t,k)+' 강화',dis:q.e>=ENHMAX||S.sh<q.sh||matN('ore')<q.ore}}),'뒤로']);if(c<0||c==L.length)break;const[t,k,p]=L[c],q=cost(t,k,p);S.sh-=q.sh;S.mat.ore=matN('ore')-q.ore;S.enh[p+k]=q.e+1;snd('level');await talk([`무쇠: 쾅, 쾅! …됐다.\n${gName(t,k)}${j(GT[t][k].n,'이','가')} 되었다.`]);hud()}}
  save()}
 

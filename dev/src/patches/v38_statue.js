@@ -9,7 +9,7 @@ const off=()=>{if(AQ.on)aqStop('쓰러져서 자동을 모두 껐다.');autoSet(
 const put=k=>{S.fl.sv=k;seen()[k]=1;const n=F(k).npc;if(n)n.sv40=performance.now();save();snd('level')};
 // 가 본 마을인가. 새 게임은 가 본 곳만, 배를 타고 다른 부족에 손님으로 다니는 동안(ST40.at)에는 더욱 그렇다
 const been=k=>{if(!flyOpen(k))return false;if(!(window.LRN39&&LRN39.on())||window.GDOFF)return true;const T=Object.values(TR39).find(T=>T.id==k),W=S.fl.vt39||{},free=!ST40.at()&&!FR39.on();if(k=='start')return free||!!W.start;if(T)return!!W[k]||S.fl.tr==T.k||free&&S.hero.lv>=12;return k=='port'?!!(S.seen&&S.seen.port):k=='morak'?S.fl.n4!=null||free&&S.q>=4&&S.ch>=12:k=='isle'?!!(S.seen&&S.seen.isle)||free&&S.hero.lv>=34:free&&S.hero.lv>=52};
-return{key,town,seen,fell,off,put,been}})();
+return{key,town,seen,fell,off,put,been,/* 방금 쓰러져 마을로 왔나. 이야기 싸움이 끝나고 싸우던 땅으로 되돌리는 코드가 이것을 먼저 묻는다 (버그 46) */now:()=>FELL40>performance.now()}})();
 // 석상 창. all 이면 뿔피리(어디서나): 저장 줄이 없다
 flyPick=function(from,all){dlgOff();if(from&&!all){SV40.seen()[from]=1;save()}return new Promise(res=>{const shut=v=>{winShut();res(typeof v=='string'?v:null)},draw=()=>{const w=winOpen(all||'새 석상',0,()=>shut());
  if(from&&!all){const here=S.fl.sv==from,r=mkEl('div',null,'flyr sv40'),l=mkEl('div');l.append(mkEl('b',here?'저장한 마을':V36.fly[from].n),mkEl('small','쓰러지면 여기로 돌아온다'));const b=btn(here?'저장했다':'이 마을에 저장',()=>{SV40.put(from);toast(`${V36.fly[from].n}에 저장했다. 쓰러지면 여기로 돌아온다.`,2600);draw()},here);if(!here)b.className='go';r.append(l,b);w.append(r)}

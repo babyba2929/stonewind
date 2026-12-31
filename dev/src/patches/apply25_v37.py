@@ -111,8 +111,8 @@ rep("LVMAX=50;", "LVMAX=window.V37&&window.V37.lvmax||50;")
 rep("ENHMAX=5,GT=", "ENHMAX=window.V37&&window.V37.enh&&window.V37.enh.max||5,GT=")
 rep("wepV=k=>(WEP[k]||WEP.club).v+enhN('w_'+k)*2,armV=k=>(ARM[k]||ARM.none).v+enhN('a_'+k)*2;", "enhUp=e=>Math.min(e,5)*2+Math.max(0,e-5)*(window.V37&&window.V37.enh?window.V37.enh.up:2),wepV=k=>(WEP[k]||WEP.club).v+enhUp(enhN('w_'+k)),armV=k=>(ARM[k]||ARM.none).v+enhUp(enhN('a_'+k));")
 rep("cost=(t,k,p)=>{const e=enhN(p+k);return{sh:120*(e+1)*gGr(t,k),ore:e+1,e}};\n const draw=()=>{const mk=tab=='make'", "cost=(t,k,p)=>{const e=enhN(p+k),X=V37.enh||{};return e<5?{sh:120*(e+1)*gGr(t,k),ore:e+1,e,star:0}:{sh:(X.sh||240)*(e+1)*gGr(t,k),ore:e+1+(X.ore||0),e,star:(X.star||[])[e-5]||1}};\n const draw=()=>{const mk=tab=='make'")
-rep("' · 강화하면 2씩 오른다 (최대 +'+ENHMAX+')',q.e>=ENHMAX?'더 강화할 수 없다':`스톤 ${q.sh} · 단단한 광석 ${matN('ore')}/${q.ore}`,'단단한 광석은 붉은 산과 굴의 바위에서 캔다.']",
-    "(q.e>=ENHMAX?'':` · 강화하면 ${enhUp(q.e+1)-enhUp(q.e)} 오른다 (최대 +${ENHMAX})`),q.e>=ENHMAX?'끝까지 강화했다. 더 강화할 수 없다.':`스톤 ${q.sh.toLocaleString('en-US')} · 단단한 광석 ${matN('ore')}/${q.ore}${q.star?` · 별쇠돌 ${matN('starstone')}/${q.star}`:''}`,q.e>=ENHMAX?'':q.star?'별쇠돌은 태고의 섬(별똥별 분지, 별똥돌)과 거대 보스에게서 얻는다.':'단단한 광석은 붉은 산과 굴의 바위에서 캔다.'].filter(Boolean)")
+rep("' · 강화하면 2씩 오른다 (최대 +'+ENHMAX+')',q.e>=ENHMAX?'더 강화할 수 없다':`스톤 ${q.sh} · 강화석 ${matN('ore')}/${q.ore}`,'강화석은 어디서든 짐승을 이기면 가끔 나온다.']",
+    "(q.e>=ENHMAX?'':` · 강화하면 ${enhUp(q.e+1)-enhUp(q.e)} 오른다 (최대 +${ENHMAX})`),q.e>=ENHMAX?'끝까지 강화했다. 더 강화할 수 없다.':`스톤 ${q.sh.toLocaleString('en-US')} · 강화석 ${matN('ore')}/${q.ore}${q.star?` · 별 조각 ${matN('starstone')}/${q.star}`:''}`,q.e>=ENHMAX?'':q.star?'별 조각은 태고의 섬(별똥별 분지, 별똥돌)과 거대 보스에게서 얻는다.':'강화석은 어디서든 짐승을 이기면 가끔 나온다.'].filter(Boolean)")
 rep("S.mat.ore=matN('ore')-q.ore;S.enh[p+k]=q.e+1;snd('level');note=", "S.mat.ore=matN('ore')-q.ore;if(q.star)S.mat.starstone=matN('starstone')-q.star;S.enh[p+k]=q.e+1;snd('level');note=")
 rep("q.e>=ENHMAX||S.sh<q.sh||matN('ore')<q.ore]]:[]", "q.e>=ENHMAX||S.sh<q.sh||matN('ore')<q.ore||matN('starstone')<q.star]]:[]")
 rep("const lv=arr(z.level,2,1,40),", "const lv=arr(z.level,2,1,99),")

@@ -29,8 +29,8 @@ window.V34={v:1,
   lure:{n:'향긋한 미끼',d:'이번 전투에서 짐승이 손을 더 잘 따른다',p:60,lure:1,pic:'herb'}},
  // 재료: p 는 팔 때 값. e_* 는 진화에 쓰는 속성 결정, core 는 신수의 정수
  mat:{hide:{p:6},bone:{p:6},tusk:{p:8},horn:{p:7},scale:{p:7},down:{p:6},frond:{p:4},cord:{p:5},cinder:{p:8},flint:{p:8},
-  shell:{n:'무지개 조개',p:14},amber:{n:'호박 조각',p:16},ore:{n:'단단한 광석',p:18},sandglass:{n:'모래 수정',p:24},frost:{n:'서리 결정',p:30},windstone:{n:'바람돌',p:36},
-  e_earth:{n:'대지의 씨앗',p:60},e_water:{n:'맑은 이슬',p:60},e_fire:{n:'불꽃 심지',p:60},e_wind:{n:'바람 깃',p:60},core:{n:'신수의 정수',p:300}},
+  shell:{n:'무지개 조개',p:14},amber:{n:'호박 조각',p:16},ore:{n:'강화석',p:18},sandglass:{n:'모래 수정',p:24},frost:{n:'서리 결정',p:30},windstone:{n:'바람돌',p:36},
+  e_earth:{n:'땅의 진화석',p:60},e_water:{n:'물의 진화석',p:60},e_fire:{n:'불의 진화석',p:60},e_wind:{n:'바람의 진화석',p:60},core:{n:'신수의 정수',p:300}},
  // 대장간 제작: out [종류(wep, arm, acc, item), 키], need {재료: 개수}, sh 스톤(돈), lv 나루의 레벨
  craft:[{out:['arm','vinecoat'],need:{cord:5,frond:5},sh:40,lv:3},{out:['wep','fangblade'],need:{tusk:6,flint:4,ore:3},sh:200,lv:12},{out:['arm','drakemail'],need:{scale:8,bone:5,ore:3},sh:220,lv:12},
   {out:['acc','embercharm'],need:{cinder:6,amber:2},sh:150,lv:10},{out:['acc','frostcloak'],need:{frost:6,down:8,hide:6},sh:600,lv:20},{out:['wep','sunspear'],need:{sandglass:6,ore:6,bone:6},sh:500,lv:17},
