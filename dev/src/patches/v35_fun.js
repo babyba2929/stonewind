@@ -213,5 +213,5 @@ for(const k in V35.bossAtk||{})if(BOSS[k])BOSS[k].t={...BOSS[k].t,atk:+(BOSS[k].
 {const m0=marks;marks=function(){const o=m0();if(!S.fl.twv&&S.pets.length&&!o.has('돌탑지기 한울'))o.set('돌탑지기 한울','new');return o}}
 
 // 켤 때: 받을 선물이 있으면 알린다 (처음 시작한 직후의 안내와 겹치지 않게 촌장의 첫 부탁을 받은 뒤부터)
-function post35(){if(S.q>=1&&evAny())setTimeout(()=>toast('받을 수 있는 선물이 있다. 메뉴 → 「이벤트」',4200),3200)}
+function post35(){if(S.q>=1&&(!window.LRN39||LRN39.open('event'))&&evAny())setTimeout(()=>toast('받을 수 있는 선물이 있다. 메뉴 → 「이벤트」',4200),3200)}
 {const b0=boot;boot=function(){b0();try{post35()}catch(e){}}}
