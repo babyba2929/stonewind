@@ -1,0 +1,52 @@
+/* ---------- 물의 부족: 손님의 큰 이야기 (60~80레벨, 2027-01-01) ----------
+   땅의 부족 이야기를 끝낸 저장(e38 뒤)이 배로 물의 땅에 오면 s11 부터 이어진다. 물에서 태어난 저장에는 나오지 않는다. 엔진은 v38_fire2.js 의 ST40, 글과 상은 data/v38_water2.js, 설명은 dev/docs/기획_물부족.md
+   1장(s17 전)에는 물너울에 들어가지 못한다: 배가 조개 모래벌에 닿고, 망태와 뚝딱과 찰랑과 윤슬이 모래벌에 나와 있다. 쓰러져도 모래벌에서 일어난다(E.alt)
+   손님일 때만 달라지는 것: 땅마다의 짐승과 레벨(SS40.maps), 물너울·산호 숲·달물 굴의 문, 마을 사람의 인사, 온이와 산들과 도담과 윤슬, 물통과 배
+   저장: S.fl.s2 몇째 이야기, s2s, s2p, s2x, s2r (불의 f2… 와 같은 뜻) */
+if(TR39.w&&TR39.w.tool&&window.SS40&&ST40.e){
+const T=TR39.w,{put,man}=T.tool,guest=()=>ST40.did('e','e38'),did=id=>ST40.did('w',id),V=MAPS.wa_vil,BE=MAPS.wa_beach,{dyn,K,clear}=landKit(T,'s2'),LAND1=['wa_beach',27,9,'조개 모래벌'];
+T.fig={oni:'fr_oni',sandeul:'ai_sandeul',dodam:'ea_dodam',byeori:'ai_byeori',garam:'fr_garam',maru:'fr_maru',maru_m:'fr_maru_m'}; // 다른 부족에서 온 사람은 그쪽 그림을 쓴다
+const on=()=>guest()&&!!ST40.w,out=k=>ST40.w.out(k),fx=()=>ST40.w?ST40.w.fx:{},qid=()=>{const q=on()&&ST40.w.Q();return q?q.id:''},shut=()=>guest()&&!did('s17'),hd=(M,f)=>{M.fr[M.fr.length-1].hd=()=>!f()};
+/* ----- 짐승 ----- 손님에게는 그 땅의 짐승과 레벨이 다르다. 태어난 저장은 그대로 */
+for(const k in SS40.maps){const M=MAPS[k],q=SS40.maps[k];if(!M||!M.enc||M.tx2)continue;const own=M.enc,t=q.t.filter(e=>SP[e[0]]).map(e=>[...e]),g={lv:q.lv,n:q.n0||[1,3],rows:own.rows,get t(){return t},set t(v){}};Object.defineProperty(M,'enc',{configurable:true,enumerable:true,get:()=>guest()?g:own,set(){}})}
+{let v=BE.xp38;Object.defineProperty(BE,'xp38',{configurable:true,enumerable:true,get:()=>guest()?1:v,set(q){v=q}})} // 첫 사냥터의 덤 경험치도 태어난 저장만
+for(const k in SS40.maps){const own=TOUGH[k],t={hp:SS40.tw[0],atk:SS40.tw[1],up:99,max:0};Object.defineProperty(TOUGH,k,{configurable:true,enumerable:true,get:()=>guest()?t:own,set(){}})} // 야생 짐승의 세기
+/* ----- 문 ----- */
+{const GT0={wa_vil:'s17',wa_coral:'s21',wa_cave:'s25',wa_cave2:'s2a'},gate=(m,to,msg)=>{const e=MAPS[m].exits.find(e=>e.to==to),k0=e.lk,m0=e.msg;e.lk=()=>(!k0||k0())&&(!guest()||did(GT0[to]));Object.defineProperty(e,'msg',{get:()=>guest()?msg:m0})};
+ gate('wa_beach','wa_vil','윤슬: 거기서 멈춰. 불의 사냥꾼은 못 들어와.');gate('wa_beach','wa_coral','산호 숲으로 가는 길이다. 아직 갈 일이 없다.');gate('wa_coral','wa_cave','굴 앞에서 뿔풍이들이 콧김을 뿜는다. 아직 들어갈 수 없다.');gate('wa_cave','wa_cave2','안쪽에서 재 가면의 불빛이 보인다. 아직 들어갈 수 없다.');
+ const o0=T.open;T.open=k=>o0(k)&&(!guest()||!GT0[k]||did(GT0[k]))}
+/* ----- 닿는 자리 ----- 1장 동안에는 새나 배로 와도, 쓰러져도 모래벌이다 */
+{const f0=flyTo;flyTo=async function(k,why){if(k!=T.id||!shut())return f0(k,why);(S.seen=S.seen||{})[T.id]=1;await FR39.go(...LAND1,why||'');return true}}
+/* ----- 모래벌의 물건 ----- 타고 온 배, 막힌 뱃길 문, 뚝딱의 배(s14 에서 바로 세운다) */
+{const boat=()=>did('s14')||!!fx().boat,open=()=>did('s17')||!!fx().gate,sail=async()=>{await T.sail(false)};BE.ks39=(BE.ks39||[]).concat(K(['ws_gate','ws_gate2','ws_boat','ws_boat2','ws_ship','wm_conch','wm_oar','ws_salt','wm_drift']));
+ dyn(BE,1.8,19.4,()=>[open()?'ws_gate2':'ws_gate',210],{oy:18,dd:-.6});hd(BE,on);
+ dyn(BE,13.4,15.4,()=>[boat()?'ws_boat2':'ws_boat',150],{r:1,oy:18});hd(BE,shut);
+ put(BE,'ws_ship',28.6,4.8,190,{oy:16});hd(BE,shut);BE.npcs.push({x:28,y:6,n:'타고 온 배',ob:'tr_tag',v34:'wa_ship',hide:()=>!shut(),f:sail});
+ BE.npcs.push({x:14,y:16,n:'뚝딱의 배',ob:'tr_tag',v34:'wa_boat2',hide:()=>!shut()||!did('s14'),f:async()=>{log('뚝딱이 내준 배다. 안에 마른 풀이 깔려 있다.');const i=await choose(['쉬어 간다','펫 보관소','닫기']);if(i==0){healAll();snd('heal');await talk(['배 안에서 푹 쉬었다. 모두 기운을 되찾았다!']);save();hud()}else if(i==1)await boxWin('뚝딱의 배')}});
+ for(const[k,x,y,w]of[['ws_salt',21.6,14.4,66],['wm_oar',19.4,8.6,70],['wm_drift',31.4,8.4,120],['ws_salt',30.6,12.8,58]]){put(BE,k,x,y,w,{oy:6});hd(BE,shut)}
+ put(BE,'wm_conch',25.4,20.2,64,{oy:6});hd(BE,()=>shut()&&did('s16')||shut()&&did('s15'))}
+// 물결 사냥꾼 셋: 윤슬과 겨루는 동안(s17) 뱃길 앞에 함께 선다
+for(const[i,x,y]of[[0,6,22],[1,4,21],[2,7,19]])BE.npcs.push({x,y,n:'물결 사냥꾼',get p(){return CRW.palOf(ST40.crowd(i))},v34:'wa_hunt'+i,hide:()=>qid()!='s17'||!!fx().gate,f:async()=>{await talk([SS40.list.find(q=>q.id=='s17').ask[0]])}});
+/* ----- 물너울의 물건 ----- 소금 낀 물통(모두 끝나면 맑은 물통) */
+{V.ks39=(V.ks39||[]).concat(K(['ws_salt','ws_water']));for(const[x,y,w]of[[10.4,13.6,84],[20.6,11.6,66],[21.4,12.4,58],[22.6,21.4,62]]){dyn(V,x,y,()=>[did('s48')?'ws_water':'ws_salt',w],{oy:8});hd(V,on)}}
+// 산호 숲의 까맣게 변한 산호(s25 에서 주저앉는다), 달물 굴 어귀를 막은 더미(s26 에서 치운다)
+{const C=MAPS.wa_coral,D=MAPS.wa_cave;C.ks39=(C.ks39||[]).concat(K(['wr_black','wr_heap']));clear(C,33,11,2.4);for(const[x,y,w]of[[34,11.4,150],[31.6,12.6,120]]){dyn(C,x,y,()=>[did('s25')||fx().black?'wr_heap':'wr_black',did('s25')||fx().black?w*.8:w],{oy:12});hd(C,()=>on()&&did('s17'))}
+ D.ks39=(D.ks39||[]).concat(K(['wr_heap']));put(D,'wr_heap',9,12.6,150,{oy:14});hd(D,()=>on()&&!did('s26')&&!fx().heap)}
+/* ----- 함께 온 친구와 윤슬 ----- 이야기에서 다른 자리에 나와 있으면 마을에는 없다. 다 끝나면(s48) 함께 떠난다 */
+{const L=[['fr_oni',13,15,()=>['온이: 여기서는 불씨를 꺼내지 않기로 했어.']],['ai_sandeul',15,13,()=>['산들: 여기 샘물, 원래는 진짜 달았는데.']],['ea_dodam',16,14,()=>['도담: …응. 널빤지가 삐걱거려.']],['wa_yunseul',25,21,()=>[did('s37')?'윤슬: 뱃길은 내가 볼게. …고마워.':'윤슬: 불은 안 피웠지?']]];for(const[k,x,y,say]of L){const n=man(V,k,x,y,async()=>{await talk(say())});n.hide=()=>!on()||!did('s17')||did('s48')||out(k)}}
+// 콩굴이와 물콩이: 도담과 윤슬 곁에 붙어 다니는 작은 짐승
+{const p0=person,W={ea_dodam:['ttangkko_e',-24,6,.5],wa_yunseul:['jogaesudal_w',26,8,.5]};person=function(c,x,y,dir,t,p,...r){const q=c===g&&!B&&p&&W[p.k];if(q&&frAt()===T){if(!CUST0[q[0]])extNeed(q[0]);else mon(c,q[0],x+q[1],y+q[2],q[3],q[1]<0?1:-1,t)}return p0(c,x,y,dir,t,p,...r)}}
+/* ----- 마을 사람의 인사 ----- */
+{const heal=async()=>{healAll();snd('heal');await talk([did('s48')?'맑은 샘물을 마시고 모두 기운을 되찾았다!':'조개 등불 곁에서 쉬고 모두 기운을 되찾았다!']);save();hud()},say={wa_elder:'한바다: 하하, 손님은 걱정 말고 푹 쉬다 가거라.',wa_keeper:'옹달: 먼 길을 오셨으니 잠시 앉았다 가세요.',wa_kid:'찰랑: 쉿! 밤이 되면 바다에서 우는 소리가 들려.'};
+ for(const k in say){const n=T.N[k],f0=n.f;n.f=async function(){if(!on())return f0.apply(this,arguments);await talk(did('s48')&&SS40.later[n.n]||[say[k]]);if(k=='wa_keeper')await heal()}}
+ let sd={};for(const k of['wa_boatman','wa_trader']){const n=T.N[k],f0=n.f;n.f=async function(){if(on()&&did('s48')&&sd[k]!=today()){sd[k]=today();await talk(SS40.later[n.n])}return f0.apply(this,arguments)}}}
+/* ----- 이야기 ----- */
+for(const k of['wa_trader','wa_boatman','wa_kid','wa_keeper','wa_elder'])T.N[k].hide=()=>on()&&out(k); // 땅에 나와 있는 동안에는 거기서 상점과 만들기를 해 준다
+const E=ST40.mk({k:'w',D:SS40,p:'s2',may:guest,svc:/뚝딱|망태|옹달/,field:/boatman|trader|keeper/,keep:()=>['h_fr_oni','h_ai_sandeul','h_ea_dodam','h_wa_yunseul','kongbat_f','dungji_a','ttangkko_e','jogaesudal_w']});
+// 불의 사냥꾼이 물의 땅에서 지면 까닭을 한 줄로 알려 준다. 땅 펫을 앞세우고 있으면 말하지 않는다
+E.tip=()=>{const h=S.hero.ea,p=typeof activePet=='function'&&activePet();return h&&h[2]>0&&!(p&&/_e$/.test(p.id))?'물은 불을 이긴다. 땅 펫을 앞세워 보자.':''};
+E.alt=()=>shut()&&(S.map=='wa_beach'||SV40.key()==T.id)?LAND1:null; // 쓰러졌을 때 일어날 자리(v38_statue.js)
+T.sail=async auto=>{if(!guest())return false;if(auto){const P=E.leave&&E.leave();if(!P)return false;await flyTo(P.sail);return true}log('어디로 갈까?');const L=[[TR39.e.id,'뿌리터로 간다'],[TR39.a.id,'바람재로 간다'],[TR39.f.id,'불씨골로 간다'],['start','돌바람 마을로 간다']],i=await choose(Object.assign(L.map(q=>q[1]),{x:-1}));if(L[i])await flyTo(L[i][0],'');else if(S.map==T.vm)S.x=S.fx=S.x-1;return true};
+// 땅의 부족 이야기가 끝나면 다음 할 일은 배를 타고 물너울로 가는 것
+ST40.e.leave=()=>guest()&&E.Q()?{to:T.N.fr_oni,txt:'배를 타고 물너울로 가기',gt:'배를 타고 물너울로 가기',sail:T.id,mk:[]}:null;
+}

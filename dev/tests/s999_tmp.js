@@ -1,0 +1,2 @@
+const L=require('./story_lib.js');
+module.exports=async(ev,p,W)=>{const E=process.env;const r=await ev(ks=>ks.map(k=>{const M=MAPS[k];return k+' '+M.m[0].length+'x'+M.m.length+' '+JSON.stringify(M.exits.map(e=>[e.x,e.y,e.to]))+' '+JSON.stringify(M.npcs.map(n=>[n.n,n.x,n.y]))+'\n     '+Array.from({length:M.m[0].length},(_,x)=>x%10).join('')+'\n'+M.m.map((r,y)=>String(y).padStart(4)+' '+r.map(t=>({0:'.',1:'#',2:'"',3:'~',4:'=',22:'x'})[t]||t).join('')).join('\n')}),(E.MP||'').split(','));r.forEach(x=>console.log(x))}
