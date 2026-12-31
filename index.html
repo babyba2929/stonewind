@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2026-12-31 19:25 KST';window.__FILES='e9107c0908'</script>
+<script>window.__BUILD='2026-12-31 19:58 KST';window.__FILES='40c4eb7b33'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -338,6 +338,7 @@ button.hbtn .mdot{position:absolute;right:-3px;top:-3px}
 <script src="data/v38_water.js"></script>
 <script src="data/v38_earth.js"></script>
 <script src="data/v38_wind.js"></script>
+<script src="data/v38_wind2.js"></script>
 <script src="data/art.default.js"></script>
 <script src="data/ui.default.js"></script>
 <script>
@@ -6237,7 +6238,7 @@ const lv1Fix=(M,fs)=>{const[a,b]=M.hg?[2,LVMAX]:lvPack(M,fs);fs.forEach((f,i)=>{
 // 다른 규칙이 모두 끝난 뒤에 감싼다
 setTimeout(()=>{for(const k of FZ38.maps)if(MAPS[k])MAPS[k].xp38=FZ38.xp;const w0=wild;wild=function(M){return fzOn()?fzFix(M,w0(M)):lv1Fix(M,w0(M))}},0);
 /* 처음 사냥터 (V38.first): 1레벨이 흔하고 모두 약하다. 레벨은 내 레벨을 넘지 않는다(1레벨일 때만 2까지). 환생한 뒤에는 보통 규칙을 쓴다 */
-const FZ38=window.V38&&V38.first||{maps:[]},fzOn=()=>FZ38.maps.includes(S.map)&&!S.fl.rb;
+const FZ38=window.V38&&V38.first||{maps:[]},fzOn=()=>FZ38.maps.includes(S.map)&&!S.fl.rb&&!(window.ST40&&ST40.guest())/* 손님으로 온 사람에게는 첫 사냥터가 아니다 */;
 const fzFix=(M,fs)=>{const l=S.hero.lv,p=FZ38.one[Math.min(l,FZ38.one.length)-1],top=Math.max(2,Math.min(M.enc.lv[1],l));return fs.map(f=>{const lv=f.rare?Math.min(f.lv,l+1):Math.random()<p?1:ri(2,top),n=mk(f.id,lv);n.w=1;if(f.rare)n.rare=1;n.t={...(f.t||{}),hp:(f.t&&f.t.hp||1)*FZ38.hp,atk:(f.t&&f.t.atk||1)*FZ38.atk};n.hp=st(n).mhp;return n})};
 
 /* ---------- 펫 꺼내기 ----------
@@ -7308,7 +7309,7 @@ globalThis.trDone=async(T,r,stay)=>{S.kills=Math.max(S.kills|0,6);S.fl.e1=4;S.fl
 globalThis.trAsk=async T=>{mode='talk';ui();log(T.ask[0]);const i=AQ.on?0:await choose(['돌바람 마을로 간다','조금 더 있다 간다']);if(i!=0){await talk([T.ask[1]]);return}const p=home();await FR39.go('village',p[0],p[1],'돌바람 마을',null);mode='talk';ui();await trLand(T)};
 const trLand=async T=>{if(!S.fl.fh){S.fl.fh=1;save();await talk(T.first3)}};
 // 배: 부족 땅의 물가에서 돌바람 대륙으로
-{const a0=arrive;arrive=function(){const M=MAPS[S.map],T=frAt(),e=T&&M.exits.find(e=>e.boat&&e.x==S.x&&e.y==S.y);if(!e)return a0.apply(this,arguments);path=[];dest=null;held=null;JD=null;mode='talk';ui();const p=home();(async()=>{if(T.sail&&!AQ.on&&await T.sail()){mode='map';ui();save();idle();return 1}await FR39.go('village',p[0],p[1],T.by||'배를 타고 돌바람 대륙으로',null)})().then(async r=>{if(r)return;mode='talk';ui();if(S.fl.tr==T.k)await trLand(T);mode='map';ui();idle();toast('돌바람 마을')})}}
+{const a0=arrive;arrive=function(){const M=MAPS[S.map],T=frAt(),e=T&&M.exits.find(e=>e.boat&&e.x==S.x&&e.y==S.y);if(!e)return a0.apply(this,arguments);path=[];dest=null;held=null;JD=null;mode='talk';ui();const p=home();(async()=>{if(T.sail&&await T.sail(AQ.on)){mode='map';ui();save();idle();return 1}await FR39.go('village',p[0],p[1],T.by||'배를 타고 돌바람 대륙으로',null)})().then(async r=>{if(r)return;mode='talk';ui();if(S.fl.tr==T.k)await trLand(T);mode='map';ui();idle();toast('돌바람 마을')})}}
 const herdN=T=>T.D.herd;FR39.left=k=>(S.fl[k]|0)<herdN(myT()||TR39.f);FR39.herd=(k,z)=>`${MAPS[z].n}의 짐승 무리 몰아내기 (${Math.min(herdN(myT()),S.fl[k]|0)}/${herdN(myT())})`;
 // 셋을 모으는 일
 FR39.cnt=()=>{let n=0;for(let i=0;i<3;i++)n+=(S.fl.fs|0)>>i&1;return n};FR39.bit=async(i,a,b)=>{if((S.fl.fs|0)>>i&1)return;await talk(a);S.fl.fs=(S.fl.fs|0)|1<<i;snd('level');save();hud();try{aqUI()}catch(e){}if(FR39.cnt()>=myT().D.need)await talk(b)};
@@ -7324,7 +7325,7 @@ const frMap=n=>Object.keys(MAPS).find(k=>MAPS[k].fr39&&MAPS[k].npcs.includes(n))
 FR39.plan=()=>{if(!trOn())return null;const G=window.GD39&&GD39.now();return G||myT().plan(S.fl.f0|0)};FR39.made=()=>{const T=myT();return T&&trOn()?T.made():null};
 FR39.near=(M,ob)=>MAPS[M].npcs.filter(q=>q.ob==ob&&!q.hide()).sort((a,b)=>Math.hypot(a.x-S.x,a.y-S.y)-Math.hypot(b.x-S.x,b.y-S.y))[0];
 // 부족 땅 안에서 다음에 밟을 문. 'land' 는 돌바람 대륙
-function frHop(to){const Q=[[S.map,null]],seen=new Set([S.map]);for(const[m,f]of Q)for(const e of MAPS[m].exits){const k=MAPS[e.to].fr39?e.to:'land';if(seen.has(k)||e.lk&&!e.lk())continue;seen.add(k);const h=f||e;if(k==to)return h;if(k!='land')Q.push([k,h])}return null}
+function frHop(to){if(to!='land'&&MAPS[to]&&MAPS[to].fr39!=MAPS[S.map].fr39)to='land';/* 다른 부족의 땅은 배로 간다 */const Q=[[S.map,null]],seen=new Set([S.map]);for(const[m,f]of Q)for(const e of MAPS[m].exits){const k=MAPS[e.to].fr39?e.to:'land';if(seen.has(k)||e.lk&&!e.lk())continue;seen.add(k);const h=f||e;if(k==to)return h;if(k!='land')Q.push([k,h])}return null}
 {const g0=goal;goal=function(){const p=FR39.plan();return p?p.gt||`[${myT().nm}] ${p.txt}`:g0()}}
 {const l0=landGuide;landGuide=function(){const T=frAt();if(!T)return l0();const p=FR39.plan()||(!trOn()&&S.fl.tr==T.k&&S.q>=3&&!inC2()?{land:1}:null);if(!p||p.gd&&!p.hunt&&!p.to)return null;const m=p.land?'land':p.hunt||frMap(p.to);return m==S.map?p.to||null:frHop(m)}}
 {const m0=marks;marks=function(){const T=frAt();if(!T)return m0();const o=new Map(),p=FR39.plan();if(p&&p.mk){for(const[n,k]of p.mk)o.set(n,k);return o}if(p&&p.to&&p.to.p)o.set(p.to.n,T.rdy.includes(S.fl.f0|0)?'ready':'new');const d=!trOn()&&T.day&&T.day();if(d)o.set(d,'new');return o}}
@@ -7454,7 +7455,7 @@ T.plan=s=>{const N=FRN,to=(n,txt,o)=>({to:n,txt,...o}),frWin=FR39.herd;switch(s)
   case 4:return to(N.fr_smithman,'대장장이 모루에게 가기');case 5:return frLeft('f0c')?{hunt:'fr_creek',txt:frWin('f0c','fr_creek')}:to(N.glut,'불씨 개울의 먹보 달팽이 쫓아내기',{boss:1});case 6:return frLeft('f0v')?{hunt:'fr_cave',txt:frWin('f0v','fr_cave')}:to(N.mother,'불숨 굴 안쪽 살펴보기',{boss:1});case 7:return to(N.fr_keeper,'온이에게 불숨 가져다주기');case 8:return to(N.fr_elder,'족장 화롱에게 알리기')}return null};
 T.made=frMade;FR39.guard=frGuard;T.day=()=>S.fl.fg!=today()?(ST40.did('f','f3b')?FRN.fr_smithman:FRN.fr_keeper).n:null;
 // 이야기를 마치면 잿빛 들의 배로 바람재에도 갈 수 있다
-T.sail=async()=>{if(!ST40.did('f','f3b')||!TR39.a)return false;log('어디로 갈까?');const i=await choose(['바람재로 간다','돌바람 마을로 간다','더 있다 간다']);if(i==0){await flyTo(TR39.a.id,'')}else if(i==1)return false;else{S.y=S.fy=S.y+1}return true};
+T.sail=async auto=>{if(!ST40.did('f','f3b')||!TR39.a)return false;if(auto){const P=ST40.f.leave&&ST40.f.leave();if(!P)return false;await flyTo(P.sail);return true}log('어디로 갈까?');const i=await choose(['바람재로 간다','돌바람 마을로 간다','더 있다 간다']);if(i==0){await flyTo(TR39.a.id,'')}else if(i==1)return false;else{S.y=S.fy=S.y+1}return true};
 FR39.ready(T);
 }
 
@@ -7719,6 +7720,8 @@ if(AID&&window.TR39&&window.trMk&&LAND&&W34.ok){
 const T={k:'a',id:'wind',p:'ai',el:'바람',nm:'바람의 부족',vil:AID.vil,vm:'ai_vil',land:'바람의 땅',D:AID,pet:AID.pet,home:[24,28],fly:[26,22],lose:[21,15],lost:'정신을 차려 보니 바람개비 풍경 곁이었다. 스톤을 조금 잃어버렸다.',by:'바람을 타고 돌바람 대륙으로',z1:'ai_hill',z2:'ai_cliff',sm:'무두',maps:['ai_vil','ai_hill','ai_cliff','ai_cave','ai_cave2'],base:{gr:'#7fd0ae',gr2:'#6cbf9e',pc:'#e2d8ca',bgm:'grass',tx:['grass','dirt','cpath','water'],c22:'#4c9a80',bg39:'#1c4a44'},doll:{skin:'#e8b58a',fur:'#2fae86',spot:'#f2efe4',hair:'#3a3440'},
  glow:'170,255,224',veil:'radial-gradient(ellipse at 50% 60%,#bff5e4 0%,#4fae98 48%,#123a3c 100%)',rdy:[1,3,7,8],
  Z:{chime:[572,497],chief:[590,458],gate:[587,433],dock:[644,446],smith:[588,476],store:[608,455],inn:[588,475],pen:[664,471],tree:[474,264],sapling:[254,253],crag:[212,267],reed:[305,203],arch:[340,203],rock:[212,95],cairn:[240,290],bush:[319,240],lamp:[208,279]},
+ Z2:{ak_fence:[425,210],ak_post:[163,310],ak_tangle:[422,276],ak_gnawed:[341,278],ak_hoof:[416,260],ak_rock:[374,265],ak_hole:[372,286],ak_hole2:[372,286],ak_knife:[149,314],ar_reed:[385,284],ar_pillar:[351,291],ar_rock:[353,155],ar_knot:[252,283],ar_knot2:[364,285],ar_rope:[296,204],ar_bag:[294,287],ar_antler:[398,299],ar_sprout:[165,163]},
+ P2:{fr_oni:['불지기 온이',.97],fr_garam:['가람',1.03],fr_maru_m:['마루',1.12],ai_sandeul:['소식꾼 산들',.98],ai_byeori:['벼리',1]}, // 손님의 이야기에 쓰는 것 (v38_wind2.js)
  P:{ai_elder:['족장 높새',1.16],ai_tailor:['장인 무두',1.06],ai_keeper:['풍경지기 소슬',1],ai_trader:['상인 보따리',1.02],ai_kid:['꼬마 팔랑',.8]},
  tx:{ai_vil:['ai_grass','ai_grass2','ai_path','ai_grass2'],ai_hill:['ai_grass','ai_grass2','ai_path','ai_grass2'],ai_cliff:['ai_grass2','ai_rockf','ai_path','ai_grass2'],ai_cave:['ai_cave','ai_cave','ai_cpath','ai_cave'],ai_cave2:['ai_cave','ai_cpath','ai_cpath','ai_cave']},tex:['ai_grass','ai_grass2','ai_path','ai_rockf','ai_cave','ai_cpath','ai_plank','ea_post.png'],
  bt:[['reed',110],['rock',84],['tree',200],['bush',96],['cairn',84],['crag',96],['reed',100],['arch',130],['sapling',92]],
@@ -7920,14 +7923,15 @@ Object.assign(T.isl.at,{fr_wood:trAff([[3,20],[312,174]],[[42,8],[330,70]],[[22,
    - 자기 부족의 땅에 있을 때만 할 일, 화살표, 느낌표, 자동 진행을 맡는다(FR39.plan 을 바꿔 끼운다). 배를 타고 나가면 전처럼 돌바람의 이야기다
    - 자료의 made 까지만 나온다. 거기까지 끝나면 「다음 이야기는 곧 이어진다.」
    - 저장(p 가 f2 일 때): S.fl.f2 몇째 이야기인지, f2s 0 맡으러 가기 · 1 하는 중 · 2 돌아가기, f2p 한 일(자리마다 한 비트, 또는 센 수), f2x 작은 퀘스트 {번호: 0~3, 번호_: 한 일}, f2g·f2gn 오늘의 손님을 만난 날과 수, f2o 강화해 볼 재료를 받음
-   - 자료의 cast: 그 이야기를 하는 동안 자리에 나와 있는 사람 {번호:[[사람, 옆 칸, 아래 칸], …]}. 첫째가 상대(hunter)이고 나머지는 곁에 선다. scene: 끝나는 글의 몇째 줄 앞에서 [줄, 'gone' 사람이 떠난다] [줄, 'prop', 물건, 너비, 옆 칸, 아래 칸], [줄, 'swap', 사람, 다른 사람] 가면을 벗는다, [줄, 'flag', 이름] 땅의 모습이 바뀐다(E.fx, v38_fland.js 가 본다), [줄, 'man', 사람, 옆 칸, 아래 칸] 나타난다, [줄, 'off', 사람] 물러난다, [줄, 'at', x, y] 주인공이 설 자리, [줄, 'mv', 사람·짐승, x, y] 거기 있던 이가 자리를 옮긴다, [줄, 'go', 땅, x, y, 1] 화면이 어두워졌다가 그곳이 보인다(1이면 주인공 없이)
+   - 자료의 cast: 그 이야기를 하는 동안 자리에 나와 있는 사람 {번호:[[사람, 옆 칸, 아래 칸], …]}. 첫째가 상대(hunter)이고 나머지는 곁에 선다. scene: 끝나는 글의 몇째 줄 앞에서 [줄, 'gone' 사람이 떠난다] [줄, 'prop', 물건, 너비, 옆 칸, 아래 칸], [줄, 'swap', 사람, 다른 사람] 가면을 벗는다, [줄, 'flag', 이름] 땅의 모습이 바뀐다(E.fx, v38_fland.js 가 본다), [줄, 'man', 사람, 옆 칸, 아래 칸] 나타난다, [줄, 'mon', 짐승, 크기, 옆 칸, 아래 칸] 짐승이 나타난다, [줄, 'off', 사람] 물러난다, [줄, 'at', x, y] 주인공이 설 자리, [줄, 'mv', 사람·짐승, x, y] 거기 있던 이가 자리를 옮긴다, [줄, 'go', 땅, x, y, 1] 화면이 어두워졌다가 그곳이 보인다(1이면 주인공 없이)
    - 상대 사냥꾼은 여덟 칸 그림 ext/npcs/<앞 글자>_<이름>/fight.webp 로 싸운다(윗줄 정면·서기·들기·내리치기, 아랫줄 무릎·뒷모습 셋). 전투원 h38 에 hk 가 있으면 여기서 그린다. 지면 무릎을 꿇는다
    ST40.at() 자기 땅에 있나 (그동안 돌바람 마을에서 배울 것은 미룬다. v38_learn.js), ST40.here() 거기서 이야기를 하는 중인가, ST40.f 불의 이야기 */
 const ST40=window.ST40={A:[]};
-ST40.at=()=>{if(!S||!S.fl||typeof frAt!='function')return null;const M=MAPS[S.map],b=M&&M.hg&&S.fl.hgb,T=frAt()||b&&frAt(b.m);return T&&S.fl.tr==T.k&&ST40.A.find(E=>E.T===T)||null}; // 자기 땅에서 사냥터로 들어간 동안도 자기 땅으로 친다
+ST40.at=()=>{if(!S||!S.fl||typeof frAt!='function')return null;const M=MAPS[S.map],b=M&&M.hg&&S.fl.hgb,T=frAt()||b&&frAt(b.m);return T&&ST40.A.find(E=>E.T===T&&E.may())||null}; // 자기 땅에서 사냥터로 들어간 동안도 자기 땅으로 친다
+ST40.guest=()=>{const E=ST40.at();return!!E&&E.T.k!=S.fl.tr}; // 다른 부족의 땅에 손님으로 와서 이야기를 하고 있나
 ST40.here=()=>{const E=ST40.at();return!!(E&&E.Q())};
 // 그 이야기까지 마쳤나
-ST40.did=(k,id)=>{const E=ST40[k];return!!E&&S.fl.tr==k&&E.i()>E.D.list.findIndex(q=>q.id==id)};
+ST40.did=(k,id)=>{const E=ST40[k];return!!E&&E.may()&&E.i()>E.D.list.findIndex(q=>q.id==id)};
 if(typeof trMk=='function'&&LAND&&W34.ok){
 // 레벨을 올릴 땅: 지금 걸어서 갈 수 있는 자기 땅 가운데 내 레벨을 넘지 않는 가장 높은 곳 (easy 면 한 단계 낮은 곳). 전에는 진 자리의 낮은 땅에서 백 번씩 싸웠다
 ST40.train=easy=>{const T=ST40.at().T,m0=T.maps.includes(S.map)?S.map:T.vm,Q=[m0],lv=S.hero.lv,E=k=>MAPS[k].enc,L=[];for(const k of Q){if(E(k)&&E(k).lv[0]<=lv+(easy?-2:1)&&E(k).lv[1]<=lv+(easy?0:3))L.push(k);for(const e of MAPS[k].exits)if(T.maps.includes(e.to)&&!Q.includes(e.to)&&!(e.lk&&!e.lk()))Q.push(e.to)}return L.sort((a,b)=>E(b).lv[1]-E(a).lv[1])[0]||null};
@@ -7936,14 +7940,14 @@ ST40.spot=(z,fr)=>{const M=MAPS[z],w=M.m[0].length,h=M.m.length,ok=(a,b)=>{const
  for(let i=0;i<q.length;i++){const[x,y]=q[i],d=D.get(y*w+x);if(M.m[y][x]==4){P.push([x,y,d]);mx=Math.max(mx,d)}for(const[dx,dy]of D8){const a=x+dx,b=y+dy;if(a<0||b<0||a>=w||b>=h||!ok(a,b)||D.has(b*w+a)||dx&&dy&&(!ok(a,y)||!ok(x,b)))continue;D.set(b*w+a,d+1);q.push([a,b])}}
  for(const[x,y,d]of P){const e=Math.abs(d-mx*fr);if(e<bd){bd=e;best=[x,y]}}return best&&cvSpot(M,best[0],best[1],{path:1})};
 /* ----- 여덟 칸 사람 ----- 싸울 때만 받고 끝나면 비운다 */
-const ST8={};ST40.sheet=(T,k)=>ST8[k]?Promise.resolve(1):uiImg(`${EXTD}npcs/${T.p}_${k}/fight.webp`).then(im=>{if(im)ST8[k]=im;return!!im});
+const ST8={};ST40.sheet=(T,k)=>ST8[k]?Promise.resolve(1):uiImg(`${EXTD}npcs/${T.fig&&T.fig[k]||T.p+'_'+k}/fight.webp`).then(im=>{if(im)ST8[k]=im;return!!im});
 ST40.man8=(c,k,x,y,row,col,sc=1,fl)=>{const im=ST8[k];if(!im)return;const z=refH('h_elder')*1.03*sc/268*384;c.save();c.translate(x,y);if(fl)c.scale(-1,1);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(im,col*384,row*384,384,384,-z/2,-z*.85,z,z);c.restore()};
 {const m0=mon;mon=function(c,id,x,y,s,dir,t,white,...r){const u=id=='h38'&&HU38&&HU38.hk?HU38:null;if(!u){if(B&&c===g&&HU38&&HU38.pz&&HU38.id==id)s*=HU38.pz;return m0(c,id,x,y,s,dir,t,white,...r)}if(white)return;const b=bx(u),k=b&&b.at?t-b.at:-1;el2(c,x,y);ST40.man8(c,u.hk,x,y,u.hp<=0?1:0,u.hp<=0?0:k>=130&&k<330?2:k>=330&&k<560?3:1,s/1.25)};
  {const p0=person;person=function(c,x,y,dir,t,p,walk,s=1,sit,hd,ps,d8){if(!p||!p.hk)return p0.apply(this,arguments);el2(c,x,y);const dn=p.u&&p.u.hp<=0,bk=dir==3;ST40.man8(c,p.hk,x,y,dn||bk?1:0,dn?0:ps=='atk1'?2:ps=='atk2'?3:1,s/1.25)}} // 우리 편으로 나온 이야기의 사람(pal.hk)
  const el2=(c,x,y)=>{c.fillStyle='rgba(0,0,0,.24)';el(c,x,y,17,7)};const p0=petMove;petMove=function(c,u,b,bk,tm,face,sc,dd,win){if(u.hk&&dd)return;return p0(c,u,b,bk,tm,face,sc,dd,win)}}
-ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=D.list.slice(0,D.list.findIndex(q=>q.id==D.made)+1),SD=D.side||[],OB=[],E={T,D,L,SD,OB,op:{}};ST40.A.push(E);ST40[o.k]=E;for(const q of SD)q.sd=1;
+ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=D.list.slice(0,D.list.findIndex(q=>q.id==D.made)+1),SD=D.side||[],OB=[],E={T,D,L,SD,OB,K,op:{},may:o.may||(()=>!!S&&!!S.fl&&S.fl.tr==T.k)},HS=Q=>Q.h?[].concat(Q.h):[],SV=o.svc||/온이|모루|보따리/;ST40.A.push(E);ST40[o.k]=E;for(const q of SD)q.sd=1;
  /* ----- 어디까지 했나 ----- 큰 이야기와 작은 퀘스트가 같은 함수를 쓴다. st0 0 맡기 전 · 1 하는 중 · 2 돌아가기 · 3 끝(작은 퀘스트만) */
- const i=E.i=()=>{const F=S.fl;if(F.tr!=T.k||(F.f0|0)<9)return-1;if(F[K]==null){F[K]=0;F[Ks]=0;F[Kp]=0}return F[K]},Q0=E.Q=()=>{const n=i();return n>=0&&n<L.length?L[n]:null},
+ const i=E.i=()=>{const F=S.fl;if(!E.may()||F.tr==T.k&&(F.f0|0)<9)return-1;if(F[K]==null){F[K]=0;F[Ks]=0;F[Kp]=0}return F[K]},Q0=E.Q=()=>{const n=i();return n>=0&&n<L.length?L[n]:null},
  X=()=>S.fl[Kx]||(S.fl[Kx]={}),X0=E.X=()=>{if(i()<0)return null;const off=n=>{const p=npc(n);return!!(p&&p.hide&&p.hide())},q=SD.find(q=>X()[q.id]!=3&&!off(q.who)&&!(q.to||[]).some(t=>off(t[0])));return q&&S.hero.lv>=q.lv?q:null}, // 작은 퀘스트는 레벨이 되면 하나씩
  raw=Q=>Q.sd?X()[Q.id]|0:S.fl[Ks]|0,setS=(Q,v)=>{if(Q.sd)X()[Q.id]=v;else S.fl[Ks]=v},prg=Q=>Q.sd?X()[Q.id+'_']|0:S.fl[Kp]|0,setP=(Q,v)=>{if(Q.sd)X()[Q.id+'_']=v;else S.fl[Kp]=v},live=Q=>(Q.sd?X0():Q0())===Q,
  bit=(Q,k)=>prg(Q)>>k&1,num=Q=>Q.ty=='catch'||Q.ty=='open'?Q.n:(Q.at||Q.to||[]).length,cnt=Q=>{if(Q.ty=='catch'||Q.ty=='open')return Math.min(Q.n,prg(Q));let n=0;for(let k=0;k<num(Q);k++)n+=bit(Q,k);return n},
@@ -7956,12 +7960,12 @@ ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=
  E.hint=(ms=4600)=>{const Q=Q0();if(Q&&!AQ.on)setTimeout(()=>{if(mode=='map'&&!pending&&!B)toast(`다음 이야기 「${Q.t}」`,2600)},ms)};
  /* ----- 장면 ----- 끝나는 글을 읽으며 사람이 떠나고 물건이 놓인다 */
  let gone=0,PR=[],SW=[],MV=[];const fx=E.fx={},at0=E.pos={},clear=()=>{gone=0;ST40.off=ST40.hush=0;for(const[n,x,y]of MV){n.x=x;n.y=y}MV=[];for(const k in fx)delete fx[k];for(const[n,k,t]of SW){n.p.k=k;n.n=t}SW=[];for(const[M,n]of PR){const i=M.npcs.indexOf(n);if(i>=0)M.npcs.splice(i,1)}PR=[]};
- const at40=(m,x,y)=>{ST40.hush=1;S.map=m;S.x=S.fx=x;S.y=S.fy=y;path=[];dest=null;held=null;mv=null;fol=null;cam.m=null;miniKey='';S.safe=8},act=async(Q,q)=>{if(q[1]=='go'){FR39.veil(1,T);await sleep(reduce?40:420);at40(q[2],q[3],q[4]);ST40.off=q[5]|0;await sleep(reduce?40:160);FR39.veil(0);await sleep(reduce?40:320)}else if(q[1]=='at')at40(S.map,q[2],q[3]);else if(q[1]=='mv'){const n=MAPS[S.map].npcs.find(n=>(n.p&&n.p.k||n.mon)==q[2]&&!(n.hide&&n.hide()));if(n){MV.push([n,n.x,n.y]);n.x=q[3];n.y=q[4]}}else if(q[1]=='gone'){gone=1;snd('warp')}else if(q[1]=='flag'){fx[q[2]]=1;if(q[2]=='sleep')snd('heal')}else if(q[1]=='man'){const[z,x,y]=q[5]||at0[Q.id]||[S.map,S.x,S.y],M=MAPS[z],n={x:x+q[3],y:y+q[4],n:T.P[q[2]][0],p:{k:q[2],...T.doll},hide:()=>false,f(){}};extNeed('h_'+q[2]);M.npcs.push(n);PR.push([M,n])}else if(q[1]=='off'){for(const[M,n]of PR)if(n.p&&n.p.k==q[2])n.hide=()=>true}else if(q[1]=='swap'){const n=MAPS[S.map].npcs.find(n=>n.p&&n.p.k==q[2]&&!(n.hide&&n.hide()));if(n){SW.push([n,n.p.k,n.n]);n.p.k=q[3];n.n=T.P[q[3]][0];extNeed('h_'+q[3])}}else{const[z,x,y]=at0[Q.id]||[S.map,S.x,S.y],M=MAPS[z],n={x:x+q[4],y:y+q[5],n:'',ob:'st_img',k:`o_${T.p}_${q[2]}`,w:q[3]/T.Z[q[2]][0],f(){},hide:()=>false};M.npcs.push(n);PR.push([M,n])}},
+ const at40=(m,x,y)=>{ST40.hush=1;S.map=m;S.x=S.fx=x;S.y=S.fy=y;path=[];dest=null;held=null;mv=null;fol=null;cam.m=null;miniKey='';S.safe=8},act=async(Q,q)=>{if(q[1]=='go'){FR39.veil(1,T);await sleep(reduce?40:420);at40(q[2],q[3],q[4]);ST40.off=q[5]|0;await sleep(reduce?40:160);FR39.veil(0);await sleep(reduce?40:320)}else if(q[1]=='at')at40(S.map,q[2],q[3]);else if(q[1]=='mv'){const n=MAPS[S.map].npcs.find(n=>(n.p&&n.p.k||n.mon)==q[2]&&!(n.hide&&n.hide()));if(n){MV.push([n,n.x,n.y]);n.x=q[3];n.y=q[4]}}else if(q[1]=='gone'){gone=1;snd('warp')}else if(q[1]=='flag'){fx[q[2]]=1;if(q[2]=='sleep')snd('heal')}else if(q[1]=='man'){const[z,x,y]=q[5]||at0[Q.id]||[S.map,S.x,S.y],M=MAPS[z],n={x:x+q[3],y:y+q[4],n:T.P[q[2]][0],p:{k:q[2],...T.doll},hide:()=>false,f(){}};extNeed('h_'+q[2]);M.npcs.push(n);PR.push([M,n])}else if(q[1]=='mon'){const[z,x,y]=q[6]||at0[Q.id]||[S.map,S.x,S.y],M=MAPS[z],n={x:x+q[4],y:y+q[5],n:'',mon:q[2],ms:q[3],lh:56,hide:()=>false,f(){}};extNeed(q[2]);M.npcs.push(n);PR.push([M,n])}else if(q[1]=='off'){for(const[M,n]of PR)if(n.p&&n.p.k==q[2])n.hide=()=>true}else if(q[1]=='swap'){const n=MAPS[S.map].npcs.find(n=>n.p&&n.p.k==q[2]&&!(n.hide&&n.hide()));if(n){SW.push([n,n.p.k,n.n]);n.p.k=q[3];n.n=T.P[q[3]][0];extNeed('h_'+q[3])}}else{const[z,x,y]=at0[Q.id]||[S.map,S.x,S.y],M=MAPS[z],n={x:x+q[4],y:y+q[5],n:'',ob:'st_img',k:`o_${T.p}_${q[2]}`,w:q[3]/T.Z[q[2]][0],f(){},hide:()=>false};M.npcs.push(n);PR.push([M,n])}},
  play=async(Q,L)=>{const C=D.scene&&D.scene[Q.id]||[];let a=0;for(let n=0;n<=L.length;n++){const F=C.filter(q=>q[0]==n);if((n==L.length||F.length)&&n>a){await talk(L.slice(a,n));a=n}for(const q of F)await act(Q,q)}};
  T.ob=T.ob||{};T.ob.st_img=(c,n,x,y)=>{if(CUST[n.k])A(c,n.k,x,y+6,n.w);if(n.n)label(c,n.n,x,y-(n.hy||56))};
  // 그 이야기에 쓰는 그림. 앞 이야기를 할 때 미리 받아 둔다
- const pics=Q=>[...(D.cast&&D.cast[Q.id]||[]).map(q=>'h_'+q[0]),...(D.scene&&D.scene[Q.id]||[]).filter(q=>/prop|swap|man/.test(q[1])).map(q=>q[1]=='swap'?'h_'+q[3]:q[1]=='man'?'h_'+q[2]:`o_${T.p}_${q[2]}`),...(Q.h?[Q.h.pet]:[]),...PO.filter(q=>q.ids.includes(Q.id)).map(q=>'h_'+q.k),...(Q.im?[`o_${T.p}_${Q.im[0]}`]:[])];
- setInterval(()=>{try{if(!S||!S.map||B||LZ===null||ST40.at()!==E)return;const n=i();for(const Q of[L[n],L[n+1]])if(Q)for(const k of pics(Q))if(!CUST0[k])extNeed(k)}catch(e){}},1500);
+ const pics=Q=>[...(D.cast&&D.cast[Q.id]||[]).map(q=>'h_'+q[0]),...(D.scene&&D.scene[Q.id]||[]).filter(q=>/prop|swap|man/.test(q[1])).map(q=>q[1]=='swap'?'h_'+q[3]:q[1]=='man'?'h_'+q[2]:`o_${T.p}_${q[2]}`),...HS(Q).map(h=>h.pet),...PO.filter(q=>q.ids.includes(Q.id)).map(q=>'h_'+q.k),...(Q.im?[`o_${T.p}_${Q.im[0]}`]:[])];
+ setInterval(()=>{try{if(!S||!S.map||B||LZ===null||ST40.at()!==E)return;const n=i();for(const Q of[L[n],L[n+1]])if(Q)for(const k of[...pics(Q),...(o.keep?o.keep():[])])if(!CUST0[k])extNeed(k)}catch(e){}},1500);
  /* ----- 하는 일 ----- */
  const rest=k=>{for(const u of[S.hero,...S.pets])if(u.hp>0){const m=st(u).mhp;u.hp=Math.min(m,Math.round(u.hp+m*k))}hud()},fight=async(f,o)=>{const m=S.map,r=await syFight(f,o);S.map=m;return r}; // 이어 싸울 때 무리 사이에 조금 쉰다
  const mark=(k,Q)=>{setP(Q,prg(Q)|1<<k);if(cnt(Q)>=num(Q))setS(Q,2);upd()},back=async Q=>{if(raw(Q)!=2)return;if(Q.back===0)return end(Q);await talk([`${short(Q.who)}에게 돌아가자.`])};
@@ -7974,8 +7978,8 @@ ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=
  async function waves(Q){if(await bout.waves(Q))await end(Q);else await talk(['숨을 고르고 다시 오자.'])}
  /* 사냥꾼과 1대1: 앞에 펫, 뒤에 주인. 세기는 그 레벨의 보통 장비를 갖춘 사냥꾼에 h.hp, h.atk 를 곱한다. 우리 파티원은 쉰다. 져도 잃는 것이 없다 */
  const two=h=>{const lv=Math.max(h.lv-1,Math.min(h.lv+1,S.hero.lv)),p=(lv-1)*3,q=st({hero:1,vp:1,lv,a:[.3,.36,.3,.04].map(v=>Math.round(p*v)),wep:CRW.gear('wep',lv),arm:CRW.gear('arm',lv),acc:null}),u={id:'h38',ci:-1,hk:h.k,lv,g:[1,1,1,1],xp:0,name:h.n,v:[q.mhp*h.hp,q.atk*h.atk,q.def,q.spd],v0:[1,1,1,1]},m=mk(h.pet,Math.max(h.plv-1,Math.min(h.plv+1,S.hero.lv)));m.mn=1;m.w=0;if(h.pz)m.pz=h.pz;m.name=h.pn;m.g=[1,1,1,1];m.t={hp:h.hp,atk:h.atk};m.hp=st(m).mhp;u.hp=st(u).mhp;return[m,u]};
- bout.hunter=async Q=>{const h=Q.h,m0=S.map;await Promise.race([Promise.all([ST40.sheet(T,h.k),extNeed(h.pet)]),new Promise(r=>setTimeout(r,6000))]);healAll();
-  const r=await battle(two(h),false,{id:'duel39',duel:1,soft:1,nc:1,ex:[],area:Q.z,rows:'team',nocap:'다른 사냥꾼의 펫은 포획할 수 없다.',intro:`${h.n}${j(h.n,'이','가')} ${h.pn}${j(h.pn,'과','와')} 함께 맞선다!`,title:h.n});delete ST8[h.k];S.map=m0;healAll();delete S.sn.h38;delete S.kc.h38;mode='talk';ui();return r=='win'};
+ bout.hunter=async Q=>{const H=HS(Q),h=H[0],A=Q.with||[],m0=S.map;await Promise.race([Promise.all([...H,...A].flatMap(h=>[ST40.sheet(T,h.k),extNeed(h.pet)])),new Promise(r=>setTimeout(r,8000))]);healAll();const F=H.map(two),nm=H.map(h=>h.n).join(', ');
+  const r=await battle([...F.map(f=>f[0]),...F.map(f=>f[1])],false,{id:'duel39',duel:1,soft:1,nc:1,ex:A.map(ally),area:Q.z,rows:'team',nocap:'다른 사냥꾼의 펫은 포획할 수 없다.',intro:H.length>1?`${nm}${j(nm,'이','가')} 펫과 함께 맞선다!`:`${h.n}${j(h.n,'이','가')} ${h.pn}${j(h.pn,'과','와')} 함께 맞선다!`,title:nm});for(const h of[...H,...A])delete ST8[h.k];S.map=m0;healAll();delete S.sn.h38;delete S.kc.h38;mode='talk';ui();return r=='win'};
  async function hunt(Q){if(!live(Q)||raw(Q)!=1)return;if(Q.mid)await talk(Q.mid);if(await bout.hunter(Q))await end(Q);else await talk(['졌다. 잃은 것은 없다. 숨을 고르고 다시 오자.']);save();hud()}
  /* 보스: 이름 있는 한 마리 */
  // 함께 싸우는 사람 {n, k 그림, lv, pet, pn, plv, pz}: 파티 자리에 넣는다. 우리 파티원은 이 전투에서 쉰다
@@ -7988,23 +7992,23 @@ ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=
  async function clearWay(Q){if(!live(Q)||raw(Q)!=1)return;setP(Q,prg(Q)+1);snd(prg(Q)>=Q.n?'crit':'hit');upd();if(prg(Q)>=Q.n)return end(Q);toast(`${Q.on} 치우기 (${prg(Q)}/${Q.n})`,1500);await sleep(reduce?120:420)}
  // 하나를 마친다: 끝말 → 이어지는 장면 → 상 → 열리는 것 → 다음
  async function end(Q){if(!live(Q))return;if(Q.ty=='mat')for(const m in Q.need)S.mat[m]=matN(m)-Q.need[m];await play(Q,[...Q.end,...(Q.after||[])]);clear();const w=E.rw(Q);if(Q.sd){setS(Q,3);delete X()[Q.id+'_']}else{S.fl[K]=i()+1;S.fl[Ks]=0;S.fl[Kp]=0}rwd(w);wearUp(w);snd('level');upd();if(E.op[Q.id])E.op[Q.id]();
-  if(Q.sd)return;if(Q0())E.hint();else if(AQ.on)aqStop('다음 이야기는 곧 이어진다.');else setTimeout(()=>toast('다음 이야기는 곧 이어진다.',3000),2600)}
+  if(Q.sd)return;const N=Q0();if(N&&N.go){/* 함께 있던 사람이 그 자리에서 바로 이어 맡긴다 */await sleep(reduce?80:700);await talk(N.ask);if(live(N)&&!raw(N)){setS(N,1);setP(N,0);snd('buy');upd()}return}if(N)E.hint();else if(E.leave&&E.leave());else if(AQ.on)aqStop('다음 이야기는 곧 이어진다.');else setTimeout(()=>toast('다음 이야기는 곧 이어진다.',3000),2600)}
  /* ----- 사람 ----- 이야기를 맡기거나 끝내는 사람은 먼저 이야기부터 한다. 큰 이야기 → 작은 퀘스트 → 전에 하던 말과 일(화로, 만들기, 상점) */
  async function meet(n,Q){if(!Q)return false;const s=st0(Q);
   if(Q.ty=='talks'&&s==1){const k=Q.to.findIndex(q=>q[0]==n);if(k>=0&&!bit(Q,k)){await talk(Q.to[k][1]);rwd(Q.to[k][2]);snd('level');mark(k,Q);await back(Q);return true}}
   if(Q.who!=n)return false;
-  if(s==0){await talk(Q.ask);if(Q.sd&&!AQ.on){log(Q.ask[Q.ask.length-1]);if(await choose(['도와준다','다음에 한다'])!=0)return!/온이|모루|보따리/.test(n)&&n!=T.N[T.chief].n}setS(Q,1);setP(Q,0);snd('buy');upd();if(Q.ty!='waves'&&!(Q.ty=='hunter'&&Q.h.n==Q.who)&&st0(Q)!=2)return true}
+  if(s==0){await talk(Q.ask);if(Q.sd&&!AQ.on){log(Q.ask[Q.ask.length-1]);if(await choose(['도와준다','다음에 한다'])!=0)return!SV.test(n)&&n!=T.N[T.chief].n}setS(Q,1);setP(Q,0);snd('buy');upd();if(Q.ty!='waves'&&!(Q.ty=='hunter'&&Q.h.n==Q.who)&&st0(Q)!=2)return true}
   if(st0(Q)==2&&Q.back!==0){await end(Q);return true}
   if(Q.ty=='hunter'&&Q.h.n==Q.who){if(!AQ.on){log(Q.ask[Q.ask.length-1]);if(await choose(['전투하기','준비하고 온다'])!=0)return true}await hunt(Q);return true}
   if(Q.ty=='waves'){if(s==1&&!AQ.on){log(Q.ask[Q.ask.length-1]);if(await choose(['막아 낸다','준비하고 온다'])!=0)return true}await waves(Q);return true}
-  await talk([Q.ask[Q.ask.length-1]]);return!/온이|모루|보따리/.test(n)}
- const greet=async n=>await meet(n,Q0())||await meet(n,X0())||!!Q0()&&n==T.N[T.chief].n&&await boat(Q0());
+  await talk([Q.ask[Q.ask.length-1]]);return!SV.test(n)}
+ const greet=async n=>await meet(n,Q0())||await meet(n,X0())||S.fl.tr==T.k&&!!Q0()&&n==T.N[T.chief].n&&await boat(Q0());
  // 족장: 배는 열려 있지만 먼저 이 땅의 일을 부탁한다
  async function boat(Q){log(o.stay);const c=await choose(['이 땅의 일을 한다','돌바람 마을로 간다']);if(c==1)await trAsk(T);else toast(`「${Q.t}」 ${goal(Q)}`,2600);return true}
  // 땅에 나와 있는 사람 {k 사람, z 땅, at [x,y], ids 그 이야기를 하는 동안}
  for(const q of D.posts||[]){const n={x:q.at[0],y:q.at[1],n:T.P[q.k][0],p:{k:q.k,...T.doll},v34:'st_'+q.k+q.ids[0],hide:()=>{const Q=Q0();return!Q||!q.ids.includes(Q.id)},f:async()=>{if(!await greet(T.P[q.k][0]))await talk([Q0().ask[Q0().ask.length-1]])}};MAPS[q.z].npcs.push(n);PO.push({...q,n})}
  // 땅에 나와 있는 짐승 {sp, n 이름, z, at, ids, ms 크기}. 말을 걸 수는 없다
- for(const q of D.beasts||[])MAPS[q.z].npcs.push({x:q.at[0],y:q.at[1],n:q.n,mon:q.sp,ms:q.ms||1,lh:56,v34:'st_b'+q.ids[0],hide:()=>{const Q=Q0();return!Q||!q.ids.includes(Q.id)||!!(q.go&&gone)},f:async()=>{}}); // go: 장면에서 떠난다
+ for(const q of D.beasts||[])MAPS[q.z].npcs.push({x:q.at[0],y:q.at[1],n:q.n,mon:q.sp,ms:q.ms||1,lh:56,v34:'st_b'+q.ids[0],hide:()=>{const Q=Q0();return!Q||!q.ids.includes(Q.id)||!!(q.st&&raw(Q)!=q.st)||!!(q.go&&gone)},f:async()=>{}}); // go: 장면에서 떠난다
  for(const n of new Set([T.N[T.chief].n,...[...L,...SD].flatMap(Q=>[Q.who,...(Q.to||[]).map(q=>q[0])])])){const p=npc(n);if(!p){if(!PO.some(q=>q.n.n==n))console.warn('이야기의 사람',n);continue}const f0=p.f;p.f=async function(){if(ST40.at()===E&&await greet(n))return;return f0.apply(this,arguments)}}
  /* ----- 자리마다의 물건과 짐승 ----- 그 이야기를 하는 동안에만 보인다. 발자국은 앞의 것을 본 뒤에 다음 것이 보인다 */
  const where=(Q,k,z,fr)=>D.pos&&D.pos[Q.id]&&D.pos[Q.id][k]||ST40.spot(z,fr),put=(z,Q,k,n)=>{MAPS[z].npcs.push(n);OB.push([Q,k,n])};
@@ -8013,7 +8017,7 @@ ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=
   if(Q.ty=='catch'){const p=where(Q,0,Q.z,Q.fr);if(p)put(Q.z,Q,0,{x:p[0],y:p[1],n:Q.on,ob:'spot',hy:56,v34:`st_${Q.id}_0`,hide:()=>!(live(Q)&&raw(Q)==2),f:()=>end(Q)})}
   if(Q.ty=='boss'||Q.ty=='open'){const p=where(Q,0,Q.z,Q.fr);if(p){at0[Q.id]=[Q.z,...p];put(Q.z,Q,0,{x:p[0],y:p[1],v34:`st_${Q.id}_0`,hide:()=>!(live(Q)&&raw(Q)==1)||!!gone||!!fx.lie,...(Q.ty=='boss'?{n:Q.b.n,mon:Q.b.sp,ms:Q.b.ms||2.2,lh:86,f:()=>boss(Q)}:{n:Q.on,ob:'spot',hy:56,f:()=>clearWay(Q)})})}}
   // 나와 있는 사람들. 첫째가 상대이고 나머지는 곁에 선다
-  const C=D.cast&&D.cast[Q.id];if(C){const p=where(Q,0,Q.z,Q.fr);if(!p){console.warn('이야기의 자리',Q.id);continue}at0[Q.id]=[Q.z,...p];C.forEach(([k,dx,dy],c)=>{const P=T.P[k],n={x:p[0]+dx,y:p[1]+dy,n:c?P[0]:Q.h?Q.h.n:P[0],p:{k,...T.doll},v34:`st_${Q.id}_c${c}`,hide:()=>!(live(Q)&&raw(Q)==1)||!c&&!!gone,f:c?()=>talk([Q.ask[Q.ask.length-1]]):()=>hunt(Q)};if(c)MAPS[Q.z].npcs.push(n);else put(Q.z,Q,0,n)})}}
+  const C=D.cast&&D.cast[Q.id];if(C){const p=where(Q,0,Q.z,Q.fr);if(!p){console.warn('이야기의 자리',Q.id);continue}at0[Q.id]=[Q.z,...p];C.forEach(([k,dx,dy],c)=>{const P=T.P[k],n={x:p[0]+dx,y:p[1]+dy,n:(HS(Q)[c]||{}).n||P[0],p:{k,...T.doll},v34:`st_${Q.id}_c${c}`,hide:()=>!(live(Q)&&raw(Q)==1)||c<Math.max(1,HS(Q).length)&&!!gone,f:c>=Math.max(1,HS(Q).length)?()=>talk([Q.ask[Q.ask.length-1]]):()=>hunt(Q)};if(c)MAPS[Q.z].npcs.push(n);else put(Q.z,Q,0,n)})}}
  // 재료를 모으는 동안에는 자기 땅에서 이길 때마다 모자란 재료가 하나는 나온다
  {const d0=dropRoll;dropRoll=function(f){const g=d0(f);if(ST40.at()===E)for(const Q of[Q0(),X0()])if(Q&&Q.ty=='mat'&&raw(Q)==1){const R=mats(Q).filter(q=>q[1]<q[2]).sort((a,b)=>a[1]/a[2]-b[1]/b[2]);if(R.length&&!Object.keys(Q.need).some(k=>g[k])){const k=R[0][0];g[k]=1;S.mat[k]=matN(k)+1}}return g}}
  /* 정해진 짐승 이기기나 포획(catch): 그 땅에서 이긴 전투마다 그 짐승의 수를 센다. 그동안 그 짐승이 더 자주 나온다. 다 채우면 fr 자리로 */
@@ -8034,11 +8038,12 @@ ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=
  // 작은 퀘스트와 손님: 느낌표, 퀘스트 창의 「부탁」, 하나만 자동으로 하기
  E.mk=m=>{const Q=X0();if(Q){const s=st0(Q);if(s!=1)for(const[n,k]of planOf(Q).mk)if(!m.has(n))m.set(n,k);if(s==1&&Q.ty=='talks')for(const[n,k]of planOf(Q).mk)if(!m.has(n))m.set(n,k)}if(gOn())m.set('오늘의 손님','new')};
  E.jobs=()=>{const Q=X0(),L=[];if(Q)L.push({k:'k_'+Q.id,t:`${short(Q.who)}: ${Q.t}${raw(Q)==1?prog(Q):''}`,Q,plan:()=>planOf(Q)});if(gOn())L.push({k:'k_guest',t:'온이: 오늘의 손님',plan:()=>({to:E.guest,txt:'화로 곁의 손님 달래기'})});return L};
+ E.out=k=>{const Q=Q0();return!!Q&&(PO.some(q=>q.k==k&&q.ids.includes(Q.id))||raw(Q)==1&&!!(D.cast&&D.cast[Q.id]||[]).some(q=>q[0]==k))};
  return E};
 {const m0=marks;marks=function(){const o=m0(),E=ST40.at();if(E)E.mk(o);return o}}
 {const j0=aqJobs;aqJobs=function(){const L=j0(),E=ST40.at();return E?[...E.jobs(),...L]:L}}
 {const w0=qwJob;qwJob=function(q){const o=w0(q),E=ST40.at();if(!E||q.k.slice(0,2)!='k_')return o;if(q.Q){o.d=qwSay(q.Q.ask);o.g=E.goal(q.Q);o.r=E.rw(q.Q)}else{o.d='하루 한 번 화로 곁에 짐승이 찾아온다.';o.g='달래 주기'}return o}}
-{const p0=FR39.plan;FR39.plan=()=>{const E=ST40.at();return E&&E.plan()||p0()}}
+{const p0=FR39.plan;FR39.plan=()=>{const E=ST40.at();return E&&(E.plan()||E.leave&&E.leave())||p0()}}
 // 퀘스트 창의 「이야기」
 {const q0=qwMain;qwMain=function(){const E=ST40.at(),Q=E&&E.Q();if(!Q)return q0();return{t:Q.t,d:Q.d,g:E.goal(Q),r:E.rw(Q),c:`${E.T.nm} ${Q.c}장`,n:`${E.i()+1}/${E.D.list.length}`}}}
 /* ----- 불의 부족 ----- */
@@ -8056,7 +8061,38 @@ if(TR39.f&&window.FS40){const E=ST40.mk({k:'f',D:FS40,p:'f2',stay:'화롱: 배�
  // 온이는 이야기를 마치면 함께 떠난다. 그 뒤로 첫 불 지키기와 손님은 모루가 맡는다(v38_fire.js)
  E.gone=()=>ST40.did('f','f3b');TR39.f.N.fr_keeper.hide=()=>!!(S&&S.fl)&&E.gone();
  // 숯콩이: 온이의 어깨에 앉은 파이어콩박쥐. 큰 이야기를 하는 동안 늘 함께 있다
- {const p0=person;person=function(c,x,y,dir,t,p,...r){p0(c,x,y,dir,t,p,...r);if(c===g&&!B&&p&&p.k=='fr_keeper'&&ST40.at()===E&&!(E.Q()&&E.Q().id=='f38'&&E.st(E.Q())<2)){if(!CUST0.kongbat_f){extNeed('kongbat_f');return}mon(c,'kongbat_f',x+E.bat[0],y+E.bat[1],E.bat[2],-1,t,false,true)}}};E.bat=[12,-43,.34]}
+ {const p0=person;person=function(c,x,y,dir,t,p,...r){p0(c,x,y,dir,t,p,...r);if(c===g&&!B&&p&&(p.k=='fr_oni'||p.k=='fr_keeper'&&ST40.at()===E)&&!(E.Q()&&E.Q().id=='f38'&&E.st(E.Q())<2)){if(!CUST0.kongbat_f){extNeed('kongbat_f');return}mon(c,'kongbat_f',x+E.bat[0],y+E.bat[1],E.bat[2],-1,t,false,true)}}};E.bat=[12,-43,.34]}
+}
+
+/* ---------- 바람의 부족: 손님의 큰 이야기 (30~45레벨, 12-31) ----------
+   불의 부족 이야기를 끝낸 저장(f3b 뒤)이 배로 바람재에 오면 w11 부터 이어진다. 바람에서 태어난 저장에는 나오지 않는다. 엔진은 v38_fire2.js 의 ST40, 글과 상은 data/v38_wind2.js, 설명은 dev/docs/기획_바람부족.md
+   손님일 때만 달라지는 것: 땅마다의 짐승과 레벨(WS40.maps), 벼랑과 굴의 문(ST40.did), 마을 사람의 인사, 멈춘 바람개비, 온이와 산들
+   저장: S.fl.w2 몇째 이야기, w2s, w2p, w2x (불의 f2… 와 같은 뜻) */
+if(TR39.a&&TR39.a.tool&&window.WS40&&ST40.f){
+const T=TR39.a,{put,man}=T.tool,guest=()=>ST40.did('f','f3b'),did=id=>ST40.did('a',id),V=MAPS.ai_vil,K=L=>L.map(k=>'o_ai_'+k);
+T.fig={oni:'fr_oni',garam:'fr_garam',garam_m:'fr_garam_m',maru:'fr_maru',maru_m:'fr_maru_m'}; // 불의 부족에서 온 사람은 그쪽 그림을 쓴다
+/* ----- 짐승 ----- 손님에게는 그 땅의 짐승과 레벨이 다르다. 태어난 저장은 그대로 */
+for(const k in WS40.maps){const M=MAPS[k],q=WS40.maps[k];if(!M||!M.enc)continue;const own=M.enc,t=q.t.filter(e=>SP[e[0]]).map(e=>[...e]),g={lv:q.lv,n:q.n0||[1,3],rows:own.rows,get t(){return t},set t(v){}};Object.defineProperty(M,'enc',{configurable:true,enumerable:true,get:()=>guest()?g:own,set(){}})}
+{const M=MAPS.ai_hill;let v=M.xp38;Object.defineProperty(M,'xp38',{configurable:true,enumerable:true,get:()=>guest()?1:v,set(q){v=q}})} // 첫 사냥터의 덤 경험치도 태어난 저장만
+/* ----- 문 ----- */
+{const gate=(m,to,id,msg)=>{const e=MAPS[m].exits.find(e=>e.to==to),k0=e.lk,m0=e.msg;e.lk=()=>(!k0||k0())&&(!guest()||did(id));Object.defineProperty(e,'msg',{get:()=>guest()?msg:m0})};
+ gate('ai_hill','ai_cliff','w21','벼랑으로 가는 다리 앞에 밧줄이 쳐져 있다.');gate('ai_cliff','ai_cave','w25','굴 앞이 조용하다. 아직 들어갈 일이 없다.');const o0=T.open;T.open=k=>o0(k)&&(!guest()||(k=='ai_cliff'?did('w21'):/cave/.test(k)?did('w25'):1))}
+/* ----- 깃털 언덕 끝의 긴 밧줄 울타리 ----- 화면에서 가로로 놓인다 */
+{const M=MAPS.ai_hill;M.ks39=K(['ak_fence','ak_post']);for(let i=0;i<4;i++){const x=31.4+i*2.2,y=20-i*2.2;put(M,'ak_fence',x,y,150,{oy:10});for(let q=-1;q<=1;q+=.5){const a=Math.round(x+q),b=Math.round(y-q);if(M.m[b]&&(M.m[b][a]===0||M.m[b][a]===1))M.m[b][a]=22}}}
+/* ----- 온이와 산들 ----- 풍경 곁에 서 있다. 이야기에서 다른 자리에 나와 있으면 마을에는 없다 */
+const on=()=>guest()&&!!ST40.a,out=k=>ST40.a.out(k);
+{const a=man(V,'fr_oni',21,17,async()=>{await talk(['온이: 바람은 없어도 하늘은 참 가깝다.'])}),b=man(V,'ai_sandeul',24,16,async()=>{await talk([did('w13')?'산들: 앉아 있는 것도 해 보니까 괜찮더라. 조금만!':'산들: 바람아, 바람아. 오늘도 안 부니?'])});a.hide=()=>!on()||out('fr_oni');b.hide=()=>!on()||!did('w11')||out('ai_sandeul')}
+/* ----- 마을 사람의 인사 ----- 바람이 멎은 동안에는 풍경 소리 이야기를 하지 않는다 */
+{const say={ai_elder:'높새: 먼 길을 왔으니 푹 쉬다 가거라. 바람은 아직 늦잠을 자는구나.',ai_keeper:'소슬: 바람은 멎었지만 쉬어 갈 자리는 있어요. 잠깐 앉았다 가세요.',ai_kid:'팔랑: 바람개비가 안 돌아. 후 불어도 안 돌아!'};for(const k in say){const n=T.N[k],f0=n.f;n.f=async function(){if(!on())return f0.apply(this,arguments);await talk([say[k]]);if(k=='ai_keeper'){healAll();snd('heal');await talk(['모두 기운을 되찾았다!']);save();hud()}}}}
+{const h0=T.hot;T.hot=()=>on()&&!did('w38')?.3:h0()}
+/* ----- 이야기 ----- */
+const E=ST40.mk({k:'a',D:WS40,p:'w2',may:guest,svc:/무두|보따리/,keep:()=>['h_fr_oni','h_ai_sandeul','kongbat_f','dungji_a']});
+// 배: 바람 나루에서 불씨골과 돌바람으로 (손님만)
+T.sail=async auto=>{if(!guest())return false;if(auto){const P=E.leave&&E.leave();if(!P)return false;await flyTo(P.sail);return true}log('어디로 갈까?');const i=await choose(['불씨골로 간다','돌바람 마을로 간다','더 있다 간다']);if(i==0)await flyTo(TR39.f.id,'');else if(i==1)return false;else{S.x=S.fx=S.x-1}return true};
+// 불의 부족 이야기가 끝나면 다음 할 일은 배를 타고 바람재로 가는 것
+ST40.f.leave=()=>guest()&&E.Q()?{to:T.N.fr_oni,txt:'배를 타고 바람재로 가기',gt:'배를 타고 바람재로 가기',sail:T.id,mk:[]}:null;ST40.f.op.f3b=()=>setTimeout(()=>{if(mode=='map')toast('잿빛 들의 배가 바람재까지 간다',3200)},2600);
+/* ----- 못 나는 새 포롱이 ----- 등을 돌리고 앉은 뒤(w13)로는 산들의 발치를 떠나지 않는다 */
+{const p0=person;person=function(c,x,y,dir,t,p,...r){if(c===g&&!B&&p&&p.k=='ai_sandeul'&&did('w13')){if(!CUST0.dungji_a)extNeed('dungji_a');else mon(c,'dungji_a',x-25,y+5,.5,1,t)}return p0(c,x,y,dir,t,p,...r)}}
 }
 
 /* ---------- 수동 전투: 한 번 누른 「공격」을 기억하기 (12-30, 사용자 요청) ----------
