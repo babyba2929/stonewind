@@ -59,8 +59,9 @@ globalThis.trUp=(n,r,hold)=>{S.fl.f0=n;const w={...r,xp:qXp()};rwd(w);if(!hold)w
 globalThis.trFight=(q,o)=>syFight([q.sp],{lv:Math.max(q.lv-1,Math.min(q.lv+1,S.hero.lv)),hp:q.t.hp,atk:q.t.atk,z:S.map,...o});
 // 첫 펫을 받는다
 globalThis.trPet=async T=>{if(!S.fl.st0){const p0=ST38.pet;if(SP[T.pet])ST38.pet=T.pet;try{await starterWin()}finally{ST38.pet=p0}}mode='talk';ui()};
+// stay: 바로 떠나지 않고 부족의 큰 이야기(v38_fire2.js)로 이어 간다
 // 부족 이야기를 마치면 1장 첫머리(첫 사냥, 열매 도둑, 도끼, 대왕 퐁당이, 밀림)를 한 것으로 치고 「재가 내린 샘」부터 이어 간다
-globalThis.trDone=async(T,r)=>{S.kills=Math.max(S.kills|0,6);S.fl.e1=4;S.fl.thf=4;S.fl.m1=0;S.fl.ms=0;S.fl.mp=0;S.q=Math.max(S.q,3);trUp(9,r);gotBig({...r},()=>{});await sleep(60);await trAsk(T)};
+globalThis.trDone=async(T,r,stay)=>{S.kills=Math.max(S.kills|0,6);S.fl.e1=4;S.fl.thf=4;S.fl.m1=0;S.fl.ms=0;S.fl.mp=0;S.q=Math.max(S.q,3);trUp(9,r);if(stay)return;gotBig({...r},()=>{});await sleep(60);await trAsk(T)};
 globalThis.trAsk=async T=>{mode='talk';ui();log(T.ask[0]);const i=AQ.on?0:await choose(['돌바람 마을로 간다','조금 더 있다 간다']);if(i!=0){await talk([T.ask[1]]);return}const p=home();await FR39.go('village',p[0],p[1],'돌바람 마을',null);mode='talk';ui();await trLand(T)};
 const trLand=async T=>{if(!S.fl.fh){S.fl.fh=1;save();await talk(T.first3)}};
 // 배: 부족 땅의 물가에서 돌바람 대륙으로
@@ -81,9 +82,9 @@ FR39.plan=()=>{if(!trOn())return null;const G=window.GD39&&GD39.now();return G||
 FR39.near=(M,ob)=>MAPS[M].npcs.filter(q=>q.ob==ob&&!q.hide()).sort((a,b)=>Math.hypot(a.x-S.x,a.y-S.y)-Math.hypot(b.x-S.x,b.y-S.y))[0];
 // 부족 땅 안에서 다음에 밟을 문. 'land' 는 돌바람 대륙
 function frHop(to){const Q=[[S.map,null]],seen=new Set([S.map]);for(const[m,f]of Q)for(const e of MAPS[m].exits){const k=MAPS[e.to].fr39?e.to:'land';if(seen.has(k)||e.lk&&!e.lk())continue;seen.add(k);const h=f||e;if(k==to)return h;if(k!='land')Q.push([k,h])}return null}
-{const g0=goal;goal=function(){const p=FR39.plan();return p?`[${myT().nm}] ${p.txt}`:g0()}}
+{const g0=goal;goal=function(){const p=FR39.plan();return p?p.gt||`[${myT().nm}] ${p.txt}`:g0()}}
 {const l0=landGuide;landGuide=function(){const T=frAt();if(!T)return l0();const p=FR39.plan()||(!trOn()&&S.fl.tr==T.k&&S.q>=3&&!inC2()?{land:1}:null);if(!p||p.gd&&!p.hunt&&!p.to)return null;const m=p.land?'land':p.hunt||frMap(p.to);return m==S.map?p.to||null:frHop(m)}}
-{const m0=marks;marks=function(){const T=frAt();if(!T)return m0();const o=new Map(),p=FR39.plan();if(p&&p.to&&p.to.p)o.set(p.to.n,T.rdy.includes(S.fl.f0|0)?'ready':'new');const d=!trOn()&&T.day&&T.day();if(d)o.set(d,'new');return o}}
+{const m0=marks;marks=function(){const T=frAt();if(!T)return m0();const o=new Map(),p=FR39.plan();if(p&&p.mk){for(const[n,k]of p.mk)o.set(n,k);return o}if(p&&p.to&&p.to.p)o.set(p.to.n,T.rdy.includes(S.fl.f0|0)?'ready':'new');const d=!trOn()&&T.day&&T.day();if(d)o.set(d,'new');return o}}
 {const m0=aqMain;aqMain=function(){return FR39.plan()||m0()}}
 {const t0=aqTo;aqTo=function(map,x,y,npc){const M=MAPS[S.map],T=map&&MAPS[map]&&MAPS[map].fr39;if(!M.fr39)return T?false:t0(map,x,y,npc);if(T&&map==S.map)return aqWalk(M,x,y,npc);const e=frHop(T?map:'land');return!!e&&aqWalk(M,e.x,e.y)}}
 /* ----- 지도 창 ----- 세계 지도의 돌바람 대륙 옆 바다에 부족의 섬을 놓는다. 섬 그림은 게임 그림을 줄여 만든 것(tools/art_v12/island.py, art_v16/island.py) */
