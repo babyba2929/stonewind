@@ -2,6 +2,7 @@
 쓰는 법: python3 dev/tools/art_v21/put.py <오린 폴더> <이름> [이름 …]   그다음 bake_ext.js 로 굽는다
 사람(garam_m garam maru_m maru oni): 첫 칸은 지도에 서 있는 그림 npcs/fr_<이름>/idle.png, 여덟 칸 모두는 전투에 쓰는 npcs/fr_<이름>/fight.webp (384 칸, 발 자리 0.85. 목록에 적지 않고 v38_fire2.js 가 싸울 때만 받는다)
 물건(fw_ fs_ fv_): environment/fr_<이름>/main.png
+bulme: 불메. pets/bulme/idle·attack·react.png (pets/lord 와 같은 짜임, 발 자리 0.91. attack 의 여섯째 칸은 14픽셀 올린다)와, 지도에 엎드린 모습·잠든 모습 environment/fr_bulme_lie·fr_bulme_sleep
 floors: 바닥 넷(7_floors)을 네 변이 이어지는 무늬로 만들어 textures/fr2_*.jpg 에 (재 땅 ash, 붉은 낙엽 leaf, 온천 돌 pebble, 검은 용암 basalt). 이때는 <오린 폴더> 대신 원본 폴더를 준다"""
 import json,os,sys,cv2,numpy as np
 from PIL import Image
@@ -35,6 +36,14 @@ if sys.argv[2:]==['floors']:
         a=tile(im[i//2*h+3:(i//2+1)*h-3,i%2*h+3:(i%2+1)*h-3]);n=a.shape[0];a=cv2.resize(np.tile(a,(3,3,1)),(1536,1536),interpolation=cv2.INTER_CUBIC)[512:1024,512:1024]
         cv2.imwrite(R+f'textures/fr2_{k}.jpg',a,[cv2.IMWRITE_JPEG_QUALITY,88]);print(k,n)
     raise SystemExit
+if 'bulme' in sys.argv[2:]:
+    P='pets/bulme/';os.makedirs(R+P,exist_ok=True);I={k:cv2.imread(C+f'bulme_{k}.png',-1) for k in('idle','attack','react')};c=I['attack'][384:768,384:768].copy();I['attack'][384:768,384:768]=np.vstack([c[14:],np.zeros((14,384,4),np.uint8)])
+    for k,a in I.items(): cv2.imwrite(R+P+k+'.png',a,[cv2.IMWRITE_PNG_COMPRESSION,9])
+    A=[.5,.91];S8=lambda act,d,f='react':{'file':P+f+'.png','rows':2,'cols':4,'action':act,'directions':d,'cellAnchor':A}
+    E.append({'id':'pets/bulme','name':'불메','sheets':[{'file':P+'idle.png','layout':'dir8','action':'idle','directions':['sw','s','se','e','w','nw','n','ne'],'cellAnchor':A},S8('attack',['se','nw'],'attack'),S8('hit',['se','','','','nw','','','']),S8('death',['','se','se','','','nw','nw','']),S8('victory',['','','','se','','','','nw'])],'flip':False,'source':SRC,'license':LIC})
+    for i,k,n in((2,'bulme_lie','엎드린 불메'),(3,'bulme_sleep','잠든 불메')):
+        q=I['react'][:384,i*384:i*384+384];ys,xs=np.where(q[...,3]>10);one(q[ys.min():ys.max()+1,xs.min():xs.max()+1],f'environment/fr_{k}',f'environment/fr_{k}/main.png',n,24)
+    sys.argv.remove('bulme')
 for k in sys.argv[2:]:
     a=cv2.imread(C+k+'.png',-1)
     if k in MAN:

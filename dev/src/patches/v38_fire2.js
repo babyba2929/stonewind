@@ -4,7 +4,7 @@
    - 자기 부족의 땅에 있을 때만 할 일, 화살표, 느낌표, 자동 진행을 맡는다(FR39.plan 을 바꿔 끼운다). 배를 타고 나가면 전처럼 돌바람의 이야기다
    - 자료의 made 까지만 나온다. 거기까지 끝나면 「다음 이야기는 곧 이어진다.」
    - 저장(p 가 f2 일 때): S.fl.f2 몇째 이야기인지, f2s 0 맡으러 가기 · 1 하는 중 · 2 돌아가기, f2p 한 일(자리마다 한 비트, 또는 센 수), f2x 작은 퀘스트 {번호: 0~3, 번호_: 한 일}, f2g·f2gn 오늘의 손님을 만난 날과 수, f2o 강화해 볼 재료를 받음
-   - 자료의 cast: 그 이야기를 하는 동안 자리에 나와 있는 사람 {번호:[[사람, 옆 칸, 아래 칸], …]}. 첫째가 상대(hunter)이고 나머지는 곁에 선다. scene: 끝나는 글의 몇째 줄 앞에서 [줄, 'gone' 사람이 떠난다] [줄, 'prop', 물건, 너비, 옆 칸, 아래 칸], [줄, 'swap', 사람, 다른 사람] 가면을 벗는다, [줄, 'flag', 이름] 땅의 모습이 바뀐다(E.fx, v38_fland.js 가 본다)
+   - 자료의 cast: 그 이야기를 하는 동안 자리에 나와 있는 사람 {번호:[[사람, 옆 칸, 아래 칸], …]}. 첫째가 상대(hunter)이고 나머지는 곁에 선다. scene: 끝나는 글의 몇째 줄 앞에서 [줄, 'gone' 사람이 떠난다] [줄, 'prop', 물건, 너비, 옆 칸, 아래 칸], [줄, 'swap', 사람, 다른 사람] 가면을 벗는다, [줄, 'flag', 이름] 땅의 모습이 바뀐다(E.fx, v38_fland.js 가 본다), [줄, 'man', 사람, 옆 칸, 아래 칸] 나타난다, [줄, 'off', 사람] 물러난다, [줄, 'at', x, y] 주인공이 설 자리, [줄, 'mv', 사람·짐승, x, y] 거기 있던 이가 자리를 옮긴다, [줄, 'go', 땅, x, y, 1] 화면이 어두워졌다가 그곳이 보인다(1이면 주인공 없이)
    - 상대 사냥꾼은 여덟 칸 그림 ext/npcs/<앞 글자>_<이름>/fight.webp 로 싸운다(윗줄 정면·서기·들기·내리치기, 아랫줄 무릎·뒷모습 셋). 전투원 h38 에 hk 가 있으면 여기서 그린다. 지면 무릎을 꿇는다
    ST40.at() 자기 땅에 있나 (그동안 돌바람 마을에서 배울 것은 미룬다. v38_learn.js), ST40.here() 거기서 이야기를 하는 중인가, ST40.f 불의 이야기 */
 const ST40=window.ST40={A:[]};
@@ -20,12 +20,13 @@ ST40.spot=(z,fr)=>{const M=MAPS[z],w=M.m[0].length,h=M.m.length,ok=(a,b)=>{const
 /* ----- 여덟 칸 사람 ----- 싸울 때만 받고 끝나면 비운다 */
 const ST8={};ST40.sheet=(T,k)=>ST8[k]?Promise.resolve(1):uiImg(`${EXTD}npcs/${T.p}_${k}/fight.webp`).then(im=>{if(im)ST8[k]=im;return!!im});
 ST40.man8=(c,k,x,y,row,col,sc=1,fl)=>{const im=ST8[k];if(!im)return;const z=refH('h_elder')*1.03*sc/268*384;c.save();c.translate(x,y);if(fl)c.scale(-1,1);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(im,col*384,row*384,384,384,-z/2,-z*.85,z,z);c.restore()};
-{const m0=mon;mon=function(c,id,x,y,s,dir,t,white,...r){const u=id=='h38'&&HU38&&HU38.hk?HU38:null;if(!u)return m0(c,id,x,y,s,dir,t,white,...r);if(white)return;const b=bx(u),k=b&&b.at?t-b.at:-1;el2(c,x,y);ST40.man8(c,u.hk,x,y,u.hp<=0?1:0,u.hp<=0?0:k>=130&&k<330?2:k>=330&&k<560?3:1,s/1.25)};
+{const m0=mon;mon=function(c,id,x,y,s,dir,t,white,...r){const u=id=='h38'&&HU38&&HU38.hk?HU38:null;if(!u){if(B&&c===g&&HU38&&HU38.pz&&HU38.id==id)s*=HU38.pz;return m0(c,id,x,y,s,dir,t,white,...r)}if(white)return;const b=bx(u),k=b&&b.at?t-b.at:-1;el2(c,x,y);ST40.man8(c,u.hk,x,y,u.hp<=0?1:0,u.hp<=0?0:k>=130&&k<330?2:k>=330&&k<560?3:1,s/1.25)};
+ {const p0=person;person=function(c,x,y,dir,t,p,walk,s=1,sit,hd,ps,d8){if(!p||!p.hk)return p0.apply(this,arguments);el2(c,x,y);const dn=p.u&&p.u.hp<=0,bk=dir==3;ST40.man8(c,p.hk,x,y,dn||bk?1:0,dn?0:ps=='atk1'?2:ps=='atk2'?3:1,s/1.25)}} // 우리 편으로 나온 이야기의 사람(pal.hk)
  const el2=(c,x,y)=>{c.fillStyle='rgba(0,0,0,.24)';el(c,x,y,17,7)};const p0=petMove;petMove=function(c,u,b,bk,tm,face,sc,dd,win){if(u.hk&&dd)return;return p0(c,u,b,bk,tm,face,sc,dd,win)}}
 ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=D.list.slice(0,D.list.findIndex(q=>q.id==D.made)+1),SD=D.side||[],OB=[],E={T,D,L,SD,OB,op:{}};ST40.A.push(E);ST40[o.k]=E;for(const q of SD)q.sd=1;
  /* ----- 어디까지 했나 ----- 큰 이야기와 작은 퀘스트가 같은 함수를 쓴다. st0 0 맡기 전 · 1 하는 중 · 2 돌아가기 · 3 끝(작은 퀘스트만) */
  const i=E.i=()=>{const F=S.fl;if(F.tr!=T.k||(F.f0|0)<9)return-1;if(F[K]==null){F[K]=0;F[Ks]=0;F[Kp]=0}return F[K]},Q0=E.Q=()=>{const n=i();return n>=0&&n<L.length?L[n]:null},
- X=()=>S.fl[Kx]||(S.fl[Kx]={}),X0=E.X=()=>{if(i()<0)return null;const q=SD.find(q=>X()[q.id]!=3);return q&&S.hero.lv>=q.lv?q:null}, // 작은 퀘스트는 레벨이 되면 하나씩
+ X=()=>S.fl[Kx]||(S.fl[Kx]={}),X0=E.X=()=>{if(i()<0)return null;const off=n=>{const p=npc(n);return!!(p&&p.hide&&p.hide())},q=SD.find(q=>X()[q.id]!=3&&!off(q.who)&&!(q.to||[]).some(t=>off(t[0])));return q&&S.hero.lv>=q.lv?q:null}, // 작은 퀘스트는 레벨이 되면 하나씩
  raw=Q=>Q.sd?X()[Q.id]|0:S.fl[Ks]|0,setS=(Q,v)=>{if(Q.sd)X()[Q.id]=v;else S.fl[Ks]=v},prg=Q=>Q.sd?X()[Q.id+'_']|0:S.fl[Kp]|0,setP=(Q,v)=>{if(Q.sd)X()[Q.id+'_']=v;else S.fl[Kp]=v},live=Q=>(Q.sd?X0():Q0())===Q,
  bit=(Q,k)=>prg(Q)>>k&1,num=Q=>Q.ty=='catch'||Q.ty=='open'?Q.n:(Q.at||Q.to||[]).length,cnt=Q=>{if(Q.ty=='catch'||Q.ty=='open')return Math.min(Q.n,prg(Q));let n=0;for(let k=0;k<num(Q);k++)n+=bit(Q,k);return n},
  mats=Q=>Object.keys(Q.need).map(m=>[m,Math.min(Q.need[m],matN(m)),Q.need[m]]),st0=E.st=Q=>{const s=raw(Q);return s==1&&Q.ty=='mat'&&mats(Q).every(q=>q[1]>=q[2])?2:s},
@@ -36,12 +37,12 @@ ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=
  E.rw=Q=>({...Q.rw,xp:Math.round(need(Math.min(S.hero.lv,Q.lv+2))*(Q.sd?D.xs||.25:D.xp))}); // 경험치는 그 이야기의 레벨까지만 센다(레벨이 높은 하던 저장이 거저 오르지 않게)
  E.hint=(ms=4600)=>{const Q=Q0();if(Q&&!AQ.on)setTimeout(()=>{if(mode=='map'&&!pending&&!B)toast(`다음 이야기 「${Q.t}」`,2600)},ms)};
  /* ----- 장면 ----- 끝나는 글을 읽으며 사람이 떠나고 물건이 놓인다 */
- let gone=0,PR=[],SW=[];const fx=E.fx={},at0=E.pos={},clear=()=>{gone=0;for(const k in fx)delete fx[k];for(const[n,k,t]of SW){n.p.k=k;n.n=t}SW=[];for(const[M,n]of PR){const i=M.npcs.indexOf(n);if(i>=0)M.npcs.splice(i,1)}PR=[]};
- const act=(Q,q)=>{if(q[1]=='gone'){gone=1;snd('warp')}else if(q[1]=='flag')fx[q[2]]=1;else if(q[1]=='swap'){const n=MAPS[S.map].npcs.find(n=>n.p&&n.p.k==q[2]&&!(n.hide&&n.hide()));if(n){SW.push([n,n.p.k,n.n]);n.p.k=q[3];n.n=T.P[q[3]][0];extNeed('h_'+q[3])}}else{const[z,x,y]=at0[Q.id]||[S.map,S.x,S.y],M=MAPS[z],n={x:x+q[4],y:y+q[5],n:'',ob:'st_img',k:`o_${T.p}_${q[2]}`,w:q[3]/T.Z[q[2]][0],f(){},hide:()=>false};M.npcs.push(n);PR.push([M,n])}},
- play=async(Q,L)=>{const C=D.scene&&D.scene[Q.id]||[];let a=0;for(let n=0;n<=L.length;n++){const F=C.filter(q=>q[0]==n);if((n==L.length||F.length)&&n>a){await talk(L.slice(a,n));a=n}for(const q of F)act(Q,q)}};
+ let gone=0,PR=[],SW=[],MV=[];const fx=E.fx={},at0=E.pos={},clear=()=>{gone=0;ST40.off=ST40.hush=0;for(const[n,x,y]of MV){n.x=x;n.y=y}MV=[];for(const k in fx)delete fx[k];for(const[n,k,t]of SW){n.p.k=k;n.n=t}SW=[];for(const[M,n]of PR){const i=M.npcs.indexOf(n);if(i>=0)M.npcs.splice(i,1)}PR=[]};
+ const at40=(m,x,y)=>{ST40.hush=1;S.map=m;S.x=S.fx=x;S.y=S.fy=y;path=[];dest=null;held=null;mv=null;fol=null;cam.m=null;miniKey='';S.safe=8},act=async(Q,q)=>{if(q[1]=='go'){FR39.veil(1,T);await sleep(reduce?40:420);at40(q[2],q[3],q[4]);ST40.off=q[5]|0;await sleep(reduce?40:160);FR39.veil(0);await sleep(reduce?40:320)}else if(q[1]=='at')at40(S.map,q[2],q[3]);else if(q[1]=='mv'){const n=MAPS[S.map].npcs.find(n=>(n.p&&n.p.k||n.mon)==q[2]&&!(n.hide&&n.hide()));if(n){MV.push([n,n.x,n.y]);n.x=q[3];n.y=q[4]}}else if(q[1]=='gone'){gone=1;snd('warp')}else if(q[1]=='flag'){fx[q[2]]=1;if(q[2]=='sleep')snd('heal')}else if(q[1]=='man'){const[z,x,y]=q[5]||at0[Q.id]||[S.map,S.x,S.y],M=MAPS[z],n={x:x+q[3],y:y+q[4],n:T.P[q[2]][0],p:{k:q[2],...T.doll},hide:()=>false,f(){}};extNeed('h_'+q[2]);M.npcs.push(n);PR.push([M,n])}else if(q[1]=='off'){for(const[M,n]of PR)if(n.p&&n.p.k==q[2])n.hide=()=>true}else if(q[1]=='swap'){const n=MAPS[S.map].npcs.find(n=>n.p&&n.p.k==q[2]&&!(n.hide&&n.hide()));if(n){SW.push([n,n.p.k,n.n]);n.p.k=q[3];n.n=T.P[q[3]][0];extNeed('h_'+q[3])}}else{const[z,x,y]=at0[Q.id]||[S.map,S.x,S.y],M=MAPS[z],n={x:x+q[4],y:y+q[5],n:'',ob:'st_img',k:`o_${T.p}_${q[2]}`,w:q[3]/T.Z[q[2]][0],f(){},hide:()=>false};M.npcs.push(n);PR.push([M,n])}},
+ play=async(Q,L)=>{const C=D.scene&&D.scene[Q.id]||[];let a=0;for(let n=0;n<=L.length;n++){const F=C.filter(q=>q[0]==n);if((n==L.length||F.length)&&n>a){await talk(L.slice(a,n));a=n}for(const q of F)await act(Q,q)}};
  T.ob=T.ob||{};T.ob.st_img=(c,n,x,y)=>{if(CUST[n.k])A(c,n.k,x,y+6,n.w);if(n.n)label(c,n.n,x,y-(n.hy||56))};
  // 그 이야기에 쓰는 그림. 앞 이야기를 할 때 미리 받아 둔다
- const pics=Q=>[...(D.cast&&D.cast[Q.id]||[]).map(q=>'h_'+q[0]),...(D.scene&&D.scene[Q.id]||[]).filter(q=>q[1]=='prop'||q[1]=='swap').map(q=>q[1]=='swap'?'h_'+q[3]:`o_${T.p}_${q[2]}`),...(Q.h?[Q.h.pet]:[]),...PO.filter(q=>q.ids.includes(Q.id)).map(q=>'h_'+q.k),...(Q.im?[`o_${T.p}_${Q.im[0]}`]:[])];
+ const pics=Q=>[...(D.cast&&D.cast[Q.id]||[]).map(q=>'h_'+q[0]),...(D.scene&&D.scene[Q.id]||[]).filter(q=>/prop|swap|man/.test(q[1])).map(q=>q[1]=='swap'?'h_'+q[3]:q[1]=='man'?'h_'+q[2]:`o_${T.p}_${q[2]}`),...(Q.h?[Q.h.pet]:[]),...PO.filter(q=>q.ids.includes(Q.id)).map(q=>'h_'+q.k),...(Q.im?[`o_${T.p}_${Q.im[0]}`]:[])];
  setInterval(()=>{try{if(!S||!S.map||B||LZ===null||ST40.at()!==E)return;const n=i();for(const Q of[L[n],L[n+1]])if(Q)for(const k of pics(Q))if(!CUST0[k])extNeed(k)}catch(e){}},1500);
  /* ----- 하는 일 ----- */
  const rest=k=>{for(const u of[S.hero,...S.pets])if(u.hp>0){const m=st(u).mhp;u.hp=Math.min(m,Math.round(u.hp+m*k))}hud()},fight=async(f,o)=>{const m=S.map,r=await syFight(f,o);S.map=m;return r}; // 이어 싸울 때 무리 사이에 조금 쉰다
@@ -54,12 +55,16 @@ ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=
  const bout=E.bout={waves:async Q=>{for(let n=0;n<Q.wv.length;n++){if(!await fight(Q.wv[n],{lv:lvOf(Q),hp:Q.hp,atk:Q.atk,z:Q.z,name:'몰려온 짐승들',it:`${n+1}번째 무리가 몰려온다!`}))return false;rest(.5)}return true}};
  async function waves(Q){if(await bout.waves(Q))await end(Q);else await talk(['숨을 고르고 다시 오자.'])}
  /* 사냥꾼과 1대1: 앞에 펫, 뒤에 주인. 세기는 그 레벨의 보통 장비를 갖춘 사냥꾼에 h.hp, h.atk 를 곱한다. 우리 파티원은 쉰다. 져도 잃는 것이 없다 */
- const two=h=>{const lv=Math.max(h.lv-1,Math.min(h.lv+1,S.hero.lv)),p=(lv-1)*3,q=st({hero:1,vp:1,lv,a:[.3,.36,.3,.04].map(v=>Math.round(p*v)),wep:CRW.gear('wep',lv),arm:CRW.gear('arm',lv),acc:null}),u={id:'h38',ci:-1,hk:h.k,lv,g:[1,1,1,1],xp:0,name:h.n,v:[q.mhp*h.hp,q.atk*h.atk,q.def,q.spd],v0:[1,1,1,1]},m=mk(h.pet,Math.max(h.plv-1,Math.min(h.plv+1,S.hero.lv)));m.mn=1;m.w=0;m.name=h.pn;m.g=[1,1,1,1];m.t={hp:h.hp,atk:h.atk};m.hp=st(m).mhp;u.hp=st(u).mhp;return[m,u]};
+ const two=h=>{const lv=Math.max(h.lv-1,Math.min(h.lv+1,S.hero.lv)),p=(lv-1)*3,q=st({hero:1,vp:1,lv,a:[.3,.36,.3,.04].map(v=>Math.round(p*v)),wep:CRW.gear('wep',lv),arm:CRW.gear('arm',lv),acc:null}),u={id:'h38',ci:-1,hk:h.k,lv,g:[1,1,1,1],xp:0,name:h.n,v:[q.mhp*h.hp,q.atk*h.atk,q.def,q.spd],v0:[1,1,1,1]},m=mk(h.pet,Math.max(h.plv-1,Math.min(h.plv+1,S.hero.lv)));m.mn=1;m.w=0;if(h.pz)m.pz=h.pz;m.name=h.pn;m.g=[1,1,1,1];m.t={hp:h.hp,atk:h.atk};m.hp=st(m).mhp;u.hp=st(u).mhp;return[m,u]};
  bout.hunter=async Q=>{const h=Q.h,m0=S.map;await Promise.race([Promise.all([ST40.sheet(T,h.k),extNeed(h.pet)]),new Promise(r=>setTimeout(r,6000))]);healAll();
   const r=await battle(two(h),false,{id:'duel39',duel:1,soft:1,nc:1,ex:[],area:Q.z,rows:'team',nocap:'다른 사냥꾼의 펫은 포획할 수 없다.',intro:`${h.n}${j(h.n,'이','가')} ${h.pn}${j(h.pn,'과','와')} 함께 맞선다!`,title:h.n});delete ST8[h.k];S.map=m0;healAll();delete S.sn.h38;delete S.kc.h38;mode='talk';ui();return r=='win'};
  async function hunt(Q){if(!live(Q)||raw(Q)!=1)return;if(Q.mid)await talk(Q.mid);if(await bout.hunter(Q))await end(Q);else await talk(['졌다. 잃은 것은 없다. 숨을 고르고 다시 오자.']);save();hud()}
  /* 보스: 이름 있는 한 마리 */
- bout.boss=async Q=>{const b=Q.b;return fight([b.sp],{lv:Math.max(b.lv-1,Math.min(b.lv+1,S.hero.lv)),hp:b.hp,atk:b.atk,z:Q.z,bz:b.z,it:b.it,sk:b.sk,name:b.n})};
+ // 함께 싸우는 사람 {n, k 그림, lv, pet, pn, plv, pz}: 파티 자리에 넣는다. 우리 파티원은 이 전투에서 쉰다
+ const ally=h=>{const lv=h.lv,p=(lv-1)*3,u={hero:1,vp:1,ci:-1,hk:h.k,name:h.n,lv,a:[.3,.36,.3,.04].map(v=>Math.round(p*v)),wep:CRW.gear('wep',lv),arm:CRW.gear('arm',lv),acc:null},m=mk(h.pet,h.plv);Object.defineProperties(u,{pal:{enumerable:false,value:{...PAL,hk:h.k,u}},rl:{enumerable:false,value:null},xs:{enumerable:false,writable:true,value:0},xr:{enumerable:false,writable:true,value:null}});u.hp=st(u).mhp;m.name=h.pn;m.g=[1,1,1,1];if(h.pz)m.pz=h.pz;m.hp=st(m).mhp;return{u,pet:m}};
+ bout.boss=async Q=>{const b=Q.b;if(Q.with){const m0=S.map,f=mk(b.sp,Math.max(b.lv-1,Math.min(b.lv+1,S.hero.lv)));f.g=[1,1,1,1];f.t={hp:b.hp,atk:b.atk};f.name=b.n;f.hk=1;f.hp=st(f).mhp;await Promise.race([Promise.all([...Q.with.flatMap(h=>[ST40.sheet(T,h.k),extNeed(h.pet)]),extNeed(b.sp)]),new Promise(r=>setTimeout(r,8000))]);
+   let won=false;await battle([f],true,{id:'sy38',onWin:async()=>{won=true},title:b.n,soft:1,flee:1,nc:1,ex:Q.with.map(ally),area:Q.z,bz:b.z,intro:b.it,nocap:'지금은 포획할 때가 아니다.',bp:{sk:b.sk}});for(const h of Q.with)delete ST8[h.k];S.map=m0;mode='talk';ui();return won}
+  return fight([b.sp],{lv:Math.max(b.lv-1,Math.min(b.lv+1,S.hero.lv)),hp:b.hp,atk:b.atk,z:Q.z,bz:b.z,it:b.it,sk:b.sk,name:b.n})};
  async function boss(Q){if(!live(Q)||raw(Q)!=1)return;if(Q.mid)await talk(Q.mid);if(await bout.boss(Q)){if(Q.back===0)return end(Q);setS(Q,2);upd();await back(Q)}else await talk(['아직 힘이 모자란다. 체력을 채우고 다시 오자.'])}
  // 길 열기: 막은 것을 n 번 눌러 치운다
  async function clearWay(Q){if(!live(Q)||raw(Q)!=1)return;setP(Q,prg(Q)+1);snd(prg(Q)>=Q.n?'crit':'hit');upd();if(prg(Q)>=Q.n)return end(Q);toast(`${Q.on} 치우기 (${prg(Q)}/${Q.n})`,1500);await sleep(reduce?120:420)}
@@ -88,7 +93,7 @@ ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=
  for(const Q of[...L,...SD]){if(/spots|track|calm/.test(Q.ty))Q.at.forEach((a,k)=>{const p=where(Q,k,a[0],a[1]);if(!p){console.warn('이야기의 자리',Q.id,k);return}
    put(a[0],Q,k,{x:p[0],y:p[1],v34:`st_${Q.id}_${k}`,hide:()=>!(live(Q)&&raw(Q)==1&&!bit(Q,k)&&(Q.ty!='track'||cnt(Q)==k)),...(Q.ty=='calm'?{n:Q.on||'겁먹은 '+SP[a[2]].n,mon:a[2],ms:Q.ms||1.5,lh:70,f:()=>calm(Q,k)}:{n:Q.on,ob:Q.ty=='track'?'trk39':Q.ob,hy:56,f:()=>spot(Q,k)})})});
   if(Q.ty=='catch'){const p=where(Q,0,Q.z,Q.fr);if(p)put(Q.z,Q,0,{x:p[0],y:p[1],n:Q.on,ob:'spot',hy:56,v34:`st_${Q.id}_0`,hide:()=>!(live(Q)&&raw(Q)==2),f:()=>end(Q)})}
-  if(Q.ty=='boss'||Q.ty=='open'){const p=where(Q,0,Q.z,Q.fr);if(p){at0[Q.id]=[Q.z,...p];put(Q.z,Q,0,{x:p[0],y:p[1],v34:`st_${Q.id}_0`,hide:()=>!(live(Q)&&raw(Q)==1)||!!gone,...(Q.ty=='boss'?{n:Q.b.n,mon:Q.b.sp,ms:Q.b.ms||2.2,lh:86,f:()=>boss(Q)}:{n:Q.on,ob:'spot',hy:56,f:()=>clearWay(Q)})})}}
+  if(Q.ty=='boss'||Q.ty=='open'){const p=where(Q,0,Q.z,Q.fr);if(p){at0[Q.id]=[Q.z,...p];put(Q.z,Q,0,{x:p[0],y:p[1],v34:`st_${Q.id}_0`,hide:()=>!(live(Q)&&raw(Q)==1)||!!gone||!!fx.lie,...(Q.ty=='boss'?{n:Q.b.n,mon:Q.b.sp,ms:Q.b.ms||2.2,lh:86,f:()=>boss(Q)}:{n:Q.on,ob:'spot',hy:56,f:()=>clearWay(Q)})})}}
   // 나와 있는 사람들. 첫째가 상대이고 나머지는 곁에 선다
   const C=D.cast&&D.cast[Q.id];if(C){const p=where(Q,0,Q.z,Q.fr);if(!p){console.warn('이야기의 자리',Q.id);continue}at0[Q.id]=[Q.z,...p];C.forEach(([k,dx,dy],c)=>{const P=T.P[k],n={x:p[0]+dx,y:p[1]+dy,n:c?P[0]:Q.h?Q.h.n:P[0],p:{k,...T.doll},v34:`st_${Q.id}_c${c}`,hide:()=>!(live(Q)&&raw(Q)==1)||!c&&!!gone,f:c?()=>talk([Q.ask[Q.ask.length-1]]):()=>hunt(Q)};if(c)MAPS[Q.z].npcs.push(n);else put(Q.z,Q,0,n)})}}
  // 재료를 모으는 동안에는 자기 땅에서 이길 때마다 모자란 재료가 하나는 나온다
@@ -99,7 +104,7 @@ ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=
  {const b0=battle;battle=async function(f,b,o){const Q=o&&o.id?null:hunting(),n=Q&&Array.isArray(f)?f.filter(u=>u.id==Q.sp).length:0,r=await b0.apply(this,arguments);if(n&&r=='win'&&live(Q)&&raw(Q)==1){setP(Q,prg(Q)+n);if(prg(Q)>=Q.n)setS(Q,2);upd();setTimeout(()=>{if(live(Q)&&mode=='map')toast(raw(Q)==2?`이제 ${Q.on}${j(Q.on,'을','를')} 살펴보자.`:`${SP[Q.sp].n} ${cnt(Q)}/${Q.n}`,2400)},900)}return r}}
  /* ----- 오늘의 손님 ----- 하루 한 번, 화로 곁의 짐승 하나를 달랜다. 차례대로 돌아온다. 저장 S.fl[f2g] 만난 날, f2gn 만난 수 */
  const G=D.guest,gN=()=>(S.fl[Kg+'n']|0)%G.list.length,gOn=()=>!!G&&i()>=G.from&&S.fl[Kg]!=today();
- if(G){const n=E.guest={x:G.at[1],y:G.at[2],n:'오늘의 손님',get mon(){return G.list[gN()][0]},ms:1.15,lh:62,v34:'st_guest',hide:()=>!gOn(),f:async()=>{const q=G.list[gN()],r=G.rw[gN()%G.rw.length];await talk([G.hi]);if(!await soothe(q))return;await talk([G.bye]);S.fl[Kg]=today();S.fl[Kg+'n']=(S.fl[Kg+'n']|0)+1;rwd({sh:G.sh*Math.max(8,S.hero.lv),item:[r],xp:Math.round(need(S.hero.lv)*G.xp)});snd('level');upd()}};MAPS[G.at[0]].npcs.push(n)}
+ if(G){const n=E.guest={x:G.at[1],y:G.at[2],n:'오늘의 손님',get mon(){return G.list[gN()][0]},ms:1.15,lh:62,v34:'st_guest',hide:()=>!gOn(),f:async()=>{const q=G.list[gN()],r=G.rw[gN()%G.rw.length];const L=E.gone&&E.gone()?G.alt:[G.hi,G.bye];await talk([L[0]]);if(!await soothe(q))return;await talk([L[1]]);S.fl[Kg]=today();S.fl[Kg+'n']=(S.fl[Kg+'n']|0)+1;rwd({sh:G.sh*Math.max(8,S.hero.lv),item:[r],xp:Math.round(need(S.hero.lv)*G.xp)});snd('level');upd()}};MAPS[G.at[0]].npcs.push(n)}
  /* ----- 할 일 ----- */
  const near=L=>L.map(n=>[S.map==frM(n)?Math.hypot(n.x-S.x,n.y-S.y):999,n]).sort((a,b)=>a[0]-b[0]).map(q=>q[1])[0]||null,frM=n=>T.maps.find(m=>MAPS[m].npcs.includes(n));
  const planOf=Q=>{const s=st0(Q),txt=`「${Q.t}」 ${goal(Q)}`,o={txt,gt:txt},who=k=>({...o,to:giver(Q),mk:[[Q.who,k]]});if(s==0)return{...who('new'),...(/waves|hunter/.test(Q.ty)?{boss:1}:{})};if(s==2&&Q.back!==0)return who('ready');if(Q.ty=='waves')return{...who('new'),boss:1};
@@ -119,6 +124,8 @@ ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=
 // 퀘스트 창의 「이야기」
 {const q0=qwMain;qwMain=function(){const E=ST40.at(),Q=E&&E.Q();if(!Q)return q0();return{t:Q.t,d:Q.d,g:E.goal(Q),r:E.rw(Q),c:`${E.T.nm} ${Q.c}장`,n:`${E.i()+1}/${E.D.list.length}`}}}
 /* ----- 불의 부족 ----- */
+// 불메: 도감과 야생에 나오지 않는 이야기 속의 큰 곰
+Object.defineProperty(SP,'bulme',{enumerable:false,value:{...SP.ppulpung_f,n:'불메',z:1.25,cap:0,solo:1,boss36:1,f:{}}});Object.defineProperty(PSK,'bulme',{enumerable:false,value:[]});
 if(TR39.f&&window.FS40){const E=ST40.mk({k:'f',D:FS40,p:'f2',stay:'화롱: 배는 열어 두었단다. 하지만 이 땅의 일부터 살펴 주겠니?'});
  // 첫 불 지키기를 처음 하는 사람에게만 알린다
  E.op.f11=()=>{if(!S.fl.fg)LRN39.show({h:'새로 할 수 있는 일',ic:()=>uiIco('mat_cinder','',74),t:'첫 불 지키기',d:'하루 한 번, 온이에게 말을 건다'})};
@@ -128,6 +135,8 @@ if(TR39.f&&window.FS40){const E=ST40.mk({k:'f',D:FS40,p:'f2',stay:'화롱: 배�
  // 강화를 해 볼 재료
  E.enhGive=()=>{if(!LRN39.on()||S.fl.f2o)return;S.fl.f2o=1;rwd({sh:300,mat:[['ore',2]]})};E.op.f24=E.enhGive;
  {const l0=licReady;licReady=function(){return ST40.at()&&LRN39.on()?false:l0()}}
+ // 온이는 이야기를 마치면 함께 떠난다. 그 뒤로 첫 불 지키기와 손님은 모루가 맡는다(v38_fire.js)
+ E.gone=()=>ST40.did('f','f3b');TR39.f.N.fr_keeper.hide=()=>!!(S&&S.fl)&&E.gone();
  // 숯콩이: 온이의 어깨에 앉은 파이어콩박쥐. 큰 이야기를 하는 동안 늘 함께 있다
- {const p0=person;person=function(c,x,y,dir,t,p,...r){p0(c,x,y,dir,t,p,...r);if(c===g&&!B&&p&&p.k=='fr_keeper'&&ST40.at()===E){if(!CUST0.kongbat_f){extNeed('kongbat_f');return}mon(c,'kongbat_f',x+E.bat[0],y+E.bat[1],E.bat[2],-1,t,false,true)}}};E.bat=[12,-43,.34]}
+ {const p0=person;person=function(c,x,y,dir,t,p,...r){p0(c,x,y,dir,t,p,...r);if(c===g&&!B&&p&&p.k=='fr_keeper'&&ST40.at()===E&&!(E.Q()&&E.Q().id=='f38'&&E.st(E.Q())<2)){if(!CUST0.kongbat_f){extNeed('kongbat_f');return}mon(c,'kongbat_f',x+E.bat[0],y+E.bat[1],E.bat[2],-1,t,false,true)}}};E.bat=[12,-43,.34]}
 }

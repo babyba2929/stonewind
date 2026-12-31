@@ -33,7 +33,7 @@ globalThis.trMk=T=>{TR39[T.k]=T;T.N={};const Z0=Object.keys(T.Z),P0=Object.keys(
 /* ----- 집과 큰 물건 ----- */
 const trDraw=(L,tm)=>{const M=MAPS[S.map],T=frAt();if(!T)return;const VW=W/ZM,VH=H/ZM,X0=HP37.x,Y0=HP37.y;for(const o of M.fr){if(o.hd&&o.hd())continue;const[cx,cy]=iso(o.x,o.y),X=cx+cam.x,Y=cy+cam.y+o.oy,hw=o.w*.56;if(X<-hw||X>VW+hw||Y<-12||Y>VH+o.h)continue;L.push({d:o.x+o.y+o.dd,f:()=>{if(!CUST[o.k])return;const y=cy+o.oy,hid=o.h>100&&Math.abs(X0-cx)<o.w*.4&&Y0<cy-4&&Y0>y-o.h*.92;if(o.gl&&!reduce)trGlow(T.glow,cx,y+o.gl[0]*.35,o.gl[1],o.gl[2]*(o.h>150&&T.hot?T.hot():1),tm+o.x*70);if(hid)g.globalAlpha=.5;A(g,o.k,cx,y,o.s,o.fl);g.globalAlpha=1;if(T.fx&&!reduce)T.fx(o,cx,y,tm)}})}},
  trGlow=(c,x,y,r,a,tm)=>{g.save();g.globalCompositeOperation='lighter';g.globalAlpha=a*(.3+.05*Math.sin(tm/170)+.04*Math.sin(tm/73));g.drawImage(glowOf(c),x-r,y-r*.62,r*2,r*1.24);g.restore()};
-{const d0=CRW.draw;CRW.draw=(L,tm,vis)=>{d0&&d0(L,tm,vis);trDraw(L,tm)}}
+{const d0=CRW.draw;CRW.draw=(L,tm,vis)=>{if(d0&&!(window.ST40&&ST40.hush))d0(L,tm,vis);trDraw(L,tm)}} // hush: 이야기의 장면을 보는 동안 다른 사냥꾼은 그리지 않는다
 {const o0=obDraw;obDraw=function(c,n,x,y,tm){if(n.ob=='tr_tag')return label(c,n.n,x,y-40);const T=frAt(),f=T&&T.ob&&T.ob[n.ob];return f?f(c,n,x,y,tm):o0(c,n,x,y,tm)}}
 {const b0=bake;bake=function(M,t){const r=b0(M,t);if(M.deck39)try{M.deck39(r)}catch(e){console.warn('deck',e)}return r}}
 /* ----- 받기와 비우기 ----- */
@@ -47,6 +47,7 @@ setInterval(()=>{try{if(!S||!S.map||B)return;const at=frAt();if(at){FR39.tex(at)
 const VEIL=mkEl('div'),VT=mkEl('b');VEIL.id='fr39';VEIL.append(VT);{const e=mkEl('style');e.textContent=`#fr39{position:absolute;inset:0;z-index:60;pointer-events:none;opacity:0;transition:opacity .4s ease;display:flex;align-items:center;justify-content:center}#fr39.on{opacity:1;pointer-events:auto}#fr39 b{font:400 26px 'Jua',sans-serif;color:#fff3d0;letter-spacing:.04em;text-shadow:0 2px 0 rgba(0,0,0,.6)}@media (prefers-reduced-motion:reduce){#fr39{transition:none}}`;document.head.append(e)}stage.append(VEIL);
 FR39.go=async function(map,x,y,t,why){path=[];dest=null;held=null;JD=null;if(typeof stopAll=='function')stopAll();autoSet(0);const T=frAt(map);VEIL.style.background=(T||frAt()||TR39.f).veil;VT.textContent=t;VEIL.classList.add('on');snd('warp');await sleep(reduce?80:430);if(T)await FR39.load(0,T,map);
  S.map=map;S.x=S.fx=x;S.y=S.fy=y;if(MAPS[map].land)S.map=zkey(x,y)||map;S.dir=0;S.safe=8;mv=null;fol=null;LZP=null;cam.m=null;miniKey='';save();hud();try{aqUI()}catch(e){}await sleep(reduce?60:420);VEIL.classList.remove('on');await sleep(reduce?40:320);if(why!=null)toast(MAPS[S.map].n+(why?'\n'+why:''),why?3400:1600)};
+FR39.veil=(on,T,t='')=>{if(on){VEIL.style.background=(T||TR39.f).veil;VT.textContent=t}VEIL.classList.toggle('on',!!on)};
 const byId=id=>Object.values(TR39).find(T=>T.id==id);
 {const f0=flyTo;flyTo=async function(k,why){const T=byId(k);if(!T)return f0(k,why);(S.seen=S.seen||{})[T.id]=1;await FR39.go(T.vm,...T.fly,T.vil,why||'');return true}}
 {const f0=flyOpen;flyOpen=k=>{const T=byId(k);return T?S.fl.tr==T.k||S.q>=3:trOn()&&FR39.s()<8?false:f0(k)}}
@@ -67,7 +68,7 @@ globalThis.trDone=async(T,r,stay)=>{S.kills=Math.max(S.kills|0,6);S.fl.e1=4;S.fl
 globalThis.trAsk=async T=>{mode='talk';ui();log(T.ask[0]);const i=AQ.on?0:await choose(['돌바람 마을로 간다','조금 더 있다 간다']);if(i!=0){await talk([T.ask[1]]);return}const p=home();await FR39.go('village',p[0],p[1],'돌바람 마을',null);mode='talk';ui();await trLand(T)};
 const trLand=async T=>{if(!S.fl.fh){S.fl.fh=1;save();await talk(T.first3)}};
 // 배: 부족 땅의 물가에서 돌바람 대륙으로
-{const a0=arrive;arrive=function(){const M=MAPS[S.map],T=frAt(),e=T&&M.exits.find(e=>e.boat&&e.x==S.x&&e.y==S.y);if(!e)return a0.apply(this,arguments);path=[];dest=null;held=null;JD=null;mode='talk';ui();const p=home();FR39.go('village',p[0],p[1],T.by||'배를 타고 돌바람 대륙으로',null).then(async()=>{mode='talk';ui();if(S.fl.tr==T.k)await trLand(T);mode='map';ui();idle();toast('돌바람 마을')})}}
+{const a0=arrive;arrive=function(){const M=MAPS[S.map],T=frAt(),e=T&&M.exits.find(e=>e.boat&&e.x==S.x&&e.y==S.y);if(!e)return a0.apply(this,arguments);path=[];dest=null;held=null;JD=null;mode='talk';ui();const p=home();(async()=>{if(T.sail&&!AQ.on&&await T.sail()){mode='map';ui();save();idle();return 1}await FR39.go('village',p[0],p[1],T.by||'배를 타고 돌바람 대륙으로',null)})().then(async r=>{if(r)return;mode='talk';ui();if(S.fl.tr==T.k)await trLand(T);mode='map';ui();idle();toast('돌바람 마을')})}}
 const herdN=T=>T.D.herd;FR39.left=k=>(S.fl[k]|0)<herdN(myT()||TR39.f);FR39.herd=(k,z)=>`${MAPS[z].n}의 짐승 무리 몰아내기 (${Math.min(herdN(myT()),S.fl[k]|0)}/${herdN(myT())})`;
 // 셋을 모으는 일
 FR39.cnt=()=>{let n=0;for(let i=0;i<3;i++)n+=(S.fl.fs|0)>>i&1;return n};FR39.bit=async(i,a,b)=>{if((S.fl.fs|0)>>i&1)return;await talk(a);S.fl.fs=(S.fl.fs|0)|1<<i;snd('level');save();hud();try{aqUI()}catch(e){}if(FR39.cnt()>=myT().D.need)await talk(b)};
