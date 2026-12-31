@@ -15,7 +15,7 @@ MGD.stone=1100;MGD.mirror=950;MGC.stone='#cdbfa2';MGC.mirror='#ff6a5a';
 const give=(k,wear=1)=>{if(!BY[k]||has(k))return'';(S.rings||(S.rings=[])).push(k);if(wear){const i=on().indexOf(null);if(i>=0)on()[i]=k}return BY[k].n};
 const put=(k,i)=>{const o=on();if(!has(k)||o.includes(k))return;if(i==null)i=o.indexOf(null);o[i<0?0:i]=k},off=k=>{const i=on().indexOf(k);if(i>=0)on()[i]=null};
 // 지금까지 한 것으로 보아 가지고 있어야 할 반지
-const due=()=>{const f=S.fl,lv=S.hero.lv,first=FR39.on(),q=[],did=(a,b)=>ST40.did(a,b);if(f.gl2?f.hs39:lv>=3)q.push('heal');if(q.length&&!first)q.push('smash');if(f.gl2?f.mo&&f.mo.ground||did('f','f23')||!first&&f.tr!='f'&&lv>=12/* 고향의 큰 이야기가 아직 없는 저장 */:lv>=6&&!first)q.push('sweep');for(const[a,b,k]of[['f','f3b','mirror'],['a','w38','sleep'],['e','e38','stone'],['w','s48','healall']])if(did(a,b))q.push(k);return q};
+const due=()=>{const f=S.fl,lv=S.hero.lv,first=FR39.on(),q=[],did=(a,b)=>ST40.did(a,b);if(f.gl2?f.hs39:lv>=3)q.push('heal');if(q.length&&!first)q.push('smash');if(f.gl2?f.mo&&f.mo.ground||did('f','f23')||did('ah','h23')||did('eh','d23')||did('wh','m23')||!first&&f.tr!='f'&&!(ST40.home(f.tr)&&f[ST40.home(f.tr).K]!=null)&&lv>=12/* 고향의 큰 이야기가 아직 없거나 시작하지 않은 저장 */:lv>=6&&!first)q.push('sweep');for(const[a,b,k]of[['f','f3b','mirror'],['a','w38','sleep'],['e','e38','stone'],['w','s48','healall'],['ah','h3c','sleep'],['eh','d3c','stone'],['wh','m3c','healall']])if(did(a,b))q.push(k);return q};
 /* ----- 기술 목록 ----- lv 는 낀 것만 1, 안 낀 것은 999 (레벨로 고르던 옛 코드가 그대로 걸러 준다) */
 HSK.length=0;for(const r of L)HSK.push({n:r.s,ring:r.k,tgt:r.tgt,get lv(){return worn(r.k)?1:999}});
 /* ----- 전투에서 쓰기 ----- */
