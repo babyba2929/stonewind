@@ -15,7 +15,7 @@ def rep(a, b, n=1):
 
 
 # ---- 자료 파일 ----
-rep('<script src="data/v37_data.js"></script>', '<script src="data/v37_data.js"></script>\n<script src="data/v38_data.js"></script>\n<script src="data/v38_sky.js"></script>\n<script src="data/v38_fam.js"></script>\n<script src="data/v38_crowd.js"></script>\n<script src="data/v38_life.js"></script>\n<script src="data/v38_talk.js"></script>\n<script src="data/v38_fire.js"></script>\n<script src="data/v38_fire2.js"></script>\n<script src="data/v38_water.js"></script>\n<script src="data/v38_earth.js"></script>\n<script src="data/v38_wind.js"></script>\n<script src="data/v38_wind2.js"></script>')
+rep('<script src="data/v37_data.js"></script>', '<script src="data/v37_data.js"></script>\n<script src="data/v38_data.js"></script>\n<script src="data/v38_sky.js"></script>\n<script src="data/v38_fam.js"></script>\n<script src="data/v38_crowd.js"></script>\n<script src="data/v38_life.js"></script>\n<script src="data/v38_ring.js"></script>\n<script src="data/v38_talk.js"></script>\n<script src="data/v38_fire.js"></script>\n<script src="data/v38_fire2.js"></script>\n<script src="data/v38_water.js"></script>\n<script src="data/v38_earth.js"></script>\n<script src="data/v38_wind.js"></script>\n<script src="data/v38_wind2.js"></script>')
 
 # ---- 싸움에 들어가는 장면 (v38_enc.js) ----
 # 마주친 순간부터 마을 밖 음악을 멈춘다. 싸움 음악은 싸움터가 드러날 때 나온다
@@ -310,7 +310,7 @@ rep("return aqLv(13,'타오름과 싸우기')||", "return aqLv(12,'타오름과 
 # ---- 새 구획 ----
 MARK = '/* ---------- 시작 ---------- */'
 assert s.count(MARK) == 1
-MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_team.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_new.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_result.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_cut.js', 'v38_boot.js', 'v38_slice.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_dodge.js', 'v38_over.js', 'v38_party.js', 'v38_life.js', 'v38_tribe.js', 'v38_fire.js', 'v38_water.js', 'v38_earth.js', 'v38_wind.js', 'v38_fland.js', 'v38_fire2.js', 'v38_wland.js', 'v38_wind2.js', 'v38_again.js', 'v38_guide.js', 'v38_exit.js', 'v38_gear.js', 'v38_drop.js', 'v38_talk.js', 'v38_dlg.js', 'v38_learn.js', 'v38_wall.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
+MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_team.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_new.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_result.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_cut.js', 'v38_boot.js', 'v38_slice.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_dodge.js', 'v38_over.js', 'v38_party.js', 'v38_life.js', 'v38_tribe.js', 'v38_fire.js', 'v38_water.js', 'v38_earth.js', 'v38_wind.js', 'v38_fland.js', 'v38_fire2.js', 'v38_wland.js', 'v38_wind2.js', 'v38_again.js', 'v38_ring.js', 'v38_guide.js', 'v38_exit.js', 'v38_gear.js', 'v38_drop.js', 'v38_talk.js', 'v38_dlg.js', 'v38_learn.js', 'v38_wall.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
 s = s.replace(MARK, '\n\n'.join(open(os.path.join(HERE, f), encoding='utf8').read().rstrip('\n') for f in MODS) + '\n\n' + MARK)
 _k = s.count('t.hp=Math.max(0,t.hp-'); assert _k >= 4, _k; s = s.replace('t.hp=Math.max(0,t.hp-', 't.hp=Math.max(bMercy(t),t.hp-'); print('포획 보호 자리', _k)
 # ---- 펫 이름과 용어 통일: 만들어진 글 전체에 마지막으로 (tools/text/words38.py) ----
@@ -355,6 +355,10 @@ def one(a, b, n=1):
     global s
     assert s.count(a) == n, (s.count(a), a); s = s.replace(a, b)
 one(",feather:{n:'깨움 깃털',d:'쓰러진 펫을 깨운다',p:80}}", "}")
+# 반지와 기력(12-31): 캐릭터의 기술은 반지에서 나온다(v38_ring.js)
+one("else if(a.t=='guard'){snd('guard');", "else if(a.t=='guard'){if(RG40&&u===hero)RG40.add(RG40.D.ki.guard);snd('guard');")
+one("ty=rd?top+bh/2+3.5:top+bh+10;", "k4=RG40&&u==S.hero&&RG40.bar()?4:0,ty=rd?top+bh/2+3.5:top+bh+10+k4;")
+one("if(rd)bBarRide(B.rp,b,top+bh+4)", "if(rd)bBarRide(B.rp,b,top+bh+4+k4)")
 one("깨움 깃털 1개를 받았다!'],give(){S.inv.feather++;", "큰 약초 2개를 받았다!'],give(){S.inv.big=(S.inv.big||0)+2;")
 one("it:['feather',1]", "it:['big',2]"); one("item:[['feather',1]]", "item:[['big',2]]")
 s = s.replace(" (쓰러진 펫도 일어났다)", "")
@@ -594,6 +598,8 @@ one("$('menu').addEventListener('pointerdown',e=>{if(e.target==$('menu'))menuShu
 # 이야기의 장면에서 주인공 없이 다른 곳을 보여 줄 때 (v38_fire2.js 의 ST40.off)
 one("L.push({d:fx+fy+.01,f:()=>{if(rd)", "if(!ST40.off)L.push({d:fx+fy+.01,f:()=>{if(rd)")
 one("L.push({d:qx+qy-.01,f:()=>{", "if(!ST40.off)L.push({d:qx+qy-.01,f:()=>{")
+# 반지의 기술은 v38_ring.js 가 맡는다
+one("else if(a.t=='skill'){const s=a.sk;if(s.heal){", "else if(a.t=='skill'){const s=a.sk;if(s.ring)await RG40.use(u,s,tf);else if(s.heal){")
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from elem_text import elem_text
 s = elem_text(s)

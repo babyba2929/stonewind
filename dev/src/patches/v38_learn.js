@@ -23,9 +23,9 @@ setInterval(()=>{const e=$('got38');if(e&&on()&&!free())e.remove();
 function bigNext(){if($('bg39')||!BQ.length)return;if(!calm()){return void setTimeout(bigNext,250)}if($('got38'))$('got38').remove();const o=BQ.shift(),d=mkEl('div'),c=mkEl('div'),shut=()=>{clearTimeout(bgT);d.remove();setTimeout(bigNext,180)};d.id='bg39';const t0=performance.now();d.cut=()=>{if(performance.now()-t0<1200)BQ.unshift(o);shut()};d.setAttribute('role','status');if(o.h)c.append(mkEl('h3',o.h));c.append(o.ic());if(o.t)c.append(mkEl('b',o.t));if(o.d)c.append(mkEl('p',o.d));d.append(c);for(const n of['pointerdown','pointerup'])d.addEventListener(n,e=>e.stopPropagation());d.onclick=e=>{e.stopPropagation();shut()};$('ui').append(d);snd('level');AQ.nx=Math.max(AQ.nx||0,performance.now()+2300);bgT=setTimeout(shut,AQ.on?2200:4200)}
 {const w0=winOpen;winOpen=function(){if(on()){const e=$('got38'),b=$('bg39');if(e)e.remove();if(b&&b.cut)b.cut()}return w0.apply(this,arguments)}}
 LRN39.show=o=>{BQ.push(o);bigNext()};GD39.big=LRN39.big=r=>{const g=r.gear&&r.gear[0],d=g?{wep:'무기는 공격력을 올린다',arm:'방어구는 방어력을 올린다',acc:'장신구도 능력치를 올린다'}[g[0]]:'';LRN39.show({h:'받았다!',ic:()=>rwCells(g?{gear:r.gear}:r,78,1),d})};
-/* ----- 체력을 채우는 기술 ----- 있는 기술 「숨 고르기」를 일찍 배운다. 배우기 전에는 기술이 하나도 없고, 다른 기술은 배운 다음 레벨부터 하나씩 */
-const HL=HSK.find(k=>k.heal);for(const k of HSK){const l0=k.lv;Object.defineProperty(k,'lv',{configurable:true,enumerable:true,get(){if(!on()||window.GDOFF)return l0;const h=S.fl.hs39|0;return k===HL?(h?1:Math.max(l0,99)):h?Math.max(l0,h+1):99}})}
-LRN39.teach=()=>{if(S.fl.hs39||!HL)return;S.fl.hs39=Math.max(1,S.hero.lv);save();LRN39.show({h:'기술을 배웠다!',ic:()=>uiIco('icon_skill','',74),t:HL.n,d:`체력을 ${Math.round(HL.heal*100)}% 채운다`})};
+/* ----- 체력을 채우는 기술 ----- 지킴이가 회복 반지를 준다. 반지는 가방에서 직접 낀다(rng). 다른 반지는 이야기에서 하나씩 (v38_ring.js) */
+const HL=RG40&&HSK.find(k=>k.ring=='heal');
+LRN39.teach=()=>{if(S.fl.hs39||!HL)return;S.fl.hs39=Math.max(1,S.hero.lv);if(RG40.give('heal',0)){save();RG40.card('heal')}};
 /* ----- 전투 명령에서 안 배운 것 숨기기 ----- */
 {const c0=choose;choose=function(opts,top){const p=c0(opts,top);if(B&&on()&&!window.GDOFF){if(HL&&opts.some(o=>o===HL.n))p.then(i=>{if(opts[i]===HL.n)S.fl.gdk=1});if(opts.some(o=>o&&o.ic)&&pending)for(const b of pending.children){const t=T1(b);if(t.startsWith('기술')&&(b.disabled||!S.fl.hs39)||t.startsWith('포획')&&lock('cap'))b.style.display='none'}}return p}}
 /* ----- 파티를 배울 사냥꾼 ----- 내 레벨과 비슷한 사람을 곁에 세워 둔다 */
@@ -46,6 +46,7 @@ Object.assign(G,{
  gwep:{t:'족장에게 무기 받기',d:'사냥을 나가려면 무기가 있어야 한다',to:()=>chiefN(),when:()=>on()&&noWep(),done:()=>!noWep()},
  garm:{t:'족장에게 첫 사냥 알리기',d:'첫 사냥을 마치면 방어구를 준다',to:()=>chiefN(),when:()=>on()&&has('atk')&&noArm(),done:()=>!noArm()},
  atk2:{t:'짐승 한 번 더 이기기',get d(){return FR39.on()?'가죽옷을 입었으니 덜 아프다':'방어구를 얻을 수 있다'},hunt:1,when:on,done:()=>!!S.fl.gda2},
+ rng:{t:'가방을 열어 회복 반지 장착하기',d:'반지를 끼면 기술이 생긴다',b:'b1',bt:'가방',go:()=>sys(()=>bagWin('ring')),when:()=>on()&&!!RG40&&RG40.has('heal')&&!RG40.worn('heal')&&!has('skl'),done:()=>!!RG40&&RG40.worn('heal'),at:w=>{if(!wT(w).startsWith('가방'))return null;const t=qa(w,'.tabs button').find(b=>b.classList.contains('on'));if(T1(t)!='반지')return[qt(w,'.tabs button',/^반지/),'반지 탭'];const b=qt(w,'.ac button',/^장착$/);return b&&/회복/.test(T1(w.querySelector('.dt38 .hd b')))?[b,'장착!']:[qa(w,'.i38').find(x=>/회복/.test(T1(x))),'회복 반지']}},
  skl:{t:'전투에서 기술 써 보기',d:'기술은 전투에서 쓴다. 체력이 줄었을 때 써 보자',hunt:1,when:()=>on()&&!!S.fl.hs39,done:()=>!!S.fl.gdk,inB:(bt,pt)=>{if(S.fl.gdk||pt)return null;const L=qa($('btns'),'button'),h=L.find(b=>(b.dataset.n||T1(b).replace(/^\d+\. /,''))==HL.n);return h?[h,'눌러 보자!']:B.tg?null:[bt('기술'),'기술!']}},
  grd:{t:'펫 창에서 등급 보기',d:'같은 펫도 등급이 다르다',b:'b2',bt:'펫',go:()=>sys(petMenu),when:()=>on()&&S.pets.length>1,done:()=>GD39.seen&&$('win').hidden,at:w=>{if(!wT(w).startsWith('펫'))return null;const L=qa(w,'.pr38'),n=L[L.length-1];if(!n)return null;if(!n.classList.contains('on')&&!$('gd5'))return[n,'새 펫'];if(GD39.seen)return[w.querySelector('.xbtn'),'닫기'];return[gradeCard(w,S.pets[L.indexOf(n)])||null,'알겠다']}},
  inv:{t:'사냥꾼을 파티에 초대하기',d:'사냥꾼을 누르면 초대할 수 있다',when:()=>on()&&!!CRD&&CRW.on(),done:()=>kids()>0,mp:()=>{const a=buddy();return a?[mapR(a),'눌러 보기']:null},go:()=>{const a=buddy();if(a)sys(()=>hunterWin(a.i))},at:w=>[qt(w,'button',/초대/),'초대하기']},
@@ -76,14 +77,14 @@ LRN39.sure=()=>{const c=on()&&!window.GDOFF&&!has('inv')&&GD39.cur();return!!c&&
 // 칭호 탭과 이름 위의 리본, 기술 탭
 LRN39.tabs=L=>on()&&!window.GDOFF?L.filter(([k])=>!(k=='tt'&&lock('ttw')&&!(GD39.cur()||{k:''}).k.startsWith('ttw')||k=='sk'&&!S.fl.hs39)):L;LRN39.noTt=()=>on()&&lock('ttw');
 /* ----- 차례와 보상 ----- */
-const V1=['pat','atk','wep','atk2','arm','stat'],VF=['pat','gwep','wep','atk','garm','arm','atk2','stat'],V3=['skl','auto','cap','grd'];
+const V1=['pat','atk','wep','atk2','arm','stat'],VF=['pat','gwep','wep','atk','garm','arm','atk2','stat'],V3=['rng','skl','auto','cap','grd'];
 GD39.L2={'':['aq'],f0:['aq'],f1:VF,f2:['stat'],f3:V3,f4:['make'],f5:['inv','pwin'],f6:['req','out','ttl','ttw'],f7:['acc'],f8:['acc'],b0:V1,b1:['stat',...V3],b2:[],b3:['inv','pwin'],b4:['req','out','ttl','ttw','acc'],p:['fly','evt','tm','hg','enh','duel']};
-GD39.rw2={pat:{sh:30},get atk(){return FR39.on()?{sh:30}:{gear:[['wep','club']]}},wep:{item:[['herb',1]]},get atk2(){return FR39.on()?{sh:30}:{gear:[['arm','hide']]}},arm:{item:[['herb',1]]},stat:{sh:50},skl:{item:[['herb',2]]},auto:{sh:50},cap:{item:[['big',1]]},grd:{sh:50},inv:{sh:50},pwin:{item:[['big',1]]},req:{sh:50},out:{sh:30},ttl:{sh:50},ttw:{item:[['tonic',1]]},fly:{sh:100},evt:{sh:100},tm:{sh:100},enh:{item:[['big',2]]},duel:{sh:200},hg:{item:[['big',2]]}};
+GD39.rw2={pat:{sh:30},get atk(){return FR39.on()?{sh:30}:{gear:[['wep','club']]}},wep:{item:[['herb',1]]},get atk2(){return FR39.on()?{sh:30}:{gear:[['arm','hide']]}},arm:{item:[['herb',1]]},stat:{sh:50},rng:{sh:30},skl:{item:[['herb',2]]},auto:{sh:50},cap:{item:[['big',1]]},grd:{sh:50},inv:{sh:50},pwin:{item:[['big',1]]},req:{sh:50},out:{sh:30},ttl:{sh:50},ttw:{item:[['tonic',1]]},fly:{sh:100},evt:{sh:100},tm:{sh:100},enh:{item:[['big',2]]},duel:{sh:200},hg:{item:[['big',2]]}};
 GD39.po=()=>on()&&!FR39.on()&&!S.fl.rb&&S.q>=3&&(!has('hg')||['enh','duel'].some(k=>!has(k)&&G[k].when()))&&contOf(contY())==1;
 // 다굴은 처음 저절로 나왔을 때 한 줄로 알린다
 {const g0=gang;gang=async function(us,t){if(on()&&!S.fl.gdg&&us.some(u=>u.hero)){S.fl.gdg=1;toast(`함께 공격! 순발력이 비슷하면 펫과 같이 친다. 경험치 ×${window.V38&&V38.gangXp||1.2}`,3000)}return g0(us,t)}}
 // 기술 배우기는 체력이 조금 준 채로. 파티로 이긴 것을 적는다
-{const b0=battle;battle=async function(f,b,o){if(on()&&GD39.is('skl')&&!S.fl.gdk){const h=S.hero;h.hp=Math.min(h.hp,Math.ceil(st(h).mhp*.6))}const n=on()?kids():0,r=await b0(f,b,o);if(n&&r=='win'&&!(o&&o.test)){S.fl.gdp=1;save()}return r}}
+{const b0=battle;battle=async function(f,b,o){if(on()&&GD39.is('skl')&&!S.fl.gdk){const h=S.hero;h.hp=Math.min(h.hp,Math.ceil(st(h).mhp*.6));h.ki=100}const n=on()?kids():0,r=await b0(f,b,o);if(n&&r=='win'&&!(o&&o.test)){S.fl.gdp=1;save()}return r}}
 // 배우기 전에 사냥꾼을 누르면 인사만 한다
 {const t0=CRW.tap;if(t0)CRW.tap=(x,y)=>{if(!lock('inv'))return t0(x,y);const a=CRW.act.filter(a=>a.cx!=null&&Math.abs(x-a.cx)<25&&y-a.cy<10&&y-a.cy>-(a.H||70)).sort((p,q)=>q.cy-p.cy)[0];if(!a)return 0;snd('tap');a.say=[pick(['안녕하세요~','오늘 처음이시죠? 화이팅!','즐거운 사냥 하세요 ㅎㅎ']),performance.now()+2600];return 1}}
 /* ----- 메뉴 하나씩 열기 ----- */
