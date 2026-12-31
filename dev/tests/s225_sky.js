@@ -1,0 +1,10 @@
+// 바람의 부족 손님 이야기 3장(w31~w38): 하늘등, 구름뿔. 자동으로 made 까지. N=8 이면 싸움만 여덟 번씩(ID=w32). 화면은 /tmp/sw/w3_*.png. AT=몇째 이야기부터(13 이 w31)
+const L=require('./story_lib.js');
+module.exports=async(ev,p,W)=>{const bad=[],ck=(n,v,x='')=>{console.log(v?'  좋음':'  나쁨',n,x);if(!v)bad.push(n)},sh=n=>p.screenshot({path:`/tmp/sw/w3_${n}.png`}),G={wep:'moonblade',arm:'galeplate',acc:'steamshell',hat:'fur',shoe:'fur'},AT=+process.env.AT||13;
+ await L.start(ev,W,{k:'a',i:AT,lv:AT>13?41:39,...G,...(AT>13?{arm:'auroramail'}:{})});
+ for(const m of['ai_cave2','ai_ridge'])ck(m+' 문과 자리에 모두 닿는다',await ev(m=>{const M=MAPS[m],h=M.m.length,w=M.m[0].length,ok=(a,b)=>{const t=M.m[b]?.[a];return t===0||t===2||t===4},s=M.exits[0],D=new Set([s.y*w+s.x]),q=[[s.x,s.y]];for(const[x,y]of q)for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+b;if(X<0||Y<0||X>=w||Y>=h||D.has(Y*w+X)||!ok(X,Y))continue;D.add(Y*w+X);q.push([X,Y])}const near=(x,y)=>[[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]].some(([a,b])=>D.has((Math.round(y)+b)*w+Math.round(x)+a)),L=[...M.exits.map(e=>[e.x,e.y]),...M.npcs.filter(n=>/^st_/.test(n.v34||'')).map(n=>[n.x,n.y])].filter(q=>!near(...q));return L.length?JSON.stringify(L):true},m)===true);
+ const seen={};let k=0,bk=0;const M=await ev(()=>WS40.list.findIndex(q=>q.id==WS40.made)+1);
+ const r=await L.auto(ev,p,W,{until:`S.fl.w2>=${M}&&mode=="map"`,stuck:300,see:async s=>{const t=s.q.slice(0,3)+s.s+(s.dlg?s.dlg.slice(0,9):'');if(s.dlg&&!seen[t]){seen[t]=1;await sh('s'+String(++k).padStart(2,'0'))}const b=await ev(()=>B&&(B.foes[0].id=='gureum'||B.foes.length>3)?B.foes[0].id+B.round+(B.won?'끝':''):0);if(b&&!seen[b]&&bk<14){seen[b]=1;await sh('b'+String(++bk).padStart(2,'0'))}}});
+ ck('자동으로 끝까지',!r.stuck);ck('퀘스트 칸을 한 번만 눌렀다',r.tap<=1,r.tap);const b=r.filter(q=>q[2]=='win'||q[2]=='lose');console.log('  싸움',b.length,'짐',b.filter(q=>q[2]=='lose').length);await ev(()=>{if(AQ.on)aqStop()});
+ console.log('  ',JSON.stringify(await ev(()=>({lv:S.hero.lv,땅:S.map,장비:[S.hero.wep,S.hero.arm,S.hero.acc],할일:goal()}))));
+ console.log(bad.length?'나쁨: '+bad.join(' / '):'모두 좋음')};

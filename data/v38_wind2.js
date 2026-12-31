@@ -5,16 +5,16 @@
        go:1 이면 함께 있던 사람(온이, 산들, 무두)이 앞의 퀘스트가 끝난 그 자리에서 바로 맡긴다(마을로 돌아가지 않는다)
    땅: ai_vil 바람재, ai_hill 깃털 언덕, ai_cliff 메아리 벼랑, ai_cave·ai_cave2 휘파람 굴(여기까지 있는 땅. 손님으로 오면 짐승이 lv 로 바뀐다), ai_knot 매듭골, ai_ridge 하늘등(새 땅)
    gureum 은 새 그림 구름뿔 */
-window.WS40={xp:.6,tw:[1.35,1.7],tf:[1.45,1.9]/* 야생과 이야기 속 짐승의 세기(체력, 공격력). 이 무렵 장비로 자동 전투를 했을 때 체력이 줄 만큼 */,made:'w27', // 게임에 나오는 마지막 이야기
+window.WS40={xp:.6,tw:[1.35,1.7],tf:[1.45,1.9]/* 야생과 이야기 속 짐승의 세기(체력, 공격력). 이 무렵 장비로 자동 전투를 했을 때 체력이 줄 만큼 */,made:'w32', // 게임에 나오는 마지막 이야기
 // 정해 둔 자리. 없으면 문에서 걸어간 거리(at 의 숫자)로 잡는다
 pos:{w16:[[33,21]],w22:[[15,13]],w23:[[25,14],[27,10],[33,8]],w25:[[16,12],[27,7],[32,17],[17,19]],w26:[[19,6]],w27:[[33,10],[38,9],[34,8]]},hz:{w14:'ai_hill',ws2:'ai_hill'},
-posts:[{k:'ai_sandeul',z:'ai_hill',at:[6,18],ids:['w12','w13']},{k:'ai_sandeul',z:'ai_cliff',at:[7,9],ids:['w22','w23']},{k:'fr_oni',z:'ai_cliff',at:[6,10],ids:['w22','w23']},{k:'ai_tailor',z:'ai_cliff',at:[26,17],ids:['w24']},{k:'ai_tailor',z:'ai_knot',at:[9,21],ids:['w25','w27']}],
+posts:[{k:'ai_sandeul',z:'ai_hill',at:[6,18],ids:['w12','w13']},{k:'ai_sandeul',z:'ai_cliff',at:[7,9],ids:['w22','w23']},{k:'fr_oni',z:'ai_cliff',at:[6,10],ids:['w22','w23']},{k:'ai_tailor',z:'ai_cliff',at:[26,17],ids:['w24']},{k:'ai_tailor',z:'ai_knot',at:[9,21],ids:['w25','w27']},{k:'ai_sandeul',z:'ai_cave2',at:[20,11],ids:['w32']},{k:'fr_oni',z:'ai_cave2',at:[18,12],ids:['w32']}],
 beasts:[{sp:'bamtol_e',n:'',z:'ai_hill',at:[34.2,21.6],ids:['w16'],st:1,ms:1,go:1},{sp:'sutneogul_f',n:'',z:'ai_hill',at:[35.6,20.4],ids:['w16'],st:1,ms:.95,go:1},{sp:'mungsil_a',n:'',z:'ai_cliff',at:[15.4,14.6],ids:['w22'],ms:.95},{sp:'mungsil_a',n:'',z:'ai_cliff',at:[16.6,13.2],ids:['w22'],ms:.95},{sp:'mungsil_a',n:'',z:'ai_cliff',at:[16.4,15],ids:['w22'],ms:.95}],
 cast:{w16:[['ai_byeori',0,0],['fr_garam',1.4,-1.2],['fr_oni',-2,1]]},
 scene:{w14:[[0,'man','ai_tailor',0,0,['ai_hill',34,19.6]],[0,'go','ai_hill',33,21],[2,'mon','dotoram_a',.9,0,0,['ai_hill',34.8,18.4]],[4,'go','ai_vil',17,28]],
  w15:[[0,'prop','ar_antler',88,1,1]],w16:[[0,'at',31.6,22],[0,'mv','fr_oni',30.4,22.8],[0,'prop','ar_bag',74,-.2,1.6],[5,'gone']],
  w22:[[0,'man','ai_sandeul',-1.4,.2],[0,'man','fr_oni',-1.2,1.4]],w24:[[0,'man','ai_tailor',0,0,['ai_knot',9,21]],[0,'go','ai_knot',8,22],[2,'mon','dotoram_a',.9,0,0,['ai_knot',11.6,19]]],
- w26:[[0,'flag','hole'],[0,'man','fr_oni',-1.4,.9],[0,'man','ai_sandeul',1.6,.4]]},
+ w26:[[0,'flag','hole'],[0,'man','fr_oni',-1.4,.9],[0,'man','ai_sandeul',1.6,.4]],w32:[[0,'flag','free'],[0,'mon','mungsil_a',.95,0,0,['ai_cave2',21.6,12.4]],[0,'mon','kongbat_a',.9,0,0,['ai_cave2',22.4,10.8]]]},
 news:['gureum'],who:['높새','소슬','무두','보따리','팔랑','온이','산들','벼리','가람','마루','옛 목소리'],
 maps:{ // t 는 나오는 짐승과 비율
  ai_hill:{n:'깃털 언덕',lv:[30,33],t:[['dungji_a',4],['dotoram_a',4],['dodomong_a',4],['gaegol_a',2],['sutneogul_a',2]]},
@@ -87,7 +87,7 @@ list:[
  end:['무두: 할머니가 그러셨어. 우리 눈으로 보고 오라고.','무두: 보고 나서 정하래. 다시 묶을지, 풀지.'],rw:{sh:900,gear:[['arm','auroramail']]}},
 {id:'w32',c:3,lv:40,who:'소식꾼 산들',t:'하늘등으로 난 길',ty:'waves',z:'ai_cave2',d:'굴 안쪽에 높은 벌판으로 오르는 길이 있다. 줄이 겹겹이 막고 있다.',
  ask:['산들: 저 위가 하늘등이야. 날면 금방인데… 오늘은 같이 걸어가자.','산들: 어라, 줄 너머에 짐승들이 잔뜩 있어! 풀면 한꺼번에 나올 거야.'],g:'놀라 달려 나오는 짐승 세 무리 진정시키기',
- wv:[['kongbat_a','kongbat_a','dolmari_a'],['mungsil_a','neurit_a','bamnun_a'],['ppulpung_a','mungsil_a','ppulpung_a']],hp:.95,atk:.9,
+ wv:[['kongbat_a','kongbat_a','dolmari_a'],['mungsil_a','neurit_a','bamnun_a'],['ppulpung_a','mungsil_a','ppulpung_a']],hp:1.55,atk:1.95,
  end:['짐승들이 굴 밖으로 달려 나갔다. 억새밭을 보자 껑충껑충 뛴다.','산들: 쟤들도 갇혀 있었던 거야?','먼저 올라갔던 포롱이가 내려와 산들의 옷자락을 잡아당긴다.','온이: 쉿. 저 위에서 뭔가 걷고 있어.'],op:'하늘등',rw:{sh:950,item:[['elixir',1]]}},
 {id:'w33',c:3,lv:41,go:1,who:'불지기 온이',t:'걸어가는 바람',ty:'track',on:'얕은 발굽 자국',d:'구름과 맞닿은 높은 벌판. 둥글게 닳은 길 하나가 나 있다.',
  ask:['온이: 발자국이 자꾸 옆으로 새고 있어. 점점 얕아지고.','온이: 다리를 다친 걸까? 조용히 따라가 보자.'],g:'하늘등에서 발굽 자국 따라가기',
