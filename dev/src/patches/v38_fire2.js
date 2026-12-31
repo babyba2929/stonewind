@@ -29,7 +29,7 @@ ST40.man8=(c,k,x,y,row,col,sc=1,fl)=>{const im=ST8[k];if(!im)return;const z=refH
 ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=D.list.slice(0,D.list.findIndex(q=>q.id==D.made)+1),SD=D.side||[],OB=[],E={T,D,L,SD,OB,K,op:{},days:[],may:o.may||(()=>!!S&&!!S.fl&&S.fl.tr==T.k)},HS=Q=>Q.h?[].concat(Q.h):[],SV=o.svc||/온이|모루|보따리/;ST40.A.push(E);ST40[o.k]=E;for(const q of SD)q.sd=1;
  /* ----- 어디까지 했나 ----- 큰 이야기와 작은 퀘스트가 같은 함수를 쓴다. st0 0 맡기 전 · 1 하는 중 · 2 돌아가기 · 3 끝(작은 퀘스트만) */
  const i=E.i=()=>{const F=S.fl;if(!E.may()||F.tr==T.k&&(F.f0|0)<9)return-1;if(F[K]==null){F[K]=0;F[Ks]=0;F[Kp]=0}return F[K]},Q0=E.Q=()=>{const n=i();return n>=0&&n<L.length?L[n]:null},
- X=()=>S.fl[Kx]||(S.fl[Kx]={}),X0=E.X=()=>{if(i()<0)return null;const off=n=>{const p=npc(n);return!!(p&&p.hide&&p.hide())},q=SD.find(q=>X()[q.id]!=3&&!off(q.who)&&!(q.to||[]).some(t=>off(t[0])));return q&&S.hero.lv>=q.lv?q:null}, // 작은 퀘스트는 레벨이 되면 하나씩
+ X=()=>S.fl[Kx]||(S.fl[Kx]={}),X0=E.X=()=>{if(i()<0)return null;const off=n=>{const p=npc(n);return!!(p&&p.hide&&p.hide())},q=SD.find(q=>{const z=X()[q.id]|0;return z!=3&&!off(q.who)&&!(q.to||[]).some((t,k)=>off(t[0])&&!(z&&(X()[q.id+'_']|0)>>k&1))});return q&&S.hero.lv>=q.lv?q:null}, // 작은 퀘스트는 레벨이 되면 하나씩
  raw=Q=>Q.sd?X()[Q.id]|0:S.fl[Ks]|0,setS=(Q,v)=>{if(Q.sd)X()[Q.id]=v;else S.fl[Ks]=v},prg=Q=>Q.sd?X()[Q.id+'_']|0:S.fl[Kp]|0,setP=(Q,v)=>{if(Q.sd)X()[Q.id+'_']=v;else S.fl[Kp]=v},live=Q=>(Q.sd?X0():Q0())===Q,
  bit=(Q,k)=>prg(Q)>>k&1,num=Q=>Q.ty=='catch'||Q.ty=='open'?Q.n:(Q.at||Q.to||[]).length,cnt=Q=>{if(Q.ty=='catch'||Q.ty=='open')return Math.min(Q.n,prg(Q));let n=0;for(let k=0;k<num(Q);k++)n+=bit(Q,k);return n},
  mats=Q=>Object.keys(Q.need).map(m=>[m,Math.min(Q.need[m],matN(m)),Q.need[m]]),st0=E.st=Q=>{const s=raw(Q);return s==1&&Q.ty=='mat'&&mats(Q).every(q=>q[1]>=q[2])?2:s},
@@ -85,6 +85,7 @@ ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=
   if(st0(Q)==2&&Q.back!==0){await end(Q);return true}
   if(Q.ty=='hunter'&&Q.h.n==Q.who){if(!AQ.on){log(Q.ask[Q.ask.length-1]);if(await choose(['겨룬다','준비하고 온다'])!=0)return true}await hunt(Q);return true}
   if(Q.ty=='waves'){if(s==1&&!AQ.on){log(Q.ask[Q.ask.length-1]);if(await choose(['막아 낸다','준비하고 온다'])!=0)return true}await waves(Q);return true}
+  if(!Q.sd){const x=X0(),z=x&&st0(x);if(x&&(x.who==n&&z!=1||z==1&&x.ty=='talks'&&x.to.some((q,k)=>q[0]==n&&!bit(x,k))))return false} // 같은 사람이 작은 퀘스트도 가지고 있으면 하던 말을 되풀이하지 않고 그것을 꺼낸다
   await talk([Q.ask[Q.ask.length-1]]);return!SV.test(n)}
  // 하루 한 번 하는 일(E.days): {id, t 이름, d 한 줄, on() 오늘 할 수 있나, marks() 느낌표, plan() 할 일, meet(이름) 말을 걸었을 때, rw() 상}. 부족마다의 모듈에서 넣는다(v38_wind2.js)
  const dayMeet=async(n,go)=>{for(const d of E.days)if(d.on()&&(!go||d.busy())&&await d.meet(n))return true;return false}; // 하던 심부름은 다른 이야기보다 먼저 받아 준다
@@ -133,6 +134,8 @@ ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=
 {const j0=aqJobs;aqJobs=function(){const L=j0(),E=ST40.at();return E?[...E.jobs(),...L]:L}}
 {const w0=qwJob;qwJob=function(q){const o=w0(q),E=ST40.at();if(!E||q.k.slice(0,2)!='k_')return o;if(q.D){o.d=q.D.d;o.g=q.D.plan().txt;o.r=q.D.rw()}else if(q.Q){o.d=qwSay(q.Q.ask);o.g=E.goal(q.Q);o.r=E.rw(q.Q)}else{o.d='하루 한 번 화로 곁에 짐승이 찾아온다.';o.g='달래 주기'}return o}}
 // 재료 모으러 가기: 자기 땅에 있을 때는 그 땅에서 구한다. 거기 없으면 배를 타지 않고 어디서 나는지 알려 준다
+// 자동으로 하던 작은 퀘스트의 사람이 땅에 나가 있으면 「끝냈다」가 아니라 누가 없는지 알려 준다
+{const p0=aqPlan;aqPlan=function(){const r=p0.apply(this,arguments),j=AQ.job,E=ST40.at();if(!r||!r.stop||!E||!j||j.slice(0,2)!='k_')return r;const Q=E.SD.find(q=>'k_'+q.id==j),x=(S.fl[E.K+'x']||{});if(!Q||x[Q.id]==3)return r;const off=n=>{const p=Object.values(E.T.N).find(z=>z&&z.n==n);return!!(p&&p.hide&&p.hide())},n=[Q.who,...(Q.to||[]).map(t=>t[0])].find(off);return n?{stop:`지금은 ${n.split(' ').pop()} 없이 할 수 없다. 마을에 돌아오면 이어서 한다.`}:r}}
 if(typeof aqMat=='function'){const m0=aqMat;aqMat=function(m,txt){const E=ST40.at();if(!E)return m0.apply(this,arguments);const T=E.T,c=T.maps.includes(S.map)?S.map:T.vm,Q=[c],D=[];for(const k of Q){const A=MAPS[k].enc;if(A&&A.lv[0]<=S.hero.lv+2){const w=A.t.reduce((a,e)=>a+e[1],0),p=A.t.reduce((a,e)=>a+e[1]/w*((DROP[e[0]]||[]).filter(d=>d[0]==m).reduce((x,d)=>x+d[1],0)),0);if(p>0)D.push([p,k])}for(const e of MAPS[k].exits)if(T.maps.includes(e.to)&&!Q.includes(e.to)&&!(e.lk&&!e.lk()))Q.push(e.to)}D.sort((a,b)=>b[0]-a[0]);return D.length?{hunt:D[0][1],txt}:{stop:`${MAT[m].n}${j(MAT[m].n,'은','는')} 이 땅에서 나지 않는다. ${matWhere(m)}`}}}
 {const p0=FR39.plan;FR39.plan=()=>{const E=ST40.at();return E&&(E.plan()||E.leave&&E.leave())||p0()}}
 // 퀘스트 창의 「이야기」
