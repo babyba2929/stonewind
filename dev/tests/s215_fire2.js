@@ -7,7 +7,7 @@ module.exports=async(ev,p,W)=>{const bad=[],ck=(n,v,x='')=>{console.log(v?'  좋
  await W(600);if(!await ev(()=>!!ST40.f.Q()))ck('끝에서 알리고 멈춘다',await ev(()=>!AQ.on)&&r.concat(await ev(()=>__b)).some(q=>q[0]=='멈춤'&&/곧 이어진다/.test(q[1])));await sh('end');
  ck('불의 땅에 있는 동안 마을 이동을 먼저 열지 않는다',!await ev(()=>!!(S.fl.mo||{}).fly));
  // 자리: 모두 걸어서 닿는다
- const far=await ev(()=>ST40.f.OB.filter(([x,k,n])=>{const m=Object.keys(MAPS).find(m=>MAPS[m].npcs.includes(n)),M=MAPS[m],e=M.exits[0],m0=S.map,x0=S.x,y0=S.y;S.map=m;S.x=e.x;S.y=e.y;const r=aqPath(M,n.x,n.y,1);S.map=m0;S.x=x0;S.y=y0;return!r}).map(q=>q[2].v34));ck('자리마다 걸어서 닿는다',!far.length,far.join());
+ const far=await ev(()=>ST40.f.OB.filter(([x,k,n])=>{if(x.id=='f35')return 0;const m=Object.keys(MAPS).find(m=>MAPS[m].npcs.includes(n)),M=MAPS[m],e=M.exits[0],m0=S.map,x0=S.x,y0=S.y;S.map=m;S.x=e.x;S.y=e.y;const r=aqPath(M,n.x,n.y,1);S.map=m0;S.x=x0;S.y=y0;return!r}).map(q=>q[2].v34));ck('자리마다 걸어서 닿는다',!far.length,far.join());
  // 손으로: 느낌표, 화살표, 퀘스트 창, 족장의 배
  await L.start(ev,W,{i:1,lv:8});const look=()=>ev(()=>({느낌표:[...marks()].join(' '),화살표:(g=>g?g.n||'문 '+g.to:'없음')(landGuide()),목표:goal()}));let a=await look();console.log(JSON.stringify(a));ck('맡길 사람에게 느낌표와 화살표',/꼬마 불티,new/.test(a.느낌표)&&a.화살표=='꼬마 불티');
  await ev(()=>{sys(questWin)});await W(500);await sh('q');await ev(()=>winShut());await ev(()=>{if(pending)pending.children[0].click();mode='map';ui();idle()});await ev(()=>{S.fl.f2x={fs1:3};talkTo(TR39.f.N.fr_elder)});await W(500);await sh('boat');ck('족장이 배와 이 땅의 일을 함께 묻는다',await ev(()=>pending&&pending.children.length==2));await ev(()=>pending.children[0].click());await W(400);

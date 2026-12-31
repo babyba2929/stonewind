@@ -8,7 +8,8 @@ const T=trMk&&{k:'f',id:'fire',p:'fr',el:'불',nm:'불의 부족',vil:FRD.vil,vm
  Z:{bush:[346,195],chief:[465,469],crack:[409,217],crag:[467,266],gate:[523,386],hearth:[433,405],inn:[446,413],pool:[431,341],rock:[219,114],sapling:[216,294],smith:[458,408],sprout:[158,136],store:[460,407],torch:[157,340],tree:[507,348]},
  P:{fr_elder:['족장 화롱',1],fr_smithman:['대장장이 모루',1.05],fr_keeper:['불지기 온이',.97],fr_trader:['상인 보따리',1],fr_kid:['꼬마 불티',.8]},
  Z2:{fw_sack:[292,191],fw_bowl:[291,185],fw_tree:[307,297],fw_sapling:[182,178],fw_redtree:[319,298],fw_bush:[212,143],fw_rock:[291,129],fw_log:[488,204],fw_den:[407,246],
-  fs_pool:[352,234],fs_cold:[357,152],fs_big:[492,284],fs_crust:[326,196],fs_bridge:[375,140],fs_vent:[314,242],fs_reed:[285,209],fs_cairn:[282,228],fs_stones:[290,137]},P2:{fr_garam_m:['재 가면',1.03],fr_garam:['가람',1.03]},
+  fs_pool:[352,234],fs_cold:[357,152],fs_big:[492,284],fs_crust:[326,196],fs_bridge:[375,140],fs_vent:[314,242],fs_reed:[285,209],fs_cairn:[282,228],fs_stones:[290,137],
+  fv_step:[309,183],fv_shade:[380,269],fv_heap:[395,226],fv_claw:[362,264],fv_altar:[351,241],fv_channel:[423,221],fv_mural:[417,275],fv_mural2:[422,275],fv_chime:[245,301]},P2:{fr_garam_m:['재 가면',1.03],fr_garam:['가람',1.03]},
  tx:{fr_vil:['dirt','rock','fr_pave','lava'],fr_ash:['fr_ash','stone','cv_firep',IM.sea?'sea':'water'],fr_creek:['stone','fr_ash','cv_firep','lava']},tex:['fr_ash','fr_pave','cv_firep'],
  bt:[['rock',70],['sapling',86],['crag',150],['bush',100],['rock',64],['crack',130],['sapling',80],['rock',74],['bush',96]],
  rim:h=>[h<.42?'crag':h<.56?'crack':'tree',h<.56?168+h*80:210+h*50],inn:h=>h<.3?['rock',74]:h<.5?['sapling',84]:h<.72?['bush',94]:h<.88?['crack',118]:['crag',132],
@@ -18,7 +19,7 @@ const T=trMk&&{k:'f',id:'fire',p:'fr',el:'불',nm:'불의 부족',vil:FRD.vil,vm
  ask:['화롱: 돌바람 마을까지 하얀 새가 데려다줄 게다. 떠날 준비가 되었느냐?','화롱: 준비가 되면 말하거라. 「새 석상」이나 잿빛 들 물가의 배로도 갈 수 있단다.'],
  first3:['돌바람 대륙의 돌바람 마을. 네 원소의 부족이 만나는 가운데 땅이다.','화롱 할머니의 말대로 이곳 하늘에도 붉은 산의 재가 날린다. 먼저 약초꾼을 찾아가 보자.','불의 땅에는 새 석상이나 메뉴의 「마을 이동」으로 언제든 돌아갈 수 있다.'],
  hello:['바다 건너 불의 땅. 잠든 화산의 품속에 불씨골이 있다. 오늘은 나루가 처음으로 사냥꾼의 길에 나서는 날이다.','먼저 화로 위쪽 큰 집 앞에 서 있는 족장 화롱을 찾아가 보자. 왼쪽 아래 둥근 패드를 밀거나 땅을 누르면 걸어간다.'],
- isl:{src:'assets/maps/fire_land.webp',x:.605,y:.722,w:720,h:290,vil:[165,196],cave:[582,168],name:[385,268],at:{fr_vil:(x,y)=>[165+(x-y)*4.6,144+(x+y-36)*3],fr_ash:trAff([[3,18],[226,206]],[[36,21],[448,184]],[[27,7],[402,58]]),fr_creek:trAff([[3,8],[436,184]],[[36,8],[574,170]],[[20,0],[528,112]]),fr_cave:()=>[582,158],fr_cave2:()=>[592,118]}}},
+ isl:{src:'assets/maps/fire_land.webp',x:.632,y:.7,z:.76,w:720,h:400,vil:[165,306],cave:[582,278],name:[385,378],at:{fr_vil:(x,y)=>[165+(x-y)*4.6,254+(x+y-36)*3],fr_ash:trAff([[3,18],[226,316]],[[36,21],[448,294]],[[27,7],[402,168]]),fr_creek:trAff([[3,8],[436,294]],[[36,8],[574,280]],[[20,0],[528,222]]),fr_cave:()=>[582,268],fr_cave2:()=>[592,228]}}},
  {mk0,put,man,way,ring,ob,inn,bird}=trMk(T),FRN=T.N,frS=()=>trS('f');
 /* ----- 땅 ----- */
 {const C=18,R=14.2,N=36,m=Array.from({length:N},(_,y)=>Array.from({length:N},(_,x)=>Math.hypot(x-C,y-C)<=R?0:22)),M=mk0('fr_vil',{m,lowlv:12,hot39:1,no39:1,n:FRD.vil,gr:'#c89a5c',gr2:'#8a8a4a',pc:'#8f8378',bgm:'village',mix:.5}),P=(k,x,y,w,o)=>put(M,k,C+x,C+y,w,o);

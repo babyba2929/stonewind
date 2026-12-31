@@ -5,26 +5,27 @@
    ask 맡길 때, g 할 일, end 끝날 때, after 끝난 뒤의 장면, op 열리는 것, rw 상, back:0 돌아가지 않고 그 자리에서 끝난다
    at: [땅, 자리 0~1, [글], 싸움]  싸움: {f 짐승들, n 이름}
    땅: fr_vil 불씨골, fr_ash 잿빛 들(끝이 재언덕), fr_wood 숯잎숲, fr_spring 데운샘골, fr_river 붉은내, fr_roar 울림굴, fr_heart 화산의 심장 */
-window.FS40={xp:.6,made:'f2b',
+window.FS40={xp:.6,made:'f35',
 pos:{f12:[[26,27],[22,28],[17,13]],f13:[[19,22]],
- f23:[[20,17]],f27:[[37,9]],f29:[[13,14],[23,17],[31,22]],f2a:[[36,9]],fs1:[[13,10],[21,11],[25,18]],fs3:[[23,17]]},
+ f23:[[20,17]],f27:[[37,9]],f29:[[13,14],[23,17],[31,22]],f2a:[[36,9]],f31:[[17,13],[12,9],[28,24]],f34:[[17,12]],fs1:[[13,10],[21,11],[25,18]],fs3:[[23,17]]},
 // 재료 이야기를 자동으로 할 때 사냥하는 땅
-hz:{fs2:'fr_creek',f24:'fr_wood'},
+hz:{fs2:'fr_creek',f24:'fr_wood',f33:'fr_spring'},
 // 땅에 나와 있는 사람. ids 의 이야기를 하는 동안 거기 서서 맡기고 끝낸다
 posts:[{k:'fr_keeper',z:'fr_wood',at:[7,18],ids:['f22','f23','f26']},{k:'fr_garam_m',z:'fr_wood',at:[36,11],ids:['f27']},
- {k:'fr_keeper',z:'fr_spring',at:[7,21],ids:['f28','f29']},{k:'fr_garam',z:'fr_spring',at:[9,22],ids:['f28']},{k:'fr_garam',z:'fr_spring',at:[38,12],ids:['f2a','f2b']},{k:'fr_keeper',z:'fr_spring',at:[36,12],ids:['f2a','f2b']}],
-beasts:[{sp:'sutneogul_f',n:'잿발이',z:'fr_wood',at:[38,11],ids:['f27'],ms:.95}],
+ {k:'fr_keeper',z:'fr_spring',at:[7,21],ids:['f28','f29']},{k:'fr_garam',z:'fr_spring',at:[9,22],ids:['f28']},{k:'fr_garam',z:'fr_spring',at:[38,12],ids:['f2a','f2b']},{k:'fr_keeper',z:'fr_spring',at:[36,12],ids:['f2a','f2b']},{k:'fr_keeper',z:'fr_river',at:[8,4],ids:['f34','f35']}],
+beasts:[{sp:'sutneogul_f',n:'잿발이',z:'fr_wood',at:[38,11],ids:['f27'],ms:.95},{sp:'dolmari_f',n:'돌다리',z:'fr_river',at:[20,14],ids:['f34'],ms:.95,go:1},{sp:'dolmari_f',n:'',z:'fr_river',at:[22,13],ids:['f34'],ms:.95,go:1},{sp:'dolmari_f',n:'',z:'fr_river',at:[23,15],ids:['f34'],ms:.95,go:1},
+ {sp:'ppulpung_f',n:'쉬는 짐승',z:'fr_river',at:[34,20],ids:['f35'],ms:.8},{sp:'dolmari_f',n:'쉬는 짐승',z:'fr_river',at:[40,19],ids:['f35'],ms:.8}],
 // 그 자리에 나와 있는 사람 [사람, 옆 칸, 아래 칸]. 첫째가 상대다
 cast:{f15:[['fr_garam_m',0,0],['fr_keeper',-2,1]]},
 // 끝나는 글의 몇째 줄 앞에서 무엇이 바뀌나: 재 자루가 넘어지고, 재 가면이 떠난 자리에 돌그릇이 남는다
 scene:{f15:[[1,'prop','fw_sack',74,1,1],[5,'gone'],[5,'prop','fw_bowl',58,0,0]],
- f27:[[0,'flag','log'],[1,'swap','fr_garam_m','fr_garam']],f28:[[0,'flag','warm']],f2a:[[1,'gone']]},
+ f27:[[0,'flag','log'],[1,'swap','fr_garam_m','fr_garam']],f28:[[0,'flag','warm']],f2a:[[1,'gone']],f34:[[2,'gone'],[2,'flag','steps']]},
 maps:{ // 새로 만들 땅. t 는 나오는 짐승과 비율
  fr_wood:{n:'숯잎숲',lv:[11,16],t:[['dotoram_f',5],['bamtol_f',4],['bamnun_f',4],['neurit_f',3],['ember',3],['sutneogul_f',2]]},
  fr_spring:{n:'데운샘골',lv:[17,20],n0:[2,3],t:[['gaegol_f',5],['jogaesudal_f',4],['mungsil_f',4],['dodomong_f',3],['emberhorn',2]]},
- fr_river:{n:'붉은내',lv:[22,24],t:[['dolmari_f',5],['dolpaeng_f',4],['ppulpung_f',4],['ember',3],['flamecrest',1]]},
- fr_roar:{n:'울림굴',lv:[25,28],t:[['kongbat_f',5],['bamnun_f',4],['dolmari_f',3],['emberhorn',3],['dusk',1]]},
- fr_heart:{n:'화산의 심장',lv:[28,30],t:[['ppulpung_f',4],['emberhorn',4],['dino_red',2],['dusk',1]]}},
+ fr_river:{n:'붉은내',lv:[22,24],n0:[2,3],t:[['dolmari_f',5],['dolpaeng_f',4],['ppulpung_f',4],['ember',3],['flamecrest',1]]},
+ fr_roar:{n:'울림굴',lv:[25,28],n0:[2,3],t:[['kongbat_f',5],['bamnun_f',4],['dolmari_f',3],['emberhorn',3],['dusk',1]]},
+ fr_heart:{n:'화산의 심장',lv:[28,30],n0:[2,3],t:[['ppulpung_f',4],['emberhorn',4],['dino_red',2],['dusk',1]]}},
 
 list:[
 /* ===== 1장 꺼져 가는 첫 불 ===== */
@@ -113,7 +114,7 @@ list:[
 {id:'f33',c:3,lv:22,who:'대장장이 모루',t:'불길을 건너는 신',ty:'mat',need:{hide:4,cinder:4,cord:2},d:'붉은내는 바닥까지 뜨겁다. 맨발로는 건널 수 없다.',
  ask:['모루: 붉은내를 맨발로 건널 생각은 아니겠지.','모루: 두꺼운 가죽과 불씨 돌, 질긴 덩굴을 가져와라.'],g:'불길신 재료 모으기',
  end:['모루가 신을 네 켤레나 늘어놓았다. 둘은 아주 작다.','모루: 가만있어 봐라. 늑돌이 발도 재야지.','늑돌이가 신을 신고 어기적어기적 걸었다.','모루: …안 웃었다.'],rw:{sh:350,gear:[['shoe','horn']],item:[['big',3]]}},
-{id:'f34',c:3,lv:23,who:'불지기 온이',t:'움직이는 돌다리',ty:'catch',back:0,z:'fr_river',fr:.4,sp:'dolmari_f',n:3,d:'붉은내의 돌다리가 이상하다. 발을 디디면 꿈틀거린다.',
+{id:'f34',c:3,lv:23,who:'불지기 온이',t:'움직이는 돌다리',ty:'catch',back:0,z:'fr_river',fr:.4,sp:'dolmari_f',n:3,on:'옛 돌길',d:'붉은내의 돌다리가 이상하다. 발을 디디면 꿈틀거린다.',
  ask:['온이: 방금 다리가 움직였어. 너도 봤지?','온이: 저거… 바위가 아니라 돌말이야! 길을 비켜 달라고 하자.'],g:'파이어돌말이 이기거나 포획하기',
  end:['동글동글한 바위들이 하나씩 몸을 폈다. 모두 잠든 돌말이였다.','온이: 미안해! 바위인 줄 알았어.','돌말이들이 비켜 앉자 그 밑에서 옛 돌길이 나타났다.'],rw:{sh:380,item:[['big',3]]}},
 {id:'f35',c:3,lv:24,who:'불지기 온이',t:'재 속에 남은 발자국',ty:'track',on:'큰 발자국',d:'옛 돌길에 큰 발자국과 늑대 발자국이 나란히 찍혀 있다.',
