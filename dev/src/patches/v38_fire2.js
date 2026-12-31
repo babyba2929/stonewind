@@ -13,6 +13,8 @@ ST40.here=()=>{const E=ST40.at();return!!(E&&E.Q())};
 // 그 이야기까지 마쳤나
 ST40.did=(k,id)=>{const E=ST40[k];return!!E&&S.fl.tr==k&&E.i()>E.D.list.findIndex(q=>q.id==id)};
 if(typeof trMk=='function'&&LAND&&W34.ok){
+// 레벨을 올릴 땅: 지금 걸어서 갈 수 있는 자기 땅 가운데 내 레벨을 넘지 않는 가장 높은 곳 (easy 면 한 단계 낮은 곳). 전에는 진 자리의 낮은 땅에서 백 번씩 싸웠다
+ST40.train=easy=>{const T=ST40.at().T,m0=T.maps.includes(S.map)?S.map:T.vm,Q=[m0],lv=S.hero.lv,E=k=>MAPS[k].enc,L=[];for(const k of Q){if(E(k)&&E(k).lv[0]<=lv+(easy?-2:1)&&E(k).lv[1]<=lv+(easy?0:3))L.push(k);for(const e of MAPS[k].exits)if(T.maps.includes(e.to)&&!Q.includes(e.to)&&!(e.lk&&!e.lk()))Q.push(e.to)}return L.sort((a,b)=>E(b).lv[1]-E(a).lv[1])[0]||null};
 // 자리: 들어가는 문에서 걸어간 거리로 0~1. 길을 따라 재고 길 바로 옆의 빈 칸을 고른다
 ST40.spot=(z,fr)=>{const M=MAPS[z],w=M.m[0].length,h=M.m.length,ok=(a,b)=>{const t=M.m[b]?.[a];return t===0||t===2||t===4},D=new Map,q=[[M.exits[0].x,M.exits[0].y]];D.set(q[0][1]*w+q[0][0],0);let mx=0,best=null,bd=1e9;const P=[];
  for(let i=0;i<q.length;i++){const[x,y]=q[i],d=D.get(y*w+x);if(M.m[y][x]==4){P.push([x,y,d]);mx=Math.max(mx,d)}for(const[dx,dy]of D8){const a=x+dx,b=y+dy;if(a<0||b<0||a>=w||b>=h||!ok(a,b)||D.has(b*w+a)||dx&&dy&&(!ok(a,y)||!ok(x,b)))continue;D.set(b*w+a,d+1);q.push([a,b])}}
@@ -34,7 +36,7 @@ ST40.mk=o=>{const T=TR39[o.k],D=o.D,K=o.p,Ks=K+'s',Kp=K+'p',Kx=K+'x',Kg=K+'g',L=
  // 이야기를 맡기는 사람. 땅에 나와 있을 때(D.posts)는 거기 있는 사람이다
  PO=[],npc=n=>Object.values(T.N).find(p=>p.n==n),giver=Q=>{const q=PO.find(q=>q.ids.includes(Q.id)&&q.n.n==Q.who);return q?q.n:npc(Q.who)};
  const prog=Q=>Q.ty=='mat'?` (${mats(Q).map(([m,a,b])=>`${MAT[m].n} ${a}/${b}`).join(', ')})`:num(Q)?` (${cnt(Q)}/${num(Q)})`:'',goal=E.goal=Q=>{const s=st0(Q);return s==1?Q.g+prog(Q):s==2?Q.ty=='catch'?`${Q.on} 살펴보기`:`${short(Q.who)}에게 돌아가기`:`${short(Q.who)}에게 가기`};
- E.rw=Q=>({...Q.rw,xp:Math.round(need(Math.min(S.hero.lv,Q.lv+2))*(Q.sd?D.xs||.25:D.xp))}); // 경험치는 그 이야기의 레벨까지만 센다(레벨이 높은 하던 저장이 거저 오르지 않게)
+ E.rw=Q=>({...Q.rw,xp:Math.round(need(Math.min(S.hero.lv,Q.lv+2))*(Q.sd?D.xs||.25:D.xpc&&D.xpc[Q.c]||D.xp))}); // 경험치는 그 이야기의 레벨까지만 센다(레벨이 높은 하던 저장이 거저 오르지 않게)
  E.hint=(ms=4600)=>{const Q=Q0();if(Q&&!AQ.on)setTimeout(()=>{if(mode=='map'&&!pending&&!B)toast(`다음 이야기 「${Q.t}」`,2600)},ms)};
  /* ----- 장면 ----- 끝나는 글을 읽으며 사람이 떠나고 물건이 놓인다 */
  let gone=0,PR=[],SW=[],MV=[];const fx=E.fx={},at0=E.pos={},clear=()=>{gone=0;ST40.off=ST40.hush=0;for(const[n,x,y]of MV){n.x=x;n.y=y}MV=[];for(const k in fx)delete fx[k];for(const[n,k,t]of SW){n.p.k=k;n.n=t}SW=[];for(const[M,n]of PR){const i=M.npcs.indexOf(n);if(i>=0)M.npcs.splice(i,1)}PR=[]};
