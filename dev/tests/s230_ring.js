@@ -27,7 +27,7 @@ module.exports=async(ev,p,W)=>{const bad=[],ck=(n,v,x='')=>{console.log(v?'  좋
  await one('mirror',{f:T3.map(q=>[q[0],34,6,1.2])});{let g=0;for(let k=0;k<400;k++){await W(60);const q=await ev(()=>B?[RG40.mir(),B.ft.some(f=>f.c=='#ffb04a'&&/^-/.test(f.t))]:[0,0]);if(q[1]&&!g){g=1;await sh('b_mirror2')}if(await ev(()=>B&&B.round>1&&pending&&B.cur===S.hero))break}ck('반사: 때린 짐승이 되돌려 받는다',g)}{const R=[];for(let r=0;r<5;r++){R.push(await ev(()=>B?RG40.mir():'-'));if(!await ready())break;await btn('방어');await pet();await W(300)}ck('세 차례 뒤에 끝난다',R[R.length-1]===0||R.includes(0),R)}await quit();
  await one('sleep',{});{let n=0;for(let k=0;k<160;k++){await W(80);n=await ev(()=>B?B.foes.filter(f=>sfx(f).sleep).length:0);if(n)break}await W(500);await sh('b_sleep2');console.log('  재운 수',n)}await quit();
  {const r=await one('sleep',{f:[['mungsil_a',34,6,.3]].map(q=>[T3[0][0],q[1],q[2],q[3]]),b:true,o:{title:'우두머리'}});ck('보스에게는 수면을 못 누른다',r&&r.no,r);await ev(()=>{const b=[...pending.children].pop();b.click()});await quit()}
- await one('stone',{});{let n=0;for(let k=0;k<160;k++){await W(80);n=await ev(()=>B?B.foes.filter(f=>sfx(f).stone).length:0);if(n)break}ck('석화: 하나가 굳는다',n==1,n)}await quit();
+ await one('stone',{});{let n=0;for(let k=0;k<160;k++){await W(80);n=await ev(()=>B?B.foes.filter(f=>sfx(f).stone).length:0);if(n)break}ck('석화: 하나가 굳는다',n==1,n);await W(350);await sh('b_stone2');await W(1500);await sh('b_stone3')}await quit();
  await one('healall',{});{let n=0;for(let k=0;k<160;k++){await W(80);n=await ev(()=>B?B.ft.filter(f=>/^\+/.test(f.t)).length:0);if(n)break}ck('전체 회복: 모두',n>=2,n)}await quit();
  {const r=await one('smash',{},10);ck('기력이 모자라면 못 누른다',r&&r.no,r);await ev(()=>{const b=[...pending.children].pop();b.click()});await quit()}
  // 5. 기력
