@@ -17,11 +17,12 @@ const on=()=>guest()&&!!ST40.a,out=k=>ST40.a.out(k);
 {const M=MAPS.ai_hill;M.ks39=K(['ak_fence','ak_post','ak_gnawed']);const cut=()=>did('w35')||!!(on()&&ST40.a.fx.cut&&ST40.a.Q()&&ST40.a.Q().id=='w35');for(let i=0;i<4;i++){const x=31.4+i*2.2,y=20-i*2.2;put(M,'ak_fence',x,y,150,{oy:10});M.fr[M.fr.length-1].hd=cut;put(M,'ak_gnawed',x-.9,y+.9,112,{oy:10});M.fr[M.fr.length-1].hd=()=>!cut();for(let q=-1;q<=1;q+=.5){const a=Math.round(x+q),b=Math.round(y-q);if(M.m[b]&&(M.m[b][a]===0||M.m[b][a]===1))M.m[b][a]=22}}}
 /* ----- 온이와 산들 ----- 풍경 곁에 서 있다. 이야기에서 다른 자리에 나와 있으면 마을에는 없다. 다 끝나면(w38) 함께 떠난다 */
 {const a=man(V,'fr_oni',21,17,async()=>{await talk(['온이: 바람은 없어도 하늘은 참 가깝다.'])}),b=man(V,'ai_sandeul',24,16,async()=>{await talk([did('w13')?'산들: 앉아 있는 것도 해 보니까 괜찮더라. 조금만!':'산들: 바람아, 바람아. 오늘도 안 부니?'])});a.hide=()=>!on()||did('w38')||out('fr_oni');b.hide=()=>!on()||did('w38')||!did('w11')||out('ai_sandeul')}
+T.N.ai_tailor.hide=()=>on()&&out('ai_tailor'); // 땅에 나와 있는 동안에는 거기서 만들기와 강화를 해 준다
 /* ----- 마을 사람의 인사 ----- 바람이 멎은 동안에는 풍경 소리 이야기를 하지 않는다 */
 {const say={ai_elder:'높새: 먼 길을 왔으니 푹 쉬다 가거라. 바람은 아직 늦잠을 자는구나.',ai_keeper:'소슬: 바람은 멎었지만 쉬어 갈 자리는 있어요. 잠깐 앉았다 가세요.',ai_kid:'팔랑: 바람개비가 안 돌아. 후 불어도 안 돌아!'};for(const k in say){const n=T.N[k],f0=n.f;n.f=async function(){if(!on()||did('w38'))return f0.apply(this,arguments);await talk([say[k]]);if(k=='ai_keeper'){healAll();snd('heal');await talk(['모두 기운을 되찾았다!']);save();hud()}}}}
 {const h0=T.hot;T.hot=()=>on()&&!did('w38')&&!ST40.a.fx.wind?.3:h0()}
 /* ----- 이야기 ----- */
-const E=ST40.mk({k:'a',D:WS40,p:'w2',may:guest,svc:/무두|보따리/,keep:()=>['h_fr_oni','h_ai_sandeul','kongbat_f','dungji_a']});
+const E=ST40.mk({k:'a',D:WS40,p:'w2',may:guest,svc:/무두|보따리/,field:/tailor/,keep:()=>['h_fr_oni','h_ai_sandeul','kongbat_f','dungji_a']});
 // 배: 바람 나루에서 불씨골과 돌바람으로 (손님만)
 T.sail=async auto=>{if(!guest())return false;if(auto){const P=E.leave&&E.leave();if(!P)return false;await flyTo(P.sail);return true}const e=did('w38')&&TR39.e?1:0;log('어디로 갈까?');const i=await choose([...(e?['뿌리터로 간다']:[]),'불씨골로 간다','돌바람 마을로 간다','더 있다 간다'])-e;if(i==-1)await flyTo(TR39.e.id,'');else if(i==0)await flyTo(TR39.f.id,'');else if(i==1)return false;else{S.x=S.fx=S.x-1}return true};
 E.op.w38=()=>setTimeout(()=>{if(mode=='map')toast('바람 나루에서 뿌리터까지 갈 수 있다',3200)},2600);

@@ -10,7 +10,7 @@ const SKOLD={big:'deadly',mega:'deadly',drain:'double',all:'sweep',storm:'sweep'
 // 옛 저장의 기술을 새 기술로. 전부터 키우던 펫이 있으면 기술서 네 권을 준다
 function skFix(){if(!SKL||!S||!S.fl)return;const all=[...(S.pets||[]),...(S.box||[])];for(const p of all){if(!Array.isArray(p.ls))p.ls=[];p.ls=[...new Set(p.ls.filter(k=>SKL[k]))].slice(0,4);if(p.xs){const k=SKOLD[p.xs[1]]||(String(p.xs[1]).startsWith('s_')?p.xs[1].slice(2):'');if(SKL[k]&&!p.ls.includes(k))p.ls.push(k);delete p.xs}delete p.so;if(!p.ls.length)delete p.ls;if(p.au&&!skHas(p,p.au))delete p.au}
  for(const[o,n]of[['bk_poison','bk_stun'],['bk_sleep','bk_stun'],['bk_brk','bk_mega']])if(S.inv[o]){S.inv[n]=(S.inv[n]||0)+S.inv[o];delete S.inv[o]}
- if(!S.fl.sk38){S.fl.sk38=1;if(all.some(p=>p.lv>=4)){for(const k of V38.skills.gift||[])S.inv[SKL[k].bk]=(S.inv[SKL[k].bk]||0)+1;S.fl.sk38=2}}}
+ if(!S.fl.sk38){S.fl.sk38=1;if(!S.fl.gl2/* 12-30 뒤의 새 게임은 옛 저장이 아니다 */&&all.some(p=>p.lv>=4)){for(const k of V38.skills.gift||[])S.inv[SKL[k].bk]=(S.inv[SKL[k].bk]||0)+1;S.fl.sk38=2}}}
 function skLearn(p,k){if(!Array.isArray(p.ls))p.ls=[];p.ls.push(k);S.fl.bkn=(S.fl.bkn|0)+1;snd('level')}
 {const u0=useItem;useItem=function(k,u){const I=ITEM[k]||{},key=I.book&&String(I.book[1]).slice(2);if(!SKL||!I.book||!SKL[key])return u0(k,u);if(u.hero)return'나루는 기술서로 배울 수 없다. 펫에게 쓰자.';const n=SKL[key].n;
  if(skHas(u,key))return`${nm(u)}${j(nm(u),'은','는')} 이미 「${n}」${j(n,'을','를')} 알고 있다.`;if((u.ls||[]).length>=SKMX)return`기술 칸이 꽉 찼다. 펫 창의 「기술」에서 하나를 잊은 뒤 쓰자.`;skLearn(u,key);S.inv[k]--;return`${nm(u)}${j(nm(u),'이','가')} 「${n}」${j(n,'을','를')} 배웠다! ${SKL[key].d}.`}}

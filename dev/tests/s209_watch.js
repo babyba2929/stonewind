@@ -7,7 +7,7 @@ module.exports=async(ev,p,W)=>{const E=process.env,EL=+(E.EL||1),AM=+(E.AQM||0),
   const put=(k,v)=>{if(P[k]===v)return;P[k]=v;if(v!=null&&v!=='')L.push([now(),k,v]);else if(v==='')L.push([now(),k,'(닫힘)'])};let lastWin='',lastAt=0;
   setInterval(()=>{try{const w=$('win'),wo=V(w),h=w.querySelector('h2');put('창',wo?(h?tx(h):w.querySelector('.rs38')?'결과':w.querySelector('.gotb')?'받은 것':'이름 없음 '+tx(w)):P['창']==null?null:'');
    for(const[k,s]of[['작은보상','#got38'],['큰보상','#bg39'],['신청','#lf38'],['등급카드','#gd5'],['알림','#toast'],['알림2','#ts38'],['메뉴','#menu'],['장면','#fr39.on'],['새게임','#nw38']]){const e=document.querySelector(s);put(k,V(e)?(k=='새게임'?'보임':tx(e)):P[k]==null?null:'')}
-   put('대화',pending&&!B&&V($('dlg'))?tx($('log')):P['대화']==null?null:'');put('할 일',S&&S.hero?goal():null);put('땅',S.map);put('전투',B?'전투':P['전투']==null?null:'');put('자동',AQ.on?'켬':P['자동']==null?null:'끔');
+   put('대화',pending&&!B&&V($('dlg'))?tx($('log')):P['대화']==null?null:'');put('할 일',S&&S.hero?goal():null);put('땅',S.map);put('전투',B?'전투':P['전투']==null?null:'');put('자동',AQ.on?'켬'+(AQ.job?' '+AQ.job:''):P['자동']==null?null:'끔');
    // 겹침
    const O=['#got38','#bg39','#lf38','#gd5'].filter(s=>V(document.querySelector(s))),bad=[];if(O.length>1)bad.push('겹침 '+O.join('+'));if(wo&&(O.includes('#bg39')||O.includes('#lf38')||O.includes('#got38')))bad.push('창 위에 '+O.join('+')+' / '+P['창']);if(!$('menu').hidden&&wo)bad.push('메뉴와 창');if(P['대화']&&wo&&!w.closest('.x'))bad.push('대화와 창 '+P['창']);put('!!',bad.length?bad.join(', '):P['!!']==null?null:'')}catch(e){L.push([now(),'오류',e.message])}},40);
   window.addEventListener('error',e=>L.push([now(),'오류',e.message]))});
