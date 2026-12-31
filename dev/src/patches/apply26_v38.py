@@ -554,7 +554,7 @@ one("delete S.enh[(o.T=='wep'?'w_':'a_')+o.k]", "delete S.enh[EK39[o.T]+o.k]")
 # 대화창과 자동 진행 (v38_dlg.js, 12-30): 글을 꾸미고, 읽을 시간을 한곳에서 재고, 져도 꺼지지 않게
 one("L.textContent='';L.append(p);L.scrollTop=0;$('dlg').hidden=false};", "L.textContent='';L.append(p);L.scrollTop=0;dlgSkin(m?m[1]:'',p);$('dlg').hidden=false};")
 one("Math.min(AQV.readMax||3800,(AQV.read||900)+n*(AQV.char||42)))}return p}}", "aqRead(n))}return p}}\nfunction aqRead(n=($('log').innerText||'').length){return Math.max(AQV.readMin||1500,Math.min(AQV.readMax||3000,(AQV.read||900)+n*(AQV.char||42)))}")
-one("if(AQ.on&&r=='lose'&&!o.test){", "if(AQ.on&&r=='lose'&&!o.test)aqLose(b);else if(0){")
+one("if(AQ.on&&r=='lose'&&!o.test){", "if(AQ.on&&r=='lose'&&!o.test)aqLose(b||o.duel);else if(0){")
 one("{AQ.rest=1;AQ.nx=tm+(AQV.rest||2600);AUTO.go=0;toast('잠깐 자리를 펴고 쉰다…',2200);return}", "{healAll();hud()}")
 # 첫 투구와 첫 신발은 이야기에서 받는다 (v38_gear.js)
 one("비늘갑옷과 스톤 300개를 받았다!", "비늘갑옷, 뿔 가죽 투구, 스톤 300개를 받았다!")
@@ -587,6 +587,8 @@ one("if(B.won){CA='victory';CAT=tm-B.won}", "if(B.won&&B.chr){CA='victory';CAT=t
 one("CA=dd?'death':B.won&&!foe?'victory'", "CA=dd?'death':B.won&&B.chr&&!foe?'victory'")
 one("!dd&&!(B.won&&!foe)", "!dd&&!(B.won&&B.chr&&!foe)")
 one("dd,!!B.won&&!foe)", "dd,!!(B.won&&B.chr)&&!foe)")
+# 이야기의 사냥꾼(hk)은 져도 사라지지 않고 무릎을 꿇은 채 남는다 (v38_fire2.js)
+one("const up=f=>f.hp>0||cmOf(f)||", "const up=f=>f.hp>0||f.hk||cmOf(f)||")
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from elem_text import elem_text
 s = elem_text(s)

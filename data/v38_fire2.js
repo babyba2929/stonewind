@@ -5,8 +5,12 @@
    ask 맡길 때, g 할 일, end 끝날 때, after 끝난 뒤의 장면, op 열리는 것, rw 상, back:0 돌아가지 않고 그 자리에서 끝난다
    at: [땅, 자리 0~1, [글], 싸움]  싸움: {f 짐승들, n 이름}
    땅: fr_vil 불씨골, fr_ash 잿빛 들(끝이 재언덕), fr_wood 숯잎숲, fr_spring 데운샘골, fr_river 붉은내, fr_roar 울림굴, fr_heart 화산의 심장 */
-window.FS40={xp:.6,made:'f14',
+window.FS40={xp:.6,made:'f15',
 pos:{f12:[[26,27],[22,28],[17,13]],f13:[[19,22]]},
+// 그 자리에 나와 있는 사람 [사람, 옆 칸, 아래 칸]. 첫째가 상대다
+cast:{f15:[['fr_garam_m',0,0],['fr_keeper',-2,1]]},
+// 끝나는 글의 몇째 줄 앞에서 무엇이 바뀌나: 재 자루가 넘어지고, 재 가면이 떠난 자리에 돌그릇이 남는다
+scene:{f15:[[1,'prop','fw_sack',74,1,1],[5,'gone'],[5,'prop','fw_bowl',58,0,0]]},
 maps:{ // 새로 만들 땅. t 는 나오는 짐승과 비율
  fr_wood:{n:'숯잎숲',lv:[11,16],t:[['dotoram_f',5],['bamtol_f',4],['bamnun_f',4],['neurit_f',3],['ember',3],['sutneogul_f',2]]},
  fr_spring:{n:'데운샘골',lv:[17,20],t:[['gaegol_f',5],['jogaesudal_f',4],['mungsil_f',4],['dodomong_f',3],['emberhorn',2]]},

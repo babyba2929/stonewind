@@ -10,10 +10,10 @@ const TR39=window.TR39={},FR39=window.FR39={},myT=()=>S&&S.fl&&TR39[S.fl.tr]||nu
 FR39.on=trOn;FR39.s=()=>trOn()?S.fl.f0|0:9;
 if(LAND&&W34.ok){
 /* ----- 부족 올리기: 그림 이름, 땅과 사람을 만드는 도구 ----- */
-globalThis.trMk=T=>{TR39[T.k]=T;T.N={};const Z=T.Z,P=T.P,D=T.D,o_='o_'+T.p+'_';
+globalThis.trMk=T=>{TR39[T.k]=T;T.N={};const Z0=Object.keys(T.Z),P0=Object.keys(T.P),Z=Object.assign(T.Z,T.Z2),P=Object.assign(T.P,T.P2),D=T.D,o_='o_'+T.p+'_'; // Z2, P2: 이야기가 나아가면 쓰는 그림. 마을에 들어올 때 받지 않고 쓸 때 받는다(v38_fire2.js)
  for(const k in Z){const n=o_+k;AT[n]=AT.o_boulder;OBJN[n]=T.vil+' '+k;REFH[n]=Z[k][1]}
  for(const k in P){NPC0[k]=P[k][0];for(const n in AT)if(n.startsWith('h_elder_'))AT['h_'+k+n.slice(7)]=AT[n];REFH['h_'+k]=refH('h_elder')*P[k][1]}
- T.ks=Object.keys(Z).map(k=>o_+k).concat(Object.keys(P).map(k=>'h_'+k),T.pet);
+ T.ks=Z0.map(k=>o_+k).concat(P0.map(k=>'h_'+k),T.pet);
  return{mk0:(id,o)=>{const z=D.zones[id],M=MAPS[id]={fr39:T.k,lock:()=>frAt()!==T,npcs:[],exits:[],fr:[],mix:.62,...T.base,...o};if(z){const t=z.t.filter(e=>SP[e[0]]);M.n=z.n;M.enc={t:t.map(e=>[...e]),lv:[...z.lv],n:[...z.n0],rows:['front','mixed']};ENC0[id]=t.map(e=>[...e])}return M},
   put:(M,k,x,y,w,o={})=>{const r=o.r;if(r)for(let b=0;b<M.m.length;b++)for(let a=0;a<M.m[0].length;a++)if((a-x)**2+(b-y)**2<=r*r)M.m[b][a]=22;M.fr.push({k:o_+k,x,y,s:w/Z[k][0],w,h:Z[k][1]*w/Z[k][0],oy:o.oy!=null?o.oy:r?r*22:4,fl:!!o.fl,gl:o.gl,dd:o.dd||0})},
   man:(M,k,x,y,f)=>{const n={x,y,n:P[k][0],p:{k,...T.doll},f,v34:k};M.npcs.push(n);T.N[k]=n;return n},

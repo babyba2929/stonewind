@@ -1,10 +1,10 @@
-// 불의 부족 큰 이야기 1장 앞 넷: 화롱에게 알린 뒤 자동으로 f14 까지. 누르는 것은 퀘스트 칸 한 번. 화면은 /tmp/sw/f2_*.png. K=3 이면 세 배로 빠르게
+// 불의 부족 큰 이야기 1장: 화롱에게 알린 뒤 자동으로 f15 까지. 누르는 것은 퀘스트 칸 한 번. 화면은 /tmp/sw/f2_*.png. K=3 이면 세 배로 빠르게
 const L=require('./story_lib.js');
 module.exports=async(ev,p,W)=>{const bad=[],ck=(n,v,x='')=>{console.log(v?'  좋음':'  나쁨',n,x);if(!v)bad.push(n)},sh=n=>p.screenshot({path:`/tmp/sw/f2_${n}.png`});
  await L.start(ev,W);await sh('0');const seen={};
- const r=await L.auto(ev,p,W,{until:'S.fl.f2>=4&&mode=="map"',see:async s=>{const k=s.q.slice(0,3)+s.s;if(/^f1/.test(k)&&!seen[k]&&s.dlg){seen[k]=1;await sh(k)}}});
- ck('자동으로 f14 까지',!r.stuck);ck('퀘스트 칸을 한 번만 눌렀다',r.tap<=1,r.tap);const b=r.filter(q=>q[2]=='win'||q[2]=='lose');ck('진 적 없음',!b.some(q=>q[2]=='lose'),b.length+'번 싸움');
- await W(600);ck('끝에서 알리고 멈춘다',await ev(()=>!AQ.on)&&r.concat(await ev(()=>__b)).some(q=>q[0]=='멈춤'&&/곧 이어진다/.test(q[1])));await sh('end');
+ const r=await L.auto(ev,p,W,{until:'S.fl.f2>=5&&mode=="map"',see:async s=>{const k=s.q.slice(0,3)+s.s;if(/^f1/.test(k)&&!seen[k]&&s.dlg){seen[k]=1;await sh(k)}}});
+ ck('자동으로 f15 까지',!r.stuck);ck('퀘스트 칸을 한 번만 눌렀다',r.tap<=1,r.tap);const b=r.filter(q=>q[2]=='win'||q[2]=='lose');ck('진 적 없음',!b.some(q=>q[2]=='lose'),b.length+'번 싸움');
+ await W(600);if(!await ev(()=>!!ST40.f.Q()))ck('끝에서 알리고 멈춘다',await ev(()=>!AQ.on)&&r.concat(await ev(()=>__b)).some(q=>q[0]=='멈춤'&&/곧 이어진다/.test(q[1])));await sh('end');
  ck('불의 땅에 있는 동안 마을 이동을 먼저 열지 않는다',!await ev(()=>!!(S.fl.mo||{}).fly));
  // 자리: 모두 걸어서 닿는다
  const far=await ev(()=>ST40.f.OB.filter(([x,k,n])=>{const m=Object.keys(MAPS).find(m=>MAPS[m].npcs.includes(n)),M=MAPS[m],e=M.exits[0],m0=S.map,x0=S.x,y0=S.y;S.map=m;S.x=e.x;S.y=e.y;const r=aqPath(M,n.x,n.y,1);S.map=m0;S.x=x0;S.y=y0;return!r}).map(q=>q[2].v34));ck('자리마다 걸어서 닿는다',!far.length,far.join());
