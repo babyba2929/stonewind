@@ -1,8 +1,8 @@
 # GPT 그림 요청 v36: 반지 (2026-12-31)
 
-**부탁함. 아직 안 왔다.** 그림 3장(반지 여덟 개 한 장, 효과 둘). 쓰임은 `기획_반지.md`. 묶음은 `python3 dev/tools/make_gptreq36.py <zip>`. 직접 넣은 18종은 묶음에 없다.
+**왔다(12-31 23:51). 3장 모두 쓴다.** 원본 `dev/art_src/v36/`, 견본 `보기.webp`. 넣기: `python3 dev/tools/art_v36/cut.py dev/art_src/v36 ext/ui` → `ring_<heal, smash, sweep, mirror, sleep, stone, healall>.png` 와 `item_ring.png`(빈칸) 192×192, `fx2_stone.webp`, `fx2_mirror.webp` 1024×512(256 칸 여덟, 발밑이 칸 아래 한가운데).
 
-받으면 `dev/art_src/v36/` 에 원본을 넣고 오린다: 반지는 `ext/ui/ring_<키>.png`(heal, smash, sweep, mirror, sleep, stone, healall)와 `item_ring.png` 192×192, 효과는 `ext/ui/fx2_stone.webp`, `fx2_mirror.webp` 1024×512.
+그림 3장(반지 여덟 개 한 장, 효과 둘). 쓰임은 `기획_반지.md`. 묶음은 `dev/tools/make_gptreq36.py` 가 만들었다. 직접 넣은 18종은 묶음에 없다.
 
 ```
 붙인 ZIP을 풀고 지시서.txt 를 끝까지 읽은 뒤, 거기 적힌 대로 그림 3장을 차례대로 그려줘. 나한테 묻지 말고 끝까지 해. 한도에 걸리면 된 것만 stonewind_rings.zip 으로 주고 남은 번호를 알려줘. 내가 「계속」이라고 하면 이어서 해.
