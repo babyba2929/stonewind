@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2027-01-01 02:54 KST';window.__FILES='37ca49f245'</script>
+<script>window.__BUILD='2027-01-01 03:09 KST';window.__FILES='637eaa752a'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -339,6 +339,7 @@ button.hbtn .mdot{position:absolute;right:-3px;top:-3px}
 <script src="data/v38_fire2.js"></script>
 <script src="data/v38_water.js"></script>
 <script src="data/v38_earth.js"></script>
+<script src="data/v38_earth2.js"></script>
 <script src="data/v38_wind.js"></script>
 <script src="data/v38_wind2.js"></script>
 <script src="data/art.default.js"></script>
@@ -7634,6 +7635,8 @@ if(EAD&&window.TR39&&window.trMk&&LAND&&W34.ok){
 const T={k:'e',id:'earth',p:'ea',el:'땅',nm:'땅의 부족',vil:EAD.vil,vm:'ea_vil',land:'뿌리의 땅',D:EAD,pet:EAD.pet,home:[27,27],fly:[20,24],lose:[23,21],lost:'정신을 차려 보니 큰 나무 아래였다. 스톤을 조금 잃어버렸다.',by:'굴길을 지나 돌바람 대륙으로',z1:'ea_hill',z2:'ea_vale',sm:'옹이',maps:['ea_vil','ea_hill','ea_vale','ea_cave','ea_cave2'],base:{gr:'#c9ae62',gr2:'#b99c50',pc:'#e0bf8a',bgm:'grass',tx:['grass','dirt','cpath','water'],c22:'#8f7a3e',bg39:'#3a2c14'},doll:{skin:'#e8b58a',fur:'#a8793f',spot:'#e8c878',hair:'#4a3424'},
  glow:'255,214,120',veil:'radial-gradient(ellipse at 50% 60%,#e8c060 0%,#8a6424 48%,#2c1c08 100%)',rdy:[1,3,7,8],
  Z:{bigtree:[671,496],chief:[586,488],gate:[629,397],tunnel:[680,401],smith:[587,463],store:[611,464],inn:[583,477],pen:[616,469],tree:[362,319],sapling:[219,278],mush:[278,324],mushes:[289,197],root:[476,209],rock:[301,190],acorn:[297,272],bush:[419,245],lamp:[301,312]},
+ Z2:{es_store:[289,305],es_basket:[294,240],es_mark:[206,308],es_prop:[384,249],es_prop2:[401,203],es_planks:[430,199],es_first:[217,216],es_sprout:[188,177],es_young:[267,297],el_mound:[414,245],el_paw:[408,250],el_pool:[420,256],el_roots:[427,247],el_scratch:[424,263],el_heap:[422,244],el_channel:[427,260],el_bed:[415,259],el_dry:[417,252],eb_leaf:[445,295],eb_branch:[464,269],eb_nest:[420,273],eb_acorn:[409,298],eb_shelf:[360,303],eb_step:[476,260],eb_stump:[414,287],eb_stump2:[414,267],eb_tied:[473,286]},
+ P2:{ea_dodam:['도담',1.14],fr_oni:['불지기 온이',.97],ai_sandeul:['소식꾼 산들',.98],ai_byeori:['벼리',1],fr_garam:['가람',1.03],fr_maru:['마루',1.12],fr_maru_m:['마루',1.12]}, // 손님의 이야기에 쓰는 것 (v38_earth2.js)
  P:{ea_elder:['족장 아름',1.1],ea_smithw:['장인 옹이',1],ea_keeper:['씨앗지기 새움',1.1],ea_trader:['상인 광주리',1],ea_kid:['꼬마 토리',.84]},
  tx:{ea_vil:['ea_leaf','ea_moss','ea_path','ea_moss'],ea_hill:['ea_leaf','ea_moss','ea_path','ea_moss'],ea_vale:['ea_moss','ea_leaf','ea_path','ea_moss'],ea_cave:['ea_cave','ea_cave','ea_cpath','ea_cave'],ea_cave2:['ea_cave','ea_cpath','ea_cpath','ea_cave']},tex:['ea_leaf','ea_moss','ea_path','ea_cave','ea_cpath','ea_plank','ea_post.png','rock.png'],
  bt:[['rock',84],['mushes',92],['tree',170],['bush',96],['acorn',88],['root',130],['mush',110],['rock',74],['sapling',84]],
@@ -8249,6 +8252,46 @@ Object.defineProperty(SP,'gureum',{enumerable:false,value:{...SP.mungsil_a,n:'�
  {const p0=person;person=function(c,x,y,dir,t,p,...r){const k=p&&{fr_oni:'oni',ai_sandeul:'sandeul'}[p.k];if(k&&fx.ok&&c===g&&!B&&S.map=='ai_ridge'){ST40.sheet(T,k);if(ST40.has(k)){c.fillStyle='rgba(0,0,0,.24)';el(c,x,y,17,7);ST40.man8(c,k,x,y,1,0,1);return}}return p0(c,x,y,dir,t,p,...r)}}}
 }
 
+/* 땅의 땅 넓히기: 몽글밭과 햇가지. 할 일 17, 18 에서 만든다 */
+
+/* ---------- 땅의 부족: 손님의 큰 이야기 (45~60레벨, 2027-01-01) ----------
+   바람의 부족 이야기를 끝낸 저장(w38 뒤)이 배로 뿌리터에 오면 e11 부터 이어진다. 땅에서 태어난 저장에는 나오지 않는다. 엔진은 v38_fire2.js 의 ST40, 글과 상은 data/v38_earth2.js, 설명은 dev/docs/기획_땅부족.md
+   손님일 때만 달라지는 것: 땅마다의 짐승과 레벨(ES40.maps), 골짜기와 굴의 문, 마을 사람의 인사, 온이와 산들과 도담, 씨앗 바구니와 발판
+   저장: S.fl.e2 몇째 이야기, e2s, e2p, e2x, e2r (불의 f2… 와 같은 뜻) */
+if(TR39.e&&TR39.e.tool&&window.ES40&&ST40.a){
+const T=TR39.e,{put,man}=T.tool,guest=()=>ST40.did('a','w38'),did=id=>ST40.did('e',id),V=MAPS.ea_vil,{dyn,K,clear}=landKit(T,'e2'),C=20,vp=(h,v)=>[C+(v+h)/2,C+(v-h)/2];
+T.fig={oni:'fr_oni',sandeul:'ai_sandeul',byeori:'ai_byeori',garam:'fr_garam',maru:'fr_maru',maru_m:'fr_maru_m'}; // 다른 부족에서 온 사람은 그쪽 그림을 쓴다
+/* ----- 짐승 ----- 손님에게는 그 땅의 짐승과 레벨이 다르다. 태어난 저장은 그대로 */
+for(const k in ES40.maps){const M=MAPS[k],q=ES40.maps[k];if(!M||!M.enc||M.tx2)continue;/* 새 땅은 손님만 간다 */const own=M.enc,t=q.t.filter(e=>SP[e[0]]).map(e=>[...e]),g={lv:q.lv,n:q.n0||[1,3],rows:own.rows,get t(){return t},set t(v){}};Object.defineProperty(M,'enc',{configurable:true,enumerable:true,get:()=>guest()?g:own,set(){}})}
+{const M=MAPS.ea_hill;let v=M.xp38;Object.defineProperty(M,'xp38',{configurable:true,enumerable:true,get:()=>guest()?1:v,set(q){v=q}})} // 첫 사냥터의 덤 경험치도 태어난 저장만
+for(const k in ES40.maps){const own=TOUGH[k],t={hp:ES40.tw[0],atk:ES40.tw[1],up:99,max:0};Object.defineProperty(TOUGH,k,{configurable:true,enumerable:true,get:()=>guest()?t:own,set(){}})} // 야생 짐승의 세기
+/* ----- 문 ----- */
+{const gate=(m,to,id,msg)=>{const e=MAPS[m].exits.find(e=>e.to==to),k0=e.lk,m0=e.msg;e.lk=()=>(!k0||k0())&&(!guest()||did(id));Object.defineProperty(e,'msg',{get:()=>guest()?msg:m0})};
+ gate('ea_hill','ea_vale','e15','골짜기로 건너가는 뿌리 다리 앞이다. 아직 갈 일이 없다.');gate('ea_vale','ea_cave','e24','굴 앞이 조용하다. 아직 들어갈 일이 없다.');gate('ea_cave','ea_cave2','e26','굴 안쪽에서 흙이 우르르 쏟아진다. 아직 들어갈 수 없다.');const o0=T.open;T.open=k=>o0(k)&&(!guest()||(k=='ea_vale'?did('e15'):k=='ea_cave'?did('e24'):k=='ea_cave2'?did('e26'):1))}
+const on=()=>guest()&&!!ST40.e,out=k=>ST40.e.out(k),fx=()=>ST40.e?ST40.e.fx:{};
+/* ----- 뿌리터의 물건 ----- 씨앗 곳간은 누구에게나 보인다. 나머지는 손님에게만 */
+{const P=(k,h,v,w,o,f)=>{const[x,y]=vp(h,v);put(V,k,x,y,w,o);if(f)V.fr[V.fr.length-1].hd=()=>!f()};V.ks39=K(['es_store','es_basket','es_planks','es_mark']);
+ P('es_store',5.9,.7,126,{r:.6,oy:10});P('es_basket',3.7,.9,46,{oy:4},on);P('es_planks',2,12,126,{oy:8,dd:-.6},()=>on()&&!did('e17')&&!fx().mark);P('es_mark',2.4,11.4,40,{oy:4},()=>on()&&(did('e17')||!!fx().mark))}
+// 도토리 언덕: 기운 받침대(e13 에서 고친다), 도담이 꽂아 둔 붉은 표시들(e17 뒤)
+{const M=MAPS.ea_hill,p=ST40.spot('ea_hill',.2);M.ks39=K(['es_prop','es_prop2','es_mark']);if(p){const e=dyn(M,p[0]-.8,p[1]-2,()=>[did('e13')||fx().prop?'es_prop2':'es_prop',128],{oy:8});e.hd=()=>!on()}
+ clear(MAPS.ea_vale,8,9,3.2);/* e16 의 온이가 큰 버섯에 가리지 않게 */const w=M.m[0].length;let n=0;for(let i=0;i<240&&n<26;i++){const x=Math.round(3+hash(i,31)*(w-6)),y=Math.round(3+hash(i,47)*22);if(M.m[y]?.[x]!==0||x<20&&y>14)continue;n++;put(M,'es_mark',x+hash(i,3)*.5-.25,y,34+hash(i,5)*8,{oy:4,fl:i%2==0});M.fr[M.fr.length-1].hd=()=>!(on()&&did('e17'))}}
+/* ----- 온이와 산들, 도담 ----- 이야기에서 다른 자리에 나와 있으면 마을에는 없다. 다 끝나면(e38) 함께 떠난다 */
+{const a=man(V,'fr_oni',26,30,async()=>{await talk(['온이: 저게 전부 나무 한 그루라니, 봐도 봐도 안 믿겨.'])}),b=man(V,'ai_sandeul',29,25,async()=>{await talk(['산들: 꼭대기까지 올라가 보고 싶다!'])}),c=man(V,'ea_dodam',25,20,async()=>{await talk([did('e18')?'도담: …오늘은 콩굴이가 더 많이 팠어.':'도담: …응. 발밑 조심해.'])});
+ a.hide=()=>!on()||did('e38')||out('fr_oni');b.hide=()=>!on()||did('e38')||out('ai_sandeul');c.hide=()=>!on()||did('e38')||out('ea_dodam')}
+// 콩굴이: 도담 곁에 붙어 다니는 작은 땅꼬마
+{const p0=person;person=function(c,x,y,dir,t,p,...r){if(c===g&&!B&&p&&p.k=='ea_dodam'){if(!CUST0.ttangkko_e)extNeed('ttangkko_e');else mon(c,'ttangkko_e',x-24,y+6,.5,1,t)}return p0(c,x,y,dir,t,p,...r)}}
+/* ----- 마을 사람의 인사 ----- */
+{const heal=async()=>{healAll();snd('heal');await talk(['나무 그늘에서 쉬고 모두 기운을 되찾았다!']);save();hud()},say={ea_elder:'아름: 먼 길을 왔으니 큰 나무 그늘에서 푹 쉬다 가거라.',ea_keeper:'새움: 씨앗에서 눈을 뗄 수가 없네요. 그늘에서 쉬었다 가세요.',ea_kid:'토리: 쉿! 땅에 귀를 대 봐. 뭐가 쿵쿵거려.'};
+ for(const k in say){const n=T.N[k],f0=n.f;n.f=async function(){if(!on())return f0.apply(this,arguments);await talk(did('e38')&&ES40.later[n.n]||[say[k]]);if(k=='ea_keeper')await heal()}}
+ let sd={};for(const k of['ea_smithw','ea_trader']){const n=T.N[k],f0=n.f;n.f=async function(){if(on()&&did('e38')&&sd[k]!=today()){sd[k]=today();await talk(ES40.later[n.n])}return f0.apply(this,arguments)}}}
+/* ----- 이야기 ----- */
+const E=ST40.mk({k:'e',D:ES40,p:'e2',may:guest,svc:/옹이|광주리/,keep:()=>['h_fr_oni','h_ai_sandeul','h_ea_dodam','kongbat_f','dungji_a','ttangkko_e']});
+// 굴길: 뿌리터에서 바람재, 불씨골, 돌바람으로 (손님만)
+T.sail=async auto=>{if(!guest())return false;if(auto){const P=E.leave&&E.leave();if(!P)return false;await flyTo(P.sail);return true}log('어디로 갈까?');const i=await choose(['바람재로 간다','불씨골로 간다','돌바람 마을로 간다','더 있다 간다']);if(i==0)await flyTo(TR39.a.id,'');else if(i==1)await flyTo(TR39.f.id,'');else if(i==2)return false;else{S.x=S.fx=S.x-1}return true};
+// 바람의 부족 이야기가 끝나면 다음 할 일은 배를 타고 뿌리터로 가는 것
+ST40.a.leave=()=>guest()&&E.Q()?{to:T.N.fr_oni,txt:'배를 타고 뿌리터로 가기',gt:'배를 타고 뿌리터로 가기',sail:T.id,mk:[]}:null;
+}
+
 /* ---------- 수동 전투: 한 번 누른 「공격」을 기억하기 (12-30, 사용자 요청) ----------
    캐릭터와 펫에게 「공격」을 누르고 상대를 고르면, 다음 턴부터는 「공격」이 이미 눌린 채로 시작한다. 상대만 누르면 된다(상대는 언제나 직접 누른다)
    - 다른 명령 단추도 그대로 보인다. 방어, 기술, 포획 따위를 누르면 바로 그 명령이고, 그다음 턴은 다시 처음처럼 고른다. 기억하는 것은 공격뿐이다. 기술 목록에서 「뒤로」 나온 것은 바꾼 것으로 치지 않는다(M.bk)
@@ -8665,7 +8708,7 @@ const DLGM=mkC(1,1).getContext('2d');
 function dlgPages(t){t=hnm(String(t));const m=/^([가-힣 ]{1,8}): ([^]*)$/.exec(t),nm=m?m[1]+': ':'',body=m?m[2]:t,small=$('ui').clientHeight<=360,w=dlgW()-(m?(small?64:72)+14+12:18)-40-10;DLGM.font=`400 ${small?17:18}px Jua,sans-serif`;
  // 한 덩어리가 몇 줄인가 (낱말 사이에서만 줄을 바꾼다)
  const rows=s=>{let n=0;for(const L of s.split('\n')){let x='';n++;for(const k of L.split(' ')){const y=x?x+' '+k:k;if(DLGM.measureText(y).width>w&&x){n++;x=k}else x=y}}return n},out=[];let cur='';const push=()=>{if(cur.trim())out.push(cur.trim());cur=''};
- for(const L of body.split('\n')){for(const s of L.match(/[^.!?…]+(?:[.!?…]+[」』)"']*|$)\s*/g)||[L]){if(rows((cur+s).trim())<=2){cur+=s;continue}push();if(rows(s.trim())<=2){cur=s;continue}for(const k of s.trim().split(' ')){if(rows(cur?cur.trim()+' '+k:k)>2)push();cur=cur?cur.trimEnd()+' '+k:k}cur+=' '}if(cur)cur=rows(cur.trim()+'\nㄱ')<=2?cur.trim()+'\n':(push(),'')}push();
+ for(const L of body.split('\n')){for(const s of L.match(/…*[^.!?…]+(?:[.!?…]+[」』)"']*|$)\s*/g)||[L]){if(rows((cur+s).trim())<=2){cur+=s;continue}push();if(rows(s.trim())<=2){cur=s;continue}for(const k of s.trim().split(' ')){if(rows(cur?cur.trim()+' '+k:k)>2)push();cur=cur?cur.trimEnd()+' '+k:k}cur+=' '}if(cur)cur=rows(cur.trim()+'\nㄱ')<=2?cur.trim()+'\n':(push(),'')}push();
  return out.length?out.map(s=>nm+s):[t]}
 // 말하는 이가 없는 한 줄짜리 알림
 const dlgNote=t=>!/^[가-힣 ]{1,14}: /.test(t)&&!t.includes('\n')&&t.length<=74&&/(자|되찾았다)[.!…]?(\s*\([^()]*\))?$/.test(t);
