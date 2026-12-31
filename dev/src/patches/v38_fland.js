@@ -2,15 +2,18 @@
    잿빛 들 북서쪽 → fr_wood 숯잎숲(11~16) → fr_spring 데운샘골(17~20) → fr_river 붉은내(22~24) → fr_roar 울림굴(25~28) → fr_heart 화산의 심장(28~30)
    그림과 바닥은 그 땅이나 바로 옆 땅에 있을 때만 받는다: M.ks39 그림, M.tex39 바닥, M.tx2 다 받은 뒤에 까는 바닥 (받기 전에는 M.tx). FR39.land(땅) 이 받는다
    이야기에 따라 모습이 바뀌는 것은 dyn: 식은 샘이 다시 데워지고(f28 뒤), 재를 턴 나무가 붉어진다(f24 뒤 몇 그루, 불메가 잠든 f3a 뒤 모두) */
-if(FRD&&window.FS40&&TR39.f&&TR39.f.tool){
-const T=TR39.f,{mk0,put,way}=T.tool,did=id=>!!(window.ST40&&ST40.did('f',id)),hs=(x,y)=>{const v=Math.sin(x*127.1+y*311.7)*43758.5453;return v-Math.floor(v)},K=L=>L.map(k=>'o_fr_'+k);
-for(const k in FS40.maps)FRD.zones[k]={n0:[1,3],...FS40.maps[k]};
+// 넓힌 땅을 만드는 도구 (불과 바람이 함께 쓴다). key 는 이야기가 어디까지 왔는지 적힌 저장 이름
+globalThis.landKit=(T,key)=>{const{put}=T.tool,hs=(x,y)=>{const v=Math.sin(x*127.1+y*311.7)*43758.5453;return v-Math.floor(v)};
 // 이야기에 따라 그림이 바뀌는 물건. f 는 지금의 [무엇, 너비]. r 은 막는 넓이
-const dyn=(M,x,y,f,o)=>{put(M,f()[0],x,y,f()[1],o);const e=M.fr[M.fr.length-1],Z=T.Z;for(const[n,g]of Object.entries({k:q=>'o_fr_'+q[0],s:q=>q[1]/Z[q[0]][0],w:q=>q[1],h:q=>Z[q[0]][1]*q[1]/Z[q[0]][0]}))Object.defineProperty(e,n,{enumerable:true,configurable:true,get:()=>g(f())});return e};
+const dyn=(M,x,y,f,o)=>{put(M,f()[0],x,y,f()[1],o);const e=M.fr[M.fr.length-1],Z=T.Z;for(const[n,g]of Object.entries({k:q=>'o_'+T.p+'_'+q[0],s:q=>q[1]/Z[q[0]][0],w:q=>q[1],h:q=>Z[q[0]][1]*q[1]/Z[q[0]][0]}))Object.defineProperty(e,n,{enumerable:true,configurable:true,get:()=>g(f())});return e};
 const deco=(M,L,p=.045)=>{const w=M.m[0].length;for(let y=1;y<M.m.length-1;y++)for(let x=1;x<w-1;x++){const h=hs(x+.3,y+.7);if(M.m[y][x]===0&&h<p&&![[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>M.m[y+b][x+a]==3)){const[k,s]=L[Math.floor(h/p*L.length)];put(M,k,x+(hs(y,x)-.5)*.5,y,s,{dd:-.4})}}},clear=(M,x,y,r)=>{for(let b=0;b<M.m.length;b++)for(let a=0;a<M.m[0].length;a++)if((a-x)**2+(b-y)**2<=r*r&&M.m[b][a]==1&&a&&b&&a<M.m[0].length-1&&b<M.m.length-1)M.m[b][a]=0};
 // 자리마다 무엇이 서 있나. 한 번 정해 적어 두고 이야기가 나아가 모습이 바뀔 때만 다시 정한다
 // 아래쪽 가장자리와 길 바로 앞(화면에서 길의 아래)에는 낮은 것만 둔다. 큰 나무를 두면 걷는 사람이 가려진다
-const pickW=(rim,inn,low,edge)=>{const C=new Map;let k0='';return(h,M,x,y)=>{const st=S&&S.fl?S.fl.f2|0:0;if(st!==k0){k0=st;C.clear()}const k=y*99+x;let v=C.get(k);if(!v){const w=M.m[0].length,e=M.m.length,q=hs(x,y),R=x<=0||y<=0||x>=w-1||y>=e-1,p=(a,b)=>M.m[b]?.[a]==4;v=R?x>=w-1||y>=e-1?edge(q):rim(q,x,y):[1,2,3,4].some(i=>p(x-i,y-i)||p(x-i+1,y-i)||p(x-i,y-i+1))?low(q):inn(q,x,y);C.set(k,v)}return v}};
+const pickW=(rim,inn,low,edge)=>{const C=new Map;let k0='';return(h,M,x,y)=>{const st=S&&S.fl?S.fl[key]|0:0;if(st!==k0){k0=st;C.clear()}const k=y*99+x;let v=C.get(k);if(!v){const w=M.m[0].length,e=M.m.length,q=hs(x,y),R=x<=0||y<=0||x>=w-1||y>=e-1,p=(a,b)=>M.m[b]?.[a]==4;v=R?x>=w-1||y>=e-1?edge(q):rim(q,x,y):[1,2,3,4].some(i=>p(x-i,y-i)||p(x-i+1,y-i)||p(x-i,y-i+1))?low(q):inn(q,x,y);C.set(k,v)}return v}};
+return{dyn,deco,clear,pickW,hs,K:L=>L.map(k=>'o_'+T.p+'_'+k)}};
+if(FRD&&window.FS40&&TR39.f&&TR39.f.tool){
+const T=TR39.f,{mk0,put,way}=T.tool,did=id=>!!(window.ST40&&ST40.did('f',id)),{dyn,deco,clear,pickW,hs,K}=landKit(T,'f2');
+for(const k in FS40.maps)FRD.zones[k]={n0:[1,3],...FS40.maps[k]};
 /* ----- 숯잎숲 ----- 까만 재를 뒤집어쓴 숲. 바위 밑에 짐승들이 자는 굴, 안쪽에 쓰러진 큰 나무 */
 {const RED=[[15,9],[26,23],[29,13]],all=()=>did('f3a'),some=()=>did('f24'),near=(x,y)=>RED.some(([a,b])=>(a-x)**2+(b-y)**2<11),
  m=gen(46,28,527,{grass:0,water:0,wall:.062,path:[[3,20],[12,20],[12,12],[22,12],[22,19],[33,19],[33,8],[42,8]]}),
