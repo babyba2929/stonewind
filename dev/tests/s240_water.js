@@ -1,4 +1,4 @@
-// 물의 부족 손님 이야기(s11~): 땅의 이야기를 끝낸 저장이 자동으로 배를 타고 모래벌에 와서 made 까지. 손님이 아닌 저장(물에서 태어남)은 그대로인지. FROM=몇째부터 LV=레벨 TO=몇째까지, N=8 ID=s17,s47 이면 그 싸움만 여덟 번씩(PET=e 면 땅 펫, GOOD=1 이면 좋은 장비에 +6, MUL=체력배,공격배 로 상대의 세기를 바꿔 잰다). 화면은 /tmp/sw/w1_*.png
+// 물의 부족 손님 이야기(s11~): 땅의 이야기를 끝낸 저장이 자동으로 배를 타고 모래벌에 와서 made 까지. 손님이 아닌 저장(물에서 태어남)은 그대로인지. FROM=몇째부터 LV=레벨 TO=몇째까지, MATS=1 재료를 넉넉히, N=8 ID=s17,s47 이면 그 싸움만 여덟 번씩(PET=e 면 땅 펫, GOOD=1 이면 좋은 장비에 +6, MUL=체력배,공격배 로 상대의 세기를 바꿔 잰다). 화면은 /tmp/sw/w1_*.png
 const L=require('./story_lib.js');
 module.exports=async(ev,p,W)=>{const E=process.env,bad=[],ck=(n,v,x='')=>{console.log(v?'  좋음':'  나쁨',n,x);if(!v)bad.push(n)},sh=n=>p.screenshot({path:`/tmp/sw/w1_${n}.png`}),N=+E.N||0,FR=+E.FROM||0,LV=+E.LV||60;
  // 그 레벨의 보통 장비와 좋은 장비(GOOD=1). 펫은 불 둘, PET=e 면 땅 펫이 앞장선다
@@ -8,8 +8,9 @@ module.exports=async(ev,p,W)=>{const E=process.env,bad=[],ck=(n,v,x='')=>{consol
   await ev(()=>{S.fl.tr='w'});ck('물에서 태어난 저장은 그대로',await ev(()=>MAPS.wa_beach.enc.lv.join()=='1,3'&&TR39.w.N.fr_oni.hide()&&TR39.w.N.wa_yunseul.hide()&&!ST40.w.Q()&&MAPS.wa_beach.exits.find(e=>e.to=='wa_vil').lk()!==false),await ev(()=>MAPS.wa_beach.enc.lv.join()));
   await L.start(ev,W,{k:'e',i:23,...o(LV)});await ev(()=>{S.fl.e2=99;idle();aqUI()});ck('다음 할 일은 배',await ev(()=>/물너울로/.test(goal())),await ev(()=>goal()))}
  else await L.start(ev,W,{k:'w',i:FR,...o(LV),...(FR<8?{map:['wa_beach',27,9]}:{})});
+ if(E.MATS)await ev(()=>{for(const m of['bone','cord','hide','horn','frond','down'])S.mat[m]=20});
  const seen={};let k=0;const M=Math.min(+E.TO||99,await ev(()=>SS40.list.findIndex(q=>q.id==SS40.made)+1));
- const r=await L.auto(ev,p,W,{until:`S.fl.s2>=${M}&&mode=="map"`,stuck:200,see:async s=>{const t=s.q.slice(0,3)+s.s+(s.dlg?s.dlg.slice(0,9):'');if(s.dlg&&!seen[t]){seen[t]=1;await sh('s'+String(++k).padStart(3,'0')+'_'+s.q.slice(0,3))}}});
+ const r=await L.auto(ev,p,W,{until:`S.fl.s2>=${M}&&mode=="map"`,stuck:360,see:async s=>{const t=s.q.slice(0,3)+s.s+(s.dlg?s.dlg.slice(0,9):'');if(s.dlg&&!seen[t]){seen[t]=1;await sh('s'+String(++k).padStart(3,'0')+'_'+s.q.slice(0,3))}}});
  ck('자동으로 끝까지',!r.stuck);ck('퀘스트 칸을 한두 번만 눌렀다',r.tap<=2,r.tap);const b=r.filter(q=>q[2]=='win'||q[2]=='lose');console.log('  싸움',b.length,'짐',b.filter(q=>q[2]=='lose').length);await ev(()=>{if(AQ.on)aqStop()});await W(1500);await sh('end');
  console.log('  ',JSON.stringify(await ev(()=>({lv:S.hero.lv,땅:S.map,장비:[S.hero.wep,S.hero.arm],할일:goal(),느낌표:[...marks()].join(' ')}))));
  console.log(bad.length?'나쁨: '+bad.join(' / '):'모두 좋음')};

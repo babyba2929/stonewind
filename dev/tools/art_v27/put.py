@@ -23,9 +23,11 @@ if sys.argv[2:]==['floors']:
         a=soft(tile(im[i//2*h+3:(i//2+1)*h-3,i%2*h+3:(i%2+1)*h-3]),g,s);a=cv2.resize(np.tile(a,(3,3,1)),(1536,1536),interpolation=cv2.INTER_CUBIC)[512:1024,512:1024];cv2.imwrite(R+f'textures/wa2_{k}.jpg',a,[cv2.IMWRITE_JPEG_QUALITY,88]);print(k)
     raise SystemExit
 if 'neoul' in sys.argv[2:]:
-    # 너울등: 여섯 칸 한 장(1536x1024, 칸 512). 목록에 적지 않고 v38_water2.js 가 쓸 때 받는다
+    # 너울등: 여섯 칸 한 장(1536x1024, 칸 512). battle 은 다른 펫처럼 목록에 적고(전투), scene 은 v38_water2.js 가 쓸 때 받는다
     P='pets/neoul/';os.makedirs(R+P,exist_ok=True)
     for k in('battle','scene'): Image.open(C+f'neoul_{k}.png').save(R+P+k+'.webp','WEBP',quality=90,method=6)
+    A=[.5,.92];S6=lambda act,*n:{'file':P+'battle.webp','rows':2,'cols':3,'action':act,'directions':['se' if q in n else '' for q in range(6)],'cellAnchor':A}
+    E.append({'id':'pets/neoul','name':'너울등','sheets':[S6('idle',0),S6('attack',1,2),S6('hit',3),S6('death',4),S6('victory',5)],'flip':False,'source':SRC,'license':LIC})
     sys.argv.remove('neoul')
 for k in sys.argv[2:]:
     a=cv2.imread(C+k+'.png',-1)
