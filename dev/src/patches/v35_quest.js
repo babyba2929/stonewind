@@ -86,7 +86,7 @@ $('goal').onclick=()=>{audio();snd('tap');if(AQ.on)return aqStop();if(mode=='map
 {const e=document.createElement('style');e.textContent=`#goal span{display:block}#goal i{display:block;font-style:normal;font-size:11px;opacity:.8;color:#ffe066;margin-top:1px}#goal b{display:block;color:#b6f28a;font-weight:400;font-family:'Jua',sans-serif}#goal.aq{filter:brightness(1.12)}
 #win .aqb{min-height:34px;padding:3px 12px;font-size:13px;margin:-2px 0 9px}`;document.head.append(e)}
 // 직접 움직이면 멈춘다
-JOY.addEventListener('pointerdown',()=>aqStop(),true);cv.addEventListener('pointerdown',e=>{if(!(e.button>0)&&AQ.on&&mode=='map'&&!pending&&!B&&!resShut)aqStop()},true);
+JOY.addEventListener('pointerdown',()=>aqStop(),true);cv.addEventListener('pointerdown',e=>{if(!(e.button>0)&&AQ.on&&mode=='map'&&!pending&&!B&&!resShut&&!(window.GD39&&GD39.hold&&GD39.hold(e)))aqStop()},true);
 addEventListener('keydown',e=>{if(AQ.on&&mode=='map'&&!pending&&!B&&(e.key.length==1?e.key.toLowerCase():e.key)in KD)aqStop()},true);
 {const a0=autoSet;autoSet=function(v,why){if(v&&AQ.on)aqStop();return a0(v,why)}}
 // 지면 멈춘다. 센 지역 앞에서 돌아가기를 골라도 멈춘다
