@@ -57,7 +57,7 @@ let UPQ=[];{const g0=gain;gain=function(u,x){if(!u||!u.hero)return g0(u,x);const
 {const c0=choose;choose=function(o,top){const p=c0(o,top);if(B&&pending&&!any()&&o.some(q=>q&&q.ic=='skill'))[...pending.children].forEach((b,i)=>{if(o[i]&&o[i].ic=='skill')b.style.display='none'});return p}}
 /* ----- 전투의 기력 막대 ----- 체력 막대 바로 아래의 얇은 파란 막대. 반사가 이어지는 동안은 남은 차례를 우리 편 위에 */
 const bar=()=>own().length>0;
-{const b0=bBar;bBar=function(u,b,foe,s){b0(u,b,foe,s);if(u.hp>0&&b.fx&&b.fx.stone&&!reduce){const z=mgZ(u);g.save();g.globalAlpha=.6;mgSheet('stone',b.x,b.y+8*z,138*z,.56);g.restore()}/* 돌이 된 동안 */if(foe)return;if(u===S.hero&&bar()){const fq=UISK.bar_frame_foe,bw=46,bh=fq&&UISK.bar_hp?fq.h*bw/fq.w:7,x=b.x-bw/2,y=b.y+9+bh+1;g.fillStyle='#1c1410';g.fillRect(x+1,y,bw-2,4);g.fillStyle='#4aa8f0';g.fillRect(x+2,y+1,(bw-4)*ki()/D.ki.max,2)}
+{const b0=bBar;bBar=function(u,b,foe,s){b0(u,b,foe,s);if(u.hp>0&&b.fx&&b.fx.stone&&!reduce){const z=mgZ(u);g.save();g.globalAlpha=.6;mgSheet('stone',b.x,b.y+8*z,138*z,.56);g.restore()}/* 돌이 된 동안 */if(foe)return;if(u===S.hero&&bar()){const fq=UISK.bar_frame_foe,bw=46,bh=fq&&UISK.bar_hp?fq.h*bw/fq.w:7,x=b.x-bw/2,y=b.y+5+bh+1;g.fillStyle='#1c1410';g.fillRect(x+1,y,bw-2,4);g.fillStyle='#4aa8f0';g.fillRect(x+2,y+1,(bw-4)*ki()/D.ki.max,2)}
  const m=mir();if(m&&u.hp>0){const y=b.y-4;g.font='bold 9px '+FONT;g.textAlign='center';g.fillStyle='rgba(30,16,8,.85)';g.fillRect(b.x-9,y-9,18,11);g.fillStyle='#ffb04a';g.fillText('반'+Math.min(D.turns,m),b.x,y)}}}
 /* ----- 상 ----- */
 {const r0=rwd;rwd=function(r,...z){const n=r&&r.ring?give(r.ring):'',t=r0(r,...z);return n?[t,n].filter(Boolean).join(', '):t};
