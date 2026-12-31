@@ -28,10 +28,22 @@ for(const k in SS40.maps){const own=TOUGH[k],t={hp:SS40.tw[0],atk:SS40.tw[1],up:
 // 물결 사냥꾼 셋: 윤슬과 겨루는 동안(s17) 뱃길 앞에 함께 선다
 for(const[i,x,y]of[[0,6,22],[1,4,21],[2,7,19]])BE.npcs.push({x,y,n:'물결 사냥꾼',get p(){return CRW.palOf(ST40.crowd(i))},v34:'wa_hunt'+i,hide:()=>qid()!='s17'||!!fx().gate,f:async()=>{await talk([SS40.list.find(q=>q.id=='s17').ask[0]])}});
 /* ----- 물너울의 물건 ----- 소금 낀 물통(모두 끝나면 맑은 물통) */
-{V.ks39=(V.ks39||[]).concat(K(['ws_salt','ws_water']));for(const[x,y,w]of[[10.4,13.6,84],[20.6,11.6,66],[21.4,12.4,58],[22.6,21.4,62]]){dyn(V,x,y,()=>[did('s48')?'ws_water':'ws_salt',w],{oy:8});hd(V,on)}}
+{V.ks39=(V.ks39||[]).concat(K(['ws_salt','ws_water','ws_drum']));put(V,'ws_drum',13.2,11.4,96,{oy:8,r:.4});hd(V,()=>on()&&(did('s33')||!!fx().drum)&&!did('s48'));for(const[x,y,w]of[[11.2,13,80],[20.2,12.4,66],[21.2,13,58],[22.6,21.4,62]]){dyn(V,x,y,()=>[did('s48')?'ws_water':'ws_salt',w],{oy:8,r:x<12?.4:0});hd(V,on)}}
 // 산호 숲의 까맣게 변한 산호(s25 에서 주저앉는다), 달물 굴 어귀를 막은 더미(s26 에서 치운다)
 {const C=MAPS.wa_coral,D=MAPS.wa_cave;C.ks39=(C.ks39||[]).concat(K(['wr_black','wr_heap']));clear(C,33,11,2.4);for(const[x,y,w]of[[34,11.4,150],[31.6,12.6,120]]){dyn(C,x,y,()=>[did('s25')||fx().black?'wr_heap':'wr_black',did('s25')||fx().black?w*.8:w],{oy:12});hd(C,()=>on()&&did('s17'))}
  D.ks39=(D.ks39||[]).concat(K(['wr_heap']));put(D,'wr_heap',9,12.6,150,{oy:14});hd(D,()=>on()&&!did('s26')&&!fx().heap)}
+/* ----- 너울등 ----- 도감과 야생에 나오지 않는 이야기 속의 큰 고래. 포획할 수 없다. 여섯 칸 한 장씩(칸 512, 가로 셋 세로 둘, 물 밑이 0.92). 쓸 때 받는다
+   scene: 0 솟은 등 1 물속 그림자 2 꼬리 3 산호 틈에 등을 댄 모습 4 기우는 모습 5 받침에 기대 쉬는 모습 · battle: 0 가만히 1 지느러미 들기 2 물줄기 3 움찔 4 힘 빠짐 5 물기둥 */
+const NU=T.nu={},nuGet=k=>NU[k]||(NU[k+'_']||(NU[k+'_']=uiImg(`${EXTD}pets/neoul/${k}.webp`).then(im=>{if(im)NU[k]=im;else NU[k+'_']=null})),null),nuDraw=(c,k,f,x,y,w)=>{const im=nuGet(k);if(!im)return;c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(im,f%3*512,(f/3|0)*512,512,512,x-w/2,y-w*.92,w,w);c.restore()},
+ nu=(z,x,y,w,f,see)=>MAPS[z].npcs.push({x,y,n:'',ob:'nu40',w40:w,get f40(){return f()},v34:'wa_nu'+z+Math.round(x),hide:()=>!on()||!see(),f(){}});
+T.ob=T.ob||{};T.ob.nu40=(c,n,x,y,tm)=>{const q=[].concat(n.f40),b=q[0]=='b',f=b?q[1]:q[0],sh=!b&&f==1;c.save();if(sh)c.globalAlpha=reduce?.7:.62+.16*Math.sin(tm/900);nuDraw(c,b?'battle':'scene',f,x+(sh&&!reduce?Math.sin(tm/2600)*26:0),y+14+(reduce?0:Math.sin(tm/1100)*2.5),n.w40);c.restore()};
+{const q=()=>qid(),F=()=>fx(),s=()=>S.fl.s2s|0;
+ // 둑 바깥의 그림자(s31~s34), 틈에 댄 등(s37 이긴 뒤), 기운 모습(~s46), 받침에 기댄 모습(s47 끝)
+ nu('wa_reef',14.6,5.8,240,()=>1,()=>/^s3[1-6]$/.test(q())&&!F().tail);
+ nu('wa_reef',38.6,8.6,330,()=>F().rest?5:F().tilt?4:F().gap?3:F().up?0:did('s46')?0:4,()=>!did('s48')&&(did('s37')||!!F().gap||!!F().tilt)&&!(did('s47')&&!F().rest)&&!(q()=='s47'&&s()==1&&!F().lie));
+ // 여울: 꼬리(s34), 달빛 아래 솟은 등(s36). 모두 끝나면 숨돌이 만에서 받침에 기대 쉰다. 가끔 물기둥
+ nu('wa_shoal',20.6,12.4,230,()=>2,()=>!!F().tail);nu('wa_shoal',19.4,14.4,260,()=>0,()=>!!F().back);
+ nu('wa_shoal',39,21.6,300,()=>Math.floor(Date.now()/9000)%6==0?['b',5]:5,()=>did('s48'))}
 /* ----- 함께 온 친구와 윤슬 ----- 이야기에서 다른 자리에 나와 있으면 마을에는 없다. 다 끝나면(s48) 함께 떠난다 */
 {const L=[['fr_oni',13,15,()=>['온이: 여기서는 불씨를 꺼내지 않기로 했어.']],['ai_sandeul',15,13,()=>['산들: 여기 샘물, 원래는 진짜 달았는데.']],['ea_dodam',16,14,()=>['도담: …응. 널빤지가 삐걱거려.']],['wa_yunseul',23,23,()=>[did('s37')?'윤슬: 뱃길은 내가 볼게. …고마워.':'윤슬: 불은 안 피웠지?']]];for(const[k,x,y,say]of L){const n=man(V,k,x,y,async()=>{await talk(say())});n.hide=()=>!on()||!did('s17')||did('s48')||out(k)}}
 // 콩굴이와 물콩이: 도담과 윤슬 곁에 붙어 다니는 작은 짐승
