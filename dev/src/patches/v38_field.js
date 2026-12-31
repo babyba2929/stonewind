@@ -59,11 +59,11 @@ const rfSave=()=>{if(RF38.t||window.BAKE38)return;RF38.t=setTimeout(()=>{RF38.t=
 cutTx('readonly',s=>s.get('_rfx')).then(d=>{if(d&&(d.v==RF38.v||d.v<3))for(const[k,o]of d.L)if(!RFX.has(k)&&!(d.v<3&&V38.size&&V38.size.z[k.split('|')[0]]))RFX.set(k,o)}).catch(()=>{}).finally(()=>{RF38.on=1});
 
 /* ---------- 자동 진행의 길 찾기 ---------- 예전과 같은 셈(같은 길이의 길)이다. 칸마다 여덟 번씩 되묻던 것을 한 번만 묻고, 줄 세우기를 숫자 배열로 해서 몇 배 빠르다 */
-{const p0=aqPath,NB=[];for(const[a,b]of D8)NB.push([a,b,a&&b?1.42:1]);aqPath=function(M,tx,ty,adj){const m=M.m,w=m[0].length,h=m.length,N=w*h,D=new Float64Array(N).fill(1e9),P=new Int32Array(N).fill(-1),C=new Float32Array(N).fill(-2),s=S.y*w+S.x,g=ty*w+tx;
+{const p0=aqPath,NB=[];for(const[a,b]of D8)NB.push([a,b,a&&b?1.42:1]);aqPath=function(M,tx,ty,adj){if(S.x%1||S.y%1){S.x=Math.round(S.x);S.y=Math.round(S.y)}const m=M.m,w=m[0].length,h=m.length,N=w*h,D=new Float64Array(N).fill(1e9),P=new Int32Array(N).fill(-1),C=new Float32Array(N).fill(-2),s=S.y*w+S.x,g=ty*w+tx;
  for(const n of M.npcs)if(!(n.hide&&n.hide())){const r=n.big|0;for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++)if(n.x+a>=0&&n.x+a<w&&n.y+b>=0&&n.y+b<h)C[(n.y+b)*w+n.x+a]=-1}for(const e of M.exits){const k=e.y*w+e.x;if(k!=g)C[k]=-1}
  const zc=new Map,co=(x,y)=>{const k=y*w+x;let v=C[k];if(v!=-2)return v;const t=m[y][x];if(t!==0&&t!==2&&t!==4)v=-1;else if(!M.land)v=0;else{const z=zkey(x,y);v=zc.get(z);if(v==null){v=z&&zshut(MAPS[z])?-1:zHigh(z)?6:0;zc.set(z,v)}}return C[k]=v};
  let HK=new Int32Array(4096),HC=new Float64Array(4096),n=0;const push=(c,k)=>{if(n==HK.length){const a=new Int32Array(n*2),b=new Float64Array(n*2);a.set(HK);b.set(HC);HK=a;HC=b}let i=n++;while(i){const p=i-1>>1;if(HC[p]<=c)break;HC[i]=HC[p];HK[i]=HK[p];i=p}HC[i]=c;HK[i]=k};
  D[s]=0;push(0,s);let end=-1;while(n){const c=HC[0],k=HK[0];n--;if(n){const lc=HC[n],lk=HK[n];let i=0;for(;;){let a=i*2+1;if(a>=n)break;if(a+1<n&&HC[a+1]<HC[a])a++;if(lc<=HC[a])break;HC[i]=HC[a];HK[i]=HK[a];i=a}HC[i]=lc;HK[i]=lk}
   if(c>D[k])continue;const x=k%w,y=k/w|0;if(adj?Math.max(Math.abs(x-tx),Math.abs(y-ty))==+adj:k==g){end=k;break}
   for(const[a,b,l]of NB){const X=x+a,Y=y+b;if(X<0||Y<0||X>=w||Y>=h)continue;const q=co(X,Y);if(q<0||a&&b&&(co(X,y)<0||co(x,Y)<0))continue;const j=Y*w+X,v=c+l*(M.land&&m[Y][X]!=4?1.3:1)+q;if(v<D[j]){D[j]=v;P[j]=k;push(v,j)}}}
- if(end<0)return null;const o=[];for(let k=end;k!=s;k=P[k])o.push([k%w,k/w|0]);return o.reverse()};window.AQP0=p0}
+ if(end<0)return null;const o=[];for(let k=end;k!=s&&k>=0;k=P[k])o.push([k%w,k/w|0]);return o.reverse()};window.AQP0=p0}
