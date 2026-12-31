@@ -33,7 +33,7 @@ const lv1Fix=(M,fs)=>{const[a,b]=M.hg?[2,LVMAX]:lvPack(M,fs);fs.forEach((f,i)=>{
 // 다른 규칙이 모두 끝난 뒤에 감싼다
 setTimeout(()=>{for(const k of FZ38.maps)if(MAPS[k])MAPS[k].xp38=FZ38.xp;const w0=wild;wild=function(M){return fzOn()?fzFix(M,w0(M)):lv1Fix(M,w0(M))}},0);
 /* 처음 사냥터 (V38.first): 1레벨이 흔하고 모두 약하다. 레벨은 내 레벨을 넘지 않는다(1레벨일 때만 2까지). 환생한 뒤에는 보통 규칙을 쓴다 */
-const FZ38=window.V38&&V38.first||{maps:[]},fzOn=()=>FZ38.maps.includes(S.map)&&!S.fl.rb;
+const FZ38=window.V38&&V38.first||{maps:[]},fzOn=()=>FZ38.maps.includes(S.map)&&!S.fl.rb&&!(window.ST40&&ST40.guest())/* 손님으로 온 사람에게는 첫 사냥터가 아니다 */;
 const fzFix=(M,fs)=>{const l=S.hero.lv,p=FZ38.one[Math.min(l,FZ38.one.length)-1],top=Math.max(2,Math.min(M.enc.lv[1],l));return fs.map(f=>{const lv=f.rare?Math.min(f.lv,l+1):Math.random()<p?1:ri(2,top),n=mk(f.id,lv);n.w=1;if(f.rare)n.rare=1;n.t={...(f.t||{}),hp:(f.t&&f.t.hp||1)*FZ38.hp,atk:(f.t&&f.t.atk||1)*FZ38.atk};n.hp=st(n).mhp;return n})};
 
 /* ---------- 펫 꺼내기 ----------
