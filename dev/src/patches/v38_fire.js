@@ -69,12 +69,12 @@ async function frElder(){const s=frS();
  else if(s==1&&await LRN39.gift(T));
  else if(s==1){if((S.fl.fw|0)<FRD.wins)await talk([`화롱: 잿빛 들에서 늑돌이와 손발을 맞춰 보거라. (${S.fl.fw|0}/${FRD.wins})`]);else{await talk(['화롱: 벌써 이만큼 해냈구나! 장하다.','휘익… 화로의 불길이 갑자기 잦아들었다.','화롱: 이런, 첫 불이 약해지다니… 태어나 처음 보는 일이야. 불지기 온이에게 가 보거라. 화로 곁에 있을 게다.']);const r=S.fl.gl2?{sh:FRD.rw.hunt.sh}:FRD.rw.hunt;frUp(2,r);gotBar(r)}}
  else if(s==8){await talk(['화롱: 첫 불이 되살아났구나! 네가 해냈어, 나루야.','화롱: 하지만 불기운을 끌어간 것은 따로 있다. 붉은 산의 주인 타오름이 깨어나 온 땅의 불기운을 모으고 있어.','화롱: 바다 건너 돌바람 마을로 가거라. 네 원소의 부족이 만나는 곳이란다. 이 뼈창이 너를 지켜 줄 게다.',...(ST40.f?['화롱: 배는 열어 두었단다. 하지만 이 땅의 일부터 살펴 주겠니?']:[])]);
-  await trDone(T,FRD.rw.leave,!!ST40.f);if(ST40.f)ST40.f.hint()}
+  await talk([RING.smash.f]);await trDone(T,{...FRD.rw.leave,ring:'smash'},!!ST40.f);if(ST40.f)ST40.f.hint()}
  else if(s==9&&S.fl.tr=='f')await trAsk(T);
  else if(s==9)await talk(['화롱: 먼 길을 왔구나. 여기는 잠든 화산 속 불씨골, 잿불 부족의 마을이란다.','화롱: 밤이면 짐승들이 첫 불을 노린단다. 불지기 온이를 도와주면 고맙겠구나.']);
  else await talk([['','','화롱: 불지기 온이가 화로 곁에 있을 게다.','화롱: 온이가 말한 불씨 돌은 잿빛 들에 있단다.','화롱: 대장장이 모루에게 들렀느냐? 집 왼쪽에 있단다.','화롱: 불씨 개울은 잿빛 들 끝에 있다. 먹보 달팽이를 조심하거라.','화롱: 불숨 굴 안쪽으로 가 보거라. 약초를 넉넉히 챙기고.','화롱: 어서 온이에게 불숨을 가져다주거라!'][s]]);save()}
 async function frKeeper(){const s=frS();
- if(s==2){await talk(['온이: 큰일이야, 첫 불이 자꾸 작아져. 장작을 아무리 넣어도 소용없어.',`온이: 잿빛 들에 빛이 새어 나오는 「불씨 돌」이 있어. ${FRD.need}개만 찾아다 줄래?`,S.fl.gl2?'온이: 가기 전에 하나 알려 줄게. 숨을 깊게 고르면 싸우다가도 체력이 차올라!':'온이: 이제 전투가 손에 익었지? 「자동」을 켜면 펫과 알아서 싸울 수 있어. 가는 길에 짐승도 한 마리 더 벗으로 삼아 봐!']);if(S.fl.gl2)LRN39.teach();S.fl.f0=3;S.fl.fs=0;snd('buy');save();hud();try{aqUI()}catch(e){}return}
+ if(s==2){await talk(['온이: 큰일이야, 첫 불이 자꾸 작아져. 장작을 아무리 넣어도 소용없어.',`온이: 잿빛 들에 빛이 새어 나오는 「불씨 돌」이 있어. ${FRD.need}개만 찾아다 줄래?`,S.fl.gl2?RING.teach.f:'온이: 이제 전투가 손에 익었지? 「자동」을 켜면 펫과 알아서 싸울 수 있어. 가는 길에 짐승도 한 마리 더 벗으로 삼아 봐!']);if(S.fl.gl2)LRN39.teach();S.fl.f0=3;S.fl.fs=0;snd('buy');save();hud();try{aqUI()}catch(e){}return}
  if(s==3){const n=frCnt();if(n<FRD.need)await talk([`온이: 불씨 돌은 잿빛 들에서 붉게 빛나고 있어. (${n}/${FRD.need})`]);else{await talk(['온이: 고마워! 자, 넣는다…','불씨 돌이 화로 안에서 타닥타닥 튀었다. 하지만 불꽃은 조금밖에 자라지 않았다.','온이: 이걸로는 며칠뿐이야. 불숨 굴에서 올라오던 뜨거운 바람이 끊긴 게 틀림없어.','온이: 굴로 가려면 개울을 건너야 해. 먼저 모루 아저씨에게 도끼를 부탁해!']);frUp(4,gOwn('arm','hide')?FRD.rw.stone:{...FRD.rw.stone,gear:[['arm','hide']]})}return}
  if(s==7){await talk(['온이: 그게 「불숨」이야? 따뜻하다… 화로에 넣어 볼게!','화아악! 불길이 하늘 높이 솟구쳤다.','온이: 살아났어! 첫 불이 살아났어! 어서 화롱 할머니께 알려 드려!']);snd('elfire');frUp(8,FRD.rw.mother);return}
  if(s<9){await talk([s<2?'온이: 난 첫 불을 지키는 온이야. 다치면 언제든 불 곁으로 와. 따뜻해지면 금방 나을 거야.':'온이: 조심해서 다녀와. 불은 내가 지키고 있을게.']);healAll();snd('heal');await talk(['첫 불의 온기로 모두 기운을 되찾았다!']);save();hud();return}
