@@ -3,7 +3,7 @@
    전투가 끝나면 창을 닫을 때까지 기다렸다가 결과를 보여 준다. 이긴 전투의 경험치와 재료는 그 전에 저장한다(sv)
    **성장 점수는 전투 중에도 지도에서처럼 올리고 저장한다**(12-29 사용자). 전투는 때릴 때마다 st() 로 능력치를 새로 재므로 저장한 다음 차례부터 바로 먹는다
    (장비, 전투 펫, 탑승, 소모품을 창에서 바꾸면 싸우고 있는 값과 어긋난다. 소모품은 전투 명령의 「소모품」으로 쓴다) */
-const LKOK='.pt38 button,.pm button,.xbtn,.tabs button,.pr38,.i38,.dc38,.cx button,.fd38 *';
+const LKOK='.eq1:not(.no),.pt38 button,.pm button,.xbtn,.tabs button,.pr38,.i38,.dc38,.cx button,.fd38 *';
 {const s=mkEl('style');s.textContent=`/* 전투 화면의 단추: 지도와 같은 자리, 같은 크기 (#act 와 같은 틀). 상호작용 자리에 자동 */
 #lkb38{position:absolute;right:calc(var(--sr) + 12px);bottom:calc(var(--sb) + 10px);width:300px;height:128px;transform:scale(var(--k));transform-origin:100% 100%;pointer-events:none!important;z-index:3;display:none}#ui.bt #lkb38{display:block}#lkb38 button{pointer-events:auto;position:absolute;bottom:0;touch-action:none}#lkb38 button:active{transform:scale(.92)}
 #ui.bt #lkb38 #auto,#ui.bt.nar #lkb38 #auto{left:auto;top:auto;right:0;bottom:0;width:54px;height:54px;min-height:0;padding:2px 0 3px;white-space:nowrap;font-size:11.5px;overflow:visible}#lkb38 #auto .uic{width:35px;height:35px;margin:-3px 0 -1px}
