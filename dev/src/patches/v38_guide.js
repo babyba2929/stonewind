@@ -86,7 +86,7 @@ function tick(){try{if(!S||!S.fl||!ON()||window.BAKE38)return show(null);{const 
    if(g.k=='cap')return B.tg&&!B.mm39?show(foeR(B.tg[0]),'이 짐승!'):show(bt('포획'),'포획!');
    if(g.k=='auto')return S.ao.bt?show(null):show($('auto'),'자동 켜기');
    if(g.k=='atk'||g.k=='atk2'||g.k=='gang'&&!S.fl.gdg)return B.tg?show(foeR(B.tg[0]),pt&&g.k=='gang'?'같은 상대!':'상대를 누르자'):show(bt('공격'),pt?'펫도 공격!':'공격!');return show(null)}
-  if(!$('win').hidden){if($('got38'))$('got38').remove();const a=g.at&&g.at($('win'));return show(a&&a[0],a&&a[1])}
+  if(!$('win').hidden){if($('got38'))$('got38').remove();if($('win').querySelector('.mk40'))return show(null);const a=g.at&&g.at($('win'));return show(a&&a[0],a&&a[1])}
   if(pending||mode!='map'||resShut)return show(null);
   const w=!AQ.on||wait(g);if(!g.stay&&!calm1())return show(null);
   if(g.mp&&(w||g.stay)){const a=g.mp();if(a)return show(a[0],a[1])}if(g.el&&!AQ.on)return show($('goal'),g.el);if(g.b&&w&&!(g.nb&&g.nb()))return show($(g.b),g.bt+' 열기');if(g.go&&!AQ.on&&performance.now()-WT.on>2600)return show($('goal'),'누르기');show(null)}catch(e){console.warn('guide',e);M.hidden=true}}

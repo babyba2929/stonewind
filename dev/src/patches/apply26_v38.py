@@ -310,7 +310,7 @@ rep("return aqLv(13,'타오름과 싸우기')||", "return aqLv(12,'타오름과 
 # ---- 새 구획 ----
 MARK = '/* ---------- 시작 ---------- */'
 assert s.count(MARK) == 1
-MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_team.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_new.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_result.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_cut.js', 'v38_boot.js', 'v38_slice.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_dodge.js', 'v38_over.js', 'v38_party.js', 'v38_life.js', 'v38_tribe.js', 'v38_fire.js', 'v38_water.js', 'v38_earth.js', 'v38_wind.js', 'v38_fland.js', 'v38_fire2.js', 'v38_wland.js', 'v38_wind2.js', 'v38_again.js', 'v38_ring.js', 'v38_guide.js', 'v38_exit.js', 'v38_gear.js', 'v38_drop.js', 'v38_talk.js', 'v38_dlg.js', 'v38_learn.js', 'v38_wall.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
+MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_team.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_new.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_result.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_cut.js', 'v38_boot.js', 'v38_slice.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_dodge.js', 'v38_over.js', 'v38_party.js', 'v38_life.js', 'v38_tribe.js', 'v38_fire.js', 'v38_water.js', 'v38_earth.js', 'v38_wind.js', 'v38_fland.js', 'v38_fire2.js', 'v38_wland.js', 'v38_wind2.js', 'v38_again.js', 'v38_ring.js', 'v38_guide.js', 'v38_exit.js', 'v38_gear.js', 'v38_drop.js', 'v38_talk.js', 'v38_dlg.js', 'v38_learn.js', 'v38_cmd.js', 'v38_wall.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
 s = s.replace(MARK, '\n\n'.join(open(os.path.join(HERE, f), encoding='utf8').read().rstrip('\n') for f in MODS) + '\n\n' + MARK)
 _k = s.count('t.hp=Math.max(0,t.hp-'); assert _k >= 4, _k; s = s.replace('t.hp=Math.max(0,t.hp-', 't.hp=Math.max(bMercy(t),t.hp-'); print('포획 보호 자리', _k)
 # ---- 펫 이름과 용어 통일: 만들어진 글 전체에 마지막으로 (tools/text/words38.py) ----
@@ -598,6 +598,16 @@ one("$('menu').addEventListener('pointerdown',e=>{if(e.target==$('menu'))menuShu
 # 이야기의 장면에서 주인공 없이 다른 곳을 보여 줄 때 (v38_fire2.js 의 ST40.off)
 one("L.push({d:fx+fy+.01,f:()=>{if(rd)", "if(!ST40.off)L.push({d:fx+fy+.01,f:()=>{if(rd)")
 one("L.push({d:qx+qy-.01,f:()=>{", "if(!ST40.off)L.push({d:qx+qy-.01,f:()=>{")
+# 기력 막대가 들어가는 만큼 캐릭터의 체력 막대를 조금 올린다. 안 그러면 체력 숫자가 아래 설명 칸에 가린다 (01-01)
+one("bw=big?72:46,top=b.y+(big?16:9),x=b.x-bw/2", "bw=big?72:46,top=b.y+(big?16:RG40&&u==S.hero&&RG40.bar()?5:9),x=b.x-bw/2")
+one("b.y+9+bh/2+3.5)}}", "b.y+(RG40&&u==S.hero&&RG40.bar()?5:9)+bh/2+3.5)}}")
+# 전투의 「교체」는 캐릭터의 명령으로 (01-01, v38_cmd.js). 펫 명령은 공격, 기술, 방어만
+one("...(petSpare()?[{t:'펫',ic:'pet'}]:[])]", "...(swapL().length?[{t:'교체',ic:'swap'}]:[])]")
+_i = s.index("if(i==6){const L=S.pets.filter("); _j = s.index("\n   if(i==0){const t=await pickFoe();if(t){atkS(hero)", _i)
+s = s[:_i] + "if(i==6){const r=await swap40();if(r){ha=r;break}continue}" + s[_j:]
+one(",{t:'방어',ic:'pguard'},{t:'교체',ic:'swap',dis:!others.length}]", ",{t:'방어',ic:'pguard'}]")
+# 기술을 쓰는 신호: 한 팔을 번쩍 든다 (v38_magic.js 의 cast38)
+one("if(jo[3]==3&&!mtd){window.HATK=0;person(g,x,y,0,tm,u.pal||PAL,false,HS,false,1,jo[4]>.12&&jo[4]<.88?'atk1':0)}", "if(jo[3]==3&&!mtd){window.HATK=0;person(g,x,y,0,tm,u.pal||PAL,false,HS,false,1,jo[4]>.12&&jo[4]<.88?'atk1':0)}else if(b.cs40>tm&&!mtd&&!reduce&&u.hp>0&&!(u.rm&&u.rm.hp>0)){window.HATK=0;CA=null;person(g,x,y,3,tm,u.pal||PAL,false,HS,false,-1,'atk1')}")
 # 반지의 기술은 v38_ring.js 가 맡는다
 one("else if(a.t=='skill'){const s=a.sk;if(s.heal){", "else if(a.t=='skill'){const s=a.sk;if(s.ring)await RG40.use(u,s,tf);else if(s.heal){")
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
