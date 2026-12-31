@@ -17,7 +17,7 @@ for i,k in enumerate(N):
         L=f@np.array([.3,.59,.11],np.float32);p=(f[...,2]>f[...,1]+(-14 if k=='ring_smash' else 2))&(f[...,0]>f[...,1]+2)&(f[...,0]-f[...,2]<(70 if k=='ring_smash' else 48))  # 분홍과 보라만. 밧줄, 나무, 노란 달은 파랑이 적어 걸리지 않는다
         w=p.astype(np.float32);tone=np.array([1.02,1.0,.96],np.float32) if k=='ring_smash' else np.array([1.03,1.0,.94],np.float32);f=f*(1-w[...,None])+(L[...,None]*tone)*w[...,None]
     o=np.dstack([np.clip(f,0,255),al*255]).round().astype(np.uint8);ys,xs=np.where(al>.05);o=Image.fromarray(o[ys.min():ys.max()+1,xs.min():xs.max()+1]);s=176/max(o.size);o=o.resize((round(o.width*s),round(o.height*s)),Image.LANCZOS)
-    C=Image.new('RGBA',(192,192));C.alpha_composite(o,((192-o.width)//2,(192-o.height)//2));C.save(O+k+'.png',optimize=True);print(k,o.size)
+    C=Image.new('RGBA',(192,192));C.alpha_composite(o,((192-o.width)//2,(192-o.height)//2));C.quantize(192,method=Image.Quantize.FASTOCTREE,dither=Image.Dither.NONE).save(O+k+'.png',optimize=True);print(k,o.size)
 for k in('stone','mirror'):
     im=Image.open(S+f'fx_{k}.webp').convert('RGBA');a=np.array(im);a[a[...,3]<6]=0;bad=[j*4+i+1 for j in range(2) for i in range(4) for t in[a[j*384:j*384+384,i*384:i*384+384,3]>40] if t[0].any() or t[-1].any() or t[:,0].any() or t[:,-1].any()]
     Image.fromarray(a).resize((1024,512),Image.LANCZOS).save(O+f'fx2_{k}.webp',quality=90,alpha_quality=95,method=6);print('fx2_'+k,'칸을 넘은 곳',bad or '없음')
