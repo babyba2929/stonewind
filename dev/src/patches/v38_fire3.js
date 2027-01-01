@@ -27,7 +27,7 @@ T.ob=T.ob||{};T.ob.de40=(c,n,x,y)=>de(c,n.f40,x,y+4,n.ms);
 /* ----- 함께 온 친구와 재 가면 셋 ----- 이야기에서 다른 자리에 나와 있으면 여기에는 없다. 다 끝나면(g38) 함께 떠난다 */
 {const L=[['wa_yunseul',24,23,'윤슬',()=>['윤슬: 여기는 물이 다 따뜻해. 물콩이가 안 나오려고 해.']],['ea_dodam',16,26,'도담',()=>['도담: …돌이 따뜻해. 콩굴이가 안 일어나.']],['ai_sandeul',26,18,'산들',()=>['산들: 김은 위로만 가네. 나도 따라가 보고 싶다!']]];for(const[k,x,y,nm,say]of L){const n=man(V,k,x,y,async()=>{await talk(say())});n.hide=()=>!on()||!pals().includes(nm)||did('g38')||out(k)}
  const R=[['ai_byeori',29,13,()=>['벼리: 진 자리는 그냥 둬. 나도 좀 보게.']],['fr_garam',23,7,()=>['가람: 저 숯, 하나만 있으면 되는데.']],['fr_maru',22,6,()=>['마루: 이번에는 이겨서 얻을 거다.']]];for(const[k,x,y,say]of R){const n=man(RI,k,x,y,async()=>{await talk(say())});n.hide=()=>!on()||!did('g13')||did('g38')||out(k)}
- RI.npcs.push({x:20.6,y:5.6,n:'',mon:'neukdae_f',ms:1.45,lh:60,v34:'fr_ingl',hide:()=>T.N.fr_maru.hide(),f(){}})}
+ RI.npcs.push({x:20.6,y:5.6,n:'',mon:'neukdae_f',ms:1.785,lh:60,v34:'fr_ingl',hide:()=>T.N.fr_maru.hide(),f(){}})}
 // 콩굴이, 물콩이, 포롱이: 친구 곁에 붙어 다니는 작은 짐승
 {const p0=person,W={ea_dodam:['ttangkko_e',-24,6,.5],wa_yunseul:['jogaesudal_w',26,8,.5],ai_sandeul:['dungji_a',-25,5,.5]};person=function(c,x,y,dir,t,p,...r){const q=c===g&&!B&&p&&W[p.k];if(q&&frAt()===T&&on()){if(!CUST0[q[0]])extNeed(q[0]);else mon(c,q[0],x+q[1],y+q[2],q[3],q[1]<0?1:-1,t)}return p0(c,x,y,dir,t,p,...r)}}
 // 김돌마당에 나가 있는 사람은 마을에 없다
