@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.." || exit 1
 F=dev/docs/추가할일.md; E=dev/docs/추가할일_끝.txt; touch $E
 if [ "$1" = done ]; then [ -n "$2" ] || { echo "번호를 적는다"; exit 1; }; grep -qx "$2" $E || echo "$2" >> $E; echo "$2 끝"; exit; fi
 left(){ git fetch -q origin +main:refs/remotes/origin/main || { echo "깃에 닿지 못했다" >&2; return 2; }
- git show "origin/main:$F" | awk 'NR==FNR{d[$1]=1;next} /^0-[0-9]+\. /{n=$1;sub(/\.$/,"",n);on=!(n in d)} on' $E -; }
+ git show "origin/main:$F" | awk -v E="$E" 'BEGIN{while((getline l<E)>0)d[l]=1} /^0-[0-9]+\. /{n=$1;sub(/\.$/,"",n);on=!(n in d)} on'; }
 N=1; [ "$1" = wait ] && N=18
 for i in $(seq $N); do T=$(left); [ -n "$T" ] && { echo "== 1번이 더한 할 일"; echo "$T"; exit 0; }; [ $i -lt $N ] && sleep 30; done
 echo "더한 할 일이 없다"
