@@ -13,4 +13,4 @@ function naShow(b){const p=b.foes.find(f=>SP[f.id]&&f.id!='h38')||b.foes[0],d=mk
  const iv=setInterval(()=>{if(B!=b||performance.now()-t0>4000||!d.isConnected){clearInterval(iv);d.remove();return}fit()},100)}
 {const a0=autoMeet;autoMeet=async function(foes,boss){if(!evB40(B))return a0(foes,boss);const on=!!S.ao.bt;B.na40=1;B.man=1;ui();if(on)naShow(B)}}
 {const a0=autoUI;autoUI=function(){const r=a0.apply(this,arguments),e=$('auto'),n=!!(B&&B.na40);e.classList.toggle('na40',n);return r}}
-{const a0=window.apTap;window.apTap=function(){if(B&&B.na40){audio();snd('tap');toast('이 싸움에서는 자동이 안 된다.',1800);return true}return a0?a0():false}}
+{const a0=window.apTap;let at=0;window.apTap=function(){const n=performance.now();if(n-at<400)return true;at=n;/* 두 번 빠르게 누르면 켰다가 바로 꺼졌다. 한 번으로 친다 (01-02, 버그 잡기) */if(B&&B.na40){audio();snd('tap');toast('이 싸움에서는 자동이 안 된다.',1800);return true}return a0?a0():false}}

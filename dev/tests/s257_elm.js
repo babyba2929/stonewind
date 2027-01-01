@@ -12,5 +12,5 @@ module.exports=async(ev,p,W)=>{const bad=[],ck=(n,v,x='')=>{console.log(v?'  좋
    if(s.b){if(s.pd){if(await ev(()=>B.cur&&B.cur.hero&&S.hero.hp<st(S.hero).mhp*.4&&S.inv.herb>0&&!B.__h)){await ev(()=>{B.__h=0});await ev(()=>{S.hero.hp=Math.min(st(S.hero).mhp,S.hero.hp+40);S.inv.herb--})}await L.hand(ev)}continue}
    if(s.ch&&/다시 해/.test(s.ch.join())){lost++;await p.screenshot({path:`/tmp/sw/el_${k}_no_${Z}.png`});await ev(()=>[...$('win').querySelectorAll('button')].find(b=>/다시 해/.test(b.textContent)).click());continue}
    await ev(()=>{if(resShut)resShut(1)});if(await ev(()=>!!GD39.has('elm'))){fin=1;break}if(!s.on&&!s.pd&&await ev(()=>mode=='map'&&!mv&&!path.length))await ev(()=>$('goal').click())}
-  ck(k+': 둥근 그림, 크게 터짐, 작게 들어감, 끝',ring&&big&&small&&fin,{ring,big,small,fin,lost});await W(1200);ck(k+': 상을 받고 다음 이야기로',await ev(()=>S.fl.gde==3&&mode=='map'),await ev(()=>[goal(),S.inv.herb,AQ.on]));await ev(()=>{if(AQ.on)aqStop()})}
+  ck(k+': 둥근 그림, 크게 터짐, 작게 들어감, 끝',ring&&big&&small&&fin,{ring,big,small,fin,lost});let ok=0;for(let i=0;i<40&&!ok;i++){await W(200);ok=await ev(()=>S.fl.gde==3&&mode=='map'&&!/힘겨루기/.test(goal()))}/* 자동 진행이 켜져 있어 바로 걷거나 말을 건다. 한순간만 보면 놓친다 */ck(k+': 상을 받고 다음 이야기로',ok,await ev(()=>[goal(),S.inv.herb,AQ.on,S.fl.gde,mode]));await ev(()=>{if(AQ.on)aqStop()})}
  console.log(bad.length?'나쁨: '+bad.join(' / '):'모두 좋음')};
