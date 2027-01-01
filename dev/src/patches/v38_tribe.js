@@ -65,7 +65,7 @@ globalThis.trPet=async T=>{if(!S.fl.st0){const p0=ST38.pet;if(SP[T.pet])ST38.pet
 // stay: 바로 떠나지 않고 부족의 큰 이야기(v38_fire2.js)로 이어 간다
 // 부족 이야기를 마치면 1장 첫머리(첫 사냥, 열매 도둑, 도끼, 대왕 퐁당이, 밀림)를 한 것으로 치고 「재가 내린 샘」부터 이어 간다
 globalThis.trDone=async(T,r,stay)=>{r=RG40.rw(r);S.kills=Math.max(S.kills|0,6);S.fl.e1=4;S.fl.thf=4;S.fl.m1=0;S.fl.ms=0;S.fl.mp=0;S.q=Math.max(S.q,3);trUp(9,r);if(stay)return;gotBig({...r},()=>{});await sleep(60);await trAsk(T)};
-/* ----- 돌바람은 80레벨에 ----- (2027-01-01) 불로 시작한 새 게임(S.fl.n80 1)은 네 부족의 이야기를 모두 마치고(s48) 레벨 80 이 되어야 돌바람 대륙에 간다. 한 번 열리면 2 가 되어 다시 잠기지 않는다(환생해도). 하던 저장과 다른 원소로 시작한 새 게임에는 이 값이 없어 전처럼 열려 있다 */
+/* ----- 돌바람은 80레벨에 ----- (2027-01-01) 원소로 시작한 새 게임(S.fl.n80 1. 처음에는 불만이었고 할 일 48 에서 넷 모두)은 네 부족의 이야기를 모두 마치고 레벨 80 이 되어야 돌바람 대륙에 간다. 한 번 열리면 2 가 되어 다시 잠기지 않는다(환생해도). 하던 저장에는 이 값이 없어 전처럼 열려 있다 */
 const FAR40=window.FAR40={shut:()=>{const F=S&&S.fl;if(!F||F.n80!=1)return false;if(window.ST40&&F.tr&&ST40.fin(ST40.near(F.tr,-1))&&S.hero.lv>=(window.SS40&&SS40.end||80)){F.n80=2;return false}return true},no:'돌바람 대륙까지는 먼 길이다. 네 부족을 모두 돕고 더 단단해진 다음에 가자.'};
 // 자동 진행이 배에 닿았을 때: 할 일이 다른 부족이면(sail) 그리로
 FR39.auto=async()=>{const P=FR39.plan();if(!P||!P.sail)return false;await flyTo(P.sail);return true};
@@ -112,7 +112,7 @@ globalThis.trAff=(a,b,c)=>{const[[x0,y0],[u0,v0]]=a,[[x1,y1],[u1,v1]]=b,[[x2,y2]
  c.setAttribute('role','img');c.setAttribute('aria-label',`${FR39.n(M)} ${M.n} 지도. 지금 동 ${S.x} 남 ${S.y}`)}}
 /* ----- 시작 ----- 시작 화면에서 고른 원소의 부족이 있으면 그 마을에서 시작한다 */
 const trNew=()=>S.q==0&&!S.fl.tr&&!S.fl.st0&&!S.pets.length&&S.hero.lv==1&&!S.fl.rb&&Array.isArray(S.hero.ea)?Object.values(TR39).find(T=>S.hero.ea[ELK.indexOf(T.el)]>0):null;
-{const n0=newGo;newGo=async function(need,ready){const r=await n0(need,ready),T=(need.includes('el')||need.includes('st'))&&trNew();if(T){S.fl.tr=T.k;S.fl.f0=0;if(T.k=='f'&&!window.GDOFF)S.fl.n80=1;(S.seen=S.seen||{})[T.id]=1;mode='talk';ui();await FR39.go(T.vm,...T.home,`${T.land} · ${T.vil}`,null)}return r}}
+{const n0=newGo;newGo=async function(need,ready){const r=await n0(need,ready),T=(need.includes('el')||need.includes('st'))&&trNew();if(T){S.fl.tr=T.k;S.fl.f0=0;if(!window.GDOFF)S.fl.n80=1;(S.seen=S.seen||{})[T.id]=1;mode='talk';ui();await FR39.go(T.vm,...T.home,`${T.land} · ${T.vil}`,null)}return r}}
 {const b0=boot;boot=function(){const r=b0.apply(this,arguments);if(frAt())FR39.tex();return r}}
 FR39.hello=()=>{const T=myT();return T?say(T.hello):null};
 // 다 올린 뒤: 배가 닿는 자리

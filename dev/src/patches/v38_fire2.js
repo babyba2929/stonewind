@@ -24,7 +24,7 @@ ST40.gid=k=>k=='f'?'fg':k;ST40.near=(k,d)=>RND40[(RND40.indexOf(k)+d+4)%4];
 ST40.fin=k=>{const t=S&&S.fl&&S.fl.tr;if(!t)return false;const E=k==t?ST40.home(t):ST40[ST40.gid(k)];return!!E&&E.may()&&E.i()>=E.L.length};
 ST40.came=k=>{const t=S&&S.fl&&S.fl.tr;return!!t&&t!=k&&ST40.fin(ST40.near(k,-1))};
 // 손님의 이야기를 올린다. base 는 자료(o.D)를 쓴 본래의 시작 원소. 다른 원소로 시작한 저장의 것은 그 사람이 거기 갈 수 있게 되었을 때 만든다(v38_guest.js 의 ST40.vary 가 레벨과 글을 바꾼다). setup(E, 자료) 은 하루 한 번 하는 일처럼 이야기마다 붙이는 것
-ST40.mkGuest=(o,base,setup)=>{const id=ST40.gid(o.k),V={},make=t=>{const D=t==base?o.D:ST40.vary(o.k,t,o.D),E=V[t]=ST40.mk({...o,D,id:id+'_'+t,may:()=>!!S&&!!S.fl&&S.fl.tr==t&&ST40.came(o.k)});if(setup)setup(E,D);return E};make(base);
+ST40.mkGuest=(o,base,setup)=>{const id=ST40.gid(o.k),V={},make=t=>{const D=t==base?o.D:ST40.vary(o.k,t,o.D),E=V[t]=ST40.mk({...o,D,id:id+'_'+t,may:()=>!!S&&!!S.fl&&S.fl.tr==t&&ST40.came(o.k)});if(setup)setup(E,D);if(D.last&&!E.tip&&ST40.weak)E.tip=ST40.weak(o.k);return E};make(base);
  Object.defineProperty(ST40,id,{configurable:true,enumerable:true,get:()=>V[S&&S.fl&&S.fl.tr]||V[base]});
  const need=ST40.need[id]=()=>{const t=S&&S.fl&&S.fl.tr;if(t&&t!=o.k&&!V[t]&&ST40.vary&&ST40.came(o.k)){make(t);return true}return false};setInterval(()=>{try{if(mode=='map'&&!B)need()}catch(e){console.warn(e)}},600)};
 ST40.need={};{const b0=boot;boot=function(){const r=b0.apply(this,arguments);try{for(const k of'aewf'){const n=ST40.need[ST40.gid(k)];n&&n()}for(const k of'aewf'){const n=ST40.need[ST40.gid(k)];n&&n()}}catch(e){console.warn(e)}return r}}
