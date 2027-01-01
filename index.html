@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2027-01-01 10:58 KST';window.__FILES='e393281781'</script>
+<script>window.__BUILD='2027-01-01 12:14 KST';window.__FILES='f44f43a39b'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -345,6 +345,7 @@ button.hbtn .mdot{position:absolute;right:-3px;top:-3px}
 <script src="data/v38_wind2.js"></script>
 <script src="data/v38_wind3.js"></script>
 <script src="data/v38_earth3.js"></script>
+<script src="data/v38_water3.js"></script>
 <script src="data/art.default.js"></script>
 <script src="data/ui.default.js"></script>
 <script>
@@ -2083,7 +2084,7 @@ const BBD={};let BBC=null;function bBody(id,F){const K=F?id+'+':id;if(BBD[K])ret
 function bHide(x0,z){if(W<600)return 0;if(BHK&&BHK[0]==B.box&&BHK[1]==W&&BHK[2]==H)return BHV;const PL=W-240,PB=Math.min(142,H*.4),y0=bY(),big=B.ex&&B.ex.length>=3;let m=0;for(const u of[S.hero,...B.pets,...bExU()]){const b=bx(u),q=u.hero?1.2:SP[u.id].z*(CUST[u.id]?.o.s||1),e=big&&!u.hero&&bBody(u.id),top=y0+(b.y-(e?e[0]:q*62)-250)*z,r=x0+(b.x+(e?e[1]:q*60)-360)*z;if(top<PB&&r>PL)m=Math.max(m,r-PL)}
  BHK=[B.box,W,H];return BHV=Math.max(0,Math.min(m,x0+(B.box[0]-360)*z-6))}
 const bSafe=()=>{const t=H*(W<600?.05:.065),bt=H*(W<600?.3:.165);return{x:W*.03,y:t,w:W*.94,h:H-t-bt}},bZ=()=>{if(!B||!B.box)return BZ;const q=B.box,a=bSafe();return Math.min(BZ,a.w/(q[2]-q[0]),a.h/(q[3]-q[1]))},bX=()=>{if(!B||!B.box)return W/2;const a=bSafe(),z=bZ(),x0=a.x+a.w/2-((B.box[0]+B.box[2])/2-360)*z+(W>=600&&B.ex&&B.ex.length>=3?Math.min(130,Math.max(0,(a.w-(B.box[2]-B.box[0])*z)/2))+(BF38.big.us[3]||0)*z:0);return x0-bHide(x0,z)},bY=()=>{if(!B||!B.box)return H/2;const a=bSafe(),z=bZ();return a.y+a.h/2-((B.box[1]+B.box[3])/2-250)*z+(W<600?0:Math.max(0,a.h-(B.box[3]-B.box[1])*z)/2*(BF38.low||0))},BARS=[];
-function drawBattle(tm){const M=MAPS[B.area];if(!M.bp){M.bp=g.createPattern(IM[M.tx[0]],'repeat');M.bp.setTransform(new DOMMatrix([.72,.36,-.72,.36,0,0]))}g.fillStyle=M.bp;g.fillRect(0,0,W,H);g.fillStyle='rgba(20,14,8,.06)';g.fillRect(0,0,W,H);const bz=bZ(),qx=W*1.15/bz/720,qy=H*1.15/bz/440;g.save();g.translate(bX(),bY());g.scale(bz,bz);g.translate(-360,-250);
+function drawBattle(tm){const M=MAPS[B.area];if(!M.bp){M.bp=g.createPattern(IM[M.btx]||IM[M.tx[0]],'repeat');M.bp.setTransform(new DOMMatrix([.72,.36,-.72,.36,0,0]))}g.fillStyle=M.bp;g.fillRect(0,0,W,H);g.fillStyle='rgba(20,14,8,.06)';g.fillRect(0,0,W,H);const bz=bZ(),qx=W*1.15/bz/720,qy=H*1.15/bz/440;g.save();g.translate(bX(),bY());g.scale(bz,bz);g.translate(-360,-250);
  for(let i=0;i<34;i++){const x=360+(hash(i,11)*720-360)*qx,y=250+(hash(i,12)*440-250)*qy,r=2+hash(i,13)*4;g.fillStyle='rgba(0,0,0,.3)';el(g,x+2,y+1.5,r,r*.6);g.fillStyle=M.cave?'#a39a92':'#d9d2bd';el(g,x,y,r,r*.6)}
  for(let i=0;i<9;i++){if([2,3,5,6,8].includes(i))continue;obj(g,M,1,i,i,360+([30,110,600,690,20,660,560,150,700][i]-360)*qx,250+([70,40,60,110,330,400,30,410,330][i]-250)*qy,1.5)}
  g.restore();veil38(M.cave?'bc':'b');g.save();g.translate(bX(),bY());g.scale(bz,bz);g.translate(-360,-250);
@@ -7528,8 +7529,8 @@ if(WAD&&window.TR39&&window.trMk&&LAND&&W34.ok){
 const T={k:'w',id:'water',p:'wa',el:'물',nm:'물의 부족',vil:WAD.vil,vm:'wa_vil',land:'물의 땅',D:WAD,pet:WAD.pet,home:[18,23],fly:[22,22],lose:[20,22],lost:'정신을 차려 보니 샘 곁이었다.',z1:'wa_beach',z2:'wa_coral',sm:'뚝딱',maps:['wa_vil','wa_beach','wa_coral','wa_cave','wa_cave2'],base:{gr:'#ecdcb8',gr2:'#e6cfae',pc:'#e8bda6',bgm:'grass',tx:['sand','dirt','cpath','water'],sh39:'rgba(255,255,255,.62)',c22:'#4fbdb8',bg39:'#2c8fa8'},doll:{skin:'#e8b58a',fur:'#2f62b8',spot:'#f7eeda',hair:'#33304a'},
  glow:'120,240,255',veil:'radial-gradient(ellipse at 50% 60%,#4fc9c4 0%,#1f6f9c 48%,#0b2742 100%)',rdy:[1,3,7,8],
  Z:{spring:[538,408],chief:[661,495],gate:[604,416],dock:[577,451],boatm:[575,478],store:[592,476],inn:[610,467],pen:[621,447],tree:[410,367],sapling:[254,290],fan:[429,351],coral:[347,230],crag:[441,237],rock:[320,175],clam:[370,274],weed:[316,309],lamp:[292,335]},
- Z2:{wm_conch:[379,239],wm_drift:[460,250],wm_oar:[378,300],wm_pool:[434,219],wm_rock:[448,203],wm_sand:[422,204],wm_shell:[435,254],wm_stones:[386,196],wm_weed:[336,284],wr_base:[395,215],wr_black:[384,282],wr_brace:[472,249],wr_coral:[369,289],wr_coral2:[415,282],wr_fallen:[361,188],wr_heap:[417,251],wr_prop:[305,278],wr_wreck:[455,247],ws_board:[296,211],ws_boat:[446,248],ws_boat2:[463,311],ws_drum:[394,309],ws_gate:[462,282],ws_gate2:[437,306],ws_salt:[362,255],ws_ship:[467,311],ws_water:[364,255]},
- P2:{wa_yunseul:['윤슬',.98],fr_oni:['불지기 온이',.97],ai_sandeul:['소식꾼 산들',.98],ea_dodam:['도담',1.14],ai_byeori:['벼리',1],fr_garam:['가람',1.03],fr_maru:['마루',1.12],fr_maru_m:['마루',1.12],ai_tailor:['장인 무두',1.06],ea_smithw:['장인 옹이',1],fr_smithman:['대장장이 모루',1.05]}, // 손님의 이야기에 쓰는 것 (v38_water2.js)
+ Z2:{wm_conch:[379,239],wm_drift:[460,250],wm_oar:[378,300],wm_pool:[434,219],wm_rock:[448,203],wm_sand:[422,204],wm_shell:[435,254],wm_stones:[386,196],wm_weed:[336,284],wr_base:[395,215],wr_black:[384,282],wr_brace:[472,249],wr_coral:[369,289],wr_coral2:[415,282],wr_fallen:[361,188],wr_heap:[417,251],wr_prop:[305,278],wr_wreck:[455,247],ws_board:[296,211],ws_boat:[446,248],ws_boat2:[463,311],ws_drum:[394,309],ws_gate:[462,282],ws_gate2:[437,306],ws_salt:[362,255],ws_ship:[467,311],ws_water:[364,255],wi_black:[382,263],wi_cairn:[389,233],wi_dent:[400,254],wi_drift:[436,258],wi_isle:[365,286],wi_oar:[340,311],wi_pool:[406,265],wi_red:[363,267],wi_rock:[398,254],wk_basket:[346,221],wk_beard:[335,311],wk_boat:[422,207],wk_castle:[436,311],wk_chest:[411,258],wk_chest2:[402,286],wk_haul:[426,311],wk_map:[452,294],wk_mapa:[316,291],wk_mapb:[317,294],wk_model:[382,254],wk_nose:[363,311],wk_oars:[414,311],wk_oldshell:[382,311],wk_paw:[283,250],wk_roof:[420,256],wk_shop:[368,311],wk_stone:[387,271],wy_big:[441,289],wy_clam:[433,276],wy_home:[456,267],wy_line:[419,272],wy_long:[430,278],wy_pile:[431,267],wy_shard:[420,250],wy_stuck:[355,311],wy_wave:[440,233]},
+ P2:{wa_yunseul:['윤슬',.98],fr_oni:['불지기 온이',.97],ai_sandeul:['소식꾼 산들',.98],ea_dodam:['도담',1.14],ai_byeori:['벼리',1],fr_garam:['가람',1.03],fr_garam_m:['재 가면',1.03],fr_maru:['마루',1.12],fr_maru_m:['마루',1.12],ai_tailor:['장인 무두',1.06],ea_smithw:['장인 옹이',1],fr_smithman:['대장장이 모루',1.05]}, // 손님의 이야기에 쓰는 것 (v38_water2.js)
  P:{wa_elder:['족장 한바다',1.12],wa_boatman:['배 장인 뚝딱',1],wa_keeper:['샘지기 옹달',.98],wa_trader:['상인 망태',1],wa_kid:['꼬마 찰랑',.82]},
  tx:{wa_vil:['wa_shal','wa_shal','wa_sand','wa_shal'],wa_beach:['wa_sand','wa_sand','wa_path','wa_shal'],wa_coral:['wa_csand','wa_csand','wa_sand','wa_shal'],wa_cave:['wa_dusk','wa_dusk','wa_dpath','cv_ice1'],wa_cave2:['wa_dpath','wa_dpath','wa_dusk','cv_ice1']},tex:['wa_sand','wa_csand','wa_shal','wa_dusk','wa_dpath','wa_path','wa_plank','wa_post.png','cv_ice1'],
  bt:[['rock',78],['coral',96],['crag',150],['weed',84],['coral',88],['fan',130],['clam',90],['rock',72],['sapling',84]],
@@ -7549,7 +7550,7 @@ const T={k:'w',id:'water',p:'wa',el:'물',nm:'물의 부족',vil:WAD.vil,vm:'wa_
 const C=18,DK=[['r',2.95,6.5],['l',-4.4,-4.4,-7.3,-7.3,1.5],['l',-6,1.1,-8.5,1.5,1.1],['l',1.1,-6,1.5,-8.5,1.1],['l',5.8,-2.3,8.5,-3.5,1.1],['l',-2.2,5.8,-3.4,8.5,1.1],['l',6,2.6,9.3,3.9,1.05],['l',4.4,4.4,8.7,8.7,1.8]],SD=[[0,0,2.7],[9.4,9.4,2.2],[11.2,11.2,3.5],[12.6,12.6,3.3],[14,14,2.7],[15.6,15.6,2.5],[17.2,17.2,2.6],[19,19,2.8],[21,21,3]],
  onDk=(x,y,p=0)=>DK.some(([t,a,b,c,d,e])=>{if(t=='r'){const r=Math.hypot(x,y);return r>=a+p&&r<=b-p}const dx=c-a,dy=d-b,L=Math.hypot(dx,dy),u=((x-a)*dx+(y-b)*dy)/L,v=Math.abs((x-a)*dy-(y-b)*dx)/L;return u>=-.6&&u<=L+.05&&v<=e-p}),
  onSd=(x,y,p=0)=>SD.some(([a,b,r],i)=>i&&Math.hypot(x-a,y-b)<=r-p);
-{const N=36,m=Array.from({length:N},(_,y)=>Array.from({length:N},(_,x)=>onDk(x-C,y-C,.32)?0:x+y>=2*C+17&&onSd(x-C,y-C,1.1)?4:22)),M=mk0('wa_vil',{m,lowlv:12,no39:1,n:WAD.vil,gr:'#b98d5c',gr2:'#b0855a',bgm:'village',mix:2}),P=(k,x,y,w,o)=>put(M,k,C+x,C+y,w,o);
+{const N=36,m=Array.from({length:N},(_,y)=>Array.from({length:N},(_,x)=>onDk(x-C,y-C,.32)?0:x+y>=2*C+17&&onSd(x-C,y-C,1.1)?4:22)),M=mk0('wa_vil',{m,btx:'wa_plank',lowlv:12,no39:1,n:WAD.vil,gr:'#b98d5c',gr2:'#b0855a',bgm:'village',mix:2}),P=(k,x,y,w,o)=>put(M,k,C+x,C+y,w,o);
  P('spring',0,0,250,{r:2.2,oy:42,gl:[-120,170,.75]});P('chief',-9.4,-9.4,352,{r:2.1,oy:58});P('boatm',-10.6,1.7,268,{r:2,oy:52});P('store',1.7,-10.6,272,{r:2,oy:52});P('inn',10.6,-4.4,276,{r:2,oy:52});P('pen',-4.4,10.8,268,{r:2,oy:58});P('dock',11.3,4.6,238,{r:1.7,oy:50,dd:.2});
  for(const[a,b]of[[-5,10],[-4,10],[-5,11],[-4,11]])m[C+b][C+a]=0; // 우리 안: 짐승이 노닌다. 다리와 이어져 있지 않다
  P('gate',11.2,11.2,312,{oy:18,dd:-.6});for(const[a,b]of[[13,9],[14,8],[13,8],[9,13],[8,14],[8,13],[14,9],[9,14]])m[C+b][C+a]=22;
@@ -7998,7 +7999,7 @@ ST40.at=()=>{if(!S||!S.fl||typeof frAt!='function')return null;const M=MAPS[S.ma
 ST40.guest=()=>{const E=ST40.at();return!!E&&E.T.k!=S.fl.tr}; // 다른 부족의 땅에 손님으로 와서 이야기를 하고 있나
 // 태어난 부족의 이야기(없으면 undefined)와 그 이야기에서 새것이 열리는 때. 부족마다 번호만 다르다
 ST40.home=k=>({f:ST40.f,a:ST40.ah,e:ST40.eh,w:ST40.wh})[k];
-const MILE40={evt:{f:'f15',a:'h15',e:'d15',w:'m15'},enh:{f:'f24',a:'h24',e:'d24'},duel:{f:'f2b',a:'h2b',e:'d2b',w:'m2a'}};
+const MILE40={evt:{f:'f15',a:'h15',e:'d15',w:'m15'},enh:{f:'f24',a:'h24',e:'d24',w:'m24'},duel:{f:'f2b',a:'h2b',e:'d2b',w:'m2b'}};
 ST40.mile=k=>{const t=S.fl.tr,E=ST40.home(t),id=MILE40[k][t];return!!E&&!!id&&ST40.did(E.id,id)};
 ST40.here=()=>{const E=ST40.at();return!!(E&&E.Q())};
 // 그 이야기까지 마쳤나
@@ -8732,6 +8733,115 @@ const play=()=>B&&B.foes&&B.foes[0]&&B.foes[0].pl40?B.foes[0]:null;
 {const m0=mon;mon=function(c,id,x,y,s,dir,t,white,...r){const P=id=='hanjum'&&c===g&&play();if(P)c.globalAlpha=1;const o=m0.apply(this,arguments);if(P&&!white){const u=play(),b=bx(u),k=`o_ea_ek_board2`,hit=b&&b.fl?Math.max(0,1-(now()-b.fl)/420):0;if(CUST[k])A(c,k,x+(u.hp>0?62:40)-hit*14,y+26-hit*7,176/T.Z.ek_board2[0]);else extNeed(k)}return o}}
 {const p0=petMove;petMove=function(c,u,b,bk,tm,face,sc,dd,win){if(u&&u.pl40&&dd)return;return p0.apply(this,arguments)}}
 {const m0=msg;msg=function(t,...r){if(play()&&typeof t=='string')t=t.replace('한줌이가 쓰러졌다.','판이 쭉 밀렸다! 한줌이가 납작 엎드렸다.');return m0.call(this,t,...r)}}
+}
+
+/* ---------- 물의 고향 넓히기 (2027-01-01) ---------- 물에서 태어난 저장의 큰 이야기(v38_water3.js)에서 가는 새 땅. 짐승과 레벨은 data/v38_water3.js 의 maps
+   산호 숲 바깥 → wa_isle 징검모래섬(11~20): 옥빛 바다 위의 작은 섬들. 물이 빠져 드러난 모래길로 이어진다. IS 섬 [x, y, 반지름], BG 모래길 [섬, 섬]
+   징검모래섬 끝 → wa_yard 껍질마당(20~30): 큰 빈 소라와 조개껍데기가 쌓인 바닷가. 안쪽 위가 바깥 물가
+   그림과 바닥을 받는 법은 불의 땅과 같다(M.ks39, M.tex39, M.tx2. v38_fland.js 의 설명) */
+if(WAD&&window.SH40&&TR39.w&&TR39.w.tool&&globalThis.landKit){
+const T=TR39.w,{mk0,put,way}=T.tool,did=id=>!!(window.ST40&&ST40.did('wh',id)),{dyn,clear,pickW,hs,K}=landKit(T,'m2'),born=()=>!!(S&&S.fl&&S.fl.tr=='w'),fx=()=>window.ST40&&ST40.wh?ST40.wh.fx:{},now=()=>{const q=born()&&window.ST40&&ST40.wh&&ST40.wh.Q();return q?q.id:''},hd=(M,f)=>{M.fr[M.fr.length-1].hd=()=>!f()};
+for(const k of['wa_isle','wa_yard'])WAD.zones[k]={n0:[1,3],...SH40.maps[k]};
+/* ----- 산호 숲에서 나가는 뱃길 ----- 나뭇가지와 잎양산이 막고 있다가 m21 에서 열린다 */
+{const C=MAPS.wa_coral,open=()=>did('m21')||!!fx().way;way(C,[[12,15],[11,17],[8,18]],.8);clear(C,11,18,2.6);C.m[18][8]=4;C.ks39=(C.ks39||[]).concat(K(['wi_drift','ws_boat2']));
+ C.exits.push({x:8,y:18,to:'wa_isle',tx:5,ty:25,lk:()=>born()&&did('m21'),get msg(){return born()&&now()=='m21'?'나뭇가지가 뱃길을 막고 있다.':'산호 숲 바깥의 뱃길이다. 지금은 물이 깊다.'}});
+ for(const[x,y,w]of[[9.2,19,132],[11.4,19.4,112],[7.6,16.6,118]]){put(C,'wi_drift',x,y,w,{oy:10});hd(C,()=>born()&&!open())}
+ put(C,'ws_boat2',6.6,16.4,150,{r:.7,oy:14});hd(C,()=>born()&&open())}
+/* ----- 징검모래섬 ----- */
+{const IS=[[5,25,3.6],[13.5,21.6,3.6],[20.5,15.4,4.2],[29,18.6,3.6],[34.6,12.2,4.3],[41,7.2,3.8],[19.6,25.4,2.7],[13,11,2.8],[33.6,24.4,2.8],[27.2,7.8,2.8]],BG=[[0,1],[1,2],[2,3],[3,4],[4,5],[1,6],[2,7],[3,8],[4,9]],w=47,h=31,
+ sg=(x,y,a,b)=>{const t=Math.max(0,Math.min(1,((x-a[0])*(b[0]-a[0])+(y-a[1])*(b[1]-a[1]))/((b[0]-a[0])**2+(b[1]-a[1])**2)));return Math.hypot(x-a[0]-(b[0]-a[0])*t,y-a[1]-(b[1]-a[1])*t)},
+ near=(x,y,p=0)=>IS.some(([a,b,r],i)=>Math.hypot(x-a,(y-b)*1.06)<=r+p+Math.sin(Math.atan2(y-b,x-a)*3+i)*.45)||BG.some(([a,b])=>sg(x,y,IS[a],IS[b])<=1.25+p+Math.sin(x*1.1+y*.8)*.2),
+ m=Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>x&&y&&x<w-1&&y<h-1&&near(x,y)?0:3)),isl=(x,y,p=0)=>IS.some(([a,b,r])=>Math.hypot(x-a,y-b)<=r+p),
+ M=mk0('wa_isle',{m,sea39:(x,y)=>x<0||y<0||x>=w||y>=h||m[y][x]==3,gr:'#f0dec0',gr2:'#ecd0b0',pc:'#ecdcb8',bgm:'grass',mixAt:(x,y)=>isl(x,y)?9:.34,tx:['sand','dirt','cpath','water'],tx2:['wa3_white','wa3_wave','wa3_white','wa3_jade'],tex39:['wa3_white','wa3_wave','wa3_jade'],ks39:K(['wi_rock','wi_isle','wi_pool','wi_red','wi_black','wi_dent','wi_oar','wi_drift','wm_weed','wk_shop','wk_roof','wk_boat']),
+  bt39:[['wi_isle',150],['wi_rock',150],['coral',92],['wi_isle',130],['clam',84],['wi_rock',130],['weed',84],['wi_isle',140]]});
+ for(const[a,b]of BG)way(M,[IS[a],IS[b]].map(([x,y])=>[Math.round(x),Math.round(y)]),.8);
+ // 바다 위의 바위와 물풀 섬. 걷는 길 앞(화면 아래)에는 낮은 것만
+ for(let i=0;i<170;i++){const x=1+hs(i,3)*(w-2),y=1+hs(i,7)*(h-2);if(near(x,y,1.2))continue;const front=near(x-1.5,y-1.5,1.2)||near(x-2.8,y-2.8,1.2),k=hs(i,11);if(M.fr.some(o=>Math.hypot(o.x-x,o.y-y)<2.4))continue;put(M,k<.42?'wi_rock':k<.74?'wi_isle':k<.88?'coral':'weed',x,y,k<.42?front?78:128+hs(i,13)*36:k<.74?front?76:124+hs(i,13)*34:k<.88?front?54:82:front?50:74,{oy:8,fl:hs(i,17)<.5,dd:front?-.4:0})}
+ // 섬마다 가장자리의 바위와 물풀
+ for(const[a,b,r]of IS)for(let i=0;i<5;i++){const t=hs(a+i,b)*6.283,X=a+Math.cos(t)*(r-.5),Y=b+Math.sin(t)*(r-.5),fr=Math.cos(t)+Math.sin(t)>.3;if(BG.some(([p,q])=>sg(X,Y,IS[p],IS[q])<1.9)||M.fr.some(o=>Math.hypot(o.x-X,o.y-Y)<1.8))continue;const k=hs(i*3+a,b+5);put(M,k<.4?'wi_isle':k<.7?'wi_rock':k<.86?'coral':'clam',X,Y,k<.4?fr?66:110:k<.7?fr?72:116:k<.86?60:52,{oy:8,r:fr?0:.5,fl:i%2==0,dd:fr?-.4:0})}
+ put(M,'wi_pool',14.8,10.2,128,{oy:12});put(M,'wi_pool',20.2,26,120,{oy:12});
+ // 이야기의 자리: 섬이 있던 눌린 모래(m22), 없어진 가게(m23), 지붕과 배 뼈대(m26), 여벌 노(m2a 뒤부터 m33 까지)
+ put(M,'wi_dent',8.2,24.2,148,{oy:12,dd:-3});hd(M,()=>/^m22$/.test(now()));put(M,'wi_dent',21.6,17.4,130,{oy:10,dd:-3});hd(M,()=>did('m22')&&!did('m28'));
+ put(M,'wk_shop',19.4,13.2,150,{r:1,oy:16});hd(M,()=>now()=='m23'&&!fx().shop);
+ put(M,'wk_roof',30.4,17,156,{r:.9,oy:14});hd(M,()=>now()=='m26'&&!fx().roof);put(M,'wk_boat',27.2,16.4,128,{r:.7,oy:12});hd(M,()=>now()=='m26'&&!fx().roof);
+ put(M,'wi_oar',39.4,7.2,82,{oy:8});hd(M,()=>did('m2a')&&!did('m33')&&!fx().oar||!!fx().planted);
+ // 옆섬이의 등인 줄 모르고 올라선 섬(m28): 갈라진 붉은 돌과 흰 줄이 있는 검은 돌
+ for(const[k,x,y,s]of[['wi_red',33.2,10,104],['wi_black',36.4,11,120]]){put(M,k,x,y,s,{r:.7,oy:12});hd(M,()=>now()=='m28'&&!fx().walk)}
+ M.exits.push({x:3,y:26,to:'wa_coral',tx:10,ty:17,lb:'산호 숲'},{x:43,y:5,to:'wa_yard',tx:4,ty:7,lk:()=>born()&&did('m2b'),msg:'물이 빠지면 껍질마당까지 걸어서 간다. 아직 갈 일이 없다.'});
+ m[26][3]=4;m[26][4]=4;m[5][43]=4;m[6][42]=4}
+/* ----- 껍질마당 ----- */
+{const sea=(x,y)=>y<Math.max(0,(x-16)*.34)+1.6+Math.sin(x*.5)*.5&&y<6.4+Math.sin(x*.5)*.5,m=gen(47,30,1907,{grass:0,water:0,wall:.05,path:[[3,7],[11,7],[11,15],[21,15],[21,22],[32,22],[32,13],[43,13]]});
+ for(let y=0;y<9;y++)for(let x=0;x<47;x++)if(sea(x,y))m[y][x]=3;else if(y<=7&&x>18&&m[y][x]==1)m[y][x]=x==46?1:0;
+ const M=mk0('wa_yard',{m,sea39:sea,gr:'#ecd6b4',gr2:'#ecd0b0',pc:'#f0dec0',bgm:'grass',mixAt:(x,y)=>hs(x>>2,y>>2)>.62?.3:9,tx:['sand','dirt','cpath','water'],tx2:['wa3_shell','wa3_wave','wa3_white','wa3_jade'],tex39:['wa3_shell','wa3_wave','wa3_white','wa3_jade'],ks39:K(['wy_big','wy_long','wy_clam','wy_line','wy_shard','wy_home','wy_stuck','wy_pile','wy_wave','wk_haul','wi_rock']),
+  bt39:[['wy_big',170],['coral',92],['wy_pile',150],['wy_clam',130],['clam',84],['wy_long',160],['wy_shard',120],['coral',88]],
+  rim39:pickW(q=>q<.3?['wy_big',210+q*120]:q<.56?['wy_clam',200+q*50]:q<.78?['wy_pile',200]:['wy_long',220],q=>q<.3?['coral',84]:q<.5?['rock',68]:q<.68?['wy_stuck',92]:q<.84?['wy_pile',104]:['weed',72],q=>q<.5?['wy_shard',74]:q<.8?['rock',56]:['clam',54],q=>q<.45?['wy_pile',112]:q<.8?['coral',118]:['wy_shard',110])});M.inn39=M.rim39;
+ for(const[x,y,r]of[[5,8,3.2],[11,12,2.6],[14,16,3.4],[20,16,2.8],[22,21,3],[27,22,3.4],[32,19,3],[35,13,3.6],[40,13,4],[42,11,3]])clear(M,x,y,r);
+ // 커다란 것들
+ for(const[k,x,y,s,fl]of[['wy_big',8,4.6,190],['wy_clam',13.6,5.4,180],['wy_long',16.6,11.8,190],['wy_big',24.6,17.4,200,1],['wy_clam',26.6,25.6,170],['wy_pile',17.4,19,170],['wy_long',28.6,17.6,180,1],['wy_pile',36.6,18.4,170],['wy_big',6.4,12.4,190],['wy_stuck',14,12.6,104],['wy_stuck',34.4,26,110],['wy_clam',41,18.6,180,1]]){clear(M,x,y,1);put(M,k,x,y,s,{r:1,oy:16,fl:!!fl})}
+ for(const[x,y,s]of[[9.6,9.4,150],[18.4,16.8,160],[28.8,20.4,160],[37.6,14.6,170]])put(M,'wy_wave',x,y,s,{oy:12,dd:-3.4});
+ // 흰 줄이 감긴 소라: 여기 있는 것이 모두 그렇다(m31). 이웃이 모여 사는 소라 집(m36). 속까지 곧은 소라(m37): m38 에서 굴림받침에 싣는다
+ for(const[x,y,s]of[[7.4,6.2,112],[12.8,9.6,104],[9.2,14.4,108],[17.8,13.6,96]])put(M,'wy_line',x,y,s,{r:.6,oy:10});
+ put(M,'wy_home',29.4,23.8,200,{r:1.1,oy:18});
+ dyn(M,40.6,10.4,()=>[fx().haul?'wk_haul':'wy_long',fx().haul?250:260],{r:1.2,oy:22});hd(M,()=>!did('m38'));
+ M.exits.push({x:3,y:7,to:'wa_isle',tx:42,ty:7,lb:'징검모래섬'})}
+T.maps.push('wa_isle','wa_yard');{const o0=T.open;T.open=k=>k=='wa_isle'?born()&&did('m21'):k=='wa_yard'?born()&&did('m2b'):o0(k)}
+Object.assign(T.isl.at,{wa_isle:trAff([[5,25],[262,146]],[[41,7],[330,142]],[[20,15],[294,140]]),wa_yard:trAff([[3,7],[338,142]],[[43,13],[398,146]],[[21,22],[364,154]])});
+}
+
+/* ---------- 물의 부족: 태어난 사람의 큰 이야기 (8~30레벨, 2027-01-01) ----------
+   물의 원소로 시작해 고향의 첫 이야기(S.fl.f0 9)를 마친 저장에서 m11 부터 이어진다. 손님으로 온 저장(v38_water2.js)에는 나오지 않는다. 엔진은 v38_fire2.js 의 ST40, 글과 상은 data/v38_water3.js, 새 땅은 v38_isle.js, 설명은 dev/docs/기획_물고향.md
+   이야기 하나는 ST40.wh 로 부른다(ST40.w 는 손님의 이야기). 저장: S.fl.m2 몇째 이야기, m2s, m2p, m2x, m2r, m2g (불의 f2… 와 같은 뜻) */
+if(TR39.w&&TR39.w.tool&&window.SH40&&ST40.w){
+const T=TR39.w,{put}=T.tool,V=MAPS.wa_vil,BE=MAPS.wa_beach,IL=MAPS.wa_isle,{K}=landKit(T,'m2'),did=id=>ST40.did('wh',id),on=()=>!!(S&&S.fl&&S.fl.tr=='w'&&(S.fl.f0|0)>=9&&ST40.wh),out=k=>ST40.wh.out(k),fx=()=>ST40.wh?ST40.wh.fx:{},qid=()=>{const q=on()&&ST40.wh.Q();return q?q.id:''},rw=()=>S.fl.m2s|0,hd=(M,f)=>{M.fr[M.fr.length-1].hd=()=>!f()};
+T.fig.garam_m='fr_garam_m';
+/* ----- 옆섬이 ----- 도감과 야생에 나오지 않는 이야기 속의 커다란 소라게. 등에 작은 섬을 졌다. 포획할 수 없다
+   그림 이름: yeop:n 우스운 모습(0 섬인 척 1 모래 위의 두 눈 2 바구니 대 보기 3 배를 쓰고 걷기 4 잎지붕 들기 5 한쪽 눈 감기 6 두 눈 감기 7 헌 집에서 반쯤 나온 모습), yeop@n 헌 집의 여덟 방향(0 sw 1 s 2 se 3 e 4 w 5 nw 6 n 7 ne), yeop2@n 새 집. 뒤에 ^ 를 붙이면 등에 궤가 보인다
+   그림은 ext/pets/yeopseom/play, old, new.webp. 쓸 때 받는다. 전투(m3a)에서만 pets/yeopseom 의 그림을 쓴다 */
+Object.defineProperty(SP,'yeopseom',{enumerable:false,value:{...SP.sorakong_w,n:'옆섬이',z:1.25,cap:0,solo:1,boss36:1,f:{}}});Object.defineProperty(PSK,'yeopseom',{enumerable:false,value:[]});
+const YE={},yeIm=f=>{const q=YE[f]||(YE[f]={im:null,p:null,t:0});if(!q.im&&!q.p&&performance.now()-q.t>4000)q.p=uiImg(EXTD+'pets/yeopseom/'+f).then(im=>{q.im=im;q.t=performance.now();q.p=null});return q.im},
+ ye=(c,id,x,y,s=1)=>{const[,n,,pv,,dv,,ch]=/^yeop(2)?(:(\d))?(@(\d))?(seom)?(\^)?$/.exec(id)||[],p=pv!=null?+pv:dv!=null?+dv:2,im=yeIm(n?'new.webp':pv!=null?'play.webp':'old.webp'),w=s>1.6?300:300*s;if(!im)return;
+  c.save();if(p!=1||pv==null){c.fillStyle='rgba(30,40,40,.24)';el(c,x,y+1,w*.34,w*.09)}c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(im,p%4*384,(p>>2)*384,384,384,x-w/2,y+4-w*.91,w,w);c.restore();if(ch&&CUST.o_wa_wk_chest)A(c,'o_wa_wk_chest',x,y-w*.66,w*.24/T.Z.wk_chest[0])};
+{const m0=mon;mon=function(c,id,x,y,s,...r){if(typeof id=='string'&&id.startsWith('yeop')&&!(B&&id=='yeopseom'))return ye(c,id,x,y,s);if(id=='yeopseom'&&c===g&&B&&B.foes&&B.foes[0]&&B.foes[0].pl40)c.globalAlpha=1;return m0.apply(this,arguments)}}
+// 땅에 나와 있는 옆섬이. id 는 그때의 모습(함수도 된다), see 가 참일 때만 보인다. sl 은 옆으로 왔다 갔다 걷는 너비
+const at=(z,x,y,id,ms,see,sl=0)=>MAPS[z].npcs.push({x,y,n:'',ob:'ye40',sl,get f40(){return typeof id=='function'?id():id},ms,v34:'wa_ye'+z+Math.round(x)+Math.round(y)+(''+id).length,hide:()=>!see(),f(){}}),turn=(L,ms=5000)=>L[Math.floor(Date.now()/ms)%L.length],
+ roofUp=(c,x,y,w)=>{if(!CUST.o_wa_wk_roof)return;c.save();c.fillStyle='rgba(30,40,40,.22)';el(c,x,y+2,w*.4,w*.1);c.translate(x,y-w*.58);c.scale(1,-1);A(c,'o_wa_wk_roof',0,0,w/T.Z.wk_roof[0]);c.restore()}; // 바로 선 잎지붕 = 커다란 양산
+T.ob=T.ob||{};T.ob.ye40=(c,n,x,y,tm)=>{const k=n.sl?Math.sin(tm/2400):0,X=x+(reduce?0:k*n.sl),I=n.f40;if(I=='roof')roofUp(c,X,y+6,170);else ye(c,I,X,y+4-(n.sl&&!reduce?Math.abs(Math.sin(tm/130))*2:0),n.ms)};
+{const F=fx,q=qid,P=(z,f,dx,dy)=>{const p=ST40.spot(z,f)||[9,9];return[p[0]+dx,p[1]+dy]};
+ // 모래벌과 산호 숲: 눈만 내놓고 보거나(m12), 배를 쓰고 달아나거나(m13), 양산을 들고 해를 피한다(m21)
+ at('wa_beach',...P('wa_beach',.8,2.6,-1.6),'yeop:1',.62,()=>q()=='m12');at('wa_coral',...P('wa_coral',.12,2.8,-.6),'yeop:3',.9,()=>q()=='m13'&&!F().boat,90);at('wa_coral',12.6,16.2,'roof',1,()=>q()=='m21',34);
+ // 징검모래섬: 섬인 척 서 있다. 볼 때마다 다른 섬에 있다(m25 뒤). 등에 올라선 뒤(m28)로는 숨지 않는다
+ at('wa_isle',24.8,12.8,'yeop:0',.8,()=>q()=='m22');at('wa_isle',...P('wa_isle',.3,2.4,-1.8),'yeop:0',1,()=>q()=='m25');
+ const roam=()=>on()&&did('m25')&&!did('m2b')&&!/^m2[89]$/.test(q())&&!F().tape,where=()=>Math.floor(Date.now()/90000)%3,look=()=>did('m28')?turn(['yeop@2','yeop:5','yeop@1']):'yeop:0';[[13,10.4],[19.8,24.6],[34.4,23.8]].forEach(([x,y],i)=>at('wa_isle',x,y,look,.92,()=>roam()&&where()==i&&!(i==2&&q()=='m26')));
+ at('wa_isle',35.6,10,()=>'yeop@2',1.1,()=>!!F().walk);at('wa_isle',41.8,5.8,()=>F().peek?'yeop:2':turn(['yeop@1','yeop:5']),.95,()=>q()=='m29');
+ at('wa_isle',42,6,()=>F().turn?'yeop@6^':'yeop@0',1,()=>!!F().tape&&!F().dive);
+ // 물너울: 샘집을 재 본다(m39). 새 집으로 옮긴 뒤에는 물가에 있다
+ at('wa_vil',23.4,17,()=>F().half?'yeop:7':turn(['yeop:5','yeop:6','yeop:5','yeop@1'],2600),1,()=>q()=='m39');at('wa_vil',23.4,17,'yeop:5',1,()=>q()=='m3a'&&!!F().lie&&!F().step);
+ at('wa_vil',20.6,23,'yeop:7',1,()=>q()=='m3a'&&!!F().step&&!F().old);at('wa_vil',18.6,23,()=>F().round?'yeop2@6':'yeop2@1',1,()=>!!F().old);
+ at('wa_vil',13.6,24.4,()=>turn(['yeop2@1','yeop2@2','yeop2@0']),.9,()=>/^m3[bc]$/.test(q())&&!F().bye);at('wa_vil',29.6,21,'yeop2@1',.9,()=>!!F().bye,120);
+ // 다 끝난 뒤에는 가끔 모래벌을 옆으로 걷는다
+ at('wa_beach',...P('wa_beach',.45,1.6,-2),'yeop2@1',.9,()=>on()&&did('m3c')&&Math.floor(Date.now()/60000)%2==0,110)}
+/* ----- 마을과 땅의 물건 ----- */
+{V.ks39=(V.ks39||[]).concat(K(['wk_mapa','wy_long','wk_oldshell','wk_chest','ws_boat2']));put(V,'wk_mapa',19.7,21,58,{oy:4});hd(V,()=>qid()=='m11');
+ // 벗어 놓은 헌 집은 샘 곁에 작은 섬처럼 남는다(m3a 뒤로 늘). 꼭대기에 묻힌 궤(m3b). 새 집은 m38 뒤에 샘 왼쪽에 놓아둔다
+ const old=()=>on()&&(did('m3a')||!!fx().old);put(V,'wk_oldshell',25.7,18.5,206,{oy:16});hd(V,old);put(V,'wk_chest',25.8,18.6,84,{oy:-104});hd(V,()=>qid()=='m3b'&&!fx().lid);for(const o of V.fr)if(/o_wa_(clam|weed)$/.test(o.k)&&Math.hypot(o.x-26.6,o.y-18.4)<1.6){const h0=o.hd;o.hd=()=>old()||!!(h0&&h0())}
+ put(V,'wy_long',18.6,23.2,236,{oy:18});hd(V,()=>on()&&did('m38')&&!did('m3a')&&!fx().old);
+ const b=ST40.spot('wa_beach',.8)||[30,12];BE.ks39=(BE.ks39||[]).concat(K(['wk_basket','wk_castle']));put(BE,'wk_basket',b[0]+1.1,b[1]+.9,64,{oy:6});hd(BE,()=>qid()=='m12'&&rw()==1);put(BE,'wk_castle',6.4,17.6,170,{r:.8,oy:14});hd(BE,()=>qid()=='m25');
+ MAPS.wa_coral.ks39.push(...K(['wk_roof']));IL.ks39.push(...K(['wi_cairn','wy_big','ws_boat2','wk_chest']));
+ put(IL,'wi_cairn',21.4,17.9,84,{oy:8});hd(IL,()=>!!fx().cairn&&!fx().uncairn);put(IL,'ws_boat2',38.6,11.8,150,{oy:14});hd(IL,()=>!!fx().oar||/^m34$|^m2[ab]$/.test(qid()));put(IL,'wy_big',43,9.4,150,{oy:12});hd(IL,()=>qid()=='m34'&&!fx().pushed)}
+/* ----- 윤슬 ----- 손님의 이야기와 같은 사람이라 서 있는 자리를 함께 쓴다. 다툰 동안(m2b~m34)에는 마을에도 없다. 다 끝나면(m3c) 함께 떠난다. 땅에 나가 있는 사람은 마을에 없다 */
+{const n=T.N.wa_yunseul,h0=n.hide,f0=n.f0||n.f;n.hide=()=>on()?did('m2b')&&!did('m34')||did('m3c')||out('wa_yunseul'):h0();n.f=async function(){if(!on())return f0.apply(this,arguments);await talk([did('m34')?'윤슬: 노는 둘 다 챙겼어. 어디로 갈까?':did('m14')?'윤슬: 배는 내가 몰게. 넌 앞에서 섬 찾아.':'윤슬: 뱃길은 나한테 물어봐. 웬만하면 다 알아.'])};
+ for(const k of['wa_trader','wa_boatman','wa_kid','wa_keeper','wa_elder']){const p=T.N[k],h=p.hide;p.hide=()=>!!(h&&h())||on()&&out(k)}}
+/* ----- 이야기 ----- */
+const E=ST40.mk({k:'w',id:'wh',D:SH40,p:'m2',stay:'한바다: 배는 언제든 탈 수 있단다. 그 전에 이 땅의 일을 좀 도와주겠느냐?',svc:/뚝딱|망태|옹달/,field:/boatman|trader|keeper/,keep:()=>['h_wa_yunseul','jogaesudal_w',...(/^m3[89a]$/.test(qid())?['yeopseom']:[])]});
+E.op.m21=()=>ST40.ride();E.op.m24=()=>ST40.enhGive();
+// 이야기에서 쓰는 자리: 뚝딱의 집 앞, 윤슬이 서 있는 다리
+E.pos.m14=['wa_vil',11,20];E.pos.m35=E.pos.m3c=['wa_vil',22,23];E.pos.m2b=['wa_isle',40,8];E.pos.m32=['wa_yard',14,15];
+// 다 끝난 뒤의 말. 하루에 한 번만 먼저 하고, 그다음에는 하던 말과 일을 한다
+{let sd={};for(const k of['wa_elder','wa_keeper','wa_boatman','wa_kid','wa_trader']){const n=T.N[k],f0=n.f;n.f=async function(){if(on()&&did('m3c')&&sd[k]!=today()&&!E.days.some(d=>d.on()&&(d.marks().some(m=>m[0]==n.n)||d.busy()))){sd[k]=today();await talk(SH40.later[n.n]);if(k=='wa_kid')return}return f0.apply(this,arguments)}}}
+/* ----- 하루 한 번 ----- 이야기 동안은 옹달의 조개 목욕탕, 끝난 뒤(m3c)에는 망태의 오늘 장사. 둘이 함께 나오지 않는다 */
+{const D=ST40.dayKit(E);D.soothe(SH40.bath,{id:'bath',at:['wa_vil',16,22],on:()=>on()&&did('m13')&&!did('m3c'),d:'하루 한 번 씻으러 온 짐승을 도와준다.',txt:'조개 목욕탕의 짐승 씻기기'});D.bed(SH40.bed,{id:'shop',hunt:'wa_yard',on:()=>on()&&did('m3c'),d:'하루 한 번 망태가 팔 물건을 함께 손질한다.'})}
+/* ----- 옆섬이 막아서기(m3a) ----- 이기면 쓰러지지 않고 집게를 내린다(자료의 b.play, v38_earth3.js 의 petMove) */
+{const m0=msg;msg=function(t,...r){if(typeof t=='string'&&B&&B.foes&&B.foes[0]&&B.foes[0].id=='yeopseom')t=t.replace('옆섬이가 쓰러졌다.','옆섬이가 큰 집게를 내렸다.');return m0.call(this,t,...r)}}
 }
 
 /* ---------- 체력이 0 이면 나가떨어진다 (2027-01-01 사용자) ----------
