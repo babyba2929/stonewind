@@ -1,6 +1,6 @@
 /* ---------- 새 석상: 저장한 마을, 쓰러지면 그 앞에서 일어난다 ---------- (2027-01-01 사용자)
    - 석상 창 맨 위의 「이 마을에 저장」을 누르면 S.fl.sv 에 마을이 적힌다(T36.fly 의 키). 날아왔다고 저절로 저장되지는 않는다. 저장한 적이 없으면 태어난 부족의 마을(돌바람에서 시작했으면 돌바람)
-   - 쓰러지면(SV40.fell) 자동을 모두 끄고(자동 진행, 자동 전투, 돌아다니는 자동) 저장한 마을의 석상 앞에서 일어난다. 다시 도전하는 것은 사용자가 한다
+   - 쓰러지면(SV40.fell) 자동을 모두 끄고(자동 진행, 자동 전투, 돌아다니는 자동) 저장한 마을의 석상 앞에서 일어난다. 다시 도전하는 것은 사용자가 한다. 스톤은 잃지 않는다(01-01 사용자)
    - 쓰러진 것으로 치지 않는 것(잃는 것이 없다고 알려 준 것): 사냥꾼 파티와 겨루기, 결투장, 대련, 돌탑, 이벤트, 사냥터, 그리고 져도 이어지는 이야기의 겨루기(battle 의 lose40:1, 이야기 자료의 lose:1)
    - 이야기의 E.alt(): 마을에 들어갈 수 없는 동안 석상 대신 일어날 자리 [땅, x, y, 이름](물의 부족 1장, v38_water2.js)
    - 마을 사이는 석상으로만 간다. 메뉴의 「마을 이동」은 없다. 전에 받은 뿔피리는 쓸 수 있다 */
@@ -27,7 +27,7 @@ for(const k in T36.fly){const n=T36.fly[k].npc;if(n){n.tall=118;n.hy=n.stat?142:
  if(S.fl&&!SV40.seen()[n.fly]&&!(window.LRN39&&LRN39.on()&&LRN39.lock('sav'))&&!marks().has(n.n)){const Y=y-(n.stat?136:128)-22;uiDraw(c,'mark_quest',x-11,Y-11,22,22)}}}
 /* ----- 쓰러졌을 때 ----- 전투 화면에서 「눈앞이 캄캄해졌다…」(apply26 이 끼워 넣은 자리에서 SV40.off 를 부른다) → 저장한 마을의 석상 앞. 전투를 부른 쪽이 이어서 하려던 말(숨을 고르고 다시 오자)은 하지 않는다 */
 let FELL40=0;{const t0=talk;talk=async function(L){if(FELL40>performance.now())return;return t0(L)};
-const b0=battle;battle=async function(f,b,o={}){if(window.ST40)ST40.foes=[f].flat().map(u=>u&&u.id||u);const r=await b0(f,b,o);if(r=='lose'&&SV40.fell(o)){const k=SV40.key(),T=Object.values(TR39).find(T=>T.id==k),s0=S.sh,A=window.ST40?ST40.A.map(E=>E.alt&&E.alt()).find(Boolean):null,tip=window.ST40&&ST40.tip?ST40.tip():'';S.sh=Math.round(S.sh*.8);healAll();mode='talk';ui();try{if(A)await FR39.go(...A,'');else if(T){(S.seen=S.seen||{})[T.id]=1;await FR39.go(T.vm,...T.fly,T.vil,'')}else await flyTo(k,'')}catch(e){console.warn('fell',e)}mode='talk';ui();SV40.off();
- await talk([`정신을 차려 보니 ${A?A[3]+'이었다':SV40.town(k)+'의 석상 앞이었다'}.`+(s0>S.sh?` 스톤 ${(s0-S.sh).toLocaleString('en-US')}을 잃어버렸다.`:''),...(tip?[tip]:[])]);FELL40=performance.now()+900;mode='map';save();hud();ui();idle()}return r}}
+const b0=battle;battle=async function(f,b,o={}){if(window.ST40)ST40.foes=[f].flat().map(u=>u&&u.id||u);const r=await b0(f,b,o);if(r=='lose'&&SV40.fell(o)){const k=SV40.key(),T=Object.values(TR39).find(T=>T.id==k),A=window.ST40?ST40.A.map(E=>E.alt&&E.alt()).find(Boolean):null,tip=window.ST40&&ST40.tip?ST40.tip():'';healAll();mode='talk';ui();try{if(A)await FR39.go(...A,'');else if(T){(S.seen=S.seen||{})[T.id]=1;await FR39.go(T.vm,...T.fly,T.vil,'')}else await flyTo(k,'')}catch(e){console.warn('fell',e)}mode='talk';ui();SV40.off();
+ await talk([`정신을 차려 보니 ${A?A[3]+'이었다':SV40.town(k)+'의 석상 앞이었다'}.`,...(tip?[tip]:[])]);FELL40=performance.now()+900;mode='map';save();hud();ui();idle()}return r}}
 /* ----- 사냥터는 80레벨부터, 돌바람에서 ----- 안에서 저장된 80 미만이면 들어오기 전 자리로 */
 {const i0=idle;idle=function(){i0();try{if(mode=='map'&&!B&&hgHere()&&S.hero.lv<HGLV&&!hgHere().cave)setTimeout(()=>{if(mode=='map'&&!B&&hgHere()&&S.hero.lv<HGLV)hgLeave()},50);if((S.map=='village'||MAPS[S.map]&&MAPS[S.map].land)&&!frAt()&&S.q>=3&&!FR39.on()&&mode=='map')(S.fl.vt39||(S.fl.vt39={})).start=1}catch(e){}}}
