@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2027-01-02 02:20 KST';window.__FILES='4e2eed251d'</script>
+<script>window.__BUILD='2027-01-02 02:25 KST';window.__FILES='4e2eed251d'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -5732,7 +5732,7 @@ function crTick(tm){if(tm<CRW.tk)return;CRW.tk=tm+90;const b=crBase();if(CRW.b!=
  for(let k=CRW.Q.length-1;k>=0;k--)if(CRW.Q[k][0]<tm){const f=CRW.Q.splice(k,1)[0][1];try{f()}catch(e){console.warn('crowd',e)}}
  if(CRW.nx<tm){if(CRW.nx&&crOn()&&!document.hidden){if(!S.fl.crt){S.fl.crt=1;crSys('사냥꾼을 누르면 파티에 초대할 수 있다. 넷까지 함께 다니며 같이 싸운다.')}else crIdle()}CRW.nx=tm+13000+Math.random()*24000}
  // 파티원: 걸어온 자취를 따라온다
- const T=CRW.tr,l=T[T.length-1];if(!l||l[0]!=S.x||l[1]!=S.y){if(l&&Math.max(Math.abs(l[0]-S.x),Math.abs(l[1]-S.y))>2)T.length=0;T.push([S.x,S.y]);if(T.length>9)T.shift();const o=S.ride||!activePet()?1:2;crOn()&&crS().ps.forEach(([i],n)=>{let a=CRW.at(i);const g=T[T.length-1-o-n]||T[0];if(!a){a={i,x:g[0],y:g[1],fx:g[0],fy:g[1],t0:0,dur:0,d:S.d8||'s',hd:1,wd:0,ride:pyRideOf(i),pet:0,st:'idle',u:0,fol:1};CRW.act.push(a)}a.fol=1;a.pet=0;if(Math.hypot(a.x-g[0],a.y-g[1])>4){a.x=a.fx=g[0];a.y=a.fy=g[1];a.dur=0}else if(a.x!=g[0]||a.y!=g[1])crStep(a,mv?mv.t0:tm,g[0],g[1],mv?mv.dur:225)})}
+ const T=CRW.tr,l=T[T.length-1];if(!l||l[0]!=S.x||l[1]!=S.y){if(l&&Math.max(Math.abs(l[0]-S.x),Math.abs(l[1]-S.y))>2)T.length=0;T.push([S.x,S.y]);if(T.length>9)T.shift();const o=fol||S.ride&&activePet()&&SP[activePet().id].z>1.25?2:1;/* 펫이 들판에서 뒤따라 걷거나(설정의 「펫 데리고 걷기」) 몸이 큰 펫을 탔을 때만 한 칸 비운다(첫째가 몸에 가린다) (01-02, 추가할 일 0-39) */crOn()&&crS().ps.forEach(([i],n)=>{let a=CRW.at(i);const g=T[T.length-1-o-n]||T[0];if(!a){a={i,x:g[0],y:g[1],fx:g[0],fy:g[1],t0:0,dur:0,d:S.d8||'s',hd:1,wd:0,ride:pyRideOf(i),pet:0,st:'idle',u:0,fol:1};CRW.act.push(a)}a.fol=1;a.pet=0;if(Math.hypot(a.x-g[0],a.y-g[1])>4){a.x=a.fx=g[0];a.y=a.fy=g[1];a.dur=0}else if(a.x!=g[0]||a.y!=g[1])crStep(a,mv?mv.t0:tm,g[0],g[1],mv?mv.dur:225)})}
  for(const a of CRW.act)if(a.fol){const r=pyRideOf(a.i);if(a.ride!=r){a.ride=r;if(r)extNeed(r)}}
  if(CRW.sx<tm){CRW.sx=tm+1700;CRW.act=CRW.act.filter(a=>a.fol?crIn(a.i)&&crOn():crOn()&&Math.hypot(a.x-S.x,a.y-S.y)<19);if(CRW.act.filter(a=>!a.fol).length<crMax())crSpawn(0);
   // 파티원은 가진 장비가 보인다 (넷까지)
@@ -9058,14 +9058,16 @@ return{get,has:u=>!!get(u),
 /* ---------- 수동 전투: 한 번 누른 「공격」을 기억하기 (12-30, 사용자 요청) ----------
    캐릭터와 펫에게 「공격」을 누르고 상대를 고르면, 다음 턴부터는 「공격」이 이미 눌린 채로 시작한다. 상대만 누르면 된다(상대는 언제나 직접 누른다)
    - 다른 명령 단추도 그대로 보인다. 방어, 기술, 포획 따위를 누르면 바로 그 명령이고, 그다음 턴은 다시 처음처럼 고른다. 기억하는 것은 공격뿐이다. 기술 목록에서 「뒤로」 나온 것은 바꾼 것으로 치지 않는다(M.bk)
+   - 손으로 「공격」을 한 번이라도 해 본 사람은(S.fl.atkm. 하던 저장은 이긴 전투가 다섯 번 넘으면) 새 전투도 첫 턴부터 둘 다 눌린 채로 시작한다 (01-02 사용자, 추가할 일 0-40)
    - B.mem {h 캐릭터, p 펫}: 그 전투 동안만. B.mm39 는 지금 눌린 채로 상대를 기다리는 중
    - 상대 단추는 보이지 않게 뒤에 붙여 두고(b.tgb), 화면에서 짐승을 누르면 그 단추를 누른다 */
-function atkM(u,opts,foes){const k=u.hero?'h':'p',M=B.mem||(B.mem={}),K=M.bk;M.bk=null;if(K&&K[0]==k&&K[1]==B.round)M[k]=1;if(!M[k])return choose(opts,1).then(i=>({i}));
+const atkK=()=>!!S.fl.atkm||(S.bw|0)>4;
+function atkM(u,opts,foes){const k=u.hero?'h':'p',M=B.mem||(B.mem=atkK()?{h:1,p:1}:{}),K=M.bk;M.bk=null;if(K&&K[0]==k&&K[1]==B.round)M[k]=1;if(!M[k])return choose(opts,1).then(i=>({i}));
  return new Promise(res=>{const L=foes(),b=$('btns');let end=0;const fin=v=>{if(end)return;end=1;b.tgb=null;if(B){B.tg=null;B.mm39=0;if(v.i>0){M[k]=0;M.bk=[k,B.round]}}res(v)};
   log(`${u.hero?'나루':nm(u)}의 공격! 상대를 누르자.`);choose(opts,1).then(i=>fin({i}));
   const a=b.children[0];a.classList.add('on39');a.setAttribute('aria-pressed','true');a.onclick=()=>{snd('tap');log(`${u.hero?'나루':nm(u)}의 공격! 상대를 누르자.`)};
   b.tgb=L.map(f=>{const e=mkEl('button',`${nm(f)} Lv${f.lv}`,'tgh39');e.onclick=()=>{snd('tap');chRes=null;b.textContent='';pending=null;ui();fin({tg:f})};b.append(e);return e});B.tg=L;B.mm39=1})}
-const atkS=u=>{if(!autoOn())(B.mem||(B.mem={}))[u.hero?'h':'p']=1};
+const atkS=u=>{if(!autoOn()){(B.mem||(B.mem={}))[u.hero?'h':'p']=1;S.fl.atkm=1}};
 {const e=mkEl('style');e.textContent=`#ui.bt #btns button.tgh39{position:absolute;width:1px;height:1px;min-height:0;padding:0;opacity:0;pointer-events:none;overflow:hidden}
 #ui.bt #btns.cmd button.on39{outline:3px solid #ffd84a;outline-offset:-3px;border-radius:9px;color:#fff2b8;filter:brightness(1.3);box-shadow:0 0 12px 2px rgba(255,205,60,.75);z-index:1}`;document.head.append(e)}
 
@@ -9537,7 +9539,7 @@ Object.assign(G,{
  garm:{t:'족장에게 첫 사냥 알리기',d:'첫 사냥을 마치면 방어구를 준다',to:()=>chiefN(),when:()=>on()&&has('atk')&&noArm(),done:()=>!noArm()},
  atk2:{t:'짐승 한 번 더 이기기',get d(){return FR39.on()?'가죽옷을 입었으니 덜 아프다':'방어구를 얻을 수 있다'},hunt:1,when:on,done:()=>!!S.fl.gda2},
  rng:{t:'가방을 열어 회복 반지 장착하기',d:'반지를 끼면 기술이 생긴다',b:'b1',bt:'가방',go:()=>sys(()=>bagWin('ring')),when:()=>on()&&!!RG40&&RG40.has('heal')&&!RG40.worn('heal')&&!has('skl'),done:()=>!!RG40&&RG40.worn('heal'),at:w=>{if(!wT(w).startsWith('가방'))return null;const t=qa(w,'.tabs button').find(b=>b.classList.contains('on'));if(T1(t)!='반지')return[qt(w,'.tabs button',/^반지/),'반지 탭'];const b=qt(w,'.ac button',/^장착$/);return b&&/회복/.test(T1(w.querySelector('.dt38 .hd b')))?[b,'장착!']:[qa(w,'.i38').find(x=>/회복/.test(T1(x))),'회복 반지']}},
- skl:{t:'전투에서 기술 써 보기',d:'기술은 전투에서 쓴다. 체력이 줄었을 때 써 보자',hunt:1,off:()=>!S.fl.gdk&&RG40.has('heal')&&!RG40.worn('heal'),when:()=>{if(!on()||!S.fl.hs39)return false;if(!G.skl.off())return true;/* 그사이 반지를 뺐으면 끼는 것부터 다시(버그 49) */if(has('rng')){delete S.fl.gd.rng;S.fl.rg2=1;save()}return false},done:()=>!!S.fl.gdk,inB:(bt,pt)=>{if(S.fl.gdk||pt)return null;const L=qa($('btns'),'button'),h=L.find(b=>(b.dataset.n||T1(b).replace(/^\d+\. /,''))==HL.n);return h?[h,'눌러 보자!']:B.tg?null:[bt('기술'),'기술!']}},
+ skl:{t:'전투에서 기술 써 보기',d:'기술은 전투에서 쓴다. 체력이 줄었을 때 써 보자',hunt:1,off:()=>!S.fl.gdk&&RG40.has('heal')&&!RG40.worn('heal'),when:()=>{if(!on()||!S.fl.hs39)return false;if(!G.skl.off())return true;/* 그사이 반지를 뺐으면 끼는 것부터 다시(버그 49) */if(has('rng')){delete S.fl.gd.rng;S.fl.rg2=1;save()}return false},done:()=>!!S.fl.gdk,inB:(bt,pt)=>{if(S.fl.gdk||pt)return null;const L=qa($('btns'),'button'),h=L.find(b=>(b.dataset.n||T1(b).replace(/^\d+\. /,''))==HL.n);return h?[h,'눌러 보자!']:B.tg&&!B.mm39?null:[bt('기술'),'기술!']}},
  grd:{t:'펫 창에서 등급 보기',d:'같은 펫도 등급이 다르다',b:'b2',bt:'펫',go:()=>sys(petMenu),when:()=>on()&&S.pets.length>1,done:()=>GD39.seen&&$('win').hidden,at:w=>{if(!wT(w).startsWith('펫'))return null;const L=qa(w,'.pr38'),n=L[L.length-1];if(!n)return null;if(!n.classList.contains('on')&&!$('gd5'))return[n,'새 펫'];if(GD39.seen)return[w.querySelector('.xbtn'),'닫기'];return[gradeCard(w,S.pets[L.indexOf(n)])||null,'알겠다']}},
  inv:{t:'사냥꾼을 파티에 초대하기',d:'사냥꾼을 누르면 초대할 수 있다',when:()=>on()&&!!CRD&&CRW.on(),done:()=>kids()>0,calm:2500,walk:()=>buddy(),mp:()=>{const a=buddy();return a?[mapR(a),'눌러 보기']:null},go:()=>{const a=buddy();if(a)sys(()=>hunterWin(a.i))},at:w=>[qt(w,'button',/초대/),'']},
  pwin:{t:'파티와 함께 이기기',d:'여럿이 같이 치면 더 세다',hunt:1,z:Z2,when:()=>on()&&kids()>0,done:()=>!!S.fl.gdp||!kids()},
@@ -9631,7 +9633,7 @@ const swapL=()=>B?S.pets.filter(p=>p.hp>0&&p!=B.rp&&!B.pets.includes(p)):[];
 function rows40(p,rows){const b=$('btns'),L=[...b.children];if(L.length!=rows.length+1)return p;b.classList.add('skd39');b.classList.toggle('w2',L.length>4);rows.forEach((r,i)=>{const x=L[i];x.classList.add('rg40');const t=hnm(r.n);x.dataset.n=t;x.textContent=t;x.append(mkEl('small',r.d||''),r.ic,mkEl('i',r.r||''));x.setAttribute('aria-label',[r.n,r.r,r.d].filter(Boolean).join('. '))});const z=L[rows.length];z.textContent='뒤로';z.classList.add('bk39');return p}
 const face40=u=>{if(!u.hero)return petMini(u.id,true,34);const c=heroPic(34);c.className='';return c},hp40=u=>`${u.hp}/${st(u).mhp}`;
 async function swap40(){const L=swapL();if(!L.length)return null;const old=B.pets.length<B.pmax?null:B.pets[B.pets.length-1];log(old?'누구와 교체할까?':'누구를 꺼낼까?');const k=await rows40(choose([...L.map(p=>nm(p)),'뒤로']),L.map(p=>({ic:face40(p),n:nm(p),d:`체력 ${hp40(p)}`,r:'Lv'+p.lv}))),to=L[k];if(!to)return null;if(!old)return{t:'out',to};
- const i=B.pets.indexOf(old);B.pets[i]=to;if(S.pets[S.act]==old)S.act=S.pets.indexOf(to);if(B.mem)B.mem.p=0;place();snd('catch');try{jDust(bx(to),7,.8)}catch(e){}hud();await msg(`${nm(old)}${j(nm(old),'이','가')} 물러나고 ${nm(to)}${j(nm(to),'이','가')} 나섰다!`,800);return{t:'sw40'}}
+ const i=B.pets.indexOf(old);B.pets[i]=to;if(S.pets[S.act]==old)S.act=S.pets.indexOf(to);if(B.mem)B.mem.p=atkK()?1:0;place();snd('catch');try{jDust(bx(to),7,.8)}catch(e){}hud();await msg(`${nm(old)}${j(nm(old),'이','가')} 물러나고 ${nm(to)}${j(nm(to),'이','가')} 나섰다!`,800);return{t:'sw40'}}
 pickItem=async function(){const O=['herb','tonic','big','elixir','honey','antidote','lure'],ks=Object.keys(ITEM).filter(k=>S.inv[k]>0&&!ITEM[k].off&&!ITEM[k].nb).sort((a,b)=>(O.indexOf(a)+99)%99-(O.indexOf(b)+99)%99);if(!ks.length){await msg('쓸 수 있는 아이템이 없다.');return null}
  log('어떤 아이템을 쓸까?');const i=await rows40(choose([...ks.map(k=>ITEM[k].n),'뒤로']),ks.map(k=>({ic:icoOf('item',k,34),n:ITEM[k].n,d:ITEM[k].d,r:'×'+S.inv[k]})));if(i<0||i==ks.length)return null;const k=ks[i];if(ITEM[k].lure)return{it:k,tg:S.hero};
  const T=[S.hero,...S.pets.filter(p=>p.hp>0)];log(`${ITEM[k].n}, 누구에게 쓸까?`);const t=await rows40(choose([...T.map(u=>nm(u)),'뒤로']),T.map(u=>({ic:face40(u),n:nm(u),d:`체력 ${hp40(u)}`,r:'Lv'+u.lv})));return T[t]?{it:k,tg:T[t]}:null};
