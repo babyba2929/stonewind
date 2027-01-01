@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2027-01-01 15:01 KST';window.__FILES='c37e1dc329'</script>
+<script>window.__BUILD='2027-01-01 16:38 KST';window.__FILES='73b197bf07'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -7365,7 +7365,7 @@ const FAR40=window.FAR40={shut:()=>{const F=S&&S.fl;if(!F||F.n80!=1)return false
 // 자동 진행이 배에 닿았을 때: 할 일이 다른 부족이면(sail) 그리로
 FR39.auto=async()=>{const P=FR39.plan();if(!P||!P.sail)return false;await flyTo(P.sail);return true};
 // 배에서 갈 곳 고르기. L [[이동 이름, 글], …]. 돌바람은 갈 수 있을 때만. 고르지 않으면 null
-FR39.boat=async L=>{log('어디로 갈까?');const Q=[...L,...(FAR40.shut()?[]:[['start','돌바람 마을로 간다']])],i=await choose(Object.assign([...Q.map(q=>q[1]),...(Q.length<4?['더 있다 간다']:[])],{x:-1}));/* 넷이면 좁은 화면에서 다섯째가 잘려 창의 ✕ 로 물러난다 */return Q[i]?Q[i][0]:null};
+FR39.boat=async L=>{log('어디로 갈까?');const st=[['start','돌바람 마을로 간다']],Q=FAR40.shut()?L:S.fl.n80==2?[...st,...L]/* 네 부족을 다 돌고 열린 길이면 맨 위에 */:[...L,...st],i=await choose(Object.assign([...Q.map(q=>q[1]),...(Q.length<4?['더 있다 간다']:[])],{x:-1}));/* 넷이면 좁은 화면에서 다섯째가 잘려 창의 ✕ 로 물러난다 */return Q[i]?Q[i][0]:null};
 globalThis.trAsk=async T=>{mode='talk';ui();if(FAR40.shut())return void await talk([FAR40.no]);log(T.ask[0]);const i=AQ.on?0:await choose(['돌바람 마을로 간다','조금 더 있다 간다']);if(i!=0){await talk([T.ask[1]]);return}const p=home();await FR39.go('village',p[0],p[1],'돌바람 마을',null);mode='talk';ui();await trLand(T)};
 const trLand=async T=>{if(!S.fl.fh){S.fl.fh=1;save();await talk(T.first3)}};
 // 배: 부족 땅의 물가에서 돌바람 대륙으로
@@ -8989,8 +8989,8 @@ ST40.vary=(k,t,D0)=>{
  /* 레벨 */
  const who=h=>{h.lv=lv(h.lv);if(h.plv)h.plv=lv(h.plv)};for(const Q of[...D.list,...D.side]){Q.lv=lv(Q.lv);for(const h of[].concat(Q.h||[],Q.with||[],Q.b||[]))who(h)}for(const z in D.maps)D.maps[z].lv=D.maps[z].lv.map(lv);for(const n of['gift','bed','tidy','boat','tide','path','duel'])if(D[n]&&D[n].lv)D[n].lv=lv(D[n].lv);if(G.last)D.end=80;
  /* 세기: 들의 짐승과 자리의 짐승은 그 레벨대의 것, 무리는 wv, 이름 있는 전투는 mul 로 따로 맞춘다 */
- const tw=D.tw,tf=D.tf,x=(a,b,c)=>a.map((v,i)=>+(v/b[i]*c[i]).toFixed(3));D.tw=[...B.tw];D.tf=[...B.tf];for(const z in D.maps)if(D.maps[z].tw)D.maps[z].tw=x(D.maps[z].tw,tw,B.tw);
- for(const Q of[...D.list,...D.side]){const m=V.mul&&V.mul[Q.id]||[1,1];if(Q.ty=='waves'){Q.hp=+(BD.wv[0]*m[0]).toFixed(2);Q.atk=+(BD.wv[1]*m[1]).toFixed(2)}for(const a of Q.at||[])if(a[3]&&a[3].hp)[a[3].hp,a[3].atk]=x([a[3].hp,a[3].atk],tf,B.tf);for(const h of[].concat(Q.h||[],Q.b||[])){h.hp=+(h.hp*m[0]).toFixed(2);h.atk=+(h.atk*m[1]).toFixed(2)}}
+ const tw=D.tw,tf=D.tf,x=(a,b,c)=>a.map((v,i)=>+(v/b[i]*c[i]).toFixed(3));D.tw=[...B.tw];D.tf=[...B.tf];for(const z in D.maps)if(D.maps[z].tw)D.maps[z].tw=x(D.maps[z].tw,tw,B.tw);for(const z in D.maps)if(V.tw&&V.tw[z])D.maps[z].tw=[...V.tw[z]];else if(G.last&&D.maps[z].lv[0]>=70)D.maps[z].tw=[...SS40.maps.wa_shoal.tw];/* 마지막 부족의 끝쪽 땅은 여울과 같게 */
+ for(const Q of[...D.list,...D.side]){const m=V.mul&&V.mul[Q.id]||[1,1];if(Q.ty=='waves'){Q.hp=+(BD.wv[0]*m[0]).toFixed(2);Q.atk=+(BD.wv[1]*m[1]).toFixed(2)}for(const a of Q.at||[])if(a[3]&&a[3].hp)[a[3].hp,a[3].atk]=x([a[3].hp,a[3].atk],tf,B.tf);for(const a of Q.at||[])if(a[3]&&a[3].f&&V.mul&&V.mul[Q.id]){a[3].hp=+((a[3].hp||D.tf[0])*m[0]).toFixed(2);a[3].atk=+((a[3].atk||D.tf[1])*m[1]).toFixed(2)}for(const h of[].concat(Q.h||[],Q.b||[])){h.hp=+(h.hp*m[0]).toFixed(2);h.atk=+(h.atk*m[1]).toFixed(2)}}
  /* 경험치: 그 레벨대를 그 이야기의 퀘스트 수로 나눈다 */
  D.xp=+(B.xp*B.list.length/D.list.length).toFixed(3);
  /* 상: 물건은 본바탕 이야기의 같은 때 것(장비는 하나씩 한 번만), 스톤은 전투가 더 많게 두고 그 레벨대의 값으로. 반지는 그 땅의 것 */

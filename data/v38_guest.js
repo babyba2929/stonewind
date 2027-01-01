@@ -1,7 +1,7 @@
 /* 손님 이야기를 시작한 원소에 맞추는 자료 (할 일 48, 2027-01-01). 글의 원본은 dev/docs/손님대사.js. 쓰는 곳은 v38_guest.js 의 ST40.vary
    GS40[손님 땅][시작한 원소]: 레벨 lv, 함께 온 친구 pals, 퀘스트마다 바뀌는 글 q(r 은 [본래 줄, 새 줄]), side, road 통째, roadAdd 더하기, last 마지막 부족
    GV40['땅 글자+시작한 원소']: 글에는 없는 것. 장면과 서 있는 자리, 싸움의 세기
-     mul { 퀘스트 : [체력, 공격력] } 그 시작에서만 곱하는 세기(실제로 여러 번 싸워 맞춘 값)
+     mul { 퀘스트 : [체력, 공격력] } 그 시작에서만 곱하는 세기(실제로 여러 번 싸워 맞춘 값). 자리에서 만나는 짐승에도 쓴다 · tw { 땅 : [체력, 공격력] } 그 땅의 보통 전투
      sc { 퀘스트 : { 본래 사람 : 대신 나올 사람 } } 장면에서 바꾸기 · scene { 퀘스트 : 장면 통째 } · add { 퀘스트 : [장면에 더할 것] }
      po [ [퀘스트, 본래 사람, 대신 설 사람] ] 땅에 나와 있는 사람 바꾸기 · posts 더하기 · cast { 퀘스트 : 상대와 곁에 선 사람 통째 } */
 window.GS40={
@@ -260,18 +260,18 @@ window.GV40={
 ea:{mul:{e16:[1.09,1.07],e26:[2.14,1.84],e28:[.89,.91],e33:[1.18,1.14],e36:[.89,.91]},
  sc:{e22:{fr_oni:'ea_dodam'},e26:{fr_oni:'ea_smithw'},e35:{fr_oni:'ai_sandeul'},e31:{kongbat_f:'dungji_a'}},po:[['e32','fr_oni','ai_sandeul']],
  cast:{e28:[['fr_maru_m',0,0],['ai_byeori',2,-1.6],['fr_garam',1.8,1.4],['ai_sandeul',-2.4,-1.4],['ea_dodam',-2.6,1.2]]}},
-ew:{mul:{e16:[1.19,1.15],e26:[1.85,1.64],e28:[1.5,1.38],e33:[1.35,1.27],e36:[1.25,1.2]},add:{e22:[[2,'man','wa_yunseul',0,0,['ea_hill',23,19.8]]],e35:[[0,'man','wa_yunseul',-1.8,1.2]],e36:[[0,'man','wa_yunseul',-3,.6],[3,'man','wa_yunseul',0,0,['ea_loam',29.4,15.2]]]},
+ew:{mul:{e14:[.9,.92],e18:[.9,.92],e16:[1.19,1.15],e26:[1.85,1.64],e28:[1.5,1.38],e33:[1.35,1.27],e36:[1.25,1.2]},add:{e22:[[2,'man','wa_yunseul',0,0,['ea_hill',23,19.8]]],e35:[[0,'man','wa_yunseul',-1.8,1.2]],e36:[[0,'man','wa_yunseul',-3,.6],[3,'man','wa_yunseul',0,0,['ea_loam',29.4,15.2]]]},
  cast:{e28:[['fr_maru_m',0,0],['ai_byeori',2,-1.6],['fr_garam',1.8,1.4],['fr_oni',-2.6,1.2],['ai_sandeul',-2.4,-1.4],['wa_yunseul',-3.8,-.2]]},
  scene:{e38:[[0,'go','ea_vil',28,28],[0,'man','ai_byeori',0,0,['ea_vil',32,26]],[0,'mv','ea_dodam',30,27],[0,'mv','ai_sandeul',31,25],[0,'mv','fr_oni',27,24],[0,'mv','ea_keeper',26,26],[0,'mv','wa_yunseul',33,28],[3,'flag','plant'],[4,'flag','sprout'],[5,'mv','ea_kid',26,28],[6,'mv','ea_elder',29,24],[7,'man','fr_maru',0,0,['ea_vil',31,28]],[14,'off','ai_byeori'],[14,'mv','ea_dodam',31,24],[14,'mv','ai_sandeul',30,25],[14,'mv','fr_oni',31,26],[14,'mv','wa_yunseul',32,25],[14,'go','ea_vil',30,24],[17,'mv','fr_maru',29,25],[22,'mv','ea_kid',28,25]]}},
-wa:{mul:{s1a:[1.22,1.17],s15:[1.74,1.56],s17:[0.89,0.91],s22:[1.40,1.31],s34:[1.50,1.38],s37:[0.8,0.83],s42:[1.60,1.46],s46:[1.40,1.31],s47:[0.78,0.82]},sc:{s14:{fr_oni:'ai_sandeul'},s24:{fr_oni:'ai_sandeul'},s26:{fr_oni:'ai_sandeul'},s33:{fr_oni:'wa_trader'},s34:{fr_oni:'wa_yunseul'},s46:{fr_oni:'fr_smithman'},s47:{fr_oni:'fr_smithman'}},
+wa:{mul:{s2a:[.88,.9],s1a:[1.22,1.17],s15:[1.74,1.56],s17:[0.89,0.91],s22:[1.40,1.31],s34:[1.50,1.38],s37:[0.8,0.83],s42:[1.60,1.46],s46:[1.40,1.31],s47:[0.78,0.82]},sc:{s14:{fr_oni:'ai_sandeul'},s24:{fr_oni:'ai_sandeul'},s26:{fr_oni:'ai_sandeul'},s33:{fr_oni:'wa_trader'},s34:{fr_oni:'wa_yunseul'},s46:{fr_oni:'fr_smithman'},s47:{fr_oni:'fr_smithman'}},
  po:[['s44','fr_oni','ai_sandeul'],['s46','fr_oni','fr_smithman']],scene:{s44:[[0,'prop','ws_ship',180,-1.5,-5.5],[0,'man','fr_smithman',-.6,-1.6]],s48:'WA'}},
 we:{mul:{s1a:[1.12,1.09],s15:[1.18,1.14],s17:[.89,.91],s22:[.97,.98],s2a:[.89,.91],s34:[.89,.91],s37:[.71,.76],s42:[1.04,1.03],s46:[.89,.91],s47:[.84,.87]},
  sc:{s16:{ai_sandeul:'ea_dodam'},s24:{fr_oni:'ea_dodam'},s33:{fr_oni:'wa_trader'},s34:{ai_sandeul:'wa_kid',fr_oni:'wa_yunseul'},s46:{fr_oni:'ea_smithw',ai_sandeul:'ai_tailor'},s47:{fr_oni:'ea_smithw',ai_sandeul:'ai_tailor'}},
  po:[['s44','fr_oni','ea_dodam'],['s46','fr_oni','ea_smithw'],['s46','ai_sandeul','ai_tailor'],['s42','ai_sandeul','wa_trader']],add:{s42:[[0,'man','ea_dodam',0,0,['wa_beach',24,9]]],s47:[[4,'man','wa_keeper',0,0,['wa_reef',43,13]],[4,'man','wa_trader',0,0,['wa_reef',38,15]]]},
  roadBy:[['wa_kid',-1,1,null,'찰랑']],scene:{s44:[[0,'prop','ws_ship',180,-1.5,-5.5],[0,'man','fr_smithman',-.6,-1.6]],s48:'WA'}},
 aw:{mul:{w24:[1.60,1.46],w32:[1.50,1.38],w34:[0.92,0.94],w36:[1.18,1.14]},sc:{w37:{fr_oni:'ai_sandeul'}},add:{w36:[[1,'man','wa_yunseul',-1.4,2.4]]}},
-ae:{mul:{w16:[1.12,1.09],w24:[1.26,1.2],w32:[1.06,1.05],w34:[0.81,0.84],w36:[1.18,1.14]},sc:{w37:{fr_oni:'ai_sandeul'}},cast:{w36:[['fr_maru_m',0,0],['ai_byeori',3.4,-.6],['fr_garam',1.6,-1.4],['fr_oni',-2,2],['wa_yunseul',-3.2,.8]]},
+ae:{tw:{ai_cliff:[1.35,1.6],ai_cave:[1.35,1.6],ai_cave2:[1.35,1.6],ai_knot:[1.35,1.6]},mul:{w16:[1.12,1.09],w24:[1.26,1.2],w32:[1.06,1.05],w34:[0.81,0.84],w36:[1.18,1.14]},sc:{w37:{fr_oni:'ai_sandeul'}},cast:{w36:[['fr_maru_m',0,0],['ai_byeori',3.4,-.6],['fr_garam',1.6,-1.4],['fr_oni',-2,2],['wa_yunseul',-3.2,.8]]},
  scene:{w36:[[0,'at',21,11],[0,'prop','ar_rope',56,-.2,1.6],[3,'man','ai_tailor',0,0,['ai_ridge',18.8,14.4]],[5,'flag','cut']],w38:[[0,'flag','wind'],[0,'mv','wa_yunseul',20,20],[0,'mv','ea_dodam',24,20],[3,'go','ai_vil',22,18],[6,'man','fr_maru',0,0,['ai_vil',24,19]],[12,'mv','ai_keeper',20,19]]}},
-fe:{mul:{g15:[1.81,1.61],g25:[1.40,1.31],g26:[0.8,0.83],g34:[1.60,1.46],g35:[0.89,0.91],g37:[0.8,0.83]}},fa:{mul:{g15:[1.22,1.17],g17:[1.06,1.05],g22:[1.56,1.43],g25:[1.12,1.09],g26:[0.81,0.84],g27:[1.25,1.2],g33:[1.12,1.09],g34:[1.1,1.08],g35:[1.06,1.05],g37:[0.94,0.95]},add:{g38:[[11,'man','fr_maru',0,0,['fr_vil',22.6,22.2]]]}}};
+fe:{mul:{g15:[1.81,1.61],g25:[1.40,1.31],g26:[0.8,0.83],g34:[1.60,1.46],g35:[0.89,0.91],g37:[0.8,0.83]}},fa:{tw:{fr_ring:[1.35,1.6],fr_wood:[1.25,1.5],fr_spring:[1.25,1.5],fr_river:[1.15,1.4],fr_roar:[1.05,1.22]},mul:{g15:[1.22,1.17],g17:[.9,.92],g22:[1.25,1.2],g25:[1,1],g26:[.66,.7],g27:[1.1,1.08],g33:[.9,.92],g34:[1,1],g35:[.88,.9],g37:[.85,.88]},add:{g38:[[11,'man','fr_maru',0,0,['fr_vil',22.6,22.2]]]}}};
 window.GV40.wa.scene.s48=[[0,'mv','wa_yunseul',25,21],[0,'man','ai_sandeul',0,0,['wa_vil',24,23]],[0,'man','ea_dodam',0,0,['wa_vil',22,21]],[0,'go','wa_vil',24,22],[5,'mv','fr_maru',21,22],[5,'mv','ai_byeori',20,23],[5,'mv','fr_garam',21,24],[7,'man','fr_smithman',0,0,['wa_vil',26,23]]];
 window.GV40.we.scene.s48=window.GV40.wa.scene.s48.filter(q=>q[2]!='ai_sandeul');
