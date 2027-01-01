@@ -10,9 +10,9 @@ const DB={im:null,p:null},dub=(z,x,y,f,w,see)=>MAPS[z].npcs.push({x,y,n:'',ob:'d
 T.ob=T.ob||{};T.ob.db40=(c,n,x,y)=>{if(!DB.p)DB.p=uiImg(EXTD+'pets/dubol/play.webp').then(im=>{DB.im=im;if(!im)DB.p=null});const im=DB.im;if(!im)return;const k=n.f40,w=n.w40;c.save();c.fillStyle='rgba(40,30,20,.24)';el(c,x,y+4,w*.32,w*.09);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(im,k%4*384,(k>>2)*384,384,384,x-w/2,y+8-w*.91,w,w);c.restore()};
 {const F=fx,q=qid;dub('ai_crag',24.6,9.4,6,230,()=>!!F().tail);dub('ai_crag',30.4,10.6,()=>F().dubol?1:7,290,()=>q()=='h37');
  dub('ai_crag',36.2,16.4,()=>F().clack?1:F().eat?2:5,250,()=>!!F().calm);dub('ai_crag',36.8,18.6,()=>F().give?4:3,240,()=>!!F().wash);
- dub('ai_crag',38.8,16,7,220,()=>on()&&did('h38')&&!did('h3c')&&!F().wash&&!F().calm&&q()!='h38');dub('ai_vil',23,19.6,2,190,()=>!!F().dubol2);dub('ai_hill',28.4,14.4,()=>Math.floor(Date.now()/20000)%2?2:5,200,()=>on()&&did('h3c')&&Math.floor(Date.now()/60000)%2==0)}
+ dub('ai_crag',38.8,16,7,220,()=>on()&&did('h38')&&!did('h3c')&&!F().wash&&!F().calm&&q()!='h38');dub('ai_vil',22.8,21.4,2,200,()=>!!F().dubol2);dub('ai_hill',28.4,14.4,()=>Math.floor(Date.now()/20000)%2?2:5,200,()=>on()&&did('h3c')&&Math.floor(Date.now()/60000)%2==0)}
 /* ----- 마을의 물건 ----- 풍경 아래의 가죽 그릇(h15), 답을 실은 배(h3c) */
-V.ks39=(V.ks39||[]).concat(K(['wl_bowl','wl_boat']));put(V,'wl_bowl',23.6,13.4,64,{oy:-26});hd(V,()=>qid()=='h15'&&!fx().bowl);put(V,'wl_boat',30.6,18.4,170,{oy:14});hd(V,()=>!!fx().boat);
+V.ks39=(V.ks39||[]).concat(K(['wl_bowl','wl_boat']));put(V,'wl_bowl',29.8,16.3,70,{oy:-64});hd(V,()=>qid()=='h15'&&!fx().bowl);put(V,'wl_boat',31.4,21.3,150,{oy:-34});hd(V,()=>!!fx().boat);
 {const M=MAPS.ai_cave,p=ST40.spot('ai_cave',.35);M.ks39=(M.ks39||[]).concat(K(['wp_twigs']));if(p){put(M,'wp_twigs',p[0]+.8,p[1]+.6,110,{oy:10});hd(M,()=>qid()=='h26'&&!fx().twigs)}}
 /* ----- 산들과 보늬 ----- 산들은 손님의 이야기와 같은 사람이라 서 있는 자리를 함께 쓴다. 다 끝나면(h3c) 함께 떠난다. 보늬는 그 뒤로 저녁마다 바람재에 와 있다 */
 {const n=T.N.ai_sandeul,h0=n.hide,f0=n.f;n.hide=()=>on()?!did('h11')||did('h3c')||out('ai_sandeul'):h0();n.f=async function(){if(!on())return f0.apply(this,arguments);await talk([did('h2a')?'산들: 톡. 헤헤, 나도 해 봤어. 여기 있다고!':'산들: 다음 소식은 누구 거야? 얼른 가자!'])}

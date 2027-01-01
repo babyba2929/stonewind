@@ -49,7 +49,7 @@ Object.assign(G,{
  garm:{t:'족장에게 첫 사냥 알리기',d:'첫 사냥을 마치면 방어구를 준다',to:()=>chiefN(),when:()=>on()&&has('atk')&&noArm(),done:()=>!noArm()},
  atk2:{t:'짐승 한 번 더 이기기',get d(){return FR39.on()?'가죽옷을 입었으니 덜 아프다':'방어구를 얻을 수 있다'},hunt:1,when:on,done:()=>!!S.fl.gda2},
  rng:{t:'가방을 열어 회복 반지 장착하기',d:'반지를 끼면 기술이 생긴다',b:'b1',bt:'가방',go:()=>sys(()=>bagWin('ring')),when:()=>on()&&!!RG40&&RG40.has('heal')&&!RG40.worn('heal')&&!has('skl'),done:()=>!!RG40&&RG40.worn('heal'),at:w=>{if(!wT(w).startsWith('가방'))return null;const t=qa(w,'.tabs button').find(b=>b.classList.contains('on'));if(T1(t)!='반지')return[qt(w,'.tabs button',/^반지/),'반지 탭'];const b=qt(w,'.ac button',/^장착$/);return b&&/회복/.test(T1(w.querySelector('.dt38 .hd b')))?[b,'장착!']:[qa(w,'.i38').find(x=>/회복/.test(T1(x))),'회복 반지']}},
- skl:{t:'전투에서 기술 써 보기',d:'기술은 전투에서 쓴다. 체력이 줄었을 때 써 보자',hunt:1,when:()=>on()&&!!S.fl.hs39,done:()=>!!S.fl.gdk,inB:(bt,pt)=>{if(S.fl.gdk||pt)return null;const L=qa($('btns'),'button'),h=L.find(b=>(b.dataset.n||T1(b).replace(/^\d+\. /,''))==HL.n);return h?[h,'눌러 보자!']:B.tg?null:[bt('기술'),'기술!']}},
+ skl:{t:'전투에서 기술 써 보기',d:'기술은 전투에서 쓴다. 체력이 줄었을 때 써 보자',hunt:1,when:()=>{if(!on()||!S.fl.hs39)return false;if(S.fl.gdk||!RG40.has('heal')||RG40.worn('heal'))return true;/* 그사이 반지를 뺐으면 끼는 것부터 다시(버그 49) */if(has('rng')){delete S.fl.gd.rng;S.fl.rg2=1;save()}return false},done:()=>!!S.fl.gdk,inB:(bt,pt)=>{if(S.fl.gdk||pt)return null;const L=qa($('btns'),'button'),h=L.find(b=>(b.dataset.n||T1(b).replace(/^\d+\. /,''))==HL.n);return h?[h,'눌러 보자!']:B.tg?null:[bt('기술'),'기술!']}},
  grd:{t:'펫 창에서 등급 보기',d:'같은 펫도 등급이 다르다',b:'b2',bt:'펫',go:()=>sys(petMenu),when:()=>on()&&S.pets.length>1,done:()=>GD39.seen&&$('win').hidden,at:w=>{if(!wT(w).startsWith('펫'))return null;const L=qa(w,'.pr38'),n=L[L.length-1];if(!n)return null;if(!n.classList.contains('on')&&!$('gd5'))return[n,'새 펫'];if(GD39.seen)return[w.querySelector('.xbtn'),'닫기'];return[gradeCard(w,S.pets[L.indexOf(n)])||null,'알겠다']}},
  inv:{t:'사냥꾼을 파티에 초대하기',d:'사냥꾼을 누르면 초대할 수 있다',when:()=>on()&&!!CRD&&CRW.on(),done:()=>kids()>0,calm:2500,walk:()=>buddy(),mp:()=>{const a=buddy();return a?[mapR(a),'눌러 보기']:null},go:()=>{const a=buddy();if(a)sys(()=>hunterWin(a.i))},at:w=>[qt(w,'button',/초대/),'']},
  pwin:{t:'파티와 함께 이기기',d:'여럿이 같이 치면 더 세다',hunt:1,z:Z2,when:()=>on()&&kids()>0,done:()=>!!S.fl.gdp||!kids()},
@@ -64,12 +64,12 @@ Object.assign(G,{
  fly:{t:'새 석상으로 고향에 다녀오기',d:'가 본 마을로 날아갈 수 있다',when:()=>on()&&!!hub()&&moS().fly,done:()=>!!S.fl.gdf,to:()=>flyHere()||frAt()?null:T36.fly.start&&T36.fly.start.npc,walk:()=>stat40(),mp:()=>statR(stat40()),go:()=>{const n=stat40();if(n)talkTo(n)},at:w=>{const h=hub(),r=h&&qa(w,'.flyr').find(r=>T1(r).includes(h.n));return r?[r.querySelector('button'),'고향으로']:null}},
  evt:{t:'이벤트 창 열어 보기',d:'날마다 새로 할 수 있다',when:()=>on()&&moS().event,done:()=>GD39.seen&&$('win').hidden,go:()=>EVB.onclick(),b:'menuB',bt:'메뉴',mn:'event',at:w=>{if(!evOpen())return null;if(!evT)evT=performance.now();if(performance.now()-evT<2200)return[qa(w,'.tabs button'),'날마다 새로 할 수 있다'];GD39.seen=1;return[w.querySelector('.xbtn'),'닫기']},fin:()=>{evT=0}},
  // 불의 이야기 f15 뒤: 이벤트 창의 「도전」에서 한 번 겨루어 본다
- tm:{t:'사냥꾼 파티와 겨루어 보기',d:'우리와 같은 수가 나온다. 져도 잃는 것이 없다',when:()=>on()&&moS().event&&!!window.TM39&&ST40.did('f','f15'),done:()=>!!S.fl.tmo,go:()=>sys(async()=>{const G=await eventWin('e');if(G)await evStage(G)}),b:'menuB',bt:'메뉴',mn:'event',at:w=>{if(!evOpen())return null;const t=qt(w,'.tabs button',/^도전/);if(t&&!t.classList.contains('on'))return[t,'도전'];const r=qa(w,'.er').find(r=>/사냥꾼 파티와 겨루기/.test(T1(r)));return r?[r.querySelector('button'),'겨루기']:null}},
+ tm:{t:'사냥꾼 파티와 겨루어 보기',d:'우리와 같은 수가 나온다. 져도 잃는 것이 없다',when:()=>on()&&moS().event&&!!window.TM39&&ST40.mile('evt'),done:()=>!!S.fl.tmo,go:()=>sys(async()=>{const G=await eventWin('e');if(G)await evStage(G)}),b:'menuB',bt:'메뉴',mn:'event',at:w=>{if(!evOpen())return null;const t=qt(w,'.tabs button',/^도전/);if(t&&!t.classList.contains('on'))return[t,'도전'];const r=qa(w,'.er').find(r=>/사냥꾼 파티와 겨루기/.test(T1(r)));return r?[r.querySelector('button'),'겨루기']:null}},
  // 불의 이야기 f24 뒤: 모루에게서 장비 강화. f2b 뒤: 결투장
- enh:{t:'장비 한 번 강화해 보기',d:'강화하면 장비가 더 세진다',when:()=>on()&&!!ST40.at()&&ST40.did('f','f24')&&(matN('ore')>0||!S.fl.f2o||enhAny()),done:enhAny,pre:()=>ST40.f.enhGive(),go:()=>{ST40.f.enhGive();sys(()=>craftWin('모루','enh'))},b:'menuB',bt:'메뉴',mn:'craft',at:w=>{if(wT(w)!='제작')return null;const t=qt(w,'.tabs button',/^강화/);if(t&&!t.classList.contains('on'))return[t,'강화 탭'];const b=qt(w,'.ac button',/^강화/);return b?[b,'강화!']:[qa(w,'.i38')[0],'장비']}},
- duel:{t:'결투장에서 겨루어 보기',d:'다른 사냥꾼과 순위를 겨룬다. 져도 잃는 것이 없다',when:()=>on()&&!!ST40.at()&&moS().duel&&ST40.did('f','f2b'),done:()=>!!(S.fl.dl&&S.fl.dl.n>0),go:()=>sys(duelWin),b:'menuB',bt:'메뉴',mn:'duel',at:w=>/결투장/.test(wT(w))?[qt(w,'.er button',/^결투/),'결투']:null},
+ enh:{t:'장비 한 번 강화해 보기',d:'강화하면 장비가 더 세진다',when:()=>on()&&!!ST40.at()&&ST40.mile('enh')&&(matN('ore')>0||!S.fl.f2o||enhAny()),done:enhAny,pre:()=>ST40.enhGive(),go:()=>{ST40.enhGive();sys(()=>craftWin('모루','enh'))},b:'menuB',bt:'메뉴',mn:'craft',at:w=>{if(wT(w)!='제작')return null;const t=qt(w,'.tabs button',/^강화/);if(t&&!t.classList.contains('on'))return[t,'강화 탭'];const b=qt(w,'.ac button',/^강화/);return b?[b,'강화!']:[qa(w,'.i38')[0],'장비']}},
+ duel:{t:'결투장에서 겨루어 보기',d:'다른 사냥꾼과 순위를 겨룬다. 져도 잃는 것이 없다',when:()=>on()&&!!ST40.at()&&moS().duel&&ST40.mile('duel'),done:()=>!!(S.fl.dl&&S.fl.dl.n>0),go:()=>sys(duelWin),b:'menuB',bt:'메뉴',mn:'duel',at:w=>/결투장/.test(wT(w))?[qt(w,'.er button',/^결투/),'결투']:null},
  hg:{t:'첫 사냥터에서 이기기',d:'짐승이 다섯 마리씩 나온다. 져도 잃는 것이 없다',when:()=>on()&&moS().ground&&!!HG38&&hgOK(),done:()=>(S.fl.hgw|0)>0,get hunt(){return hgHere()?1:0},z:()=>S.map,go:()=>{if(hgHere())return;sys(groundGo)},b:'menuB',bt:'메뉴',mn:'ground',nb:()=>!!hgHere(),fin:()=>{if(AQ.on&&hgHere()){aqStop();aqStart()}},at:w=>/사냥터/.test(wT(w))?[qa(w,'.hgg button').find(b=>!b.disabled),'들어가기']:null}});
-LRN39.noEnh=()=>on()&&!window.GDOFF&&!!ST40.at()&&!ST40.did('f','f24')&&!enhAny();
+LRN39.noEnh=()=>on()&&!window.GDOFF&&!!ST40.at()&&!ST40.mile('enh')&&!enhAny();
 LRN39.hgOn=()=>on()&&!has('hg')&&!!GD39.cur()&&GD39.cur().k=='hg';
 // 자동 진행으로 사냥터에 들어왔으면 거기서도 이어 간다
 {const h0=hgEnter;hgEnter=function(id){const w=AQ.on&&LRN39.hgOn(),r=h0.apply(this,arguments);if(w)setTimeout(()=>{if(hgHere()&&!AQ.on&&calm()&&LRN39.hgOn())aqStart()},1500);return r}}
@@ -85,7 +85,7 @@ LRN39.tabs=L=>on()&&!window.GDOFF?L.filter(([k])=>!(k=='tt'&&lock('ttw')&&!(GD39
 /* ----- 차례와 보상 ----- */
 const V1=['pat','atk','wep','atk2','arm','stat','sav'],VF=['pat','gwep','wep','atk','garm','arm','atk2','stat','sav'],V3=['rng','skl','auto','cap','grd'];
 GD39.L2={'':['aq'],f0:['aq'],f1:VF,f2:['stat','sav'],f3:['sav',...V3],f4:['sav','make'],f5:['sav','shp','inv','pwin'],f6:['sav','req','out','ttl','ttw'],f7:['sav','acc'],f8:['sav','acc'],b0:V1,b1:['stat',...V3],b2:[],b3:['inv','pwin'],b4:['req','out','ttl','ttw','acc'],p:['sav','fly','evt','tm','enh','duel','hg']};
-GD39.rw2={pat:{sh:30},get atk(){return FR39.on()?{sh:30}:{gear:[['wep','club']]}},wep:{item:[['herb',1]]},get atk2(){return FR39.on()?{sh:30}:{gear:[['arm','hide']]}},arm:{item:[['herb',1]]},stat:{sh:50},rng:{sh:30},sav:{sh:50},shp:{item:[['herb',2]]},skl:{item:[['herb',2]]},auto:{sh:50},cap:{item:[['big',1]]},grd:{sh:50},inv:{sh:50},pwin:{item:[['big',1]]},req:{sh:50},out:{sh:30},ttl:{sh:50},ttw:{item:[['tonic',1]]},fly:{sh:100},evt:{sh:100},tm:{sh:100},enh:{item:[['big',2]]},duel:{sh:200},hg:{item:[['big',2]]}};
+GD39.rw2={pat:{sh:30},get atk(){return FR39.on()?{sh:30}:{gear:[['wep','club']]}},wep:{item:[['herb',1]]},get atk2(){return FR39.on()?{sh:30}:{gear:[['arm','hide']]}},arm:{item:[['herb',1]]},stat:{sh:50},get rng(){return S.fl.rg2?{}:{sh:30}},sav:{sh:50},shp:{item:[['herb',2]]},skl:{item:[['herb',2]]},auto:{sh:50},cap:{item:[['big',1]]},grd:{sh:50},inv:{sh:50},pwin:{item:[['big',1]]},req:{sh:50},out:{sh:30},ttl:{sh:50},ttw:{item:[['tonic',1]]},fly:{sh:100},evt:{sh:100},tm:{sh:100},enh:{item:[['big',2]]},duel:{sh:200},hg:{item:[['big',2]]}};
 GD39.po=()=>on()&&!FR39.on()&&!S.fl.rb&&S.q>=3&&(['sav','fly','evt','tm','enh','duel','hg'].some(k=>!has(k)&&G[k].when()))&&contOf(contY())==1;
 // 다굴은 처음 저절로 나왔을 때 한 줄로 알린다
 {const g0=gang;gang=async function(us,t){if(on()&&!S.fl.gdg&&us.some(u=>u.hero)){S.fl.gdg=1;toast(`함께 공격! 순발력이 비슷하면 펫과 같이 친다. 경험치 ×${window.V38&&V38.gangXp||1.2}`,3000)}return g0(us,t)}}
@@ -98,12 +98,14 @@ const moS=()=>S.fl.mo||(S.fl.mo={}),f0=()=>S.fl.f0|0,step=()=>S.q>3?99:S.q==3?sy
  ['craft','제작','재료를 모아 장비를 만든다',()=>FR39.on()?f0()>4||!!S.fl.f0m:S.q>1||S.q==1&&E1()>=3],
  ['shop','상점','스톤으로 산다',()=>!!moS().craft&&(!FR39.on()||f0()>=5)],
  ['chat','채팅·파티','함께 갈 사냥꾼을 찾고 이야기한다',()=>!lock('inv')&&(!FR39.on()||f0()>=5)],
- ['event','이벤트','날마다 새로 할 수 있다',()=>!FR39.on()&&step()>=1||ST40.did('f','f15')],
+ ['event','이벤트','날마다 새로 할 수 있다',()=>!FR39.on()&&step()>=1||ST40.mile('evt')],
  ['ground','사냥터','짐승이 다섯 마리씩 나온다',()=>hgOK()&&!FR39.on()],
- ['duel','결투장','다른 사냥꾼과 겨룬다',()=>!FR39.on()&&step()>=3&&has('evt')||step()>8||ST40.did('f','f2b')],
+ ['duel','결투장','다른 사냥꾼과 겨룬다',()=>!FR39.on()&&step()>=3&&has('evt')||step()>8||ST40.mile('duel')],
  ['market','장터','사냥꾼들과 물건을 사고판다',()=>!FR39.on()&&step()>=4&&has('evt')||step()>8]];
 LRN39.open=id=>!on()||window.GDOFF||!MO.some(m=>m[0]==id)||!!moS()[id];
 for(const m of MENU38)if(MO.some(q=>q[0]==m.id)){const o=m.on;m.on=()=>(!o||o())&&LRN39.open(m.id)}
+// 「장착」을 두 번 누르면 둘째 손이 같은 자리에 생긴 「해제」에 닿아 도로 벗겨지던 것(버그 49)
+{let t=0;document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#win .ac button');if(!b)return;const q=T1(b),n=performance.now();if(q=='장착')t=n;else if(q=='해제'&&n-t<600){e.stopImmediatePropagation();e.preventDefault()}},true)}
 {const m0=$('menuB').onclick;$('menuB').onclick=function(){const r=m0.apply(this,arguments);if(S.fl.mn){delete S.fl.mn;save()}return r}}
 // 다른 부족의 마을: 배우기를 모두 마치고 레벨 12 부터. 가 본 마을만 보이게 하면 처음 갈 길이 없었다
 const othTr=()=>S.hero.lv>=12&&!ST40.at()&&!FR39.on();
