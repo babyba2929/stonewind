@@ -70,7 +70,7 @@ const FAR40=window.FAR40={shut:()=>{const F=S&&S.fl;if(!F||F.n80!=1)return false
 // 자동 진행이 배에 닿았을 때: 할 일이 다른 부족이면(sail) 그리로
 FR39.auto=async()=>{const P=FR39.plan();if(!P||!P.sail)return false;await flyTo(P.sail);return true};
 // 배에서 갈 곳 고르기. L [[이동 이름, 글], …]. 돌바람은 갈 수 있을 때만. 고르지 않으면 null
-FR39.boat=async L=>{log('어디로 갈까?');const Q=[...L,...(FAR40.shut()?[]:[['start','돌바람 마을로 간다']])],i=await choose(Object.assign([...Q.map(q=>q[1]),...(Q.length<4?['더 있다 간다']:[])],{x:-1}));/* 넷이면 좁은 화면에서 다섯째가 잘려 창의 ✕ 로 물러난다 */return Q[i]?Q[i][0]:null};
+FR39.boat=async L=>{log('어디로 갈까?');const st=[['start','돌바람 마을로 간다']],Q=FAR40.shut()?L:S.fl.n80==2?[...st,...L]/* 네 부족을 다 돌고 열린 길이면 맨 위에 */:[...L,...st],i=await choose(Object.assign([...Q.map(q=>q[1]),...(Q.length<4?['더 있다 간다']:[])],{x:-1}));/* 넷이면 좁은 화면에서 다섯째가 잘려 창의 ✕ 로 물러난다 */return Q[i]?Q[i][0]:null};
 globalThis.trAsk=async T=>{mode='talk';ui();if(FAR40.shut())return void await talk([FAR40.no]);log(T.ask[0]);const i=AQ.on?0:await choose(['돌바람 마을로 간다','조금 더 있다 간다']);if(i!=0){await talk([T.ask[1]]);return}const p=home();await FR39.go('village',p[0],p[1],'돌바람 마을',null);mode='talk';ui();await trLand(T)};
 const trLand=async T=>{if(!S.fl.fh){S.fl.fh=1;save();await talk(T.first3)}};
 // 배: 부족 땅의 물가에서 돌바람 대륙으로
