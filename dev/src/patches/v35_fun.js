@@ -28,16 +28,18 @@ function mapZoom(c,tab){const box=mkEl('div'),vp=mkEl('div'),bar=mkEl('div'),lab
  // 대륙 지도 다시 그리기 (한 화면에 한 번만)
  const redraw=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const P=g2p(S.x,S.y);V.x=Math.max(-P[0],Math.min(WD.pic[0]-P[0],V.x));V.y=Math.max(-P[1],Math.min(WD.pic[1]-P[1],V.y));V.on=1;try{landArea(c)}finally{V.on=0}show()})};
  // (px,py): 틀 안에서 제자리에 머물 점 (CSS 픽셀). 없으면 가운데
+ // 지도 그림이 틀 안에서 놓인 자리와 크기. 눕힌 화면(아이폰)에서는 가로와 세로를 바꿔 잰다 (01-02, 할 일 0-24)
+ const mb40=()=>{const r=c.getBoundingClientRect(),v=vp.getBoundingClientRect();return ROT()?[r.top-v.top,v.right-r.right,r.height,r.width]:[r.left-v.left,r.top-v.top,r.width,r.height]};
  const zoomAt=(nz,px,py)=>{if(!bw)fit();nz=Math.max(Z0,Math.min(4,nz));
-  if(live){const r=c.getBoundingClientRect(),cx=px==null?c.width/2:(px-(r.left-vp.getBoundingClientRect().left))*c.width/(r.width||1),cy=py==null?c.height/2:(py-(r.top-vp.getBoundingClientRect().top))*c.height/(r.height||1),f=400/c.width*(1/V.k-1/nz);V.x+=(cx-c.width/2)*f;V.y+=(cy-c.height/2)*f;V.k=nz;return redraw()}
+  if(live){const r=mb40(),cx=px==null?c.width/2:(px-r[0])*c.width/(r[2]||1),cy=py==null?c.height/2:(py-r[1])*c.height/(r[3]||1),f=400/c.width*(1/V.k-1/nz);V.x+=(cx-c.width/2)*f;V.y+=(cy-c.height/2)*f;V.k=nz;return redraw()}
   const w0=bw*z,h0=w0/asp,ox=px==null?vp.clientWidth/2:px,oy=py==null?vp.clientHeight/2:py,fx=w0?(vp.scrollLeft+ox)/w0:.5,fy=h0?(vp.scrollTop+oy)/h0:.5;z=nz;
   c.style.width=Math.round(bw*z)+'px';c.style.height=Math.round(bw*z/asp)+'px';vp.scrollLeft=fx*bw*z-ox;vp.scrollTop=fy*bw*z/asp-oy;show()};
- const pan=(dx,dy)=>{if(live){const r=c.getBoundingClientRect(),f=c.width/(r.width||1)*400/(c.width*V.k);V.x-=dx*f;V.y-=dy*f;redraw()}else{vp.scrollLeft-=dx;vp.scrollTop-=dy}};
+ const pan=(dx,dy)=>{if(live){const f=c.width/(mb40()[2]||1)*400/(c.width*V.k);V.x-=dx*f;V.y-=dy*f;redraw()}else{vp.scrollLeft-=dx;vp.scrollTop-=dy}};
  const bm=btn('−',()=>{snd('tap');zoomAt((live?V.k:z)/1.5)}),bp=btn('+',()=>{snd('tap');zoomAt((live?V.k:z)*1.5)}),bh=btn('◎',()=>{snd('tap');if(live){V.x=V.y=0;V.k=1;redraw()}else zoomAt(1)});bm.setAttribute('aria-label','지도 축소');bp.setAttribute('aria-label','지도 확대');bh.setAttribute('aria-label',live?'내 자리로':'처음 크기로');
  for(const b of[bm,bp,bh])b.style.cssText='width:40px;min-width:40px;height:40px;min-height:40px;padding:0;font-size:22px;line-height:1';lab.style.cssText='min-width:44px;text-align:center;font-size:13px;color:#fff;text-shadow:0 1px 2px #000';
  bar.style.cssText='position:absolute;right:8px;top:8px;display:flex;gap:4px;align-items:center;background:rgba(30,18,10,.72);border-radius:8px;padding:3px 4px;z-index:2';bar.append(bm,lab,bp,bh);
  const tip=mkEl('span',live?'끌어서 옮겨 보기':'확대하면 끌어 볼 수 있다');tip.style.cssText='position:absolute;left:8px;top:12px;font-size:12px;color:#fff;background:rgba(30,18,10,.6);border-radius:6px;padding:2px 7px;pointer-events:none;z-index:2';
- const at=e=>{const r=vp.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ const at=e=>local(e,vp).slice(0,2);
  vp.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=at(e);zoomAt((live?V.k:z)*(e.deltaY<0?1.2:1/1.2),x,y)},{passive:false});
  // 손가락 하나(또는 마우스)로 끌면 옮기고, 둘로 벌리면 확대한다
  const P=new Map();let d0=0,z0=1;const two=()=>{const[a,b]=[...P.values()];return{d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,m:[(a[0]+b[0])/2,(a[1]+b[1])/2]}};

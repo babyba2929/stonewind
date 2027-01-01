@@ -13,6 +13,6 @@ let actKey='';
 function actUI(){if(B)return;const p=activePet(),rd=!!(S.ride||(p&&canRide(p.id))),enc=!!MAPS[S.map].enc,key=[S.ride?1:0,rd?1:0,enc?1:0,S.hero.pts>0?1:0,Object.keys(UISK).length].join();if(key==actKey)return;actKey=key;
  for(const[id,ic,t0]of HBTN){const e=$(id),t=id=='a2'&&S.ride?'내리기':t0;e.textContent='';e.append(ico(ic,id=='a0'?32:30),mkEl('span',t));e.setAttribute('aria-label',t)}
  $('a0').hidden=!enc;$('a2').hidden=!rd;const d=mkEl('i',null,'mdot');d.hidden=!(S.hero.pts>0);$('b0').append(d);$('mapB').textContent='';$('mapB').append(ico('map',30))}
-function ui(){const idleM=mode==='map'&&!pending,U=$('ui'),cm=!!(B&&pending&&pending.classList.contains('cmd'));U.classList.toggle('bt',!!B);U.classList.toggle('nar',stage.clientWidth<700);U.classList.toggle('idle',idleM);U.classList.toggle('cmdm',cm);U.classList.toggle('subm',!!(B&&pending&&!cm));U.classList.toggle('enc',!!MAPS[S.map].enc);autoUI();actUI();
+function ui(){const idleM=mode==='map'&&!pending,U=$('ui'),cm=!!(B&&pending&&pending.classList.contains('cmd'));U.classList.toggle('bt',!!B);U.classList.toggle('nar',stage.clientWidth<560);U.classList.toggle('idle',idleM);U.classList.toggle('cmdm',cm);U.classList.toggle('subm',!!(B&&pending&&!cm));U.classList.toggle('enc',!!MAPS[S.map].enc);autoUI();actUI();
  if(B)$('round').textContent='ROUND '+(B.round||1);$('dx').hidden=!(pending&&!B&&(pending.children.length==1||backOpt()));
  if(idleM){dlgT='';$('dlg').hidden=true;if(skipT){skipT=false;if(skipL)toast(skipL,3600);skipL=''}}else{menuShut();$('dlg').hidden=!dlgT}}

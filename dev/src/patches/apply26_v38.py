@@ -310,7 +310,7 @@ rep("return aqLv(13,'타오름과 싸우기')||", "return aqLv(12,'타오름과 
 # ---- 새 구획 ----
 MARK = '/* ---------- 시작 ---------- */'
 assert s.count(MARK) == 1
-MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_store.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_team.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_new.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_result.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_cut.js', 'v38_boot.js', 'v38_slice.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_dodge.js', 'v38_over.js', 'v38_party.js', 'v38_life.js', 'v38_tribe.js', 'v38_fire.js', 'v38_water.js', 'v38_earth.js', 'v38_wind.js', 'v38_fland.js', 'v38_fire2.js', 'v38_wland.js', 'v38_wind2.js', 'v38_eland.js', 'v38_earth2.js', 'v38_sea.js', 'v38_water2.js', 'v38_days.js', 'v38_pass.js', 'v38_wind3.js', 'v38_band.js', 'v38_earth3.js', 'v38_isle.js', 'v38_water3.js', 'v38_arena.js', 'v38_fire3.js', 'v38_guest.js', 'v38_down.js', 'v38_again.js', 'v38_ring.js', 'v38_guide.js', 'v38_exit.js', 'v38_gear.js', 'v38_drop.js', 'v38_talk.js', 'v38_dlg.js', 'v38_learn.js', 'v38_cmd.js', 'v38_noauto.js', 'v38_foetag.js', 'v38_each.js', 'v38_elm.js', 'v38_statue.js', 'v38_pty.js', 'v38_wall.js', 'v38_ore.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
+MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_store.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_team.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_new.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_result.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_cut.js', 'v38_boot.js', 'v38_slice.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_dodge.js', 'v38_over.js', 'v38_party.js', 'v38_life.js', 'v38_tribe.js', 'v38_fire.js', 'v38_water.js', 'v38_earth.js', 'v38_wind.js', 'v38_fland.js', 'v38_fire2.js', 'v38_wland.js', 'v38_wind2.js', 'v38_eland.js', 'v38_earth2.js', 'v38_sea.js', 'v38_water2.js', 'v38_days.js', 'v38_pass.js', 'v38_wind3.js', 'v38_band.js', 'v38_earth3.js', 'v38_isle.js', 'v38_water3.js', 'v38_arena.js', 'v38_fire3.js', 'v38_guest.js', 'v38_down.js', 'v38_again.js', 'v38_ring.js', 'v38_guide.js', 'v38_exit.js', 'v38_gear.js', 'v38_drop.js', 'v38_talk.js', 'v38_dlg.js', 'v38_learn.js', 'v38_cmd.js', 'v38_noauto.js', 'v38_foetag.js', 'v38_each.js', 'v38_elm.js', 'v38_statue.js', 'v38_pty.js', 'v38_fall.js', 'v38_ios.js', 'v38_wall.js', 'v38_ore.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
 s = s.replace(MARK, '\n\n'.join(open(os.path.join(HERE, f), encoding='utf8').read().rstrip('\n') for f in MODS) + '\n\n' + MARK)
 _k = s.count('t.hp=Math.max(0,t.hp-'); assert _k >= 4, _k; s = s.replace('t.hp=Math.max(0,t.hp-', 't.hp=Math.max(bMercy(t),t.hp-'); print('포획 보호 자리', _k)
 # ---- 펫 이름과 용어 통일: 만들어진 글 전체에 마지막으로 (tools/text/words38.py) ----
@@ -644,6 +644,32 @@ import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abs
 from elem_text import elem_text
 # 「자동」을 처음 배울 때 한 번 알려 준다 (01-01 사용자, 할 일 0-19). 이때는 이미 켜져 있어 GD39.is('auto') 로는 알 수 없다
 one("toast(S.ao.bt?'자동 전투를 켰다. 알아서 전투한다.':'자동 전투를 껐다. 직접 명령한다.',1800)", "{const q=S.ao.bt&&S.fl.gl&&!(S.fl.gd&&S.fl.gd.auto)&&!S.fl.au40;if(q)S.fl.au40=1;toast(q?'자동 전투를 켰다. 쓰러지면 꺼진다.':S.ao.bt?'자동 전투를 켰다. 알아서 전투한다.':'자동 전투를 껐다. 직접 명령한다.',q?2800:1800)}")
+# 쓰러진 뒤 (01-02, 추가할 일 0-45, 0-47~0-50. v38_fall.js): 누운 펫, 날아가기, 내가 쓰러져도 파티가 이어 싸우기
+one("t.hp=Math.max(bMercy(t),t.hp-dm)", "t.hp=flyHp(t,dm)", 3)
+one("t.hp=Math.max(bMercy(t),t.hp-sum)", "t.hp=flyHp(t,sum)")
+one("rm.hp=Math.max(0,rm.hp-dm2)", "rm.hp=Math.max(0,rm.hp-dm2);if(rm.hp<=0)FL45.mark(rm,dm2)")
+one("rs[2].hp=Math.max(0,rs[2].hp-rs[1])", "rs[2].hp=Math.max(0,rs[2].hp-rs[1]);if(rs[2].hp<=0)FL45.mark(rs[2],rs[1])")
+one("`${nm(t)}${j(nm(t),'이','가')} 쓰러졌다.`", "FL45.tx(t)", 3)
+one("us.sort((p,q)=>bx(p).y-bx(q).y);", "FL45.us(us);FL45.under(tm);us.sort((p,q)=>bx(p).y-bx(q).y);")
+one("mgOver(tm);B.ft=", "FL45.over(tm);mgOver(tm);B.ft=")
+one("for(;;){if(autoOn()){ha=autoHero(alive());break}", "for(;;){if(hero.hp<=0){ha={t:'lie'};break}if(autoOn()){ha=autoHero(alive());break}")
+one("if(pet.hp>0&&ha.t!='run'){for(;;){if(autoOn()||", "if(pet.hp>0&&ha.t!='run'){for(;;){if(autoOn()||hero.hp<=0||")
+one("if(u.hp<=0||hero.hp<=0||!alive().length)continue;", "if(u.hp<=0||hero.hp<=0&&!FL45.on47()||!alive().length)continue;")
+one("if(hero.hp<=0){if(window.DN40)await DN40.wait(hero);return end('lose')}", "if(hero.hp<=0&&!FL45.on47()){await FL45.wait(hero);return end('lose')}")
+one("if(u.hp<=0||!live.length||S.hero.hp<=0)return;", "if(u.hp<=0||!live.length||S.hero.hp<=0&&!FL45.on47())return;")
+one("await talk(['눈앞이 캄캄해졌다…'])", "await talk([FL45.flown(hero)?'멀리 날아가 버렸다…':'눈앞이 캄캄해졌다…'])")
+one("(B.rp?null:activePet())", "(B.rp||rest45()?null:activePet())")
+one("for(const q of S.pets)if(q.hp>0&&q!=B.rp&&!B.pets.includes(q)&&B.pets.length<B.pmax)B.pets.push(q)", "if(!rest45())for(const q of S.pets)if(q.hp>0&&q!=B.rp&&!B.pets.includes(q)&&B.pets.length<B.pmax)B.pets.push(q)")
+one("(S.ride?null:S.pets[S.act]||null)", "(S.ride||rest45()?null:S.pets[S.act]||null)")
+
+# 파티가 넷 이상이면 이름을 머리에 가깝게 붙여 앞줄 펫의 체력 막대를 덮지 않게 한다 (01-02, 추가할 일 0-46)
+one("label(g,u.name,b.x,b.y-74)", "label(g,u.name,b.x,b.y-(B.ex.length>=3&&!(u.rm&&u.rm.hp>0)?66:74))")
+
+# 아이폰 소리 (01-02, 할 일 0-25. v38_ios.js)
+one("d[i]=Math.random()*2-1;setInterval(sched,120)}", "d[i]=Math.random()*2-1;if(!window.schd40)window.schd40=setInterval(sched,120)}")
+one("if(!C)return;try{AC=new C()}", "if(!C)return;sndKind();try{AC=new C()}")
+one("const setSnd=()=>{try{localStorage", "const setSnd=()=>{sndKind();try{localStorage")
+
 s = elem_text(s)
 open(dst, 'w', encoding='utf8').write(s)
 print('apply26_v38 ok', len(s), MODS)

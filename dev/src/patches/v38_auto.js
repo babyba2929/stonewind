@@ -38,6 +38,6 @@ const fzFix=(M,fs)=>{const l=S.hero.lv,p=FZ38.one[Math.min(l,FZ38.one.length)-1]
 
 /* ---------- 펫 꺼내기 ----------
    앞에 선 펫이 쓰러지면 저절로 바뀌지 않는다. 주인공이 자기 차례에 「펫」을 골라 다음 펫을 꺼낸다(자동 전투도 같다). B.out: {u 나오는 펫, t0} */
-const petSpare=()=>!B||B.pets.length>=B.pmax?null:S.pets.find(p=>p.hp>0&&p!=B.rp&&!B.pets.includes(p))||null;
+const petSpare=()=>!B||B.pets.length>=B.pmax||rest45()||FL45.GO.out.size/* 날아간 펫 대신 나설 펫은 저절로 정하지 않는다 (v38_fall.js) */?null:S.pets.find(p=>p.hp>0&&p!=B.rp&&!B.pets.includes(p))||null;
 async function petOut(p){if(!p||p.hp<=0||B.pets.includes(p))return;B.pets.push(p);place();B.out={u:p,t0:now()};snd('catch');try{jDust(bx(S.hero),7,.8)}catch(e){}await msg(`${nm(p)}, 나와라!`,800);B.out=null}
 {const j0=jIn;jIn=function(u,tm){const O=B&&B.out;if(!O||O.u!=u||reduce)return j0(u,tm);const k=Math.min(1,Math.max(0,(tm-O.t0)*(S.bs>1?S.bs:1)/430)),h=bx(S.hero),b=bx(u),v=1-k*k*(3-2*k);return k>=1?j0(u,tm):[(h.x-b.x)*v,(h.y-b.y)*v-Math.sin(k*Math.PI)*22,1,2,k*2,Math.min(1,k*3)]}}

@@ -24,6 +24,8 @@ const DN40=window.DN40=(()=>{const SRC={hero:191,hero2:188,hero3:188,hero4:188,h
  get=u=>{const q=key(u);if(!q)return null;let I=IM.get(q.id);if(!I){I={cv:null};IM.set(q.id,I);uiImg(`${EXTD}characters/${q.k}/down.png`).then(im=>{if(!im||IM.get(q.id)!==I)return;const c=mkC(im.width,im.height);c.getContext('2d').drawImage(im,0,0);I.k=q.k;I.cv=dye(c,q.L)}).catch(()=>{})}return I.cv?I:null},
  time=u=>{const t=now();let s=T.get(u);if(!s||t-s.l>700){s={t,l:t,hit:0};T.set(u,s)}s.l=t;return s};
 return{get,has:u=>!!get(u),
+ // 날아갈 때: 휘청이는 칸 하나를 (0,0) 에 발을 두고 그린다 (v38_fall.js)
+ pic(c,u,foe){const I=get(u);if(!I)return false;const S0=refH('h_hero')/SRC[I.k.replace(/_a\d$/,'')];c.scale(S0,S0);c.imageSmoothingEnabled=true;c.drawImage(I.cv,(foe?2:0)*320,0,320,320,-160,-240,320,320);return true},
  free(){for(const I of IM.values())if(I.cv)I.cv.width=I.cv.height=1;IM.clear()},
  // 나온 사람 것을 미리 받는다
  pre(){if(!B)return;for(const u of[S.hero,...bExU(),...B.foes])if(u.hero||u.id=='h38')get(u)},
