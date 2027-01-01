@@ -625,6 +625,9 @@ one("bBar(u,b,foe,s);if(foe&&!B.boss&&u.hp>0)lvTag(u,b)}", "bBar(u,b,foe,s)}")
 one("if(B.boss&&foe&&!B.tg&&!(B.opt&&B.opt.giant))label(g,", "if(0)label(g,")
 one("if(u.ci!=null&&!jo[0]&&u.hp>0)BARS.push", "if(u.ci!=null&&!foe&&!jo[0]&&u.hp>0)BARS.push")
 one("if(B.tg.length<=5)label(g,nm(u),b.x,ty-14)}", "if(B.tg.length<=5&&!B.foes.includes(u))label(g,nm(u),b.x,ty-14)}")
+# 사람과 겨루는 전투는 상대 사냥꾼이 모두 쓰러지면 바로 이긴다. 남은 펫 몫의 경험치도 준다 (01-02, v38_each.js)
+one(" const alive=()=>foes.filter(f=>f.hp>0);", " const alive=()=>men41(foes)?[]:foes.filter(f=>f.hp>0);")
+one("if(r=='win'&&!B.test){B.won=now();", "if(r=='win')left41(foes);if(r=='win'&&!B.test){B.won=now();")
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from elem_text import elem_text
 # 「자동」을 처음 배울 때 한 번 알려 준다 (01-01 사용자, 할 일 0-19). 이때는 이미 켜져 있어 GD39.is('auto') 로는 알 수 없다

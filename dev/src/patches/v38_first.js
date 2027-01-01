@@ -38,8 +38,9 @@ async function thfMeet(){if(!thfOn()||THF.run)return;if((S.fl.thf|0)<3)return th
 // 가까이 가면 놀라서 달아난다
 setInterval(()=>{try{if(!THF.n||!thfOn())return;thfPut();if(mode!='map'||B||pending||THF.run||(S.fl.thf|0)>2||!MAPS[S.map].land)return;if(Math.hypot(THF.n.x-S.x,THF.n.y-S.y)<3.3)thfFlee()}catch(e){}},200);
 
-/* ----- 초반 (ST38.low 레벨까지) ----- 보상에 xp 를 적으면 주인공과 데리고 있는 펫 모두가 받는다. 전투 경험치는 fast 배. 부탁을 끝내면 지금 레벨에 맞는 경험치를 더 준다 */
-function rwXp(x){const h=S.hero,l0=h.lv;for(const u of[h,...S.pets])if(u==h||u.hp>0)gain(u,x);if(h.lv>l0&&mode=='map'&&!B&&!pending)idle();hud()}
+/* ----- 초반 (ST38.low 레벨까지) ----- 보상에 xp 를 적으면 주인공과 전투 펫, 탄 펫이 받는다. 전투 경험치는 fast 배. 부탁을 끝내면 지금 레벨에 맞는 경험치를 더 준다 */
+// 받는 것은 나, 전투 펫, 지금 탄 펫(rideXp 만큼)뿐이다. 쉬는 펫은 받지 않는다 (01-02 사용자, 추가할 일 0-42)
+function rwXp(x){const h=S.hero,l0=h.lv,b=batPet(),r=S.ride&&S.pets[S.act]||null,L=[[h,x]];if(b)L.push([b,x]);if(r&&r!=b)L.push([r,Math.max(1,Math.round(x*(V38.rideXp||.8)))]);for(const[u,v]of L)if(u==h||u.hp>0)gain(u,v);if(h.lv>l0&&mode=='map'&&!B&&!pending)idle();hud()}
 {const r0=rwd;rwd=function(r){const t=r0(r);if(r&&r.xp)rwXp(r.xp);return t}}
 {const c0=rwCells;rwCells=function(r,sz=40,nm0){const o=c0(r,sz,nm0);if(r&&r.xp){const d=mkEl('div',null,'rwc'),b=mkEl('b','EXP');b.style.cssText=`display:grid;place-items:center;width:${sz}px;height:${sz}px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b6f28a,#3f8f3a);color:#fff;font-size:${Math.round(sz*.34)}px;border:2px solid #e9ffd8`;d.setAttribute('role','img');d.setAttribute('aria-label',`경험치 ${r.xp}`);d.append(b,mkEl('i','+'+r.xp));if(nm0)d.append(mkEl('b','경험치'));o.prepend(d)}return o}}
 {const x0=xpShare;xpShare=function(){const r=x0();return S.fl&&!S.fl.rb&&!B.test?r.map(([u,x])=>u.lv<ST38.low?[u,Math.round(x*ST38.fast)]:[u,x]):r}}
