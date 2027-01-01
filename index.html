@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2027-01-02 06:48 KST';window.__FILES='da0f3811f1'</script>
+<script>window.__BUILD='2027-01-02 07:05 KST';window.__FILES='da0f3811f1'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -7297,9 +7297,10 @@ function scene(tm){const L=near(10).filter(a=>a.st!='fight'),r=Math.random();
  if(r<.42&&L.length>1){const a=P1(L),b=L.filter(q=>q!=a).sort((p,q)=>dist(p,a)-dist(q,a))[0];if(dist(a,b)<8){const D=P1(LF.duo);hold(a);b.lw={at:a,end:tm+6000,f:()=>{hold(b,a.x,a.y);face(a,b.x,b.y);D.forEach((t,k)=>later(k*2300+100,()=>bub(k%2?b.i:a.i,t,2500)));later(D.length*2300+600,()=>{free(a);free(b)})}};return}}
  if(r<.78&&L.length){const t=see();if(t){const a=t.i!=null?CRW.at(t.i):L.sort((p,q)=>dist(p)-dist(q))[0];if(a){if(a.st!='walk')face(a,S.x,S.y);return bub(a.i,T(P1(t.L)))}}}
  if(L.length){const a=P1(L);if(Math.random()<.16&&a.st=='idle'){hold(a);bub(a.i,P1(LF.afk),5000);later(9000,()=>bub(a.i,'…',2500));later(17000,()=>{bub(a.i,P1(LF.afk2));free(a)});return}bub(a.i,T(P1(LF.bub)))}}
+const lfNt=()=>{const M=MAPS[S.map];return!!(M&&(M.nt40?!M.ug40&&M.nt40():M.land&&night37()))}; // 눈에 밤으로 보이는 땅에서만 밤 이야기를 한다(부족 땅은 늘 낮이다. 01-02)
 function see(){const p=S.ride&&S.pets[S.act],V=LF.see,O=[],m=lfS().m;for(const a of near(8)){if(isF(a.i)&&!a.hi){a.hi=1;return{i:a.i,L:V.fr}}if(m[a.i]&&!a.hi){a.hi=1;if(Math.random()<.6)return{i:a.i,L:V.met}}}
- if(S.hero.hp<st(S.hero).mhp*.4)O.push(V.low,V.low);if(p)O.push(['hyeonmu','baekho','jujak','cheongryong'].includes(p.id)?V.god:V.cool);if(lfT()-LFT.still>45000)O.push(V.idle,V.idle);if(near(8).some(a=>CRW.lvOf(a.i)<S.hero.lv-9))O.push(V.high);if(typeof rain38=='function'&&rain38()&&MAPS[S.map].land)O.push(V.rain);if(night37())O.push(V.night);if(CRW.ps().length>1)O.push(V.party);O.push(V.hi);return{L:P1(O)}}
-function chatter(tm){const P=CRW.ps().map(p=>p[0]).filter(i=>CRW.at(i));if(!P.length)return;const C=LF.pc,M=MAPS[S.map],O=[C.any,C.any];if(M.cave)O.push(C.cave,C.cave);else if(!M.enc)O.push(C.town,C.town);if(night37())O.push(C.night);if(typeof rain38=='function'&&rain38()&&M.land)O.push(C.rain,C.rain);if(S.hero.hp<st(S.hero).mhp*.5)O.push(C.hurt,C.hurt);if(tm-LFT.still>40000)O.push(C.idle,C.idle);
+ if(S.hero.hp<st(S.hero).mhp*.4)O.push(V.low,V.low);if(p)O.push(['hyeonmu','baekho','jujak','cheongryong'].includes(p.id)?V.god:V.cool);if(lfT()-LFT.still>45000)O.push(V.idle,V.idle);if(near(8).some(a=>CRW.lvOf(a.i)<S.hero.lv-9))O.push(V.high);if(typeof rain38=='function'&&rain38()&&MAPS[S.map].land)O.push(V.rain);if(lfNt())O.push(V.night);if(CRW.ps().length>1)O.push(V.party);O.push(V.hi);return{L:P1(O)}}
+function chatter(tm){const P=CRW.ps().map(p=>p[0]).filter(i=>CRW.at(i));if(!P.length)return;const C=LF.pc,M=MAPS[S.map],O=[C.any,C.any];if(M.cave)O.push(C.cave,C.cave);else if(!M.enc)O.push(C.town,C.town);if(lfNt())O.push(C.night);if(typeof rain38=='function'&&rain38()&&M.land)O.push(C.rain,C.rain);if(S.hero.hp<st(S.hero).mhp*.5)O.push(C.hurt,C.hurt);if(tm-LFT.still>40000)O.push(C.idle,C.idle);
  const L=P1(O).filter(q=>q.length<=Math.max(1,P.length)||q.length<=2&&P.length>1||P.length>1),D=P1(L.length?L:C.any.filter(q=>q.length==1)),s=P.slice().sort(()=>Math.random()-.5);D.forEach((t,k)=>later(k*2500+50,()=>{const i=s[k%Math.min(s.length,D.length)];if(CRW.inP(i))CRW.say(i,T(t),{k:'pt'})}))}
 function lifeTick(tm){if(tm<LFT.tk)return;LFT.tk=tm+110;if(LFT.px!=S.x||LFT.py!=S.y){LFT.px=S.x;LFT.py=S.y;LFT.still=tm}
  if(LFC&&(tm>LFC.end||!calm()||!LFC.a.far&&(!CRW.act.includes(LFC.a)||dist(LFC.a)>13))){const c=shut();if(c&&tm>c.end&&calm())say(c.a.i,LF.gone);if(c)free(c.a)}
@@ -7324,7 +7325,7 @@ function lifeDraw(L,tm,vis){const G=LFG,m=G&&G.mob;if(!m||G.st=='move')return;co
 {const d0=CRW.draw;CRW.draw=(L,tm,vis)=>{lifeMove(tm);d0(L,tm,vis);try{lifeTick(tm);lifeDraw(L,tm,vis)}catch(e){if(!LFT.er){LFT.er=1;console.warn('life',e)}}}}
 {const r0=CRW.reset;CRW.reset=()=>{shut();LFG=null;r0()}}
 {const b0=boot;boot=function(){shut();LFG=null;LF.bz=null;for(const k in LFT)LFT[k]=0;return b0()}}
-CRW.life={card,get c(){return LFC},ask:(k,i)=>{const a=CRW.at(i),o=ASK[k](i);if(a&&o)card(a,o);return!!o},group:()=>spawnG(lfT()),join:joinG,end:()=>LFG&&endG(LFG),get g(){return LFG},scene,chatter,shut,kinds:Object.keys(ASK)}}
+CRW.life={card,nt:lfNt,get c(){return LFC},ask:(k,i)=>{const a=CRW.at(i),o=ASK[k](i);if(a&&o)card(a,o);return!!o},group:()=>spawnG(lfT()),join:joinG,end:()=>LFG&&endG(LFG),get g(){return LFG},scene,chatter,shut,kinds:Object.keys(ASK)}}
 
 /* ---------- 네 원소의 부족: 함께 쓰는 틀 (12-30, 불의 부족 v38_fire.js 에서 떼어 냈다) ----------
    부족 하나는 TR39[글자] 에 적는다: f 불, w 물, e 땅, a 바람. 각 부족 파일(v38_fire.js, v38_water.js)이 trMk(T) 로 이름을 올리고 땅, 사람, 이야기를 만든다
