@@ -621,6 +621,8 @@ one("else if(a.t=='skill'){const s=a.sk;if(s.heal){", "else if(a.t=='skill'){con
 one("level:'성장 점수를 얻었습니다.", "level:'올릴 수 있는 점수를 얻었습니다.")
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from elem_text import elem_text
+# 「자동」을 처음 배울 때 한 번 알려 준다 (01-01 사용자, 할 일 0-19). 이때는 이미 켜져 있어 GD39.is('auto') 로는 알 수 없다
+one("toast(S.ao.bt?'자동 전투를 켰다. 알아서 전투한다.':'자동 전투를 껐다. 직접 명령한다.',1800)", "{const q=S.ao.bt&&S.fl.gl&&!(S.fl.gd&&S.fl.gd.auto)&&!S.fl.au40;if(q)S.fl.au40=1;toast(q?'자동 전투를 켰다. 쓰러지면 꺼진다.':S.ao.bt?'자동 전투를 켰다. 알아서 전투한다.':'자동 전투를 껐다. 직접 명령한다.',q?2800:1800)}")
 s = elem_text(s)
 open(dst, 'w', encoding='utf8').write(s)
 print('apply26_v38 ok', len(s), MODS)

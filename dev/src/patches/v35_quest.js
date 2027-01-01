@@ -77,7 +77,7 @@ function aqWake(v){try{if(v){if(!AQ.wl&&navigator.wakeLock)navigator.wakeLock.re
 function aqBack(){const a=S.fl&&S.fl.aq0;if(a){S.ao.bt=a[0];S.ao.tame=a[1];delete S.fl.aq0}}
 function aqStart(job){if(mode!='map'||pending||B)return;if(AUTO.on){AUTO.on=false;S.ao.mv=0}AUTO.go=0;path=[];dest=null;stopAll();AQ.on=1;AQ.easy=0;AQ.lost=0;AQ.job=job||null;AQ.txt='';AQ.sig='';AQ.hit=0;AQ.rest=0;AQ.nx=0;aqBack();S.fl.aq0=[S.ao.bt,S.ao.tame];S.ao.bt=1;S.ao.tame=0;aqWake(1);save();ui();aqUI();
  toast(job?'부탁을 자동으로 한다. 목표 창을 누르거나 직접 움직이면 멈춘다.':'줄거리를 자동으로 이어 간다. 다시 누르거나 직접 움직이면 멈춘다.',2600)}
-function aqStop(why){if(!AQ.on)return;AQ.on=0;AQ.rest=0;AUTO.go=0;aqWake(0);aqBack();if(!B){path=[];dest=null}save();ui();aqUI();toast(why||'자동 진행을 멈췄다.',why?3600:1600)}
+function aqStop(why){if(!AQ.on)return;AQ.on=0;AQ.rest=0;AUTO.go=0;aqWake(0);aqBack();if(!B){path=[];dest=null}save();ui();aqUI();if(why!==0)toast(why||'자동 진행을 멈췄다.',why?3600:1600)}
 // 목표 창: 켜져 있으면 지금 하는 일을, 꺼져 있으면 목표를 적는다
 function aqUI(){const e=$('goal');if(!e)return;e.textContent='';e.classList.toggle('aq',!!AQ.on);if(AQ.on)e.append(mkEl('b','자동 진행 중'),mkEl('span',AQ.txt||goal()),mkEl('i','누르면 멈춤'));else e.append(mkEl('span','목표 · '+goal()),mkEl('i','▶ 누르면 자동 진행'));e.setAttribute('aria-label',AQ.on?'자동 진행 멈추기':'줄거리 자동 진행')}
 {const i0=idle;idle=function(){i0();try{aqUI()}catch(e){}}}

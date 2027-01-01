@@ -6,7 +6,7 @@
    - 마을 사이는 석상으로만 간다. 메뉴의 「마을 이동」은 없다. 전에 받은 뿔피리는 쓸 수 있다 */
 const SV40=window.SV40=(()=>{const V=()=>V36.fly,F=k=>T36.fly[k],key=()=>S.fl.sv&&F(S.fl.sv)?S.fl.sv:S.fl.tr&&TR39[S.fl.tr]?TR39[S.fl.tr].id:'start',town=k=>V()[k]?V()[k].n:'마을',seen=()=>S.fl.svs||(S.fl.svs={});
 const LOSE=/^(sy38|duel39|thf38|pkg38|fb|rb_ghost|g_.*|cv_.*)$/,fell=(o={})=>!o.test&&!o.lose40&&(!o.soft||LOSE.test(o.id||''));
-const off=()=>{if(AQ.on)aqStop('쓰러져서 자동을 모두 껐다.');autoSet(0);AUTO.on=false;S.ao.bt=0;if(B)B.man=0};
+const off=()=>{if(AQ.on)aqStop(0)/* 글 없이(01-01 사용자). 쓰러지면 꺼진다는 것은 「자동」을 처음 배울 때 알려 준다 */;autoSet(0);AUTO.on=false;S.ao.bt=0;if(B)B.man=0};
 const put=k=>{S.fl.sv=k;seen()[k]=1;const n=F(k).npc;if(n)n.sv40=performance.now();save();snd('level')};
 // 가 본 마을인가. 새 게임은 가 본 곳만, 배를 타고 다른 부족에 손님으로 다니는 동안(ST40.at)에는 더욱 그렇다
 const been=k=>{if(!flyOpen(k)||FAR40.shut()&&!Object.values(TR39).some(T=>T.id==k))return false;if(!(window.LRN39&&LRN39.on())||window.GDOFF)return true;const T=Object.values(TR39).find(T=>T.id==k),W=S.fl.vt39||{},free=!ST40.at()&&!FR39.on();if(k=='start')return free||!!W.start;if(T)return!!W[k]||S.fl.tr==T.k||free&&S.hero.lv>=12;return k=='port'?!!(S.seen&&S.seen.port):k=='morak'?S.fl.n4!=null||free&&S.q>=4&&S.ch>=12:k=='isle'?!!(S.seen&&S.seen.isle)||free&&S.hero.lv>=34:free&&S.hero.lv>=52};

@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2027-01-02 01:45 KST';window.__FILES='4e2eed251d'</script>
+<script>window.__BUILD='2027-01-02 01:49 KST';window.__FILES='4e2eed251d'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -1169,7 +1169,7 @@ function autoSet(v,why){if(!v==!AUTO.on)return;
  AUTO.on=false;S.ao.mv=0;save();AUTO.go=0;if(!B){path=[];dest=null}
  const t=AUTO.n?`\n전투 ${AUTO.n}번 · 경험 ${AUTO.xp} · 스톤 ${AUTO.sh}`+(AUTO.mt?` · 재료 ${AUTO.mt}개`:''):'';toast((why||'자동 이동을 멈췄다.')+t,why||t?5200:2000);ui()}
 // 「자동」 단추. 직접 싸우느라 잠깐 멈춘 전투에서 누르면 다시 알아서 싸운다
-function autoTap(){if(window.apTap&&apTap())return;audio();snd('tap');if(B){if(S.ao.bt&&B.man){B.man=0;ui();toast('다시 알아서 싸운다.',1500);autoKick();return}S.ao.bt=S.ao.bt?0:1;B.man=0;save();ui();toast(S.ao.bt?'자동 전투를 켰다. 알아서 전투한다.':'자동 전투를 껐다. 직접 명령한다.',1800);if(S.ao.bt)autoKick();return}autoSet(!AUTO.on)}
+function autoTap(){if(window.apTap&&apTap())return;audio();snd('tap');if(B){if(S.ao.bt&&B.man){B.man=0;ui();toast('다시 알아서 싸운다.',1500);autoKick();return}S.ao.bt=S.ao.bt?0:1;B.man=0;save();ui();{const q=S.ao.bt&&S.fl.gl&&!(S.fl.gd&&S.fl.gd.auto)&&!S.fl.au40;if(q)S.fl.au40=1;toast(q?'자동 전투를 켰다. 쓰러지면 꺼진다.':S.ao.bt?'자동 전투를 켰다. 알아서 전투한다.':'자동 전투를 껐다. 직접 명령한다.',q?2800:1800)};if(S.ao.bt)autoKick();return}autoSet(!AUTO.on)}
 // 전투에서 명령을 고르던 중에 자동이 켜지면 그 고르기를 닫는다. 맨 위 명령 고르기(chTop)는 -1로 끝내고, 그 아래 고르기는 「뒤로」를 눌러 맨 위로 돌아가게 한다
 function autoKick(){if(!B||!pending||!autoOn())return;if(chTop&&chRes)chRes();else if(pending.children.length>1)backOpt()?.click()}
 // 누구를 노릴까: 남은 체력이 적고 원소 상성이 좋은 상대
@@ -3565,7 +3565,7 @@ function aqWake(v){try{if(v){if(!AQ.wl&&navigator.wakeLock)navigator.wakeLock.re
 function aqBack(){const a=S.fl&&S.fl.aq0;if(a){S.ao.bt=a[0];S.ao.tame=a[1];delete S.fl.aq0}}
 function aqStart(job){if(mode!='map'||pending||B)return;if(AUTO.on){AUTO.on=false;S.ao.mv=0}AUTO.go=0;path=[];dest=null;stopAll();AQ.on=1;AQ.easy=0;AQ.lost=0;AQ.job=job||null;AQ.txt='';AQ.sig='';AQ.hit=0;AQ.rest=0;AQ.nx=0;aqBack();S.fl.aq0=[S.ao.bt,S.ao.tame];S.ao.bt=1;S.ao.tame=0;aqWake(1);save();ui();aqUI();
  toast(job?'퀘스트를 자동으로 한다. 퀘스트 창을 누르거나 직접 움직이면 멈춘다.':'줄거리를 자동으로 이어 간다. 다시 누르거나 직접 움직이면 멈춘다.',2600)}
-function aqStop(why){if(!AQ.on)return;AQ.on=0;AQ.rest=0;AUTO.go=0;aqWake(0);aqBack();if(!B){path=[];dest=null}save();ui();aqUI();toast(why||'자동 진행을 멈췄다.',why?3600:1600)}
+function aqStop(why){if(!AQ.on)return;AQ.on=0;AQ.rest=0;AUTO.go=0;aqWake(0);aqBack();if(!B){path=[];dest=null}save();ui();aqUI();if(why!==0)toast(why||'자동 진행을 멈췄다.',why?3600:1600)}
 // 목표 창: 켜져 있으면 지금 하는 일을, 꺼져 있으면 목표를 적는다
 function aqUI(){const e=$('goal');if(!e)return;e.textContent='';e.classList.toggle('aq',!!AQ.on);if(AQ.on)e.append(mkEl('b','자동 진행 중'),mkEl('span',AQ.txt||goal()),mkEl('i','누르면 멈춤'));else e.append(mkEl('span','퀘스트 · '+goal()),mkEl('i','▶ 누르면 자동 진행'));e.setAttribute('aria-label',AQ.on?'자동 진행 멈추기':'줄거리 자동 진행')}
 {const i0=idle;idle=function(){i0();try{aqUI()}catch(e){}}}
@@ -9153,7 +9153,7 @@ const G=GD39.G={
  gang:{t:'펫과 함께 공격하기',d:'펫도 같은 상대를 누르면, 순발력이 비슷할 때 함께 공격한다. 경험치도 더 받는다',hunt:1,when:()=>new1()&&S.pets.some(p=>p.hp>0),done:()=>!!S.fl.gdg},
  stat:{t:'캐릭터 창에서 능력치 올리기',d:'순발력이 펫과 비슷할수록 함께 공격이 자주 나온다',b:'b0',bt:'캐릭터',go:()=>charWin('st'),when:()=>S.hero.pts>0,done:()=>!S.hero.pts,at:w=>{if(!wT(w).startsWith('캐릭터'))return null;const s=w.querySelector('#ptsave'),a=qa(w,'.st38 button').filter(b=>/올리기$/.test(b.getAttribute('aria-label')));return a.some(b=>!b.disabled)?[a,'아무거나 골라 올리자']:s?[s,'저장!']:[qa(w,'.tabs button')[0],'능력치']}},
  pat:{t:'펫 쓰다듬기',d:'친밀도가 오르면 펫이 경험치를 더 받는다',b:'b2',bt:'펫',go:()=>sys(petMenu),when:()=>new1()&&S.pets.length>0,done:()=>!!S.fl.gdt,at:w=>wT(w).startsWith('펫')?[w.querySelector('.lc .fig canvas'),'쓰다듬기']:null},
- auto:{t:'전투에서 「자동」 켜 보기',d:'켜 두면 알아서 공격한다. 다음 전투에도 이어진다',hunt:1,when:()=>new1()&&!S.ao.bt,done:()=>!!S.ao.bt},
+ auto:{t:'전투에서 「자동」 켜 보기',d:'켜 두면 알아서 공격한다. 쓰러지면 꺼진다',hunt:1,when:()=>new1()&&!S.ao.bt,done:()=>!!S.ao.bt},
  cap:{t:'짐승 한 마리 포획하기',d:'포획한 짐승은 내 펫이 된다',hunt:1,when:()=>S.pets.length<2,done:()=>S.pets.length>1||!!S.fl.gdc},
  pet:{t:'펫 창에서 새 펫 보기',d:'다섯 마리까지 데리고 다닌다. 전투에는 한 마리가 나선다',b:'b2',bt:'펫',go:()=>sys(petMenu),when:()=>S.pets.length>1,done:()=>GD39.seen&&$('win').hidden,at:w=>{if(!wT(w).startsWith('펫'))return null;const L=qa(w,'.pr38'),n=L[L.length-1];if(n&&n.classList.contains('on')){GD39.seen=1;return[w.querySelector('.xbtn'),'닫기']}return[n,'새 펫']}},
  make:{to:()=>{const T=myT();return T&&Object.values(T.N).find(n=>n&&n.n&&n.n.endsWith(T.sm))||null},t:'부싯돌 도끼 만들기',d:'재료를 모으면 장비를 직접 만들 수 있다',bt:'',go:()=>sys(async()=>{await craftWin(myT().sm,'wep');mode='talk';ui();await FR39.made();mode='map';ui();idle()}),when:()=>FRo()&&!!S.fl.f0m,done:()=>gOwn('wep','flintaxe'),at:w=>{if(wT(w)!='제작')return null;const n=nmG('wep','flintaxe'),on=qa(w,'.tabs button').find(b=>b.classList.contains('on'));if(T1(on)!='무기')return[byT(qa(w,'.tabs button'),'무기'),'무기 탭'];const b=qa(w,'.ac button').find(b=>/^만들기/.test(T1(b))&&!b.disabled);return b&&T1(w.querySelector('.dt38 .hd b'))==n?[b,'만들기!']:[qa(w,'.i38').find(x=>T1(x.querySelector('b'))==n),n]}},
@@ -9652,7 +9652,7 @@ function naShow(b){const p=b.foes.find(f=>SP[f.id]&&f.id!='h38')||b.foes[0],d=mk
    - 마을 사이는 석상으로만 간다. 메뉴의 「마을 이동」은 없다. 전에 받은 뿔피리는 쓸 수 있다 */
 const SV40=window.SV40=(()=>{const V=()=>V36.fly,F=k=>T36.fly[k],key=()=>S.fl.sv&&F(S.fl.sv)?S.fl.sv:S.fl.tr&&TR39[S.fl.tr]?TR39[S.fl.tr].id:'start',town=k=>V()[k]?V()[k].n:'마을',seen=()=>S.fl.svs||(S.fl.svs={});
 const LOSE=/^(sy38|duel39|thf38|pkg38|fb|rb_ghost|g_.*|cv_.*)$/,fell=(o={})=>!o.test&&!o.lose40&&(!o.soft||LOSE.test(o.id||''));
-const off=()=>{if(AQ.on)aqStop('쓰러져서 자동을 모두 껐다.');autoSet(0);AUTO.on=false;S.ao.bt=0;if(B)B.man=0};
+const off=()=>{if(AQ.on)aqStop(0)/* 글 없이(01-01 사용자). 쓰러지면 꺼진다는 것은 「자동」을 처음 배울 때 알려 준다 */;autoSet(0);AUTO.on=false;S.ao.bt=0;if(B)B.man=0};
 const put=k=>{S.fl.sv=k;seen()[k]=1;const n=F(k).npc;if(n)n.sv40=performance.now();save();snd('level')};
 // 가 본 마을인가. 새 게임은 가 본 곳만, 배를 타고 다른 부족에 손님으로 다니는 동안(ST40.at)에는 더욱 그렇다
 const been=k=>{if(!flyOpen(k)||FAR40.shut()&&!Object.values(TR39).some(T=>T.id==k))return false;if(!(window.LRN39&&LRN39.on())||window.GDOFF)return true;const T=Object.values(TR39).find(T=>T.id==k),W=S.fl.vt39||{},free=!ST40.at()&&!FR39.on();if(k=='start')return free||!!W.start;if(T)return!!W[k]||S.fl.tr==T.k||free&&S.hero.lv>=12;return k=='port'?!!(S.seen&&S.seen.port):k=='morak'?S.fl.n4!=null||free&&S.q>=4&&S.ch>=12:k=='isle'?!!(S.seen&&S.seen.isle)||free&&S.hero.lv>=34:free&&S.hero.lv>=52};
