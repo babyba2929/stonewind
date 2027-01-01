@@ -9,7 +9,7 @@ module.exports=async(ev,p,W)=>{const fs=require('fs');fs.mkdirSync('/tmp/sw/sz',
   const win=$('win');if(!win.hidden){const r=win.getBoundingClientRect(),d=Math.max(-r.left,-r.top,r.right-w,r.bottom-h);if(d>3)o.push('창이 밖 '+Math.round(d))}
   return o.slice(0,6)});
  const shut=()=>ev(()=>{for(let i=0;i<4;i++){const x=$('win').querySelector('.xbtn');if(!$('win').hidden&&x)x.click()}if(typeof menuShut=='function')try{menuShut()}catch(e){}});
- const all=async(n,f)=>{for(const[w,h]of V){await p.setViewportSize({width:w,height:h});await W(350);if(f){await shut();await W(150);await ev(s=>{(0,eval)(s)},f);await W(650)}const o=await probe();await p.screenshot({path:`/tmp/sw/sz/${n}_${w}x${h}.png`});if(o.length)console.log(n,w+'x'+h,o.join(' | '))}if(f)await shut()};
+ const all=async(n,f)=>{for(const[w,h]of V){await p.setViewportSize({width:w,height:h});await W(350);if(f){await shut();await W(150);await ev(s=>{eval(s)}/* 바로 부르는 eval 이라야 지금 쓰는 창이 열린다. (0,eval) 은 바뀌기 전의 옛 창을 열었다(01-02) */,f);await W(650)}const o=await probe();await p.screenshot({path:`/tmp/sw/sz/${n}_${w}x${h}.png`});if(o.length)console.log(n,w+'x'+h,o.join(' | '))}if(f)await shut()};
  await W(1200);await all('map');
  for(const[n,f]of[['char','charWin()'],['pet','petWin(0)'],['quest','questWin()'],['dex','dexWin()'],['mapw','mapWin()']])try{await all(n,f)}catch(e){console.log(n,'못 엶',String(e).slice(0,120))}
  await p.setViewportSize({width:844,height:390});await W(300);
