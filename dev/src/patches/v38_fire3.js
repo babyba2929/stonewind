@@ -8,7 +8,7 @@ T.fig={...T.fig,byeori:'ai_byeori'};
 /* ----- 시작한 원소의 글 ----- 그 친구가 없으면 * 줄을 빼고, 떠나는 장면을 g38 뒤에 붙인다 */
 ST40.fgD=t=>{const D=JSON.parse(JSON.stringify(FG40)),P=PALS[t],star=v=>Array.isArray(v)?v.filter(x=>typeof x!='string'||x[0]!='*'||P.includes(x.slice(1,x.indexOf(':')))).map(x=>typeof x=='string'?x.replace(/^\*/,''):star(x)):v&&typeof v=='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,star(x)])):v,Z={g15:'fr_ring',g25:'fr_wood',g38:'fr_vil'};
  D.road=D.road.filter(r=>!r[3]||r[3].every(p=>P.includes(p))).map(r=>[r[0],r[1],star(r[2])]);const q=D.list.find(q=>q.id=='g38');q.after.push(...D.bye[t].l);q.op=D.bye[t].op;D.list=D.list.map(star);D.side=D.side.map(star);
- for(const id in D.scene)D.scene[id]=D.scene[id].flatMap(o=>o[1]=='pals'?P.map((p,i)=>[o[0],'man',PALK[p],0,0,[Z[id],...o[2][i]]]):[o]);D.pals=P;return D};
+ for(const id in D.scene)D.scene[id]=D.scene[id].flatMap(o=>o[1]=='pals'?P.map((p,i)=>Z[id]=='fr_vil'?[o[0],'mv',PALK[p],...o[2][i]]/* 마을에 서 있던 친구가 온다. 새로 세우면 둘이 된다 */:[o[0],'man',PALK[p],0,0,[Z[id],...o[2][i]]]):[o]);D.pals=P;return D};
 /* ----- 덩실이 ----- 도감과 야생에 나오지 않는 이야기 속의 커다란 두꺼비. 포획할 수 없다
    그림 이름: deong:n 우스운 모습(0 인사 1 붉은 잎을 얹고 옆걸음 2 앞발을 귀처럼 세우고 돌기 3 까치발 4 물그릇 당기기 5 진흙에 발 찍기 6 한 발 들기 7 온천에 턱 담그기), deong:12 주저앉기, deong:13 볼을 부풀리고 분해하기, deong@n 여덟 방향(0 sw 1 s 2 se 3 e 4 w 5 nw 6 n 7 ne)
    그림은 ext/pets/deongsil/play, stand.webp 와 react.png. 쓸 때 받는다. 싸움(g37)에서만 pets/deongsil 의 그림을 쓴다 */
