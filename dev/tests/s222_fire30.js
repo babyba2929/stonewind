@@ -1,12 +1,13 @@
 // 불의 부족을 새 게임부터 이야기의 끝(30레벨쯤)까지 한 번에. s209_watch 로 하면서 이야기마다 레벨, 장비, 싸움을 적는다. AQM=1 자동 진행만 눌러서, AQM=0 손으로(처음 배우기가 끝나면 자동 진행과 자동 전투를 쓰지 않는다. 전투도 직접 「공격」만). PTS=1 이면 오른 능력치 점수를 지도에서 고르게 쓴다(없으면 하나도 안 쓴 사람). 오래 걸린다: LIMIT=3500 K=3
 // 마지막에 이야기별 표가 나온다: 시작 레벨, 걸린 시간(게임 시간), 전투 수, 진 수, 이긴 뒤 남은 체력의 가운데 값
 // TR=all 이면 새 게임(불)에서 네 부족을 모두 지나 레벨 80 에 돌바람에 닿을 때까지 한 번에
-// TR=alla(바람) alle(땅) allw(물) 이면 그 원소로 시작해 네 부족을 지나 80 에 돌바람까지(할 일 49)
+// TR=alla(바람) alle(땅) allw(물) 이면 그 원소로 시작해 네 부족을 지나 80 에 돌바람까지(할 일 49). AT=30 이면 고향 이야기를 마친 30레벨부터. ND=3 이면 셋째로 가는 부족부터(FROM 몇째 이야기, LV 레벨)
 // TR=ah(바람) eh(땅) wh(물) 이면 그 원소로 새 게임을 시작해 고향의 이야기 끝(30레벨쯤)까지
 // TR=a 이면 불의 이야기를 끝낸 저장(30레벨, 그때 장비)에서 시작해 바람의 손님 이야기 끝까지. 땅(e), 물(w. PET=e 면 땅 펫이 앞장선다)도 같다. FROM=몇째 이야기부터, LV=레벨
 const G={a:{k:'a',lv:30,wep:'galespear',arm:'drakemail',acc:'steamshell',hat:'horn',shoe:'horn'},e:{k:'e',lv:45,wep:'fossilblade',arm:'auroramail',acc:'aurorafeather',hat:'fur',shoe:'fur'},w:{k:'w',lv:60,wep:'skyspear',arm:'skymail',acc:'aurorafeather',hat:'fossil',shoe:'fossil',map:['wa_beach',27,9],...(process.env.PET=='e'?{pets:[['ppulpung_e',59],['neukdae_f',59]]}:{}),...(+process.env.FROM>=14?{wep:'g65',arm:'g65',hat:'sky',shoe:'sky',map:['wa_vil',20,23]}:{})}};
 module.exports=async(ev,p,W)=>{const E=process.env,K=+E.K||1,ALL=/^all/.test(E.TR||''),TR=ALL?{a:'ah',e:'eh',w:'wh'}[E.TR[3]]||'f':E.TR||'f',FK={f:'f2',a:'w2',e:'e2',w:'s2',ah:'h2',eh:'d2',wh:'m2'}[TR],HB={ah:'3',eh:'0',wh:'1'}[TR];Object.assign(E,{EL:HB||'2',AQM:E.AQM||'1',MAX:E.MAX||'3400',HUM:E.HUM||'160',TAG:(ALL?'all':'')+TR+'30_'+(E.AQM||'1')});
  if(TR!='f'&&!HB){await require('./story_lib.js').start(ev,W,{...G[TR],i:+E.FROM||0,...(E.LV?{lv:+E.LV}:{})});E.CONT='1'}
+ if(ALL&&E.AT){const t=E.TR[3]||'f',n=+E.ND||1,k='faew'[('faew'.indexOf(t)+n)%4],g=[,G.a,G.e,G.w][n];await require('./story_lib.js').start(ev,W,{...g,map:undefined,k,from:t,i:+E.FROM||0,...(E.LV?{lv:+E.LV}:{}),...(+E.LV>=70?{wep:'g65',arm:'g65',hat:'sky',shoe:'sky'}:{})});await ev(()=>{S.fl.n80=1;save()});E.CONT='1'}
  const END=await ev(TR=>ST40[TR].L.length,TR);E.UNTIL=E.UNTIL||(ALL?'S.fl.n80==2&&!!MAPS[S.map].land&&mode=="map"&&!B':`S.fl.${FK}>=${END}&&mode=="map"&&!B`);if(ALL)await ev(()=>{window.__all=1});await ev(([a,b,c])=>{window.__tr=a;window.__fk=b;window.__end=c},[TR,FK,END]);
  await ev(P=>{if(P)setInterval(()=>{if(S&&S.hero&&S.hero.pts&&!B&&mode=='map'&&$('win').hidden&&(S.fl.f0|0)>=2){const w=[.3,.34,.28,.08];while(S.hero.pts>0){S.hero.pts--;const n=S.hero.a.reduce((x,y)=>x+y)+1,d=w.map((v,i)=>v*n-S.hero.a[i]);S.hero.a[d.indexOf(Math.max(...d))]++}save();hud()}},700)},+E.PTS||0);
  if(E.AQM=='0')await ev(()=>{setInterval(()=>{if(!S||!S.fl||(S.fl.f0|0)<9||GD39.now())return;if(AQ.on&&!MAPS[S.map].hg)aqStop();S.ao.bt=0},100)});
