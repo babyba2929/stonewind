@@ -25,8 +25,8 @@ const ggSlow=v=>ggOn()?Math.max(GG38.slow,v):v,ggHi=h=>ggOn()?GG38.hi:h;
 const ggRoll=()=>ggOn()&&Math.random()<GG38.same?B.gu:Math.random();
 {const e0=exAct;exAct=function(u,al){const a=e0(u,al);return ggOn()&&B.al&&a&&(a.t=='pskill'&&!skd(a.k).h||a.t=='ph38'&&a.hit)?{u,t:'atk',tg:autoTg(u,al)}:a}}
 const ggAvg=us=>us.reduce((s,u)=>s+st(u).atk,0)/us.length,ggPow=(us,atk,av)=>!GG38||us.length<3?1:Math.min(GG38.max,1+GG38.pow*Math.max(0,atk/av-1));
-function ggShow(us,t,ps,sum){if(!GG38||ps.length<3)return false;const n=ps.length,gap=Math.min(70,420/n),av=sum/n,T=now();
+function ggShow(us,t,ps,sum,em=1){if(!GG38||ps.length<3)return false;const n=ps.length,gap=Math.min(70,420/n),av=sum/n,T=now();
  ps.forEach((p,i)=>{const s=p.dm>=av*1.3,a=(i/(n-1)-.5)*2.5;B.ft.push({u:t,t:'-'+p.dm,t0:T+i*gap,c:s?'#ffb13d':'#fff',cr:0,sz:s?26:17,life:Math.max(420,(n-i)*gap+160),jx:Math.sin(a)*92,dy:30-Math.cos(a)*24+(i%2?20:0)});if(s||i%3==0)setTimeout(()=>snd(s?'crit':'hit'),i*gap)});
- B.ft.push({u:t,t:'-'+sum,t0:T+n*gap+40,c:'#ffe04a',cr:0,sz:40,jx:0,dy:-20,lb:`다굴 ${n}명!`});if(jOn())setTimeout(()=>{if(B)JU.sh={t0:now(),a:t.hp<=0?11:7,d:320}},n*gap+40);return true}
+ B.ft.push({u:t,t:'-'+sum,t0:T+n*gap+40,c:em<=EBAD?'#a9c8ea':'#ffe04a',cr:0,sz:em>=EGOOD?50:em<=EBAD?32:40,jx:0,dy:-20,lb:`다굴 ${n}명!`});if(jOn())setTimeout(()=>{if(B)JU.sh={t0:now(),a:t.hp<=0?11:7,d:320}},n*gap+40);return true}
 // 파티로 싸울 때 우두머리의 체력 배수 (들판·이야기·사냥터 모두)
 function crBoss(n){return 1+CRD.boss*Math.min(2,n)+(CRD.boss2||CRD.boss)*Math.max(0,n-2)}
