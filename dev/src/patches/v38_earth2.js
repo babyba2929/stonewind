@@ -4,7 +4,7 @@
    저장: S.fl.e2 몇째 이야기, e2s, e2p, e2x, e2r (불의 f2… 와 같은 뜻) */
 if(TR39.e&&TR39.e.tool&&window.ES40&&ST40.a){
 const T=TR39.e,{put,man}=T.tool,guest=()=>ST40.came('e'),DD=()=>ST40.e?ST40.e.D:ES40,did=id=>ST40.did('e',id),V=MAPS.ea_vil,{dyn,K,clear}=landKit(T,'e2'),C=20,vp=(h,v)=>[C+(v+h)/2,C+(v-h)/2];
-T.fig={oni:'fr_oni',sandeul:'ai_sandeul',byeori:'ai_byeori',garam:'fr_garam',maru:'fr_maru',maru_m:'fr_maru_m'}; // 다른 부족에서 온 사람은 그쪽 그림을 쓴다
+T.fig={oni:'fr_oni',sandeul:'ai_sandeul',byeori:'ai_byeori',garam:'fr_garam',maru:'fr_maru',maru_m:'fr_maru_m',yunseul:'wa_yunseul'}; // 다른 부족에서 온 사람은 그쪽 그림을 쓴다
 /* ----- 짐승 ----- 손님에게는 그 땅의 짐승과 레벨이 다르다. 태어난 저장은 그대로 */
 for(const k in ES40.maps){const M=MAPS[k],q=ES40.maps[k];if(!M||!M.enc)continue;const own0=Object.getOwnPropertyDescriptor(M,'enc'),own1=M.enc,own=()=>own0.get?own0.get.call(M):own1,t=q.t.filter(e=>SP[e[0]]).map(e=>[...e]),g={get lv(){return DD().maps[k].lv},n:q.n0||[1,3],rows:own1.rows,get t(){return t},set t(v){}};Object.defineProperty(M,'enc',{configurable:true,enumerable:true,get:()=>guest()?g:own(),set(){}})}
 {const M=MAPS.ea_hill;let v=M.xp38;Object.defineProperty(M,'xp38',{configurable:true,enumerable:true,get:()=>guest()?1:v,set(q){v=q}})} // 첫 사냥터의 덤 경험치도 태어난 저장만
@@ -40,9 +40,9 @@ T.ob=T.ob||{};T.ob.dw40=(c,n,x,y)=>{if(!DW.p)DW.p=uiImg(EXTD+'pets/dwijip/play.w
  clear(MAPS.ea_cave,20,5,2.6);clear(MAPS.ea_vale,33,9,3);clear(MAPS.ea_vale,17,12,2.4);clear(MAPS.ea_vale,27,12,2.4);clear(D,15,5,3);clear(D,22,10,2.4);D.ks39=(D.ks39||[]).concat(K(['el_roots']));for(const[x,y,w]of[[23.4,9.4,140],[22.2,8.2,120],[24.4,10.8,120]]){put(D,'el_roots',x,y,w,{oy:14});D.fr[D.fr.length-1].hd=()=>!on()||did('e27')||!!fx().roots}}
 /* ----- 온이와 산들, 도담 ----- 이야기에서 다른 자리에 나와 있으면 마을에는 없다. 다 끝나면(e38) 함께 떠난다 */
 {const a=man(V,'fr_oni',26,30,async()=>{await talk(['온이: 저게 전부 나무 한 그루라니, 봐도 봐도 안 믿겨.'])}),b=man(V,'ai_sandeul',30,24,async()=>{await talk(['산들: 꼭대기까지 올라가 보고 싶다!'])}),c=man(V,'ea_dodam',25,20,async()=>{await talk([did('e18')?'도담: …오늘은 콩굴이가 더 많이 팠어.':'도담: …응. 발밑 조심해.'])});
- a.hide=()=>!on()||did('e38')||out('fr_oni');b.hide=()=>!on()||did('e38')||out('ai_sandeul');c.hide=()=>!on()||did('e38')||out('ea_dodam')}
+ const P=nm=>(DD().pals||[]).includes(nm),d=man(V,'wa_yunseul',33,28,async()=>{await talk(['윤슬: 난 저 뿌리가 어디까지 가는지 궁금해.'])});d.hide=()=>!on()||did('e38')||!P('윤슬')||out('wa_yunseul');a.hide=()=>!on()||did('e38')||!P('온이')||out('fr_oni');b.hide=()=>!on()||did('e38')||out('ai_sandeul');c.hide=()=>!on()||did('e38')||out('ea_dodam')}
 // 콩굴이: 도담 곁에 붙어 다니는 작은 땅꼬마
-{const p0=person;person=function(c,x,y,dir,t,p,...r){if(c===g&&!B&&p&&p.k=='ea_dodam'){if(!CUST0.ttangkko_e)extNeed('ttangkko_e');else mon(c,'ttangkko_e',x-24,y+6,.5,1,t)}return p0(c,x,y,dir,t,p,...r)}}
+{const p0=person;person=function(c,x,y,dir,t,p,...r){if(c===g&&!B&&p&&p.k=='wa_yunseul'&&frAt()===T){if(!CUST0.jogaesudal_w)extNeed('jogaesudal_w');else mon(c,'jogaesudal_w',x+26,y+8,.5,-1,t)}if(c===g&&!B&&p&&p.k=='ea_dodam'){if(!CUST0.ttangkko_e)extNeed('ttangkko_e');else mon(c,'ttangkko_e',x-24,y+6,.5,1,t)}return p0(c,x,y,dir,t,p,...r)}}
 /* ----- 마을 사람의 인사 ----- */
 {const heal=async()=>{healAll();snd('heal');await talk(['나무 그늘에서 쉬고 모두 기운을 되찾았다!']);save();hud()},say={ea_elder:'아름: 먼 길을 왔으니 큰 나무 그늘에서 푹 쉬다 가거라.',ea_keeper:'새움: 씨앗에서 눈을 뗄 수가 없네요. 그늘에서 쉬었다 가세요.',ea_kid:'토리: 쉿! 땅에 귀를 대 봐. 뭐가 쿵쿵거려.'};
  for(const k in say){const n=T.N[k],f0=n.f;n.f=async function(){if(!on())return f0.apply(this,arguments);await talk(did('e38')&&ES40.later[n.n]||[say[k]]);if(k=='ea_keeper')await heal()}}
@@ -50,7 +50,7 @@ T.ob=T.ob||{};T.ob.dw40=(c,n,x,y)=>{if(!DW.p)DW.p=uiImg(EXTD+'pets/dwijip/play.w
 /* ----- 이야기 ----- */
 T.N.ea_smithw.hide=()=>on()&&out('ea_smithw'); // 몽글밭에 나와 있는 동안에는(e36) 거기서 만들기와 강화를 해 준다
 // 시작한 원소마다 글과 레벨이 다른 이야기를 따로 올린다(ST40.mkGuest). 아래의 하루 한 번도 이야기마다 붙는다
-ST40.mkGuest({k:'e',D:ES40,p:'e2',svc:/옹이|광주리/,field:/ea_smithw/,keep:()=>['h_fr_oni','h_ai_sandeul','h_ea_dodam','kongbat_f','dungji_a','ttangkko_e']},'f',(E,ES40)=>{const on=()=>guest()&&ST40.e===E;
+ST40.mkGuest({k:'e',D:ES40,p:'e2',svc:/옹이|광주리/,field:/ea_smithw/,keep:()=>[...((DD().pals||[]).includes('온이')?['h_fr_oni','kongbat_f']:[]),...((DD().pals||[]).includes('윤슬')?['h_wa_yunseul','jogaesudal_w']:[]),'h_ai_sandeul','h_ea_dodam','dungji_a','ttangkko_e']},'f',(E,ES40)=>{const on=()=>guest()&&ST40.e===E;
 /* ----- 하루 한 번 ----- 뒤집이를 만난 뒤(e26)에는 뒷정리, 첫 씨앗을 심은 뒤(e38)에는 작은 밭. 둘이 함께 나오지 않는다. 저장 S.fl.e2g 마친 날, e2gn 마친 수, e2gs 오늘 어디까지 [날, 단계, 센 수] */
 {const mhp=u=>st(u).mhp;{const sg=()=>{const q=S.fl.e2gs;return q&&q[0]==today()?q:[today(),0,0]},put2=(a,b=0)=>{S.fl.e2gs=[today(),a,b];save();hud();try{aqUI()}catch(e){}},no=()=>S.fl.e2gn|0,free=()=>S.fl.e2g!=today(),npc=n=>Object.values(T.N).find(p=>p.n==n),RW=[['meat',2],['big',1],['honey',1],['tonic',1]],rw=()=>({sh:6*Math.max(8,S.hero.lv),xp:Math.round(need(S.hero.lv)*.08),item:[RW[no()%RW.length]]}),
   done=async L=>{await talk(L);S.fl.e2g=today();S.fl.e2gn=no()+1;delete S.fl.e2gs;E.pay(RW,no())},take=async L=>{if(!AQ.on){log(L[L.length-1]);if(L.length>1)await talk(L.slice(0,-1));log(L[L.length-1]);if(await choose(['맡는다','다음에 한다'])!=0)return false}else await talk(L);return true};
