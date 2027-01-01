@@ -26,7 +26,7 @@
 const grow38=p=>{petFix(p);if(!petOk(p.v0))p.v0=STK.map(k=>SP[p.id][k]);const o=own38(p),g=p.lv>1?o.gr:[null,null,null,null];return{v0:o.b.map(x=>Math.round(x)),g,all:p.lv>1?g[1]+g[2]+g[3]:null}};
 const GL38=v=>v>=1.1?'S':v>=1.04?'A':v>=.96?'B':v>=.88?'C':'D',gr38=(g,c)=>mkEl('em',g,'gr g38'+g+(c?' '+c:''));
 // 속성: 지 수 화 풍의 크기 (모두 더하면 10). 없는 것은 흐리게
-const EA4C=['#8a6a34','#2f78b8','#b8432a','#2f9486'],ELE=['earth','water','fire','wind'],elI=ea=>ea?ea.indexOf(Math.max(...ea)):-1,
+const EA4C=['#3f8a34','#2f78b8','#b8432a','#c08a1c'],ELE=['earth','water','fire','wind'],elI=ea=>ea?ea.indexOf(Math.max(...ea)):-1,
  // 원소 그림: 전투 효과 그림의 셋째 칸(가장 큰 모습)
  elPic=(i,sz)=>{const o=mkEl('i',null,'elp'),q=UISK['fx_el_'+ELE[i]];o.style.cssText=`width:${sz}px;height:${sz}px;background-image:url(${q?q.src:EXTD+'ui/fx_el_'+ELE[i]+'.png'})`;return o},
  ea4=(ea,s)=>{const i=elI(ea),d=mkEl('div',null,'ea1'+(s?' s':''));if(i<0)return d;d.style.setProperty('--c',EA4C[i]);d.append(elPic(i,s?22:34),mkEl('b',s?ELN[ELK[i]]:ELN[ELK[i]]+' 원소'));d.setAttribute('role','img');d.setAttribute('aria-label',ELN[ELK[i]]+' 원소');return d};

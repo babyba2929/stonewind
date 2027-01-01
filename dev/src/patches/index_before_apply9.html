@@ -941,7 +941,7 @@ function drawMap(tm){const M=MAPS[S.map],mw=M.m[0].length,mh=M.m.length,k=mv?Mat
  miniDraw(mm,M,tm);
  if(M.cave){const r=g.createRadialGradient(W/2,H/2,90,W/2,H/2,420);r.addColorStop(0,'rgba(20,6,2,0)');r.addColorStop(1,'rgba(20,6,2,.65)');g.fillStyle=r;g.fillRect(0,0,W,H)}}
 // 기술이 맞을 때 기운마다 다른 조각이 튄다
-function burst(f,tm){const b=bx(f.u),k=(tm-f.t0)/620,z=f.u.hero?1:SP[f.u.id].z,c={땅:['#9a7a4a','#d9c08a'],물:['#2f8fd0','#c8ecff'],불:['#e2552d','#ffd23f'],바람:['#3fa07c','#d8ffd0']}[f.el],y0=b.y-26*z;g.save();g.globalAlpha=1-k*k;
+function burst(f,tm){const b=bx(f.u),k=(tm-f.t0)/620,z=f.u.hero?1:SP[f.u.id].z,c={땅:['#4f8a34','#b6dc7c'],물:['#2f8fd0','#c8ecff'],불:['#e2552d','#ffd23f'],바람:['#d69a24','#fff0b4']}[f.el],y0=b.y-26*z;g.save();g.globalAlpha=1-k*k;
  for(let i=0;i<16;i++){const a=hash(i,f.t0|0)*6.28,d=(18+hash(i,7)*46)*z*Math.sqrt(k),r=(2.5+hash(i,3)*5)*(1-k*.6);let x=b.x+Math.cos(a)*d,y=y0+Math.sin(a)*d*.6;if(f.el=='땅'||f.el=='물')y+=k*k*44-k*20;else if(f.el=='불')y-=k*40;else{x+=Math.cos(a+k*5)*16;y+=Math.sin(a+k*5)*10}g.fillStyle=c[i%2];if(f.el=='땅')g.fillRect(x-r,y-r,r*2,r*2);else if(f.el=='바람'){g.strokeStyle=c[i%2];g.lineWidth=2;g.beginPath();g.arc(x,y,r*1.8,a,a+2.2);g.stroke()}else el(g,x,y,r,r)}g.restore()}
 // 전투 배율: 좁은 화면에서는 뒷줄까지 들어오게 줄인다
 const bZ=()=>Math.min(BZ,W/(B&&(B.boss||B.foes.length>3)?590:500),H/400),bY=()=>H/2+(W<600?70:H<470?14:30),bX=()=>W/2-(W>=700?Math.min(120,(W-600)/3):0),BARS=[];

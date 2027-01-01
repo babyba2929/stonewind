@@ -494,7 +494,7 @@ one("for(let i=0;i<n;i++)a.push(i<nf?[0,BORD[i%5]]:[1,BORD[(i-nf)%5]]);return a}
 one("const p=bx(f),v=Math.round(p.y)*1e5+p.x;", "const p=bx(f),v=(p.row|0)*1e9+Math.round(p.y)*1e5+p.x;")
 one("function st(u){const l=u.lv-1;", "const HGR38=window.V38&&V38.heroGr||[1.3,.9,.6];\nfunction st(u){const l=u.lv-1;")
 # 원소: 땅, 물, 불, 바람. 한 마리에 하나 (12-29 사용자 결정, v38_fast.js · v38_start.js · v38_new.js)
-one("ELN={땅:'지',물:'수',불:'화',바람:'풍'}", "ELN={땅:'땅',물:'물',불:'불',바람:'바람'}"); one("바람:{beats:'땅',c:'#3fa07c'}", "바람:{beats:'땅',c:'#2f9e93'}")
+one("ELN={땅:'지',물:'수',불:'화',바람:'풍'}", "ELN={땅:'땅',물:'물',불:'불',바람:'바람'}"); one("바람:{beats:'땅',c:'#3fa07c'}", "바람:{beats:'땅',c:'#d69a24'}"); one("땅:{beats:'물',c:'#9a7a4a'}", "땅:{beats:'물',c:'#4f8a34'}")
 one("a[i]?ELN[k]+a[i]:''", "a[i]?ELN[k]:''"); one("c.append(ELN[k]+ea[i]);d.append(c)", "c.append(ELN[k]);d.append(c)")
 one("const ELB=ELK.map(a=>ELK.map(d=>EL[a].beats===d?.5:EL[d].beats===a?-.3:0", "const ELM38=window.V38&&V38.elm||{hi:.5,lo:.3},ELB=ELK.map(a=>ELK.map(d=>EL[a].beats===d?ELM38.hi:EL[d].beats===a?-ELM38.lo:0")
 # 불의 부족 (12-29, v38_fire.js): 따로 된 지도 다섯. 시작 글, 진 뒤의 자리, 마을 이동, 느낌표

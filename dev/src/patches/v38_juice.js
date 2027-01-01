@@ -3,7 +3,7 @@
    지도: 레벨이 오르면 빛 기둥이 서고 나루가 기뻐한다. 나무와 풀이 바람에 흔들리고, 횃불이 일렁이고, 지역마다 잎, 모래, 불티, 먼지가 날린다
    움직임 줄이기(reduce)를 켰거나 화면 품질이 「빠르게」면 흔들림과 날림을 하지 않는다. 그리는 순간에만 있는 값이라 저장하지 않는다 */
 const JU={sh:null,fl:null,stop:0,fz:0,P:[],seen:new WeakSet(),up:null,lv:null,leaf:[],lt:0},jE=k=>1-Math.pow(1-k,3),jOn=()=>!reduce;
-const jC={땅:['#d9c08a','#8a6a3c'],물:['#c8ecff','#4aa8e8'],불:['#ffe066','#ff6a2a'],바람:['#e4ffd8','#5fc08a']};
+const jC={땅:['#b6dc7c','#4f8a34'],물:['#c8ecff','#4aa8e8'],불:['#ffe066','#ff6a2a'],바람:['#fff3c4','#e8b53c']};
 // 등장: [가로, 세로, 달리는 중]. 적은 왼쪽 위에서, 우리는 오른쪽 아래에서 달려오고 보스는 위에서 떨어진다
 const J0=[0,0,0];
 function jIn(u,tm){if(!B||!jOn())return J0;if(!B.jt){const E=typeof ENC38=='object'&&ENC38;if(E&&(E.on||E.ph=='hold'||E.ph=='slash'||E.ph=='shock'))return B.foes.includes(u)?[-420,-210,1]:[380,190,1];B.jt=tm}

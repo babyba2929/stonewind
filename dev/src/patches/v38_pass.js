@@ -7,7 +7,7 @@ const T=TR39.a,{mk0,put,way}=T.tool,did=id=>!!(window.ST40&&ST40.did('ah',id)),{
 for(const k of['ai_pass','ai_crag'])AID.zones[k]={n0:[1,3],...WH40.maps[k]};
 /* ----- 솔잠고개 ----- */
 {const m=gen(46,30,1931,{grass:0,water:0,wall:.05,path:[[3,24],[12,24],[12,15],[23,15],[23,22],[34,22],[34,12],[42,12]]}),
- M=mk0('ai_pass',{m,gr:'#a9b88c',gr2:'#9fb096',pc:'#a88a66',bgm:'grass',mixAt:(x,y)=>hs(x>>2,y>>2)>.72?.4:9,tx:['grass','grass','cpath','water'],tx2:['ai4_silver','ai4_moss','ai4_needle','ai_grass2'],tex39:['ai4_silver','ai4_moss','ai4_needle'],ks39:K(['wp_pine','wp_twigs','wp_cairn','wp_trough','wp_shoe','wp_hut','wp_pear','wp_rest','wp_barrel','wl_drum']),
+ M=mk0('ai_pass',{m,gr:'#a9b88c',gr2:'#a4b093',pc:'#a88a66',bgm:'grass',mixAt:(x,y)=>hs(x>>2,y>>2)>.72?.4:9,tx:['grass','grass','cpath','water'],tx2:['ai4_silver','ai4_moss','ai4_needle','ai_grass2'],tex39:['ai4_silver','ai4_moss','ai4_needle'],ks39:K(['wp_pine','wp_twigs','wp_cairn','wp_trough','wp_shoe','wp_hut','wp_pear','wp_rest','wp_barrel','wl_drum']),
   bt39:[['wp_pine',190],['rock',84],['wp_cairn',96],['reed',104],['wp_pine',160],['wp_twigs',104],['rock',72],['reed',96]],
   rim39:pickW(q=>q<.7?['wp_pine',230+q*110]:q<.88?['crag',150]:['tree',240],q=>q<.34?['wp_pine',150]:q<.56?['reed',98]:q<.72?['rock',74]:q<.86?['wp_cairn',86]:['bush',84],q=>q<.55?['rock',58]:['reed',64],q=>q<.5?['reed',116]:q<.8?['bush',104]:['rock',100])});M.inn39=M.rim39;
  for(const[x,y,r]of[[5,23,3],[21,12.6,4],[24,15,2.4],[30,19.6,3.4],[33,18,2],[37,12,3.4],[41,12,2.6],[12,21,2]])clear(M,x,y,r);

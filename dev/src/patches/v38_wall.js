@@ -8,7 +8,7 @@ const PET0=0;
 {const Q=n=>`url("${EXTD}ui/wall/${n}.webp")`,EL=['earth','water','fire','wind'],W='#win.wall',s=mkEl('style');
  s.textContent=`
 ${W}{color:#3a2210;background:linear-gradient(#fbe6cb,#fbe6cb) center/calc(100% - 10px) calc(100% - 44px) no-repeat,linear-gradient(#fbe6cb,#fbe6cb) center/calc(100% - 44px) calc(100% - 10px) no-repeat!important;background-origin:border-box!important;border-style:solid;border-color:transparent;border-image:${Q('panel')} 54 fill/27px/0 stretch!important;box-shadow:none;--ink:#3a2210;--sub:#7a4a1c;--line:rgba(140,92,44,.32);--soft:rgba(168,116,56,.15);--c:#a8690c}
-${W}[data-el=water]{--c:#15508f}${W}[data-el=fire]{--c:#a83a1c}${W}[data-el=wind]{--c:#12705c}
+${W}[data-el=water]{--c:#15508f}${W}[data-el=fire]{--c:#a83a1c}${W}[data-el=wind]{--c:#8f6206}[data-el=earth]{--c:#2f6a24}
 /* 화면을 덜 덮게 살짝 줄인다(12-31 사용자). 안의 자리는 그대로 두고 통째로 줄인다 */
 ${W}.full{transform:translate(-50%,-50%) scale(.9);grid-template-rows:minmax(0,1fr);padding:12px 20px 14px}${W} h2{position:absolute!important;width:1px;height:1px;margin:0!important;padding:0!important;opacity:0;overflow:hidden}
 ${W} .xbtn,${W} .xbtn:hover{background:${Q('close')} center/21px auto no-repeat!important;width:42px;height:42px;right:12px;top:9px;z-index:5;border:0}

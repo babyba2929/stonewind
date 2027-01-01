@@ -7,7 +7,7 @@ const T=TR39.e,{mk0,put,way}=T.tool,did=id=>!!(window.ST40&&ST40.did('e',id)),gu
 for(const k of['ea_loam','ea_bough'])EAD.zones[k]={n0:[1,3],...ES40.maps[k]};
 /* ----- 몽글밭 ----- */
 {const m=gen(46,30,1409,{grass:0,water:0,wall:.045,path:[[3,21],[13,21],[13,12],[25,12],[25,19],[37,19],[37,9]]}),
- M=mk0('ea_loam',{m,gr:'#80603e',gr2:'#8a7a36',pc:'#c8a878',bgm:'jungle',mixAt:(x,y)=>hs(x>>2,y>>2)>.74?.45:9,tx:['grass','dirt','cpath','water'],tx2:['ea2_loam','ea_moss','ea2_dry','ea_moss'],tex39:['ea2_loam','ea2_dry'],ks39:K(['el_mound','el_paw','el_pool','el_roots','el_scratch','el_heap','el_channel','el_bed','es_mark','es_sprout']),
+ M=mk0('ea_loam',{m,gr:'#80603e',gr2:'#4c862b',pc:'#c8a878',bgm:'jungle',mixAt:(x,y)=>hs(x>>2,y>>2)>.74?.45:9,tx:['grass','dirt','cpath','water'],tx2:['ea2_loam','ea_moss','ea2_dry','ea_moss'],tex39:['ea2_loam','ea2_dry'],ks39:K(['el_mound','el_paw','el_pool','el_roots','el_scratch','el_heap','el_channel','el_bed','es_mark','es_sprout']),
   bt39:[['rock',84],['el_mound',120],['mushes',90],['root',150],['el_roots',130],['mush',110],['rock',74],['bush',92]],
   rim39:pickW(q=>q<.4?['root',190+q*80]:q<.62?['tree',220+q*60]:q<.8?['mush',150+q*40]:['rock',130],q=>q<.3?['rock',78]:q<.52?['bush',80]:q<.72?['el_mound',104]:q<.88?['mushes',78]:['el_roots',110],q=>q<.55?['rock',62]:['mushes',62],q=>q<.45?['bush',120]:q<.75?['mushes',104]:['rock',104])});M.inn39=M.rim39;
  for(const[x,y,r]of[[5,21,3],[26,14,4],[36,9,3.4],[39.6,13,3],[17,14,2.4],[30,12,3]])clear(M,x,y,r);
@@ -35,7 +35,7 @@ for(const k of['ea_loam','ea_bough'])EAD.zones[k]={n0:[1,3],...ES40.maps[k]};
 const BR=T.bough39=[[[[2,26],[10,22.6],[17,18.4],[24,16],[31,14],[39,9.4]],2.1],[[[17,18.4],[17.6,11.6],[21.6,6.4]],1.7],[[[24,16],[29.6,20.8],[37,22.6]],1.7]];
 {const w=44,h=30,near=(x,y,p=0)=>BR.some(([L,r])=>L.some((q,i)=>{if(!i)return false;const[a,b]=L[i-1],[c,d]=q,t=Math.max(0,Math.min(1,((x-a)*(c-a)+(y-b)*(d-b))/((c-a)**2+(d-b)**2)));return Math.hypot(x-a-(c-a)*t,y-b-(d-b)*t)<=r+p})),
  m=Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>x&&y&&x<w-1&&y<h-1&&near(x,y,-.35)?0:22)),
- M=mk0('ea_bough',{m,gr:'#c9a63e',gr2:'#9a7446',pc:'#b08a58',bgm:'grass',mixAt:(x,y)=>near(x,y)?-1:9,tx:['grass','dirt','cpath','water'],tx2:['ea2_gold','ea2_bark','ea2_bark','ea2_gold'],tex39:['ea2_gold','ea2_bark'],ks39:K(['eb_leaf','eb_branch','eb_nest','eb_acorn','eb_shelf','eb_step','eb_stump','eb_stump2','eb_tied']),
+ M=mk0('ea_bough',{m,gr:'#7bb23f',gr2:'#9a7446',pc:'#b08a58',bgm:'grass',mixAt:(x,y)=>near(x,y)?-1:9,tx:['grass','dirt','cpath','water'],tx2:['ea2_gold','ea2_bark','ea2_bark','ea2_gold'],tex39:['ea2_gold','ea2_bark'],ks39:K(['eb_leaf','eb_branch','eb_nest','eb_acorn','eb_shelf','eb_step','eb_stump','eb_stump2','eb_tied']),
   bt39:[['eb_leaf',150],['eb_acorn',130],['eb_leaf',120],['eb_branch',150],['eb_shelf',110],['eb_leaf',140],['eb_nest',110],['eb_leaf',110]]});
  for(const[L]of BR)way(M,L.map(([x,y])=>[Math.round(x),Math.round(y)]),.8);
  // 가지: 어두운 테두리와 그늘, 나무껍질, 위쪽의 볕. 칸의 자(칸 하나 = 1)로 그린다

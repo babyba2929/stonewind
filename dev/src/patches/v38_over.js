@@ -1,7 +1,7 @@
 /* ---------- 원소로 이겼을 때 ---------- (12-29 사용자 요청) 때린 쪽의 원소가 맞은 쪽을 이기면 보통 타격보다 「세게 맞았다」는 느낌이 난다
    큰 그림을 덧붙여 보니 과하고 부자연스럽다고 해서, 맞은 자리에서 튀는 것(코드)과 타격감으로 바꿨다: 더 밀리고, 잠깐 멈칫하고, 흔들리고, 숫자가 원소 빛깔로 크게 뜬다
    땅 → 물: 몸에서 빠져나온 물줄기가 발밑 땅으로 빨려 든다 / 물 → 불: 몸의 불길이 사그라들며 꺼지고 김이 크게 오른다 / 불 → 바람: 붉게 달아올랐다 식으며 연기가 나고 불씨가 꺼진다 / 바람 → 땅: 몸의 흙이 부스러져 흙덩이, 흙가루, 먼지가 바람에 휘날린다. 0.6~0.9초. 피해와 규칙은 바꾸지 않는다 */
-var OVN={땅:['#ffdca0','#5a3210','#e8a850'],물:['#a6e4ff','#0d3a6e','#4ab8ff'],불:['#ffc05a','#7a1a06','#ff7a2a'],바람:['#b6f8d0','#0f4a34','#6fe0a4']};
+var OVN={땅:['#d6f2a0','#1e4a18','#7cc04a'],물:['#a6e4ff','#0d3a6e','#4ab8ff'],불:['#ffc05a','#7a1a06','#ff7a2a'],바람:['#fff0b0','#5a3a06','#f2c64a']};
 const ovR=(a,b)=>a+Math.random()*(b-a),
  ovDrop=(x,y,k,p)=>{g.globalAlpha=k>.7?(1-k)/.3:1;const r=p.r*(1-k*.35);g.fillStyle='#1f6fb8';el(g,x,y,r*1.25,r*1.4);g.fillStyle=p.c;el(g,x,y,r,r*1.12);g.fillStyle='rgba(255,255,255,.85)';el(g,x-r*.3,y-r*.4,r*.32,r*.32)},
  ovClod=(x,y,k,p)=>{g.globalAlpha=k>.7?(1-k)/.3:1;const r=p.r,a=p.a+k*p.w;g.beginPath();for(let q=0;q<6;q++){const t=a+q*1.047,R=r*p.q[q];q?g.lineTo(x+Math.cos(t)*R,y+Math.sin(t)*R*.88):g.moveTo(x+Math.cos(t)*R,y+Math.sin(t)*R*.88)}g.closePath();g.fillStyle=p.c;g.fill();g.lineWidth=1.5;g.strokeStyle='#4a2c14';g.stroke()},
@@ -9,7 +9,7 @@ const ovR=(a,b)=>a+Math.random()*(b-a),
  ovPuff=(x,y,k,p)=>{g.globalAlpha=Math.sin(Math.min(1,k*1.25+.12)*Math.PI*.9)*p.o;mgMist(p.c,x,y,p.r*(.55+k*.9),p.r*(.5+k*.75))},
  // 맞은 순간의 번쩍: 흰 속과 원소 빛깔의 뾰족한 별
  ovStar=(x,y,k,p)=>{const R=p.r*(k<.35?.55+k*1.3:1),f=1-k*k;for(const[c,m]of[[p.c,1],['#fffef2',.62]]){g.globalAlpha=f;g.fillStyle=c;g.beginPath();for(let i=0;i<16;i++){const a=p.a+i*.3927,r=i%2?R*m*.34:R*m*(i%4?.72:1);i?g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r*.86):g.moveTo(x+Math.cos(a)*r,y+Math.sin(a)*r*.86)}g.closePath();g.fill()}},
- ovWind=(x,y,k,p)=>{g.globalAlpha=Math.sin(k*Math.PI);const L=p.r*(.6+k*.6);for(const[c,w]of[['#4fcf98',5.5],['#f4fff8',2.4]]){g.strokeStyle=c;g.lineWidth=w*(1-k*.5);g.beginPath();g.moveTo(x-p.dx*L,y-p.dy*L+4);g.quadraticCurveTo(x-p.dx*L*.3,y-p.dy*L*.3-9,x+p.dx*L*.4,y+p.dy*L*.4);g.stroke()}};
+ ovWind=(x,y,k,p)=>{g.globalAlpha=Math.sin(k*Math.PI);const L=p.r*(.6+k*.6);for(const[c,w]of[['#f0b93a',5.5],['#fffbe6',2.4]]){g.strokeStyle=c;g.lineWidth=w*(1-k*.5);g.beginPath();g.moveTo(x-p.dx*L,y-p.dy*L+4);g.quadraticCurveTo(x-p.dx*L*.3,y-p.dy*L*.3-9,x+p.dx*L*.4,y+p.dy*L*.4);g.stroke()}};
 // 몸에 붙은 작은 불길이 물을 맞고 푸시식 꺼진다
 const ovFlame=(x,y,k,p)=>{const f=k<.2?1:1-(k-.2)/.8,h=p.r*2.6*Math.pow(f,1.25)*(1+.17*Math.sin(k*44+p.a)),w=p.r*(.42+f*.5),sw=Math.sin(k*28+p.a)*p.r*.34;if(f<=.03)return;for(const[c,m,q]of[[k>.6?'#7a2412':'#c23a10',1,1],[k>.7?'#b8461a':'#ff8418',.74,1],['#ffe36e',.44,1-Math.max(0,k-.32)/.3]]){if(q<=0)continue;g.globalAlpha=Math.min(1,f*3)*Math.min(1,q);g.fillStyle=c;g.beginPath();g.moveTo(x+sw*m,y-h*m);g.quadraticCurveTo(x+w*m,y-h*.3*m,x+w*.68*m,y);g.quadraticCurveTo(x,y+w*.42*m,x-w*.68*m,y);g.quadraticCurveTo(x-w*m,y-h*.3*m,x+sw*m,y-h*m);g.fill()}},
  // 불이 꺼지며 남는 붉은 기운: 밝다가 재처럼 식는다
@@ -31,7 +31,7 @@ const ovSoil=(x,y,k,p)=>{const at=q=>{const m=Math.max(0,(q-p.w0)/(1-p.w0)),s=(p
  // 옆으로 길게 끌리는 흙먼지
  ovHaze=(x,y,k,p)=>{const s=(12*k+95*k*k*p.v)*p.z;g.globalAlpha=Math.sin(Math.min(1,k*1.1+.05)*Math.PI*.95)*p.o;const R=p.r*(.6+k*1.1);g.save();g.translate(x+p.ux*s,y+p.uy*s*.75-k*10*p.z);g.rotate(Math.atan2(p.uy*.75,p.ux));mgMist(p.c,0,0,R*1.75,R*.72);g.restore()},
  // 휩쓸고 지나가는 바람 한 줄기
- ovGust=(x,y,k,p)=>{const M=Math.sin(k*Math.PI),n=12;g.lineCap='round';for(const[c,w]of[['#4fcf98',6],['#f0fff6',2.5]]){g.globalAlpha=M*.9;g.strokeStyle=c;g.lineWidth=w*(1-k*.4);g.beginPath();for(let i=0;i<=n;i++){const q=i/n,s=(q-1)*p.r*(.8+k*.7)+(k*3.4-.45)*p.r,b=Math.sin(q*4.2+k*6)*p.up*q,X=x+p.dx*s-p.dy*b,Y=y+p.dy*s*.8+p.dx*b;i?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke()}};
+ ovGust=(x,y,k,p)=>{const M=Math.sin(k*Math.PI),n=12;g.lineCap='round';for(const[c,w]of[['#f0b93a',6],['#fffbe6',2.5]]){g.globalAlpha=M*.9;g.strokeStyle=c;g.lineWidth=w*(1-k*.4);g.beginPath();for(let i=0;i<=n;i++){const q=i/n,s=(q-1)*p.r*(.8+k*.7)+(k*3.4-.45)*p.r,b=Math.sin(q*4.2+k*6)*p.up*q,X=x+p.dx*s-p.dy*b,Y=y+p.dy*s*.8+p.dx*b;i?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke()}};
 // 때린 쪽이 여럿이면 그 가운데 이기는 원소 하나
 const ovBy=f=>{const d=bSt(f.u).el;return(f.us||[f.by]).find(u=>u&&u!==f.u&&EL[bSt(u).el]&&EL[bSt(u).el].beats==d)};
 function ovHit(f,tm){if(!B)return;const by=ovBy(f);if(!by)return;const n=bSt(by).el;f.ov=n;if(!jOn())return;const b=bx(f.u),a=bx(by),z=Math.min(1.7,(f.u.hero?1:SP[f.u.id].z)*(B.boss&&B.foes.includes(f.u)?1.8:1)),x=b.x,y=b.y-27*z,D=Math.hypot(b.x-a.x,b.y-a.y)||1,ux=(b.x-a.x)/D,uy=(b.y-a.y)/D,A=Math.atan2(uy,ux),C=OVN[n],P=JU.P;

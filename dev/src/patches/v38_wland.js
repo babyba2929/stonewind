@@ -7,7 +7,7 @@ const T=TR39.a,{mk0,put,way}=T.tool,did=id=>!!(window.ST40&&ST40.did('a',id)),gu
 for(const k of['ai_knot','ai_ridge'])AID.zones[k]={n0:[1,3],...WS40.maps[k]};
 /* ----- 매듭골 ----- */
 {const R=[24,15,8.2],m=gen(46,30,1013,{grass:0,water:0,wall:.06,path:[[3,22],[11,22],[11,20]]}),
- M=mk0('ai_knot',{m,gr:'#7f8a96',gr2:'#7d9645',pc:'#a58f86',bgm:'jungle',mixAt:(x,y)=>Math.hypot(x-24,y-15)<7?.3:hs(x>>2,y>>2)>.6?.4:9,tx:['stone','grass','cpath','water'],tx2:['ai_rockf','ai3_moss','ai3_earth','ai_grass2'],tex39:['ai3_moss','ai3_earth'],ks39:K(['ak_rock','ak_post','ak_tangle','ak_hoof','ak_fence','ak_gnawed','ak_knife']),
+ M=mk0('ai_knot',{m,gr:'#818b94',gr2:'#7d9645',pc:'#a58f86',bgm:'jungle',mixAt:(x,y)=>Math.hypot(x-24,y-15)<7?.3:hs(x>>2,y>>2)>.6?.4:9,tx:['stone','grass','cpath','water'],tx2:['ai_rockf','ai3_moss','ai3_earth','ai_grass2'],tex39:['ai3_moss','ai3_earth'],ks39:K(['ak_rock','ak_post','ak_tangle','ak_hoof','ak_fence','ak_gnawed','ak_knife']),
   bt39:[['ak_rock',120],['reed',96],['crag',110],['ak_tangle',150],['reed',110],['ak_rock',150],['arch',130],['rock',84]],
   rim39:pickW(q=>q<.56?['ak_rock',205+q*110]:q<.78?['crag',170+q*50]:q<.92?['arch',205]:['tree',230],q=>q<.34?['ak_rock',118]:q<.56?['reed',98]:q<.72?['crag',88]:q<.86?['ak_rock',92]:['arch',112],q=>q<.55?['rock',72]:['reed',76],q=>q<.45?['ak_rock',120]:q<.8?['reed',108]:['rock',112])});M.inn39=M.rim39;
  for(let y=1;y<29;y++)for(let x=1;x<45;x++){const d=Math.hypot(x-R[0],y-R[1]);if(Math.abs(d-R[2])<=1.15)m[y][x]=4;else if(d<R[2]+2.6&&m[y][x]==1)m[y][x]=0}
@@ -29,7 +29,7 @@ for(const k of['ai_knot','ai_ridge'])AID.zones[k]={n0:[1,3],...WS40.maps[k]};
 /* ----- 하늘등 ----- RG 는 둥근 길의 한가운데와 반지름. 구름뿔이 이 길을 돈다(v38_wind2.js) */
 const RG=T.ring39=[26,16,9.4];
 {const m=gen(50,33,1187,{grass:0,water:0,wall:.035,path:[[3,26],[11,26],[11,25]]}),cut=()=>did('w36')||!!(ST40.a&&ST40.a.fx.cut&&ST40.a.Q().id=='w36'),far=(x,y)=>Math.hypot(x-RG[0],y-RG[1])-RG[2],
- M=mk0('ai_ridge',{m,gr:'#b9cbdc',gr2:'#a8bccf',pc:'#b7a196',bgm:'grass',mix:9,tx:['grass','grass','cpath','water'],tx2:['ai3_reed','ai3_earth','ai3_grit','ai_grass2'],tex39:['ai3_reed','ai3_earth','ai3_grit'],ks39:K(['ar_reed','ar_pillar','ar_rock','ar_knot','ar_knot2','ak_fence','ak_post','ar_sprout','ar_rope']),
+ M=mk0('ai_ridge',{m,gr:'#e6cf8a',gr2:'#d6b96c',pc:'#b7a196',bgm:'grass',mix:9,tx:['grass','grass','cpath','water'],tx2:['ai3_reed','ai3_earth','ai3_grit','ai_grass2'],tex39:['ai3_reed','ai3_earth','ai3_grit'],ks39:K(['ar_reed','ar_pillar','ar_rock','ar_knot','ar_knot2','ak_fence','ak_post','ar_sprout','ar_rope']),
   bt39:[['ar_reed',120],['ar_rock',96],['ar_reed',96],['ar_pillar',150],['ar_reed',130],['ar_rock',84],['ar_reed',104]],
   rim39:pickW(q=>q<.42?['ar_reed',190+q*80]:q<.78?['ar_pillar',190+q*70]:['ar_rock',170],q=>q<.5?['ar_reed',104]:q<.8?['ar_rock',86]:['ar_pillar',120],q=>q<.6?['ar_rock',70]:['ar_reed',72],q=>q<.62?['ar_reed',112]:['ar_rock',108])});M.inn39=M.rim39;
  for(let y=1;y<32;y++)for(let x=1;x<49;x++){const d=far(x,y);if(Math.abs(d)<=1.25)m[y][x]=4;else if(d<2.8&&m[y][x]==1)m[y][x]=0}
