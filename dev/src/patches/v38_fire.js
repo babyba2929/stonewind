@@ -3,7 +3,7 @@
    이야기 단계 S.fl.f0: 0 성년식 1 첫 사냥 2 불지기 3 불씨 돌 4 대장장이 5 개울의 먹보 6 불숨 굴 7 첫 불 되살리기 8 떠나기 9 끝. S.fl.fg 첫 불을 지킨 날 */
 const FRD=window.V38&&V38.fire||null;
 if(FRD&&LAND&&W34.ok){
-const T=trMk&&{k:'f',id:'fire',p:'fr',el:'불',nm:'불의 부족',vil:FRD.vil,vm:'fr_vil',land:'불의 땅',D:FRD,pet:FRD.pet,home:[18,23],fly:[21,23],lose:[20,22],lost:'정신을 차려 보니 첫 불 곁이었다. 스톤을 조금 잃어버렸다.',z1:'fr_ash',z2:'fr_creek',sm:'모루',maps:['fr_vil','fr_ash','fr_creek','fr_cave','fr_cave2'],base:{gr:'#a89a94',gr2:'#6a5c58',pc:'#8a5a4c',bgm:'grass',tx:['dirt','rock','cpath','lava']},doll:{skin:'#e8b58a',fur:'#c2573a',spot:'#f7eeda',hair:'#3a2418'},
+const T=trMk&&{k:'f',id:'fire',p:'fr',el:'불',nm:'불의 부족',vil:FRD.vil,vm:'fr_vil',land:'불의 땅',D:FRD,pet:FRD.pet,home:[18,23],fly:[21,23],lose:[20,22],lost:'정신을 차려 보니 첫 불 곁이었다.',z1:'fr_ash',z2:'fr_creek',sm:'모루',maps:['fr_vil','fr_ash','fr_creek','fr_cave','fr_cave2'],base:{gr:'#a89a94',gr2:'#6a5c58',pc:'#8a5a4c',bgm:'grass',tx:['dirt','rock','cpath','lava']},doll:{skin:'#e8b58a',fur:'#c2573a',spot:'#f7eeda',hair:'#3a2418'},
  glow:'255,140,50',veil:'radial-gradient(ellipse at 50% 62%,#b4431c 0%,#5c1d10 45%,#1c0a08 100%)',rdy:[1,3,7,8],
  Z:{bush:[346,195],chief:[465,469],crack:[409,217],crag:[467,266],gate:[523,386],hearth:[433,405],inn:[446,413],pool:[431,341],rock:[219,114],sapling:[216,294],smith:[458,408],sprout:[158,136],store:[460,407],torch:[157,340],tree:[507,348]},
  P:{fr_elder:['족장 화롱',1],fr_smithman:['대장장이 모루',1.05],fr_keeper:['불지기 온이',.97],fr_trader:['상인 보따리',1],fr_kid:['꼬마 불티',.8]},

@@ -33,7 +33,7 @@ const LIST={'':['aq'],f0:['aq'],f1:['wep','arm','atk','gang'],f2:['stat','pat'],
 const LS=()=>S.fl.gl2&&GD39.L2||LIST,zOf=g=>g.z?g.z():Z1();GD39.has=has;
 // 지금 할 가이드. 이야기 단계(frPlan)보다 먼저 한다
 let CUR=null;
-const pick1=()=>{if(!ON())return null;for(const k of LS()[ST()]||[])if(!has(k)&&(CUR&&CUR.k==k||G[k].when()))return G[k];return null};
+const pick1=()=>{if(!ON())return null;for(const k of LS()[ST()]||[])if(!has(k)&&(CUR&&CUR.k==k&&!(G[k].off&&G[k].off())||G[k].when()))return G[k];return null};
 GD39.now=()=>{const g=pick1();return g&&g.k!='aq'?{gd:g,txt:g.t,hunt:g.hunt?zOf(g):0,cap:g.k=='cap',...(g.to&&g.to()?{to:g.to()}:{})}:null};
 GD39.is=k=>{if(!ON())return false;const g=pick1();return!!g&&g.k==k&&S.map==zOf(g)};GD39.cur=()=>pick1();
 GD39.cap=()=>GD39.is('cap');
