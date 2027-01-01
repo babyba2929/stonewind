@@ -12,7 +12,7 @@ ST40.at=()=>{if(!S||!S.fl||typeof frAt!='function')return null;const M=MAPS[S.ma
 ST40.guest=()=>{const E=ST40.at();return!!E&&E.T.k!=S.fl.tr}; // 다른 부족의 땅에 손님으로 와서 이야기를 하고 있나
 // 태어난 부족의 이야기(없으면 undefined)와 그 이야기에서 새것이 열리는 때. 부족마다 번호만 다르다
 ST40.home=k=>({f:ST40.f,a:ST40.ah,e:ST40.eh,w:ST40.wh})[k];
-const MILE40={evt:{f:'f15',a:'h15',e:'d15',w:'m15'},enh:{f:'f24',a:'h24',e:'d24'},duel:{f:'f2b',a:'h2b',e:'d2b',w:'m2a'}};
+const MILE40={evt:{f:'f15',a:'h15',e:'d15',w:'m15'},enh:{f:'f24',a:'h24',e:'d24',w:'m24'},duel:{f:'f2b',a:'h2b',e:'d2b',w:'m2b'}};
 ST40.mile=k=>{const t=S.fl.tr,E=ST40.home(t),id=MILE40[k][t];return!!E&&!!id&&ST40.did(E.id,id)};
 ST40.here=()=>{const E=ST40.at();return!!(E&&E.Q())};
 // 그 이야기까지 마쳤나
