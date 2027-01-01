@@ -66,7 +66,7 @@ globalThis.trPet=async T=>{if(!S.fl.st0){const p0=ST38.pet;if(SP[T.pet])ST38.pet
 // 부족 이야기를 마치면 1장 첫머리(첫 사냥, 열매 도둑, 도끼, 대왕 퐁당이, 밀림)를 한 것으로 치고 「재가 내린 샘」부터 이어 간다
 globalThis.trDone=async(T,r,stay)=>{r=RG40.rw(r);S.kills=Math.max(S.kills|0,6);S.fl.e1=4;S.fl.thf=4;S.fl.m1=0;S.fl.ms=0;S.fl.mp=0;S.q=Math.max(S.q,3);trUp(9,r);if(stay)return;gotBig({...r},()=>{});await sleep(60);await trAsk(T)};
 /* ----- 돌바람은 80레벨에 ----- (2027-01-01) 불로 시작한 새 게임(S.fl.n80 1)은 네 부족의 이야기를 모두 마치고(s48) 레벨 80 이 되어야 돌바람 대륙에 간다. 한 번 열리면 2 가 되어 다시 잠기지 않는다(환생해도). 하던 저장과 다른 원소로 시작한 새 게임에는 이 값이 없어 전처럼 열려 있다 */
-const FAR40=window.FAR40={shut:()=>{const F=S&&S.fl;if(!F||F.n80!=1)return false;if(window.ST40&&ST40.w&&ST40.did('w','s48')&&S.hero.lv>=(window.SS40&&SS40.end||80)){F.n80=2;return false}return true},no:'돌바람 대륙까지는 먼 길이다. 네 부족을 모두 돕고 더 단단해진 다음에 가자.'};
+const FAR40=window.FAR40={shut:()=>{const F=S&&S.fl;if(!F||F.n80!=1)return false;if(window.ST40&&F.tr&&ST40.fin(ST40.near(F.tr,-1))&&S.hero.lv>=(window.SS40&&SS40.end||80)){F.n80=2;return false}return true},no:'돌바람 대륙까지는 먼 길이다. 네 부족을 모두 돕고 더 단단해진 다음에 가자.'};
 // 자동 진행이 배에 닿았을 때: 할 일이 다른 부족이면(sail) 그리로
 FR39.auto=async()=>{const P=FR39.plan();if(!P||!P.sail)return false;await flyTo(P.sail);return true};
 // 배에서 갈 곳 고르기. L [[이동 이름, 글], …]. 돌바람은 갈 수 있을 때만. 고르지 않으면 null
@@ -74,7 +74,7 @@ FR39.boat=async L=>{log('어디로 갈까?');const Q=[...L,...(FAR40.shut()?[]:[
 globalThis.trAsk=async T=>{mode='talk';ui();if(FAR40.shut())return void await talk([FAR40.no]);log(T.ask[0]);const i=AQ.on?0:await choose(['돌바람 마을로 간다','조금 더 있다 간다']);if(i!=0){await talk([T.ask[1]]);return}const p=home();await FR39.go('village',p[0],p[1],'돌바람 마을',null);mode='talk';ui();await trLand(T)};
 const trLand=async T=>{if(!S.fl.fh){S.fl.fh=1;save();await talk(T.first3)}};
 // 배: 부족 땅의 물가에서 돌바람 대륙으로
-setTimeout(()=>{for(const k in TR39)for(const m of TR39[k].maps)for(const e of MAPS[m]&&MAPS[m].exits||[])if(e.boat){const l0=e.lk,m0=e.msg,b0=e.lb;e.lk=()=>(!l0||l0())&&!(FAR40.shut()&&k==S.fl.tr&&!(ST40[k]&&ST40[k].leave&&ST40.did(k,'f3b')));Object.defineProperty(e,'msg',{get:()=>FAR40.shut()&&(!l0||l0())?FAR40.no:m0});Object.defineProperty(e,'lb',{enumerable:true,get:()=>FAR40.shut()?/굴길/.test(b0)?'다른 부족에게 가는 굴길':/나루/.test(b0)?b0:'다른 부족에게 가는 배':b0})}},0);
+setTimeout(()=>{for(const k in TR39)for(const m of TR39[k].maps)for(const e of MAPS[m]&&MAPS[m].exits||[])if(e.boat){const l0=e.lk,m0=e.msg,b0=e.lb;e.lk=()=>(!l0||l0())&&!(FAR40.shut()&&k==S.fl.tr&&!ST40.fin(k));Object.defineProperty(e,'msg',{get:()=>FAR40.shut()&&(!l0||l0())?FAR40.no:m0});Object.defineProperty(e,'lb',{enumerable:true,get:()=>FAR40.shut()?/굴길/.test(b0)?'다른 부족에게 가는 굴길':/나루/.test(b0)?b0:'다른 부족에게 가는 배':b0})}},0);
 {const a0=arrive;arrive=function(){const M=MAPS[S.map],T=frAt(),e=T&&M.exits.find(e=>e.boat&&e.x==S.x&&e.y==S.y);if(!e)return a0.apply(this,arguments);path=[];dest=null;held=null;JD=null;mode='talk';ui();const p=home();(async()=>{if(T.sail&&await T.sail(AQ.on)||FAR40.shut()&&(aqStop(FAR40.no),toast(FAR40.no,3000),1)){mode='map';ui();save();idle();return 1}await FR39.go('village',p[0],p[1],T.by||'배를 타고 돌바람 대륙으로',null)})().then(async r=>{if(r)return;mode='talk';ui();if(TR39[S.fl.tr])await trLand(TR39[S.fl.tr]);mode='map';ui();idle();toast('돌바람 마을')})}}
 const herdN=T=>T.D.herd;FR39.left=k=>(S.fl[k]|0)<herdN(myT()||TR39.f);FR39.herd=(k,z)=>`${MAPS[z].n}의 짐승 무리 몰아내기 (${Math.min(herdN(myT()),S.fl[k]|0)}/${herdN(myT())})`;
 // 셋을 모으는 일

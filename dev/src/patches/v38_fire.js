@@ -9,7 +9,7 @@ const T=trMk&&{k:'f',id:'fire',p:'fr',el:'불',nm:'불의 부족',vil:FRD.vil,vm
  P:{fr_elder:['족장 화롱',1],fr_smithman:['대장장이 모루',1.05],fr_keeper:['불지기 온이',.97],fr_trader:['상인 보따리',1],fr_kid:['꼬마 불티',.8]},
  Z2:{fw_sack:[292,191],fw_bowl:[291,185],fw_tree:[307,297],fw_sapling:[182,178],fw_redtree:[319,298],fw_bush:[212,143],fw_rock:[291,129],fw_log:[488,204],fw_den:[407,246],
   fs_pool:[352,234],fs_cold:[357,152],fs_big:[492,284],fs_crust:[326,196],fs_bridge:[375,140],fs_vent:[314,242],fs_reed:[285,209],fs_cairn:[282,228],fs_stones:[290,137],
-  fv_step:[309,183],fv_shade:[380,269],fv_heap:[395,226],fv_claw:[362,264],fv_altar:[351,241],fv_channel:[423,221],fv_mural:[417,275],fv_mural2:[422,275],fv_chime:[245,301],bulme_lie:[362,212],bulme_sleep:[341,219]},P2:{fr_garam_m:['재 가면',1.03],fr_garam:['가람',1.03],fr_maru_m:['재 가면 대장',1.12],fr_maru:['마루',1.12],fr_oni:['온이',.97]},
+  fv_step:[309,183],fv_shade:[380,269],fv_heap:[395,226],fv_claw:[362,264],fv_altar:[351,241],fv_channel:[423,221],fv_mural:[417,275],fv_mural2:[422,275],fv_chime:[245,301],bulme_lie:[362,212],bulme_sleep:[341,219],fg_boat:[476,190],fg_bowl:[314,226],fg_ember:[329,227],fg_fire:[325,231],fg_mat:[364,201],fg_mud:[444,282],fg_pile:[420,311],fg_post:[465,295],fg_pot:[279,274],fg_pot2:[378,226],fg_prize:[318,213],fg_rice:[394,225],fg_rock:[308,273],fg_sack:[351,311],fg_sand:[374,235],fg_slab:[476,278],fg_vent:[386,280],fg_water:[400,235]},P2:{ai_byeori:['벼리',1],ai_sandeul:['소식꾼 산들',.98],ea_dodam:['도담',1.14],wa_yunseul:['윤슬',.98],fr_garam_m:['재 가면',1.03],fr_garam:['가람',1.03],fr_maru_m:['재 가면 대장',1.12],fr_maru:['마루',1.12],fr_oni:['온이',.97]},
  tx:{fr_vil:['dirt','rock','fr_pave','lava'],fr_ash:['fr_ash','stone','cv_firep',IM.sea?'sea':'water'],fr_creek:['stone','fr_ash','cv_firep','lava']},tex:['fr_ash','fr_pave','cv_firep'],
  bt:[['rock',70],['sapling',86],['crag',150],['bush',100],['rock',64],['crack',130],['sapling',80],['rock',74],['bush',96]],
  rim:h=>[h<.42?'crag':h<.56?'crack':'tree',h<.56?168+h*80:210+h*50],inn:h=>h<.3?['rock',74]:h<.5?['sapling',84]:h<.72?['bush',94]:h<.88?['crack',118]:['crag',132],
@@ -94,14 +94,14 @@ async function frMother(){if(frS()!=6)return;if(frLeft('f0v')){await talk([`굴 
  log('불씨골로 돌아갈까?');if(AQ.on||await choose(['바로 돌아간다','걸어서 간다'])==0)await FR39.go('fr_vil',21,22,'불씨골',null)}
 // 첫 불 지키기: 하루 한 번, 세 무리. 무리 사이에 조금 쉰다. 지면 그날 다시 할 수 있다
 // 온이가 마을에 없나: 이야기를 하러 땅에 나와 있거나, 다 마치고 떠났을 때. 그동안은 모루가 첫 불을 맡는다
-const frAway=()=>ST40.did('f','f3b')||!!(ST40.f&&ST40.f.out('fr_keeper'));
+const frAway=()=>ST40.did('f','f3b')||!!(ST40.f&&ST40.f.out('fr_keeper'))||!!ST40.fg&&(ST40.did('fg','g38')||ST40.fg.out('fr_keeper'));
 async function frGuard(){const G=FRD.guard,gone=frAway(),L=G.t.filter(k=>SP[k]),lv=Math.max(5,S.hero.lv);for(let i=0;i<G.n.length;i++){const f=Array.from({length:G.n[i]},()=>pick(L));if(!await syFight(f,{lv:lv-2+(i>1?1:0),hp:G.hp+lv/150,atk:G.atk+lv/400,z:'fr_vil',it:`${i+1}번째 무리가 첫 불로 달려든다!`,name:'첫 불을 노리는 무리'})){S.map='fr_vil';await talk([gone?'모루: 괜찮으냐? 불은 내가 지켰다. 숨 돌리고 다시 해 보자.':'온이: 괜찮아? 불은 내가 지켰어. 숨 돌리고 다시 해 보자.']);return}for(const u of[S.hero,...S.pets])if(u.hp>0){const m=st(u).mhp;u.hp=Math.min(m,Math.round(u.hp+m*G.heal))}hud()}
  S.fl.fg=today();const w={...G.rw,sh:G.sh*lv,xp:Math.round(qXp()*.6)};rwd(w);snd('level');save();hud();await talk([gone?'모루: 해냈구나. 첫 불이 한 번도 흔들리지 않았다. 이건 부족의 선물이다.':'온이: 해냈다! 첫 불이 한 번도 흔들리지 않았어. 이건 부족의 선물이야.']);let g=null;if(!S.dex[FRD.pet]&&SP[FRD.pet]&&(g=petGive(FRD.pet,1))){save();hud();await talk(['꼬리에 불티를 단 늑돌이 한 마리가 졸졸 따라온다. 함께 가고 싶은 모양이다!'])}gotBig(g?{...w,pet:[[FRD.pet,1]]}:w,()=>{})}
 T.plan=s=>{const N=FRN,to=(n,txt,o)=>({to:n,txt,...o}),frWin=FR39.herd;switch(s){case 0:return to(N.fr_elder,'족장 화롱에게 가기');case 1:return(S.fl.fw|0)<FRD.wins?{hunt:'fr_ash',txt:`잿빛 들에서 짐승과 싸워 이기기 (${S.fl.fw|0}/${FRD.wins})`}:to(N.fr_elder,'족장 화롱에게 돌아가기');case 2:return to(N.fr_keeper,'불지기 온이에게 가기');
   case 3:{const n=FR39.near('fr_ash','fr_stone');return n&&frCnt()<FRD.need?to(n,`잿빛 들에서 불씨 돌 찾기 (${frCnt()}/${FRD.need})`):to(N.fr_keeper,'온이에게 불씨 돌 가져다주기')}
   case 4:return to(N.fr_smithman,'대장장이 모루에게 가기');case 5:return frLeft('f0c')?{hunt:'fr_creek',txt:frWin('f0c','fr_creek')}:to(N.glut,'불씨 개울의 먹보 달팽이 쫓아내기',{boss:1});case 6:return frLeft('f0v')?{hunt:'fr_cave',txt:frWin('f0v','fr_cave')}:to(N.mother,'불숨 굴 안쪽 살펴보기',{boss:1});case 7:return to(N.fr_keeper,'온이에게 불숨 가져다주기');case 8:return to(N.fr_elder,'족장 화롱에게 알리기')}return null};
 T.made=frMade;FR39.guard=frGuard;T.day=()=>S.fl.fg!=today()?(frAway()?FRN.fr_smithman:FRN.fr_keeper).n:null;
-// 이야기를 마치면 잿빛 들의 배로 바람재에도 갈 수 있다
-T.sail=async auto=>{if(!ST40.did('f','f3b')||!TR39.a)return false;if(auto)return FR39.auto();const q=await FR39.boat([[TR39.a.id,'바람재로 간다']]);if(q=='start')return false;if(q)await flyTo(q,'');else S.y=S.fy=S.y+1;return true};
+// 잿빛 들의 배: 갈 수 있는 다른 부족으로(v38_fire2.js 의 ST40.sail)
+T.sail=auto=>ST40.sail(T,auto,()=>{S.y=S.fy=S.y+1});
 FR39.ready(T);
 }

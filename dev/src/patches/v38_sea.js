@@ -3,7 +3,7 @@
    이빠진 둑 너머 → wa_shoal 달비늘 여울(72~80): 늘 달밤. 은빛 모래톱 위로만 걷는다. 안쪽 구석의 바위로 둘러싸인 못이 숨돌이 만
    그림과 바닥을 받는 법은 불의 땅과 같다(M.ks39, M.tex39, M.tx2. v38_fland.js 의 설명). 밤은 M.nt40 이 참일 때(맨 아래) */
 if(WAD&&window.SS40&&TR39.w&&TR39.w.tool&&globalThis.landKit){
-const T=TR39.w,{mk0,put,way}=T.tool,did=id=>!!(window.ST40&&ST40.did('w',id)),guest=()=>!!(window.ST40&&ST40.did('e','e38')),{dyn,clear,pickW,hs,K}=landKit(T,'s2'),fx=()=>window.ST40&&ST40.w?ST40.w.fx:{},hd=(M,f)=>{M.fr[M.fr.length-1].hd=()=>!f()},now=()=>{const q=guest()&&ST40.w&&ST40.w.Q();return q?q.id:''};
+const T=TR39.w,{mk0,put,way}=T.tool,did=id=>!!(window.ST40&&ST40.did('w',id)),guest=()=>!!(window.ST40&&ST40.came('w')),{dyn,clear,pickW,hs,K}=landKit(T,'s2'),fx=()=>window.ST40&&ST40.w?ST40.w.fx:{},hd=(M,f)=>{M.fr[M.fr.length-1].hd=()=>!f()},now=()=>{const q=guest()&&ST40.w&&ST40.w.Q();return q?q.id:''};
 for(const k of['wa_reef','wa_shoal'])WAD.zones[k]={n0:[1,3],...SS40.maps[k]};
 /* ----- 이빠진 둑 ----- GAP 산호가 끊긴 틈 [가운데 x, 반너비] */
 {const GAP=[[15,1.7],[27,1.9],[38.4,2.2]],gap=(x,p=0)=>GAP.some(([a,r])=>Math.abs(x-a)<=r+p),sea=(x,y)=>y<6.4+Math.sin(x*.5)*.5,run=(x,y)=>GAP.some(([a,r],i)=>{const e=[11.4,14.6,10.6][i];return y>=5&&y<=e&&Math.abs(x-a-Math.sin(y*.7+i)*(y-7)*.18)<=r*(1-(y-6)/(e-3.4)*.62)}),
