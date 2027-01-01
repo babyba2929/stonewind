@@ -4,7 +4,7 @@
 // - 주인공 그림을 다시 만들었으면 tools/wear/wear_mask.py 도 돌린다 (장비 외형이 붙는 자리)
 // - HOLD(hold.py 의 목록)에 든 종은 만들지 않는다
 const {chromium}=require(__dirname+'/pw.js');const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
-const [,,U,G,...only]=process.argv;const mp=fs.readFileSync(path.join(__dirname,'hold.py'),'utf8'),HOLD=new Set([...mp.split('HOLD = [')[1].split(']')[0].matchAll(/'([a-z_0-9]+)'/g)].map(m=>'pets/'+m[1]));
+const [,,U,G,...only]=process.argv;const mp=fs.readFileSync(path.join(__dirname,'hold.py'),'utf8'),HOLD=new Set([...mp.split('HOLD = [')[1].split(']')[0].matchAll(/'([a-z_0-9]+)'/g)].map(m=>'pets/'+m[1]));for(const m of mp.split('NEWART = [')[1].split(']')[0].matchAll(/'([a-z_0-9]+)'/g))HOLD.delete('pets/'+m[1]); // 새 그림을 쓰는 다섯
 const E=path.join(G,'ext'),B=path.join(E,'baked');fs.mkdirSync(B,{recursive:true});const IX=path.join(B,'index.json');let old={v:1,items:{}};try{old=JSON.parse(fs.readFileSync(IX,'utf8'))}catch(e){}
 (async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:932,height:430}})).newPage();p.on('pageerror',e=>console.log('ERR',String(e).slice(0,300)));p.on('console',m=>{if(/ext:/.test(m.text()))console.log(m.text().slice(0,300))});
 await p.addInitScript(()=>{window.BAKE38=1;window.ENC_OFF=1;window.HERO_OFF=1});
