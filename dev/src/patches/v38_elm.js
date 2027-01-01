@@ -20,9 +20,9 @@ if(window.LRN39&&window.GD39&&GD39.G&&V38.el43){const D43=V38.el43,EI='ewfa',min
  function off43(){const d=$('el43');if(d)d.remove()}
  // 자리표: {나}=내 원소, {이}=내가 이기는 원소, {져}=나를 이기는 원소. 뒤에 붙는 말도 맞춘다 ({이:을})
  const fill=(s,m)=>{const V={나:nmE[m],이:nmE[win(m)],져:nmE[lose(m)]};return s.replace(/\{([나이져])(?::([^}]+))?\}/g,(_,k,p)=>V[k]+(p?j(V[k],p,{을:'를',은:'는',이:'가'}[p]):''))};
- const fight=E43=>{const[el,c]=E43,id=c.sp+'_'+el,lv=Math.max(2,S.hero.lv+(c.lv|0)),m=mk(id,lv);m.w=1;m.g=[1,1,1,1];m.t={hp:c.hp,atk:c.atk};m.hp=st(m).mhp;return m};
- let busy=0;
- async function elm43(T,n){if(busy)return;busy=1;const m=mine(),L=D43.say[T.k]||D43.say.w,A=MAPS[T.z1]?T.z1:S.map,say=async k=>talk(L[k].map(s=>fill(s,m))),war=async c=>{const f=fight(c);await Promise.race([extNeed(f.id),new Promise(r=>setTimeout(r,6000))]);healAll();const r=await battle([f],false,{id:'elm40',soft:1,flee:1,nc:1,area:A,nocap:'지금은 포획할 때가 아니다.',intro:`${SP[f.id].n}${j(SP[f.id].n,'이','가')} 나타났다!`});mode='talk';ui();await sleep(reduce?60:260);return r=='win'};
+ const fight=E43=>{const[el,c]=E43,id=c.sp+'_'+el,lv=Math.max(2,S.hero.lv+(c.lv|0)),m=mk(id,lv);m.w=1;m.g=[1,1,1,1];{const k=(c.ez||1)**n40;m.t={hp:c.hp*k,atk:c.atk*k}}m.hp=st(m).mhp;return m};
+ let busy=0,n40=0;
+ async function elm43(T,n){if(busy)return;busy=1;n40=0;const m=mine(),L=D43.say[T.k]||D43.say.w,A=MAPS[T.z1]?T.z1:S.map,say=async k=>talk(L[k].map(s=>fill(s,m))),war=async c=>{const f=fight(c);await Promise.race([extNeed(f.id),new Promise(r=>setTimeout(r,6000))]);healAll();const r=await battle([f],false,{id:'elm40',soft:1,flee:1,nc:1,area:A,nocap:'지금은 포획할 때가 아니다.',intro:`${SP[f.id].n}${j(SP[f.id].n,'이','가')} 나타났다!`});if(r!='win')n40++;AQ.ls=0;/* 여기서 지는 것은 자동 진행을 멈추게 하지 않는다 */mode='talk';ui();await sleep(reduce?60:260);return r=='win'};
   try{if(!(S.fl.gde|0)){await talk([fill(L.a[0],m)]);ring43();await talk(L.a.slice(1).map(s=>fill(s,m)));off43();while(!await war([win(m),D43.win])){log(fill(L.no,m));if(await choose(['다시 해 본다','나중에'])!=0){mode='map';save();idle();return}}S.fl.gde=1;save();await say('b')}else{ring43();await talk([fill(L.b[L.b.length-1],m)]);off43()}
    let ok=await war([lose(m),D43.lose]);while(!ok){log(fill(L.no,m));const i=await choose(['다시 해 본다','알겠다']);if(i!=0)break;ok=await war([lose(m),D43.lose])}
    await say('c');S.fl.gde=3;healAll();mode='map';save();hud();ui();idle()}finally{off43();busy=0}}
