@@ -32,7 +32,7 @@ ST40.vary=(k,t,D0)=>{
  const who=h=>{h.lv=lv(h.lv);if(h.plv)h.plv=lv(h.plv)};for(const Q of[...D.list,...D.side]){Q.lv=lv(Q.lv);for(const h of[].concat(Q.h||[],Q.with||[],Q.b||[]))who(h)}for(const z in D.maps)D.maps[z].lv=D.maps[z].lv.map(lv);for(const n of['gift','bed','tidy','boat','tide','path','duel'])if(D[n]&&D[n].lv)D[n].lv=lv(D[n].lv);if(G.last)D.end=80;
  /* 세기: 들의 짐승과 자리의 짐승은 그 레벨대의 것, 무리는 wv, 이름 있는 싸움은 mul 로 따로 맞춘다 */
  const tw=D.tw,tf=D.tf,x=(a,b,c)=>a.map((v,i)=>+(v/b[i]*c[i]).toFixed(3));D.tw=[...B.tw];D.tf=[...B.tf];for(const z in D.maps)if(D.maps[z].tw)D.maps[z].tw=x(D.maps[z].tw,tw,B.tw);
- for(const Q of[...D.list,...D.side]){const m=V.mul&&V.mul[Q.id]||[1,1];if(Q.ty=='waves'){Q.hp=+(BD.wv[0]*m[0]).toFixed(2);Q.atk=+(BD.wv[1]*m[1]).toFixed(2)}for(const a of Q.at||[])if(a[3]&&a[3].hp)[a[3].hp,a[3].atk]=x([a[3].hp,a[3].atk],tf,B.tf);for(const h of[].concat(Q.h||[],Q.b||[])){h.hp=+(h.hp*m[0]).toFixed(2);h.atk=+(h.atk*m[1]).toFixed(2)}}
+ for(const Q of[...D.list,...D.side]){const m=V.mul&&V.mul[Q.id]||[1,1];if(Q.ty=='waves'){Q.hp=+(BD.wv[0]*m[0]).toFixed(2);Q.atk=+(BD.wv[1]*m[1]).toFixed(2)}for(const a of Q.at||[])if(a[3]&&a[3].hp)[a[3].hp,a[3].atk]=x([a[3].hp,a[3].atk],tf,B.tf);for(const a of Q.at||[])if(a[3]&&a[3].f&&V.mul&&V.mul[Q.id]){a[3].hp=+((a[3].hp||D.tf[0])*m[0]).toFixed(2);a[3].atk=+((a[3].atk||D.tf[1])*m[1]).toFixed(2)}for(const h of[].concat(Q.h||[],Q.b||[])){h.hp=+(h.hp*m[0]).toFixed(2);h.atk=+(h.atk*m[1]).toFixed(2)}}
  /* 경험치: 그 레벨대를 그 이야기의 퀘스트 수로 나눈다 */
  D.xp=+(B.xp*B.list.length/D.list.length).toFixed(3);
  /* 상: 물건은 본바탕 이야기의 같은 때 것(장비는 하나씩 한 번만), 스톤은 싸움이 더 많게 두고 그 레벨대의 값으로. 반지는 그 땅의 것 */
