@@ -3,7 +3,7 @@
    뿌리터 맨 위 발판 → ea_bough 햇가지(57~60): 큰 나무의 높은 가지. 둘레는 모두 잎이고 가지 위로만 걷는다. 가지는 deck39 가 그린다
    그림과 바닥을 받는 법은 불의 땅과 같다(M.ks39, M.tex39, M.tx2. v38_fland.js 의 설명) */
 if(EAD&&window.ES40&&TR39.e&&TR39.e.tool&&globalThis.landKit){
-const T=TR39.e,{mk0,put,way}=T.tool,did=id=>!!(window.ST40&&ST40.did('e',id)),guest=()=>!!(window.ST40&&ST40.did('a','w38')),{dyn,clear,pickW,hs,K}=landKit(T,'e2'),fx=()=>window.ST40&&ST40.e?ST40.e.fx:{},hd=(M,f)=>{M.fr[M.fr.length-1].hd=()=>!f()};
+const T=TR39.e,{mk0,put,way}=T.tool,did=id=>!!(window.ST40&&ST40.did('e',id)),guest=()=>!!(window.ST40&&ST40.came('e')),{dyn,clear,pickW,hs,K}=landKit(T,'e2'),fx=()=>window.ST40&&ST40.e?ST40.e.fx:{},hd=(M,f)=>{M.fr[M.fr.length-1].hd=()=>!f()};
 for(const k of['ea_loam','ea_bough'])EAD.zones[k]={n0:[1,3],...ES40.maps[k]};
 /* ----- 몽글밭 ----- */
 {const m=gen(46,30,1409,{grass:0,water:0,wall:.045,path:[[3,21],[13,21],[13,12],[25,12],[25,19],[37,19],[37,9]]}),

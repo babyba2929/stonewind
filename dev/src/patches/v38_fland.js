@@ -12,7 +12,7 @@ const deco=(M,L,p=.045)=>{const w=M.m[0].length;for(let y=1;y<M.m.length-1;y++)f
 const pickW=(rim,inn,low,edge)=>{const C=new Map;let k0='';return(h,M,x,y)=>{const st=S&&S.fl?S.fl[key]|0:0;if(st!==k0){k0=st;C.clear()}const k=y*99+x;let v=C.get(k);if(!v){const w=M.m[0].length,e=M.m.length,q=hs(x,y),R=x<=0||y<=0||x>=w-1||y>=e-1,p=(a,b)=>M.m[b]?.[a]==4;v=R?x>=w-1||y>=e-1?edge(q):rim(q,x,y):[1,2,3,4].some(i=>p(x-i,y-i)||p(x-i+1,y-i)||p(x-i,y-i+1))?low(q):inn(q,x,y);C.set(k,v)}return v}};
 return{dyn,deco,clear,pickW,hs,K:L=>L.map(k=>'o_'+T.p+'_'+k)}};
 if(FRD&&window.FS40&&TR39.f&&TR39.f.tool){
-const T=TR39.f,{mk0,put,way}=T.tool,did=id=>!!(window.ST40&&ST40.did('f',id)),{dyn,deco,clear,pickW,hs,K}=landKit(T,'f2');
+const T=TR39.f,{mk0,put,way}=T.tool,guest=()=>!!(window.ST40&&ST40.came('f')),gd=id=>id!='-'&&!!(window.ST40&&ST40.did('fg',id)),did=id=>guest()||!!(window.ST40&&ST40.did('f',id))/* 손님에게는 이야기가 모두 끝난 뒤의 모습이다. 문은 아래의 gate 가 따로 막는다 */,{dyn,deco,clear,pickW,hs,K}=landKit(T,'f2');
 for(const k in FS40.maps)FRD.zones[k]={n0:[1,3],...FS40.maps[k]};
 /* ----- 숯잎숲 ----- 까만 재를 뒤집어쓴 숲. 바위 밑에 짐승들이 자는 굴, 안쪽에 쓰러진 큰 나무 */
 {const RED=[[15,9],[26,23],[29,13]],all=()=>did('f3a'),some=()=>did('f24'),near=(x,y)=>RED.some(([a,b])=>(a-x)**2+(b-y)**2<11),
@@ -74,6 +74,9 @@ const cave=(id,w,h,seed,path,o)=>{const m=gen(w,h,seed,{grass:0,water:o.lava||0,
 T.maps.push('fr_wood','fr_spring','fr_river','fr_roar','fr_heart'); // 강은 열린 채로 시작해 자리를 잡고(ST40.spot), 1초마다 이야기에 맞춰 막거나 연다
 {const o0=T.open;T.open=k=>k=='fr_wood'?did('f21'):k=='fr_spring'?did('f27'):k=='fr_river'?did('f32'):k=='fr_roar'?did('f35'):k=='fr_heart'?did('f39'):o0(k)}
 Object.assign(T.isl.at,{fr_wood:trAff([[3,20],[312,174]],[[42,8],[330,70]],[[22,12],[240,104]]),fr_spring:trAff([[3,23],[462,94]],[[42,10],[600,100]],[[22,13],[508,84]]),fr_river:trAff([[3,6],[612,106]],[[42,12],[640,196]],[[20,20],[600,160]]),fr_roar:()=>[575,262],fr_heart:()=>[592,218]});
+// 손님의 문: 손님의 이야기(v38_fire3.js)를 따라 하나씩 열린다
+{const GT={fr_wood:'g15',fr_spring:'g27',fr_river:'g31',fr_roar:'g31',fr_heart:'-'},MS={fr_wood:'북쪽 숲으로 가는 길이다. 아직 갈 일이 없다.',fr_spring:'데운샘골로 가는 길이다. 아직 갈 일이 없다.',fr_river:'안쪽에서 뜨거운 바람이 분다. 아직 갈 일이 없다.',fr_roar:'안쪽에서 뜨거운 바람이 분다. 아직 갈 일이 없다.',fr_heart:'안쪽은 너무 뜨거워 들어갈 수 없다.'};for(const m of T.maps)for(const e of MAPS[m].exits)if(GT[e.to]){const k0=e.lk,m0=Object.getOwnPropertyDescriptor(e,'msg');e.lk=()=>guest()?gd(GT[e.to]):!k0||k0();Object.defineProperty(e,'msg',{configurable:true,enumerable:true,get:()=>guest()?MS[e.to]:m0?m0.value:''})}
+ const o0=T.open;T.open=k=>guest()&&GT[k]?gd(GT[k]):guest()&&k=='fr_ring'?gd('g13'):k=='fr_ring'?false:o0(k)}
 // 이야기가 나아가 모습이 바뀌면 바닥을 다시 굽는다
-{let k0='';setInterval(()=>{if(!S||!S.fl||S.fl.tr!='f'||frAt()!==T)return;T.river();const k=[did('f24'),did('f3a')].join();if(k!=k0){k0=k;bkFree(MAPS.fr_wood);SC.delete('mmfr_wood')}},1000)}
+{let k0='';setInterval(()=>{if(!S||!S.fl||S.fl.tr!='f'&&!guest()||frAt()!==T)return;T.river();const k=[did('f24'),did('f3a')].join();if(k!=k0){k0=k;bkFree(MAPS.fr_wood);SC.delete('mmfr_wood')}},1000)}
 }
