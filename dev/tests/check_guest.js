@@ -1,6 +1,6 @@
-// 손님대사.js 살펴보기: 바꿀 줄이 본바탕에 꼭 있는지, 없는 친구가 말하거나 싸우지 않는지, 긴 줄과 긴 장면. node dev/tests/check_guest.js [보일 이야기: earth.a]
+// data/v38_guest.js 살펴보기(글의 원본은 docs/손님대사.js): 바꿀 줄이 본바탕에 꼭 있는지, 없는 친구가 말하거나 싸우지 않는지, 긴 줄과 긴 장면. node dev/tests/check_guest.js [보일 이야기: earth.a]
 global.window={};const D=__dirname+'/../',fs=require('fs'),L=f=>{require(f);};
-L(D+'../data/v38_wind2.js');L(fs.existsSync(D+'../data/v38_earth2.js')?D+'../data/v38_earth2.js':D+'docs/땅이야기.js');L(fs.existsSync(D+'../data/v38_water2.js')?D+'../data/v38_water2.js':D+'docs/물이야기.js');L(D+'docs/손님대사.js');
+L(D+'../data/v38_wind2.js');L(fs.existsSync(D+'../data/v38_earth2.js')?D+'../data/v38_earth2.js':D+'docs/땅이야기.js');L(fs.existsSync(D+'../data/v38_water2.js')?D+'../data/v38_water2.js':D+'docs/물이야기.js');L(D+'../data/v38_guest.js');delete window.GS40.fire/* 글은 불손님이야기.js 에 다 있다 */;
 const B={wind:window.WS40,earth:window.ES40,water:window.SS40},HOST={wind:'산들',earth:'도담',water:'윤슬'},PET={온이:'숯콩이',산들:'포롱이',도담:'콩굴이',윤슬:'물콩이'},bad=[],show=process.argv[2];
 const sub=(v,a,b,c)=>Array.isArray(v)?v.flatMap(x=>x===a?(c.n++,b==null?[]:Array.isArray(b)?b:[b]):[Array.isArray(x)||x&&typeof x=='object'?sub(x,a,b,c):x]):v&&typeof v=='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,x===a?(c.n++,b):sub(x,a,b,c)])):v;
 const strs=v=>typeof v=='string'?[v]:Array.isArray(v)?v.flatMap(strs):v&&typeof v=='object'?Object.entries(v).filter(([k])=>!['id','ty','z','sp','k','pet','op'].includes(k)).flatMap(([,x])=>strs(x)):[];
