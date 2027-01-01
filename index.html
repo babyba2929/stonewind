@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2027-01-02 02:00 KST';window.__FILES='4e2eed251d'</script>
+<script>window.__BUILD='2027-01-02 02:07 KST';window.__FILES='4e2eed251d'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -1839,7 +1839,7 @@ function bFit(){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const u of[...B.foes,S.her
 // 다른 사람과 그 펫의 차례 (시험 전투용 간단한 판단)
 let exAct=(u,al)=>{if(!u.hero&&u.lv>=4&&Math.random()<.2){const ks=skills(u).filter(q=>u.lv>=q[2]&&!skd(q).h);if(ks.length){const k=pick(ks);return{u,t:'pskill',tg:k[1]=='all'?0:autoTg(u,al),k}}}return{u,t:'atk',tg:autoTg(u,al)}};
 // 발밑 체력 막대. 양 팀 모두 한 줄이다 (틀 bar_frame_foe, 채움 bar_hp / bar_hp_mid / bar_hp_low). 그림이 없으면 예전처럼 네모로 그린다
-function bBar(u,b,foe,s){const big=foe&&B.boss,bw=big?72:46,top=b.y+(big?16:RG40&&u==S.hero&&RG40.bar()?5:9),x=b.x-bw/2,r=Math.max(0,Math.min(1,u.hp/s.mhp)),id=r>.5?'bar_hp':r>.25?'bar_hp_mid':'bar_hp_low',fq=UISK.bar_frame_foe;let bh=7;
+function bBar(u,b,foe,s){if(foe)return foeTag(u);const big=foe&&B.boss,bw=big?72:46,top=b.y+(big?16:RG40&&u==S.hero&&RG40.bar()?5:9),x=b.x-bw/2,r=Math.max(0,Math.min(1,u.hp/s.mhp)),id=r>.5?'bar_hp':r>.25?'bar_hp_mid':'bar_hp_low',fq=UISK.bar_frame_foe;let bh=7;
  if(fq&&UISK[id]){const hp=fq.hp||[0,0,fq.w,fq.h],k=bw/fq.w,fx=x+hp[0]*k,fy=top+hp[1]*k,fw=hp[2]*k,fh=hp[3]*k;bh=fq.h*k;uiDraw(g,'bar_frame_foe',x,top,bw,bh);if(r>0){g.save();g.beginPath();g.rect(fx,fy,fw*r,fh);g.clip();uiDraw(g,id,fx,fy,fw,fh);g.restore()}}
  else{g.fillStyle='#2b1a10';g.fillRect(x-1,top-1,bw+2,7);g.fillStyle=r>.5?'#4fbf5a':r>.25?'#f0b429':'#e2452c';g.fillRect(x,top,bw*r,5)}
  if(!foe){const t=u.hp+' / '+s.mhp;g.font='bold 10px '+FONT;const rd=u==S.hero&&B.rp,tx=rd?x+bw+3:b.x,k4=RG40&&u==S.hero&&RG40.bar()?4:0,ty=rd?top+bh/2+3.5:top+bh+10+k4;g.textAlign=rd?'left':'center';if(rd)g.font='bold 9px '+FONT;g.lineWidth=3;g.strokeStyle='#2b1a10';g.fillStyle='#fff';g.strokeText(t,tx,ty);g.fillText(t,tx,ty);g.textAlign='center';if(rd)bBarRide(B.rp,b,top+bh+4+k4)}
@@ -2095,13 +2095,13 @@ function drawBattle(tm){const M=MAPS[B.area];if(!M.bp){M.bp=g.createPattern(IM[M
 
   g.globalAlpha=jo[5]==null?1:jo[5];if(!jo[0]&&!jo[1]&&B.cur==u&&pending&&(!B.tg||B.mm39))bRing(b.x,b.y,z,'#8be34f');else if(B.tg&&B.tg.includes(u))bRing(b.x,b.y,z,'#ffd21f');
   if(u.hp<=0&&window.DN40&&DN40.draw(u,x,y,tm,foe)){if(foe)continue}else if(u.hero){window.HATK=(ak-160)/360;if(B.won&&B.chr){CA='victory';CAT=tm-B.won}if(jo[3]==3&&!mtd){window.HATK=0;person(g,x,y,0,tm,u.pal||PAL,false,HS,false,1,jo[4]>.12&&jo[4]<.88?'atk1':0)}else if(b.cs40>tm&&!mtd&&!reduce&&u.hp>0&&!(u.rm&&u.rm.hp>0)){window.HATK=0;CA=null;person(g,x,y,3,tm,u.pal||PAL,false,HS,false,-1,'atk1')}else if(u.rm&&u.hp>0&&jo[3]&&jo[3]<3){CA=null;rider(g,u.rm,x,y,1.3,jo[3]==2?-1:1,jo[3]==2?3:0,tm,false,u.pal||PAL,jo[3]==2?'nw':'se',jo[4])}else if(jo[3]&&jo[3]<3){const N=jo[3]==2;CA=null;mtd?rider(g,B.rp,x,y,1.3,N?-1:1,N?3:0,tm,false,PAL,N?'nw':'se',jo[4]):person(g,x,y,N?3:0,tm,u.pal||PAL,jo[4],HS,false,N?-1:1,void 0,N?'nw':'se')}else if(mtd){CA=null;rideBat(g,B.rp,x,y,1.3,tm,fl,b,bk)}else if(u.rm&&u.hp>0){CA=null;pyRide(u,x,y,tm,ak,fl,jo)}else if(!fl)person(g,x,y,3,tm,u.pal||PAL,false,HS,false,-1,ps);CA=null}else{const run=jo[2]||bk>=0&&(bk<240||bk>500),hop=bk>=330&&bk<500?Math.sin((bk-330)/170*Math.PI)*16*z:0,sq=bk>=240&&bk<330?1-Math.sin((bk-240)/90*Math.PI/2)*.13:bk>=330&&bk<400?1.07:1,hd=!!(window.PACT&&window.PACT(u.id,'death')),ha=!!(window.PACT&&window.PACT(u.id,'attack')),dd=u.hp<=0&&!cmOf(u)?Math.min(1,(tm-b.dt)/900):0;g.save();g.translate(x,y-hop*(ha?.4:.5));if(dd&&hd)g.globalAlpha=dd<.6?1:Math.max(0,1-(dd-.6)/.4);else petMove(g,u,b,bk,tm,foe?1:-1,sc,dd,!!(B.won&&B.chr)&&!foe);CA=dd?'death':B.won&&B.chr&&!foe?'victory':bk>=240&&bk<500?(b.sk?'skill':'attack'):tm-b.fl<260?'hit':run?'run':null;CAT=dd?tm-b.dt:CA=='victory'?tm-B.won:CA=='hit'?tm-b.fl:bk-240;if(!dd&&!(B.won&&B.chr&&!foe)){if(ha&&bk>=0){CA=b.sk?'skill':'attack';CAT=[32,97,162,227][bk<140?0:bk<300?1:bk<560?2:3]}else if(hd&&tm-b.fl<360){CA='hit';CAT=0}}(HU38=u,u.gh38?gh38:mon)(g,u.id,0,0,sc,jo[3]==2?-1:foe||jo[3]?1:-1,tm,fl&&!dd,false,jo[3]==2||!foe&&!jo[3],0,run?(jo[4]!=null?jo[4]:jo[2]?tm/260:bk/300):null);CA=null;g.restore();if(dd)continue}
-  const s=st(u),bw=44;if(B.boss&&foe&&!B.tg&&!(B.opt&&B.opt.giant))label(g,`${nm(u)} Lv${u.lv}`,b.x,Math.max(250+(18-bY())/bZ(),b.y-(u.hero?(B.rp?44*1.3*z+44:84):sc*z*(foe&&B.boss?62:50)*(CUST[u.id]?.o.s||1))-6-5));
+  const s=st(u),bw=44;if(0)label(g,`${nm(u)} Lv${u.lv}`,b.x,Math.max(250+(18-bY())/bZ(),b.y-(u.hero?(B.rp?44*1.3*z+44:84):sc*z*(foe&&B.boss?62:50)*(CUST[u.id]?.o.s||1))-6-5));
   // 체력은 발밑에 한 줄. 다른 그림에 가리지 않게 모두 그린 뒤에 그린다
-  if(u.ci!=null&&!jo[0]&&u.hp>0)BARS.push(()=>label(g,u.name,b.x,b.y-74));
-  if(!jo[0]&&!jo[1])BARS.push(()=>{bBar(u,b,foe,s);if(foe&&!B.boss&&u.hp>0)lvTag(u,b)});
+  if(u.ci!=null&&!foe&&!jo[0]&&u.hp>0)BARS.push(()=>label(g,u.name,b.x,b.y-74));
+  if(!jo[0]&&!jo[1])BARS.push(()=>{bBar(u,b,foe,s)});
   if(b.guard&&!uiDraw(g,'guard_ring',b.x-30,b.y-62,60,72)){g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=2;g.beginPath();g.ellipse(b.x,b.y-24,30,36,0,0,7);g.stroke()}}
  g.globalAlpha=1;for(const f of BARS)f();BARS.length=0;
- if(B.tg)for(const u of B.tg){const b=bx(u),zz=SP[u.id].z,ty=b.y-(B.boss?170:zz*62)-22-(reduce?0:Math.abs(Math.sin(tm/170))*6);if(!uiDraw(g,'arrow_target',b.x-14,ty-20,28,35.7)){g.fillStyle='#ffd21f';g.strokeStyle='#5a3a00';g.lineWidth=1.5;g.beginPath();g.moveTo(b.x,ty+14);g.lineTo(b.x-9,ty);g.lineTo(b.x-3,ty);g.lineTo(b.x-3,ty-9);g.lineTo(b.x+3,ty-9);g.lineTo(b.x+3,ty);g.lineTo(b.x+9,ty);g.closePath();g.fill();g.stroke()}if(B.tg.length<=5)label(g,nm(u),b.x,ty-14)}
+ if(B.tg)for(const u of B.tg){const b=bx(u),zz=SP[u.id].z,ty=b.y-(B.boss?170:zz*62)-22-(reduce?0:Math.abs(Math.sin(tm/170))*6);if(!uiDraw(g,'arrow_target',b.x-14,ty-20,28,35.7)){g.fillStyle='#ffd21f';g.strokeStyle='#5a3a00';g.lineWidth=1.5;g.beginPath();g.moveTo(b.x,ty+14);g.lineTo(b.x-9,ty);g.lineTo(b.x-3,ty);g.lineTo(b.x-3,ty-9);g.lineTo(b.x+3,ty-9);g.lineTo(b.x+3,ty);g.lineTo(b.x+9,ty);g.closePath();g.fill();g.stroke()}if(B.tg.length<=5&&!B.foes.includes(u))label(g,nm(u),b.x,ty-14)}
  B.fx=B.fx.filter(f=>tm-f.t0<(f.el?620:230));for(const f of B.fx){if(f.el){burst(f,tm);if(tm-f.t0>230)continue}const b=bx(f.u),k=(tm-f.t0)/230,zz=f.u.hero?1:SP[f.u.id].z;if(window.FXHIT&&window.FXHIT(f,b,k,zz))continue;g.strokeStyle=`rgba(255,255,255,${1-k})`;g.lineCap='round';for(let i=-1;i<=1;i++){g.lineWidth=4-Math.abs(i)*1.5;g.beginPath();g.moveTo(b.x-16*zz+i*7+k*10,b.y-44*zz+k*14);g.lineTo(b.x+10*zz+i*7+k*10,b.y-8*zz+k*14);g.stroke()}}
  mgOver(tm);B.ft=B.ft.filter(f=>tm-f.t0<900);jFt(tm);if(0)for(const f of B.ft){if(f.t[0]=='-')f.c=f.c=='#fff'?'#ff4a3a':f.c;const b=bx(f.u),k=(tm-f.t0)/800;g.font='24px '+FONT;g.textAlign='center';g.lineWidth=4;g.strokeStyle='#2b1a10';g.strokeText(f.t,b.x,b.y-50-k*26+(f.dy||0));g.fillStyle=f.c;g.fillText(f.t,b.x,b.y-50-k*26+(f.dy||0))}if(B.gm&&tm-B.gm.t0<700&&UISK.fx_gang){const b=bx(B.gm.u),k=(tm-B.gm.t0)/700;g.globalAlpha=k<.7?1:Math.max(0,(1-k)/.3);uiDraw(g,'fx_gang',b.x-40,b.y-110-k*8,80,40);g.globalAlpha=1}g.restore()}
 
@@ -9655,6 +9655,20 @@ function naShow(b){const p=b.foes.find(f=>SP[f.id]&&f.id!='h38')||b.foes[0],d=mk
 {const a0=autoMeet;autoMeet=async function(foes,boss){if(!evB40(B))return a0(foes,boss);const on=!!S.ao.bt;B.na40=1;B.man=1;ui();if(on)naShow(B)}}
 {const a0=autoUI;autoUI=function(){const r=a0.apply(this,arguments),e=$('auto'),n=!!(B&&B.na40);e.classList.toggle('na40',n);return r}}
 {const a0=window.apTap;window.apTap=function(){if(B&&B.na40){audio();snd('tap');toast('이 전투에서는 자동이 안 된다.',1800);return true}return a0?a0():false}}
+
+/* ---------- 상대팀은 레벨과 이름만 ---------- (2027-01-02 사용자, 추가할 일 0-34)
+   전투에서 상대(짐승, 보스, 겨루는 사냥꾼과 그 펫)의 체력 막대는 그리지 않는다. 막대가 있던 발밑에 「Lv60 블루랩터」 한 줄만. 우리 팀은 그대로. 거대 보스의 왼쪽 위 큰 막대는 남긴다(v37_giant.js)
+   apply26_v38.py 가 bBar 의 맨 앞에서 foe 이면 이것을 부르게 고친다. 머리 위의 이름과 고를 때의 이름은 겹치므로 뺐다
+   이름끼리 닿으면 아래로 한 줄씩 내린다. 화면 왼쪽 밖으로 나가지 않고, 좁은 화면에서는 명령 칸 밑으로 들어가지 않는다(명령 칸의 자리는 그 전투에서 처음 나왔을 때 한 번 잰다)
+   멀리서 보는 전투(5대5)에서는 글자가 너무 작아지지 않게 키운다 */
+const FTG40={w:new Map,k:'',m:null,fs:12,min:9.5};
+// 명령 칸의 [왼쪽, 아래]를 전투 그림의 자리로
+function foeCmd(kz){const c=$('btns');if(!B.pr40||B.pr40[2]!=W+','+H){if(!pending||!c.classList.contains('cmd')||!c.offsetWidth)return B.pr40=null;const r=c.getBoundingClientRect(),s=cv.getBoundingClientRect(),rt=ROT(),lw=rt?s.height:s.width,lh=rt?s.width:s.height;B.pr40=[((rt?r.top-s.top:r.left-s.left)-(lw-W*kz)/2)/kz,((rt?s.right-r.left:r.bottom-s.top)-(lh-H*kz)/2)/kz,W+','+H]}return B.pr40}
+function foeTags(){const A=B.foes.filter(u=>u.hp>0),bz=bZ(),x0=bX(),y0=bY(),s=cv.clientWidth?Math.min(cv.clientWidth/W,cv.clientHeight/H):1,pr=foeCmd(s),k=A.map(u=>{const b=bx(u);return nm(u)+u.lv+','+Math.round(b.x)+','+Math.round(b.y)}).join()+'|'+[Math.round(x0),bz.toFixed(2),W,H,pr?1:0].join();if(FTG40.k==k)return FTG40.m;
+ const M=new Map,P=[],fs=Math.round(Math.min(18,Math.max(FTG40.fs,FTG40.min/(bz*s)))*2)/2,lh=fs+1.5;g.font=`bold ${fs}px ${FONT}`;for(const u of A.sort((p,q)=>bx(p).y-bx(q).y)){const b=bx(u),a=`Lv${u.lv} `,n=nm(u),t=fs+a+n;let w=FTG40.w.get(t);if(!w){w=[g.measureText(a).width,g.measureText(a+n).width];if(w[1]>0)FTG40.w.set(t,w)}
+  const y=b.y+(B.boss?26:20),r=[b.x-w[1]/2,y,w[1]];if(pr&&(y-fs-250)*bz+y0<pr[1])r[0]=Math.min(r[0],360+(pr[0]-5-x0)/bz-w[1]);r[0]=Math.max(r[0],360+(6-x0)/bz);for(let i=0;i<4&&P.some(q=>r[0]<q[0]+q[2]+3&&q[0]<r[0]+r[2]+3&&Math.abs(r[1]-q[1])<lh);i++)r[1]+=lh;P.push(r);M.set(u,[a,n,...r,w[0],fs])}
+ FTG40.k=k;return FTG40.m=M}
+function foeTag(u){if(u.hp<=0||B.opt&&B.opt.giant)return;const q=foeTags().get(u);if(!q)return;const[a,n,x,y,w,aw,fs]=q;g.font=`bold ${fs}px ${FONT}`;g.textAlign='left';g.lineWidth=3;g.strokeStyle='rgba(30,16,8,.88)';g.strokeText(a+n,x,y);g.fillStyle='#ffe9a8';g.fillText(a,x,y);g.fillStyle='#fff';g.fillText(n,x+aw,y);g.textAlign='center'}
 
 /* ---------- 새 석상: 저장한 마을, 쓰러지면 그 앞에서 일어난다 ---------- (2027-01-01 사용자)
    - 석상 창 맨 위의 「이 마을에 저장」을 누르면 S.fl.sv 에 마을이 적힌다(T36.fly 의 키). 날아왔다고 저절로 저장되지는 않는다. 저장한 적이 없으면 태어난 부족의 마을(돌바람에서 시작했으면 돌바람)
