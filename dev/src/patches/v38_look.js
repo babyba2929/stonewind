@@ -41,7 +41,7 @@ addEventListener('keydown',e=>{if(!window.LK38)return;if(e.key=='Escape'){e.prev
  // 다른 코드가 textContent 로 글을 바꿔 쓰면 그림이 매번 사라지고 새로 받느라 깜빡인다. 그래서 글만 받아 두고 속의 그림과 글자는 그대로 둔다
  const own=(e,L,set)=>{e.textContent='';e.append(...L);let t='';Object.defineProperty(e,'textContent',{configurable:true,get:()=>t,set:v=>{t=String(v);set(t)}})},al=mkEl('span','자동');
  own($('auto'),[al],()=>{});
- const dress=()=>{if(!B)return;skin();const a=$('auto'),on=a.classList.contains('run'),mn=!!(B.man&&on),v=!on?'자동':mn?'멈춤':'자동 중';if(UISK.icon_swap&&!a.querySelector('.uic'))a.prepend(uiIco('icon_swap','',35));a.classList.toggle('man',mn);if(al.textContent!=v){al.textContent=v;a.setAttribute('aria-label','자동 전투 '+(on?mn?'멈춤':'켜짐':'꺼짐'))}};
+ const dress=()=>{if(!B)return;skin();const a=$('auto');if(B.na40)a.classList.remove('run');const on=a.classList.contains('run'),mn=!!(B.man&&on),v=!on?'자동':mn?'멈춤':'자동 중';if(UISK.icon_swap&&!a.querySelector('.uic'))a.prepend(uiIco('icon_swap','',35));a.classList.toggle('man',mn);if(al.textContent!=v){al.textContent=v;a.setAttribute('aria-label','자동 전투 '+(on?mn?'멈춤':'켜짐':'꺼짐'))}};
  {const a0=autoUI;autoUI=function(){const x=a0.apply(this,arguments);dress();return x}}
  // 자동 진행 중에는 오른쪽 위 퀘스트 칸의 테두리에 금빛 불빛이 돈다 (01-01 사용자. 글자 옆의 도는 그림과 초록 테두리, 지도의 도는 단추는 뺐다). 칸을 새로 그려도 불빛이 이어지게 시작을 맞춘다
  {const q1=aqUI;aqUI=function(){const x=q1.apply(this,arguments),b=AQ.on&&$('goal');if(b){const i=mkEl('i',null,'ring');i.setAttribute('aria-hidden','true');i.style.setProperty('--rd',`-${Math.round(performance.now()%2200)}ms`);b.append(i)}return x}}

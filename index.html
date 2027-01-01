@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2027-01-01 17:07 KST';window.__FILES='f5097bc2b6'</script>
+<script>window.__BUILD='2027-01-02 01:42 KST';window.__FILES='f5097bc2b6'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -6674,7 +6674,7 @@ addEventListener('keydown',e=>{if(!window.LK38)return;if(e.key=='Escape'){e.prev
  // 다른 코드가 textContent 로 글을 바꿔 쓰면 그림이 매번 사라지고 새로 받느라 깜빡인다. 그래서 글만 받아 두고 속의 그림과 글자는 그대로 둔다
  const own=(e,L,set)=>{e.textContent='';e.append(...L);let t='';Object.defineProperty(e,'textContent',{configurable:true,get:()=>t,set:v=>{t=String(v);set(t)}})},al=mkEl('span','자동');
  own($('auto'),[al],()=>{});
- const dress=()=>{if(!B)return;skin();const a=$('auto'),on=a.classList.contains('run'),mn=!!(B.man&&on),v=!on?'자동':mn?'멈춤':'자동 중';if(UISK.icon_swap&&!a.querySelector('.uic'))a.prepend(uiIco('icon_swap','',35));a.classList.toggle('man',mn);if(al.textContent!=v){al.textContent=v;a.setAttribute('aria-label','자동 전투 '+(on?mn?'멈춤':'켜짐':'꺼짐'))}};
+ const dress=()=>{if(!B)return;skin();const a=$('auto');if(B.na40)a.classList.remove('run');const on=a.classList.contains('run'),mn=!!(B.man&&on),v=!on?'자동':mn?'멈춤':'자동 중';if(UISK.icon_swap&&!a.querySelector('.uic'))a.prepend(uiIco('icon_swap','',35));a.classList.toggle('man',mn);if(al.textContent!=v){al.textContent=v;a.setAttribute('aria-label','자동 전투 '+(on?mn?'멈춤':'켜짐':'꺼짐'))}};
  {const a0=autoUI;autoUI=function(){const x=a0.apply(this,arguments);dress();return x}}
  // 자동 진행 중에는 오른쪽 위 퀘스트 칸의 테두리에 금빛 불빛이 돈다 (01-01 사용자. 글자 옆의 도는 그림과 초록 테두리, 지도의 도는 단추는 뺐다). 칸을 새로 그려도 불빛이 이어지게 시작을 맞춘다
  {const q1=aqUI;aqUI=function(){const x=q1.apply(this,arguments),b=AQ.on&&$('goal');if(b){const i=mkEl('i',null,'ring');i.setAttribute('aria-hidden','true');i.style.setProperty('--rd',`-${Math.round(performance.now()%2200)}ms`);b.append(i)}return x}}
@@ -9220,7 +9220,7 @@ function tick(){try{if(!S||!S.fl||!ON()||window.BAKE38)return show(null);{const 
   if(B){if(!pending||B.boss)return show(null);if($('got38'))$('got38').remove();const bt=t=>qa($('btns'),'button').find(b=>T1(b).startsWith(t)&&!b.disabled)||null,pt=!!(B.cur&&!B.cur.hero);
    if(g.inB){const a=g.inB(bt,pt);return show(a&&a[0],a&&a[1])}
    if(g.k=='cap')return B.tg&&!B.mm39?show(foeR(B.tg[0]),'이 짐승!'):show(bt('포획'),'포획!');
-   if(g.k=='auto')return S.ao.bt?show(null):show($('auto'),'자동 켜기');
+   if(g.k=='auto')return S.ao.bt||B.na40?show(null):show($('auto'),'자동 켜기');
    if(g.k=='atk'||g.k=='atk2'||g.k=='gang'&&!S.fl.gdg)return B.tg?show(foeR(B.tg[0]),pt&&g.k=='gang'?'같은 상대!':'상대를 누르자'):show(bt('공격'),pt?'펫도 공격!':'공격!');return show(null)}
   if(!$('win').hidden){if($('got38'))$('got38').remove();if($('win').querySelector('.mk40'))return show(null);const a=g.at&&g.at($('win'));return show(a&&a[0],a&&a[1])}
   if(pending||mode!='map'||resShut)return show(null);
@@ -9626,6 +9626,23 @@ pickItem=async function(){const O=['herb','tonic','big','elixir','honey','antido
 // 캐릭터 명령이 일곱이면 네 칸씩 두 줄: 공격 기술 방어 교체 / 아이템 포획 도망
 {const e=mkEl('style');e.textContent=`#btns.skd39 button.rg40 canvas{grid-column:1;grid-row:1/3;align-self:center;width:34px;height:34px;object-fit:contain}#ui.bt #btns.skd39.w2{max-width:none!important}#ui.bt #btns.cmd.n7{grid-template-columns:repeat(4,calc(66px*var(--k)))}#ui.bt #btns.cmd button.sw40{order:1}/* 작은 화면에서 글이 틀에 닿지 않게 그림을 함께 줄인다 */#ui.bt #btns.cmd button .uic{width:calc(32px*var(--k));height:calc(32px*var(--k))}#ui.bt #btns.cmd button{padding-bottom:4px}`;document.head.append(e);
 const c0=choose;choose=function(o,top){const p=c0(o,top);try{const b=$('btns'),i=B&&pending===b?o.findIndex(q=>q&&q.ic=='swap'):-1;b.classList.remove('n7');if(i>=0&&b.children[i]){b.children[i].classList.add('sw40');b.classList.toggle('n7',[...b.children].slice(0,o.length).filter(x=>x.style.display!='none').length>6)}}catch(e){console.warn('cmd',e)}return p}}
+
+/* ---------- 이벤트 전투는 자동이 안 된다 ---------- (2027-01-01 사용자, 할 일 0-18)
+   - 들판과 사냥터의 보통 전투가 아닌 것 모두: 보스, 퀘스트의 무리, 겨루기, 결투, 대련, 돌탑, 굴 주인, 거대 보스. 사냥터(opt.hgx)는 우두머리까지 자동 그대로
+   - B.na40: 그 전투 동안만. 자동 전투를 켜 두었으면(S.ao.bt) 잠깐 멈추고(B.man) 띠로 4초 알린다. 켜 둔 것은 그대로라 이긴 뒤 다음 전투부터 다시 이어진다. 지면 지금 규칙대로 모두 꺼진다(v38_statue.js)
+   - 「자동」 단추는 어둡고, 눌러도 켜지지 않는다. autoTap 은 단추가 처음 것을 쥐고 있어 바꿔 끼울 수 없으므로 autoTap 이 맨 먼저 묻는 apTap 에서 막는다
+   - 검사에서는 window.NAOFF=1 이면 끈다(t34.js 가 켜 둔다. NA=1 이면 진짜 규칙) */
+const evB40=b=>!!b&&!window.NAOFF&&!(b.opt&&b.opt.hgx)&&!!(b.boss||b.test||b.opt&&(b.opt.id||b.opt.soft||b.opt.test));
+{const e=mkEl('style');e.textContent=`#na40{position:absolute;left:calc(var(--sl) + 10px);top:calc(var(--st) + 46px);z-index:30;display:flex;align-items:center;gap:10px;box-sizing:border-box;padding:6px 16px 6px 8px;border-radius:14px;background:rgba(43,24,12,.93);border:2px solid #ffd257;color:#fff3d8;pointer-events:none;white-space:nowrap}#na40>canvas{flex:none}#na40 b{display:block;font:400 18px/1.25 'Jua',sans-serif;color:#ffe066}#na40 span{font-size:14px}
+#ui.bt #lkb38 #auto.na40{filter:grayscale(1) brightness(.62);outline:none;box-shadow:none}`;document.head.append(e)}
+// 띠는 명령 칸(#btns.cmd)보다 왼쪽에 선다. 명령 칸은 조금 뒤에 나오니 나온 뒤에도 다시 잰다
+function naShow(b){const p=b.foes.find(f=>SP[f.id]&&f.id!='h38')||b.foes[0],d=mkEl('div'),x=mkEl('div'),t0=performance.now();$('na40')&&$('na40').remove();d.id='na40';d.setAttribute('role','status');
+ x.append(mkEl('b',b.boss&&b.foes.length==1?'보스가 나타났다!':'이벤트 전투다!'),mkEl('span','여기서는 자동이 안 된다. 직접 싸우자!'));if(p&&SP[p.id])d.append(petMini(p.id,true,46));else d.style.paddingLeft='16px';d.append(x);stage.append(d);snd('level');
+ const fit=()=>{const c=$('btns'),W1=stage.clientWidth,l=pending&&c.classList.contains('cmd')&&c.offsetWidth?Math.min(W1,(r=>{const s=stage.getBoundingClientRect();return ROT()?r.top-s.top:r.left-s.left})(c.getBoundingClientRect())):W1,w=d.offsetWidth,m=10;d.style.left=Math.round(Math.max(m,Math.min((W1-w)/2,l-w-m)))+'px'};fit();
+ const iv=setInterval(()=>{if(B!=b||performance.now()-t0>4000||!d.isConnected){clearInterval(iv);d.remove();return}fit()},100)}
+{const a0=autoMeet;autoMeet=async function(foes,boss){if(!evB40(B))return a0(foes,boss);const on=!!S.ao.bt;B.na40=1;B.man=1;ui();if(on)naShow(B)}}
+{const a0=autoUI;autoUI=function(){const r=a0.apply(this,arguments),e=$('auto'),n=!!(B&&B.na40);e.classList.toggle('na40',n);return r}}
+{const a0=window.apTap;window.apTap=function(){if(B&&B.na40){audio();snd('tap');toast('이 전투에서는 자동이 안 된다.',1800);return true}return a0?a0():false}}
 
 /* ---------- 새 석상: 저장한 마을, 쓰러지면 그 앞에서 일어난다 ---------- (2027-01-01 사용자)
    - 석상 창 맨 위의 「이 마을에 저장」을 누르면 S.fl.sv 에 마을이 적힌다(T36.fly 의 키). 날아왔다고 저절로 저장되지는 않는다. 저장한 적이 없으면 태어난 부족의 마을(돌바람에서 시작했으면 돌바람)
