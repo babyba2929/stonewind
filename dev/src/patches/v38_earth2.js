@@ -3,12 +3,12 @@
    손님일 때만 달라지는 것: 땅마다의 짐승과 레벨(ES40.maps), 골짜기와 굴의 문, 마을 사람의 인사, 온이와 산들과 도담, 씨앗 바구니와 발판
    저장: S.fl.e2 몇째 이야기, e2s, e2p, e2x, e2r (불의 f2… 와 같은 뜻) */
 if(TR39.e&&TR39.e.tool&&window.ES40&&ST40.a){
-const T=TR39.e,{put,man}=T.tool,guest=()=>ST40.did('a','w38'),did=id=>ST40.did('e',id),V=MAPS.ea_vil,{dyn,K,clear}=landKit(T,'e2'),C=20,vp=(h,v)=>[C+(v+h)/2,C+(v-h)/2];
+const T=TR39.e,{put,man}=T.tool,guest=()=>ST40.came('e'),DD=()=>ST40.e?ST40.e.D:ES40,did=id=>ST40.did('e',id),V=MAPS.ea_vil,{dyn,K,clear}=landKit(T,'e2'),C=20,vp=(h,v)=>[C+(v+h)/2,C+(v-h)/2];
 T.fig={oni:'fr_oni',sandeul:'ai_sandeul',byeori:'ai_byeori',garam:'fr_garam',maru:'fr_maru',maru_m:'fr_maru_m'}; // 다른 부족에서 온 사람은 그쪽 그림을 쓴다
 /* ----- 짐승 ----- 손님에게는 그 땅의 짐승과 레벨이 다르다. 태어난 저장은 그대로 */
-for(const k in ES40.maps){const M=MAPS[k],q=ES40.maps[k];if(!M||!M.enc||M.tx2)continue;/* 새 땅은 손님만 간다 */const own=M.enc,t=q.t.filter(e=>SP[e[0]]).map(e=>[...e]),g={lv:q.lv,n:q.n0||[1,3],rows:own.rows,get t(){return t},set t(v){}};Object.defineProperty(M,'enc',{configurable:true,enumerable:true,get:()=>guest()?g:own,set(){}})}
+for(const k in ES40.maps){const M=MAPS[k],q=ES40.maps[k];if(!M||!M.enc)continue;const own0=Object.getOwnPropertyDescriptor(M,'enc'),own1=M.enc,own=()=>own0.get?own0.get.call(M):own1,t=q.t.filter(e=>SP[e[0]]).map(e=>[...e]),g={get lv(){return DD().maps[k].lv},n:q.n0||[1,3],rows:own1.rows,get t(){return t},set t(v){}};Object.defineProperty(M,'enc',{configurable:true,enumerable:true,get:()=>guest()?g:own(),set(){}})}
 {const M=MAPS.ea_hill;let v=M.xp38;Object.defineProperty(M,'xp38',{configurable:true,enumerable:true,get:()=>guest()?1:v,set(q){v=q}})} // 첫 사냥터의 덤 경험치도 태어난 저장만
-for(const k in ES40.maps){const own=TOUGH[k],t={hp:ES40.tw[0],atk:ES40.tw[1],up:99,max:0};Object.defineProperty(TOUGH,k,{configurable:true,enumerable:true,get:()=>guest()?t:own,set(){}})} // 야생 짐승의 세기
+for(const k in ES40.maps){const own=TOUGH[k],w=()=>DD().maps[k].tw||DD().tw,t={get hp(){return w()[0]},get atk(){return w()[1]},up:99,max:0};Object.defineProperty(TOUGH,k,{configurable:true,enumerable:true,get:()=>guest()?t:own,set(){}})} // 야생 짐승의 세기
 /* ----- 문 ----- */
 {const gate=(m,to,id,msg)=>{const e=MAPS[m].exits.find(e=>e.to==to),k0=e.lk,m0=e.msg;e.lk=()=>(!k0||k0())&&(!guest()||did(id));Object.defineProperty(e,'msg',{get:()=>guest()?msg:m0})};
  gate('ea_hill','ea_vale','e15','골짜기로 건너가는 뿌리 다리 앞이다. 아직 갈 일이 없다.');gate('ea_vale','ea_cave','e24','굴 앞이 조용하다. 아직 들어갈 일이 없다.');gate('ea_cave','ea_cave2','e26','굴 안쪽에서 흙이 우르르 쏟아진다. 아직 들어갈 수 없다.');const o0=T.open;T.open=k=>o0(k)&&(!guest()||(k=='ea_vale'?did('e15'):k=='ea_cave'?did('e24'):k=='ea_cave2'?did('e26'):1))}
@@ -49,12 +49,8 @@ T.ob=T.ob||{};T.ob.dw40=(c,n,x,y)=>{if(!DW.p)DW.p=uiImg(EXTD+'pets/dwijip/play.w
  let sd={};for(const k of['ea_smithw','ea_trader']){const n=T.N[k],f0=n.f;n.f=async function(){if(on()&&did('e38')&&sd[k]!=today()){sd[k]=today();await talk(ES40.later[n.n])}return f0.apply(this,arguments)}}}
 /* ----- 이야기 ----- */
 T.N.ea_smithw.hide=()=>on()&&out('ea_smithw'); // 몽글밭에 나와 있는 동안에는(e36) 거기서 만들기와 강화를 해 준다
-const E=ST40.mk({k:'e',D:ES40,p:'e2',may:guest,svc:/옹이|광주리/,field:/ea_smithw/,keep:()=>['h_fr_oni','h_ai_sandeul','h_ea_dodam','kongbat_f','dungji_a','ttangkko_e']});
-// 굴길: 뿌리터에서 바람재, 불씨골, 돌바람으로 (손님만)
-T.sail=async auto=>{if(!guest())return false;if(auto)return FR39.auto();const q=await FR39.boat([...(did('e38')&&TR39.w?[[TR39.w.id,'물너울로 간다']]:[]),[TR39.a.id,'바람재로 간다'],[TR39.f.id,'불씨골로 간다']]);if(q=='start')return false;if(q)await flyTo(q,'');else S.x=S.fx=S.x-1;return true};
-E.op.e38=()=>setTimeout(()=>{if(mode=='map')toast('뿌리터의 굴길에서 물너울까지 갈 수 있다',3200)},2600);
-// 바람의 부족 이야기가 끝나면 다음 할 일은 배를 타고 뿌리터로 가는 것
-ST40.a.leave=()=>guest()&&E.Q()?{to:T.N.fr_oni,txt:'배를 타고 뿌리터로 가기',gt:'배를 타고 뿌리터로 가기',sail:T.id,mk:[]}:null;
+// 시작한 원소마다 글과 레벨이 다른 이야기를 따로 올린다(ST40.mkGuest). 아래의 하루 한 번도 이야기마다 붙는다
+ST40.mkGuest({k:'e',D:ES40,p:'e2',svc:/옹이|광주리/,field:/ea_smithw/,keep:()=>['h_fr_oni','h_ai_sandeul','h_ea_dodam','kongbat_f','dungji_a','ttangkko_e']},'f',(E,ES40)=>{const on=()=>guest()&&ST40.e===E;
 /* ----- 하루 한 번 ----- 뒤집이를 만난 뒤(e26)에는 뒷정리, 첫 씨앗을 심은 뒤(e38)에는 작은 밭. 둘이 함께 나오지 않는다. 저장 S.fl.e2g 마친 날, e2gn 마친 수, e2gs 오늘 어디까지 [날, 단계, 센 수] */
 {const mhp=u=>st(u).mhp;{const sg=()=>{const q=S.fl.e2gs;return q&&q[0]==today()?q:[today(),0,0]},put2=(a,b=0)=>{S.fl.e2gs=[today(),a,b];save();hud();try{aqUI()}catch(e){}},no=()=>S.fl.e2gn|0,free=()=>S.fl.e2g!=today(),npc=n=>Object.values(T.N).find(p=>p.n==n),RW=[['meat',2],['big',1],['honey',1],['tonic',1]],rw=()=>({sh:6*Math.max(8,S.hero.lv),xp:Math.round(need(S.hero.lv)*.08),item:[RW[no()%RW.length]]}),
   done=async L=>{await talk(L);S.fl.e2g=today();S.fl.e2gn=no()+1;delete S.fl.e2gs;E.pay(RW,no())},take=async L=>{if(!AQ.on){log(L[L.length-1]);if(L.length>1)await talk(L.slice(0,-1));log(L[L.length-1]);if(await choose(['맡는다','다음에 한다'])!=0)return false}else await talk(L);return true};
@@ -70,4 +66,7 @@ ST40.a.leave=()=>guest()&&E.Q()?{to:T.N.fr_oni,txt:'배를 타고 뿌리터로 �
  E.days.push({id:'bed',busy:()=>sg()[1]>0,t:'새움: '+B2.n,d:'하루 한 번 첫 씨앗 곁의 작은 밭을 돌본다.',on:bedOn,marks:()=>[[B2.who,!sg()[1]?'new':full()?'ready':'']].filter(q=>q[1]),plan:()=>{const s=sg()[1];return s&&!full()?{hunt:'ea_loam',mk:[],txt:`${bd()[0]} (${mt()})`}:{to:npc(B2.who),txt:s?'새움에게 돌아가기':'새움에게 가기'}},rw,
   meet:async n=>{if(n!=B2.who)return false;const s=sg()[1],q=bd();if(!s){if(await take([B2.hi,`${q[0]} (${mt()})`])){put2(1);snd('buy');if(!full())return true}else return true}if(!full()){await talk([`새움: 오늘은 ${q[0]}예요. (${mt()})`]);return false}for(const m in q[1])S.mat[m]=matN(m)-q[1][m];snd('heal');await done([q[2],B2.bye]);return true}});
  {const d0=dropRoll;dropRoll=function(f){const g=d0(f);if(bedOn()&&sg()[1]==1&&T.maps.includes(S.map)){const R=mats().filter(q=>q[1]<q[2]);if(R.length&&!R.some(q=>g[q[0]])){const k=R[0][0];g[k]=1;S.mat[k]=matN(k)+1}}return g}}}}
+});
+// 굴길: 뿌리터에서 다른 부족과 돌바람으로
+T.sail=auto=>ST40.sail(T,auto,()=>{S.x=S.fx=S.x-1});
 }

@@ -74,6 +74,8 @@
 | `v38_wind3.js`, `data/v38_wind3.js` | 바람에서 **태어난** 사람의 이야기 8~30레벨(2027-01-01): `ST40.ah`, 저장 `S.fl.h2…`. 새 땅은 `v38_pass.js`(솔잠고개 `ai_pass`, 구름듬 `ai_crag`). 글의 원본은 `dev/docs/바람고향이야기.js`. 검사 `s243_whome`(HM=a), `s244_hday` |
 | `v38_earth3.js`, `data/v38_earth3.js` | 땅에서 **태어난** 사람의 이야기 8~30레벨(2027-01-01): `ST40.eh`, 저장 `S.fl.d2…`. 새 땅은 `v38_band.js`(겹빛벼랑 `ea_band`, 속별숲 `ea_glow`. 땅속의 어둠은 `M.ug40`). 한줌이의 모습은 그림 이름 뒤에 `:n` `@n` `+n` `~` 로 고른다(파일 앞의 설명). 쓰러지지 않는 보스는 자료의 `b.play`. 검사 `HM=e` |
 | `v38_water3.js`, `data/v38_water3.js` | 물에서 **태어난** 사람의 이야기 8~30레벨(2027-01-01): `ST40.wh`, 저장 `S.fl.m2…`. 새 땅은 `v38_isle.js`(징검모래섬 `wa_isle`, 껍질마당 `wa_yard`). 옆섬이의 모습은 그림 이름 `yeop:n` `yeop@n` `yeop2@n`(파일 앞의 설명). 글의 원본은 `dev/docs/물고향이야기.js`. 검사 `HM=w` |
+| `v38_fire3.js`, `data/v38_fire3.js` | 불의 부족 **손님** 이야기(2027-01-01. 물·땅·바람에서 태어난 사람): `ST40.fg`, 저장 `S.fl.g2…`. 새 땅은 `v38_arena.js`(김돌마당 `fr_ring`). 덩실이의 모습은 그림 이름 `deong:n` `deong@n`. 글의 원본은 `dev/docs/불손님이야기.js`. 검사 `s243_whome`(LAND=f HM=w), `s247_gday` |
+| (부족을 도는 차례) | 불 → 바람 → 땅 → 물 → 불. 시작한 원소의 다음부터 30~45, 45~60, 60~80. `v38_fire2.js` 의 `ST40.near`, `fin`, `came`, `mkGuest`, `sail`, `leave` |
 | `v38_days.js` | 고향 이야기의 하루 한 번(`ST40.dayKit`): 짐승 달래기 `soothe`, 재료 모으기 `bed`. 태어난 부족의 이야기는 `ST40.home(글자)`, 새것이 열리는 때는 `ST40.mile` |
 | `v38_ring.js`, `data/v38_ring.js` | 반지와 기력(12-31): 캐릭터의 기술은 낀 반지 둘에서만 나온다. 값과 글은 자료 파일. 기획은 `dev/docs/기획_반지.md`. 이야기의 상은 `ring:'키'`, 주며 하는 말은 퀘스트의 `rs` |
 | `v38_dlg.js` | 대화창 모습과 넘기기, 자동 진행 중에 졌을 때 다시 도전하기(12-30) |

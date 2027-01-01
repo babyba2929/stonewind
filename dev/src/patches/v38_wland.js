@@ -3,7 +3,7 @@
    휘파람 굴 안쪽 → ai_ridge 하늘등(40~45): 산꼭대기의 은백색 억새 벌판. 한가운데에 풀 한 포기 없이 닳은 큰 둥근 길
    그림과 바닥을 받는 법은 불의 땅과 같다(M.ks39, M.tex39, M.tx2. v38_fland.js 의 설명) */
 if(AID&&window.WS40&&TR39.a&&TR39.a.tool&&globalThis.landKit){
-const T=TR39.a,{mk0,put,way}=T.tool,did=id=>!!(window.ST40&&ST40.did('a',id)),guest=()=>!!(window.ST40&&ST40.did('f','f3b')),{dyn,deco,clear,pickW,hs,K}=landKit(T,'w2'),now=id=>!!(window.ST40&&ST40.a&&ST40.a.Q()&&ST40.a.Q().id==id);
+const T=TR39.a,{mk0,put,way}=T.tool,did=id=>!!(window.ST40&&ST40.did('a',id)),guest=()=>!!(window.ST40&&ST40.came('a')),{dyn,deco,clear,pickW,hs,K}=landKit(T,'w2'),now=id=>!!(window.ST40&&ST40.a&&ST40.a.Q()&&ST40.a.Q().id==id);
 for(const k of['ai_knot','ai_ridge'])AID.zones[k]={n0:[1,3],...WS40.maps[k]};
 /* ----- 매듭골 ----- */
 {const R=[24,15,8.2],m=gen(46,30,1013,{grass:0,water:0,wall:.06,path:[[3,22],[11,22],[11,20]]}),
