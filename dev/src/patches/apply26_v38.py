@@ -806,6 +806,7 @@ one("const b=bx(u),lp=(tm-b.lt)/320,q=", "const b=bx(u),hp=HT15?HT15.at(u,b,tm,B
 one("bk=(!u.hero||mtd)&&b.at&&tm>=b.at&&", "bk=hp?hp.bk:(!u.hero||mtd)&&b.at&&tm>=b.at&&")
 one("ak=u.hero&&!mtd&&b.at?(tm-b.at)*(b.av||1):-1", "ak=hp&&hp.ak!=null?hp.ak:u.hero&&!mtd&&b.at?(tm-b.at)*(b.av||1):-1")
 one("x=b.x+qa*(b.lx||0)+rc*(b.rx||0)+jo[0]+dgX(b,tm),y=b.y+qa*(b.ly||0)-rc*3+jo[1]+dgY(b,tm),fl=tm-b.fl<260&&", "x=b.x+(hp&&hp.m?0:qa*(b.lx||0))+(hp?hp.x:rc*(b.rx||0))+jo[0]+dgX(b,tm),y=b.y+(hp&&hp.m?0:qa*(b.ly||0))+(hp?hp.y-hp.z:-rc*3)+jo[1]+dgY(b,tm),fl=!(hp&&hp.nf)&&tm-b.fl<260&&")
+one("jo=jIn(u,tm),", "jo=hp&&hp.jo||jIn(u,tm),")
 one("hop=bk>=330&&bk<500?Math.sin((bk-330)/170*Math.PI)*16*z:0", "hop=!hp&&bk>=330&&bk<500?Math.sin((bk-330)/170*Math.PI)*16*z:0")
 one("(HU38=u,u.gh38?gh38:mon)(", "(hp&&!dd&&HT15.ca(hp),HU38=u,u.gh38?gh38:mon)(")
 one("us.sort((p,q)=>bx(p).y-bx(q).y);", "us.sort((p,q)=>HY15(p)-HY15(q));")
