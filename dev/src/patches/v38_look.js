@@ -31,7 +31,7 @@ let lkT=0;const lookSay=t=>{let e=$('lkm38');if(!e){e=mkEl('div');e.id='lkm38';e
 // 보기만 하는 창에서 바꾸는 단추를 누르면 알려 준다
 $('win').addEventListener('click',e=>{if(!window.LK38||!e.target.closest)return;const b=e.target.closest('button,.fig');if(!b||b.closest(LKOK))return;e.stopPropagation();e.preventDefault();if(b.tagName=='BUTTON')lookSay('전투가 끝나면 바꿀 수 있다.')},true);
 addEventListener('keydown',e=>{if(!window.LK38)return;if(e.key=='Escape'){e.preventDefault();e.stopImmediatePropagation();const x=$('win').querySelector('.xbtn');x&&x.click()}else if(!(e.target.closest&&e.target.closest('#win'))){if(e.key!='Tab')e.preventDefault();e.stopImmediatePropagation()}else if(e.key!='Tab'&&!/^(INPUT|SELECT)$/.test(e.target.tagName))e.stopImmediatePropagation()},true);
-{const r=mkEl('div');r.id='lkb38';for(const[k,t,ic]of[['char','캐릭터','icon_character'],['pet','펫','icon_pet'],['bag','가방','icon_bag'],['dex','도감','icon_dex']]){const b=mkEl('button',null,'hbtn');b.type='button';b.setAttribute('aria-label',t+' 보기');b.dataset.ic=ic;b.append(t);b.style.right=({char:180,pet:60,bag:120,dex:240})[k]+'px';b.onclick=e=>{e.stopPropagation();lookOpen(k)};r.append(b)}$('ui').append(r);
+{const r=mkEl('div');r.id='lkb38';for(const[k,t,ic]of[['char','캐릭터','icon_character'],['pet','펫','icon_pet'],['bag','가방','icon_bag'],['dex','도감','icon_dex']]){const b=mkEl('button',null,'hbtn');b.type='button';b.setAttribute('aria-label',t+' 보기');b.dataset.ic=ic;b.append(t);b.style.right=({char:240,pet:180,bag:120,dex:60})[k]+'px';b.onclick=e=>{e.stopPropagation();lookOpen(k)};r.append(b)}$('ui').append(r);
  // 자동 전투 단추도 같은 틀에 담는다. 글은 다른 코드가 고쳐 쓰므로 그때마다 모양을 다시 입힌다
  for(const id of['auto']){$(id).classList.add('hbtn');r.append($(id))}
  // 틀 그림은 다른 단추와 알림 칸의 것을 빌려 온다 (받은 그림이 바뀌어도 따라간다)

@@ -2,7 +2,7 @@
 쓰는 법: python3 apply26_v38.py <고치기 전 index.html> <고친 뒤 index.html>   (apply25_v37.py 다음 단계)
 - 새 코드는 v38_enc.js(싸움에 들어가는 장면), v38_ride.js(펫 탑승서), 표로 고치는 숫자와 글은 game/data/v38_data.js 에 있다
 - 기존 코드는 "원래 글자 -> 새 글자" 바꾸기로만 고친다. 바꿀 자리를 정확히 n번 찾지 못하면 멈춘다."""
-import os, sys
+import os, re, sys
 src, dst = sys.argv[1], sys.argv[2]
 HERE = os.path.dirname(os.path.abspath(__file__))
 s = open(src, encoding='utf8').read()
@@ -830,6 +830,46 @@ one("tp=='o'?OC:Math.min(520,r.cap|0||180))}catch", "tp=='o'?OC:tp=='m'&&!(r.cap
 one("b0?[b0.raw,b0.da]:norm,1)}catch", "b0?[b0.raw,b0.da]:norm,1,tp=='m'&&!(r.cap|0)?capP(o.key):180)}catch")
 
 one("1920/w,Math.sqrt([2.2e6,1.35e6,.85e6][UI.q|0]/(w*h)))", "(window.HB122?2800:1920)/w,Math.sqrt([window.HB122?3.5e6:2.2e6,1.35e6,.85e6][UI.q|0]/(w*h)))")
+
+# 이름은 어디서나 레벨 먼저 (0-124): 「Lv100 청룡」. 한 줄에 나란히 나오는 것만. 레벨이 오른 것을 알리는 글(「청룡 Lv8!」)과 「권장 Lv5~8」 같은 설명은 그대로
+def lvfirst(s):
+    n0 = 0
+    for a, b in [
+        (r"\$\{(nm\((?:[^{}`()]|\([^()]*\))*\))\}(?: ·)? Lv ?\$\{([^{}`]+)\}(?!!)", r"Lv${\2} ${\1}"),
+        (r"\$\{(SP\[[^{}`]*?\]\.n)\} Lv ?\$\{([^{}`]+)\}", r"Lv${\2} ${\1}"),
+        (r"\$\{(ARN\[i\+1\]\.n|nx\.n)\} \(Lv\$\{([^{}`]+)\}\)", r"Lv${\2} ${\1}"),
+    ]:
+        s, n = re.subn(a, b, s); n0 += n
+    print('레벨 먼저', n0)
+    return s
+for a, b in [
+    ("nr.append(mkEl('span','나루'),mkEl('b','Lv '+h.lv));", "nr.append(mkEl('b','Lv'+h.lv),mkEl('span','나루'));"),
+    ("n.append(mkEl('span',nm(p)),mkEl('b','Lv '+p.lv),e)", "n.append(mkEl('b','Lv'+p.lv),mkEl('span',nm(p)),e)"),
+    ("mkEl('b',me?CRW.me():CRD.list[i].n),mkEl('span','Lv'+(me?S.hero.lv:CRW.lvOf(i)))", "mkEl('span','Lv'+(me?S.hero.lv:CRW.lvOf(i))),mkEl('b',me?CRW.me():CRD.list[i].n)"),
+    ("n:nm(p),d:`체력 ${hp40(p)}`,r:'Lv'+p.lv", "n:nm(p),d:`체력 ${hp40(p)}`,lv:p.lv"),
+    ("n:nm(u),d:`체력 ${hp40(u)}`,r:'Lv'+u.lv", "n:nm(u),d:`체력 ${hp40(u)}`,lv:u.lv"),
+    ("x.dataset.n=t;x.textContent=t;x.append(mkEl('small',r.d||'')", "x.dataset.n=t;x.textContent=(r.lv?'Lv'+r.lv+' ':'')+t;x.append(mkEl('small',r.d||'')"),
+    ("x.setAttribute('aria-label',[r.n,r.r,r.d]", "x.setAttribute('aria-label',[(r.lv?'Lv'+r.lv+' ':'')+r.n,r.r,r.d]"),
+    ("g.fillText(nm(u),x+9,y+17);g.textAlign='right';", "g.fillText('Lv'+u.lv+' '+nm(u),x+9,y+17);g.textAlign='right';"),
+    ("g.fillText('Lv'+u.lv+' · '+(u.hp>0?pct37(r):'0%'),x+bw-9,y+17);", "g.fillText(u.hp>0?pct37(r):'0%',x+bw-9,y+17);"),
+    ("mkEl('b',`${T.n} `),mkEl('small',`Lv${T.lv} · 권장", "mkEl('b',`Lv${T.lv} ${T.n} `),mkEl('small',`권장"),
+    ("c.append(f,mkEl('span',CRD.list[i].n),mkEl('small','Lv'+crLv(i)));", "c.append(f,mkEl('small','Lv'+crLv(i)),mkEl('span',CRD.list[i].n));"),
+    ("n=mkEl('span',CRD.list[i].n);n.append(mkEl('small','Lv'+crLv(i)));", "n=mkEl('span');n.append(mkEl('small','Lv'+crLv(i)+' '),CRD.list[i].n);"),
+    ("(CRW.fr&&CRW.fr(i)?'♥ ':'')+CRD.list[i].n);n.append(mkEl('small','Lv'+crLv(i)));", "CRW.fr&&CRW.fr(i)?'♥ ':'');n.append(mkEl('small','Lv'+crLv(i)+' '),CRD.list[i].n);"),
+    ("`${T.n} Lv${T.lv}`),'뒤로'", "`Lv${T.lv} ${T.n}`),'뒤로'"),
+    ("`${i+1}. ${i<=w?T.n:'???'} Lv${T.lv}${i<w?", "`${i+1}. Lv${T.lv} ${i<=w?T.n:'???'}${i<w?"),
+    ("log(`${n} Lv${p.lv} · 친밀도", "log(`Lv${p.lv} ${n} · 친밀도"),
+    ("${SP[id].n} Lv1을 펫으로 받았다", "Lv1 ${SP[id].n}${j(SP[id].n,'을','를')} 펫으로 받았다"),
+    ("`펫 ${shy?'S급 ':''}${SP[id].n} Lv1`", "`펫 ${shy?'S급 ':''}Lv1 ${SP[id].n}`"),
+    ("intro:`${T.n}${j(T.n,'이','가')} 승부를 걸어왔다! (펫 ${foes.length}마리 · Lv${T.lv})`", "intro:`Lv${T.lv} ${T.n}${j(T.n,'이','가')} 승부를 걸어왔다! (펫 ${foes.length}마리)`"),
+    # 들판 아래 단추의 차례 (0-125): 왼쪽부터 캐릭터, 펫, 가방, 상호작용, 도감
+    ("#a3{right:0;bottom:0}#b2{right:60px;bottom:0}#b1{right:120px;bottom:0}#b0{right:180px;bottom:0}", "#a3{right:60px;bottom:0}#b2{right:180px;bottom:0}#b1{right:120px;bottom:0}#b0{right:240px;bottom:0}"),
+    ("b.id='b3';b.style.cssText='right:240px;bottom:0'", "b.id='b3';b.style.cssText='right:0;bottom:0'"),
+    ("mapNight37(tm,()=>L.sort(", "NM24.f();mapNight37(tm,()=>L.sort("),
+    ("crTag=(a,cx0,Y0)=>crZ(cx0,Y0,", "crTag=(a,cx0,Y0)=>crZ(cx0,Y0+NM24.y(CRD.list[a.i].n,cx0,Y0),"),
+]:
+    one(a, b)
+s = lvfirst(s)
 
 s = elem_text(s)
 open(dst, 'w', encoding='utf8').write(s)

@@ -29,7 +29,7 @@ module.exports=async(ev,p,W)=>{const bad=[],ck=(n,v,x='')=>{console.log(v?'  좋
   await ev(()=>{window.__say=0});await go({n:1,hp:.01,o:{}});await done()}
  if(ON('down')){
   await go({cr:[8,4],hp:2,auto:1});await cmd(8);await W(1200);await ev(()=>{S.hero.hp=0;bx(S.hero).dt=now();B.man=0});await W(1500);await sh('lie');ck('단추가 없다',await ev(()=>!$('gv47')&&![...document.querySelectorAll('#ui button')].some(b=>/마을로 돌아가기/.test(b.textContent)&&b.offsetWidth)));
-  const r=await done();ck('파티가 이기면 끝난다, 체력 1, 자동 꺼짐',r[0]=='win'&&r[1]==1&&!r[5],r);ck('나는 경험치가 없고 「쓰러짐」',await ev(()=>{const q=__x.find(x=>Array.isArray(x)),t=__x.find(x=>typeof x=='string')||'';return q[0][1]===0&&/쓰러짐/.test(t)}),await ev(()=>__x));
+  const r=await done();ck('파티가 이기면 끝난다, 체력 1, 자동 꺼짐',r[0]=='win'&&r[1]==1&&!r[5],r);ck('나는 경험치가 없고 「쓰러짐」',await ev(()=>{const q=__x.find(x=>Array.isArray(x)),t=__x.filter(x=>typeof x=='string').join(' ');return q[0][1]===0&&/쓰러짐/.test(t)}),await ev(()=>__x));
   // 서로 거의 못 다치는 싸움도 끝난다
   for(const[n,hp,atk]of[['짐승이 아주 질기고 약할 때',60,.001],['짐승이 질기고 셀 때',60,1.2]]){await go({cr:[8],hp,atk,n:2,auto:1});await cmd(8);await W(600);await ev(()=>{S.hero.hp=0;bx(S.hero).dt=now();for(const p of B.pets)p.hp=0;S.bs=2});const t=Date.now();let rd=0;for(let i=0;i<4000&&await ev(()=>window.__r==null);i++){rd=await ev(()=>B?B.round:0)||rd;await ev(()=>{if(resShut)resShut(1)});await W(50)}ck(`갇히지 않는다(${n})`,await ev(()=>window.__r!=null),[await ev(()=>__r),rd+'차례',Math.round((Date.now()-t)/1000)+'초']);await ev(()=>{S.bs=1});await done()}}
  if(ON('xp')){

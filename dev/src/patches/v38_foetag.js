@@ -12,3 +12,13 @@ function foeTags(){const A=B.foes.filter(u=>u.hp>0),bz=bZ(),x0=bX(),y0=bY(),s=cv
   const y=b.y+(B.boss?26:20),r=[b.x-w[1]/2,y,w[1]];if(pr&&(y-fs-250)*bz+y0<pr[1])r[0]=Math.min(r[0],360+(pr[0]-5-x0)/bz-w[1]);r[0]=Math.max(r[0],360+(6-x0)/bz);for(let i=0;i<4&&P.some(q=>r[0]<q[0]+q[2]+3&&q[0]<r[0]+r[2]+3&&Math.abs(r[1]-q[1])<lh);i++)r[1]+=lh;P.push(r);M.set(u,[a,n,...r,w[0],fs])}
  FTG40.k=k;return FTG40.m=M}
 function foeTag(u){if(u.hp<=0||B.opt&&B.opt.giant)return;const q=foeTags().get(u);if(!q)return;const[a,n,x,y,w,aw,fs]=q;g.font=`${fs}px ${FONT}`;g.textAlign='left';g.lineJoin='round';g.lineWidth=3.5;g.strokeStyle='rgba(30,16,8,.92)';g.strokeText(a+n,x,y);g.fillStyle='#ffe9a8';g.fillText(a,x,y);g.fillStyle='#fffaf0';g.fillText(n,x+aw,y);g.textAlign='center'}
+/* ---------- 들판의 겹치는 이름표 ---------- (2027-01-03 사용자, 추가할 일 0-124)
+   「다크팽 Lv100랩터 Lv100」처럼 가까이 선 둘의 이름이 이어져 읽히지 않게, 먼저 그린 이름에 닿으면 한 줄 위(막혔으면 아래)로 비킨다. 그 화면에 그린 이름끼리만 견주고, 옮길 때는 미끄러지듯 움직인다
+   NM24.f() 한 장면의 시작(apply26 이 들판 그리기 앞에서 부른다), NM24.y(글, x, y) 비킬 만큼 */
+const NM24={r:[],s:new Map,w:new Map,n:new Map,d:new Set,t:0,dt:16,
+ f(){const t=performance.now();this.dt=Math.min(60,t-this.t);this.t=t;this.r.length=0;this.n.clear();this.d.clear();if(this.s.size>160)this.s.clear();if(this.w.size>400)this.w.clear()},
+ y(t,x,y){if(!t||B||this.d.has(t+'|'+x+'|'+y))return 0;const z=lbZ();let w=this.w.get(t);if(!w){const f=g.font;g.font='13px '+FONT;w=g.measureText(t).width;g.font=f;if(w>0)this.w.set(t,w)}w*=z;const k=(this.n.get(t)||0)+1,key=t+'#'+k,l=15*z;this.n.set(t,k);let s=this.s.get(key);if(!s)this.s.set(key,s={o:null,a:0});
+  const hit=(o,m)=>this.r.some(q=>Math.abs(q[0]-x)<(q[2]+w)/2+m&&Math.abs(q[1]-y-o)<l*.9);let a=0;if(hit(0,s.a?10:5)){a=s.a&&!hit(s.a*l,2)?s.a:[-1,1,-2,2].find(v=>!hit(v*l,4))||0}s.a=a;const o=a*l;s.o=s.o==null||reduce?o:s.o+(o-s.o)*Math.min(1,this.dt/90);if(Math.abs(s.o-o)<.3)s.o=o;this.r.push([x,y+o,w]);this.d.add(t+'|'+x+'|'+(y+s.o));return s.o}};
+{const l0=label;label=function(c,t,x,y){return l0(c,t,x,c===g&&mode!='menu'?y+NM24.y(t,x,y):y)}}
+// 파티 칸, 초대, 결투 순위: 레벨이 이름 앞에
+{const e=mkEl('style');e.textContent=`#cr38 .cp{grid-template-columns:20px auto minmax(0,1fr);gap:5px}#win .rr{grid-template-columns:34px 38px minmax(0,1fr)}#win .hu small{margin:0 3px 0 0}#win .rr .rt,#win .tx small{margin-left:0}`;document.head.append(e)}
