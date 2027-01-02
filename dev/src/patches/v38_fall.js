@@ -1,7 +1,7 @@
 /* ---------- 쓰러진 뒤 (2027-01-02 사용자, 추가할 일 0-45, 0-47~0-50) ----------
    1. 쓰러진 펫은 사라지지 않고 누워 있는다: 내 펫, 파티원의 펫, 겨루는 사냥꾼의 펫, 탔다가 쓰러진 펫. 서 있는 것들보다 먼저(뒤에) 그린다. 야생 짐승은 전처럼 사라진다.
       react.png 의 death 가 있으면 마지막 칸, 없으면(직접 넣은 그림) 게임에서 옆으로 눕혀 보인다. 자리에 누가 서면 한 걸음 비켜 눕는다
-   2. 내가 쓰러져도 서 있는 파티원이 있으면 전투가 이어진다(on47). 이기면 체력 1로 일어나고 자동은 꺼진다. 기다리는 동안 「마을로 돌아가기」 하나만 보인다
+   2. 내가 쓰러져도 서 있는 파티원이 있으면 전투가 이어진다(on47). 이기면 체력 1로 일어나고 자동은 꺼진다. 나는 누워서 기다리기만 한다(「마을로 돌아가기」 단추는 01-02 에 뺐다, 0-55)
    3. 아주 세게 맞아 쓰러지면 멀리 날아간다. 견주는 값은 V38.fly43(최대 체력의 몇 배를 한 번에 맞았나). 날아간 펫은 전투 뒤 대기(p.rst)로 있고 사용자가 「전투에 내보내기」를 눌러야 다시 나선다
       보스, 이야기 싸움의 짐승은 날아가지 않는다. 처음 배우는 동안(첫 중간 보스 전)은 아무도 날아가지 않는다
    4. 되살리기는 아직 없다. 나중에 넣을 때 FL45.up(누구, 체력) 을 부른다. 검사에서만 부른다
@@ -40,13 +40,11 @@ const FL45=window.FL45=(()=>{const V=V38.fly43,GO={out:new Set,dn:0};
   if(k<1){const q=1-(1-k)*(1-k),x=f.x+(f.x1-f.x)*q,y=f.y-h/2+(f.y1-f.y+h/2)*q-Math.sin(k*Math.PI)*26,s=1-.62*k;g.save();g.translate(x,y);g.rotate(f.d*k*Math.PI*(f.ms>700?5:4));g.scale(s,s);g.translate(0,h/2);const a=CA;CA=null;if(u.hero||u.id=='h38'){if(!(window.DN40&&DN40.pic(g,u,foe(u))))u.hero?person(g,0,0,3,0,u.pal||PAL,false,HS,false,-1):mon(g,u.id,0,0,1.25,1,0)}else{if(window.PACT&&PACT(u.id,'hit')){CA='hit';CAT=0}mon(g,u.id,0,0,1.25,-f.d,0,false,false,f.d>0)}CA=a;g.restore()}
   else star(f.sx,f.y1,(e-f.ms)/360)};
  // 내가 쓰러진 채로 이어지나: 서 있는 파티원(사람)이 있고, 날아가지 않았고, 그만두지 않았다
- const on47=()=>!!(B&&S.hero.hp<=0&&!B.gv47&&!flown(S.hero)&&B.ex.some(e=>e.u.hp>0));
- const btn47=()=>{let b=$('gv47');const on=on47();if(!on){if(b)b.remove();return}GO.dn=1;if(b)return;b=mkEl('button','마을로 돌아가기');b.id='gv47';b.type='button';b.onclick=()=>{if(!B)return;snd('tap');B.gv47=1;b.remove()};$('ui').append(b)};
- {const e=mkEl('style');e.textContent=`#ui #gv47{position:absolute;z-index:6;right:calc(var(--sr) + 8px);top:calc(var(--st) + 8px);width:auto;min-width:172px;min-height:54px;margin:0;font:400 18px 'Jua',sans-serif;pointer-events:auto}`;document.head.append(e)}
+ const on47=()=>!!(B&&S.hero.hp<=0&&!flown(S.hero)&&B.ex.some(e=>e.u.hp>0));
  return{V,GO,flown,down,on47,mark,own,learned,
   tx:t=>`${nm(t)}${j(nm(t),'이','가')} ${flown(t)?'멀리 날아갔다!':'쓰러졌다.'}`,
   us(a){scan();for(let i=a.length-1;i>=0;i--){const u=a[i];if(flown(u)||u.hp<=0&&L().some(q=>q.u==u))a.splice(i,1)}},
-  under(tm){for(const q of L())lie(q,tm)},over(tm){for(const[u,f]of F())fly(u,f,tm);btn47()},
+  under(tm){for(const q of L())lie(q,tm)},over(tm){for(const[u,f]of F())fly(u,f,tm);if(!GO.dn&&on47())GO.dn=1},
   // 누운 나를 보여 주거나 날아가는 것을 다 보여 준다
   async wait(u){const f=B&&B.fl45&&B.fl45.get(u);if(!f)return window.DN40&&DN40.wait(u);for(let i=0;i<40&&now()<f.t0+f.ms+380;i++)await sleep(50)},
   up(u,hp){if(!B||flown(u)||u.hp>0||!(hp>0))return false;u.hp=Math.min(st(u).mhp,Math.round(hp));B.ly45=L().filter(q=>q.u!=u);const b=bx(u);b.dt=0;b.fl=-1e9;if(S.pets.includes(u)&&u!=B.rp&&!B.pets.includes(u)&&B.pets.length<B.pmax){B.pets.push(u);place()}hud();return true}}})();
@@ -57,6 +55,6 @@ function flyHp(t,dm){const hp=Math.max(bMercy(t),t.hp-dm);if(hp<=0)FL45.mark(t,d
 const rest45=()=>!!(S&&S.pets&&S.pets.some(p=>p.rst)&&!S.pets.some(p=>p.fgt));
 {const h0=hud;hud=function(){if(S&&S.pets&&!B){const r=S.ride&&S.pets[S.act];if(r&&r.rst)delete r.rst;if(S.pets.some(p=>p.fgt))for(const p of S.pets)if(p.rst)delete p.rst}const v=h0.apply(this,arguments);if(S&&S.fl&&!B){const b=$('b2');if(b){let d=b.querySelector('.rs45');const on=rest45()&&!S.fl.rs45;if(on&&!d){d=mkEl('i',null,'rdot rs45');b.append(d)}if(d)d.hidden=!on}}return v}}
 {const p0=petMenu;petMenu=function(){if(rest45()){S.fl.rs45=1;const d=document.querySelector('#b2 .rs45');if(d)d.hidden=true}return p0.apply(this,arguments)}}
-{const b0=battle;battle=async function(f,b,o={}){const G=FL45.GO;G.out.clear();G.dn=0;const r=await b0(f,b,o),e=$('gv47');if(e)e.remove();if(o.test)return r;let off=r=='win'&&G.dn;const T=[];
+{const b0=battle;battle=async function(f,b,o={}){const G=FL45.GO;G.out.clear();G.dn=0;const r=await b0(f,b,o);if(o.test)return r;let off=r=='win'&&G.dn;const T=[];
   for(const p of G.out){if(!S.pets.includes(p))continue;const was=p.fgt||!S.pets.some(q=>q.fgt)&&S.pets[S.act]==p;if(was){delete p.fgt;p.rst=1;delete S.fl.rs45;off=1}T.push(`${nm(p)}${j(nm(p),'이','가')} 멀리 날아갔다가 돌아왔다.${was?' 지금은 대기 중이다.':''}`)}G.out.clear();
   if(off)SV40.off();if(T.length){hud();save();setTimeout(()=>toast(T.join('\n'),3200),r=='lose'?2600:700)}return r}}

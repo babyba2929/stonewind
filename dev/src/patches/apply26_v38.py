@@ -310,7 +310,7 @@ rep("return aqLv(13,'타오름과 싸우기')||", "return aqLv(12,'타오름과 
 # ---- 새 구획 ----
 MARK = '/* ---------- 시작 ---------- */'
 assert s.count(MARK) == 1
-MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_store.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_team.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_new.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_result.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_cut.js', 'v38_boot.js', 'v38_slice.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_dodge.js', 'v38_over.js', 'v38_party.js', 'v38_life.js', 'v38_tribe.js', 'v38_fire.js', 'v38_water.js', 'v38_earth.js', 'v38_wind.js', 'v38_fland.js', 'v38_fire2.js', 'v38_wland.js', 'v38_wind2.js', 'v38_eland.js', 'v38_earth2.js', 'v38_sea.js', 'v38_water2.js', 'v38_days.js', 'v38_pass.js', 'v38_wind3.js', 'v38_band.js', 'v38_earth3.js', 'v38_isle.js', 'v38_water3.js', 'v38_arena.js', 'v38_fire3.js', 'v38_guest.js', 'v38_down.js', 'v38_again.js', 'v38_ring.js', 'v38_guide.js', 'v38_exit.js', 'v38_gear.js', 'v38_drop.js', 'v38_talk.js', 'v38_dlg.js', 'v38_learn.js', 'v38_cmd.js', 'v38_noauto.js', 'v38_foetag.js', 'v38_each.js', 'v38_elm.js', 'v38_statue.js', 'v38_pty.js', 'v38_fall.js', 'v38_ios.js', 'v38_wall.js', 'v38_ore.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
+MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_store.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_team.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_new.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_result.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_cut.js', 'v38_boot.js', 'v38_slice.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_dodge.js', 'v38_over.js', 'v38_party.js', 'v38_life.js', 'v38_tribe.js', 'v38_fire.js', 'v38_water.js', 'v38_earth.js', 'v38_wind.js', 'v38_fland.js', 'v38_fire2.js', 'v38_wland.js', 'v38_wind2.js', 'v38_eland.js', 'v38_earth2.js', 'v38_sea.js', 'v38_water2.js', 'v38_days.js', 'v38_pass.js', 'v38_wind3.js', 'v38_band.js', 'v38_earth3.js', 'v38_isle.js', 'v38_water3.js', 'v38_arena.js', 'v38_fire3.js', 'v38_guest.js', 'v38_down.js', 'v38_again.js', 'v38_ring.js', 'v38_guide.js', 'v38_exit.js', 'v38_gear.js', 'v38_drop.js', 'v38_talk.js', 'v38_dlg.js', 'v38_learn.js', 'v38_cmd.js', 'v38_noauto.js', 'v38_foetag.js', 'v38_each.js', 'v38_elm.js', 'v38_statue.js', 'v38_pty.js', 'v38_fall.js', 'v38_ios.js', 'v38_calm.js', 'v38_pm.js', 'v38_wall.js', 'v38_ore.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
 s = s.replace(MARK, '\n\n'.join(open(os.path.join(HERE, f), encoding='utf8').read().rstrip('\n') for f in MODS) + '\n\n' + MARK)
 _k = s.count('t.hp=Math.max(0,t.hp-'); assert _k >= 4, _k; s = s.replace('t.hp=Math.max(0,t.hp-', 't.hp=Math.max(bMercy(t),t.hp-'); print('포획 보호 자리', _k)
 # ---- 펫 이름과 용어 통일: 만들어진 글 전체에 마지막으로 (tools/text/words38.py) ----
@@ -669,6 +669,41 @@ one("label(g,u.name,b.x,b.y-74)", "label(g,u.name,b.x,b.y-(B.ex.length>=3&&!(u.r
 one("d[i]=Math.random()*2-1;setInterval(sched,120)}", "d[i]=Math.random()*2-1;if(!window.schd40)window.schd40=setInterval(sched,120)}")
 one("if(!C)return;try{AC=new C()}", "if(!C)return;sndKind();try{AC=new C()}")
 one("const setSnd=()=>{try{localStorage", "const setSnd=()=>{sndKind();try{localStorage")
+# 들판을 걷다가 스톤을 줍지 않는다(01-02 사용자, 추가할 일 0-54). 그 몫은 아무 일도 없고 나머지의 확률은 그대로다
+one("if(r<.5){const n=ri(4,10)+lv*2;S.sh+=n;toast(`${inC2()&&S.map!='steam'?'눈 속':'풀숲'}에서 스톤 ${n}개를 주웠다.`);hud()}", "if(r<.5)return;")
+
+# 전투 화면 비우기 (01-02 사용자, 추가할 일 0-55 ~ 0-59. v38_calm.js)
+one("bt=H*(W<600?.3:.165)", "bt=H*(W<600?.3:B&&B.ex&&B.ex.length>=3?.02:.165)")
+one("BARS.push(()=>label(g,u.name,", "0&&BARS.push(()=>label(g,u.name,")
+one("if(!jo[0]&&!jo[1])BARS.push(()=>{bBar(u,b,foe,s)});", "if(!jo[0]&&!jo[1]&&(foe||u.hp>0))BARS.push(()=>{bBar(u,b,foe,s)});")
+one("if(!foe){const t=u.hp+' / '+s.mhp;g.font='bold 10px '+FONT;", "if(!foe){const pn=u.hero&&u!==S.hero&&u.name,t=pn||u.hp+' / '+s.mhp;g.font=pn?Math.round(Math.min(13,Math.max(11,10.5/bZ()))*10)/10+'px '+FONT:'bold 10px '+FONT;")
+one("ty=rd?top+bh/2+3.5:top+bh+10+k4;", "ty=rd?top+bh/2+3.5:top+bh+(pn?11.5:10)+k4;")
+one("await talk([FL45.flown(hero)?'멀리 날아가 버렸다…':'눈앞이 캄캄해졌다…'])}healAll()}", "SV40.fly=FL45.flown(hero);await QT56.brief(SV40.fly?'멀리 날아가 버렸다…':'눈앞이 캄캄해졌다…')}if(SV40.fell(opt)&&!SV40.fly)SV40.up();else healAll()}")
+one("if(AUTO.on){AUTO.n++;AUTO.xp+=(B.kx&&B.kx.get(hero))||0;", "if(AUTO.on){AUTO.n++;AUTO.xp+=dn57(hero)?0:(B.kx&&B.kx.get(hero))||0;")
+# 쓰러진 쪽은 경험치 자리에 「쓰러짐」
+one("for(const[n,x,u]of o.xs||[]){const up=", "for(const[n,x,u]of o.xs||[]){if(u&&B&&dn57(u)){X.push([n,'쓰러짐','x dn']);continue}const up=")
+# 글로만 알 수 있는 것(보스가 기를 모으는 것, 보스의 말, 끊김)은 위쪽 한 줄로 보인다
+one("await msg(ph.msg,1300)", "QT56.say(ph.msg,2000);await msg(ph.msg,1300)")
+one("return msg(`${nm(u)}${j(nm(u),'이','가')} ${s.charge}`,1000)", "{const t=`${nm(u)}${j(nm(u),'이','가')} ${s.charge}`;QT56.say(t,2000);return msg(t,1000)}")
+one("await msg(f.say,1500)}", "QT56.say(f.say,2200);await msg(f.say,1500)}")
+one("return msg(`몰아친 공격에 ${nm(u)}의", "QT56.say(`몰아친 공격에 「${n}」${j(n,'이','가')} 끊겼다!`,1800);return msg(`몰아친 공격에 ${nm(u)}의")
+one("await msg('타오름의 몸에서 불길이 솟구친다! 공격이 더 거세졌다. 방어와 약초를 아끼지 말자.',1500)", "QT56.say('타오름의 불길이 솟구친다! 공격이 더 거세졌다',2200);await msg('타오름의 몸에서 불길이 솟구친다! 공격이 더 거세졌다. 방어와 약초를 아끼지 말자.',1500)")
+
+one("const rd=u==S.hero&&B.rp,tx=rd?x+bw+3:b.x,", "const rd=u==S.hero&&B.rp,rm59=rd&&on59(),tx=rm59?b.x:rd?x+bw+3:b.x,")
+one("g.textAlign=rd?'left':'center';if(rd)", "g.textAlign=rd&&!rm59?'left':'center';if(rd)")
+one("g.textAlign='left';g.lineWidth=3;g.strokeStyle='#2b1a10';g.fillStyle='#ffe9b8';g.strokeText(t,x+bw+3,y+bh/2+3.5);g.fillText(t,x+bw+3,y+bh/2+3.5);", "const r59=on59(),X59=r59?b.x:x+bw+3;g.textAlign=r59?'center':'left';g.lineWidth=3;g.strokeStyle='#2b1a10';g.fillStyle='#ffe9b8';g.strokeText(t,X59,y+bh/2+3.5);g.fillText(t,X59,y+bh/2+3.5);")
+one("async function gang(us,t){const d=st(t),gd=bx(t).guard,av=ggAvg(us),ps=us.map(u=>{const a=st(u),", "async function gang(us,t){const d=st(t),gd=bx(t).guard,av=ggAvg(us),l55=late55(),ps=us.map(u=>{const a=st(u),")
+one("let dm=Math.max(1,Math.round((a.atk*e-d.def*.4)*rnd(.9,1.1)*(1+((window.V35||{}).gangBonus||0)", "let dm=Math.max(1,Math.round((a.atk*l55*e-d.def*.4)*rnd(.9,1.1)*(1+((window.V35||{}).gangBonus||0)")
+
+# 중요한 싸움은 몇 명이 가나 (01-02 사용자, 추가할 일 0-60. v38_pm.js)
+one("battle=async function(foes,boss,opt={}){const P=S.fl?crS().ps:[],on=", "battle=async function(foes,boss,opt={}){const P=S.fl?await PM60.who(crS().ps,foes,boss,opt):[];if(!P){mode='map';ui();return'run'}const on=")
+one("hp:((f.t&&f.t.hp)||1)*crBoss(P.length)}", "hp:((f.t&&f.t.hp)||1)*crBoss(P.length)*(window.ptEase?ptEase(foes,boss,opt):1)}")
+one("...(top?{id:'event',bp:twBp(G.lv),bz:1.8,onWin:async()=>{}}:{})", "...(top?{id:'event',bp:twBp(G.lv),bz:1.8,onWin:async()=>{}}:{id:'event'})")
+one("const i=await choose([w?'다시 도전한다':'전투하기','취소']);if(i==0)await bossFight(id)", "const c60=choose([w?'다시 도전한다':'전투하기','취소']);pmHead(V38.pm[id]||5);if(await c60==0)await bossFight(id)")
+one("label(g,n.n,cx,cy-n.lh)}})}", "label(g,n.n,cx,cy-n.lh);PM60.tag(g,n,cx,cy-n.lh)}})}")
+one("label(g,n.n,cx,cy-(n.mon?n.lh||96:", "if(n.mon)PM60.tag(g,n,cx,cy-(n.lh||96));label(g,n.n,cx,cy-(n.mon?n.lh||96:")
+one("h.append(mkEl('span',cur.t));if(cur.c)", "h.append(mkEl('span',cur.t));{const c=cur.k=='main'&&PM60.chipQ(PM60.cur());if(c)h.firstChild.append(c)}if(cur.c)")
+one("if(n&&r=='win'&&!(o&&o.test)){S.fl.gdp=1;save()}", "if(n&&PM60.n&&r=='win'&&!(o&&o.test)){S.fl.gdp=1;save()}")
 
 s = elem_text(s)
 open(dst, 'w', encoding='utf8').write(s)

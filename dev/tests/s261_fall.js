@@ -2,7 +2,7 @@
 const L=require('./story_lib.js');
 module.exports=async(ev,p,W)=>{const bad=[],ck=(n,v,x='')=>{console.log(v?'  좋음':'  나쁨',n,x===''?'':JSON.stringify(x));if(!v)bad.push(n)},sh=n=>p.screenshot({path:`/tmp/sw/fl_${n}.png`}),ON=k=>!process.env.ONLY||process.env.ONLY.includes(k);
  await L.start(ev,W,{k:'a',i:3,lv:34,wep:'moonblade',arm:'galeplate'});
- await ev(()=>{for(const q of GD39.L2.p)S.fl.gd[q]=1;window.__t=[];const t0=toast;toast=function(m){__t.push(m);return t0.apply(this,arguments)};window.__log=[];const m0=msg;msg=function(s,ms){__log.push(s);return m0(s,ms)};const k0=talk;talk=function(l){__log.push(...l);return k0(l)};S.sh=5000});
+ await ev(()=>{for(const q of GD39.L2.p)S.fl.gd[q]=1;window.__t=[];const t0=toast;toast=function(m){__t.push(m);return t0.apply(this,arguments)};window.__log=[];const m0=msg;msg=function(s,ms){__log.push(s);return m0(s,ms)};const k0=talk;talk=function(l){__log.push(...l);return k0(l)};const q0=QT56.brief;QT56.brief=function(t,...a){__log.push(t);return q0(t,...a)};S.sh=5000});
  const go=(o={})=>ev(o=>{const Q={n:3,hp:8,atk:.05,id:'mungsil_w',cr:[],pets:['neukdae_f','mungsil_a'],o:{},...o};S.pets=Q.pets.map(k=>mk(k,34));if(S.pets[0])S.pets[0].fgt=1;S.fl.rl={g:3,t:9};S.ride=!!Q.ride;S.act=Q.ride?1:0;S.fl.cr={ps:Q.cr.map(i=>[i,0,400,0,99]),d:Math.floor(Date.now()/864e5)};hud();healAll();S.ao.bt=Q.auto?1:0;__log.length=__t.length=0;const f=[];for(let i=0;i<Q.n;i++){const m=mk(Q.id,30);m.w=1;m.t={hp:Q.hp,atk:Q.atk};m.hp=st(m).mhp;f.push(m)}window.__r=null;battle(f,!!Q.boss,Q.o).then(r=>window.__r=r)},o),
   cmd=async(k=300)=>{for(let i=0;i<k;i++){if(await ev(()=>!!(B&&pending&&pending.classList.contains('cmd'))))return 1;if(await ev(()=>!B))return 0;await ev(()=>{if(resShut)resShut(1)});await W(60)}return 0},
   turn=async(n=1)=>{const r=await ev(()=>B?B.round:0);for(let i=0;i<500&&await ev(([r,n])=>!!B&&B.round<r+n,[r,n]);i++){await L.hand(ev);await W(50)}},
@@ -20,14 +20,12 @@ module.exports=async(ev,p,W)=>{const bad=[],ck=(n,v,x='')=>{console.log(v?'  좋
   for(const k of['wyvern','ruby_frill','ruby_cragdragon','mammoth']){await go({pets:[k]});await cmd();await ev(()=>{B.pets[0].hp=0;bx(B.pets[0]).dt=now()});await W(1900);await sh('pic_'+k);await quit()}}
  if(ON('go')){
   // 파티가 이긴다
-  await go({cr:[8,4],auto:1,hp:2});await cmd(8);await W(1500);await ev(()=>{S.hero.hp=0;bx(S.hero).dt=now();B.man=0});for(let i=0;i<60&&!await ev(()=>!!$('gv47'));i++)await W(50);await sh('go1');ck('「마을로 돌아가기」가 보이고 명령은 없다',await ev(()=>!!$('gv47')&&!(pending&&pending.classList.contains('cmd'))));
-  const t0=Date.now(),r=await quit(0);ck('파티가 이기면 이긴 것, 체력 1, 그 자리, 자동은 꺼진다',r[0]=='win'&&r[1]==1&&!r[3]&&!r[4],r);ck('단추가 사라진다',await ev(()=>!$('gv47')));ck('캄캄해졌다고 하지 않는다',!await ev(()=>__log.some(s=>/캄캄/.test(s))));
+  await go({cr:[8,4],auto:1,hp:2});await cmd(8);await W(1500);await ev(()=>{S.hero.hp=0;bx(S.hero).dt=now();B.man=0});await W(1500);await sh('go1');ck('단추도 명령도 없이 누워 있다',await ev(()=>!$('gv47')&&!(pending&&pending.classList.contains('cmd'))));
+  const t0=Date.now(),r=await quit(0);ck('파티가 이기면 이긴 것, 체력 1, 그 자리, 자동은 꺼진다',r[0]=='win'&&r[1]==1&&!r[3]&&!r[4],r);ck('캄캄해졌다고 하지 않는다',!await ev(()=>__log.some(s=>/캄캄/.test(s))));
   // 손으로 하던 중에도 펫이 저절로 친다
   await go({cr:[8],hp:3});await cmd();await ev(()=>{const b=pending.children[2];S.hero.hp=1;for(const f of B.foes)f.t={...f.t,atk:3}});await turn();await ev(()=>{for(const f of B?B.foes:[])f.t={...f.t,atk:.01}});const hp0=await ev(()=>B&&S.hero.hp);if(hp0)await ev(()=>{S.hero.hp=0});await turn(2);ck('내가 누운 뒤에도 차례가 이어진다(수동)',await ev(()=>!B||B.round>2),await ev(()=>B&&[B.round,S.hero.hp]));await sh('go2');
   // 되살아나면 다시 명령
-  if(await ev(()=>!!B)){await ev(()=>FL45.up(S.hero,50));ck('체력을 주면 다음 차례부터 명령을 받는다',await cmd()==1&&await ev(()=>!$('gv47')));}await quit();
-  // 마을로 돌아가기
-  await go({cr:[8],hp:30});await cmd();await ev(()=>{S.hero.hp=0;const b=[...pending.children].find(b=>/방어/.test(b.textContent));b.click()});for(let i=0;i<60&&!await ev(()=>!!$('gv47'));i++)await W(50);await ev(()=>$('gv47').click());const g=await quit(0);ck('누르면 진다',g[0]=='lose'&&await ev(()=>__log.some(s=>/캄캄/.test(s))),g);
+  if(await ev(()=>!!B)){await ev(()=>FL45.up(S.hero,50));ck('체력을 주면 다음 차례부터 명령을 받는다',await cmd()==1);}await quit();
   // 파티원이 모두 쓰러지면 진다(펫만 남아도)
   await go({cr:[8],hp:30});await cmd();await ev(()=>{S.hero.hp=0;B.ex[0].u.hp=0;const b=[...pending.children].find(b=>/방어/.test(b.textContent));b.click()});const q=await quit(0);ck('파티원이 모두 쓰러지면 진다',q[0]=='lose',q);
   await go({cr:[],hp:30});await cmd();await ev(()=>{S.hero.hp=0;const b=[...pending.children].find(b=>/방어/.test(b.textContent));b.click()});const s=await quit(0);ck('혼자면 전처럼 진다',s[0]=='lose',s)}
