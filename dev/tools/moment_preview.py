@@ -78,7 +78,7 @@ def rare(pet,S,name,g,label,c=(255,196,70)):
                 q=(e-j*.16)/.8
                 if 0<q<1:ring(o,F[0],F[1]-S*.1,S*(.4+q*1.5),(255,240,200),6,1-q)
             bits(o,F[0],F[1]-S*.3,e/1.1,26,(255,226,130),S*1.1,40,9)
-        if t>1.5:z=1+.6*max(0,1-(t-1.5)*6);a=cl((3.6-t)*3);txt(o,g,40,int(30*z),(255,214,110),a);txt(o,name,78,int(54*z),(255,255,255),a)
+        if t>1.5:z=1+.6*max(0,1-(t-1.5)*6);a=cl((3.6-t)*3);txt(o,g,24,int(56*z),c if c[2]>200 else (255,214,90),a);txt(o,name,104,int(32*z),(255,255,255),a)
         if sh:o2=Image.new('RGBA',o.size,BG);o2.paste(o,(0,int(sh*.7)));o=o2
         tag(o,label);out.append(o.convert('RGB').resize((780,480),3))
     return out
@@ -112,6 +112,6 @@ def save(fr,f,m):
 if __name__=='__main__':
     O=sys.argv[1].rstrip('/')+'/';m=Image.new('RGB',(2096,162*5));m.r=0
     save(capture('boar_gold',270,0,'안 될 때')+capture('boar_gold',270,1,'될 때'),O+'pet_capture_preview.gif',m)
-    save(rare('wyvern_blue',430,'블루와이번','★ 귀한 펫 ★','귀한 펫을 만났을 때'),O+'pet_meet_preview.gif',m)
+    save(rare('mammoth_red',430,'레드맘모스 Lv1','전설 펫 등장!','5등급: 전설')+rare('wyvern_blue',400,'블루와이번 Lv1','영웅 펫 등장!','4등급: 영웅',(186,120,255)),O+'pet_meet_preview.gif',m)
     save(evolve('pig_peach',190,'boar_brown',280,'피치피그','브라운보어','진화: 피치피그 → 브라운보어')+evolve('boltfang',330,'primelion',360,'썬더팽','킹레오','진화: 썬더팽 → 킹레오'),O+'pet_evolve_preview.gif',m)
     m.save('/tmp/moment.png')
