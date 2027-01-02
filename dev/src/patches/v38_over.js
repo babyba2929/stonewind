@@ -33,7 +33,7 @@ const ovSoil=(x,y,k,p)=>{const at=q=>{const m=Math.max(0,(q-p.w0)/(1-p.w0)),s=(p
  // 휩쓸고 지나가는 바람 한 줄기
  ovGust=(x,y,k,p)=>{const M=Math.sin(k*Math.PI),n=12;g.lineCap='round';for(const[c,w]of[['#f0b93a',6],['#fffbe6',2.5]]){g.globalAlpha=M*.9;g.strokeStyle=c;g.lineWidth=w*(1-k*.4);g.beginPath();for(let i=0;i<=n;i++){const q=i/n,s=(q-1)*p.r*(.8+k*.7)+(k*3.4-.45)*p.r,b=Math.sin(q*4.2+k*6)*p.up*q,X=x+p.dx*s-p.dy*b,Y=y+p.dy*s*.8+p.dx*b;i?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke()}};
 // 때린 쪽이 여럿이면 그 가운데 이기는 원소 하나
-const ovBy=f=>{const d=bSt(f.u).el;return(f.us||[f.by]).find(u=>u&&u!==f.u&&EL[bSt(u).el]&&EL[bSt(u).el].beats==d)};
+const ovBy=f=>{if(f.sm)return null;/* 다굴의 가운데 타격은 작은 불꽃만(0-126) */const d=bSt(f.u).el;return(f.us||[f.by]).find(u=>u&&u!==f.u&&EL[bSt(u).el]&&EL[bSt(u).el].beats==d)};
 function ovHit(f,tm){if(!B)return;const by=ovBy(f);if(!by)return;const n=bSt(by).el;f.ov=n;if(!jOn())return;const b=bx(f.u),a=bx(by),z=Math.min(1.7,(f.u.hero?1:SP[f.u.id].z)*(B.boss&&B.foes.includes(f.u)?1.8:1)),x=b.x,y=b.y-27*z,D=Math.hypot(b.x-a.x,b.y-a.y)||1,ux=(b.x-a.x)/D,uy=(b.y-a.y)/D,A=Math.atan2(uy,ux),C=OVN[n],P=JU.P;
  b.rx=(b.rx||0)*1.7;JU.sh={t0:tm,a:Math.max(JU.sh?JU.sh.a:0,7.5),d:Math.max(JU.sh?JU.sh.d:0,250)};JU.stop=Math.max(JU.stop,tm+85);snd(n);if(P.length>170)return;
  const fly=(k,q,v0,v1,sp,o)=>{for(let i=0;i<k;i++){const t=A+ovR(-sp,sp),v=ovR(v0,v1);P.push({f:q,x:x+ovR(-1,1)*(o.sx||7)*z,y:y+ovR(-1,1)*(o.sy||9)*z,vx:Math.cos(t)*v,vy:Math.sin(t)*v*.8-(o.up||0),g:o.g||0,t0:tm+(o.dl||0)+ovR(0,30),d:ovR(o.d0,o.d1),r:ovR(o.r0,o.r1)*z*1.2,c:o.c[i%o.c.length],a:ovR(0,6),w:ovR(-7,7),o:o.o||.7,q:[0,0,0,0,0,0].map(()=>ovR(.7,1.15))})}};
