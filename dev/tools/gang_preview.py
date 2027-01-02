@@ -22,8 +22,8 @@ for i,p in enumerate(('hero2','hero3','hero4','hero5','hero2')):OUR.append((p,(5
 for i,p in enumerate(('pig','boar','mam','boar','pig')):OUR.append((p,(440+i*112,560-i*62)))
 # 모이는 자리: 서 있던 모양을 그대로 줄여 상대 바로 앞에 한 덩어리로 뭉친다(겹쳐도 된다)
 mx=sum(h[0] for _,h in OUR)/10;my=sum(h[1] for _,h in OUR)/10
-SP=[(TG[0]+122+(h[0]-mx)*.26,TG[1]+62+(h[1]-my)*.3+(14 if i<5 else -8)) for i,(_,h) in enumerate(OUR)]
-ORD=[5,0,6,1,8,3,9,4,7,2]  # 펫 다음에 그 주인. 가운데의 큰 펫과 주인이 마지막
+SP=[(TG[0]+122+(h[0]-mx)*.15,TG[1]+62+(h[1]-my)*.17+(10 if i<5 else -6)) for i,(_,h) in enumerate(OUR)]
+ORD=[5,0,6,1,8,3,9,4,7,2]  # 순발력이 빠른 차례(견본에서는 아무렇게나 정한 것)
 DM=[41,96,118,104,121,99,38,102,236,329];N=10
 t0=.3;run=.42;t1=t0+run;rest=.16;gap=.19;lun=.13;back=.42
 HT=[t1+rest+lun+gap*i+(.12 if i==N-1 else 0) for i in range(N)];last=HT[-1];tk=last+.18;tf=tk+.5;tr=tf+.5;end=tr+.45;fr=[]
