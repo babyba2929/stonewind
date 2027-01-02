@@ -8,13 +8,14 @@
 const PB40={f:'f2a',a:'h2a',e:'d2a',w:'m29'},PK40=.85; // PK40: 함께 가면 늘어나는 체력(crBoss)을 이 보스에게만 덜어 준다. 권해서 데려왔는데 똑같이 힘들면 안 된다. 재는 것은 s258_ptrate
 if(window.LRN39&&CRD){const L=LRN39,on=()=>L.on()&&!window.GDOFF,has=k=>!!(S.fl.gd&&S.fl.gd[k]),kids=()=>CRW.ps().length,ENG=()=>ST40.at()||(S.fl.tr?ST40.home(S.fl.tr):null),no=()=>{const E=ENG();return E?S.fl[E.K]|0:-1},mark=k=>{(S.fl.gd=S.fl.gd||{})[k]=1};
  // 이 전투가 지금 이야기의 이름 있는 보스인가
- const bossQ=(f,b,o)=>{if(!b||!o||o.test)return null;const E=ENG(),Q=E&&E.Q&&E.Q(),u=[f].flat();return Q&&Q.ty=='boss'&&Q.b&&u.length==1&&(u[0].name||SP[u[0].id].n)==Q.b.n?Q:null},
+ const bossQ=(f,b,o)=>{if(!b||!o||o.test)return null;const E=ENG(),Q=E&&E.Q&&E.Q(),u=[f].flat();return Q&&Q.ty=='boss'&&Q.b&&!(Q.with&&Q.with.length)&&(Q.pm||5)>1/* 혼자 하거나 친구와 하는 싸움은 파티를 데려갈 수 없으니 권하지 않는다(0-60) */&&u.length==1&&(u[0].name||SP[u[0].id].n)==Q.b.n?Q:null},
  bigNo=()=>{const E=S.fl.tr&&ST40.home(S.fl.tr);return E?E.D.list.findIndex(q=>q.id==PB40[S.fl.tr]):-1},passed=()=>{if(ST40.at())return true;const E=S.fl.tr&&ST40.home(S.fl.tr),n=bigNo();return!!E&&n>=0&&(S.fl[E.K]|0)>n};
  const skip=()=>{mark('pwin');mark('out');L.ptOut()};
- {const b0=battle;battle=async function(f,b,o){const Q=on()?bossQ(f,b,o):null,n=Q?kids():0;if(Q&&n&&Q.id==PB40[S.fl.tr]&&f[0]&&f[0].t){f[0].t={...f[0].t,hp:(f[0].t.hp||1)*PK40};f[0].hp=st(f[0]).mhp}const r=await b0.apply(this,arguments);if(Q)try{const big=Q.id==PB40[S.fl.tr];
+ {const b0=battle;battle=async function(f,b,o){const Q=on()?bossQ(f,b,o):null,r=await b0.apply(this,arguments),n=Q?window.PM60?PM60.n:kids():0;if(Q)try{const big=Q.id==PB40[S.fl.tr];
    if(r=='lose'&&!has('inv')&&!S.fl.pty&&(big||passed())){S.fl.pty=1;S.fl.ptb0=Q.id}
    else if(r=='win'&&!has('inv')&&(big&&!S.fl.pty||S.fl.pty==1)){S.fl.pty=2;S.fl.ptb0=Q.id}
    else if(r=='win'&&S.fl.pty==1&&has('inv')&&!has('pwin')){if(n){S.fl.gdp=1;mark('pwin');const w=GD39.rw2.pwin;if(w)setTimeout(()=>{window.GOTX=1;try{rwd(w)}finally{window.GOTX=0}save()},0)}else skip()}save()}catch(e){console.warn('pty',e)}return r}}
+ window.ptEase=(f,b,o)=>{const Q=on()?bossQ(f,b,o):null;return Q&&Q.id==PB40[S.fl.tr]?PK40:1}; // 파티가 나올 때만 v38_crowd.js 가 묻는다
  L.ptYes=()=>on()&&S.fl.pty&&!has('inv')?S.fl.pty==1?'좋아요! 이번엔 꼭 잡아요.':'좋아요! 같이 가요.':'';
  L.ptStay=()=>on()&&S.fl.pty&&!has('out')?9999:0;L.ptOut=()=>{S.fl.ptb=1;if(S.fl.ptq==null)S.fl.ptq=no();save()};
  L.ptReq=()=>!!S.fl.pty&&has('out')&&S.fl.ptq!=null&&no()>S.fl.ptq&&kids()<CRD.party;
