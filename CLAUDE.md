@@ -15,7 +15,7 @@
 5. 사용자에게 무엇이 바뀌었는지, 확인하지 못한 것은 무엇인지 말한다. 받는 법: 게임 메뉴 → 「다시 시작 (새 판 받기)」.
 
 ## 꼭 지킬 것
-1. **직접 넣은 그림 18종은 건드리지 않는다.** 저장소 주인이 직접 넣고 관리한다. `ext/pets/` 의 아래 폴더와 `ext/resource-pack.user.json` 을 바꾸거나, 지우거나, 줄이거나, 묶거나, 색을 바꾸거나, 새 그림의 바탕이나 GPT 자료로 쓰지 않는다. `ext/baked/` 와 `ext/resource-pack.json` 에도 넣지 않는다. 게임 화면에서 코드로 움직여 보이는 것은 괜찮다. **랩터 다섯(`*_frill`)은 01-02 부터 새 그림 `ext/pets/raptor_*` 을 쓴다**(할 일 0-27. `ext/resource-pack.json` 에 같은 id 로 넣어 그쪽이 먼저다). 원래 폴더는 여전히 건드리지 않고, 기본 목록의 다섯 줄을 빼면 원래 그림으로 돌아간다.
+1. **직접 넣은 그림 18종은 건드리지 않는다.** 저장소 주인이 직접 넣고 관리한다. `ext/pets/` 의 아래 폴더와 `ext/resource-pack.user.json` 을 바꾸거나, 지우거나, 줄이거나, 묶거나, 색을 바꾸거나, 새 그림의 바탕이나 GPT 자료로 쓰지 않는다. `ext/baked/` 와 `ext/resource-pack.json` 에도 넣지 않는다. 게임 화면에서 코드로 움직여 보이는 것은 괜찮다. **랩터 다섯(`*_frill`)은 01-02 부터 새 그림 `ext/pets/raptor_*` 을 쓴다**(할 일 0-27. `ext/resource-pack.json` 에 같은 id 로 넣어 그쪽이 먼저다). 원래 폴더는 여전히 건드리지 않고, 기본 목록의 다섯 줄을 빼면 원래 그림으로 돌아간다. **맘모스·보어·피그·와이번도 01-03 부터 새 그림 `ext/pets/mammoth_*` `boar_*` `pig_*` `wyvern_*` 을 쓴다**(0-113, `dev/tools/art_v52/put.py`. 같은 법이다. `hold.py` 의 `NEWART` 에 적혀 있다).
    cerulean_frill, cinder_frill, gold_frill, ruby_frill, fern_frill, ruby_cragdragon, jade_cragdragon, silver_cragdragon, river_cragdragon, apricot_pig, spotted_pig, silver_pig, brownboar, goldboar, greenboar, horned_boar, wyvern, mammoth
 2. **하던 저장이 그대로 열려야 한다.** 펫 ID, 그림 ID와 경로, 저장 키(`stonewind-tribe-save-1`, `S` 의 이름)를 바꾸지 않는다.
 3. 시키지 않은 기능이나 데이터를 지우지 않는다. 만들지 않은 것을 만들었다고 하지 않는다. 있는지 모르면 코드를 찾아본다.

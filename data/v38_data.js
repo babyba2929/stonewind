@@ -18,7 +18,7 @@ window.V38={
     old 12월 26일 밤 전의 등급표. 그때 받은 탑승서로 타던 펫(타이거, 러너, 와이번)은 계속 탈 수 있다 (S.fl.rl.old) */
  ride:{tiers:[
   {n:'초급 탑승서',d:'레오, 라키오',need:{lv:10,q:3,rank:1},pets:['lion_green','lion_tawny','lion_red','lion_gold','dino_blue','dino_yellow','dino_brown','dino_red']},
-  {n:'중급 탑승서',d:'혼, 라노',need:{lv:60,rank:4,tok:4},pets:['tidehorn','jadehorn','emberhorn','silverhorn','river_cragdragon','jade_cragdragon','ruby_cragdragon','silver_cragdragon']},
+  {n:'중급 탑승서',d:'혼, 라노, 맘모스',need:{lv:60,rank:4,tok:4},pets:['tidehorn','jadehorn','emberhorn','silverhorn','river_cragdragon','jade_cragdragon','ruby_cragdragon','silver_cragdragon','mammoth_green','mammoth','mammoth_red','mammoth_gold']},
   {n:'고급 탑승서',d:'사신수',need:{lv:120,rank:5,rb:3,duel:1},pets:['hyeonmu','baekho','jujak','cheongryong']}],
   old:{sand:2,brook:2,flamecrest:2,wavecrest:2,wyvern:3}},
  /* ===== 펫 서열 (2026-12-26 정함. 새 펫을 만들 때도 지킨다) =====
@@ -358,8 +358,8 @@ window.V38.elems={
   ppul:[0,0,6,4],leaf:[7,0,0,3],pond:[0,10,0,0],vine:[7,0,0,3],swamp:[4,6,0,0],fang:[8,0,0,2],sand:[0,0,3,7],brook:[2,8,0,0],
   dusk:[0,0,9,1],ember:[0,0,10,0],rock:[10,0,0,0],coal:[0,0,6,4],lord:[0,0,10,0],lion_green:[7,3,0,0],lion_red:[0,0,9,1],lion_tawny:[6,0,0,4],
   lion_gold:[0,0,2,8],dino_red:[0,0,7,3],dino_blue:[3,7,0,0],dino_brown:[8,0,0,2],dino_yellow:[4,0,0,6],wavecrest:[0,8,2,0],flamecrest:[0,0,8,2],suncrest:[0,0,3,7],
-  ashcrest:[0,0,2,8],leafcrest:[8,0,0,2],emberhorn:[0,0,8,2],jadehorn:[6,4,0,0],silverhorn:[3,0,0,7],tidehorn:[3,7,0,0],apricot_pig:[0,0,6,4],wyvern:[0,0,10,0],
-  goldboar:[0,0,0,10],horned_boar:[0,0,0,10],greenboar:[10,0,0,0],mammoth:[7,3,0,0],spotted_pig:[0,0,0,10],silver_pig:[1,0,0,9],brownboar:[8,0,0,2],cerulean_frill:[0,8,2,0],
+  ashcrest:[0,0,2,8],leafcrest:[8,0,0,2],emberhorn:[0,0,8,2],jadehorn:[6,4,0,0],silverhorn:[3,0,0,7],tidehorn:[3,7,0,0],apricot_pig:[10,0,0,0],wyvern:[0,0,10,0],
+  goldboar:[0,0,0,10],horned_boar:[0,0,0,10],greenboar:[10,0,0,0],mammoth:[0,10,0,0],spotted_pig:[0,0,0,10],silver_pig:[0,10,0,0],brownboar:[8,0,0,2],cerulean_frill:[0,8,2,0],
   cinder_frill:[0,0,6,4],gold_frill:[0,0,3,7],ruby_frill:[0,0,8,2],fern_frill:[7,3,0,0],ruby_cragdragon:[0,0,9,1],jade_cragdragon:[6,4,0,0],silver_cragdragon:[2,0,0,8],river_cragdragon:[1,9,0,0],
   hyeonmu:[10,0,0,0],baekho:[0,10,0,0],jujak:[0,0,10,0],cheongryong:[0,0,0,10],ttungtti:[7,0,0,3],tongtong:[3,7,0,0],ppangppang:[0,0,3,7],mallang:[0,0,6,4],
   tosil:[0,6,4,0],snowbull:[2,0,0,8],frostleaf:[2,8,0,0],snowcrest:[0,0,3,7],snowbird:[3,7,0,0],frostmane:[0,7,3,0],frostneck:[3,7,0,0],icegator:[2,8,0,0],

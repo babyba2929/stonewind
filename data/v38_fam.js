@@ -28,5 +28,15 @@
  for(const k in F){const[n,r,z,s,g,cap,xp,sh,sk,dr,cry,ne,na]=F[k];for(const e in EL){const[el,ek,ds,dg,ea]=EL[e],id=k+'_'+e,pre={e:ne||'리프',w:'아쿠아',f:'파이어',a:na||'골드'}[e],R=x=>Math.round(x*100)/100;
   SPECIES.species.push({id,name:pre+n,element:el,elements:{[ek]:10},size:z,stats:{hp:s[0]+ds[0],atk:s[1]+ds[1],def:s[2]+ds[2],spd:Math.max(1,s[3]+ds[3])},growth:{hp:R(g[0]+dg[0]),atk:R(g[1]+dg[1]),def:R(g[2]+dg[2]),spd:R(g[3]+dg[3])},capture:cap,reward:{xp,shells:sh},skills:[{name:sk,kind:'one'}],ride:false,drops:[{item:dr[0],rate:dr[1]}],wild:[]});
   V.elems[id]=ea;A.rarity[id]=r;V.famOf[id]=k;V.famCry[id]=cry}}
+ /* 있던 펫의 새 빛깔 (01-03, 할 일 0-113): 맘모스와 와이번은 바탕(아이스맘모스, 레드와이번)에 위의 빛깔 차이(EL)만 더한다. 경험치, 포획, 희귀도, 성장률, 기술의 종류는 바탕과 같다. 레드피그는 다른 피그와 합이 같다
+    아직 들판에 나오지 않는다(wild 에 적지 않았다). 도감의 「받기 (시험)」으로만 받는다. 그림은 ext/pets/mammoth_green … (dev/tools/art_v52/put.py) */
+ const SS=SPECIES.species,BL=window.BALANCE&&BALANCE.species||{},T=V.tier,N2={
+  mammoth_green:['mammoth','e','그린맘모스','바위 발 구르기'],mammoth_red:['mammoth','f','레드맘모스','불꽃 발 구르기'],mammoth_gold:['mammoth','a','골드맘모스','회오리 발 구르기'],
+  wyvern_green:['wyvern','e','그린와이번','솔잎 비'],wyvern_blue:['wyvern','w','블루와이번','물보라 비'],wyvern_gold:['wyvern','a','골드와이번','돌풍 비'],
+  red_pig:['apricot_pig','f','레드피그','',{stats:[20,10,6,9],growth:[.98,1.07,1,1.01],capture:.46,reward:[12,8]}]};
+ for(const id in N2){const[b,e,n,s4,own]=N2[id],o=SS.find(s=>s.id==b);if(!o||SS.some(s=>s.id==id))continue;const q=BL[b]||{},[el,ek,ds,dg,ea]=EL[e],c=JSON.parse(JSON.stringify(o)),R=x=>Math.round(x*100)/100;
+  SS.push({...c,id,name:n,element:el,elements:{[ek]:10},skills:c.skills.map(k=>({...k,name:k.name.replace(c.name,n)})),wild:[]});
+  BL[id]=own||{...q,stats:q.stats.map((v,i)=>v+ds[i]),growth:q.growth.map((v,i)=>R(v+dg[i]))};V.elems[id]=ea;if(A.rarity[b])A.rarity[id]=A.rarity[b];if(s4&&A.skill4[b])A.skill4[id]=[s4,A.skill4[b][1]];
+  if(T.cap[b])T.cap[id]=T.cap[b];T.noegg.push(id)}
  // 어디에 나오는지는 모두 data/v38_data.js 의 wild 에 있다 (12-30. 전에는 여기서 섞었다)
 })();
