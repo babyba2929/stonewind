@@ -8,8 +8,8 @@
 const RB38=window.V38&&V38.rebirth&&CV38&&MAPS.abyss_10?V38.rebirth:null;
 const rbN=()=>S.fl&&S.fl.rb?S.fl.rb.n|0:0,rbG=k=>S.fl&&S.fl.rb&&S.fl.rb.g?S.fl.rb.g[k]|0:0,rbOpen=()=>!!S.fl&&(!!S.fl.rbk||!S.fl.rb&&((S.fl.cb||{}).abyss|0)>0);
 /* 물려받는 능력치는 점수로 모아 퍼센트로 나눈다 (체력은 1점에 5).
-   점수 = 처음 받은 점수(20, 12-29 부터 10. h.n0) + 전에 물려받은 점수 + (레벨로 오른 만큼 + 찍은 성장 점수) × rate. 나눈 것은 S.fl.rb.b 에 모두 들어간다. S.fl.rb.p20: 그 안에 처음 20점도 들어 있다. S.fl.rb.q: 아직 나누는 창을 마치지 않았다 */
-const rbPts=b=>b?b[0]/5+b[1]+b[2]+b[3]:0,rbSum=()=>{const h=S.hero,R=S.fl.rb,p=R&&R.p20,ra=h.a.reduce((x,y)=>x+y,0)-(h.n20&&!p?ini20(h):0);return Math.round((p?0:ini20(h))+rbPts(R&&R.b)+(3.8*(h.lv-1)+Math.max(0,ra))*RB38.rate)};
+   점수 = 처음 받은 점수(20, 12-29 부터 10. h.n0) + 전에 물려받은 점수 + (찍은 성장 점수) × rate (레벨로 오르던 것은 01-02 에 없어졌다). 나눈 것은 S.fl.rb.b 에 모두 들어간다. S.fl.rb.p20: 그 안에 처음 20점도 들어 있다. S.fl.rb.q: 아직 나누는 창을 마치지 않았다 */
+const rbPts=b=>b?b[0]/5+b[1]+b[2]+b[3]:0,rbSum=()=>{const h=S.hero,R=S.fl.rb,p=R&&R.p20,ra=h.a.reduce((x,y)=>x+y,0)-(h.n20&&!p?ini20(h):0);return Math.round((p?0:ini20(h))+rbPts(R&&R.b)+Math.max(0,ra)*RB38.rate)};
 // 퍼센트(합 100)대로 점수를 나눈다. 우수리는 큰 쪽부터
 const rbDiv=(n,pc)=>{const f=pc.map(v=>n*v/100),d=f.map(Math.floor);let l=Math.round(n-d.reduce((x,y)=>x+y,0));for(const i of[0,1,2,3].sort((x,y)=>f[y]-d[y]-f[x]+d[x])){if(l<=0)break;d[i]++;l--}return d};
 // 처음 보이는 퍼센트: 지금까지 찍은 비율

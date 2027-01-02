@@ -310,7 +310,7 @@ rep("return aqLv(13,'타오름과 싸우기')||", "return aqLv(12,'타오름과 
 # ---- 새 구획 ----
 MARK = '/* ---------- 시작 ---------- */'
 assert s.count(MARK) == 1
-MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_store.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_team.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_new.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_result.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_cut.js', 'v38_boot.js', 'v38_slice.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_dodge.js', 'v38_over.js', 'v38_party.js', 'v38_life.js', 'v38_tribe.js', 'v38_fire.js', 'v38_water.js', 'v38_earth.js', 'v38_wind.js', 'v38_fland.js', 'v38_fire2.js', 'v38_wland.js', 'v38_wind2.js', 'v38_eland.js', 'v38_earth2.js', 'v38_sea.js', 'v38_water2.js', 'v38_days.js', 'v38_pass.js', 'v38_wind3.js', 'v38_band.js', 'v38_earth3.js', 'v38_isle.js', 'v38_water3.js', 'v38_arena.js', 'v38_fire3.js', 'v38_guest.js', 'v38_down.js', 'v38_again.js', 'v38_ring.js', 'v38_guide.js', 'v38_exit.js', 'v38_gear.js', 'v38_drop.js', 'v38_talk.js', 'v38_dlg.js', 'v38_learn.js', 'v38_cmd.js', 'v38_noauto.js', 'v38_foetag.js', 'v38_each.js', 'v38_elm.js', 'v38_statue.js', 'v38_pty.js', 'v38_fall.js', 'v38_ios.js', 'v38_calm.js', 'v38_pm.js', 'v38_wall.js', 'v38_ore.js', 'v38_wide.js', 'v38_town.js', 'v38_fill.js', 'v38_ko.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
+MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_store.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_team.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_new.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_result.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_cut.js', 'v38_boot.js', 'v38_slice.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_dodge.js', 'v38_over.js', 'v38_party.js', 'v38_life.js', 'v38_tribe.js', 'v38_fire.js', 'v38_water.js', 'v38_earth.js', 'v38_wind.js', 'v38_fland.js', 'v38_fire2.js', 'v38_wland.js', 'v38_wind2.js', 'v38_eland.js', 'v38_earth2.js', 'v38_sea.js', 'v38_water2.js', 'v38_days.js', 'v38_pass.js', 'v38_wind3.js', 'v38_band.js', 'v38_earth3.js', 'v38_isle.js', 'v38_water3.js', 'v38_arena.js', 'v38_fire3.js', 'v38_guest.js', 'v38_down.js', 'v38_again.js', 'v38_ring.js', 'v38_guide.js', 'v38_exit.js', 'v38_gear.js', 'v38_drop.js', 'v38_talk.js', 'v38_dlg.js', 'v38_learn.js', 'v38_cmd.js', 'v38_noauto.js', 'v38_foetag.js', 'v38_each.js', 'v38_elm.js', 'v38_statue.js', 'v38_pty.js', 'v38_fall.js', 'v38_ios.js', 'v38_calm.js', 'v38_pm.js', 'v38_wall.js', 'v38_ore.js', 'v38_wide.js', 'v38_town.js', 'v38_fill.js', 'v38_ko.js', 'v38_body.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
 s = s.replace(MARK, '\n\n'.join(open(os.path.join(HERE, f), encoding='utf8').read().rstrip('\n') for f in MODS) + '\n\n' + MARK)
 _k = s.count('t.hp=Math.max(0,t.hp-'); assert _k >= 4, _k; s = s.replace('t.hp=Math.max(0,t.hp-', 't.hp=Math.max(bMercy(t),t.hp-'); print('포획 보호 자리', _k)
 # ---- 펫 이름과 용어 통일: 만들어진 글 전체에 마지막으로 (tools/text/words38.py) ----
@@ -704,6 +704,36 @@ one("label(g,n.n,cx,cy-n.lh)}})}", "label(g,n.n,cx,cy-n.lh);PM60.tag(g,n,cx,cy-n
 one("label(g,n.n,cx,cy-(n.mon?n.lh||96:", "if(n.mon)PM60.tag(g,n,cx,cy-(n.lh||96));label(g,n.n,cx,cy-(n.mon?n.lh||96:")
 one("h.append(mkEl('span',cur.t));if(cur.c)", "h.append(mkEl('span',cur.t));{const c=cur.k=='main'&&PM60.chipQ(PM60.cur());if(c)h.firstChild.append(c)}if(cur.c)")
 one("if(n&&r=='win'&&!(o&&o.test)){S.fl.gdp=1;save()}", "if(n&&PM60.n&&r=='win'&&!(o&&o.test)){S.fl.gdp=1;save()}")
+
+# 몸은 내가 찍은 점수로만, 장비는 낮추고, 짐승을 거기에 맞춘다 (01-02 사용자, 추가할 일 0-82 와 0-76. v38_body.js, 값은 V38.body)
+one("mhp:(u.n20?30:44)+5*l+5*u.a[0]", "mhp:(u.n20?30:44)+HGH38*l+5*u.a[0]")
+one("const HGR38=window.V38&&V38.heroGr||[1.3,.9,.6];", "const HGR38=window.V38&&V38.heroGr||[1.3,.9,.6],HGH38=window.V38&&V38.heroHp!=null?V38.heroHp:5;")
+one("mhp:Math.round(v[0]*(u.w?.7:1)*(u.t?.hp||1))", "mhp:Math.round(v[0]*(u.w?.7:1)*(u.t?.hp||1)*bdH(u))")
+one("*(u.rage?RAGE:1)),def:Math.round(v[2])", "*(u.rage?RAGE:1)),def:Math.round(v[2]*bdH(u))")
+one("wepV=k=>(WEP[k]||WEP.club).v+enhUp(enhN('w_'+k)),armV=k=>(ARM[k]||ARM.none).v+enhUp(enhN('a_'+k))", "wepV=k=>(WEP[k]||WEP.club).v+bdE(WEP[k],enhN('w_'+k)),armV=k=>(ARM[k]||ARM.none).v+bdE(ARM[k],enhN('a_'+k))")
+one("${enhUp(q.e+1)-enhUp(q.e)} 오른다", "${bdE(GT[cur[0]][cur[1]],q.e+1)-bdE(GT[cur[0]][cur[1]],q.e)} 오른다")
+one("v+(GX39[t]?1:enhUp(q.e+1)-enhUp(q.e))", "v+(GX39[t]?1:bdE(GT[t][k],q.e+1)-bdE(GT[t][k],q.e))")
+one("B={foes,boss,opt,bp:opt.bp||null,", "bdFoes(foes);B={foes,boss,opt,bp:opt.bp||null,")
+one("function ggTough(foes,n){if(!GG38||!n||!foes.length)return;", "function ggTough(foes,n){if(!GG38||!n||!foes.length)return;bdFoes(foes);")
+one("arm:'none',acc:null}).atk;", "arm:'none',acc:null}).atk/bdT(BD45.kr,lv)*bdT(BD45.kh,lv);")
+# 탄 펫이 사람에게 더해 주는 몫도 사람이 약해진 만큼
+one("const RIDE={atk:.6,def:.3,sp:.5,", "const RIDE={atk:.35,def:.18,sp:.5,")
+# 때리는 자리 여섯
+one("(a.atk*l55*e-d.def*.4)", "(a.atk*bdA(u,t)*l55*e-d.def*.4)")
+one("Math.round((a.atk*mult*e2-q.def*.4)", "Math.round((a.atk*bdA(u,m)*mult*e2-q.def*.4)")
+one("(a.atk*mult*e-d.def*.4)", "(a.atk*bdA(u,t)*mult*e-d.def*.4)", 2)
+one("(a.atk*e-d.def*.4)", "(a.atk*bdA(u,t)*e-d.def*.4)")
+one("a.atk*(a.ea&&d.ea?emul2(a.ea,d.ea):1)-d.def*.4)", "a.atk*bdA(u,t)*(a.ea&&d.ea?emul2(a.ea,d.ea):1)-d.def*.4)")
+one("al.slice().sort((p,q)=>p.hp-q.hp)[0]:pick(al);\n// 이 전투의", "al.slice().sort((p,q)=>bdHp(p)-bdHp(q))[0]:pick(al);\n// 이 전투의")
+# 순발력을 견주는 자리
+one("Math.log(Math.max(1,st(u).spd))*", "Math.log(Math.max(1,bdS(u)))*")
+one("const x=st(a).spd,y=st(b).spd,d=Math.abs(x-y)", "const x=bdS(a),y=bdS(b),d=Math.abs(x-y)")
+one(".map(a=>st(a.u).spd)),near=", ".map(a=>bdS(a.u))),near=")
+one("gangOdds(st(q.u).spd,st(b).spd,fs)", "gangOdds(bdS(q.u),bdS(b),fs)")
+one("function pySpd(q,i){const H=st(S.hero).spd,", "function pySpd(q,i){const H=bdS(S.hero),")
+one("const a=st(q.u).spd,b=st(q.pet).spd;[q.u.xs", "const a=bdS(q.u),b=bdS(q.pet);[q.u.xs")
+one("(v=>`${v[0][1]} · 펫 ${v[1][1]} (나 ${st(S.hero).spd})`)", "(v=>`${Math.max(1,v[0][1]-bdS(D.u)+st(D.u).spd)} · 펫 ${v[1][1]} (나 ${st(S.hero).spd})`)")
+one("t+='\\n성장 점수 3점을 얻었다. 「캐릭터」 창에서 저장한다.'", "t+='\\n성장 점수 3'")
 
 s = elem_text(s)
 open(dst, 'w', encoding='utf8').write(s)

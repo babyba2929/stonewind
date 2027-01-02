@@ -54,7 +54,7 @@ function jAmb(tm){const T=jAir(S.map);if(!T||!jOn()||UI.q>1)return;while(JU.leaf
   else{x=md(a*VW+cx+Math.sin(t/1500+d*8)*30,VW)-40;y=md(b*VH+cy-t*.008,VH)-40;g.globalAlpha=.18+.22*(1+Math.sin(t/900+d*9));el(g,x,y,(1.5+c*1.6)*z,(1.5+c*1.6)*z)}}g.restore()}
 // 레벨이 오른 뒤 지도로 돌아오면: 빛 기둥, 고리, 별, 글
 function jLvUp(txt){JU.up={t0:0,txt};snd('level')}
-{const i0=idle;idle=function(){i0();try{const v=S.hero.lv,k=S.hero;if(JU.lh!==k||JU.lv==null){JU.lh=k;JU.lv=v}else if(v>JU.lv){JU.lv=v;if(!B)jLvUp('레벨 '+v)}else if(v<JU.lv)JU.lv=v}catch(e){}}}
+{const i0=idle;idle=function(){i0();try{const v=S.hero.lv,k=S.hero;if(JU.lh!==k||JU.lv==null){JU.lh=k;JU.lv=v}else if(v>JU.lv){const n=(v-JU.lv)*3;JU.lv=v;if(!B)jLvUp(`레벨 ${v} · 성장 점수 ${n}`)}else if(v<JU.lv)JU.lv=v}catch(e){}}}
 {const d0=drawMap;drawMap=function(tm){JU.t=tm;JU.w=Math.max(0,Math.sin(tm/5200))**3;d0(tm);jAmb(tm);const U=JU.up;if(!U)return;if(mode!='map'&&!U.t0)return;if(!U.t0)U.t0=tm;const e=tm-U.t0,D=1900;if(e>=D){JU.up=null;return}const x=(HP37.x+cam.x)*ZM,y=(HP37.y+cam.y)*ZM+3,z=ZM/1.35,a=e<160?e/160:e>1300?Math.max(0,1-(e-1300)/600):1,w=(jOn()?jE(cl01(e/260)):1)*34*z,h=H*.9;
   g.save();g.globalCompositeOperation='lighter';const q=g.createLinearGradient(x-w,0,x+w,0);q.addColorStop(0,'rgba(255,220,110,0)');q.addColorStop(.5,`rgba(255,240,180,${.62*a})`);q.addColorStop(1,'rgba(255,220,110,0)');g.fillStyle=q;g.fillRect(x-w,y-h,w*2,h);
   for(let i=0;i<3;i++){const k=((e/700+i/3)%1);g.globalAlpha=(1-k)*a;g.strokeStyle='#ffe79a';g.lineWidth=3*(1-k)+1;g.beginPath();g.ellipse(x,y,(14+k*52)*z,(6+k*22)*z,0,0,7);g.stroke()}

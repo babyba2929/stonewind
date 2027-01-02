@@ -31,7 +31,7 @@ function advise(){const h=S.hero,A=TD.adv,O=[],s=st(h),p=batPet()||S.pets[0],pu=
  for(const t of['wep','arm']){const r=bestG(t);if(r){const k=r.out[1],v=GT[t][k].v-((GT[t][h[t]]||{}).v||0);if(v>=Math.max(3,h.lv*.12))pu(t,{o:GT[t][h[t]].n,w:GT[t][k].n,n:v},`레벨에 비해 ${t=='wep'?'무기':'방어구'}가 약하면 전투가 길어져요`)}}
  if(p&&p.lv<h.lv-4)pu('petlv',{p:nm(p),n:h.lv-p.lv},'펫이 약하면 다굴 피해도 같이 줄어요');
  if(typeof GXO=='function'&&GXO('hat'))for(const t of['hat','shoe'])if(!h[t])pu(t,{},'빈칸은 채우기만 해도 이득이에요');if(!h.acc&&S.accs.length)pu('acc',{},'가방에 있는데 안 끼고 계셔서요');
- if(p&&p.hp>0){const d=Math.abs(s.spd-st(p).spd);if(d>Math.max(6,s.spd*.35))pu('gang',{p:nm(p),n:d},'순발력이 비슷할수록 같이 때려요')}
+ if(p&&p.hp>0){const d=Math.abs(bdS(h)-bdS(p));if(d>Math.max(6,bdS(h)*.35))pu('gang',{p:nm(p),n:d},'순발력이 비슷할수록 같이 때려요')}
  return O}
 const petEv=id=>{const s=SP[id],V=[['공격력',s.atk*1],['방어력',s.def*1.25],['순발력',s.spd*1.35],['체력',s.hp*.36]].sort((a,b)=>b[1]-a[1]);return{p:s.n,r:RARN[rar(id)],e:elN(id),s:V[0][0]+j(V[0][0],'이','가')}};
 // ----- 데려다주기: 채팅의 단추를 누르면 창을 닫고 함께 간다 -----

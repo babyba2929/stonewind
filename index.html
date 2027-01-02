@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2027-01-02 16:29 KST';window.__FILES='8211125c7d'</script>
+<script>window.__BUILD='2027-01-02 18:05 KST';window.__FILES='fb115cf830'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -410,11 +410,11 @@ const WEP={club:{n:'나무 몽둥이',v:2},axe:{n:'돌도끼',v:6},spear:{n:'뼈
 const ARM={none:{n:'맨몸',v:0},hide:{n:'가죽옷',v:3},bone:{n:'뼈갑옷',v:8},scale:{n:'비늘갑옷',v:14}};
 const ITEM={herb:{n:'약초',d:'체력 40 회복',p:15},big:{n:'큰 약초',d:'체력 120 회복',p:45},tonic:{n:'체력수',d:'체력 80 회복',p:30}};
 const need=l=>Math.round(18*l**1.6*(1+Math.max(0,l-12)*.035));
-const HGR38=window.V38&&V38.heroGr||[1.3,.9,.6];
+const HGR38=window.V38&&V38.heroGr||[1.3,.9,.6],HGH38=window.V38&&V38.heroHp!=null?V38.heroHp:5;
 const g39=(u,k)=>u.hat||u.shoe?(k=='h'?0:k=='s'?GV39('shoe',u.shoe):GV39('hat',u.hat))+['hat','shoe'].reduce((a,t)=>a+((GT[t][u[t]]||{})[k]||0),0):0;
 function st(u){const l=u.lv-1;
- if(u.hero){const m=!u.vp&&S.ride&&activePet(),q=m?st(m):null,sp=Math.round((u.n20?4:8)+HGR38[2]*l)+u.a[3]+(ACC[u.acc]?.s||0)+g39(u,'s');const c=ACC[u.acc]||{};return{mhp:(u.n20?30:44)+5*l+5*u.a[0]+(c.h||0)+g39(u,'h'),atk:Math.round((u.n20?5:10)+HGR38[0]*l)+u.a[1]+wepV(u.wep)+(c.a||0)+(q?Math.round(q.atk*RIDE.atk):0),def:Math.round((u.n20?3:7)+HGR38[1]*l)+u.a[2]+armV(u.arm)+(c.d2||0)+g39(u,'d2')+(q?Math.round(q.def*RIDE.def):0),spd:q?sp+Math.round(q.spd*RIDE.sp)+RIDE.spd:sp,el:null,ea:null}}
- const s=SP[u.id],v=u.v||petOld(u);return{mhp:Math.round(v[0]*(u.w?.7:1)*(u.t?.hp||1)),atk:Math.round(v[1]*(u.t?.atk||1)*(u.rage?RAGE:1)),def:Math.round(v[2]),spd:Math.round(v[3]),el:s.el,ea:eaOf(u.id)}}
+ if(u.hero){const m=!u.vp&&S.ride&&activePet(),q=m?st(m):null,sp=Math.round((u.n20?4:8)+HGR38[2]*l)+u.a[3]+(ACC[u.acc]?.s||0)+g39(u,'s');const c=ACC[u.acc]||{};return{mhp:(u.n20?30:44)+HGH38*l+5*u.a[0]+(c.h||0)+g39(u,'h'),atk:Math.round((u.n20?5:10)+HGR38[0]*l)+u.a[1]+wepV(u.wep)+(c.a||0)+(q?Math.round(q.atk*RIDE.atk):0),def:Math.round((u.n20?3:7)+HGR38[1]*l)+u.a[2]+armV(u.arm)+(c.d2||0)+g39(u,'d2')+(q?Math.round(q.def*RIDE.def):0),spd:q?sp+Math.round(q.spd*RIDE.sp)+RIDE.spd:sp,el:null,ea:null}}
+ const s=SP[u.id],v=u.v||petOld(u);return{mhp:Math.round(v[0]*(u.w?.7:1)*(u.t?.hp||1)*bdH(u)),atk:Math.round(v[1]*(u.t?.atk||1)*(u.rage?RAGE:1)),def:Math.round(v[2]*bdH(u)),spd:Math.round(v[3]),el:s.el,ea:eaOf(u.id)}}
 function mk(id,lv){const m={id,lv:1,g:[0,0,0,0].map(()=>+rnd(.85,1.18).toFixed(2)),xp:0};petInit(m);for(let i=1;i<lv;i++)petGrow(m);m.lv=lv;m.hp=st(m).mhp;return m}
 const grade=m=>{const a=m.g.reduce((x,y)=>x+y)/4;return a>=1.1?'S':a>=1.04?'A':a>=.96?'B':a>=.88?'C':'D'};
 const nm=u=>u.hero?(u.vp&&u.name||'나루'):(u.nick||u.name||SP[u.id].n);
@@ -498,14 +498,14 @@ function xpShare(){const kx=B.kx||new Map(),h=S.hero,out=[[h,kx.get(h)||0]];for(
  무리에서 가장 먼저 차례가 온 쪽이 움직일 때 살아 있는 무리 모두가 함께 달려들고, 각자의 피해를 더해 한 번에 준다.
  그 사이에 노리던 적이 쓰러졌으면 묶음은 풀리고 저마다 제 차례에 다른 적을 친다. 기술, 방어, 적의 공격은 묶이지 않는다. */
 const GANG={r:.3,d:3,far:.8,min:.15}; // 순발력 차이가 빠른 쪽의 30% 안이거나 3 이하면 반드시 함께 치고, 벌어질수록 확률이 줄어든다 (v3.5)
-const spdRoll=u=>Math.log(Math.max(1,st(u).spd))*(window.V38&&V38.spdK||3)-Math.log(-Math.log(Math.random()||1e-9));
-const gangP=(a,b)=>{const x=st(a).spd,y=st(b).spd,d=Math.abs(x-y),r=d/Math.max(1,x,y);return d<=GANG.d||r<=GANG.r?1:Math.max(GANG.min,1-(r-GANG.r)/(GANG.far-GANG.r)*(1-GANG.min))};
+const spdRoll=u=>Math.log(Math.max(1,bdS(u)))*(window.V38&&V38.spdK||3)-Math.log(-Math.log(Math.random()||1e-9));
+const gangP=(a,b)=>{const x=bdS(a),y=bdS(b),d=Math.abs(x-y),r=d/Math.max(1,x,y);return d<=GANG.d||r<=GANG.r?1:Math.max(GANG.min,1-(r-GANG.r)/(GANG.far-GANG.r)*(1-GANG.min))};
 const gangNear=(a,b)=>!!syGk()||Math.random()<gangP(a,b);
 function gangOdds(x,y,f){const Q=window.V38&&V38.gang||{hi:.9,lo:.08,far:.6},mn=Math.max(1,Math.min(x,y)),d=Math.abs(x-y),r=d/Math.max(1,x,y),w=ggOn()?GG38:{r:GANG.r,far:Q.far},s=d<=GANG.d||r<=w.r?1:Math.max(0,1-(r-w.r)/(w.far-w.r));return(Q.lo+(ggHi(Q.hi)-Q.lo)*s)*ggSlow(Math.min(1,mn/f)**2)}
-function gangPlan(acts){const fs=Math.max(1,...acts.filter(a=>a.foe&&a.u.hp>0).map(a=>st(a.u).spd)),near=(m,b)=>!!syGk()||!!(window.GD39&&GD39.is('gang'))||ggRoll()<Math.max(...m.map(q=>gangOdds(st(q.u).spd,st(b).spd,fs)));for(let i=0;i<acts.length;i++){const a=acts[i];if(a.foe||a.t!='atk'||!a.tg||a.grp)continue;const m=[a];for(let k=i+1;k<acts.length;k++){const b=acts[k];if(!b.foe&&b.t=='atk'&&b.tg==a.tg&&!b.grp&&near(m,b.u))m.push(b)}if(m.length>1)for(const b of m)b.grp=m}}
+function gangPlan(acts){const fs=Math.max(1,...acts.filter(a=>a.foe&&a.u.hp>0).map(a=>bdS(a.u))),near=(m,b)=>!!syGk()||!!(window.GD39&&GD39.is('gang'))||ggRoll()<Math.max(...m.map(q=>gangOdds(bdS(q.u),bdS(b),fs)));for(let i=0;i<acts.length;i++){const a=acts[i];if(a.foe||a.t!='atk'||!a.tg||a.grp)continue;const m=[a];for(let k=i+1;k<acts.length;k++){const b=acts[k];if(!b.foe&&b.t=='atk'&&b.tg==a.tg&&!b.grp&&near(m,b.u))m.push(b)}if(m.length>1)for(const b of m)b.grp=m}}
 // 차례가 온 행동 a 가 무리에 들어 있으면 함께 칠 수 있는 행동들을 돌려준다 (둘 이상일 때만)
 function gangNow(a){if(!a.grp||!a.tg||a.tg.hp<=0)return null;const m=a.grp.filter(b=>b.u.hp>0&&!b.used);return m.length>1&&m.includes(a)?m:null}
-async function gang(us,t){const d=st(t),gd=bx(t).guard,av=ggAvg(us),l55=late55(),ps=us.map(u=>{const a=st(u),e=a.ea&&d.ea?emul2(a.ea,d.ea):1;let dm=Math.max(1,Math.round((a.atk*l55*e-d.def*.4)*rnd(.9,1.1)*(1+((window.V35||{}).gangBonus||0)*(us.length-1))*ggPow(us,a.atk,av)));const cr=Math.random()<.08;if(cr)dm=Math.round(dm*1.5);if(gd)dm=Math.ceil(dm/2);return{u,dm,e,cr}}),
+async function gang(us,t){const d=st(t),gd=bx(t).guard,av=ggAvg(us),l55=late55(),ps=us.map(u=>{const a=st(u),e=a.ea&&d.ea?emul2(a.ea,d.ea):1;let dm=Math.max(1,Math.round((a.atk*bdA(u,t)*l55*e-d.def*.4)*rnd(.9,1.1)*(1+((window.V35||{}).gangBonus||0)*(us.length-1))*ggPow(us,a.atk,av)));const cr=Math.random()<.08;if(cr)dm=Math.round(dm*1.5);if(gd)dm=Math.ceil(dm/2);return{u,dm,e,cr}}),
   sum=ps.reduce((x,p)=>x+p.dm,0),cr=ps.some(p=>p.cr),e=Math.max(...ps.map(p=>p.e)),who=us.map(nm).join(', '),last=nm(us[us.length-1]);
  log(`합동 공격! ${who}${j(last,'이','가')} 함께 달려든다!`);snd('swing');let run=0;
  for(const u of us){const b=bx(u),mt=u==S.hero&&B.rp,hs=!!u.hero&&!mt,zz=hs?1:SP[(mt||u).id].z;
@@ -520,12 +520,12 @@ async function gang(us,t){const d=st(t),gd=bx(t).guard,av=ggAvg(us),l55=late55()
  탄 동안 나루의 공격력에 탄 펫 공격력의 RIDE.atk 배, 방어력에 탄 펫 방어력의 RIDE.def 배가 더해지고, 순발력에 탄 펫 순발력의 RIDE.sp 배 + RIDE.spd 가 더해지고, 원소는 나루의 것이다. 맞을 때는 나루와 탄 펫이 저마다 제 원소로 피해를 셈한다.
  체력은 따로다. 탄 채로 맞으면 나루와 탄 펫이 함께 다친다. 피해는 각자의 방어력으로 따로 셈하고, 둘이 나눠 맞으므로 각자 RIDE.share 배만 받는다.
  탄 펫이 쓰러지면 나루는 내려서 전투를 이어 간다. */
-const RIDE={atk:.6,def:.3,sp:.5,spd:2,share:.6};
+const RIDE={atk:.35,def:.18,sp:.5,spd:2,share:.6};
 // 전투에서 탄 펫의 자리(bx)는 나루의 것을 함께 쓴다. 전투를 시작할 때마다 다시 맞춘다
 function rideBox(){const hb=bx(S.hero);for(const p of S.pets)if(BX.get(p)===hb)BX.delete(p);if(B&&B.rp)BX.set(B.rp,hb)}
 function rideOff(m){S.ride=false;if(B&&B.rp==m)B.rp=null;BX.delete(m)}
 // 맞는 쪽이 탄 나루면 [나루가 받을 피해, 탄 펫이 받을 피해, 탄 펫], 아니면 [dm, 0, null]
-function rideSplit(u,t,a,mult,e,cr,dm){const m=t==S.hero&&B.rp&&B.rp.hp>0?B.rp:null;if(!m)return[dm,0,null];const q=st(m),e2=a.ea&&q.ea?emul2(a.ea,q.ea):1;let d2=Math.max(1,Math.round((a.atk*mult*e2-q.def*.4)*rnd(.9,1.1)*(u.w?[.9,.85,.78,.7,.62][B.foes.length-1]||.6:1)));if(cr)d2=Math.round(d2*1.5);if(bx(t).guard)d2=Math.ceil(d2/2);return[Math.max(1,Math.round(dm*RIDE.share)),Math.max(1,Math.round(d2*RIDE.share)),m]}
+function rideSplit(u,t,a,mult,e,cr,dm){const m=t==S.hero&&B.rp&&B.rp.hp>0?B.rp:null;if(!m)return[dm,0,null];const q=st(m),e2=a.ea&&q.ea?emul2(a.ea,q.ea):1;let d2=Math.max(1,Math.round((a.atk*bdA(u,m)*mult*e2-q.def*.4)*rnd(.9,1.1)*(u.w?[.9,.85,.78,.7,.62][B.foes.length-1]||.6:1)));if(cr)d2=Math.round(d2*1.5);if(bx(t).guard)d2=Math.ceil(d2/2);return[Math.max(1,Math.round(dm*RIDE.share)),Math.max(1,Math.round(d2*RIDE.share)),m]}
 // 살아 있는 우리 편에 탄 펫을 더한 목록 (회복 기술과 자동 사냥의 약초가 탄 펫도 살핀다)
 const bRp=()=>B.rp&&B.rp.hp>0?[B.rp]:[];
 // 탄 펫의 체력 막대: 나루의 막대 바로 아래에 한 줄 더 그리고 숫자는 막대 오른쪽에 적는다 (틀과 채움은 다른 막대와 같은 그림, 표식은 mark_mount)
@@ -900,7 +900,7 @@ function goal(){return['마을 북서쪽 큰 돌집 앞에 있는 촌장을 눌�
 function idle(){$('goal').textContent='퀘스트 · '+goal();hud();ui();if(S.map=='grass'&&S.q>0)tip('wild');else if(S.hero.pts>0)tip('level');else if(S.hero.hp<st(S.hero).mhp*.35)tip('low');else{const p=activePet();if(p&&rideOK(p.id)&&!S.ride)tip('ride');else if(MAPS[S.map].enc&&S.bw>=3&&!AUTO.on)tip('auto')}}
 function hud(){if(S.ride){const p=activePet();if(!p||!rideOK(p.id))S.ride=false}const h=S.hero,L=sideLines();locSet(MAPS[S.map]);$('loc').title=`동 ${S.x} 남 ${S.y}`;$('sh').textContent='스톤 '+S.sh.toLocaleString('en-US');$('qi').textContent=L.length?'퀘스트 · '+L[0]:'';$('qi').hidden=!L.length;$('b0').classList.toggle('low',h.hp<st(h).mhp*.35);actKey='';actUI();miniKey=''}
 function gain(u,x){u.xp+=x;const out=[];while(u.xp>=need(u.lv)&&u.lv<LVMAX){u.xp-=need(u.lv);const o=st(u);if(!u.hero)petGrow(u);u.lv++;const n=st(u);u.hp+=n.mhp-o.mhp;let t=`${nm(u)}의 레벨이 ${u.lv}${j(''+u.lv,'으로','로')} 올랐다!`;
- if(u.hero){u.pts+=3;t+='\n성장 점수 3점을 얻었다. 「캐릭터」 창에서 저장한다.';const k=HSK.find(s=>s.lv==u.lv);if(k)t+=`\n새 기술 「${k.n}」을 익혔다!`}else{t=`${nm(u)} Lv${u.lv}! 체력 +${n.mhp-o.mhp} · 공격력 +${n.atk-o.atk} · 방어력 +${n.def-o.def} · 순발력 +${n.spd-o.spd}`;const k=skills(u).find(q=>q[2]==u.lv);if(k){t+=`\n「${k[0]}」 기술을 익혔다! ${KIND[k[1]].d}.`;tip('skill')}}out.push(t)}return out}
+ if(u.hero){u.pts+=3;t+='\n성장 점수 3';const k=HSK.find(s=>s.lv==u.lv);if(k)t+=`\n새 기술 「${k.n}」을 익혔다!`}else{t=`${nm(u)} Lv${u.lv}! 체력 +${n.mhp-o.mhp} · 공격력 +${n.atk-o.atk} · 방어력 +${n.def-o.def} · 순발력 +${n.spd-o.spd}`;const k=skills(u).find(q=>q[2]==u.lv);if(k){t+=`\n「${k[0]}」 기술을 익혔다! ${KIND[k[1]].d}.`;tip('skill')}}out.push(t)}return out}
 async function alloc(){const h=S.hero;while(h.pts>0){const s=st(h);log(`레벨이 올라 성장 점수가 생겼다. 남은 ${h.pts}점을 어디에 쓸까?\n지금 체력 ${s.mhp} · 공격 ${s.atk} · 방어 ${s.def} · 속도 ${s.spd}`);const i=await choose(['체력 +5','공격력 +1','방어력 +1','순발력 +1']);h.a[i]++;h.pts--;if(i==0)h.hp+=5;hud()}}
 function healAll(){S.hero.hp=st(S.hero).mhp;S.pets.forEach(p=>{p.hp=st(p).mhp})}
 
@@ -1865,7 +1865,7 @@ async function formTest(){log('진형 시험 전투\n가상 인원으로 자리 
  finally{S=JSON.parse(keep);noSave=ns;hud();idle()}
  toast('시험 전투를 마쳤다. 진행 저장은 그대로다.')}
 const now=()=>performance.now();
-async function hit(u,t,mult,label,pow){const a=bSt(u),d=bSt(t);if(bDodge(u,t,a,d))return bMiss(u,t,label);const e=a.ea&&d.ea?emul2(a.ea,d.ea):1;let dm=Math.max(1,Math.round((a.atk*mult*e-d.def*.4)*rnd(.9,1.1)*(u.w?[.9,.85,.78,.7,.62][B.foes.length-1]||.6:1)));const cr=Math.random()<bCrit(a,d);if(cr)dm=Math.round(dm*1.5);if(bx(t).guard)dm=Math.ceil(dm/2);const rs=rideSplit(u,t,a,mult,e,cr,dm),dm2=rs[1],rm=rs[2];dm=rs[0];let fell=null;
+async function hit(u,t,mult,label,pow){const a=bSt(u),d=bSt(t);if(bDodge(u,t,a,d))return bMiss(u,t,label);const e=a.ea&&d.ea?emul2(a.ea,d.ea):1;let dm=Math.max(1,Math.round((a.atk*bdA(u,t)*mult*e-d.def*.4)*rnd(.9,1.1)*(u.w?[.9,.85,.78,.7,.62][B.foes.length-1]||.6:1)));const cr=Math.random()<bCrit(a,d);if(cr)dm=Math.round(dm*1.5);if(bx(t).guard)dm=Math.ceil(dm/2);const rs=rideSplit(u,t,a,mult,e,cr,dm),dm2=rs[1],rm=rs[2];dm=rs[0];let fell=null;
  log(`${nm(u)}의 ${label||'공격'}!`);const b=bx(u),mt=u==S.hero&&B.rp,ha=!reduce,hs=!!u.hero&&!mt,sk=!u.hero&&(pow||label==SP[u.id].sk),zz=mt?SP[mt.id].z:u.hero?1:SP[u.id].z;snd('swing');if(ha){b.at=now();b.sk=sk;b.big=B.boss&&!hs&&B.foes.includes(u);const dx=bx(t).x-b.x,dy=bx(t).y-b.y,L=Math.hypot(dx,dy)||1,gap=hs?0:Math.min(.6,(26+18*(b.big?2.4:zz))/L),f=b.big?.28:hs?.74:1-gap;b.lx=dx*f;b.ly=dy*f+(hs?10:4);await sleep(hs?340:380)}else{b.lt=now();b.lx=(bx(t).x-b.x)*.5;b.ly=(bx(t).y-b.y)*.5;await sleep(170)}
  t.hp=flyHp(t,dm);bWake(t);if(t.hp<=0)bKill([u],t);if(rm){rm.hp=Math.max(0,rm.hp-dm2);if(rm.hp<=0)FL45.mark(rm,dm2);B.ft.push({u:t,t:'-'+dm2,t0:now(),c:'#ffc680',dy:24});if(rm.hp<=0){rideOff(rm);fell=rm}}bx(t).fl=now();bx(t).rx=Math.sign(bx(t).x-b.x)*(ha?16:9);B.fx.push({u:t,t0:now(),el:sk||e>=EGOOD?a.el:0,e,by:mt||u,cr,ko:t.hp<=0});snd(bx(t).guard?'guard':cr?'crit':'hit');if(sk)snd(a.el);B.ft.push({u:t,t:'-'+dm,t0:now(),c:e>=EGOOD?'#ffe066':e<=EBAD?'#bcd':'#fff'});if(V35.batEl&&(e>=EGOOD||e<=EBAD))B.ft.push({u:t,t:e>=EGOOD?'상성 좋음':'상성 나쁨',t0:now()+90,c:e>=EGOOD?'#ffe066':'#bcd',dy:-16});hud();
  log(`${nm(u)}의 ${label||'공격'}! ${nm(t)}에게 ${dm}${rm?`, ${nm(rm)}에게 ${dm2}`:''}의 피해.${cr?' 제대로 들어갔다!':''}${!V35.batEl?'':e>=EGOOD?' 원소 상성이 좋다!':e<=EBAD?' 원소 상성이 나쁘다…':''}`);await sleep(620);
@@ -1873,7 +1873,7 @@ async function hit(u,t,mult,label,pow){const a=bSt(u),d=bSt(t);if(bDodge(u,t,a,d
  if(t.hp<=0){bx(t).dt=now();snd('faint');await msg(FL45.tx(t),600)}}
 async function battle(foes,boss,opt={}){mode='battle';held=null;const hero=S.hero;
  const cnt={};foes.forEach(f=>cnt[f.id]=(cnt[f.id]||0)+1);const seen={};foes.forEach(f=>{if(cnt[f.id]>1&&f.ci==null){}});
- B={foes,boss,opt,bp:opt.bp||null,area:opt.area||S.map,ft:[],fx:[],rp:S.ride?activePet():null,pets:[],ex:opt.ex||[],test:opt.test,fm:opt.rows||bRows(boss),round:1,pmax:opt.pets||1};AUTO.go=0;{const a=S.pets.find(p=>p.fgt&&p.hp>0&&p!=B.rp)||(B.rp||rest45()?null:activePet());if(a)B.pets.push(a);if(!rest45())for(const q of S.pets)if(q.hp>0&&q!=B.rp&&!B.pets.includes(q)&&B.pets.length<B.pmax)B.pets.push(q)}rideBox();place();ui();
+ bdFoes(foes);B={foes,boss,opt,bp:opt.bp||null,area:opt.area||S.map,ft:[],fx:[],rp:S.ride?activePet():null,pets:[],ex:opt.ex||[],test:opt.test,fm:opt.rows||bRows(boss),round:1,pmax:opt.pets||1};AUTO.go=0;{const a=S.pets.find(p=>p.fgt&&p.hp>0&&p!=B.rp)||(B.rp||rest45()?null:activePet());if(a)B.pets.push(a);if(!rest45())for(const q of S.pets)if(q.hp>0&&q!=B.rp&&!B.pets.includes(q)&&B.pets.length<B.pmax)B.pets.push(q)}rideBox();place();ui();
  const alive=()=>men41(foes)?[]:foes.filter(f=>f.hp>0);
  const pickFoe=async(a=alive())=>{if(a.length==1&&autoOn())return a[0];log('노릴 상대를 누르자.');B.tg=a;const i=await choose([...a.map(f=>`${nm(f)} Lv${f.lv}`),'뒤로']);B.tg=null;return a[i]||null};
  cryMeet(foes,boss);await msg(boss||opt.intro?(opt.intro||'붉은 산의 주인 타오름이 덤벼든다!'):`야생의 ${nm(foes[0])}${foes.length>1?' 무리가':j(nm(foes[0]),'이','가')} 나타났다!`,1000);await autoMeet(foes,boss);
@@ -2327,7 +2327,7 @@ function capMod(t){const f=B?sfx(t):{};return(CAPR[rar(t.id)]||1)*(f.sleep?1.5:f
  야생: 가끔 자기 종의 기술을 쓴다 (상태 이상 포함). 한 방 기술은 1.6배까지만. 보스: 패턴표(B.bp)가 있으면 그것을 따른다.
  패턴표 {acts:차례마다 움직이는 횟수, sk:[{n,kind:'one'|'all'|'heal'|'buff'|'atk',m,fx,w:뽑힐 비중,under:체력 비율 아래에서만,charge:'모으는 글'}],
         every:{n:몇 차례마다, ...기술}, phase:[{hp:비율,msg,fx,heal}]} */
-const foeTg=al=>Math.random()<.3?al.slice().sort((p,q)=>p.hp-q.hp)[0]:pick(al);
+const foeTg=al=>Math.random()<.3?al.slice().sort((p,q)=>bdHp(p)-bdHp(q))[0]:pick(al);
 // 이 전투의 진짜 보스인가. 이야기 전투(sy38)는 이름 있는 한 마리만 보스로 친다
 const bossOf=u=>!!(B&&B.boss&&B.foes[0]===u&&(B.opt.id!='sy38'||B.foes.length==1&&(B.opt.title||B.opt.bp)));
 async function foeAct(u,a,al,boss,opt){if(!al.length)return;if(!bossOf(u))return hit(u,foeTg(al),1);
@@ -2390,7 +2390,7 @@ PIC.shoe='<path d="M8 5h10v12c4 1 10 2 10 7v3H8z" fill="#c98a3c" stroke="#3a2a1c
 for(const[T,D]of[[WEP,V34.wep],[ARM,V34.arm],[ACC,V34.acc],[ITEM,V34.item],[MAT,V34.mat]])if(D)for(const k in D)T[k]={...(T[k]||{}),...D[k]};
 for(const k in ITEM)if(!PIC[k])PIC[k]=PIC[ITEM[k].pic]||PIC.herb;
 Object.assign(HEAL,{elixir:99999});
-const enhN=k=>(S.enh&&S.enh[k])|0,enhUp=e=>Math.min(e,5)*2+Math.max(0,e-5)*(window.V37&&window.V37.enh?window.V37.enh.up:2),wepV=k=>(WEP[k]||WEP.club).v+enhUp(enhN('w_'+k)),armV=k=>(ARM[k]||ARM.none).v+enhUp(enhN('a_'+k));
+const enhN=k=>(S.enh&&S.enh[k])|0,enhUp=e=>Math.min(e,5)*2+Math.max(0,e-5)*(window.V37&&window.V37.enh?window.V37.enh.up:2),wepV=k=>(WEP[k]||WEP.club).v+bdE(WEP[k],enhN('w_'+k)),armV=k=>(ARM[k]||ARM.none).v+bdE(ARM[k],enhN('a_'+k));
 const gName=(t,k)=>{const n=GT[t][k].n,e=EK39[t]?enhN(EK39[t]+k):0;return n+(e?' +'+e:'')},gLv=()=>1,gTr=(t,k)=>GT[t][k].lv||1,gGr=(t,k)=>GT[t][k].g||1;
 const gDesc=(t,k)=>t=='wep'?`공격력 +${wepV(k)}`:t=='arm'?`방어력 +${armV(k)}`:GX39[t]?[`${MS39[t]} +${GV39(t,k)}`,GT[t][k].d2&&`방어력 +${GT[t][k].d2}`,GT[t][k].h&&`체력 +${GT[t][k].h}`].filter(Boolean).join(' · '):t=='acc'?ACC[k].d:ITEM[k].d;
 const gOwn=(t,k)=>t=='acc'?S.accs.includes(k):t=='item'?false:S.eq[t].includes(k);
@@ -3126,7 +3126,7 @@ function forgeWin(who){who=typeof who=='string'?who:'무쇠';eqSync();dlgOff();r
   if(!list.length)gr.append(mkEl('p',mk?'만들 수 있는 것이 없다.':'강화할 장비가 없다.','note'));
   if(mk)shopSide(R,{shut,note,ic:cur&&icoOf(cur.out[0],cur.out[1],40),name:cur&&GT[cur.out[0]][cur.out[1]].n,lines:cur?[gDesc(cur.out[0],cur.out[1])+(h.lv<(cur.lv||1)?` · Lv${cur.lv}부터`:''),'재료: '+needTxt(cur.need),`스톤 ${cur.sh||0}`+(has(cur)?' · 가지고 있다':'')]:[],
    btns:cur?[['만들기',()=>{const r=cur;for(const k in r.need)S.mat[k]=matN(k)-r.need[k];S.sh-=r.sh||0;const t=gearGet(r.out[0],r.out[1]);if(r.out[0]!='item')gearAuto(r.out[0],r.out[1]);snd('level');note=`${who}: 좋아, 다 됐다! ${t}${j(t,'을','를')} 얻었다.`;hud();draw()},!can(cur)]]:[]});
-  else{const q=cur&&cost(...cur);shopSide(R,{shut,note,empty:'강화할 장비가 없다.',ic:cur&&icoOf(cur[0],cur[1],40),name:cur&&gName(cur[0],cur[1]),lines:cur?[gDesc(cur[0],cur[1])+(q.e>=ENHMAX?'':` · 강화하면 ${enhUp(q.e+1)-enhUp(q.e)} 오른다 (최대 +${ENHMAX})`),q.e>=ENHMAX?'끝까지 강화했다. 더 강화할 수 없다.':`스톤 ${q.sh.toLocaleString('en-US')} · 강화석 ${matN('ore')}/${q.ore}${q.star?` · 별 조각 ${matN('starstone')}/${q.star}`:''}`,q.e>=ENHMAX?'':q.star?'별 조각은 태고의 섬(별똥별 분지, 별똥돌)과 거대 보스에게서 얻는다.':'강화석은 어디서든 짐승을 이기면 가끔 나온다.'].filter(Boolean):[],
+  else{const q=cur&&cost(...cur);shopSide(R,{shut,note,empty:'강화할 장비가 없다.',ic:cur&&icoOf(cur[0],cur[1],40),name:cur&&gName(cur[0],cur[1]),lines:cur?[gDesc(cur[0],cur[1])+(q.e>=ENHMAX?'':` · 강화하면 ${bdE(GT[cur[0]][cur[1]],q.e+1)-bdE(GT[cur[0]][cur[1]],q.e)} 오른다 (최대 +${ENHMAX})`),q.e>=ENHMAX?'끝까지 강화했다. 더 강화할 수 없다.':`스톤 ${q.sh.toLocaleString('en-US')} · 강화석 ${matN('ore')}/${q.ore}${q.star?` · 별 조각 ${matN('starstone')}/${q.star}`:''}`,q.e>=ENHMAX?'':q.star?'별 조각은 태고의 섬(별똥별 분지, 별똥돌)과 거대 보스에게서 얻는다.':'강화석은 어디서든 짐승을 이기면 가끔 나온다.'].filter(Boolean):[],
    btns:cur?[['강화',()=>{const[t,k,p]=cur;S.sh-=q.sh;S.mat.ore=matN('ore')-q.ore;if(q.star)S.mat.starstone=matN('starstone')-q.star;S.enh[p+k]=q.e+1;snd('level');note=`${who}: 쾅, 쾅! …됐다. ${gName(t,k)}${j(gName(t,k),'이','가')} 되었다.`;hud();draw()},q.e>=ENHMAX||S.sh<q.sh||matN('ore')<q.ore||matN('starstone')<q.star]]:[]})}};draw()})}
 if(W34.npc.smith)W34.npc.smith.f=forgeWin;
 
@@ -4864,7 +4864,7 @@ const chg38=u=>{const f=sfx(u);if(!f.cg)return 1;delete f.cg;B.ft.push({u,t:'모
 // 한 번 휘둘러 적 모두를 함께 맞힌다 (전에는 한 마리씩 차례로 때려서 혼자 여러 번 치는 것처럼 보였다)
 async function sweep38(u,T,mult,label){T=T.filter(t=>t.hp>0);if(!T.length)return;if(T.length==1)return hit(u,T[0],mult*1.25,label,1);const a=bSt(u),b=bx(u),X=T.reduce((q,t)=>q+bx(t).x,0)/T.length,Y=T.reduce((q,t)=>q+bx(t).y,0)/T.length;log(`${nm(u)}의 ${label}!`);snd('swing');
  if(!reduce){b.at=now();b.sk=1;b.big=0;b.lx=(X-b.x)*.55;b.ly=(Y-b.y)*.55+6;await sleep(380)}else{b.lt=now();b.lx=(X-b.x)*.4;b.ly=(Y-b.y)*.4;await sleep(170)}
- const dn=[],hp=T.map(t=>{const d=bSt(t),mv=bx(t);if(bDodge(u,t,a,d)){dgGo(u,t);B.ft.push({u:t,t:'빗나감',t0:now(),c:'#cfe3ff'});return}const e=a.ea&&d.ea?emul2(a.ea,d.ea):1,cr=Math.random()<bCrit(a,d);let dm=Math.max(1,Math.round((a.atk*mult*e-d.def*.4)*rnd(.9,1.1)));if(cr)dm=Math.round(dm*1.5);if(mv.guard)dm=Math.ceil(dm/2);t.hp=flyHp(t,dm);bWake(t);mv.fl=now();mv.rx=Math.sign(mv.x-b.x)*(reduce?9:14);B.fx.push({u:t,t0:now(),el:a.el||0,e,by:u,cr,ko:t.hp<=0,all:1});B.ft.push({u:t,t:'-'+dm,t0:now(),c:e>=EGOOD?'#ffe066':e<=EBAD?'#bcd':'#fff'});if(t.hp<=0){bKill([u],t);mv.dt=now()+120;dn.push(t)}});
+ const dn=[],hp=T.map(t=>{const d=bSt(t),mv=bx(t);if(bDodge(u,t,a,d)){dgGo(u,t);B.ft.push({u:t,t:'빗나감',t0:now(),c:'#cfe3ff'});return}const e=a.ea&&d.ea?emul2(a.ea,d.ea):1,cr=Math.random()<bCrit(a,d);let dm=Math.max(1,Math.round((a.atk*bdA(u,t)*mult*e-d.def*.4)*rnd(.9,1.1)));if(cr)dm=Math.round(dm*1.5);if(mv.guard)dm=Math.ceil(dm/2);t.hp=flyHp(t,dm);bWake(t);mv.fl=now();mv.rx=Math.sign(mv.x-b.x)*(reduce?9:14);B.fx.push({u:t,t0:now(),el:a.el||0,e,by:u,cr,ko:t.hp<=0,all:1});B.ft.push({u:t,t:'-'+dm,t0:now(),c:e>=EGOOD?'#ffe066':e<=EBAD?'#bcd':'#fff'});if(t.hp<=0){bKill([u],t);mv.dt=now()+120;dn.push(t)}});
  snd('crit');if(a.el)snd(a.el);hud();await sleep(640);if(dn.length){snd('faint');await msg(dn.length>1?`짐승 ${dn.length}마리가 쓰러졌다!`:`${nm(dn[0])}${j(nm(dn[0]),'이','가')} 쓰러졌다.`,520)}}
 async function petSk38(u,a,tf){const k=a.k[1].slice(2),D=SKL[k],K=D.k;
  if(K.h){const al=[...bAl(),...bRp()].sort((p,q)=>p.hp/st(p).mhp-q.hp/st(q).mhp)[0],m=st(al).mhp,v=Math.min(m-al.hp,Math.round(m*K.h));al.hp+=v;snd('heal');B.ft.push({u:al,t:'+'+v,t0:now(),c:'#9f9'});return msg(`${nm(u)}의 ${D.n}! ${nm(al)}의 체력이 ${v} 회복되었다.`,850)}
@@ -4958,7 +4958,7 @@ if(HG38){const w0=wild;wild=function(M){return M.hg?hgFoes(hgHere()||hgOf(S.map)
 async function pack38(fs){const L=[],sm=new Map;for(const f of fs)f.used=1;for(const f of fs){const u=f.u;if(u.hp<=0||await bSkip(u))continue;const al=bAl().filter(t=>t.hp>0);if(!al.length)return;let t=foeTg(al);if(SKL&&t===S.hero){const g=B.pets.find(p=>p.hp>0&&skHas(p,'guard')&&!sfx(p).sleep&&!sfx(p).stun);if(g&&Math.random()<SKL.guard.k.p){t=g;if(!sm.has(g))B.ft.push({u:g,t:'내가 막는다!',t0:now(),c:'#ffe066',dy:-22})}}sm.set(t,sm.get(t)||0);L.push([u,t])}
  if(!L.length)return;for(const[u,t]of L){const b=bx(u),q=bx(t),dx=q.x-b.x,dy=q.y-b.y,D=Math.hypot(dx,dy)||1;if(!reduce){b.at=now();b.sk=0;b.big=0;const k=1-Math.min(.6,(30+18*SP[u.id].z)/D);b.lx=dx*k+rnd(-10,10);b.ly=dy*k+4+rnd(-6,6)}else{b.lt=now();b.lx=dx*.5;b.ly=dy*.5}}
  log(L.length>1?'짐승들이 한꺼번에 덤벼든다!':`${nm(L[0][0])}의 공격!`);snd('swing');await sleep(reduce?170:390);let mt=0,fell=null;const bk=[];
- for(const[u,t]of L){if(t.hp<=0)continue;const a=bSt(u),d=bSt(t);if(bDodge(u,t,a,d))continue;const e=a.ea&&d.ea?emul2(a.ea,d.ea):1,cr=Math.random()<bCrit(a,d);let dm=Math.max(1,Math.round((a.atk*e-d.def*.4)*rnd(.9,1.1)*([.9,.85,.78,.7,.62][B.foes.length-1]||.6)));if(cr)dm=Math.round(dm*1.5);if(bx(t).guard)dm=Math.ceil(dm/2);const rs=rideSplit(u,t,a,1,e,cr,dm);dm=rs[0];t.hp=flyHp(t,dm);bWake(t);sm.set(t,sm.get(t)+dm);B.fx.push({u:t,t0:now()+bk.length*50,el:0,by:u,cr,ko:t.hp<=0});bk.push([u,t,dm+(rs[2]?rs[1]:0)]);if(rs[2]){rs[2].hp=Math.max(0,rs[2].hp-rs[1]);if(rs[2].hp<=0)FL45.mark(rs[2],rs[1]);mt+=rs[1];if(rs[2].hp<=0){fell=rs[2];rideOff(rs[2])}}}
+ for(const[u,t]of L){if(t.hp<=0)continue;const a=bSt(u),d=bSt(t);if(bDodge(u,t,a,d))continue;const e=a.ea&&d.ea?emul2(a.ea,d.ea):1,cr=Math.random()<bCrit(a,d);let dm=Math.max(1,Math.round((a.atk*bdA(u,t)*e-d.def*.4)*rnd(.9,1.1)*([.9,.85,.78,.7,.62][B.foes.length-1]||.6)));if(cr)dm=Math.round(dm*1.5);if(bx(t).guard)dm=Math.ceil(dm/2);const rs=rideSplit(u,t,a,1,e,cr,dm);dm=rs[0];t.hp=flyHp(t,dm);bWake(t);sm.set(t,sm.get(t)+dm);B.fx.push({u:t,t0:now()+bk.length*50,el:0,by:u,cr,ko:t.hp<=0});bk.push([u,t,dm+(rs[2]?rs[1]:0)]);if(rs[2]){rs[2].hp=Math.max(0,rs[2].hp-rs[1]);if(rs[2].hp<=0)FL45.mark(rs[2],rs[1]);mt+=rs[1];if(rs[2].hp<=0){fell=rs[2];rideOff(rs[2])}}}
  for(const[t,v]of sm){const b=bx(t);if(v){b.fl=now();b.rx=reduce?8:13;B.ft.push({u:t,t:'-'+v,t0:now(),c:'#fff'})}else{const k=L.find(q=>q[1]==t);if(k)dgGo(k[0],t);B.ft.push({u:t,t:L.length>1?'모두 피했다!':'피했다!',t0:now(),c:'#cfe3ff'})}}if(mt)B.ft.push({u:S.hero,t:'-'+mt,t0:now(),c:'#ffc680',dy:24});snd(bk.length?'hit':'miss');hud();await sleep(L.length>1?600:420);
  if(fell&&S.hero.hp>0){snd('faint');await msg(`${nm(fell)}${j(nm(fell),'이','가')} 쓰러졌다. 나루는 땅으로 내려섰다.`,900)}for(const t of sm.keys())if(t.hp<=0){bx(t).dt=now();snd('faint');await msg(FL45.tx(t),600)}
  if(RG40)await RG40.back(bk.map(q=>[q[0],q[2]]),bk.map(q=>q[1])); // 반사 반지
@@ -5140,7 +5140,7 @@ function gearCard(at,o){const w=$('win'),old=w.querySelector('.gc40'),same=old&&
 function gearShut(){const w=$('win'),c=w.querySelector('.gc40');if(c)c.remove();for(const e of w.querySelectorAll('.sel40'))e.classList.remove('sel40')}
 // 칸과 카드가 아닌 곳을 누르면 닫힌다. 누른 것은 그대로 눌린다 (전투 중에 보기만 할 때도 듣게 맨 앞에서)
 addEventListener('click',e=>{const t=e.target,w=$('win');if(!w||!w.querySelector('.gc40')||!t.closest||t.closest('.gc40')||t.closest('.eq1'))return;gearShut()},true);
-function charWin(tab0){if(!window.LK38){if(mode!='map'||mv||pending)return;mode='menu';path=[];dest=null;ui()}let tab=typeof tab0=='string'?tab0:'st',ren=false;const PD=[0,0,0,0],TB=[['st','능력치'],['eq','장비'],['sk',window.RG40?'반지':'기술'],['tt','칭호']];
+function charWin(tab0){if(!window.LK38){if(mode!='map'||mv||pending)return;mode='menu';path=[];dest=null;ui()}let tab=typeof tab0=='string'?tab0:'st',ren=false,RS=0;/* RS 1: 하던 저장이 점수를 한 번 모두 다시 나누는 중(0-82). 저장을 눌러야 바뀐다 */const PD=[0,0,0,0],sm=a=>a.reduce((x,y)=>x+y,0),base=()=>RS?[0,0,0,0]:S.hero.a,tot=()=>S.hero.pts+(RS?sm(S.hero.a):0),TB=[['st','능력치'],['eq','장비'],['sk',window.RG40?'반지':'기술'],['tt','칭호']];
  const shut=()=>{const left=PD.some(x=>x);if(window.LK38){winShut();window.LK38.end();if(left)toast('저장하지 않은 점수는 그대로 남아 있다.');return}winShut();save();mode='map';idle();if(left)toast('저장하지 않은 점수는 그대로 남아 있다.')};
  const draw=()=>{const h=S.hero,s=st(h),w=winOpen('캐릭터',2,shut),C=mkEl('div',null,'c38'),L=mkEl('div',null,'lc'),R=mkEl('div',null,'rc'),tl=titleOf();
   // 왼쪽: 칭호, 모습, 이름, 체력과 경험치
@@ -5151,15 +5151,17 @@ function charWin(tab0){if(!window.LK38){if(mode!='map'||mv||pending)return;mode=
   const br=mkEl('div',null,'bar'),xb=gaugeEl(h.lv>=LVMAX?1:h.xp/need(h.lv),h.lv>=LVMAX?'최고 레벨':`${h.xp.toLocaleString('en-US')} / ${need(h.lv).toLocaleString('en-US')}`);br.append(mkEl('span','체력'),hpBar(h));if(window.RG40&&RG40.bar()){const e=gaugeEl(RG40.ki()/RG40.D.ki.max,`${RG40.ki()} / ${RG40.D.ki.max}`);e.classList.add('ki40');br.append(mkEl('span','기력'),e)}br.append(mkEl('span','경험치'),xb);const lb=mkEl('div');lb.style.cssText='display:grid;gap:5px';lb.append(nr,br);
   const fw=mkEl('div',null,'fgw'),sl=(t,n)=>{const k=t=='acc'?h.acc:h[t],has=k&&GT[t][k]&&k!='none',b=mkEl('button',null,'eq1'+(has?'':' no')),c=mkEl('div',null,'ic'),x=mkEl('b',has?gName(t,k):n);b.type='button';c.append(has?gearIc(t,k,64):uiIco(SI39[t],PIC[t],64));if(has){x.style.color=GRC[gGr(t,k)]||'#fff';b.style.borderColor=GRC[gGr(t,k)]||''}b.append(c,x);b.setAttribute('aria-label',`${n} ${has?gName(t,k)+' '+gDesc(t,k):'없음'}. 눌러서 살펴보기`);const bg=async()=>{snd('tap');winShut();await bagWin(t);draw()};b.onclick=()=>{if(!has)return bg();snd('tap');const B=[['바꾸기',bg]];if(t=='acc'||GX39[t]||t=='arm'&&k!='none'&&S.eq.arm.includes('none'))B.push(['해제',()=>{if(t=='arm')h.arm='none';else h[t]=null;h.hp=Math.min(h.hp,st(h).mhp);snd('buy');save();hud();draw()}]);gearCard(b,{ic:gearIc(t,k,46),n:gName(t,k),L:gDesc(t,k).split(' · '),b:B})};return b},e1=mkEl("div",null,"eqs one"),e2=mkEl('div',null,'eqs');e1.append(sl('wep','무기'),sl('acc','장신구'));if(window.RG40&&RG40.bar()){e1.classList.add('r40');for(let i=0;i<2;i++){const k=RG40.on()[i],b=mkEl('button',null,'eq1 rg40'+(k?'':' no')),c=mkEl('div',null,'ic'),n=k?RG40.BY[k].n:'반지';b.type='button';c.append(RG40.ic(k||'',64));b.append(c,mkEl('b',n));b.setAttribute('aria-label',(k?n+' '+RG40.txt(k):'빈 반지 칸')+(k?'. 눌러서 살펴보기':'. 눌러서 고르기'));const bg=async()=>{snd('tap');winShut();await bagWin('ring');draw()};b.onclick=()=>{if(!k)return bg();snd('tap');gearCard(b,{ic:RG40.ic(k,46),n,L:[RG40.txt(k),`기력 ${RG40.BY[k].c} 소모`],b:[['바꾸기',bg],['해제',()=>{RG40.off(k);snd('buy');save();hud();draw()}]]})};e1.append(b)}}e2.append(sl('hat','투구'),sl('arm','방어구'),sl('shoe','신발'));fw.append(e1,fg,e2);const rb=titleRibbon(tl&&tl.k,()=>{tab='tt';draw()});if(window.LRN39&&LRN39.noTt())rb.style.visibility='hidden';L.append(rb,fw,lb);{const e=h.ea?ea4(h.ea,1):btn('원소 정하기',async()=>{snd('tap');winShut();await eaWin(false);draw()});e.classList.add(h.ea?'s':'sme');nr.append(e)}
   // 오른쪽: 탭
-  const tb=mkEl('div',null,'tabs');tb.setAttribute('role','tablist');for(const[k,t]of window.LRN39?LRN39.tabs(TB):TB){const b=btn(t,()=>{snd('tap');tab=k;draw()});if(k=='st'&&h.pts>0)b.append(mkEl('i',null,'rdot'));b.setAttribute('role','tab');b.setAttribute('aria-selected',k==tab);if(k==tab)b.className='on';tb.append(b)}
+  const tb=mkEl('div',null,'tabs');tb.setAttribute('role','tablist');for(const[k,t]of window.LRN39?LRN39.tabs(TB):TB){const b=btn(t,()=>{snd('tap');tab=k;draw()});if(k=='st'&&(h.pts>0||bdRe()))b.append(mkEl('i',null,'rdot'));b.setAttribute('role','tab');b.setAttribute('aria-selected',k==tab);if(k==tab)b.className='on';tb.append(b)}
   const box=mkEl('div',null,'sc');R.append(tb,box);
-  if(tab=='st'){const used=PD.reduce((a,b)=>a+b,0),rest=h.pts-used,s2=(()=>{if(!used)return s;const a0=h.a;h.a=a0.map((x,i)=>x+PD[i]);const r=st(h);h.a=a0;return r})();
-   if(h.pts>0){const p=mkEl('div',null,'pt38 pts'),t=mkEl('span','올릴 수 있는 점수');t.id='ptsay';t.append(mkEl('b',rest));p.append(t);
-    if(used){const u=btn('되돌리기',()=>{PD.fill(0);snd('tap');draw()}),v=btn('저장',()=>{h.a=h.a.map((x,i)=>x+PD[i]);h.pts-=used;h.hp+=5*PD[0];PD.fill(0);snd('buy');save();hud();draw()});u.id='ptundo';v.id='ptsave';p.append(u,v)};box.append(p)}
+  if(tab=='st'){const used=sm(PD),rest=tot()-used,can=tot()>0,s2=(()=>{if(!used&&!RS)return s;const a0=h.a;h.a=base().map((x,i)=>x+PD[i]);const r=st(h);h.a=a0;return r})();
+   if(!RS&&bdRe()){const p=mkEl('div',null,'pt38 re82');p.append(mkEl('span','찍은 점수를 한 번 다시 나눌 수 있다'),btn('다시 나누기',()=>{RS=1;PD.fill(0);snd('tap');draw()}));box.append(p)}
+   if(can){const p=mkEl('div',null,'pt38 pts'),t=mkEl('span','올릴 수 있는 점수');t.id='ptsay';t.append(mkEl('b',rest));p.append(t);
+    if(RS&&!used)p.append(btn('전처럼',()=>{h.a.forEach((v,i)=>PD[i]=v);snd('tap');draw()}),btn('그만두기',()=>{RS=0;snd('tap');draw()}));
+    if(used){const u=btn('되돌리기',()=>{PD.fill(0);snd('tap');draw()}),v=btn('저장',()=>{const hr=h.hp/s.mhp,t=tot();h.a=base().map((x,i)=>x+PD[i]);h.pts=t-used;if(RS){RS=0;S.fl.b82=0;h.hp=h.hp>0?Math.max(1,Math.round(st(h).mhp*hr)):0}else h.hp+=5*PD[0];PD.fill(0);snd('buy');save();hud();draw()});u.id='ptundo';v.id='ptsave';p.append(u,v)};box.append(p)}
    // 탑승 중에만: 탄 펫이 무엇을 얼마나 더해 주는지
    const rp=rdUp();if(rp){const p=mkEl('div',null,'rd38'),t=mkEl('div');t.append(mkEl('b',`${nm(rp.p)} 탑승 중`),mkEl('small',`펫 공격력의 ${RIDE.atk*100}%, 방어력의 ${RIDE.def*100}%, 순발력의 ${RIDE.sp*100}%를 받는다`));p.append(petMini(rp.p.id,true,40),t);box.append(p)}
-   STO38.forEach(([n,k,d])=>{const i=STN38.findIndex(q=>q[1]==k),r=mkEl('div',null,'st38'),m=mkEl('div'),v=mkEl('div',null,'v');v.append(PD[i]?`${s[k]} → ${s2[k]}`:''+s[k]);if(rp&&rp.d[k]>0)v.append(mkEl('small',`탑승 +${rp.d[k]}`,'rd'));if(PD[i])v.style.color='#ffe066';m.append(v,mkEl('p',d));r.append(mkEl('b',n),m);
-    if(h.pts>0){const pm=mkEl('div',null,'pm'),dn=mkEl('button','−','rbtn'),up=mkEl('button','+','rbtn');if(UISK.icon_minus){dn.textContent='';dn.append(uiIco('icon_minus','',22))}if(UISK.icon_plus){up.textContent='';up.append(uiIco('icon_plus','',22))}dn.disabled=!PD[i];up.disabled=rest<=0;dn.setAttribute('aria-label',n+' 내리기');up.setAttribute('aria-label',n+' 올리기');dn.onclick=()=>{PD[i]--;snd('tap');draw()};up.onclick=()=>{PD[i]++;snd('tap');draw()};pm.append(dn,up);r.append(pm)}box.append(r)});
+   STO38.forEach(([n,k,d])=>{const i=STN38.findIndex(q=>q[1]==k),r=mkEl('div',null,'st38'),m=mkEl('div'),v=mkEl('div',null,'v'),ch=s2[k]!=s[k];if(k=='mhp'&&bdThin(s2))r.classList.add('thin');v.append(ch?`${s[k]} → ${s2[k]}`:''+s[k]);if(rp&&rp.d[k]>0)v.append(mkEl('small',`탑승 +${rp.d[k]}`,'rd'));if(ch)v.style.color='#ffe066';m.append(v,mkEl('p',d));r.append(mkEl('b',n),m);
+    if(can){const pm=mkEl('div',null,'pm'),dn=mkEl('button','−','rbtn'),up=mkEl('button','+','rbtn');if(UISK.icon_minus){dn.textContent='';dn.append(uiIco('icon_minus','',22))}if(UISK.icon_plus){up.textContent='';up.append(uiIco('icon_plus','',22))}dn.disabled=!PD[i];up.disabled=rest<=0;dn.setAttribute('aria-label',n+' 내리기');up.setAttribute('aria-label',n+' 올리기');bdKeep(dn,n=>{n=Math.min(n,PD[i]);PD[i]-=n;snd('tap');draw();return PD[i]>0});bdKeep(up,n=>{n=Math.min(n,tot()-sm(PD));PD[i]+=n;snd('tap');draw();return tot()>sm(PD)});pm.append(dn,up);r.append(pm)}box.append(r)});
    const ck=mkEl('div',null,'ck38'),kv=(a,b)=>{const d=mkEl('div',a);d.append(mkEl('b',b));ck.append(d)};kv('스톤',S.sh.toLocaleString('en-US'));kv('부족 명성',fameName());kv('이긴 전투',(S.bw|0).toLocaleString('en-US')+'번');kv('물리친 짐승',killN().toLocaleString('en-US')+'마리');if(S.fl.rb)kv('환생',S.fl.rb.n+'번');box.append(ck);if(!h.pts)box.append(mkEl('p','레벨이 오르면 점수를 받는다. 점수로 능력치를 올린다.','note'))}
   else if(tab=='eq'){for(const[t,n]of ST39){const k=t=='acc'?h.acc:h[t],has=k&&GT[t][k]&&k!='none',b=mkEl('button',null,'g38'),tx=mkEl('div',null,'t');b.type='button';tx.append(mkEl('small',n),mkEl('b',has?gName(t,k):'없음'),mkEl('span',has?gDesc(t,k):`장착한 ${n}${j(n,'이','가')} 없다`));if(has)tx.children[1].style.color=GRC[gGr(t,k)]||'#fff';b.append(has?gearIc(t,k):uiIco(SI39[t],PIC[t],52),tx,mkEl('span','바꾸기','go'));if(!has)b.firstChild.style.opacity=.35;b.onclick=async()=>{snd('tap');winShut();await bagWin(t);draw()};box.append(b)}
    const q=setNow(h);if(q){const p=mkEl('div',null,'setbox');p.append(mkEl('b',`세트 효과: ${q.t.n} ${q.n}개`),mkEl('div',setBonTxt(q.b)));box.append(p)}if(window.wearRow)box.append(wearRow(draw));box.append(mkEl('p','강화와 제작은 메뉴의 「제작」에서 한다.','note'))}
@@ -5234,8 +5236,8 @@ shopSide=function(R,o){const B1=mkEl('div',null,'sc'),ac=mkEl('div',null,'ac');i
 const RB38=window.V38&&V38.rebirth&&CV38&&MAPS.abyss_10?V38.rebirth:null;
 const rbN=()=>S.fl&&S.fl.rb?S.fl.rb.n|0:0,rbG=k=>S.fl&&S.fl.rb&&S.fl.rb.g?S.fl.rb.g[k]|0:0,rbOpen=()=>!!S.fl&&(!!S.fl.rbk||!S.fl.rb&&((S.fl.cb||{}).abyss|0)>0);
 /* 물려받는 능력치는 점수로 모아 퍼센트로 나눈다 (체력은 1점에 5).
-   점수 = 처음 받은 점수(20, 12-29 부터 10. h.n0) + 전에 물려받은 점수 + (레벨로 오른 만큼 + 찍은 성장 점수) × rate. 나눈 것은 S.fl.rb.b 에 모두 들어간다. S.fl.rb.p20: 그 안에 처음 20점도 들어 있다. S.fl.rb.q: 아직 나누는 창을 마치지 않았다 */
-const rbPts=b=>b?b[0]/5+b[1]+b[2]+b[3]:0,rbSum=()=>{const h=S.hero,R=S.fl.rb,p=R&&R.p20,ra=h.a.reduce((x,y)=>x+y,0)-(h.n20&&!p?ini20(h):0);return Math.round((p?0:ini20(h))+rbPts(R&&R.b)+(3.8*(h.lv-1)+Math.max(0,ra))*RB38.rate)};
+   점수 = 처음 받은 점수(20, 12-29 부터 10. h.n0) + 전에 물려받은 점수 + (찍은 성장 점수) × rate (레벨로 오르던 것은 01-02 에 없어졌다). 나눈 것은 S.fl.rb.b 에 모두 들어간다. S.fl.rb.p20: 그 안에 처음 20점도 들어 있다. S.fl.rb.q: 아직 나누는 창을 마치지 않았다 */
+const rbPts=b=>b?b[0]/5+b[1]+b[2]+b[3]:0,rbSum=()=>{const h=S.hero,R=S.fl.rb,p=R&&R.p20,ra=h.a.reduce((x,y)=>x+y,0)-(h.n20&&!p?ini20(h):0);return Math.round((p?0:ini20(h))+rbPts(R&&R.b)+Math.max(0,ra)*RB38.rate)};
 // 퍼센트(합 100)대로 점수를 나눈다. 우수리는 큰 쪽부터
 const rbDiv=(n,pc)=>{const f=pc.map(v=>n*v/100),d=f.map(Math.floor);let l=Math.round(n-d.reduce((x,y)=>x+y,0));for(const i of[0,1,2,3].sort((x,y)=>f[y]-d[y]-f[x]+d[x])){if(l<=0)break;d[i]++;l--}return d};
 // 처음 보이는 퍼센트: 지금까지 찍은 비율
@@ -5635,7 +5637,7 @@ function craftWin(who,tab0){who=typeof who=='string'&&who!='wep'?who:'';eqSync()
   const B1=mkEl('div',null,'sc'),ac=mkEl('div',null,'ac');R.append(B1,ac);if(note)B1.append(mkEl('p',note,'say'));if(!cur){ac.append(btn('닫기',()=>shut()));return}
   const[t,k]=enh?cur:cur.out,hd=mkEl('div',null,'hd'),ht=mkEl('div'),hb=mkEl('b',enh?gName(t,k):gn(t,k));if(!pl(t))hb.style.color=GRC[gGr(t,k)]||'#fff';ht.append(hb,mkEl('small',t=='ring'?`기력 ${RG40.BY[k].c} 소모`+(RG40.cnt(k)?` · 가진 수 ${RG40.cnt(k)}`:''):t=='item'?ITEM[k].d:t=='acc'?ACC[k].d:GRN[gGr(t,k)]||''));hd.append(oic(t,k,62),ht);B1.append(hd);if(t=='ring')B1.append(mkEl('p',RG40.txt(k)));
   const row=(m,n,ic)=>{const have=m=='sh'?S.sh:matN(m),ok=have>=n,e=mkEl('div',null,'crm'+(ok?' ok':'')),x=mkEl('div');x.append(mkEl('b',m=='sh'?'스톤':MAT[m].n));if(!ok&&m!='sh')x.append(mkEl('small',matWhere(m)));e.append(m=='sh'?uiIco(UISK.stone?'stone':'mat_ore',PIC.mat||'',34):icoOf('mat',m,34),x,mkEl('i',`${have.toLocaleString('en-US')} / ${n.toLocaleString('en-US')}`));return e},up=(n,a,b)=>{const u=mkEl('div',null,'up38'),d=b-a;u.append(mkEl('span',n),mkEl('b',`${a} → ${b}`),mkEl('i',(d>0?'▲':'▼')+Math.abs(d),d>0?'':'dn'));B1.append(u)};
-  if(enh){const q=cost(...cur),mx=q.e>=ENHMAX,v=GV39(t,k);if(mx)B1.append(mkEl('p','끝까지 강화했다.'));else{up(MS39[t],v,v+(GX39[t]?1:enhUp(q.e+1)-enhUp(q.e)));const G=mkEl('div',null,'cr38');G.append(row('ore',q.ore));B1.append(G,mkEl('p','강화석은 어디서든 짐승을 이기면 가끔 나온다.','note'))}
+  if(enh){const q=cost(...cur),mx=q.e>=ENHMAX,v=GV39(t,k);if(mx)B1.append(mkEl('p','끝까지 강화했다.'));else{up(MS39[t],v,v+(GX39[t]?1:bdE(GT[t][k],q.e+1)-bdE(GT[t][k],q.e)));const G=mkEl('div',null,'cr38');G.append(row('ore',q.ore));B1.append(G,mkEl('p','강화석은 어디서든 짐승을 이기면 가끔 나온다.','note'))}
    ac.append(btn(mx?'최대 강화':`강화 (${q.sh.toLocaleString('en-US')}스톤)`,()=>work(ac,1200,1,'tang','강화하는 중…',()=>{const p=cur[2];S.sh-=q.sh;S.mat.ore=matN('ore')-q.ore;S.enh[p+k]=q.e+1;CR38.at=performance.now();snd('level');note=`${gName(t,k)}${j(gName(t,k),'이','가')} 되었다!`;hud();save();draw()}),mx||S.sh<q.sh||matN('ore')<q.ore));if(!mx&&matN('ore')<q.ore)ac.append(btn('재료 모으러 가기',()=>{if(performance.now()-(CR38.at||0)<500)return;/* 「강화」를 두 번 누른 손이 여기 닿아 먼 땅으로 떠나던 것 */CR38.need={ore:q.ore};shut(()=>aqStart('craft'))}));return}
   const has=own(cur);if(!has&&!pl(t))for(const[n,a,b]of gearVs(t,k).slice(0,t=='acc'?4:2))up(n,a,b);if(has)B1.append(mkEl('p',`가지고 있는 ${t=='ring'?'반지':'장비'}다. 가방에서 장착할 수 있다.`));else{const G=mkEl('div',null,'cr38');for(const m in cur.need)G.append(row(m,cur.need[m]));B1.append(G)}
   const miss=Object.keys(cur.need).filter(m=>matN(m)<cur.need[m]);if(has)ac.append(btn('닫기',()=>shut()));else if(!miss.length)ac.append(btn(cur.sh?`만들기 (${cur.sh.toLocaleString('en-US')}스톤)`:'만들기',()=>work(ac,t=='item'?1000:2500,t=='item'?2:3,t=='item'?'pound':'tang','만드는 중…',()=>{for(const m in cur.need)S.mat[m]=matN(m)-cur.need[m];S.sh-=cur.sh||0;const w0=t=='ring'&&RG40.worn(k);if(t=='ring')RG40.give(k);else gearGet(t,k);const x=gn(t,k),on=t=='ring'?!w0&&RG40.worn(k):t!='item'&&gearAuto(t,k);if(S.fl.crf&&S.fl.crf[1]==k)delete S.fl.crf;snd('level');note=`${x}${j(x,'을','를')} 만들었다!${on?' 바로 장착했다.':''}`;hud();save();draw()}),S.sh<(cur.sh||0)));
@@ -5726,7 +5728,7 @@ function chatWin(){return new Promise(res=>{CRW.un=0;const shut=f=>{CRW.draw2=CR
  CRW.draw2=()=>{if(!lg.isConnected){CRW.draw2=null;return}CRW.un=0;logs();side()};const send=t=>{t=t.trim().slice(0,60);if(!t)return;snd('tap');lg.scrollTop=1e6;crMe(t);crReply(t)};inp.type='text';inp.maxLength=60;inp.placeholder='할 말을 적어 주세요';inp.enterKeyHint='send';inp.autocomplete='off';inp.setAttribute('aria-label','할 말');for(const n of['keydown','keyup','keypress'])inp.addEventListener(n,e=>e.stopPropagation());fm.onsubmit=e=>{e.preventDefault();send(inp.value);inp.value=''};sb.type='submit';fm.append(inp,sb);for(const q of CRD.quick)qk.append(btn(q,()=>send(q)));const ty=mkEl('div',null,'ty');CRW.ty=i=>{ty.textContent=i==null?'':`${CRD.list[i].n} 님이 쓰는 중…`};L.append(lg,ty,qk,fm);C.append(L,R);w.append(C);side();logs();lg.scrollTop=1e6})}
 // ----- 사냥꾼 창 -----
 function hunterWin(i){return new Promise(res=>{const h=CRD.list[i],lv=crLv(i),shut=f=>{winShut();res();if(typeof f=='function')setTimeout(f,60)},w=winOpen(h.n,1,()=>shut()),D=crU(i),C=cols('minmax(0,1fr)','minmax(0,1.1fr)'),L=mkEl('div',null,'col'),R=mkEl('div',null,'col');const c=mkEl('canvas');c.className='pt';const dpr=Math.min(3,window.devicePixelRatio||1),cw=230,ch=170;c.width=cw*dpr;c.height=ch*dpr;c.style.cssText=`width:${cw}px;max-width:100%;height:auto;margin:auto`;const x=c.getContext('2d');let n=0;const draw=()=>{x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,cw,ch);mon(x,D.pet.id,158,152,1.25/Math.max(1,Math.sqrt(SP[D.pet.id].z)),-1,performance.now(),false,false,false,'sw');person(x,72,152,0,performance.now(),crPal(i),false,2,false,1,0,'s')};extNeed('h_'+crKey(i));extNeed(D.pet.id);draw();const t=setInterval(()=>{if(!c.isConnected&&n>2||n++>40)return clearInterval(t);draw()},150);
- L.append(c);const kv=mkEl('dl',null,'kv');for(const[a,b]of[['레벨','Lv'+lv],['펫',`${SP[D.pet.id].n} Lv${D.pet.lv}`],['공격력',(v=>`${v[0]}${D.u.rl?' · '+D.u.rl.n:''}`)(pyAtk(i))],['순발력',(v=>`${v[0][1]} · 펫 ${v[1][1]} (나 ${st(S.hero).spd})`)(pySpd(D,i))],...(R=>R?[['탑승',`${SP[R.id].n} · 공격력 +${R.atk}, 순발력 +${R.spd}`]]:[])(pyRB(i)),['장비',`${WEP[D.u.wep].n} · ${ARM[D.u.arm].n}`]])kv.append(mkEl('dt',a),mkEl('dd',b));if(!crIn(i)&&!CRD.test)kv.append(mkEl('dt','초대 수락'),mkEl('dd',crFar(i)?'레벨 차이가 크다':`${Math.round(crOdds(i)*100)}% · ${CRW.fr&&CRW.fr(i)?'친구':'명성 '+fameName()}`));R.append(kv);const ac=mkEl('div',null,'ac');if(crIn(i))ac.append(btn('파티 내보내기',()=>shut(()=>crLeave(i,1))));else if(!(CRW.inG&&CRW.inG(i)))ac.append(btn('파티 초대',()=>shut(()=>crInvite(i)),crS().ps.length>=CRD.party));for(const[t,f,dis]of CRW.more?CRW.more(i):[])ac.append(btn(t,()=>shut(f),dis));ac.append(btn('인사하기',()=>shut(()=>{crMe('안녕하세요!');crLater(1100,()=>crSay(i,crFill(crP(CRD.hi))))})));R.append(ac);C.append(L,R);w.append(C)})}
+ L.append(c);const kv=mkEl('dl',null,'kv');for(const[a,b]of[['레벨','Lv'+lv],['펫',`${SP[D.pet.id].n} Lv${D.pet.lv}`],['공격력',(v=>`${v[0]}${D.u.rl?' · '+D.u.rl.n:''}`)(pyAtk(i))],['순발력',(v=>`${Math.max(1,v[0][1]-bdS(D.u)+st(D.u).spd)} · 펫 ${v[1][1]} (나 ${st(S.hero).spd})`)(pySpd(D,i))],...(R=>R?[['탑승',`${SP[R.id].n} · 공격력 +${R.atk}, 순발력 +${R.spd}`]]:[])(pyRB(i)),['장비',`${WEP[D.u.wep].n} · ${ARM[D.u.arm].n}`]])kv.append(mkEl('dt',a),mkEl('dd',b));if(!crIn(i)&&!CRD.test)kv.append(mkEl('dt','초대 수락'),mkEl('dd',crFar(i)?'레벨 차이가 크다':`${Math.round(crOdds(i)*100)}% · ${CRW.fr&&CRW.fr(i)?'친구':'명성 '+fameName()}`));R.append(kv);const ac=mkEl('div',null,'ac');if(crIn(i))ac.append(btn('파티 내보내기',()=>shut(()=>crLeave(i,1))));else if(!(CRW.inG&&CRW.inG(i)))ac.append(btn('파티 초대',()=>shut(()=>crInvite(i)),crS().ps.length>=CRD.party));for(const[t,f,dis]of CRW.more?CRW.more(i):[])ac.append(btn(t,()=>shut(f),dis));ac.append(btn('인사하기',()=>shut(()=>{crMe('안녕하세요!');crLater(1100,()=>crSay(i,crFill(crP(CRD.hi))))})));R.append(ac);C.append(L,R);w.append(C)})}
 // ----- 파티 -----
 const crPal=i=>({...PAL,k:(CRW.lk&&CRW.lk[i])||crKey(i)}),CRU=new Map;
 // 전투에 나설 능력. 레벨이 바뀌면 새로 만든다
@@ -5830,7 +5832,7 @@ function jAmb(tm){const T=jAir(S.map);if(!T||!jOn()||UI.q>1)return;while(JU.leaf
   else{x=md(a*VW+cx+Math.sin(t/1500+d*8)*30,VW)-40;y=md(b*VH+cy-t*.008,VH)-40;g.globalAlpha=.18+.22*(1+Math.sin(t/900+d*9));el(g,x,y,(1.5+c*1.6)*z,(1.5+c*1.6)*z)}}g.restore()}
 // 레벨이 오른 뒤 지도로 돌아오면: 빛 기둥, 고리, 별, 글
 function jLvUp(txt){JU.up={t0:0,txt};snd('level')}
-{const i0=idle;idle=function(){i0();try{const v=S.hero.lv,k=S.hero;if(JU.lh!==k||JU.lv==null){JU.lh=k;JU.lv=v}else if(v>JU.lv){JU.lv=v;if(!B)jLvUp('레벨 '+v)}else if(v<JU.lv)JU.lv=v}catch(e){}}}
+{const i0=idle;idle=function(){i0();try{const v=S.hero.lv,k=S.hero;if(JU.lh!==k||JU.lv==null){JU.lh=k;JU.lv=v}else if(v>JU.lv){const n=(v-JU.lv)*3;JU.lv=v;if(!B)jLvUp(`레벨 ${v} · 성장 점수 ${n}`)}else if(v<JU.lv)JU.lv=v}catch(e){}}}
 {const d0=drawMap;drawMap=function(tm){JU.t=tm;JU.w=Math.max(0,Math.sin(tm/5200))**3;d0(tm);jAmb(tm);const U=JU.up;if(!U)return;if(mode!='map'&&!U.t0)return;if(!U.t0)U.t0=tm;const e=tm-U.t0,D=1900;if(e>=D){JU.up=null;return}const x=(HP37.x+cam.x)*ZM,y=(HP37.y+cam.y)*ZM+3,z=ZM/1.35,a=e<160?e/160:e>1300?Math.max(0,1-(e-1300)/600):1,w=(jOn()?jE(cl01(e/260)):1)*34*z,h=H*.9;
   g.save();g.globalCompositeOperation='lighter';const q=g.createLinearGradient(x-w,0,x+w,0);q.addColorStop(0,'rgba(255,220,110,0)');q.addColorStop(.5,`rgba(255,240,180,${.62*a})`);q.addColorStop(1,'rgba(255,220,110,0)');g.fillStyle=q;g.fillRect(x-w,y-h,w*2,h);
   for(let i=0;i<3;i++){const k=((e/700+i/3)%1);g.globalAlpha=(1-k)*a;g.strokeStyle='#ffe79a';g.lineWidth=3*(1-k)+1;g.beginPath();g.ellipse(x,y,(14+k*52)*z,(6+k*22)*z,0,0,7);g.stroke()}
@@ -7101,9 +7103,9 @@ const GG38=window.V38&&V38.pgang||null,ggOn=()=>!!(GG38&&B&&B.ex&&B.ex.length);
 const ggRole=i=>GG38?GG38.role[GG38.mix[(i*3+1)%GG38.mix.length]]:null;
 {const s0=st;st=function(u){const s=s0(u),r=u.rl;if(r){s.mhp=Math.round(s.mhp*r.hp);s.atk=Math.round(s.atk*r.atk);s.def=Math.round(s.def*r.def)}return s}}
 // 그 레벨의 보통 사냥꾼이 가진 공격력
-const ggAtk=lv=>st({hero:1,vp:1,lv,a:[0,Math.round((lv-1)*3*.36),0,0],wep:CRW.gear('wep',lv),arm:'none',acc:null}).atk;
+const ggAtk=lv=>st({hero:1,vp:1,lv,a:[0,Math.round((lv-1)*3*.36),0,0],wep:CRW.gear('wep',lv),arm:'none',acc:null}).atk/bdT(BD45.kr,lv)*bdT(BD45.kh,lv);
 /* 짐승 한 마리의 체력 = 그 레벨 보통 사냥꾼의 한 대 × (hp[0] + hp[1] × 파티원 수). 내 장비와 펫에는 맞추지 않는다. 그래서 보통 장비면 다굴로, 좋은 장비면 둘셋이, 최고 장비면 혼자서도 한 방에 잡는다 */
-function ggTough(foes,n){if(!GG38||!n||!foes.length)return;const av=f=>foes.reduce((s,q)=>s+f(q),0)/foes.length,h=Math.max(1,ggAtk(Math.round(av(q=>q.lv)))-av(q=>st(q).def)*.4),hg=MAPS[S.map]&&MAPS[S.map].hg,m=h*(GG38.hp[0]+GG38.hp[1]*n)*(hg?1:GG38.field)/av(q=>st(q).mhp);
+function ggTough(foes,n){if(!GG38||!n||!foes.length)return;bdFoes(foes);const av=f=>foes.reduce((s,q)=>s+f(q),0)/foes.length,h=Math.max(1,ggAtk(Math.round(av(q=>q.lv)))-av(q=>st(q).def)*.4),hg=MAPS[S.map]&&MAPS[S.map].hg,m=h*(GG38.hp[0]+GG38.hp[1]*n)*(hg?1:GG38.field)/av(q=>st(q).mhp);
  for(const f of foes){const t=f.t||{};f.t={...t,hp:(t.hp||1)*Math.max(1,m*(Math.random()<GG38.weak[0]?rnd(GG38.weak[1],GG38.weak[2]):rnd(...GG38.vary))),atk:(t.atk||1)*(GG38.atk[0]+GG38.atk[1]*n)};f.hp=st(f).mhp}}
 // 이번 차례에 다 같이 칠지, 함께 칠 때의 주사위 하나를 정한다 (pyPlan 이 차례마다 부른다)
 function ggTurn(){if(!ggOn())return;B.al=Math.random()<GG38.all;B.gu=Math.random();B.fu=B.al&&Math.random()<GG38.full}
@@ -7208,13 +7210,13 @@ function pyTurn(){let one=0;for(const p of S.fl.cr.ps){const c=pyRideOf(p[0]);if
 /* 탄 사냥꾼은 나처럼 탄 펫의 공격력, 방어력, 순발력 일부를 더 받는다 (RIDE 의 몫). 그 사람 레벨의 보통 펫을 기준으로 한 번 만들어 둔다 */
 const PYR=new Map,pyMt=i=>pyP(i)?pyRideOf(i):CRW.rideOf(i)||0;
 function pyRB(i){const id=pyMt(i),lv=CRW.lvOf(i);if(!id||!SP[id])return null;const k=id+lv;let q=PYR.get(k);if(!q){const L=Array.from({length:5},()=>st(mk(id,lv))),av=n=>L.reduce((s,x)=>s+x[n],0)/L.length;q={id,atk:Math.round(av('atk')*RIDE.atk),def:Math.round(av('def')*RIDE.def),spd:Math.round(av('spd')*RIDE.sp)+RIDE.spd};PYR.set(k,q)}return q}
-function pySpd(q,i){const H=st(S.hero).spd,R=pyRB(i),x=[q.u.xs,q.pet.xs];q.u.xs=q.pet.xs=0;const a=st(q.u).spd,b=st(q.pet).spd;[q.u.xs,q.pet.xs]=x;return[[a,Math.max(a,Math.round(H*pyRate(i,0)))+(R?R.spd:0)],[b,Math.max(b,Math.round(H*pyRate(i,1)))]]}
+function pySpd(q,i){const H=bdS(S.hero),R=pyRB(i),x=[q.u.xs,q.pet.xs];q.u.xs=q.pet.xs=0;const a=bdS(q.u),b=bdS(q.pet);[q.u.xs,q.pet.xs]=x;return[[a,Math.max(a,Math.round(H*pyRate(i,0)))+(R?R.spd:0)],[b,Math.max(b,Math.round(H*pyRate(i,1)))]]}
 function pySync(q,i){const[a,b]=pySpd(q,i);q.u.xs=a[1]-a[0];q.pet.xs=b[1]-b[0];{const m=pyRideOf(i);q.u.rm=m?{id:m}:null;q.u.xr=pyRB(i)}if(q.u.rm)extNeed(q.u.rm.id);return{u:q.u,pet:q.pet}}
 {const s0=st;st=function(u){const s=s0(u);if(u.xs)s.spd+=u.xs;if(u.xr){s.atk+=u.xr.atk;s.def+=u.xr.def}return s}}
 // 사냥꾼 창에 보일 공격력과 탑승으로 오른 몫
 function pyAtk(i){const u=CRW.unit(i).u,x=u.xr;u.xr=null;const a=st(u).atk,R=pyRB(i);u.xr=x;return[a+(R?R.atk:0),R]}
 // 내가 노린 적부터 같이 치되, 이미 쓰러뜨릴 만큼 모였으면 나머지는 다음 적을 같이 노린다 (B.pl = 적마다 모인 예상 피해)
-const pyHit=(u,t)=>{const a=st(u),d=st(t);return Math.max(1,a.atk*(a.ea&&d.ea?emul2(a.ea,d.ea):1)-d.def*.4)};
+const pyHit=(u,t)=>{const a=st(u),d=st(t);return Math.max(1,a.atk*bdA(u,t)*(a.ea&&d.ea?emul2(a.ea,d.ea):1)-d.def*.4)};
 function pyPlan(acts,ha){ggTurn();{const L=B.foes.filter(f=>f.hp>0);B.tp=L.length?autoTg(S.hero,L):null}B.mt=ha&&ha.t!='cap'&&ha.tg&&B.foes.includes(ha.tg)?ha.tg:null;B.pl=new Map();for(const a of acts)if(a.t=='atk'&&a.tg)B.pl.set(a.tg,(B.pl.get(a.tg)||0)+pyHit(a.u,a.tg));ggAll(acts)}
 {const e0=exAct;exAct=function(u,al){const a=e0(u,al);if(a&&a.t=='atk'&&B&&B.pl&&B.mt){const f=q=>!(B.fu&&q==B.mt)&&(B.pl.get(q)||0)>=q.hp*(GG38&&GG38.over||1.1);let t=B.mt.hp>0?B.mt:null,L=al.filter(q=>q.hp>0);if(!t||f(t)){L=L.filter(q=>!f(q));t=L.length?autoTg(u,L):t||a.tg}a.tg=t;B.pl.set(t,(B.pl.get(t)||0)+pyHit(u,t))}return a}}
 // 파티원만으로 쓰러뜨린 짐승의 경험치를 B.kp 에 모은다. 나와 펫이 V38.partyXp 만큼 받는다 (아예 못 받으면 5인 파티에서 경험치가 열에 하나로 줄어 파티할 까닭이 없어진다)
@@ -7227,8 +7229,8 @@ function pyRide(u,x,y,tm,ak,fl,jo){if(fl)return;const N=jo[3]==1,go=jo[3]?jo[4]:
 /* 누르면 순발력 보기 */
 cv.addEventListener('pointerdown',e=>{if(e.button>0||!B||B.tg||resShut)return;const[lx,ly,lw,lh]=local(e,cv),sc=Math.min(lw/W,lh/H),x=(lx-(lw-W*sc)/2)/sc,y=(ly-(lh-H*sc)/2)/sc,z=bZ(),px=(x-bX())/z+360,py=(y-bY())/z+250;
  let u=null,d=46;for(const q of[...B.foes,...bAl()]){if(q.hp<=0)continue;const b=bx(q),v=Math.hypot(px-b.x,(py-b.y+26)*.8);if(v<d){d=v;u=q}}if(u){B.si={u,t:now()};snd('tap')}else B.si=null});
-{const d0=drawBattle;drawBattle=function(tm){d0(tm);if(!B||!B.si||tm-B.si.t>3000||B.opt&&B.opt.giant&&!B.si.u)return;const z=bZ(),k=Math.max(1,.95/z),h=st(S.hero).spd,L=[...B.foes,...bAl()].filter(u=>u.hp>0&&!u.cap);g.save();g.setTransform(DK,0,0,DK,0,0);g.globalAlpha=Math.min(1,(3000-(tm-B.si.t))/400);g.textAlign='center';g.lineJoin='round';
- for(const u of L){const b=bx(u),foe=B.foes.includes(u),v=st(u).spd,ok=!foe&&gangP(S.hero,u)>=1,X=bX()+(b.x-360)*z,Y=bY()+(b.y-250)*z-(u.hero?30:26)*z,me=u==B.si.u,t=(me?'순발력 ':'')+v;g.font=`${me?16:13}px `+FONT;const w=g.measureText(t).width+14,H0=me?23:20;g.fillStyle='rgba(38,20,9,.9)';g.strokeStyle=foe?'#e88a6a':ok?'#ffd34d':'#b9a588';g.lineWidth=me?2.4:1.5;g.beginPath();g.roundRect(X-w/2,Y-H0/2,w,H0,7);g.fill();g.stroke();g.fillStyle=foe?'#ffd9cc':ok?'#ffe27a':'#fff';g.fillText(t,X,Y+(me?5.5:4.7))}g.restore()}}
+{const d0=drawBattle;drawBattle=function(tm){d0(tm);if(!B||!B.si||tm-B.si.t>3000||B.opt&&B.opt.giant&&!B.si.u)return;const z=bZ(),k=Math.max(1,.95/z),L=[...B.foes,...bAl()].filter(u=>u.hp>0&&!u.cap),O=L.slice().sort((a,b)=>bdS(b)-bdS(a))/* 빠른 차례 */;g.save();g.setTransform(DK,0,0,DK,0,0);g.globalAlpha=Math.min(1,(3000-(tm-B.si.t))/400);g.textAlign='center';g.lineJoin='round';
+ for(const u of L){const b=bx(u),foe=B.foes.includes(u),v=st(u).spd,ok=!foe&&gangP(S.hero,u)>=1,X=bX()+(b.x-360)*z,Y=bY()+(b.y-250)*z-(u.hero?30:26)*z,me=u==B.si.u,t=me?`순발력 ${v} · ${O.indexOf(u)+1}번째`:O.indexOf(u)+1+'번째';g.font=`${me?16:13}px `+FONT;const w=g.measureText(t).width+14,H0=me?23:20;g.fillStyle='rgba(38,20,9,.9)';g.strokeStyle=foe?'#e88a6a':ok?'#ffd34d':'#b9a588';g.lineWidth=me?2.4:1.5;g.beginPath();g.roundRect(X-w/2,Y-H0/2,w,H0,7);g.fill();g.stroke();g.fillStyle=foe?'#ffd9cc':ok?'#ffe27a':'#fff';g.fillText(t,X,Y+(me?5.5:4.7))}g.restore()}}
 
 /* ---------- v3.8 사냥꾼들의 일상 (12-28) ----------
    말과 시간은 data/v38_life.js (V38.life). v38_crowd.js 의 CRW 위에 얹는다. 새 그림은 없다
@@ -9403,7 +9405,7 @@ function advise(){const h=S.hero,A=TD.adv,O=[],s=st(h),p=batPet()||S.pets[0],pu=
  for(const t of['wep','arm']){const r=bestG(t);if(r){const k=r.out[1],v=GT[t][k].v-((GT[t][h[t]]||{}).v||0);if(v>=Math.max(3,h.lv*.12))pu(t,{o:GT[t][h[t]].n,w:GT[t][k].n,n:v},`레벨에 비해 ${t=='wep'?'무기':'방어구'}가 약하면 전투가 길어져요`)}}
  if(p&&p.lv<h.lv-4)pu('petlv',{p:nm(p),n:h.lv-p.lv},'펫이 약하면 다굴 피해도 같이 줄어요');
  if(typeof GXO=='function'&&GXO('hat'))for(const t of['hat','shoe'])if(!h[t])pu(t,{},'빈칸은 채우기만 해도 이득이에요');if(!h.acc&&S.accs.length)pu('acc',{},'가방에 있는데 안 끼고 계셔서요');
- if(p&&p.hp>0){const d=Math.abs(s.spd-st(p).spd);if(d>Math.max(6,s.spd*.35))pu('gang',{p:nm(p),n:d},'순발력이 비슷할수록 같이 때려요')}
+ if(p&&p.hp>0){const d=Math.abs(bdS(h)-bdS(p));if(d>Math.max(6,bdS(h)*.35))pu('gang',{p:nm(p),n:d},'순발력이 비슷할수록 같이 때려요')}
  return O}
 const petEv=id=>{const s=SP[id],V=[['공격력',s.atk*1],['방어력',s.def*1.25],['순발력',s.spd*1.35],['체력',s.hp*.36]].sort((a,b)=>b[1]-a[1]);return{p:s.n,r:RARN[rar(id)],e:elN(id),s:V[0][0]+j(V[0][0],'이','가')}};
 // ----- 데려다주기: 채팅의 단추를 누르면 창을 닫고 함께 간다 -----
@@ -10337,6 +10339,63 @@ const KO87=window.KO87=(()=>{let on=false,t0=-1e9,el=null,bd=null,vg=null,low=0;
 function crSpread(n,g,used){const K=(x,y)=>x+','+y,ok=(x,y)=>okT(MAPS[S.map],x,y)&&!(x==S.x&&y==S.y)&&!used.has(K(x,y))&&!(MAPS[S.map].exits||[]).some(e=>e.x==x&&e.y==y);if(g&&ok(g[0],g[1])){used.add(K(...g));return g}
  const a=CRW.at(n);if(a&&Math.hypot(a.x-S.x,a.y-S.y)<2.9&&ok(a.x,a.y)){used.add(K(a.x,a.y));return[a.x,a.y]}
  for(const[x,y]of[[-1,1],[1,-1],[-1,0],[0,-1],[-1,-1],[1,1],[0,1],[1,0],[-2,1],[1,-2],[-2,0],[0,-2],[2,-1],[-1,2]])if(ok(S.x+x,S.y+y)){used.add(K(S.x+x,S.y+y));return[S.x+x,S.y+y]}return g||[S.x,S.y]}
+
+/* ---------- 내가 찍은 점수로만 오르는 몸, 낮춘 장비, 거기에 맞춘 짐승 ---------- (01-02 사용자, 추가할 일 0-82 와 0-76)
+   몸: 처음 몸 + 찍은 점수 + 장비 + 환생 점수뿐. 레벨마다 저절로 오르던 것(체력 5, V38.heroGr)은 0 이다. 펫과 짐승이 자라는 것은 그대로
+   장비: V38.body.gear 한 표로 모든 장비를 낮춘다(켤 때 GT 의 값을 바꿔 쓴다. 자료 파일의 숫자는 예전 그대로 적는다). 약한 것이 센 것을 앞지르지 않고, 한 단계마다 5% 는 세지게. 강화 하나는 적어도 1
+   전투: 사람이 약해진 만큼을 그 레벨 「보통 사람」의 전과 지금을 견주어 메운다. 그래서 이기는 차례와 잃는 체력이 전과 비슷하다
+     kh  짐승과 상대 펫의 체력과 방어력에 곱한다 (전투에 들어올 때 BDF 에 적은 것만. 내 펫, 잡은 펫, 창에 보이는 것은 그대로)
+     ka  짐승과 펫이 사람을 때릴 때의 공격력에 곱한다 (펫이 펫을 때리면 그대로)
+     kr  보통 사람의 공격력이 전의 몇 배인가. 상대 사냥꾼이 내 펫을 때릴 때 이것으로 나눈다
+     pk  펫이 싸우는 짐승을 때릴 때의 공격력에 곱한다. 펫은 그대로인데 사람만 약해져 펫이 거의 다 하게 되는 것을 덜어 준다 (내 몫 전 50% → 이것 없이 37% → 44% 쯤)
+     sp  순발력을 견줄 때만 사람에게 더하는 수(레벨로 오르던 몫). 차례, 피하기, 급소, 다굴이 전과 같게. 창에는 진짜 순발력만 보인다
+   표는 CALC=1 bash dev/test.sh s275_body 가 뽑아 준다. 장비 표나 배수를 바꾸면 다시 뽑아 data/v38_data.js 에 적는다 */
+const BD45=V38.body,bdT=(T,l)=>{let a=T[0];for(const b of T){if(l<b[0])return a==b?b[1]:a[1]+(b[1]-a[1])*(l-a[0])/(b[0]-a[0]);a=b}return a[1]},bdO=new WeakMap; // bdO 장비의 예전 값
+var BDF=new WeakSet; // 지금 싸우는 짐승 (st 가 이 파일보다 먼저 불릴 수 있어 var)
+function bdHu(u){return!!(u&&(u.hero||u.id=='h38'||u.gh38))}
+/* ---- 장비 ---- */
+{const K=l=>bdT(BD45.gear,l||1),low=(L,k,up)=>{let o0=0,n0=0;for(const x of L.filter(x=>x[k]>0).sort((a,b)=>a[k]-b[k]||(a.lv|0)-(b.lv|0))){const o=x[k];let n=Math.max(1,Math.round(o*K(x.lv)));n=o==o0?n0:Math.max(n,up&&n0?Math.max(n0+1,Math.ceil(n0*1.05)):n0);o0=o;n0=n;x[k]=n}};
+ for(const T of['wep','arm','hat','shoe','acc']){const L=[...new Set(Object.values(GT[T]||{}))];for(const x of L)bdO.set(x,{...x});low(L,'v',1);for(const k of['h','a','d2','s'])low(L,k,T=='hat')}
+ for(const t of V35.sets||[]){const k=K((GT.wep[t.wep]||{}).lv);for(const b of[t.two,t.three])for(const q in b||{})b[q]=Math.max(1,Math.round(b[q]*k))}
+ // 칭호: 작은 것은 그대로, 큰 것은 넘치는 만큼만 낮춘다
+ for(const b of Object.values(V35.title||{}))for(const q in b){const f=q=='h'?30:5;if(b[q]>f)b[q]=f+Math.round((b[q]-f)*BD45.title)}}
+// 강화가 더하는 힘
+function bdE(x,e){return e?Math.max(e,Math.round(enhUp(e)*bdT(BD45.gear,x&&x.lv||1))):0}
+/* ---- 전투 ---- */
+function bdFoes(L){for(const f of L){if(!f||bdHu(f)||BDF.has(f))continue;const a=st(f).mhp,k=f.hp/a;BDF.add(f);f.hp=f.hp>0?Math.max(1,Math.round(st(f).mhp*k)):f.hp}}
+function bdH(u){return BDF&&BDF.has(u)?bdT(BD45.kh,u.lv):1}
+// u 가 t 를 때릴 때 공격력에 곱하는 수
+function bdA(u,t){const a=bdHu(u),b=bdHu(t);return b?a?1:bdT(BD45.ka,t.lv):a?BDF.has(t)?1:1/bdT(BD45.kr,u.lv):BDF.has(t)?bdT(BD45.pk,u.lv):1}
+// 짐승이 「가장 약한 쪽」을 고를 때의 체력: 사람의 체력이 줄어 사람만 노리게 되지 않게
+function bdHp(u){return bdHu(u)?u.hp/bdT(BD45.ka,u.lv):u.hp}
+// 견줄 때의 순발력
+function bdS(u){return st(u).spd+(bdHu(u)?Math.round(bdT(BD45.sp,u.lv)):0)}
+{const b0=bSt;bSt=function(u){const s=b0(u);if(bdHu(u))s.spd+=Math.round(bdT(BD45.sp,u.lv));return s}}
+/* ---- 점수 나누는 창 ---- */
+// 그 레벨 짐승이 사람을 한 대 때리는 공격력 (셋의 평균)
+const BDC=new Map,bdBite=l=>{if(!BDC.has(l)){const q=['mungsil_a','dolmari_a','fang'].filter(k=>SP[k]).map(k=>{let s=0;for(let i=0;i<6;i++)s+=st(mk(k,l)).atk;return s/6});BDC.set(l,q.reduce((a,b)=>a+b,0)/q.length*bdT(BD45.ka,l))}return BDC.get(l)};
+// 세 대를 못 버티면 체력 줄이 살짝 붉다
+const bdThin=s=>s.mhp<3*Math.max(1,bdBite(S.hero.lv)-s.def*.4);
+// 누르고 있으면 점점 빨리 오르내린다 (점수가 백 점 넘게 모여 있으면 백 번 넘게 눌러야 하니까). 한 번 누르는 것은 그대로 하나. f(n) 은 n 만큼 바꾸고, 더 할 것이 없으면 false
+let bdHold=null;const bdUp=()=>{if(bdHold){clearTimeout(bdHold.t);bdHold.off=1}};
+function bdKeep(b,f){b.onclick=()=>{const d=bdHold&&bdHold.n;bdUp();bdHold=null;if(!d)f(1)};
+ b.onpointerdown=()=>{if(b.disabled)return;bdUp();const H=bdHold={n:0,t:0},go=()=>{if(bdHold!=H||H.off)return;H.n++;if(f(H.n<12?1:H.n<30?3:10)===false)return bdUp();H.t=setTimeout(go,90)};H.t=setTimeout(go,420);for(const k of['touchend','touchcancel'])b.addEventListener(k,()=>setTimeout(bdUp,0),{once:true})}}
+for(const t of['pointerup','pointercancel','blur'])addEventListener(t,bdUp);
+/* ---- 레벨이 오르면 ---- 자동으로 다니는 동안 점수가 쌓이기만 하지 않게 다섯 레벨어치마다 한 줄. 대신 찍어 주지는 않는다(12-29 사용자) */
+let bdN=0;{const i0=idle;idle=function(){const r=i0.apply(this,arguments);try{const n=S.hero.pts|0;if(n<bdN)bdN=n-n%15;if(n>=bdN+15){bdN=n-n%15;if((AQ.on||AUTO.on)&&!B)toast(`성장 점수 ${n}점이 남았다`,2600)}}catch(e){}return r}}
+/* ---- 하던 저장: 한 번만 찍은 점수를 모두 다시 나누게 한다 ---- 셈이 바뀌었으니까. 「캐릭터」 창의 「다시 나누기」. 저장을 눌러야 바뀌므로 그대로 두고 다녀도 약해지지 않는다. 「전처럼」은 지금 나눈 그대로. 물려받은 환생 점수는 그대로
+   S.fl.b82: 없음 아직 안 봤다, 1 다시 나눌 수 있다, 2 창을 한 번 열어 봤다(가리키지 않는다), 0 다 썼거나 새 게임 */
+const bdRe=()=>!!(S.fl&&S.fl.b82);
+{const b0=boot;boot=function(){const nw=!S.intro,r=b0.apply(this,arguments),h=S.hero;if(S.fl&&S.fl.b82==null){const n=(h.a||[]).reduce((a,b)=>a+b,0),P=S.fl.rb&&S.fl.rb.ps;S.fl.b82=!nw&&n>0?1:0;
+  // 전생의 나의 힘도 예전 셈으로 적혀 있다
+  if(P&&P.s&&!P.b82){const q=P.lv;P.s=[P.s[0]*bdT(BD45.ka,q),P.s[1]*bdT(BD45.kr,q),P.s[2]*bdT(BD45.kr,q),Math.max(1,P.s[3]-bdT(BD45.sp,q))].map(Math.round);P.b82=1}
+  h.hp=Math.min(h.hp,st(h).mhp);if(!nw)save()}if(bdRe())bdTell();return r}}
+// 켜고 나서 지도가 조용해지면 한 줄 알리고 「캐릭터」 단추를 가리킨다. 눌러서 창을 열면 그친다
+let bdTm=0;function bdTell(){clearInterval(bdTm);let said=0;const b=$('b0'),d=mkEl('i',null,'pt82');d.hidden=true;const f=document.querySelector('#gd39 svg');if(f)d.append(f.cloneNode(true));d.append(mkEl('b','점수 다시 나누기'));
+ bdTm=setInterval(()=>{if(S.fl.b82!=1){clearInterval(bdTm);d.remove();return}const ok=mode=='map'&&!B&&!pending&&$('win').hidden&&$('menu').hidden&&!AQ.on&&!AUTO.on&&(document.getElementById('gd39')||{hidden:true}).hidden;if(ok&&!said&&$('toast').hidden){said=1;toast('이제 능력치는 내가 찍은 점수로만 오른다.\n점수를 한 번 모두 다시 나눌 수 있다.',5200)}d.hidden=!ok;if(ok&&b&&d.parentNode!=b)b.append(d)},500)}
+{const c0=charWin;charWin=function(t){const r=c0.apply(this,arguments);if(S.fl.b82==1&&!$('win').hidden){S.fl.b82=2;save()}return r}}
+{const e=mkEl('style');e.textContent=`#win .st38.thin{background:rgba(190,60,40,.26);border-color:rgba(255,130,100,.55)}#win .re82 button{white-space:nowrap}
+#b0 .pt82{position:absolute;inset:-4px;border-radius:13px;border:3px solid #ffd84a;box-shadow:0 0 12px 3px rgba(255,205,60,.7);pointer-events:none;animation:gd39r 1s ease-in-out infinite;z-index:5}#b0 .pt82[hidden]{display:none}#b0 .pt82 svg{position:absolute;left:50%;bottom:calc(100% - 9px);rotate:180deg;width:38px;height:38px;margin-left:-22px;animation:gd39f .8s ease-in-out infinite reverse}#b0 .pt82 b{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 32px);white-space:nowrap;font:400 14px/1 'Jua',sans-serif;color:#2b1a0c;background:#ffe27a;border-radius:9px;padding:6px 10px;box-shadow:0 2px 5px rgba(0,0,0,.45)}`;document.head.append(e)}
 
 /* ---------- 화면 속도 기록 ---------- 폰에서 느려지는지 숫자로 보려고 지도에서 걷는 동안의 속도를 적어 둔다 (저장하지 않는다). 설정 창 맨 아래에 한 줄로 나온다
    a 켜고 처음 20초, z 가장 최근 20초: 초당 장 수 / 한 장을 그리는 데 걸린 시간(ms) / 50ms 넘게 멈춘 비율(%) */
