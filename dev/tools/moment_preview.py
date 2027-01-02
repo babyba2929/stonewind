@@ -31,44 +31,39 @@ def bits(o,x,y,t,n,c,R0,up=60,s=7):
         a=i*2.4;q=cl(t);r=R0*(.3+ez(q))*(.6+.4*((i*37)%10)/10);X=x+math.cos(a)*r;Y=y+math.sin(a)*r*.6-up*q;z=s*(1-q)*(1 if i%2 else .6)
         if z>.6:d.polygon([(X,Y-z*1.6),(X+z*.5,Y),(X,Y+z*1.6),(X-z*.5,Y)],fill=c)
 def tag(o,s):ImageDraw.Draw(o).text((16,604),s,font=T(20),fill=(255,240,180))
-def capture(pet,S,ok,beats,brk,label,GOLD=(255,214,110)):
-    """두근 beats 번. brk 번째 두근에서 뿌리친다(0 이면 잡힌다)"""
-    F=(360,400);U=(760,550);hx,hy=F[0]+S*.34+40,F[1]+70;b0=1.25;B=.62 if beats<4 else .72;st_=b0+B*(beats if ok else brk);end=st_+(2.3 if ok else 1.7);out=[]
+def capture(pet,S,ok,label,hs=190):
+    """0-116(작게): 걸어간다 → 몸을 낮추고 손을 내민다 → 짐승이 냄새를 맡으며 두 번 다가왔다 물러선다 → 되면 폴짝 기뻐하고 나란히 걸어온다, 안 되면 뒤로 훌쩍 물러나 으르렁댄다"""
+    F=(360,400);U=(790,560);N=(F[0]+S*.36+62,F[1]+66);a,b,c=1.0,1.25,2.45;end=c+(2.7 if ok else 1.9);out=[];wk=lambda t,n,back:(('walk3',4+int(t*7)%4) if back else ('walk2',int(t*7)%4))
     for n in range(int(end*FPS)):
-        t=n/FPS;o=Image.new('RGBA',(W,H),BG);br=math.sin(t*3)*.018;dk=.5*sm((t-.6)/.5)*(1-sm((t-st_-.3)/.5))
-        if dk:dark(o,dk)
-        act=b0<=t<st_;k=(t-b0)/B;i=int(k) if act else 0;q=k-i if act else 0
-        rr=S*(.62-.13*(i+ez(q*2.2)*.9)*3/beats) if act else S*.62
-        if b0-.3<=t<st_:
-            a=sm((t-b0+.3)/.3);pu=math.exp(-q*5) if act else 0;glow(o,F[0],F[1]-S*.2,S*(.55+.12*pu),GOLD,.28+.45*pu);ring(o,F[0],F[1]-4,rr,GOLD,5+int(5*pu),a)
-        px,py,psx,psy,ps,pk,tint,pz=F[0],F[1],1-br/2,1+br,'idle',2,None,0
-        if act:
-            ps,pk=('react',0) if q<.5 else ('idle',2);px+=math.sin(t*70)*5*math.exp(-q*4);pu=math.exp(-q*6);psx,psy=1+.05*pu,1-.07*pu
-        if t>=st_:
-            e=t-st_
-            if ok:
-                if e<.9:ps,pk='react',3;tint=((255,250,215),.85*math.exp(-e*5));pz=abs(math.sin(e*7))*16*(1-e/.9)
-                else:q2=sm((e-.9)/.8);px+=(U[0]-90-F[0])*q2;py+=(U[1]+30-F[1])*q2;ps,pk=('idle',2)
-            else:
-                if e<.25:ps,pk='attack',1;pz=math.sin(e/.25*math.pi)*34
-                elif e<.9:ps,pk='react',3
-        hX,hY=U;s=sm(t/.8);hX+=(hx-U[0])*s;hY+=(hy-U[1])*s;hk=('idle',5)
-        if t>=st_:
-            e=t-st_;r=sm((e-.9)/.8) if ok else sm(e/.3)*.35;hX+=(U[0]-hx)*r;hY+=(U[1]-hy)*r
-        L=[(py,lambda:put(o,cell(pet,ps,pk,S),px,py-pz,psx,psy,tint,g=py)),(hY,lambda:put(o,cell('hero',*hk,190),hX,hY-abs(math.sin(t*9))*5*(0<t<.8)))]
+        t=n/FPS;o=Image.new('RGBA',(W,H),BG);br=math.sin(t*3)*.02;px,py,pz,sx,sy=F[0],F[1],0,1-br/2,1+br;ps=('idle',2);hX,hY=N;hk=('attack',7)
+        if t<a:q=t/a;hX=U[0]+(N[0]-U[0])*q;hY=U[1]+(N[1]-U[1])*q;hk=wk(t,0,1)
+        elif t<b:hk=('idle',5) if t<a+.08 else ('attack',7)
+        if t<b:
+            q=sm((t-.55)/.15)*(1-sm((t-.95)/.2));px-=10*q;sy-=.05*q;sx+=.03*q # 사람이 오는 것을 보고 움찔
+        elif t<c: # 망설임: 다가가 냄새를 맡고 물러섬, 다시 조금 더 가까이
+            q=(t-b)/(c-b);k=math.sin(cl(q/.45)*math.pi)*.6 if q<.45 else sm((q-.5)/.3);px+=22*k;py+=9*k;sy-=.05*k+.02*abs(math.sin(t*16))*(k>.5);sx+=.04*k
+        elif ok:
+            e=t-c
+            if e<.85:ps=('react',3);pz=abs(math.sin(e/.85*math.pi*2))*24;px+=22*(1-e/.85);py+=9*(1-e/.85);land=abs(math.cos(e/.85*math.pi*2));sy=1+.03-.07*max(0,land-.75)*4*(e>.1);hk=('idle',5)
+            elif e<1.95:
+                q=(e-.85)/1.1;hX=N[0]+(U[0]-N[0])*q;hY=N[1]+(U[1]-N[1])*q;px=F[0]+(U[0]-150-F[0])*q;py=F[1]+(U[1]+10-F[1])*q;pz=abs(math.sin(e*13))*7;hk=wk(t,0,0)
+            else:q=e-1.95;hX,hY=U;px,py=U[0]-150,U[1]+10;ps=('idle',5);hk=('idle',5)
+        else:
+            e=t-c;q=ez(e/.28);px+=22-64*q;py+=9-26*q;pz=math.sin(cl(e/.28)*math.pi)*26
+            ps=('react',0) if e<.28 else ('attack',0) if e<1.1 else ('idle',2)
+            if .28<e<1.1:px+=math.sin(e*55)*2.5
+            hq=sm((e-.1)/.35)*.14;hX=N[0]+(U[0]-N[0])*hq;hY=N[1]+(U[1]-N[1])*hq;hk=('attack',7) if e<.12 else ('idle',5)
+        L=[(py,lambda:put(o,cell(pet,*ps,S),px,py-pz,sx,sy,g=py)),(hY,lambda:put(o,cell('hero',*hk,hs),hX,hY))]
         for _,f in sorted(L,key=lambda v:v[0]):f()
-        if act:
-            for j in range(beats):
-                X=F[0]-(beats-1)*24+j*48;Y=F[1]-S*.8;on=j<=i;z=13*(1+.6*math.exp(-q*6)*(j==i));d=ImageDraw.Draw(o);d.ellipse([X-z,Y-z,X+z,Y+z],fill=(*GOLD,255) if on else (60,52,40,255),outline=(45,22,8,255),width=3)
-        if t>=st_:
-            e=t-st_
-            if ok:
-                if e<.8:glow(o,F[0],F[1]-S*.3,S*(.5+e),GOLD,.9*(1-e/.8));bits(o,F[0],F[1]-S*.3,e/.9,22,(255,236,150),S*.8)
-                if e>.12:z=1+.5*max(0,1-(e-.12)*6);txt(o,'포획 성공!',18,int(58*z),(255,224,74),cl((st_+2.2-t)*4))
-            else:
-                if e<.45:ring(o,F[0],F[1]-4,S*(.4+e*1.5),GOLD,4,1-e/.45);bits(o,F[0],F[1]-S*.2,e/.5,14,(210,200,170),S*.7,10)
-                if e>.1:txt(o,'뿌리쳤다!' if brk<beats else '아깝다!',80,46,(220,232,255),cl((1.5-e)*4))
-        tag(o,label);out.append(o.convert('RGB').resize((780,480),3))
+        if ok and c<t<c+1.0:
+            e=t-c;d=ImageDraw.Draw(o)
+            for j in range(3): # 작은 하트 셋
+                q=(e-j*.13)/.7
+                if 0<q<1:X=F[0]-46+j*46;Y=F[1]-S*.66-46*ez(q);z=9*(1-q*.35);d.polygon([(X+z*1.1*16*math.sin(u)**3/16,Y-z*(13*math.cos(u)-5*math.cos(2*u)-2*math.cos(3*u)-math.cos(4*u))/16) for u in [v*math.pi/16 for v in range(32)]],fill=(255,110,130),outline=(90,20,30))
+        if not ok and c+.28<t<c+1.1: # 으르렁: 짧은 선 셋
+            d=ImageDraw.Draw(o)
+            for j in range(3):A=-.9+j*.35;R0=S*.2;R1=R0+20+6*(n%2);X0,Y0=px+S*.3,py-S*.22;d.line([X0+math.cos(A)*R0,Y0+math.sin(A)*R0,X0+math.cos(A)*R1,Y0+math.sin(A)*R1],fill=(255,255,255),width=5)
+        o=o.crop((170,190,950,670));ImageDraw.Draw(o).text((14,444),label,font=T(20),fill=(255,240,180));out.append(o.convert('RGB'))
     return out
 def rare(pet,S,name,g,label,c=(255,196,70)):
     F=(520,500);out=[];end=3.9
@@ -116,8 +111,7 @@ def save(fr,f,m):
     m.r+=1;print(f.split('/')[-1],len(fr)/FPS)
 if __name__=='__main__':
     O=sys.argv[1].rstrip('/')+'/';m=Image.new('RGB',(2096,162*5));m.r=0
-    cap=capture('boar_gold',270,0,3,2,'뿌리친다: 두 번째 두근에서 놓쳤다')+capture('boar_gold',270,1,3,0,'잡힌다: 세 번 다 버티면 성공')
-    save(cap,O+'pet_capture_preview.gif',m);save(capture('wyvern_red',400,1,4,0,'귀한 펫은 네 번, 더 느리게'),O+'pet_capture_rare_preview.gif',m)
+    save(capture('boar_gold',270,0,'안 될 때')+capture('boar_gold',270,1,'될 때'),O+'pet_capture_preview.gif',m)
     save(rare('wyvern_blue',430,'블루와이번','★ 귀한 펫 ★','귀한 펫을 만났을 때'),O+'pet_meet_preview.gif',m)
     save(evolve('pig_peach',190,'boar_brown',280,'피치피그','브라운보어','진화: 피치피그 → 브라운보어')+evolve('boltfang',330,'primelion',360,'썬더팽','킹레오','진화: 썬더팽 → 킹레오'),O+'pet_evolve_preview.gif',m)
     m.save('/tmp/moment.png')
