@@ -36,24 +36,27 @@ def light(pet,S,label):
         tag(o,label);out.append(o.convert('RGB').resize((780,480),3))
     return out
 def heavy(pet,S,label):
-    F=(540,500);out=[];a=.5;end=4.4;kn=1.05;th=1.62
+    """누르지 않는다. 그림 넷을 차례로 잇는다: 서기 → 맞기(react 1) → 앞이 무너져 엎드림(attack 3) → 누움(react 3). 몸은 기울기만 한다"""
+    F=(540,500);out=[];a=.5;end=4.4;kn=1.25;th=1.75;st,hu,cr,li=[cell(pet,*c,S) for c in(('idle',2),('react',0),('attack',2),('react',2))]
     for n in range(int(end*25)):
-        t=n/25;o=Image.new('RGBA',(W,H),BG);e=t-a;st=cell(pet,'idle',2,S);hu=cell(pet,'react',0,S);x,y=F;z=0;sx=sy=1;tint=None
-        if e<0:m=sink(st,0,0,math.sin(t*3)*.012)
-        elif e<kn: # 눌렸다가 두 번 비틀거린다. 점점 크게
-            q=e/kn;k=math.exp(-e*9);w=math.sin(q*math.pi*2.5)*(.03+.07*q);m=sink(mix(st,hu,(e-.02)/.1),w-.03*k,.05*k+.05*q,.07*k+.05*q*abs(math.sin(q*math.pi*2.5)));x+=w*60;tint=((255,255,255),.6*(e<.05))
-        elif e<th: # 앞무릎이 꺾이고 몸이 앞으로 쏠린다. 처음은 천천히 나중은 빠르게
-            q=(e-kn)/(th-kn);w0=math.sin(math.pi*2.5)*.10;g=q*q;m=sink(hu,w0*(1-q)+.02*q,.05+.30*g,.05+.12*g);x+=6+10*g;m=mix(m,cell(pet,'react',2,S),(q-.86)/.14)
-        else:
-            q=e-th;k=math.exp(-q*8);m=cell(pet,'react',2,S);x+=16;sx,sy=1+.06*k,1-.11*k+.06*math.sin(cl(q/.5)*math.pi*2)*math.exp(-q*5)+(.010*math.sin(q*2) if q>.6 else 0)
-        put(o,m,x,y-z,sx,sy,tint,g=y)
-        q=e-th
-        for h,R0,c in((kn+.38,120,8),(th,215,26)):
-            if 0<=e-h<.8:dust(o,F[0]+(60 if c==8 else 10),F[1],(e-h)/.8,R0,c)
-        if 0<=q<.36:s_=13*(1-q/.36)**1.5*(1 if n%2 else -1);o2=Image.new('RGBA',o.size,BG);o2.paste(o,(0,int(s_)));o=o2
+        t=n/25;o=Image.new('RGBA',(W,H),BG);e=t-a;x,y=F;tint=None;sy=1;dy=0
+        if e<0:sy=1+math.sin(t*3)*.01;m=st
+        elif e<kn: # 맞고 비틀, 비틀. 점점 크고 느리게. 발은 그대로
+            q=e/kn;w=math.sin(2*math.pi*(1.9*q-.45*q*q))*(.025+.055*q)-.035*math.exp(-e*8);m=sink(mix(st,hu,(e-.02)/.12),w,0,0);tint=((255,255,255),.55*(e<.05))
+        elif e<th: # 앞이 먼저 무너진다: 기울다가 웅크린 그림으로
+            q=(e-kn)/(th-kn);m=sink(mix(hu,cr,(q-.30)/.28),.03*math.sin(cl(q/.5)*math.pi),0,0);dy=7*sm(q/.5)*(q<.58);x+=10*sm(q)
+            if q>.58:dy=-4*math.sin(cl((q-.58)/.42)*math.pi)
+        else: # 남은 몸이 털썩 눕는다
+            q=e-th;m=sink(mix(cr,li,q/.16),0,0,0);x+=10+10*ez(q/.3);sy=1-.035*math.exp(-q*6)*(q>.1)+(.008*math.sin(q*2) if q>.8 else 0);dy=3*math.exp(-q*7)
+        put(o,m,x,y+dy,1,sy,tint,g=y);k1=kn+.58*(th-kn);hit=th+.12
+        for h,R0,c in((k1,150,12),(hit,215,26)):
+            if 0<=e-h<.8:dust(o,F[0]+(50 if c==12 else 15),F[1],(e-h)/.8,R0,c)
+        for h,A in((k1,6),(hit,13)):
+            q=e-h
+            if 0<=q<.32:s_=A*(1-q/.32)**1.5*(1 if n%2 else -1);o2=Image.new('RGBA',o.size,BG);o2.paste(o,(0,int(s_)));o=o2
         tag(o,label);out.append(o.convert('RGB').resize((780,480),3))
     return out
 if __name__=='__main__':
-    f=light('pig_peach',210,'가벼운 펫: 통, 통, 통 튕기다 스르르')+heavy('mammoth_ice',400,'무거운 펫: 비틀거리다 앞무릎이 꺾이고 쿵')
+    f=light('pig_peach',210,'가벼운 펫: 통, 통, 통 튕기다 스르르')+heavy('mammoth_ice',400,'무거운 펫: 비틀비틀, 앞이 무너지고, 쿵')
     p=f[70].quantize(200,dither=0);q=[x.quantize(palette=p,dither=0) for x in f];q[0].save(sys.argv[1],save_all=True,append_images=q[1:],duration=40,loop=0)
-    o=Image.new('RGB',(1560,960));[o.paste(f[k].resize((390,240)),(i%4*390,i//4*240)) for i,k in enumerate((13,16,20,25,29,34,37,45,86,94,102,110,118,125,128,150))];o.save('/tmp/fall.png')
+    o=Image.new('RGB',(1560,960));[o.paste(f[k].resize((390,240)),(i%4*390,i//4*240)) for i,k in enumerate((13,16,20,25,29,34,37,45,86,94,103,112,122,127,131,150))];o.save('/tmp/fall.png')
