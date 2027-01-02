@@ -19,7 +19,9 @@ const lzSlot=async(f,n=6)=>{while(LZQ.run>=n)await new Promise(r=>LZQ.q.push(r))
 let LZCUT=Promise.resolve();const lzOne=f=>{const p=LZCUT.then(f,f);LZCUT=p.catch(()=>{});return p};
 // 펫 그림의 높이 (0-122): 전투에서 배율 3 인 폰(폭 2577)에 보이는 점의 수. 종의 키에 맞춘다. 원본이 이보다 작으면 원본 그대로 쓴다. 만을 더한 것은 「가장자리를 원본 그대로」라는 표시다
 const capP=id=>{if(window.BIG122)return 19999;const K=V38.kind,h=K&&K.hOf&&K.hOf[id];return 1e4+(h?Math.max(180,Math.round(h*203)):260)};
-const lzSig=r=>{const s=JSON.stringify(r);let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)+s.length.toString(36)+(String(r.id).startsWith('pets/')&&!(r.cap|0)?'n'+capP(String(r.id).slice(5)):'')};
+// 선 그림에 다른 동작을 더하는 펫(add: 팬서 넷, 라키오 넷)은 선 그림과 같은 배율로 자른다. 따로 크게 자르면 걸을 때만 몸이 커진다 (2027-01-03)
+const capA=(r,c)=>r.mode=='add'&&c&&c.raw&&c.H&&!c.part?1e4+c.H:0;
+const lzSig=r=>{const s=JSON.stringify(r);let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)+s.length.toString(36)+(String(r.id).startsWith('pets/')&&!(r.cap|0)?'n'+(r.mode=='add'?'a':'')+capP(String(r.id).slice(5)):'')};
 const lzKey=id=>{const m=/^([a-z]+)\/([a-z0-9_]+)$/.exec(String(id||'')),t=m&&CATS[m[1]];return t?(t=='m'?m[2]:t+'_'+m[2]):null};
 const lzFiles=r=>{const o=new Set,add=f=>{if(!extPath(f))return;if(f.includes('{dir}'))for(const d of DIR8)o.add(f.replace('{dir}',d));else o.add(f)};for(const s of Array.isArray(r.sheets)?r.sheets:[])if(s)add(s.file);if(r.ride&&r.ride.front)add(r.ride.front.file);return[...o]};
 // 목록(resource-pack.json)을 읽자마자 부른다. 건물, 자연물, 사람은 바로 받고 짐승과 고르지 않은 주인공은 필요할 때 받는다
