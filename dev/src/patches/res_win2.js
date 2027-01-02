@@ -23,7 +23,7 @@ function petPic(id,cw=88){const pc=mkEl('canvas',null,'pt');pc.width=pc.height=1
 /* ----- 가방 (시안 04): 왼쪽에 나루와 장비 칸, 오른쪽에 탭(가방, 장비, 재료)과 물건 칸, 아래에 고른 물건의 설명과 단추 ----- */
 const BAGT=[['bag','가방'],['equip','장비'],['mat','재료']];
 // 재료 탭에 보일 것: 향긋풀과 짐승에게서 나온 재료(MAT, 가진 것만)
-const matList=()=>[{k:'fern',t:'mat',ic:'item_fern',svg:PIC.fern,n:'향긋풀',c:S.fern||0,d:'초원과 밀림의 반짝이는 풀에서 캔다.'},...Object.keys(MAT).filter(k=>matN(k)>0).map(k=>({k:'m_'+k,t:'mat',ic:'mat_'+k,svg:ICON.item,n:MAT[k].n,c:matN(k),d:'짐승을 물리치면 가끔 나온다. 마을 사람이 찾으면 가져다준다.'}))];
+const matList=()=>[...(S.fern>0?[{k:'fern',t:'mat',ic:'item_fern',svg:PIC.fern,n:'향긋풀',c:S.fern,d:'초원과 밀림의 반짝이는 풀에서 캔다.'}]:[]),...Object.keys(MAT).filter(k=>matN(k)>0||matWant().includes(k)).map(k=>({k:'m_'+k,t:'mat',ic:'mat_'+k,svg:ICON.item,n:MAT[k].n,c:matN(k),d:'짐승을 물리치면 가끔 나온다. 마을 사람이 찾으면 가져다준다.'}))];
 function bagList(tab){const h=S.hero;
  if(tab=='bag')return Object.keys(ITEM).map(k=>({k,t:'item',ic:'item_'+k,svg:PIC[k],n:ITEM[k].n,c:S.inv[k]||0,d:ITEM[k].d,off:ITEM[k].off}));
  if(tab=='mat')return matList();
