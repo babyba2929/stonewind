@@ -70,7 +70,7 @@ dS0=nd.distance_transform_cdt(~SEA0,'chessboard')
 inner=nd.distance_transform_cdt(~(water&~river),'chessboard')>4
 coastc=(T0=='c')&(dS0<=5)&inner;T[coastc&(fbm(6,41)<.66)]='.'
 # 큰 벼랑 덩이: 속을 터서 줄기만 남긴다
-c0=(T=='c');mass=nd.binary_opening(c0,np.ones((5,5)));mass=nd.binary_dilation(mass,np.ones((3,3)))&c0;rid=np.abs(fbm(13,51)-.5);T[mass&(rid>.085)]='.'
+c0=(T=='c');mass=nd.binary_opening(c0,np.ones((5,5)));mass=nd.binary_dilation(mass,np.ones((3,3)))&c0;rid=np.abs(fbm(13,51)-.5);T[mass&(rid>np.where(z('volcano'),.15,np.where(z('dry')|z('highland'),.11,.085)))]='.'
 # 안쪽의 나무: 땅마다 넷에 하나에서 셋에 하나
 tr=(T0=='T')&LAND0;pick=fbm(5,61)
 for k,q in dict(village=0,grass=.33,lake=.3,south=.33,coast=.33,port=.2,jungle=.28,highland=.3,volcano=.3,dry=.33).items():
@@ -123,11 +123,16 @@ ncl={k:stamp(k,n,80+i,2 if k in('highland','volcano') else 3) for i,(k,n) in enu
 # 바닷가 바위: 서쪽과 북쪽
 rock=NEW&(dW<=2)&~road&~flat&(fbm(6,91)>.56)&((X<118)|(Y<40));T[rock&(T=='.')]='c'
 # 나무: 서너 그루가 모인 무리와 빈터가 번갈아. 길과 벼랑에서는 떨어져서
-DEN=dict(grass=.1,lake=.1,south=.12,coast=.11,jungle=.2,highland=.13,volcano=.02,dry=.09);clump=fbm(8,101)
+DEN=dict(grass=.1,lake=.1,south=.15,coast=.14,jungle=.2,highland=.14,volcano=.035,dry=.12);clump=fbm(8,101)
 for k,d in DEN.items():
     m=free&z(k)&(T=='.')&(dW>1)&~nd.binary_dilation(road,np.ones((3,3)))
     if m.any():
         q=np.clip((clump-np.quantile(clump[m],.55 if k!='jungle' else .25))*9,0,1);T[m&(rng.random((N,N))<q*d*(2.6 if k!='jungle' else 1.6))]='T'
+# 벼랑을 걷어 낸 안쪽이 휑하지 않게 거기에도 나무 무리를 둔다(전에도 막혀 있던 칸이라 길은 그대로)
+rem=(T0=='c')&(T=='.')&LAND0&~nd.binary_dilation(road|flat,np.ones((3,3)))&~z('village')&~z('port')
+for k,d in DEN.items():
+    m=rem&z(k)
+    if m.any():q=np.clip((clump-np.quantile(clump[m],.35))*9,0,1);T[m&(rng.random((N,N))<q*max(d,.1)*2.2)]='T'
 # 키 큰 풀
 tall=fbm(6,111)
 for k,d in dict(grass=.16,lake=.16,south=.15,coast=.07,jungle=.2,highland=.12,volcano=.02,dry=.1).items():

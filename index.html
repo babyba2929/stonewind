@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2027-01-02 16:08 KST';window.__FILES='34b1d64376'</script>
+<script>window.__BUILD='2027-01-02 16:29 KST';window.__FILES='8211125c7d'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -10196,7 +10196,7 @@ if(WIDE.on){const t0=landTile;landTile=function(L,M,x,y,cx,cy,tm){if(y>=256)retu
 if(WIDE.on){const BT={grass:['grass','t_gr1','t_gr2','t_gr3','dc_rocks_moss'],lake:['lake','t_la1','t_la3','t_la3','dc_rocks_moss'],south:['south','t_co2','t_co2','t_gr3','dc_rocks_moss'],coast:['coast','t_co1','t_co3','t_co3','dc_driftwood'],jungle:['jungle','t_ju2','t_ju3','t_ju3','dc_mushroom'],highland:['high','t_hi1','t_hi3','dc_rocks_moss','t_hi2'],dry:['dry','t_dr1','t_dr2','t_dr3','dc_cactus'],volcano:[null,'dc_lavarock','dc_vent','dc_lavarock']};
  for(const k in BT)if(MAPS[k]){MAPS[k].dk=BT[k].slice(1).map(n=>'o_'+n);MAPS[k].w5b=BT[k][0]}
  const one=n=>IM['w5_'+n]||W5['p_'+n]?0:W5['p_'+n]=uiImg(`${EXTD}textures/w5_${n}.jpg`).then(im=>{if(im)IM['w5_'+n]=im;else W5['p_'+n]=null}).catch(()=>{W5['p_'+n]=null});
- setInterval(()=>{try{const M=S&&MAPS[S.map];if(M&&M.w5b)one(M.w5b)}catch(e){}},900);
+ setInterval(()=>{try{const M=S&&MAPS[S.map];if(M&&M.w5b)one(M.w5b);if(!W5.rd&&!B){const L=Object.keys(BT).filter(k=>BT[k][0]&&IM['w5_'+BT[k][0]]&&MAPS[k].w5b!=(M&&M.w5b));/* 지금 땅의 무늬와 하나만 더 들고 있는다 */if(L.length>1){const k=L[0],n='w5_'+BT[k][0];delete IM[n];W5['p_'+BT[k][0]]=null;MAPS[k].bp=MAPS[k].bp5=MAPS[k].bpw=null;delete LPAT[n]}}}catch(e){}},900);
  const d0=drawBattle;drawBattle=function(tm){const M=B&&MAPS[B.area],im=M&&M.w5b&&IM['w5_'+M.w5b];if(im&&M.bpw!==im){M.bpw=im;M.bp=null}if(im&&(!M.bp||M.bp!==M.bp5)){M.bp=M.bp5=g.createPattern(im,'repeat');M.bp.setTransform(new DOMMatrix().scale(.8))}return d0(tm)}}
 
 /* ---------- 넓힌 돌바람 마을: 광장, 시장 거리, 펫 목장, 수련장 (2027-01-02, 할 일 0-64) ----------
@@ -10276,6 +10276,8 @@ if(TN64.on){const t0=landTile,ST={10:['o_mk_stall',1.3],12:['o_mk_stall',1.36]};
     if(p.nt!==LTICK){p.nt=LTICK;p.cut=tnNear(p)}if(p.cut)L.push({d:x+y,f:()=>cliff5(g,o)});else if(o.s==p.sm)L.push({d:p.df,f:()=>tnDraw(g,p)})}return}
   const s=ST[t];if(s){const fl=lh(x,y,351)>.5;L.push({d:x+y,f:()=>A(g,s[0],cx,cy+14,s[1],fl)});return}
   return t0(L,M,x,y,cx,cy,tm)}}
+// 시장의 모닥불도 밤을 밝힌다
+if(TN64.on&&typeof lights37=='function'){const l0=lights37;lights37=function(){const had=LT37,r=l0();if(!had&&r)for(const[,L]of W5C.at)for(const o of L)if(o.p.im=='o_mk_fire'&&!o.p.lit){o.p.lit=1;const y=o.p.y+1;if(r[y])r[y].push([o.p.x+1,140,WARM,1,1,20])}return r}}
 
 /* ---------- 넓어진 땅 채우기 (2027-01-02, 할 일 0-65) ----------
    땅 여덟마다 새로 생긴 쪽에 보물상자 하나, 채집 자리 하나, 향긋풀 둘, 돌아다니는 짐승 하나. 전체 수는 전의 한 배 반 안쪽이다(쏟아지지 않게)

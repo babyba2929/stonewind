@@ -75,3 +75,5 @@ if(TN64.on){const t0=landTile,ST={10:['o_mk_stall',1.3],12:['o_mk_stall',1.36]};
     if(p.nt!==LTICK){p.nt=LTICK;p.cut=tnNear(p)}if(p.cut)L.push({d:x+y,f:()=>cliff5(g,o)});else if(o.s==p.sm)L.push({d:p.df,f:()=>tnDraw(g,p)})}return}
   const s=ST[t];if(s){const fl=lh(x,y,351)>.5;L.push({d:x+y,f:()=>A(g,s[0],cx,cy+14,s[1],fl)});return}
   return t0(L,M,x,y,cx,cy,tm)}}
+// 시장의 모닥불도 밤을 밝힌다
+if(TN64.on&&typeof lights37=='function'){const l0=lights37;lights37=function(){const had=LT37,r=l0();if(!had&&r)for(const[,L]of W5C.at)for(const o of L)if(o.p.im=='o_mk_fire'&&!o.p.lit){o.p.lit=1;const y=o.p.y+1;if(r[y])r[y].push([o.p.x+1,140,WARM,1,1,20])}return r}}
