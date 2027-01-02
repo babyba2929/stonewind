@@ -2,18 +2,19 @@
    data/world45.js(dev/tools/widen45.py 가 만든다)를 첫째 대륙(0~255 줄)에 덧씌운다. 사람, 문, 볼거리를 모두 놓은 다음이라 그 자리는 하나도 바뀌지 않는다
    지금 칸이 처음 자료와 같은 데만 바꾼다: 마을을 꾸민 칸, 볼거리가 막은 칸, 물건이 선 칸은 그대로 둔다
    WIDE.ok(x,y) 는 새로 생긴 땅인지. 자료가 없으면 예전 넓이 그대로 돈다 */
-const WIDE={on:false,nw:null,ok:(x,y)=>!!(WIDE.nw&&y>=0&&y<256&&x>=0&&x<256&&WIDE.nw[y*256+x])};
+const WIDE={on:false,nw:null,cg:new Set,chg:(x,y)=>WIDE.cg.has(y*256+x),ok:(x,y)=>!!(WIDE.nw&&y>=0&&y<256&&x>=0&&x<256&&WIDE.nw[y*256+x])};
 if(LAND&&WD&&window.WORLD45&&window.WORLD45.v===1){const W5=window.WORLD45,dec=r=>r.replace(/(\D)(\d+)/g,(m,c,n)=>c.repeat(+n)),TC={'.':0,T:1,g:2,w:3,'=':4,c:6,D:4,x:22},T=W5.T.map(dec),F=W5.F.map(dec),Z=W5.Z.map(dec),T0=WD.T.map(dec),F0=WD.F.map(dec),Z0=WD.Z.map(dec);
  try{torches37()}catch(e){} // 횃불은 넓히기 전의 땅을 보고 놓는다(자리가 그대로이게)
+ zonePt('grass');const P0={...ZPT}; // 땅마다의 대표 자리(길잡이 화살표, 예전 저장)도 그대로
  WIDE.nw=new Uint8Array(65536);
  for(let y=0;y<256;y++){const m=LAND.m[y],f=LAND.F[y].split(''),z=LAND.Z[y].split('');
   for(let x=0;x<256;x++){const o=T0[y][x],n=T[y][x],base=TC[o];
    if(o=='w'&&F0[y][x]=='s'&&n!='w'||o=='w'&&F0[y][x]=='s'&&F[y][x]=='w')WIDE.nw[y*256+x]=1;
-   if(o!=n&&base!=null&&m[x]===base)m[x]=TC[n];if(f[x]==F0[y][x])f[x]=F[y][x];if(z[x]==Z0[y][x])z[x]=Z[y][x]}
+   if(o!=n&&base!=null&&m[x]===base){m[x]=TC[n];WIDE.cg.add(y*256+x)}if(f[x]==F0[y][x])f[x]=F[y][x];if(z[x]==Z0[y][x])z[x]=Z[y][x]}
   LAND.F[y]=f.join('');LAND.Z[y]=z.join('')}
  // 지도 그림도 넓어진 땅이 모두 들게 넓힌다(assets/maps/real1.webp 를 이 크기로 굽는다: bake_map.js … 1)
  const G={ox:-40,oy:117,px:-157*32,py:77*16};Object.assign(LAND,G);WD.ox=G.ox;WD.oy=G.oy;WD.pic=[2240,1266];if(LCA)Object.assign(LCA,G,{pic:WD.pic,sea:'#226da9'});
- WIDE.on=true;ZCELL=LREACH=ZPT=null;if(typeof LT39=='object')LT39.F=''}
+ WIDE.on=true;ZCELL=LREACH=null;ZPT=P0;if(typeof LT39=='object')LT39.F=''}
 /* ----- 0-63: 땅마다 다른 바닥, 나무, 벼랑 -----
    바닥: 글자마다 무늬가 하나다. A 초원 J 밀림 L 호숫가 C 해안 X 고원 D 마른 들 S 남쪽 곶 V 마을 (v 붉은 산, r 바위, b 모래, p 흙길은 전부터 쓰던 것). 무늬(ext/textures/w5_*.jpg)는 화면 방향 그대로 깐다(patM)
      들판에서는 미리 그려 둔 조각(assets/land)만 받으므로 이 무늬는 조각이 없을 때와 전투에서만 받는다. 바닥을 바꾸면 bake_land.js 를 다시 돌린다
