@@ -735,7 +735,7 @@ one("gangOdds(st(q.u).spd,st(b).spd,fs)", "gangOdds(bdS(q.u),bdS(b),fs)")
 one("function pySpd(q,i){const H=st(S.hero).spd,", "function pySpd(q,i){const H=bdS(S.hero),")
 one("const a=st(q.u).spd,b=st(q.pet).spd;[q.u.xs", "const a=bdS(q.u),b=bdS(q.pet);[q.u.xs")
 one("(v=>`${v[0][1]} · 펫 ${v[1][1]} (나 ${st(S.hero).spd})`)", "(v=>`${Math.max(1,v[0][1]-bdS(D.u)+st(D.u).spd)} · 펫 ${v[1][1]} (나 ${st(S.hero).spd})`)")
-one("t+='\\n성장 점수 3점을 얻었다. 「캐릭터」 창에서 저장한다.'", "t+='\\n성장 점수 3'")
+one("t+='\\n성장 점수 3점을 얻었다. 「캐릭터」 창에서 저장한다.'", "t+=`\\n체력 ${V38.heroHp||0} · 성장 점수 3`")
 
 # 탄 펫의 체력은 누구든 같은 규칙으로, 주인이 누우면 그 펫은 가만히 (01-02 사용자, 추가할 일 0-99, 0-100. v38_mount.js)
 one("const m=t==S.hero&&B.rp&&B.rp.hp>0?B.rp:null;if(!m)return[dm,0,null];", "const m=mt99(t);if(!m)return[dm,0,null];")
@@ -786,6 +786,12 @@ one("if(!bossOf(u))return hit(u,foeTg(al),1);", "if(!bossOf(u))return hit(u,fgT(
 one("let t=foeTg(al);if(SKL&&t===S.hero)", "let t=fgT(f,al);if(SKL&&t===S.hero)")
 one("g.fillStyle='#fff';g.fillText(f.lb,0,-36)}", "g.fillStyle=f.lc||'#fff';g.fillText(f.lb,0,-36)}")
 one("f.sz?250+((f.lb?90:62)-bY())/bZ():-1e9)", "f.sz&&!f.fq?250+((f.lb?90:62)-bY())/bZ():-1e9)")
+
+# 시험용으로 받은 펫(tst)은 도감과 퀘스트에 치지 않는다 (0-109)
+one("for(const p of[...S.pets,...S.box]){S.sn[p.id]=1;S.dex[p.id]=1;", "for(const p of[...S.pets,...S.box]){if(!p.tst){S.sn[p.id]=1;S.dex[p.id]=1}")
+one("for(const p of S.pets)S.dex[p.id]=1;", "for(const p of S.pets)if(!p.tst)S.dex[p.id]=1;")
+one("S.pets.some(p=>p.id=='leaf')?1:0", "S.pets.some(p=>p.id=='leaf'&&!p.tst)?1:0")
+one("when:()=>S.pets.length<2,done:()=>S.pets.length>1||", "when:()=>petN()<2,done:()=>petN()>1||")
 
 s = elem_text(s)
 open(dst, 'w', encoding='utf8').write(s)

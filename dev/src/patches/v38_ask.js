@@ -1,7 +1,7 @@
 /* ---------- 능력치의 물음표 ---------- (01-02 사용자, 추가할 일 0-102)
    캐릭터 창과 펫 창의 능력치 이름 옆에 작은 동그라미 물음표. 누르면 그 줄 아래(모자라면 위)에 말풍선 하나. 다시 누르거나 다른 데를 누르면 닫힌다. 창에 늘 적혀 있던 설명은 여기로 옮겼다
    자리는 offsetLeft 로 잰다(눕힌 아이폰에서도 맞게). 그림은 벽화 꾸밈(v38_wall.js)이 이름으로 찾으므로 그것이 끝난 뒤에 단다 */
-const ASK={공격력:['때릴 때 주는 피해가 커진다.'],방어력:['맞을 때 받는 피해가 줄어든다.'],순발력:['먼저 움직이고, 공격을 더 잘 피하고, 치명타가 잘 나온다.','높으면 상대의 다굴도 덜 맞는다.'],체력:['많을수록 오래 버틴다.','낮으면 세게 맞았을 때 멀리 날아간다.'],기력:['반지의 기술을 쓸 때 든다. 늘 100이 최대다.'],'총 성장률':['레벨이 오를 때 능력치가 얼마나 크게 오르는지.']};
+const ASK={공격력:['때릴 때 주는 피해가 커진다.'],방어력:['맞을 때 받는 피해가 줄어든다.'],순발력:['먼저 움직이고, 공격을 더 잘 피하고, 치명타가 잘 나온다.','높으면 상대의 다굴도 덜 맞는다.'],체력:['많을수록 오래 버틴다.','낮으면 세게 맞았을 때 멀리 날아간다.','레벨이 오르면 조금씩 저절로 오른다.'],기력:['반지의 기술을 쓸 때 든다. 늘 100이 최대다.'],'총 성장률':['레벨이 오를 때 능력치가 얼마나 크게 오르는지.']};
 let askB=null;const askOff=()=>{if(askB){askB.q.setAttribute('aria-expanded','false');askB.remove();askB=null}};
 function askQ(n,L){const q=mkEl('i','?','q102');q.setAttribute('role','button');q.tabIndex=0;q.setAttribute('aria-label',n+' 설명');q.setAttribute('aria-expanded','false');
  const open=e=>{e.preventDefault();e.stopPropagation();const same=askB&&askB.q==q;askOff();snd('tap');if(same)return;const w=$('win'),b=mkEl('div',null,'a102');for(const t of L)b.append(mkEl('p',t));b.q=q;b.setAttribute('role','note');w.append(b);askB=b;q.setAttribute('aria-expanded','true');
