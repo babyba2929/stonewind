@@ -15,6 +15,9 @@ function landOps(ci,cj){const X0=ci*LCW,Y0=cj*LCH,TX=(wx,wy)=>(wx/32+wy/16)/2,TY
 function landPaint(D,E){const{x,z,scr,blob,pat,lh,LCW,LCH,LQ,LOV}=E,{X0,Y0,a0,a1,b0,b1}=D,W0=Math.round((LCW+LOV)*LQ),H0=Math.round((LCH+LOV)*LQ),tr=q=>q.setTransform(32*LQ,16*LQ,-32*LQ,16*LQ,-X0*LQ,-Y0*LQ),full=q=>q.fillRect(a0-1,b0-1,a1-a0+3,b1-b0+3),col=(q,p)=>p[0]=='@'?pat(q,p.slice(1)):p;
  for(const o of D.ops){if(o[0]=='f'){tr(x);x.fillStyle=col(x,o[1]);full(x);continue}if(o[0]=='c'){E.cliff(x);continue}
   if(o[0]=='b'){tr(x);const C=o[1];for(let n=0;n<C.length;n+=2){const i=C[n],j=C[n+1];x.fillStyle='rgba(60,36,18,.5)';for(let q=0;q<4;q++)x.fillRect(i-.5+q*.25,j-.5,.035,1);x.fillStyle='rgba(255,236,190,.22)';x.fillRect(i-.5,j-.5,1,.06)}continue}
+  // i 바닥에 눕힌 그림: 이름, 화면의 자리와 크기. R 납작돌 고리: 가운데 칸, 안팎 반지름, 돌 수
+  if(o[0]=='i'){const im=E.img&&E.img(o[1].slice(1));if(im){x.setTransform(LQ,0,0,LQ,-X0*LQ,-Y0*LQ);x.imageSmoothingQuality='high';x.drawImage(im,o[2],o[3],o[4],o[5])}continue}
+  if(o[0]=='R'){tr(x);const[,cx,cy,r0,r1,n]=o,arc=(a,b,p,q)=>{x.beginPath();x.arc(cx,cy,q,a,b);x.arc(cx,cy,p,b,a,true);x.closePath()};x.fillStyle='rgba(84,62,30,.22)';arc(0,6.2832,r0-.1,r1+.14);x.fill('evenodd');for(let k=0;k<n;k++){const w=6.2832/n,a=k*w+.004+lh(k,n,3)*.01,b=(k+1)*w-.004-lh(k,n,4)*.01,p=r0+lh(k,n,5)*.12,q=r1-lh(k,n,6)*.14,t=lh(k,n,7);arc(a,b,p,q);x.fillStyle=t<.35?'#b9ac94':t<.7?'#c6b9a1':'#aca08a';x.fill();x.strokeStyle='rgba(72,54,30,.8)';x.lineWidth=.06;x.stroke();arc(a+.014,b-.014,p+.1,q-.1);x.strokeStyle='rgba(255,246,220,.34)';x.lineWidth=.05;x.stroke()}continue}
   const[,C,soft,hard,p,al]=o;z.setTransform(1,0,0,1,0,0);z.globalCompositeOperation='source-over';z.clearRect(0,0,W0,H0);tr(z);
   for(let n=0;n<C.length;n+=2){const i=C[n],j=C[n+1];if(hard!=null){z.fillStyle='#000';z.fillRect(i-.5-hard,j-.5-hard,1+2*hard,1+2*hard)}
    if(soft){const jx=i+(lh(i,j,1)-.5)*.3,jy=j+(lh(i,j,2)-.5)*.3;z.drawImage(blob,jx-soft,jy-soft,2*soft,2*soft)}}
@@ -23,4 +26,4 @@ function landBlob(b){const q=b.getContext('2d'),gr=q.createRadialGradient(24,24,
 // 이 자리에서 바로 만든다 (워커를 못 쓰는 브라우저, 지도 굽기, 하늘마루의 절벽)
 function landChunk(ci,cj,D){D=D||landOps(ci,cj);const W0=Math.round((LCW+LOV)*LQ),H0=Math.round((LCH+LOV)*LQ),c=document.createElement('canvas');c.width=W0;c.height=H0;const x=c.getContext('2d');
  if(!LSCR){LSCR=document.createElement('canvas');LSCR.width=W0;LSCR.height=H0;LBLOB=document.createElement('canvas');LBLOB.width=LBLOB.height=48;landBlob(LBLOB)}
- landPaint(D,{x,z:LSCR.getContext('2d'),scr:LSCR,blob:LBLOB,pat:landPat,lh,LCW,LCH,LQ,LOV,cliff:q=>{q.setTransform(32*LQ,16*LQ,-32*LQ,16*LQ,-D.X0*LQ,-D.Y0*LQ);skyCliff(q,D.cliff,D.X0,D.Y0)}});return c}
+ landPaint(D,{x,z:LSCR.getContext('2d'),scr:LSCR,blob:LBLOB,pat:landPat,img:n=>IM[n],lh,LCW,LCH,LQ,LOV,cliff:q=>{q.setTransform(32*LQ,16*LQ,-32*LQ,16*LQ,-D.X0*LQ,-D.Y0*LQ);skyCliff(q,D.cliff,D.X0,D.Y0)}});return c}

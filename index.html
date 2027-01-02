@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2027-01-02 15:12 KST';window.__FILES='289613416b'</script>
+<script>window.__BUILD='2027-01-02 15:39 KST';window.__FILES='34b1d64376'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -760,6 +760,9 @@ function landOps(ci,cj){const X0=ci*LCW,Y0=cj*LCH,TX=(wx,wy)=>(wx/32+wy/16)/2,TY
 function landPaint(D,E){const{x,z,scr,blob,pat,lh,LCW,LCH,LQ,LOV}=E,{X0,Y0,a0,a1,b0,b1}=D,W0=Math.round((LCW+LOV)*LQ),H0=Math.round((LCH+LOV)*LQ),tr=q=>q.setTransform(32*LQ,16*LQ,-32*LQ,16*LQ,-X0*LQ,-Y0*LQ),full=q=>q.fillRect(a0-1,b0-1,a1-a0+3,b1-b0+3),col=(q,p)=>p[0]=='@'?pat(q,p.slice(1)):p;
  for(const o of D.ops){if(o[0]=='f'){tr(x);x.fillStyle=col(x,o[1]);full(x);continue}if(o[0]=='c'){E.cliff(x);continue}
   if(o[0]=='b'){tr(x);const C=o[1];for(let n=0;n<C.length;n+=2){const i=C[n],j=C[n+1];x.fillStyle='rgba(60,36,18,.5)';for(let q=0;q<4;q++)x.fillRect(i-.5+q*.25,j-.5,.035,1);x.fillStyle='rgba(255,236,190,.22)';x.fillRect(i-.5,j-.5,1,.06)}continue}
+  // i 바닥에 눕힌 그림: 이름, 화면의 자리와 크기. R 납작돌 고리: 가운데 칸, 안팎 반지름, 돌 수
+  if(o[0]=='i'){const im=E.img&&E.img(o[1].slice(1));if(im){x.setTransform(LQ,0,0,LQ,-X0*LQ,-Y0*LQ);x.imageSmoothingQuality='high';x.drawImage(im,o[2],o[3],o[4],o[5])}continue}
+  if(o[0]=='R'){tr(x);const[,cx,cy,r0,r1,n]=o,arc=(a,b,p,q)=>{x.beginPath();x.arc(cx,cy,q,a,b);x.arc(cx,cy,p,b,a,true);x.closePath()};x.fillStyle='rgba(84,62,30,.22)';arc(0,6.2832,r0-.1,r1+.14);x.fill('evenodd');for(let k=0;k<n;k++){const w=6.2832/n,a=k*w+.004+lh(k,n,3)*.01,b=(k+1)*w-.004-lh(k,n,4)*.01,p=r0+lh(k,n,5)*.12,q=r1-lh(k,n,6)*.14,t=lh(k,n,7);arc(a,b,p,q);x.fillStyle=t<.35?'#b9ac94':t<.7?'#c6b9a1':'#aca08a';x.fill();x.strokeStyle='rgba(72,54,30,.8)';x.lineWidth=.06;x.stroke();arc(a+.014,b-.014,p+.1,q-.1);x.strokeStyle='rgba(255,246,220,.34)';x.lineWidth=.05;x.stroke()}continue}
   const[,C,soft,hard,p,al]=o;z.setTransform(1,0,0,1,0,0);z.globalCompositeOperation='source-over';z.clearRect(0,0,W0,H0);tr(z);
   for(let n=0;n<C.length;n+=2){const i=C[n],j=C[n+1];if(hard!=null){z.fillStyle='#000';z.fillRect(i-.5-hard,j-.5-hard,1+2*hard,1+2*hard)}
    if(soft){const jx=i+(lh(i,j,1)-.5)*.3,jy=j+(lh(i,j,2)-.5)*.3;z.drawImage(blob,jx-soft,jy-soft,2*soft,2*soft)}}
@@ -768,7 +771,7 @@ function landBlob(b){const q=b.getContext('2d'),gr=q.createRadialGradient(24,24,
 // 이 자리에서 바로 만든다 (워커를 못 쓰는 브라우저, 지도 굽기, 하늘마루의 절벽)
 function landChunk(ci,cj,D){D=D||landOps(ci,cj);const W0=Math.round((LCW+LOV)*LQ),H0=Math.round((LCH+LOV)*LQ),c=document.createElement('canvas');c.width=W0;c.height=H0;const x=c.getContext('2d');
  if(!LSCR){LSCR=document.createElement('canvas');LSCR.width=W0;LSCR.height=H0;LBLOB=document.createElement('canvas');LBLOB.width=LBLOB.height=48;landBlob(LBLOB)}
- landPaint(D,{x,z:LSCR.getContext('2d'),scr:LSCR,blob:LBLOB,pat:landPat,lh,LCW,LCH,LQ,LOV,cliff:q=>{q.setTransform(32*LQ,16*LQ,-32*LQ,16*LQ,-D.X0*LQ,-D.Y0*LQ);skyCliff(q,D.cliff,D.X0,D.Y0)}});return c}
+ landPaint(D,{x,z:LSCR.getContext('2d'),scr:LSCR,blob:LBLOB,pat:landPat,img:n=>IM[n],lh,LCW,LCH,LQ,LOV,cliff:q=>{q.setTransform(32*LQ,16*LQ,-32*LQ,16*LQ,-D.X0*LQ,-D.Y0*LQ);skyCliff(q,D.cliff,D.X0,D.Y0)}});return c}
 // 아직 굽지 못한 조각 자리에 지도 그림을 늘려 깐다 (잠깐 흐리게 보였다가 곧 바뀐다)
 function landRough(i,j){const C=LC(S.y),im=IM[C.im];if(!im||!im.width)return;const s=im.width/C.pic[0],K=C.K;g.drawImage(im,(i*LCW-C.px)/K*s,(j*LCH-C.py)/K*s,LCW/K*s,LCH/K*s,i*LCW,j*LCH,LCW,LCH)}
 function landFloor(VW,VH){if(LTV!=TEXV){LTV=TEXV;LCHUNK.clear();LPAT={}}
@@ -5740,7 +5743,7 @@ function crLeave(i,by){const P=crS().ps,k=P.findIndex(p=>p[0]==i);if(k<0)return;
 {const e0=exAct;exAct=function(u,al){if(u.ci!=null){const hurt=bAl().filter(q=>q.hp<st(q).mhp*.42);if(hurt.length&&Math.random()<.45)return{u,t:'ph38',tg:hurt.sort((a,b)=>a.hp/st(a).mhp-b.hp/st(b).mhp)[0]};if(Math.random()<.2)return{u,t:'ph38',hit:1,tg:pick(al)}}return e0(u,al)}}
 window.ph38=async function(u,a,tf){if(a.hit)return hit(u,tf(),1.5,'힘껏 치기');const t=a.tg.hp>0?a.tg:S.hero,m=st(t).mhp,v=Math.max(0,Math.min(m-t.hp,Math.round(m*.28)));t.hp+=v;snd('heal');B.ft.push({u:t,t:'+'+v,t0:now(),c:'#9f9'});hud();await msg(`${nm(u)}의 돌보기! ${nm(t)}의 체력이 ${v} 회복되었다.`,700)}
 // ----- 지도 위의 사냥꾼 -----
-const crOK=(x,y)=>okT(MAPS[S.map],x,y)&&!(x==S.x&&y==S.y),crKind=()=>{const M=MAPS[S.map];return M.cave||M.base38?'cave':M.enc?'field':'town'},crMax=()=>{if(!crOn()||/^b_|home|rebirth/.test(S.map)||MAPS[S.map].hg)return 0;const n=CRD.max[crKind()]||0;return UI.q?Math.min(n,2):n};
+const crOK=(x,y)=>!(y<256&&MAPS[S.map].land&&window.TN64st&&TN64st(x,y))&&okT(MAPS[S.map],x,y)&&!(x==S.x&&y==S.y),crKind=()=>{const M=MAPS[S.map];return M.cave||M.base38?'cave':M.enc?'field':'town'},crMax=()=>{if(!crOn()||/^b_|home|rebirth/.test(S.map)||MAPS[S.map].hg)return 0;const n=CRD.max[crKind()]||0;return UI.q?Math.min(n,2):n};
 function crSpawn(near){const M=MAPS[S.map],E=M.enc,want=i=>!CRW.at(i)&&!crIn(i)&&(!E||!E.lv||crLv(i)>=E.lv[0]-3&&crLv(i)<=E.lv[1]+(E.lv[1]<12?5:14))&&!(!E&&M.lowlv&&crLv(i)>M.lowlv&&CRD.list[i].near==null);let C=[...CRD.list.keys()].filter(want);if(!C.length)C=[...CRD.list.keys()].filter(i=>!CRW.at(i)&&!crIn(i)&&CRD.list[i].near!=null);const ks=CRW.act.map(a=>crKey(a.i)),D=C.filter(i=>!ks.includes(crKey(i)));C=D.length?D:C;if(!C.length)return;const i=pick(C);
  for(let t=0;t<30;t++){const r=near?3+Math.random()*8:11+Math.random()*4,a=Math.random()*6.283,x=Math.round(S.x+Math.cos(a)*r),y=Math.round(S.y+Math.sin(a)*r);if(!crOK(x,y)||CRW.act.some(q=>q.x==x&&q.y==y)||M.exits.some(e=>Math.abs(e.x-x)<2&&Math.abs(e.y-y)<2))continue;const rd=MAPS[S.map].cave?0:crRide(i);extNeed('h_'+crKey(i));if(rd)extNeed(rd);const a0={i,x,y,fx:x,fy:y,t0:0,dur:0,d:pick(['sw','se','s','w','e']),hd:1,wd:0,ride:rd,st:'idle',u:crT(near?Math.random()*3000:0),pet:0,pq:null};if(a0.pet)extNeed(a0.pet);CRW.act.push(a0);return}}
 // 한 칸 걷기. 목표 쪽으로 가되 왔던 칸으로는 돌아가지 않는다
@@ -6730,7 +6733,7 @@ const lwClose=e=>{if(e&&e.c&&e.c.close)try{e.c.close()}catch(x){}};
 LCHUNK.clear=function(){for(const e of this.values())lwClose(e);LW38.ver++;LW38.run.clear();Map.prototype.clear.call(this)};
 function lwInit(){const src=`const lh=${lh.toString()};const patM=${patM.toString()};${landPaint.toString()};${landBlob.toString()};const LCW=${LCW},LCH=${LCH},LQ=${LQ},LOV=${LOV},W0=Math.round((LCW+LOV)*LQ),H0=Math.round((LCH+LOV)*LQ),T={};let out,scr,blob,x,z;
 onmessage=e=>{const m=e.data;try{if(m.tex){T[m.tex]={im:m.im};return}const t0=performance.now();if(!out){out=new OffscreenCanvas(W0,H0);scr=new OffscreenCanvas(W0,H0);blob=landBlob(new OffscreenCanvas(48,48));const c={willReadFrequently:true};x=out.getContext('2d',c);z=scr.getContext('2d',c)}
-x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.clearRect(0,0,W0,H0);landPaint(m.D,{x,z,scr,blob,pat:(q,k)=>{const t=T[k];if(!t.p){t.p=q.createPattern(t.im,'repeat');t.p.setTransform(patM(k))}return t.p},lh,LCW,LCH,LQ,LOV});const im=out.transferToImageBitmap();postMessage({k:m.k,ver:m.ver,im,ms:performance.now()-t0},[im])}catch(err){postMessage({k:m.k,ver:m.ver,err:String(err&&err.message||err)})}}`;
+x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.clearRect(0,0,W0,H0);landPaint(m.D,{x,z,scr,blob,pat:(q,k)=>{const t=T[k];if(!t.p){t.p=q.createPattern(t.im,'repeat');t.p.setTransform(patM(k))}return t.p},img:k=>T[k]&&T[k].im,lh,LCW,LCH,LQ,LOV});const im=out.transferToImageBitmap();postMessage({k:m.k,ver:m.ver,im,ms:performance.now()-t0},[im])}catch(err){postMessage({k:m.k,ver:m.ver,err:String(err&&err.message||err)})}}`;
  const w=LW38.w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));w.onerror=e=>{LW38.off=true;LW38.run.clear();console.warn('땅 워커',e.message)};
  w.onmessage=e=>{const m=e.data;if(m.err){LW38.off=true;LW38.run.clear();console.warn('땅 워커',m.err);return}if(m.ver!=LW38.ver){m.im.close();return}LW38.run.delete(m.k);LW38.made++;LW38.ms+=m.ms;const o=LCHUNK.get(m.k);if(o)lwClose(o);LCHUNK.set(m.k,{c:m.im,t:LTICK})}}
 // 무늬를 까는 크기와 방향. 예전 무늬는 칸을 따라 기울고, 새 무늬(w5_)는 화면 방향 그대로 선다
@@ -10113,10 +10116,10 @@ if(LAND&&WD&&window.WORLD45&&window.WORLD45.v===1){const W5=window.WORLD45,dec=r
      들판에서는 미리 그려 둔 조각(assets/land)만 받으므로 이 무늬는 조각이 없을 때와 전투에서만 받는다. 바닥을 바꾸면 bake_land.js 를 다시 돌린다
    나무: 나무 칸(1)마다 tree5 가 무엇을 얼마나 크게 세울지 정한다. 가까이에 큰 나무가 겹치지 않게 하고 나머지는 작은 나무와 풀로 채운다
    벼랑: 벼랑 칸(6)을 네모로 묶어(plan5) 긴 그림 하나로 덮고, 세로로 한 칸씩 잘라 저마다의 깊이로 그린다. 그래야 사람이 앞뒤로 뒤집히지 않는다. 뒤에 서면 비친다 */
-const W5={v:1,rd:false,p:null,t0:performance.now(),tx:['grass','jungle','lake','coast','high','dry','south','village'],ZT:{grass:'A',jungle:'J',lake:'L',coast:'C',port:'C',highland:'X',dry:'D',south:'S',village:'V',volcano:'v'},OLD:{w5_grass:'grass',w5_jungle:'jungle',w5_lake:'grass',w5_coast:'sand',w5_high:'dryland',w5_dry:'dryland',w5_south:'grass',w5_village:'sand'},hm:y=>WIDE.on&&y<256};
+const W5={v:1,rd:false,p:null,t0:performance.now(),tx:['grass','jungle','lake','coast','high','dry','south','village'],im:['ring','groove'],ZT:{grass:'A',jungle:'J',lake:'L',coast:'C',port:'C',highland:'X',dry:'D',south:'S',village:'V',volcano:'v'},OLD:{w5_grass:'grass',w5_jungle:'jungle',w5_lake:'grass',w5_coast:'sand',w5_high:'dryland',w5_dry:'dryland',w5_south:'grass',w5_village:'sand'},hm:y=>WIDE.on&&y<256};
 if(WIDE.on){const map={g:0,m:0,k:'L',u:'S',c:'C',h:'X',d:'D',j:'J'};for(let y=0;y<256;y++){const f=LAND.F[y];let o='';for(let x=0;x<256;x++){const c=f[x],q=map[c];o+=q===void 0?c:q||(W5.ZT[zkey(x,y)]||'A')}LAND.F[y]=o}LT39.F=''}
 // 무늬 받기. 모두 받으면 TEXV 를 올려 바닥을 다시 깐다
-function w5Load(){return W5.p||(W5.p=Promise.all(W5.tx.map(k=>IM['w5_'+k]?1:uiImg(`${EXTD}textures/w5_${k}.jpg`).then(im=>{if(!im)throw k;IM['w5_'+k]=im}))).then(()=>{W5.rd=true;TEXV++;LT39.sv=-1}).catch(e=>{console.warn('땅 무늬',e);setTimeout(()=>{W5.p=null},3e4)}))}
+function w5Load(){return W5.p||(W5.p=Promise.all(W5.tx.map(k=>IM['w5_'+k]?1:uiImg(`${EXTD}textures/w5_${k}.jpg`).then(im=>{if(!im)throw k;IM['w5_'+k]=im})).concat(W5.im.map(k=>uiImg(`${EXTD}textures/w5i_${k}.png`).then(im=>{if(im)IM['w5i_'+k]=im})))).then(()=>{W5.rd=true;TEXV++;LT39.sv=-1}).catch(e=>{console.warn('땅 무늬',e);setTimeout(()=>{W5.p=null},3e4)}))}
 if(WIDE.on&&(window.VLBAKE||window.BAKE38))w5Load();
 {const l0=landPat;landPat=function(z,k){if(k.slice(0,3)!='w5_')return l0(z,k);const im=IM[k];if(!im){w5Load();return l0(z,W5.OLD[k])}if(!LPAT[k]){const p=LPAT[k]=z.createPattern(im,'repeat');p.setTransform(patM(k))}return LPAT[k]}}
 {const s0=lt39Sig;lt39Sig=function(){return s0()+(WIDE.on?'.w'+W5.v:'')}}
@@ -10135,12 +10138,13 @@ const W5LAY=[['b','sand',1.3],['V','w5_village',1.3],['C','w5_coast',1.4],['D','
  for(const[f,k,soft]of W5LAY)L(by[f],soft,.03,'@'+k);
  L(li,2,null,'#fff0a8',.075);L(lj,1.8,null,'#fff4b8',.085);L(dk,2,null,'#20380e',.1);L(dl,1.8,null,'#1a2c0c',.12);
  by.p=w5Fill(by.p,'pnPB');L(by.p,1.36,null,'rgb(122,92,46)',.34);L(by.p,1.06,null,'@dirt');
- if(by.n)L(by.n,1,.03,'@plaza');if(by.P)L(by.P,.92,.03,'@pave');
+ if(by.n)L(by.n,1,.03,'@plaza');if(by.P){L(by.P,1.3,null,'rgb(120,96,54)',.24);L(by.P,.94,.03,'@pave');L(by.P,.94,.03,'#d2ae78',.2)}
  L(cl,1.75,null,'rgb(38,30,14)',.3);L(sh,1.9,null,'rgb(26,34,10)',.26);
  if(by.O){L(by.O,1.35,null,'rgb(94,80,64)',.62);L(by.O,.84,0,'@hotspring')}
  if(by.w){const q=w5Fill(by.w,'wsB');L(q,1.5,null,'rgb(150,128,78)',.5);L(q,1.18,null,'rgb(52,40,20)',.5);L(q,.96,null,'@water')}
  if(by.l){L(by.l,1.3,null,'rgb(40,18,8)',.6);L(by.l,.8,0,'@lava')}
  if(by.B){L(by.B,0,.03,IM.plank?'@plank':'#a87a45');ops.push(['b',by.B])}
+ for(const o of W5.deck||[])if(o.b[0]<D.X0+LCW+20&&o.b[1]>D.X0-20&&o.b[2]<D.Y0+LCH+20&&o.b[3]>D.Y0-20&&(o.o[0]!='i'||IM[o.o[1].slice(1)]))ops.push(o.o.slice()); // 마을 바닥의 돌 고리와 눕힌 그림
  D.ops=ops;return D}}
 /* ----- 나무 ----- */
 // 그림 이름: 키(사람은 58쯤), 바닥에 지는 그늘
@@ -10170,12 +10174,14 @@ if(WIDE.on){const N=256,c=new Uint8Array(65536),u=new Uint8Array(65536),pc=[];fo
  for(const[a,b]of[[3,2],[2,3],[2,2]])go(a,b,1,a*b-1);
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const K=y*N+x;if(c[K]&&!u[K])W5C.rock.set(K,1)}
  // 그림 하나를 x-y 가 같은 줄마다 세로로 자른다. 줄의 맨 앞 칸에 매단다
- pc.forEach((p,i)=>{p.k=w5Cl(p.x+(p.a>>1),p.y+(p.b>>1));p.u0=p.x-(p.y+p.b-1);p.u1=p.x+p.a-1-p.y;p.W=(p.a+p.b)*32*(p.t==1?1.14:1.07);p.X=(p.u0+p.u1)*16;p.Y=(p.x+p.a+p.y+p.b-2)*16+22;
-  for(let s=p.u0;s<=p.u1;s++){const fx=Math.min(p.x+p.a-1,p.y+p.b-1+s),fy=fx-s,bx=Math.max(p.x,p.y+s),K=fy*N+fx,o={p,s,bd:2*bx-s};(W5C.at.get(K)||W5C.at.set(K,[]).get(K)).push(o)}})}
+ pc.forEach((p,i)=>{p.k=w5Cl(p.x+(p.a>>1),p.y+(p.b>>1));p.u0=p.x-(p.y+p.b-1);p.u1=p.x+p.a-1-p.y;p.W=(p.a+p.b)*32*(p.t==1?1.14:1.07);p.X=(p.u0+p.u1)*16;p.Y=(p.x+p.a+p.y+p.b-2)*16+22;p.im=`o_cl_${p.k}${p.t}`;w5Cut(p)})}
+// 줄마다 자를 것을 앞 칸에 매단다
+function w5Cut(p){
+  for(let s=p.u0;s<=p.u1;s++){const fx=Math.min(p.x+p.a-1,p.y+p.b-1+s),fy=fx-s,bx=Math.max(p.x,p.y+s),K=fy*256+fx,o={p,s,bd:2*bx-s};(W5C.at.get(K)||W5C.at.set(K,[]).get(K)).push(o)}}
 // 화면의 점에 맞춰 자른다: 이웃한 조각이 같은 점에서 만나 틈이 안 보인다
-function cliff5(c,o){const p=o.p,q=CUST[`o_cl_${p.k}${p.t}`];if(!q){return}const f=frameOf(q,'sw','idle',0)[0];if(!f)return;const im=f.cv||q.cv,ox=f.cv?0:f[0],oy=f.cv?0:f[1],s=p.W/f[2],hh=f[3]*s,L=p.X-p.W/2,T=c.getTransform(),a=o.s==p.u0?L:o.s*32-16,b=o.s==p.u1?L+p.W:o.s*32+16,xa=Math.round(T.a*a+T.e),xb=Math.round(T.a*b+T.e),y1=Math.round(T.d*p.Y+T.f),y0=y1-Math.round(hh*T.d);if(xb<=xa)return;
- const w=(xa-T.e)/T.a,v=(xb-T.e)/T.a,sx=Math.max(0,(w-L)/s),sw=Math.min(f[2]-sx,(v-w)/s),hu=S.fx-S.fy-o.s,hd=S.fx+S.fy,hid=!window.VLBAKE&&Math.abs(hu)<1.7&&hd<o.bd-.2&&hd>o.bd-3.6;if(sw<=0)return;
- c.setTransform(1,0,0,1,0,0);if(hid)c.globalAlpha=.5;c.drawImage(im,ox+sx,oy,sw,f[3],xa,y0,xb-xa,y1-y0);c.globalAlpha=1;c.setTransform(T)}
+function cliff5(c,o){const p=o.p,q=CUST[p.im];if(!q){return}const f=frameOf(q,'sw','idle',0)[0];if(!f)return;const im=f.cv||q.cv,ox=f.cv?0:f[0],oy=f.cv?0:f[1],s=p.W/f[2],hh=f[3]*s,L=p.X-p.W/2,T=c.getTransform(),a=o.s==p.u0?L:o.s*32-16,b=o.s==p.u1?L+p.W:o.s*32+16,xa=Math.round(T.a*a+T.e),xb=Math.round(T.a*b+T.e),y1=Math.round(T.d*p.Y+T.f),y0=y1-Math.round(hh*T.d);if(xb<=xa)return;
+ const w=(xa-T.e)/T.a,v=(xb-T.e)/T.a,sx=Math.max(0,(w-L)/s),sw=Math.min(f[2]-sx,(v-w)/s),hu=S.fx-S.fy-o.s,hd=S.fx+S.fy,hid=hh>75&&!window.VLBAKE&&Math.abs(hu)<1.7&&hd<o.bd-.2&&hd>o.bd-3.6;if(sw<=0)return;
+ c.setTransform(1,0,0,1,0,0);if(hid)c.globalAlpha=.5;if(p.fl){c.setTransform(-1,0,0,1,xa+xb,0);c.drawImage(im,ox+f[2]-sx-sw,oy,sw,f[3],xa,y0,xb-xa,y1-y0)}else c.drawImage(im,ox+sx,oy,sw,f[3],xa,y0,xb-xa,y1-y0);c.globalAlpha=1;c.setTransform(T)}
 /* ----- 그리기 ----- */
 // 밟고 지나가는 낮은 풀무리: [얼마나 자주, 그림, 크기]. 무리 지어 나온다(w5B)
 const W5G={A:[[.05,'o_t_gr3',.62]],V:[[.02,'o_t_gr3',.5]],L:[[.03,'o_t_gr3',.5]],S:[[.02,'o_t_gr3',.5]]};
@@ -10192,6 +10198,84 @@ if(WIDE.on){const BT={grass:['grass','t_gr1','t_gr2','t_gr3','dc_rocks_moss'],la
  const one=n=>IM['w5_'+n]||W5['p_'+n]?0:W5['p_'+n]=uiImg(`${EXTD}textures/w5_${n}.jpg`).then(im=>{if(im)IM['w5_'+n]=im;else W5['p_'+n]=null}).catch(()=>{W5['p_'+n]=null});
  setInterval(()=>{try{const M=S&&MAPS[S.map];if(M&&M.w5b)one(M.w5b)}catch(e){}},900);
  const d0=drawBattle;drawBattle=function(tm){const M=B&&MAPS[B.area],im=M&&M.w5b&&IM['w5_'+M.w5b];if(im&&M.bpw!==im){M.bpw=im;M.bp=null}if(im&&(!M.bp||M.bp!==M.bp5)){M.bp=M.bp5=g.createPattern(im,'repeat');M.bp.setTransform(new DOMMatrix().scale(.8))}return d0(tm)}}
+
+/* ---------- 넓힌 돌바람 마을: 광장, 시장 거리, 펫 목장, 수련장 (2027-01-02, 할 일 0-64) ----------
+   마을의 가운데와 집, 사람, 문의 자리는 그대로 두고 둘레로 넓힌다. 사람과 문을 다 놓고 땅을 넓힌(v38_wide.js) 다음에 마을 둘레의 칸만 다시 쓴다
+   자리는 모두 대륙의 칸이다(가운데 104,162). 물건 하나는 a×b 칸을 막고, 벼랑처럼 세로로 잘라 저마다의 깊이로 그린다(w5Cut)
+   TN64.put(그림, x, y, a, b, {W 너비, dy 아래로, fl 좌우 뒤집기}) 로 놓는다. 사람, 문, 문 앞, 길을 막게 되는 것은 놓지 않고 TN64.no 에 적는다
+   그림은 dev/tools/art_v45/town.py 가 넣는다 */
+const TN64={on:false,at:new Map,no:[],n:0,hid:new Set};
+for(const[k,h,n]of[['mk_stall',85,'노점'],['mk_shelf',100,'선반'],['mk_shade',100,'그늘막'],['mk_pole',96,'걸이대'],['mk_pile',62,'장작과 항아리'],['mk_fire',66,'모닥불'],['mk_spring',60,'샘'],['mk_wall_l',88,'돌담'],['mk_wall_r',88,'돌담'],['rn_fence_l',120,'울타리'],['rn_fence_r',120,'울타리'],['rn_gate',124,'목장 문'],['rn_shed',146,'헛간'],['rn_trough',70,'여물통'],['rn_tub',76,'물통'],['rn_hay',76,'건초'],['rn_dock',160,'나루'],['rn_boat',104,'배'],['tr_ball',80,'돌공'],['tr_tower',86,'돌탑'],['tr_dummy',96,'허수아비'],['tr_logs',66,'통나무'],['tr_rack',88,'무기 걸이'],['tr_bench',56,'긴 의자'],['tr_drum',80,'북']]){const o='o_'+k;AT[o]=AT.o_boulder;OBJN[o]=n;REFH[o]=h}
+if(WIDE.on&&VL38){const[CX,CY]=VL38.c,m=LAND.m,F=LAND.F.slice(0,256).map(r=>r.split('')),Z=LAND.Z.slice(0,256).map(r=>r.split('')),ZK=k=>String.fromCharCode(97+WD.zones.indexOf(k)),vz=ZK('village'),gz=ZK('grass'),K=(x,y)=>y*256+x;
+ // 막으면 안 되는 칸: 사람의 둘레, 문과 문 앞
+ const keep=new Set,kp=(x,y,r)=>{for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++)keep.add(K(x+a,y+b))};for(const n of LNPC)if(n.y<256)kp(n.x,n.y,1);for(const e of LANDX)if(e.y<256)kp(e.x,e.y,2);for(const k in VB38){const[x,y]=VB38[k].d;for(let c=0;c<=4;c++)for(let a=-1;a<=1;a++)keep.add(K(x+a,y+c))}
+ // ----- 터 ----- 가운데는 모서리가 둥근 네모, 바깥의 세 구역은 네모 칸. 풀밭이던 칸만 마을이 된다(마른 들과 붉은 산, 호수는 그대로)
+ const LOB=[[66,92,169,189],[113,146,131,148],[124,147,145,159]],[RU,RV]=[41,38],shape=(x,y)=>{const u=x-y-(CX-CY),v=x+y-(CX+CY);let d=Math.pow((Math.abs(u)/RU)**4+(Math.abs(v)/RV)**4,.25);for(const[a,b,c,e]of LOB){const p=Math.abs(x-(a+b)/2)/((b-a)/2+1),q=Math.abs(y-(c+e)/2)/((e-c)/2+1);d=Math.min(d,Math.pow(p**5+q**5,.2))}return d+(w5B(x,y)-.5)*.16};
+ for(let y=CY-46;y<=CY+46;y++)for(let x=CX-50;x<=CX+50;x++){const z=Z[y]?.[x],d=shape(x,y);if(z==vz&&'nPVg'.includes(F[y][x]))F[y][x]='V';if(z!=vz&&z!=gz||d>1.03)continue;if(m[y][x]===3)continue;const t=m[y][x];Z[y][x]=vz;if(t===6)continue;const g=F[y][x];if(g=='p')continue;
+  if(d<.93||t===4){if(t===1&&!WIDE.old1?.(x,y)){if(d<.9)m[y][x]=4}else if(t===0||t===2)m[y][x]=d<.93?4:t;F[y][x]=d<.9+(w5B(x+40,y)-.5)*.2?'V':'A'}}
+ for(const[u,v,q]of VL38.patch||[]){const[x0,y0]=vlCell(u,v).map(Math.round);for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++)if(Math.hypot(x,y)<=q+(lh(x0+x,y0+y,9)-.5)*.8&&F[y0+y][x0+x]=='V')F[y0+y][x0+x]='A'}
+ const fill=(x0,x1,y0,y1,c,r=0)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if((F[y][x]=='V'||F[y][x]=='A')&&(!r||w5B(x,y)>r))F[y][x]=c};
+ // ----- 길: 납작돌을 깐 세 칸 너비. 광장에서 문 셋과 구역 셋으로 -----
+ const PV=new Set,pave=(x,y)=>{if(m[y]?.[x]!==3&&'VAp'.includes(F[y][x])){F[y][x]='P';PV.add(K(x,y));keep.add(K(x,y))}},road=(P,w=1)=>{for(let i=1;i<P.length;i++){const[a,b]=P[i-1],[c,d]=P[i],n=Math.max(Math.abs(c-a),Math.abs(d-b));for(let q=0;q<=n;q++){const x=Math.round(a+(c-a)*q/n),y=Math.round(b+(d-b)*q/n);for(let s=-w;s<=w;s++)for(let r=-w;r<=w;r++)pave(x+r,y+s)}}};
+ const O=(x,y)=>[CX+x,CY+y];road([O(1,-9),O(1,-21),O(8,-21)]);road([O(-9,-1),O(-12,-1),O(-12,-11),O(-16,-11)]);road([O(6,7),O(7,8),O(7,17),O(11,17)]);road([O(-1,9),O(-1,17),O(-20,17)]);road([O(8,-4),O(28,-4)]);
+ for(const k in VB38){const[x,y]=VB38[k].d;for(let c=1;c<=2;c++)for(let a=-1;a<=1;a++)if(m[y+c]?.[x+a]!==22)pave(x+a,y+c)}
+ // 광장: 납작돌을 둥글게 두른 마당
+ for(let y=-9;y<=9;y++)for(let x=-9;x<=9;x++)if(Math.hypot(x,y)<=8.4){const X=CX+x,Y=CY+y;if('PVA'.includes(F[Y][X]))F[Y][X]='V';keep.add(K(X,Y))}
+ const iso0=(x,y)=>[(x-y)*32,(x+y)*16],deck=W5.deck=W5.deck||[];deck.push({b:[(CX-CY)*32-420,(CX-CY)*32+420,(CX+CY)*16-210,(CX+CY)*16+210],o:['R',CX,CY,7.1,8.15,46]});
+ const lay=(n,x,y,w,h)=>{const[X,Y]=iso0(x,y);deck.push({b:[X-w/2,X+w/2,Y-h/2,Y+h/2],o:['i','@w5i_'+n,X-w/2,Y-h/2,w,h]})};
+ // ----- 물건 놓기 -----
+ const add=(x,y,o)=>{const k=K(x,y);(TN64.at.get(k)||TN64.at.set(k,[]).get(k)).push(o)},free=(x,y)=>{const t=m[y]?.[x];return(t===0||t===1||t===2||t===4)&&!keep.has(K(x,y))};
+ const put=TN64.put=(im,x,y,a,b,{W=(a+b)*32,dy=16,fl=0,hard=0}={})=>{for(let j=0;j<b;j++)for(let i=0;i<a;i++)if(hard?m[y+j]?.[x+i]===3:!free(x+i,y+j)){TN64.no.push([im,x,y]);return false}
+  for(let j=0;j<b;j++)for(let i=0;i<a;i++){m[y+j][x+i]=22;keep.add(K(x+i,y+j))}const p={x,y,a,b,im:'o_'+im,W,fl,u0:x-(y+b-1),u1:x+a-1-y};p.X=(p.u0+p.u1)*16;p.Y=(x+a+y+b-2)*16+dy;p.tn=1;p.df=x+a+y+b-2;p.sm=x+a-1-(y+b-1);{const f=REFH['o_'+im];p.k=0;p.hh=f}w5Cut(p);TN64.n++;return true};
+ // 밟고 지나가는 꾸밈
+ const deco=(im,x,y,k=1,fl=0,dx=0,dy=0,d=-.35)=>add(x,y,{im:'o_'+im,k,fl,dx,dy,d});
+ const cell=(x,y,t)=>{if(free(x,y)){m[y][x]=t;keep.add(K(x,y));return true}TN64.no.push([t,x,y]);return false};
+ // 광장의 횃불 넷
+ for(const[x,y]of[[9,-2],[-3,10],[4,-9],[-10,3]])cell(CX+x,CY+y,16);
+ // 시장 거리: 마름모 마당의 위쪽 두 변에 노점, 아래쪽 두 변에 낮은 담, 가운데에 모닥불과 그늘막
+ {const S1={W:156,dy:17};for(const y of[174,178,182])put('mk_stall',67,y,2,3,S1);for(const x of[69,73])put('mk_stall',x,170,3,2,{...S1,fl:1});for(const y of[174,183])put('mk_stall',77,y,2,3,S1);put('mk_stall',85,183,2,3,S1);
+  for(const[x,y]of[[68,177],[79,181],[79,187]])put('mk_pole',x,y,1,1,{W:58,dy:12});put('mk_shade',72,185,1,1,{W:116,dy:10});put('mk_shade',82,175,1,1,{W:116,dy:10});put('mk_shade',74,180,1,1,{W:108,dy:10});put('mk_fire',81,179,2,2,{W:92,dy:8});
+  put('mk_pile',67,186,2,2,{W:104,dy:10});put('mk_pile',76,172,2,1,{W:96,dy:10});put('mk_shelf',79,173,2,1,{W:92,dy:12,fl:1});put('mk_shelf',81,185,2,2,{W:100,dy:12,fl:1});put('tr_bench',80,182,3,1,{W:92,dy:10,fl:1});put('tr_bench',84,177,1,3,{W:92,dy:10});put('mk_pile',77,187,2,1,{W:92,dy:10});put('mk_spring',73,176,2,2,{W:98,dy:8});
+  for(const[x,y]of[[69,175],[69,179],[70,183],[75,173],[79,176],[80,184],[76,178]])cell(x,y,lh(x,y,1)<.5?8:13);
+  for(const[x,y,a]of[[67,189,3],[71,189,3],[79,189,3]])put('mk_wall_r',x,y,a,1,{W:134,dy:14});put('mk_wall_l',84,187,1,3,{W:134,dy:14});fill(66,84,170,189,'V')}
+ // 펫 목장: 울타리로 두른 풀밭. 위쪽 모서리에 문
+ {fill(130,141,134,145,'A');for(const y of[137,141])put('rn_fence_l',130,y,1,4,{W:172,dy:16});for(const x of[133,137])put('rn_fence_r',x,134,4,1,{W:172,dy:16});for(const y of[134,138,142])put('rn_fence_l',141,y,1,4,{W:172,dy:16});for(const x of[130,134,138])put('rn_fence_r',x,145,Math.min(4,141-x),1,{W:172,dy:16});
+  if(cell(130,136,22)&&cell(132,134,22))add(132,134,{im:'o_rn_gate',k:1,fl:0,dx:-64,dy:12,d:.3});
+  put('rn_shed',136,135,4,2,{W:216,dy:18});put('rn_trough',131,140,1,3,{W:118,dy:12});put('rn_tub',138,142,2,2,{W:104,dy:10});put('rn_hay',133,143,2,2,{W:98,dy:8});put('rn_hay',139,138,1,1,{W:74,dy:8});
+  // 나루와 배
+  for(let y=123;y<=127;y++)for(let x=126;x<=127;x++)if(m[y][x]===3){m[y][x]=4;TN64.hid.add(K(x,y))}add(126,123,{im:'o_rn_dock',k:1,fl:0,dx:-96+32,dy:6*16+2,d:-3});add(124,125,{im:'o_rn_boat',k:1,fl:0,dx:16,dy:10,d:0});
+  for(const q of[['leaf',134,139,1],['ppul',137,140,3],['dungji_a',134,141,0],['dotoram_e',138,139,2]])if(SP[q[0]])LCRIT.push(q)}
+ // 수련장: 바닥에 깐 큰 겨루기 마당, 둘레에 의자와 연습 도구
+ {fill(125,146,147,158,'V');lay('ring',137,153,430,266);lay('groove',127,154,236,146);for(let y=148;y<=158;y++)for(let x=132;x<=142;x++)if(Math.hypot(x-137,y-153)<4.9)keep.add(K(x,y));for(let y=151;y<=157;y++)for(let x=126;x<=128;x++)keep.add(K(x,y));
+  put('tr_bench',131,149,1,3,{W:104,dy:10});put('tr_bench',131,154,1,3,{W:104,dy:10});put('tr_bench',134,147,3,1,{W:104,dy:10,fl:1});put('tr_bench',139,147,3,1,{W:104,dy:10,fl:1});put('tr_rack',128,148,2,1,{W:118,dy:10});put('tr_drum',143,149,2,2,{W:112,dy:8});put('tr_ball',144,156,2,2,{W:96,dy:6});put('tr_logs',138,159,3,1,{W:112,dy:8});put('tr_tower',125,149,1,1,{W:78,dy:8});put('tr_tower',146,153,1,1,{W:70,dy:8});
+  for(const[x,y]of[[144,152],[145,154],[143,155]])put('tr_dummy',x,y,1,1,{W:68,dy:10})}
+ // 줄무늬 천막(10, 12)은 이 대륙에서 가죽 좌판으로: 아래 landTile 이 바꿔 그린다. 복권 집도 같다
+ if(VB38.lotto)VB38.lotto.fb='o_mk_stall';
+ // 구역을 나누는 낮은 담과 길가의 횃불
+ for(const[x,y]of[[92,183],[88,169]])put('mk_wall_l',x,y,1,3,{W:134,dy:14});for(const[x,y]of[[116,137],[119,149]])put('mk_wall_r',x,y,3,1,{W:134,dy:14});
+ for(const[x,y]of[[86,177],[86,181],[76,181],[71,173],[116,160],[122,160],[131,133],[134,132],[143,147],[126,145],[120,138],[83,188]])cell(x,y,16);
+ // 집 둘레의 풀과 꽃: 막힌 칸의 모서리라 길을 막지 않는다
+ for(const k in VB38){const b=VB38[k],x=b.x,y=b.y,r=lh(x,y,331);deco('t_ju3',x-2,y+1,.44,r>.5,-6,6,.1);deco(r<.5?'dc_flowers1':'dc_flowers2',x-1,y+1,1.25,0,-14,8,.15);deco('dc_rocks_moss',x+1,y-1,.8,r<.5,22,2,.2);deco('t_ju3',x+1,y-2,.38,r<.5,20,0,.1)}
+ // 빈 데 채우기: 집과 길에서 떨어진 마당에 띄엄띄엄. 밟고 지나가는 것은 자주, 막는 것은 드물게
+ {const pick=[],near=(x,y,r)=>pick.some(p=>Math.abs(p[0]-x)+Math.abs(p[1]-y)<r),W=['dc_flowers1','dc_flowers2','t_gr3','pt_tallgrass','pt_pebbles','t_gr3'],H=[['mk_pile',100,9],['mk_pole',56,11],['tr_logs',100,8],['mk_shelf',98,11]];let h=0;
+  for(let y=CY-44;y<=CY+44;y++)for(let x=CX-50;x<=CX+50;x++){if(Z[y]?.[x]!=vz||m[y][x]!==4||keep.has(K(x,y))||!'VA'.includes(F[y][x]))continue;const r=lh(x,y,341);if(r<.05&&!near(x,y,6)&&shape(x,y)<.9&&[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]].every(([a,b])=>lwalk(x+a,y+b))){const t=Math.floor(lh(x,y,342)*6);if(t<3){const[n,w,d]=H[(h++)%4];put(n,x,y,1,1,{W:w,dy:d,fl:r<.025})}else cell(x,y,t==3?13:t==4?8:13);pick.push([x,y]);continue}
+   if(r>.9&&!near(x,y,3)){const n=W[Math.floor(lh(x,y,343)*W.length)];deco(n,x,y,n=='t_gr3'?.55:1.1,lh(x,y,344)>.5,(lh(x,y,345)-.5)*20,(lh(x,y,346)-.5)*8);pick.push([x,y])}}}
+ for(let y=0;y<256;y++){LAND.F[y]=F[y].join('');LAND.Z[y]=Z[y].join('')}
+ // 넓어진 마을에 들어와 버린 초원의 대표 자리는 가장 가까운 초원으로 옮긴다(길잡이 화살표)
+ for(const k in ZPT){const q=ZPT[k];if(q.y>=256||zkey(q.x,q.y)==k)continue;let b=null,bd=1e9;for(let y=Math.max(2,q.y-30);y<=q.y+30;y++)for(let x=Math.max(2,q.x-30);x<=q.x+30;x++){const d=Math.hypot(x-q.x,y-q.y);if(d>=bd||!lwalk(x,y)||m[y][x]===4)continue;let g=1;for(let j=-2;j<=2&&g;j++)for(let i=-2;i<=2;i++)if(zkey(x+i,y+j)!=k){g=0;break}if(g){b={x,y};bd=d}}if(b)ZPT[k]=b}
+ TN64.on=true;window.TN64st=(x,y)=>Math.hypot(x-CX,y-CY)<4.6; // 사냥꾼은 석상에 바싹 붙어 서지 않는다(crOK)
+ ZCELL=LREACH=null;LT39.F=''}
+/* ----- 그리기 ----- */
+// 통째로: 너비 W 에 맞춘 크기로 A 를 부른다
+const tnDraw=(c,p)=>{const q=CUST[p.im];if(!q)return;if(!p.k){const f=frameOf(q,'sw','idle',0)[0];if(!f)return;p.k=p.W/f[2]/(refH(p.im)/q.H*q.o.s);p.ax=(f[4]/f[2]-.5)*p.W;p.ay=(1-f[5]/f[3])*f[3]*p.W/f[2]}A(c,p.im,p.X+(p.fl?-p.ax:p.ax)-q.o.dx*p.k*.5,p.Y-p.ay-q.o.dy*p.k*.5,p.k,!!p.fl)};
+const tnNear=p=>{const n=(x,y)=>{const u=x-y,d=x+y;return u>p.u0-3&&u<p.u1+3&&d>p.df-p.a-p.b-5&&d<p.df+4};if(n(S.fx,S.fy))return true;for(const a of CRW.act)if(n(a.x,a.y)||n(a.fx,a.fy))return true;return false};
+if(TN64.on){const t0=landTile,ST={10:['o_mk_stall',1.3],12:['o_mk_stall',1.36]};landTile=function(L,M,x,y,cx,cy,tm){if(y>=256)return t0(L,M,x,y,cx,cy,tm);const k=y*256+x,a=TN64.at.get(k),c=W5C.at.get(k),t=LAND.m[y]?.[x];
+  if(a)for(const o of a)L.push({d:x+y+o.d,f:()=>A(g,o.im,cx+o.dx,cy+o.dy,o.k,!!o.fl)});if(TN64.hid.has(k))return;
+  if(t===22&&c){for(const o of c){const p=o.p;if(!p.tn){L.push({d:x+y,f:()=>cliff5(g,o)});continue}
+    // 곁에 아무도 없으면 자르지 않고 한 번에 그린다(가볍게)
+    if(p.nt!==LTICK){p.nt=LTICK;p.cut=tnNear(p)}if(p.cut)L.push({d:x+y,f:()=>cliff5(g,o)});else if(o.s==p.sm)L.push({d:p.df,f:()=>tnDraw(g,p)})}return}
+  const s=ST[t];if(s){const fl=lh(x,y,351)>.5;L.push({d:x+y,f:()=>A(g,s[0],cx,cy+14,s[1],fl)});return}
+  return t0(L,M,x,y,cx,cy,tm)}}
 
 /* ---------- 화면 속도 기록 ---------- 폰에서 느려지는지 숫자로 보려고 지도에서 걷는 동안의 속도를 적어 둔다 (저장하지 않는다). 설정 창 맨 아래에 한 줄로 나온다
    a 켜고 처음 20초, z 가장 최근 20초: 초당 장 수 / 한 장을 그리는 데 걸린 시간(ms) / 50ms 넘게 멈춘 비율(%) */

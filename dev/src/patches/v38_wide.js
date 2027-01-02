@@ -20,10 +20,10 @@ if(LAND&&WD&&window.WORLD45&&window.WORLD45.v===1){const W5=window.WORLD45,dec=r
      들판에서는 미리 그려 둔 조각(assets/land)만 받으므로 이 무늬는 조각이 없을 때와 전투에서만 받는다. 바닥을 바꾸면 bake_land.js 를 다시 돌린다
    나무: 나무 칸(1)마다 tree5 가 무엇을 얼마나 크게 세울지 정한다. 가까이에 큰 나무가 겹치지 않게 하고 나머지는 작은 나무와 풀로 채운다
    벼랑: 벼랑 칸(6)을 네모로 묶어(plan5) 긴 그림 하나로 덮고, 세로로 한 칸씩 잘라 저마다의 깊이로 그린다. 그래야 사람이 앞뒤로 뒤집히지 않는다. 뒤에 서면 비친다 */
-const W5={v:1,rd:false,p:null,t0:performance.now(),tx:['grass','jungle','lake','coast','high','dry','south','village'],ZT:{grass:'A',jungle:'J',lake:'L',coast:'C',port:'C',highland:'X',dry:'D',south:'S',village:'V',volcano:'v'},OLD:{w5_grass:'grass',w5_jungle:'jungle',w5_lake:'grass',w5_coast:'sand',w5_high:'dryland',w5_dry:'dryland',w5_south:'grass',w5_village:'sand'},hm:y=>WIDE.on&&y<256};
+const W5={v:1,rd:false,p:null,t0:performance.now(),tx:['grass','jungle','lake','coast','high','dry','south','village'],im:['ring','groove'],ZT:{grass:'A',jungle:'J',lake:'L',coast:'C',port:'C',highland:'X',dry:'D',south:'S',village:'V',volcano:'v'},OLD:{w5_grass:'grass',w5_jungle:'jungle',w5_lake:'grass',w5_coast:'sand',w5_high:'dryland',w5_dry:'dryland',w5_south:'grass',w5_village:'sand'},hm:y=>WIDE.on&&y<256};
 if(WIDE.on){const map={g:0,m:0,k:'L',u:'S',c:'C',h:'X',d:'D',j:'J'};for(let y=0;y<256;y++){const f=LAND.F[y];let o='';for(let x=0;x<256;x++){const c=f[x],q=map[c];o+=q===void 0?c:q||(W5.ZT[zkey(x,y)]||'A')}LAND.F[y]=o}LT39.F=''}
 // 무늬 받기. 모두 받으면 TEXV 를 올려 바닥을 다시 깐다
-function w5Load(){return W5.p||(W5.p=Promise.all(W5.tx.map(k=>IM['w5_'+k]?1:uiImg(`${EXTD}textures/w5_${k}.jpg`).then(im=>{if(!im)throw k;IM['w5_'+k]=im}))).then(()=>{W5.rd=true;TEXV++;LT39.sv=-1}).catch(e=>{console.warn('땅 무늬',e);setTimeout(()=>{W5.p=null},3e4)}))}
+function w5Load(){return W5.p||(W5.p=Promise.all(W5.tx.map(k=>IM['w5_'+k]?1:uiImg(`${EXTD}textures/w5_${k}.jpg`).then(im=>{if(!im)throw k;IM['w5_'+k]=im})).concat(W5.im.map(k=>uiImg(`${EXTD}textures/w5i_${k}.png`).then(im=>{if(im)IM['w5i_'+k]=im})))).then(()=>{W5.rd=true;TEXV++;LT39.sv=-1}).catch(e=>{console.warn('땅 무늬',e);setTimeout(()=>{W5.p=null},3e4)}))}
 if(WIDE.on&&(window.VLBAKE||window.BAKE38))w5Load();
 {const l0=landPat;landPat=function(z,k){if(k.slice(0,3)!='w5_')return l0(z,k);const im=IM[k];if(!im){w5Load();return l0(z,W5.OLD[k])}if(!LPAT[k]){const p=LPAT[k]=z.createPattern(im,'repeat');p.setTransform(patM(k))}return LPAT[k]}}
 {const s0=lt39Sig;lt39Sig=function(){return s0()+(WIDE.on?'.w'+W5.v:'')}}
@@ -42,12 +42,13 @@ const W5LAY=[['b','sand',1.3],['V','w5_village',1.3],['C','w5_coast',1.4],['D','
  for(const[f,k,soft]of W5LAY)L(by[f],soft,.03,'@'+k);
  L(li,2,null,'#fff0a8',.075);L(lj,1.8,null,'#fff4b8',.085);L(dk,2,null,'#20380e',.1);L(dl,1.8,null,'#1a2c0c',.12);
  by.p=w5Fill(by.p,'pnPB');L(by.p,1.36,null,'rgb(122,92,46)',.34);L(by.p,1.06,null,'@dirt');
- if(by.n)L(by.n,1,.03,'@plaza');if(by.P)L(by.P,.92,.03,'@pave');
+ if(by.n)L(by.n,1,.03,'@plaza');if(by.P){L(by.P,1.3,null,'rgb(120,96,54)',.24);L(by.P,.94,.03,'@pave');L(by.P,.94,.03,'#d2ae78',.2)}
  L(cl,1.75,null,'rgb(38,30,14)',.3);L(sh,1.9,null,'rgb(26,34,10)',.26);
  if(by.O){L(by.O,1.35,null,'rgb(94,80,64)',.62);L(by.O,.84,0,'@hotspring')}
  if(by.w){const q=w5Fill(by.w,'wsB');L(q,1.5,null,'rgb(150,128,78)',.5);L(q,1.18,null,'rgb(52,40,20)',.5);L(q,.96,null,'@water')}
  if(by.l){L(by.l,1.3,null,'rgb(40,18,8)',.6);L(by.l,.8,0,'@lava')}
  if(by.B){L(by.B,0,.03,IM.plank?'@plank':'#a87a45');ops.push(['b',by.B])}
+ for(const o of W5.deck||[])if(o.b[0]<D.X0+LCW+20&&o.b[1]>D.X0-20&&o.b[2]<D.Y0+LCH+20&&o.b[3]>D.Y0-20&&(o.o[0]!='i'||IM[o.o[1].slice(1)]))ops.push(o.o.slice()); // 마을 바닥의 돌 고리와 눕힌 그림
  D.ops=ops;return D}}
 /* ----- 나무 ----- */
 // 그림 이름: 키(사람은 58쯤), 바닥에 지는 그늘
@@ -77,12 +78,14 @@ if(WIDE.on){const N=256,c=new Uint8Array(65536),u=new Uint8Array(65536),pc=[];fo
  for(const[a,b]of[[3,2],[2,3],[2,2]])go(a,b,1,a*b-1);
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const K=y*N+x;if(c[K]&&!u[K])W5C.rock.set(K,1)}
  // 그림 하나를 x-y 가 같은 줄마다 세로로 자른다. 줄의 맨 앞 칸에 매단다
- pc.forEach((p,i)=>{p.k=w5Cl(p.x+(p.a>>1),p.y+(p.b>>1));p.u0=p.x-(p.y+p.b-1);p.u1=p.x+p.a-1-p.y;p.W=(p.a+p.b)*32*(p.t==1?1.14:1.07);p.X=(p.u0+p.u1)*16;p.Y=(p.x+p.a+p.y+p.b-2)*16+22;
-  for(let s=p.u0;s<=p.u1;s++){const fx=Math.min(p.x+p.a-1,p.y+p.b-1+s),fy=fx-s,bx=Math.max(p.x,p.y+s),K=fy*N+fx,o={p,s,bd:2*bx-s};(W5C.at.get(K)||W5C.at.set(K,[]).get(K)).push(o)}})}
+ pc.forEach((p,i)=>{p.k=w5Cl(p.x+(p.a>>1),p.y+(p.b>>1));p.u0=p.x-(p.y+p.b-1);p.u1=p.x+p.a-1-p.y;p.W=(p.a+p.b)*32*(p.t==1?1.14:1.07);p.X=(p.u0+p.u1)*16;p.Y=(p.x+p.a+p.y+p.b-2)*16+22;p.im=`o_cl_${p.k}${p.t}`;w5Cut(p)})}
+// 줄마다 자를 것을 앞 칸에 매단다
+function w5Cut(p){
+  for(let s=p.u0;s<=p.u1;s++){const fx=Math.min(p.x+p.a-1,p.y+p.b-1+s),fy=fx-s,bx=Math.max(p.x,p.y+s),K=fy*256+fx,o={p,s,bd:2*bx-s};(W5C.at.get(K)||W5C.at.set(K,[]).get(K)).push(o)}}
 // 화면의 점에 맞춰 자른다: 이웃한 조각이 같은 점에서 만나 틈이 안 보인다
-function cliff5(c,o){const p=o.p,q=CUST[`o_cl_${p.k}${p.t}`];if(!q){return}const f=frameOf(q,'sw','idle',0)[0];if(!f)return;const im=f.cv||q.cv,ox=f.cv?0:f[0],oy=f.cv?0:f[1],s=p.W/f[2],hh=f[3]*s,L=p.X-p.W/2,T=c.getTransform(),a=o.s==p.u0?L:o.s*32-16,b=o.s==p.u1?L+p.W:o.s*32+16,xa=Math.round(T.a*a+T.e),xb=Math.round(T.a*b+T.e),y1=Math.round(T.d*p.Y+T.f),y0=y1-Math.round(hh*T.d);if(xb<=xa)return;
- const w=(xa-T.e)/T.a,v=(xb-T.e)/T.a,sx=Math.max(0,(w-L)/s),sw=Math.min(f[2]-sx,(v-w)/s),hu=S.fx-S.fy-o.s,hd=S.fx+S.fy,hid=!window.VLBAKE&&Math.abs(hu)<1.7&&hd<o.bd-.2&&hd>o.bd-3.6;if(sw<=0)return;
- c.setTransform(1,0,0,1,0,0);if(hid)c.globalAlpha=.5;c.drawImage(im,ox+sx,oy,sw,f[3],xa,y0,xb-xa,y1-y0);c.globalAlpha=1;c.setTransform(T)}
+function cliff5(c,o){const p=o.p,q=CUST[p.im];if(!q){return}const f=frameOf(q,'sw','idle',0)[0];if(!f)return;const im=f.cv||q.cv,ox=f.cv?0:f[0],oy=f.cv?0:f[1],s=p.W/f[2],hh=f[3]*s,L=p.X-p.W/2,T=c.getTransform(),a=o.s==p.u0?L:o.s*32-16,b=o.s==p.u1?L+p.W:o.s*32+16,xa=Math.round(T.a*a+T.e),xb=Math.round(T.a*b+T.e),y1=Math.round(T.d*p.Y+T.f),y0=y1-Math.round(hh*T.d);if(xb<=xa)return;
+ const w=(xa-T.e)/T.a,v=(xb-T.e)/T.a,sx=Math.max(0,(w-L)/s),sw=Math.min(f[2]-sx,(v-w)/s),hu=S.fx-S.fy-o.s,hd=S.fx+S.fy,hid=hh>75&&!window.VLBAKE&&Math.abs(hu)<1.7&&hd<o.bd-.2&&hd>o.bd-3.6;if(sw<=0)return;
+ c.setTransform(1,0,0,1,0,0);if(hid)c.globalAlpha=.5;if(p.fl){c.setTransform(-1,0,0,1,xa+xb,0);c.drawImage(im,ox+f[2]-sx-sw,oy,sw,f[3],xa,y0,xb-xa,y1-y0)}else c.drawImage(im,ox+sx,oy,sw,f[3],xa,y0,xb-xa,y1-y0);c.globalAlpha=1;c.setTransform(T)}
 /* ----- 그리기 ----- */
 // 밟고 지나가는 낮은 풀무리: [얼마나 자주, 그림, 크기]. 무리 지어 나온다(w5B)
 const W5G={A:[[.05,'o_t_gr3',.62]],V:[[.02,'o_t_gr3',.5]],L:[[.03,'o_t_gr3',.5]],S:[[.02,'o_t_gr3',.5]]};
