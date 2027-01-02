@@ -33,9 +33,9 @@ function aqMain(){const eld=aqNpc('촌장'),E={to:eld,txt:'촌장에게 가기'}
 
 // 재료 모으기: 캐는 자리가 있으면 가까운 곳부터, 없으면 떨어뜨리는 짐승이 사는 곳에서 사냥
 function aqMat(m,txt){const A=W34.ob.filter(n=>n.ob=='node'&&n.m==m&&aqOpen(n.z)),up=A.filter(n=>!n.hide()),far=n=>(MAPS[n.z].land?0:60)+Math.hypot(n.x-S.x,n.y-S.y)*(MAPS[n.z].land==MAPS[S.map].land?1:0);if(up.length)return{to:up.sort((a,b)=>far(a)-far(b))[0],txt};
- const lv=S.hero.lv,Z=[...new Set([...A.map(n=>n.z),...Object.keys(MAPS).filter(z=>aqOpen(z)&&MAPS[z].enc.t.some(e=>(DROP[e[0]]||[]).some(d=>d[0]==m)))])].sort((a,b)=>MAPS[a].enc.lv[1]-MAPS[b].enc.lv[1]);if(!Z.length)return{stop:`${MAT[m].n}${j(MAT[m].n,'을','를')} 얻을 수 있는 곳이 아직 열리지 않았다.`};
+ const lv=S.hero.lv,Z=[...new Set([...A.map(n=>n.z),...Object.keys(MAPS).filter(z=>aqOpen(z)&&(mtRate(z,m)>0||MAPS[z].enc.t.some(e=>(DROP[e[0]]||[]).some(d=>d[0]==m))))])].sort((a,b)=>MAPS[a].enc.lv[1]-MAPS[b].enc.lv[1]);if(!Z.length)return{stop:`${MAT[m].n}${j(MAT[m].n,'을','를')} 얻을 수 있는 곳이 아직 열리지 않았다.`};
  // 떨어뜨리는 짐승이 많이 나오는 곳을 먼저, 비슷하면 가까운 곳
- const rate=z=>{const t=MAPS[z].enc.t,n=t.reduce((a,e)=>a+e[1],0)||1;return t.reduce((a,e)=>a+e[1]*((DROP[e[0]]||[]).find(d=>d[0]==m)||[0,A.some(q=>q.z==z)?.05:0])[1],0)/n},far2=z=>{const p=MAPS[z].land?zonePt(z):LANDX.find(e=>e.to==z)||{x:S.x,y:S.y};return MAPS[S.map].land?Math.hypot(p.x-S.x,p.y-S.y):60},
+ const rate=z=>{const t=MAPS[z].enc.t,n=t.reduce((a,e)=>a+e[1],0)||1;return t.reduce((a,e)=>a+e[1]*((DROP[e[0]]||[]).find(d=>d[0]==m)||[0,A.some(q=>q.z==z)?.05:0])[1],0)/n+mtRate(z,m)},far2=z=>{const p=MAPS[z].land?zonePt(z):LANDX.find(e=>e.to==z)||{x:S.x,y:S.y};return MAPS[S.map].land?Math.hypot(p.x-S.x,p.y-S.y):60},
   sc=z=>rate(z)/(1+far2(z)/220),fit=Z.filter(z=>MAPS[z].enc.lv[1]<=lv+3),z=(fit.length?fit:Z.slice(0,1)).sort((a,b)=>(b==S.map?1.6:1)*sc(b)-(a==S.map?1.6:1)*sc(a))[0];return aqLv(MAPS[z].enc.lv[0]-2,MAPS[z].n+'에 가기')||{hunt:z,txt}}
 const aqHunt=(z,txt)=>!aqOpen(z)?{stop:`${MAPS[z].n}에는 아직 갈 수 없다.`}:aqLv(MAPS[z].enc.lv[0]-1,MAPS[z].n+'에 가기')||{hunt:z,txt};
 // 맡은 부탁들: {t 창에 보이는 글(sideLines 와 같다), k 이름표, plan 할 일}. 끝난 부탁은 목록에서 빠진다
