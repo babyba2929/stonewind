@@ -118,8 +118,8 @@ def cuts(k):
     a=np.array(Image.open(f'{R}/dev/art_src/v51/{k}.webp').convert('RGB'));B=tuple(int(np.median(a[:12,:,i])) for i in range(3));c=Cut(R+'/dev/art_src/v51','/tmp/v51/o',B);o=c.uncast(c.alpha(c.load(k)),.85,4)[...,[2,1,0,3]];r=[]
     for i in range(4): q=Image.fromarray(o[i//2*512:i//2*512+512,i%2*768:i%2*768+768]);r.append(q.crop(q.getchannel('A').point(lambda v:255*(v>40)).getbbox()))
     return r
-def P(k):
-    n=K[k][0];return f'붙인 ZIP을 풀고 지시서.txt 를 끝까지 읽은 뒤, 거기 적힌 대로 처음부터 끝까지 네가 알아서 진행해 줘. base 의 {n} 네 마리를 그대로 살려서 여러 방향과 동작으로 그리는 일이야. 공격은 한눈에 힘이 느껴지고, 맞을 때와 이겼을 때는 표정이 확 바뀌어야 해. 색만 바꾸는 필터나 코드는 쓰지 말고 이미지 생성으로 그려 줘. 중간에 나에게 묻지 말고, 다 되면 stonewind_{k}_art.zip 하나로 줘. 한도에 걸리면 된 것만 주고, 내가 「계속」이라고 하면 이어서 해 줘.'
+def P(k): # 넷이 같은 글
+    return '붙인 ZIP을 풀고 지시서.txt 를 끝까지 읽은 뒤, 적힌 대로 네가 알아서 끝까지 그려 줘. 중간에 나한테 묻지 말고, 다 되면 ZIP 하나로 줘. 한도에 걸리면 된 것만 주고, 내가 「계속」이라고 하면 이어서 해 줘.'
 if __name__=='__main__':
     O,bt=sys.argv[1:3];F=ImageFont.truetype(FN,22);see=Image.new('RGB',(1200,1240),BG)
     for r,k in enumerate(K):
@@ -148,11 +148,11 @@ if __name__=='__main__':
 - 묶음: `python3 dev/tools/make_gptreq52.py <나올 폴더> <전투 화면.jpg>`
 - 받은 뒤의 펫 ID(있는 것은 그대로, `*` 는 새로 더하는 것):
 '''+'\n'.join('  - '+K[k][0]+': '+', '.join(f"{f} → `{i}`{'*' if '_' in i and i.split('_')[0] in('mammoth','wyvern','red') else ''} {m}" for f,m,i,_ in K[k][1]) for k in K)+'''
-- 피그의 초록(green)은 물의 `silver_pig` 자리다. 이름을 「그린피그」로 바꿀지는 그림을 넣을 때 저장소 주인에게 묻는다. ID 와 원소는 그대로
+- 피그의 초록(green)은 물의 `silver_pig` 자리다. **이름은 그림을 넣을 때 「실버피그」에서 「그린피그」로 바꾼다**(01-02 21:33 사용자). ID 와 원소는 그대로
 - 원래 폴더의 그림은 건드리지 않는다. 새 폴더(`ext/pets/mammoth_ice` 처럼)에 넣고 `ext/resource-pack.json` 의 같은 id 가 먼저 쓰이게 한다(랩터와 같은 방법, 할 일 0-27). `ride_front` 와 앉는 자리는 받은 idle 에서 만든다
 - 세기, 경험치, 포획, 나오는 곳은 나중에 전체 펫과 함께 정한다
 
 '''
-    for r,k in enumerate(K): D+=f'## {r+1}. {K[k][0]}: 붙여 넣을 글\n\n```\n{P(k)}\n```\n\n'
+    D+=f'## 붙여 넣을 글 (넷 모두 같다)\n\n```\n{P(0)}\n```\n\n'
     for k in K: D+=f'## {K[k][0]} 지시서 (ZIP 안의 지시서.txt 와 같다)\n\n```\n{T(k)}```\n\n'
     open(R+'/dev/docs/GPT요청_v52_짐승동작.md','w',encoding='utf8').write(D)
