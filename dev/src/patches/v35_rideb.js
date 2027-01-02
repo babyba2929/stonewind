@@ -19,12 +19,12 @@ function backAt(q,f){const key=f.join()+q.fr.length,v=RBK.get(q.cv)||new Map;RBK
 // 싸움에서 탄 모습 (drawBattle 이 부른다). bk: 공격을 시작한 뒤 지난 시간(없으면 -1), fl: 맞아서 깜빡이는 순간
 function rideBat(c,m,x,y,sc,tm,fl,b,bk){const win=!!(B.won&&B.chr),ht=tm-b.fl,q=CUST[m.id],Z=SP[m.id].z,run=bk>=0&&bk<240,ret=bk>=500,ease=v=>v*v*(3-2*v),
   rise=bk>=330&&bk<500?Math.sin((bk-330)/170*Math.PI):0;let rot=0,hop=0,sx=1,sy=1;
- if(!reduce){if(run){rot=-.07*ease(bk/240);hop=Math.abs(Math.sin(bk/240*Math.PI*2))*5}else if(bk>=240&&bk<330){const v=Math.sin((bk-240)/90*Math.PI/2);rot=-.07+.16*v;sy=1-.07*v;sx=2-sy}else if(bk>=330&&bk<500){rot=.09-.24*Math.min(1,(bk-330)/70);hop=rise*13}else if(ret){rot=-.15*(1-ease(Math.min(1,(bk-500)/220)));hop=Math.abs(Math.sin((bk-500)/320*Math.PI*2))*4}
+ const hp=window.HT15P&&HT15P();if(!reduce&&!hp){if(run){rot=-.07*ease(bk/240);hop=Math.abs(Math.sin(bk/240*Math.PI*2))*5}else if(bk>=240&&bk<330){const v=Math.sin((bk-240)/90*Math.PI/2);rot=-.07+.16*v;sy=1-.07*v;sx=2-sy}else if(bk>=330&&bk<500){rot=.09-.24*Math.min(1,(bk-330)/70);hop=rise*13}else if(ret){rot=-.15*(1-ease(Math.min(1,(bk-500)/220)));hop=Math.abs(Math.sin((bk-500)/320*Math.PI*2))*4}
   else if(ht<360)rot=.11*(1-ht/360);else if(win)hop=Math.abs(Math.sin((tm-B.won)/210))*9}
- const act=!window.PACT?null:bk>=0?(PACT(m.id,'attack')?'attack':null):win?(PACT(m.id,'victory')?'victory':null):ht<360?(PACT(m.id,'hit')?'hit':null):null;
+ const act=!window.PACT?null:bk>=0?(!(hp&&!hp.A)&&PACT(m.id,'attack')?'attack':null):win?(PACT(m.id,'victory')?'victory':null):ht<360?(PACT(m.id,'hit')?'hit':null):null;
  window.RSW=win&&bk<0?0:bk>=250&&bk<345?0:bk>=345&&bk<415?1:bk>=415&&bk<560?2:bk>=560&&bk<660?3:null;
  c.save();if(!act&&(bk>=0||win||ht<380)){c.translate(x,y);petMove(c,m,b,bk,tm,-1,sc,0,win&&bk<0)}else{c.translate(x,y-hop);c.rotate(rot);c.scale(sx,sy)}
- try{let done=false;if(act&&q){const F=frameOf(q,'nw','idle',0),f=F[0],i=act=='attack'?(bk<140?0:bk<300?1:bk<560?2:3):0,T=frameOf(q,'nw',act,i),g0=T[0];
+ try{let done=false;if(act&&q){const F=frameOf(q,'nw','idle',0),f=F[0],i=act=='attack'?(hp?hp.i:bk<140?0:bk<300?1:bk<560?2:3):0,T=frameOf(q,'nw',act,i),g0=T[0];
    if(f&&g0&&f[8]!=null&&!f[10]&&T[3]==act&&!T[1]){const s2=sc*rideS(m.id),k=s2*Z*1.1,u=refH(m.id)/q.H*q.o.s*k,rf=rideFix(m,-1,3,PAL,void 0),A0=backAt(q,f),A1=backAt(q,g0),mx=(A1[0]-A0[0])*u*.7,my=(A1[1]-A0[1])*u*.8,
      ox=(F[1]?-1:1)*(f[8]-f[4])*u+q.o.dx*k*.5+mx+(rf?(rf.dx||0)*sc:0),oy=(f[5]-f[9])*u-q.o.dy*k*.5-my+(q.o.seat||0)*k*.5+(rf?rf.lift*sc:0);
      CA=act;CAT=act=='attack'?[32,97,162,227][i]:act=='victory'?tm-B.won:0;mon(c,m.id,0,0,s2,-1,tm,fl,false,true);CA=null;if(fl)c.globalAlpha=.45;person(c,ox,-oy,3,tm,PAL,false,sc*1.2,true,-1,void 0,'nw');c.globalAlpha=1;done=true}}

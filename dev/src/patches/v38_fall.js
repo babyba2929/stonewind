@@ -16,7 +16,7 @@ const FL45=window.FL45=(()=>{const V=V38.fly43,GO={out:new Set,dn:0};
  const flown=u=>!!(B&&B.fl45&&B.fl45.has(u));
  // 눕는다
  const down=(u,x,y,t)=>{if(flown(u)||L().some(q=>q.u==u))return;L().push({u,x,y,t,ox:0,oy:0,cv:null})};
- const scan=()=>{for(const u of[...B.pets,...B.ex.map(e=>e.pet),...B.foes])if(u&&u.hp<=0&&bx(u).dt&&own(u)&&!cmOf(u)&&!u.cap)down(u,bx(u).x,bx(u).y,bx(u).dt)};
+ const scan=()=>{for(const u of[...B.pets,...B.ex.map(e=>e.pet),...B.foes])if(u&&u.hp<=0&&bx(u).dt&&own(u)&&!cmOf(u)&&!u.cap)down(u,bx(u).x+(bx(u).hx||0),bx(u).y+(bx(u).hy||0),bx(u).dt)};
  // 누운 모습을 한 번만 떠서(어둡게) 그 뒤로는 그림 한 장만 그린다. 쓰러진 그림이 없는 펫은 앞모습에서 발밑 그림자를 지우고 떠서 뒤집는다 (그림 파일은 그대로다)
  const N=230,AY=.72,dead=u=>!!(window.PACT&&PACT(u.id,'death')),
  art=(c,u,hd,e,d)=>{const a=CA,t=CAT;CA=hd?'death':null;CAT=Math.min(e,5000);try{mon(c,u.id,0,0,1.25,-d,0,false,false,hd&&d>0)}finally{CA=a;CAT=t}},
