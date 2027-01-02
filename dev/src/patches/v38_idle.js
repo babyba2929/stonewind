@@ -3,7 +3,7 @@
    2. 몸짓: 네다섯 초에서 열 초에 한 번, 서 있는 펫 하나가 짧게. 있는 동작 그림의 칸을 빌려 쓰고, 칸마다 다른 발의 자리를 맞춘다(footX)
    3. 시작할 때 상대가 차례로 소리치고(보스는 크게), 체력이 셋에 하나 아래면 움츠린 칸으로 서서 가쁘게 쉬고, 곁의 짝이 쓰러지면 움찔한 뒤 소리친다
    전투의 차례를 기다리게 하지 않는다: 몸짓은 그리기만 바꾸고, 움직여야 하면 그 자리에서 끊긴다. 움직임 줄이기와 화면 품질 「빠르게」에서는 하지 않는다 */
-const IDL=(()=>{const M=V38.move,K=V38.kind;if(!M)return null;let U=null,N=0,FG=null,FN=0,FC=[],FX=null;const TAU=Math.PI*2,off=()=>reduce||UI.q>1||window.BAKE38,rn=(a,b)=>a+Math.random()*(b-a),AC={a:'attack',h:'hit',r:'victory'},
+const IDL=(()=>{const M=V38.move,K=V38.kind;if(!M)return null;let U=null,N=0,FG=null,FN=0,FC=[],FX=null;const TAU=Math.PI*2,off=()=>reduce||UI.q>1||window.BAKE38,rn=(a,b)=>a+Math.random()*(b-a),AC={a:'attack',h:'hit',r:'victory',d:'death'},
  kd=id=>K&&K.of&&K.of[id],br=id=>{const b=M.br[kd(id)];if(b)return b;const z=Math.max(.5,Math.min(2.2,(SP[id]?SP[id].z:1)*1.1));return[.4+z,.05-.014*z,.02]},hj=k=>{let h=0;for(let i=0;i<k.length;i++)h=h*31+k.charCodeAt(i)|0;return(h>>>0)%997/997};
  // 그림판을 발을 축으로 늘이고 기울인다. a 세기(0~1), q 눌림, f 숨의 빠르기
  const pose=(c,x,y,[T,d,s],j,a,q=0,f=1)=>{const p=TAU*(performance.now()/1e3/(T*f)+j),b=Math.sin(p)*a,w=Math.sin(p/2+j*TAU)*s*.75*a;c.translate(x,y);c.transform(1+d*.5*b+q*.5,0,w,1+d*b-q,0,0);c.translate(-x,-y)};
@@ -29,7 +29,7 @@ const IDL=(()=>{const M=V38.move,K=V38.kind;if(!M)return null;let U=null,N=0,FG=
  const run=(f,T,A)=>{N++;try{return f.apply(T,A)}finally{N--}},hold=(c,f,T,A,go)=>{c.save();try{go();return run(f,T,A)}finally{c.restore()}};
  {const m0=mon;mon=function(c,id,x,y,s,dir,t,white,noSh,back,d8,ph){const A=arguments;
    // 이겼을 때: 우리 펫이 한 마리씩 어긋나게 한 번 소리치고, 그 뒤로는 숨을 쉰다
-   if(B&&B.won&&c===g&&!N&&CA=='victory'&&U&&U.u.id==id&&!U.u.hero&&!off()){const i=[...B.pets,...bExU().filter(u=>!u.hero)].indexOf(U.u),G={L:[['r',0,M.win]],t0:B.won+Math.max(0,i)*M.meet[1]},z=at(G,t);CA=null;try{return hold(c,m0,this,A,()=>{pose(c,x,y,br(id),U.b.ij,1,z?z[2]:0);if(z&&z[0]&&has(id,'victory'))pick1('r',0)})}finally{CA=null}}
+   if(B&&B.won&&c===g&&!N&&CA=='victory'&&U&&U.u.id==id&&!U.u.hero&&!off()){const i=[...B.pets,...bExU().filter(u=>!u.hero)].indexOf(U.u),G={L:[[B.boss?'r':'',0,M.win]],t0:B.won+Math.max(0,i)*M.meet[1]},z=at(G,t);CA=null;try{return hold(c,m0,this,A,()=>{pose(c,x,y,br(id),U.b.ij,1,z?z[2]:0);if(z&&z[0]&&has(id,'victory'))pick1('r',0)})}finally{CA=null}}
    if(c!==g||N||CA||ph!=null||typeof id!='string'||id[1]=='_'||off()||!SP[id])return m0.apply(this,A);const d=d8||(back?'n':'s')+(dir<0?'w':'e');
    if(B){const u=U;if(!u||u.u.hero||u.u.id!=id)return m0.apply(this,A);const G=u.g&&u.g[0]?u.g:u.lo&&has(id,'hit')&&!(u.g&&u.b.ig&&u.b.ig.nod)?['h',0,0]:null,sh=G?shiftX(id,d,G[0],G[1],s*SP[id].z*1.1):0,q=u.g?u.g[2]:0;try{return hold(c,m0,this,A,()=>{if(sh)c.translate(sh,0);pose(c,x,y,br(id),u.b.ij,u.a,q,u.lo?M.fast:1);if(G)pick1(G[0],G[1])})}finally{CA=null}}
    if(mode=='menu'||!near(x))return m0.apply(this,A);const me=fol&&S.pets[S.act]&&id==S.pets[S.act].id&&Math.hypot(x-HP37.x,y-HP37.y)<70,G=fieldG(id,x,y,d),sh=G&&G[0]?shiftX(id,d,G[0],G[1],s*SP[id].z*1.1):0;try{return hold(c,m0,this,A,()=>{if(sh)c.translate(sh,0);pose(c,x,y,br(id),hj(id+(x|0)),amp(me),G?G[2]:0);if(G&&G[0])pick1(G[0],G[1])})}finally{CA=null}}}
