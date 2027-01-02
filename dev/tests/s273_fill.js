@@ -1,0 +1,9 @@
+// 넓어진 땅 채우기(0-65): 상자, 채집 자리, 향긋풀, 짐승이 새 땅에 있고 걸어서 닿는지, 수가 한 배 반 안인지, 발소리, 길 찾기, 지도의 내 자리
+module.exports=async(ev,p,W)=>{await W(3000);const ok=(n,v,x='')=>console.log(v?'좋음':'나쁨',n,x);
+ const a=await ev(()=>{S.q=9;S.map='village';S.x=106;S.y=167;const L=LNPC.filter(n=>n.w65),R=landReach(),near=(x,y)=>[[0,0],[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>R[(y+b)*LAND.w+x+a]),all=k=>LNPC.filter(n=>n.y<256&&n.ob==k).length;
+  const sp={};for(const k of['grass','lake','south','jungle'])if(MAPS[k].herb)sp[k]=spots(k).map(([x,y])=>[x,y,WIDE.ok(x,y)?1:0,lwalk(x,y)?1:0,zkey(x,y)==k?1:0]);
+  return{n:L.map(n=>[n.v34,n.x,n.y,WIDE.ok(n.x,n.y),near(n.x,n.y)]),chest:all('chest'),node:all('node'),sp,cr:LCRIT.filter(c=>c[2]<256).length,path:L.map(n=>!!aqPath(MAPS.village,...landNear(n.x+1,n.y))),
+   st:[['초원',72,164],['돌길',106,172],['나루',126,124],['붉은 산',60,120]].map(([n,x,y])=>{const[a,b]=lwalk(x,y)?[x,y]:landNear(x,y);S.map=zkey(a,b);return n+' '+stepOn(MAPS[S.map],a,b)+' '+lfl(a,b)})}});
+ ok('새것이 새 땅에 있다',a.n.every(q=>q[3]&&q[4]),JSON.stringify(a.n));ok('마을에서 걸어간다',a.path.every(Boolean));ok('상자 수(전 19)',a.chest<=28,a.chest);ok('채집 자리(전 24)',a.node<=36,a.node);for(const k in a.sp)ok('향긋풀 '+k,a.sp[k].length<=9&&a.sp[k].every(q=>q[3]&&q[4]),JSON.stringify(a.sp[k].map(q=>q.slice(0,3))));console.log('짐승',a.cr,'발소리',a.st.join(' | '));
+ // 지도 창: 내 점이 그림의 제자리에 있는지 본다
+ for(const[n,x,y]of[['vil',106,172],['jung',150,24],['dry',104,228]]){await ev(([x,y])=>{const[a,b]=landNear(x,y);S.map=zkey(a,b);S.x=S.fx=a;S.y=S.fy=b;hud()},[x,y]);await W(700);await p.screenshot({path:`/tmp/sw/fi_${n}.png`});await ev(()=>{window.__m=sys(()=>mapWin?mapWin():0)}).catch(()=>{});await W(700);await p.screenshot({path:`/tmp/sw/fi_${n}_map.png`});await ev(()=>{const x=$('win').querySelector('.xbtn');x&&x.click()});await W(300)}}
