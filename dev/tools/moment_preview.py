@@ -32,12 +32,12 @@ def bits(o,x,y,t,n,c,R0,up=60,s=7):
         if z>.6:d.polygon([(X,Y-z*1.6),(X+z*.5,Y),(X,Y+z*1.6),(X-z*.5,Y)],fill=c)
 def tag(o,s):ImageDraw.Draw(o).text((16,604),s,font=T(20),fill=(255,240,180))
 def capture(pet,S,ok,label,hs=190):
-    """0-116(작게): 걸어간다 → 몸을 낮추고 손을 내민다 → 짐승이 냄새를 맡으며 두 번 다가왔다 물러선다 → 되면 폴짝 기뻐하고 나란히 걸어온다, 안 되면 뒤로 훌쩍 물러나 으르렁댄다"""
-    F=(360,400);U=(790,560);N=(F[0]+S*.36+62,F[1]+66);a,b,c=1.0,1.25,2.45;end=c+(2.7 if ok else 1.9);out=[];wk=lambda t,n,back:(('walk3',4+int(t*7)%4) if back else ('walk2',int(t*7)%4))
+    """0-116(작게): 걸어간다 → 공격 모션으로 손을 뻗는다 → 짐승이 냄새를 맡으며 두 번 다가왔다 물러선다 → 되면 폴짝 기뻐하고 나란히 걸어온다, 안 되면 뒤로 훌쩍 물러나 으르렁댄다"""
+    F=(360,400);U=(790,560);N=(F[0]+S*.36+62,F[1]+66);a,b,c=1.0,1.4,2.6;end=c+(2.7 if ok else 1.9);out=[];wk=lambda t,n,back:(('walk3',4+int(t*7)%4) if back else ('walk2',int(t*7)%4))
     for n in range(int(end*FPS)):
         t=n/FPS;o=Image.new('RGBA',(W,H),BG);br=math.sin(t*3)*.02;px,py,pz,sx,sy=F[0],F[1],0,1-br/2,1+br;ps=('idle',2);hX,hY=N;hk=('attack',7)
         if t<a:q=t/a;hX=U[0]+(N[0]-U[0])*q;hY=U[1]+(N[1]-U[1])*q;hk=wk(t,0,1)
-        elif t<b:hk=('idle',5) if t<a+.08 else ('attack',7)
+        else:hk=('attack',4+min(3,int((t-a)/.13))) if t<a+.56 else ('idle',5) # 공격 모션 네 칸을 그대로, 그다음 서서 기다린다
         if t<b:
             q=sm((t-.55)/.15)*(1-sm((t-.95)/.2));px-=10*q;sy-=.05*q;sx+=.03*q # 사람이 오는 것을 보고 움찔
         elif t<c: # 망설임: 다가가 냄새를 맡고 물러섬, 다시 조금 더 가까이
@@ -52,7 +52,7 @@ def capture(pet,S,ok,label,hs=190):
             e=t-c;q=ez(e/.28);px+=22-64*q;py+=9-26*q;pz=math.sin(cl(e/.28)*math.pi)*26
             ps=('react',0) if e<.28 else ('attack',0) if e<1.1 else ('idle',2)
             if .28<e<1.1:px+=math.sin(e*55)*2.5
-            hq=sm((e-.1)/.35)*.14;hX=N[0]+(U[0]-N[0])*hq;hY=N[1]+(U[1]-N[1])*hq;hk=('attack',7) if e<.12 else ('idle',5)
+            hq=sm((e-.1)/.35)*.14;hX=N[0]+(U[0]-N[0])*hq;hY=N[1]+(U[1]-N[1])*hq;hk=('idle',5)
         L=[(py,lambda:put(o,cell(pet,*ps,S),px,py-pz,sx,sy,g=py)),(hY,lambda:put(o,cell('hero',*hk,hs),hX,hY))]
         for _,f in sorted(L,key=lambda v:v[0]):f()
         if ok and c<t<c+1.0:
