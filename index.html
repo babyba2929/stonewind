@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2027-01-02 20:46 KST';window.__FILES='690f172c9d'</script>
+<script>window.__BUILD='2027-01-02 23:48 KST';window.__FILES='cabe1616be'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -525,7 +525,7 @@ const RIDE={atk:.35,def:.18,sp:.5,spd:2,share:.6};
 function rideBox(){const hb=bx(S.hero);for(const p of S.pets)if(BX.get(p)===hb)BX.delete(p);if(B&&B.rp)BX.set(B.rp,hb)}
 function rideOff(m){S.ride=false;if(B&&B.rp==m)B.rp=null;BX.delete(m)}
 // 맞는 쪽이 탄 나루면 [나루가 받을 피해, 탄 펫이 받을 피해, 탄 펫], 아니면 [dm, 0, null]
-function rideSplit(u,t,a,mult,e,cr,dm){const m=mt99(t);if(!m)return[dm,0,null];const q=st(m),e2=a.ea&&q.ea?emul2(a.ea,q.ea):1;let d2=Math.max(1,Math.round((a.atk*bdA(u,m)*mult*e2-q.def*.4)*rnd(.9,1.1)*(u.w?[.9,.85,.78,.7,.62][B.foes.length-1]||.6:1)));if(cr)d2=Math.round(d2*1.5);if(bx(t).guard)d2=Math.ceil(d2/2);return[Math.max(1,Math.round(dm*RIDE.share)),Math.max(1,Math.round(d2*RIDE.share)),m]}
+function rideSplit(u,t,a,mult,e,cr,dm){const m=mt99(t);if(!m)return[dm,0,null];const q=st(m),e2=a.ea&&q.ea?emul2(a.ea,q.ea):1;let d2=Math.max(1,Math.round((a.atk*bdA(u,m)*mult*e2-q.def*.4)*rnd(.9,1.1)*(u.w?[.9,.85,.78,.7,.62][B.foes.length-1]||.6:1)));if(cr)d2=Math.round(d2*1.5);if(bx(t).guard)d2=Math.ceil(d2/brN());return[Math.max(1,Math.round(dm*RIDE.share)),Math.max(1,Math.round(d2*RIDE.share)),m]}
 // 살아 있는 우리 편에 탄 펫을 더한 목록 (회복 기술과 자동 사냥의 약초가 탄 펫도 살핀다)
 const bRp=()=>B.rp&&B.rp.hp>0?[B.rp]:[];
 // 탄 펫의 체력 막대: 나루의 막대 바로 아래에 한 줄 더 그리고 숫자는 막대 오른쪽에 적는다 (틀과 채움은 다른 막대와 같은 그림, 표식은 mark_mount)
@@ -1865,7 +1865,7 @@ async function formTest(){log('진형 시험 전투\n가상 인원으로 자리 
  finally{S=JSON.parse(keep);noSave=ns;hud();idle()}
  toast('시험 전투를 마쳤다. 진행 저장은 그대로다.')}
 const now=()=>performance.now();
-async function hit(u,t,mult,label,pow){const a=bSt(u),d=bSt(t);if(bDodge(u,t,a,d))return bMiss(u,t,label);const e=a.ea&&d.ea?emul2(a.ea,d.ea):1;let dm=Math.max(1,Math.round((a.atk*bdA(u,t)*mult*e-d.def*.4)*rnd(.9,1.1)*(u.w?[.9,.85,.78,.7,.62][B.foes.length-1]||.6:1)));const cr=Math.random()<bCrit(a,d);if(cr)dm=Math.round(dm*1.5);if(bx(t).guard)dm=Math.ceil(dm/2);const rs=rideSplit(u,t,a,mult,e,cr,dm),dm2=rs[1],rm=rs[2];dm=rs[0];let fell=null;
+async function hit(u,t,mult,label,pow){const a=bSt(u),d=bSt(t);if(bDodge(u,t,a,d))return bMiss(u,t,label);const e=a.ea&&d.ea?emul2(a.ea,d.ea):1;let dm=Math.max(1,Math.round((a.atk*bdA(u,t)*mult*e-d.def*.4)*rnd(.9,1.1)*(u.w?[.9,.85,.78,.7,.62][B.foes.length-1]||.6:1)));const cr=Math.random()<bCrit(a,d);if(cr)dm=Math.round(dm*1.5);if(bx(t).guard)dm=Math.ceil(dm/brN());const rs=rideSplit(u,t,a,mult,e,cr,dm),dm2=rs[1],rm=rs[2];dm=rs[0];let fell=null;
  log(`${nm(u)}의 ${label||'공격'}!`);const b=bx(u),mt=u==S.hero&&B.rp,ha=!reduce,hs=!!u.hero&&!mt,sk=!u.hero&&(pow||label==SP[u.id].sk),zz=mt?SP[mt.id].z:u.hero?1:SP[u.id].z;snd('swing');if(ha){b.at=now();b.sk=sk;b.big=B.boss&&!hs&&B.foes.includes(u);const dx=bx(t).x-b.x,dy=bx(t).y-b.y,L=Math.hypot(dx,dy)||1,gap=hs?0:Math.min(.6,(26+18*(b.big?2.4:zz))/L),f=b.big?.28:hs?.74:1-gap;b.lx=dx*f;b.ly=dy*f+(hs?10:4);await sleep(hs?340:380)}else{b.lt=now();b.lx=(bx(t).x-b.x)*.5;b.ly=(bx(t).y-b.y)*.5;await sleep(170)}
  t.hp=flyHp(t,dm);bWake(t);if(t.hp<=0)bKill([u],t);if(rm){rm.hp=Math.max(0,rm.hp-dm2);if(rm.hp<=0)FL45.mark(rm,dm2);B.ft.push({u:t,t:'-'+dm2,t0:now(),c:'#ffb04a',jx:34,dy:26,cr:0,mt:1});if(rm.hp<=0){rideOff(rm);fell=rm}}bx(t).fl=now();bx(t).rx=Math.sign(bx(t).x-b.x)*(ha?16:9);B.fx.push({u:t,t0:now(),el:sk||e>=EGOOD?a.el:0,e,by:mt||u,cr,ko:t.hp<=0});snd(bx(t).guard?'guard':cr?'crit':'hit');if(sk)snd(a.el);B.ft.push({u:t,t:'-'+dm,t0:now(),c:e>=EGOOD?'#ffe066':e<=EBAD?'#bcd':'#fff',...(rm?{jx:-14}:{})});if(V35.batEl&&(e>=EGOOD||e<=EBAD))B.ft.push({u:t,t:e>=EGOOD?'상성 좋음':'상성 나쁨',t0:now()+90,c:e>=EGOOD?'#ffe066':'#bcd',dy:-16});hud();
  log(`${nm(u)}의 ${label||'공격'}! ${nm(t)}에게 ${dm}${rm?`, ${nm(rm)}에게 ${dm2}`:''}의 피해.${cr?' 제대로 들어갔다!':''}${!V35.batEl?'':e>=EGOOD?' 원소 상성이 좋다!':e<=EBAD?' 원소 상성이 나쁘다…':''}`);await sleep(620);
@@ -4961,7 +4961,7 @@ if(HG38){const w0=wild;wild=function(M){return M.hg?hgFoes(hgHere()||hgOf(S.map)
 async function pack38(fs){const L=[],sm=new Map;for(const f of fs)f.used=1;for(const f of fs){const u=f.u;if(u.hp<=0||await bSkip(u))continue;const al=bAl().filter(t=>t.hp>0);if(!al.length)return;let t=fgT(f,al);if(SKL&&t===S.hero){const g=B.pets.find(p=>p.hp>0&&skHas(p,'guard')&&!sfx(p).sleep&&!sfx(p).stun);if(g&&Math.random()<SKL.guard.k.p){t=g;if(!sm.has(g))B.ft.push({u:g,t:'내가 막는다!',t0:now(),c:'#ffe066',dy:-22})}}sm.set(t,sm.get(t)||0);L.push([u,t])}
  if(!L.length)return;for(const[u,t]of L){const b=bx(u),q=bx(t),dx=q.x-b.x,dy=q.y-b.y,D=Math.hypot(dx,dy)||1;if(!reduce){b.at=now();b.sk=0;b.big=0;const k=1-Math.min(.6,(30+18*SP[u.id].z)/D);b.lx=dx*k+rnd(-10,10);b.ly=dy*k+4+rnd(-6,6)}else{b.lt=now();b.lx=dx*.5;b.ly=dy*.5}}
  log(L.length>1?'짐승들이 한꺼번에 덤벼든다!':`${nm(L[0][0])}의 공격!`);snd('swing');await sleep(reduce?170:390);const mt=new Map;let fell=null;const bk=[];
- for(const[u,t]of L){if(t.hp<=0)continue;const a=bSt(u),d=bSt(t);if(bDodge(u,t,a,d))continue;const e=a.ea&&d.ea?emul2(a.ea,d.ea):1,cr=Math.random()<bCrit(a,d);let dm=Math.max(1,Math.round((a.atk*bdA(u,t)*e-d.def*.4)*rnd(.9,1.1)*([.9,.85,.78,.7,.62][B.foes.length-1]||.6)));if(cr)dm=Math.round(dm*1.5);if(bx(t).guard)dm=Math.ceil(dm/2);const rs=rideSplit(u,t,a,1,e,cr,dm);dm=rs[0];t.hp=flyHp(t,dm);bWake(t);sm.set(t,sm.get(t)+dm);B.fx.push({u:t,t0:now()+bk.length*50,el:0,by:u,cr,ko:t.hp<=0});bk.push([u,t,dm+(rs[2]?rs[1]:0)]);if(rs[2]){rs[2].hp=Math.max(0,rs[2].hp-rs[1]);if(rs[2].hp<=0)FL45.mark(rs[2],rs[1]);mt.set(t,(mt.get(t)||0)+rs[1]);if(rs[2].hp<=0){fell=rs[2];rideOff(rs[2])}}}
+ for(const[u,t]of L){if(t.hp<=0)continue;const a=bSt(u),d=bSt(t);if(bDodge(u,t,a,d))continue;const e=a.ea&&d.ea?emul2(a.ea,d.ea):1,cr=Math.random()<bCrit(a,d);let dm=Math.max(1,Math.round((a.atk*bdA(u,t)*e-d.def*.4)*rnd(.9,1.1)*([.9,.85,.78,.7,.62][B.foes.length-1]||.6)));if(cr)dm=Math.round(dm*1.5);if(bx(t).guard)dm=Math.ceil(dm/brN());const rs=rideSplit(u,t,a,1,e,cr,dm);dm=rs[0];t.hp=flyHp(t,dm);bWake(t);sm.set(t,sm.get(t)+dm);B.fx.push({u:t,t0:now()+bk.length*50,el:0,by:u,cr,ko:t.hp<=0});bk.push([u,t,dm+(rs[2]?rs[1]:0)]);if(rs[2]){rs[2].hp=Math.max(0,rs[2].hp-rs[1]);if(rs[2].hp<=0)FL45.mark(rs[2],rs[1]);mt.set(t,(mt.get(t)||0)+rs[1]);if(rs[2].hp<=0){fell=rs[2];rideOff(rs[2])}}}
  for(const[t,v]of sm){const b=bx(t);if(v){b.fl=now();b.rx=reduce?8:13;B.ft.push({u:t,t:'-'+v,t0:now(),c:'#fff',...(mt.has(t)?{jx:-14}:{})})}else{const k=L.find(q=>q[1]==t);if(k)dgGo(k[0],t);B.ft.push({u:t,t:L.length>1?'모두 피했다!':'피했다!',t0:now(),c:'#cfe3ff'})}}for(const[t,v]of mt)B.ft.push({u:t,t:'-'+v,t0:now(),c:'#ffb04a',jx:34,dy:26,cr:0,mt:1});snd(bk.length?'hit':'miss');hud();await sleep(L.length>1?600:420);
  if(fell)snd('faint');for(const t of sm.keys())if(t.hp<=0){bx(t).dt=now();snd('faint');await msg(FL45.tx(t),600)}
  if(RG40)await RG40.back(bk.map(q=>[q[0],q[2]]),bk.map(q=>q[1])); // 반사 반지
@@ -10466,6 +10466,28 @@ function mkVs(t,k,on){const P=on&&mkPrev(t,k);if(!P)return gearVs(t,k);const a=E
 function mkShow(t,k,n,up){const w=$('win'),o=w.querySelector('.ms78');if(o)o.remove();const d=mkEl('div',null,'ms78'),b=mkEl('div');b.append(t=='ring'?RG40.ic(k,118):icoOf(t,k,118),mkEl('b',n));for(const[a,x,y]of(up||[]).slice(0,2))b.append(mkEl('span',`${a} ${y>x?'+':''}${y-x}`));d.append(b);d.setAttribute('role','status');d.onclick=()=>d.remove();w.append(d);snd('level');setTimeout(()=>d.remove(),1900)}
 {const e=mkEl('style');e.textContent=`#win .ms78{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(12,7,4,.78);border-radius:inherit;animation:ms78b 1.9s linear forwards}#win .ms78>div{display:grid;justify-items:center;gap:5px;animation:ms78 .42s cubic-bezier(.2,1.5,.4,1)}#win .ms78 .uic,#win .ms78 canvas{width:118px!important;height:118px!important;filter:drop-shadow(0 0 16px rgba(255,214,110,.75))}#win .ms78 b{font:400 23px/1.2 'Jua',sans-serif;color:#ffe9a8}#win .ms78 span{font:400 18px/1.2 'Jua',sans-serif;color:#b6f28a}@keyframes ms78{0%{transform:scale(.3);opacity:0}}@keyframes ms78b{82%{opacity:1}100%{opacity:0}}@media(prefers-reduced-motion:reduce){#win .ms78>div{animation:none}}
 #win .crm.go78{cursor:pointer}#win .crm .fc{grid-column:1/-1;display:flex;gap:6px;align-items:center;padding:3px 0 2px 2px}#win .crm.ok{box-shadow:inset 0 0 12px rgba(150,220,90,.28)}#win .cr38.tg78{gap:4px}#win .cr38.tg78 .crm{min-height:34px;padding-top:1px;padding-bottom:1px}#win .cr38.tg78 .crm .uic{width:28px;height:28px}#win .pv78{cursor:pointer;display:grid;grid-template-columns:22px 34px minmax(0,1fr);gap:0 8px;align-items:center;min-height:38px;padding:2px 9px;border-radius:9px;background:rgba(0,0,0,.26);border:1px dashed rgba(201,162,94,.7)}#win .pv78 .uic{width:32px;height:32px}#win .pv78 i{width:18px;height:18px;border-radius:5px;border:2px solid #d9b777;font:400 15px/17px 'Jua',sans-serif;text-align:center;color:#1b0f05}#win .pv78.on{border-style:solid;border-color:#ffd84a}#win .pv78.on i{background:#ffd84a}#win .pv78 b{display:block;font:400 14.5px/1.2 'Jua',sans-serif;color:#fff}#win .pv78 small{display:block;font-size:12.2px;color:#b6f28a}#win .pv78:focus-visible{outline:2px solid #ffe066}`;document.head.append(e)}
+
+/* ---------- 큰 기술 막아 내기 ---------- (2027-01-02, 추가할 일 0-83)
+   보스는 큰 기술을 쓰기 한 턴 앞에 몸짓을 보인다(자료의 charge). 그 글을 위쪽 한 줄로 보여 주고, 터질 때까지 이름 앞에 빨간 느낌표를 단다
+   그 턴에 「방어」하면 반이 아니라 V38.brace 만큼(넷에 하나)만 맞는다. 보통 공격을 방어하면 전처럼 반
+   맞는 셈의 2 를 brN() 으로 바꾼 것은 apply26_v38.py. 거대 보스(v37_giant.js)도 같다 */
+const brN=()=>B&&B.br83?V38.brace:2;
+{const a0=bossAct;bossAct=async function(u,al,P){const c=u.chg;if(c)B.br83=u;try{return await a0.call(this,u,al,P)}finally{if(B)B.br83=0;if(B&&u.chg&&u.chg!==c&&u.hp>0)brSay(u)}}}
+function brSay(u){const q=((B.bp&&B.bp.sk)||[]).find(q=>q.n==u.chg.n&&q.charge)||(B.bp&&B.bp.every&&B.bp.every.n2==u.chg.n?B.bp.every:null);if(q&&!(B.opt&&B.opt.giant))QT56.say(`${nm(u)}${j(nm(u),'이','가')} ${q.charge}`,2600)}
+// 이름 앞의 느낌표
+{const t0=foeTag;foeTag=function(u){t0(u);if(!u.chg||u.hp<=0||B.opt&&B.opt.giant)return;const q=foeTags().get(u);if(!q)return;const[,,x,y,,,fs]=q,r=fs*.72,k=reduce?1:1+.14*Math.sin(now()/130);g.save();g.translate(x-r-4,y-fs*.36);g.scale(k,k);g.beginPath();g.arc(0,0,r,0,7);g.fillStyle='#d8321f';g.fill();g.lineWidth=2;g.strokeStyle='#fff3d8';g.stroke();g.fillStyle='#fff';g.textAlign='center';g.font=`${Math.round(fs*1.05)}px ${FONT}`;g.fillText('!',0,fs*.37);g.restore()}}
+/* ----- 지면 길이 보이게 ----- 이야기 전투에서 졌을 때의 한 줄. 지금 통하는 것만 차례로: 못 막은 큰 기술 → 이기는 원소의 펫 → 만들 수 있는 더 센 장비 → 강화 → 레벨. 같은 전투에 또 지면 다음 것. 저장하지 않는다 */
+const WAY83=(()=>{const EL={e:'땅',w:'물',f:'불',a:'바람'},WIN={w:'e',f:'w',a:'f',e:'a'},el=k=>{const e=SP[k]&&SP[k].el;return Object.keys(EL).find(q=>EL[q]==e)||''};
+ let hit=0,nth=0,last='',done='',at=0;const b0=battle;battle=async function(f,b,o={}){hit=0;at++;return b0.apply(this,arguments)};
+ const f0=flyHp;flyHp=function(t,d){if(B&&B.br83&&!B.foes.includes(t)&&!bx(t).guard)hit++;return f0(t,d)};
+ const ways=()=>{const L=[],F=(ST40.foes||[]).map(u=>u=='h38'?'':el(u)).filter(Boolean),c={};for(const k of F)c[k]=(c[k]|0)+1;const k=Object.keys(c).sort((a,b)=>c[b]-c[a])[0],pt=activePet(),lv=S.hero.lv;
+  if(hit)L.push('몸을 움츠리면 큰 기술이 온다. 그때 「방어」하면 거의 안 다친다.');
+  if(k&&WIN[k]&&(!pt||el(pt.id)!=WIN[k]))L.push(`${EL[WIN[k]]}${j(EL[WIN[k]],'은','는')} ${EL[k]}${j(EL[k],'을','를')} 이긴다. ${EL[WIN[k]]} 펫을 앞세워 보자.`);
+  if(mkOn()&&V34.craft.some(r=>{const[t,g]=r.out,G=EK39[t]&&GXO(t)&&GT[t][g];return G&&mkCan(r)&&(G.lv||0)<=lv&&(G.v||0)>(GT[t][S.hero[t]]||{v:0}).v*1.05&&!gOwn(t,g)}))L.push('재료를 모아 장비를 만들면 훨씬 세진다.');
+  else if(enOn()&&['wep','arm'].some(t=>enOn(t)&&enhN(EK39[t]+S.hero[t])<3))L.push('장비를 강화하면 더 오래 버틴다.');
+  L.push('레벨을 둘이나 셋 올리고 다시 오자.');return L};
+ const t0=ST40.tip;ST40.tip=()=>{const k=(ST40.foes||[]).join();if(at==done.at)return done.t;const L=ways();if(k!=last){last=k;nth=0}const t=L[nth++%L.length];done={at,t};return t};
+ return{ways,old:t0}})();
 
 /* ---------- 강화와 제작을 가방과 캐릭터 창에서 바로 ---------- (01-02 사용자, 추가할 일 0-108)
    가방의 재료 → 「강화하기」(강화석), 「만들 수 있는 것」(그 재료가 드는 것만 모은 제작 창). 장비 → 「장착」 옆의 「강화」. 탭마다 목록 아래에 「제작」.
