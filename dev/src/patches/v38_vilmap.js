@@ -11,7 +11,7 @@ if(VL38){const[cx,cy]=VL38.c,[RU,RV]=VL38.r,m=LAND.m,F=LAND.F.map(r=>null),fg=(x
  for(const[u,v,q]of VL38.patch||[]){const[x0,y0]=vlCell(u,v).map(Math.round);for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++)if(Math.hypot(x,y)<=q+(hs(x0+x,y0+y,9)-.5)*.8&&m[y0+y][x0+x]==4){fg(x0+x,y0+y,'g');m[y0+y][x0+x]=hs(x0+x,y0+y,7)<.18?2:0}}
  const pave=(x,y)=>{if(m[y]&&F[y]){fg(x,y,'P');keep.add(K(x,y))}},line=(p,q)=>{let[x,y]=p;for(let i=0;i<90&&(x!=q[0]||y!=q[1]);i++){pave(x,y);const dx=q[0]-x,dy=q[1]-y;if(Math.abs(dx)>=Math.abs(dy))x+=Math.sign(dx);else y+=Math.sign(dy);}pave(x,y)};
  // 광장: 한가운데에 마을을 상징하는 큰 석상(칸 51), 그 옆에 마을 이동용 새 석상(칸 9). 둘레를 돌로 깐다
- for(let y=-7;y<=7;y++)for(let x=-7;x<=7;x++)if(Math.hypot(x,y)<=6.6)pave(cx+x,cy+y);for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)if(Math.abs(x)+Math.abs(y)<4)m[cy+y][cx+x]=22;m[cy][cx]=51;
+ for(let y=-7;y<=7;y++)for(let x=-7;x<=7;x++)if(Math.hypot(x,y)<=6.6)pave(cx+x,cy+y);for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++)m[cy+y][cx+x]=22;m[cy][cx]=51;/* 막는 칸은 받침의 마름모(세 칸에 세 칸) */
  if(VL38.bird){const[x,y]=vlCell(...VL38.bird);for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++)pave(x+a,y+b);m[y][x]=9;m[y-1][x]=m[y][x-1]=22}
  for(const k in VL38.b){const b=VL38.b[k],[ax,ay]=vlCell(...b.at);VB38[k]={...b,x:ax,y:ay,d:[ax,ay+1]};for(const[a,c]of[[-1,0],[-2,0],[-2,1],[-1,1],[-1,-1],[0,-1],[1,-1],[0,-2],[1,-2]])m[ay+c][ax+a]=22;m[ay][ax]=b.t;
   for(let c=1;c<=4;c++)for(let a=-1;a<=1;a++)if(m[ay+c][ax+a]!=22){m[ay+c][ax+a]=4;keep.add(K(ax+a,ay+c))}for(const[a,c]of[[1,0],[2,0],[2,1],[1,1],[2,2],[1,3],[-1,3]])keep.add(K(ax+a,ay+c));line([ax,ay+2],[cx+Math.sign(ax-cx)*4,cy+Math.sign(ay+2-cy)*4])}
