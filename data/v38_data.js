@@ -17,7 +17,7 @@ window.V38={
     need 조건: lv 레벨, q 이야기 단계(3 밀림 퀘스트를 마침), rank 부족 명성 등급, tok 물리친 사신수 수, rb 환생 횟수, duel 결투장에서 올라 본 순위
     old 12월 26일 밤 전의 등급표. 그때 받은 탑승서로 타던 펫(타이거, 러너, 와이번)은 계속 탈 수 있다 (S.fl.rl.old) */
  ride:{tiers:[
-  {n:'초급 탑승서',d:'레오, 라키오',need:{lv:10,q:3,rank:1},pets:['lion_green','lion_tawny','lion_red','lion_gold','dino_blue','dino_yellow','dino_brown','dino_red']},
+  {n:'초급 탑승서',d:'팬서, 라키오',need:{lv:10,q:3,rank:1},pets:['lion_green','lion_tawny','lion_red','lion_gold','dino_blue','dino_yellow','dino_brown','dino_red']},
   {n:'중급 탑승서',d:'혼, 라노, 맘모스',need:{lv:60,rank:4,tok:4},pets:['tidehorn','jadehorn','emberhorn','silverhorn','river_cragdragon','jade_cragdragon','ruby_cragdragon','silver_cragdragon','mammoth_green','mammoth','mammoth_red','mammoth_gold']},
   {n:'고급 탑승서',d:'사신수',need:{lv:120,rank:5,rb:3,duel:1},pets:['hyeonmu','baekho','jujak','cheongryong']}],
   old:{sand:2,brook:2,flamecrest:2,wavecrest:2,wyvern:3}},
@@ -71,7 +71,7 @@ window.V38={
   e:{a:['새움: 가기 전에 하나만 알려 드릴게요. 짐승도 저마다 원소가 있어요.','새움: 땅은 물을, 물은 불을, 불은 바람을, 바람은 땅을 이겨요.','새움: {나:은} {이:을} 이겨요. 먼저 {이}의 짐승을 만나 보세요!'],b:['새움: 봤죠? 이기는 원소를 치면 훨씬 아파해요.','새움: 이번에는 거꾸로예요. {져:은} {나:을} 이겨요. 힘들면 약초를 쓰세요!'],c:['새움: 거꾸로 만나면 이렇게 힘들어요. 그럴 땐 원소가 다른 펫을 데려가 봐요.'],no:'새움: 괜찮아요, 잃은 것은 없어요. 다시 해 볼까요?'},
   a:{a:['소슬: 가기 전에 하나만 알려 드릴게요. 짐승도 저마다 원소가 있어요.','소슬: 땅은 물을, 물은 불을, 불은 바람을, 바람은 땅을 이겨요.','소슬: {나:은} {이:을} 이겨요. 먼저 {이}의 짐승을 만나 보세요!'],b:['소슬: 봤죠? 이기는 원소를 치면 훨씬 아파해요.','소슬: 이번에는 거꾸로예요. {져:은} {나:을} 이겨요. 힘들면 약초를 쓰세요!'],c:['소슬: 거꾸로 만나면 이렇게 힘들어요. 그럴 땐 원소가 다른 펫을 데려가 봐요.'],no:'소슬: 괜찮아요, 잃은 것은 없어요. 다시 해 볼까요?'}}},
  first: {maps:['grass','fr_ash','wa_beach','ea_hill','ai_hill'], one:[.85,.65,.45,.3], hp:.85, atk:.72, xp:1.3},
- // 마을 복권: 한 장 값, 하루에 살 수 있는 수(0 이면 제한 없음), 등수마다 [확률, 상]. 1등은 골드레오, 2등은 타이거 넷 가운데 하나 (1레벨, 성장률 무작위. 파이어러너는 12-30 에 뺐다)
+ // 마을 복권: 한 장 값, 하루에 살 수 있는 수(0 이면 제한 없음), 등수마다 [확률, 상]. 1등은 골드팬서, 2등은 타이거 넷 가운데 하나 (1레벨, 성장률 무작위. 파이어러너는 12-30 에 뺐다)
  lotto: {price:200, day:0, rank:[
   {p:.003,pets:['lion_gold']},{p:.01,pets:['dusk','brook','sand','fang']},
   {p:.03,r:{sh:2000}},{p:.07,r:{sh:600}},{p:.18,r:{sh:150,item:[['big',1]]}}]},
@@ -260,7 +260,7 @@ window.V38={
    {id:'hg7',n:'바람 달리기터',lv:[65,74],xp:1.7,mark:2,seed:377,tx:['sand','dryland','dirt','water'],gr:'#e2cf98',gr2:'#cdb676',dk:['o_palm','o_shrub_dry','o_boulder','o_tree_dry'],bgm:'grass',t:[['wavecrest',3],['flamecrest',3],['ashcrest',2],['leafcrest',2]],boss:'flamecrest'},
    {id:'hg8',n:'뿔왕 목장',lv:[75,84],xp:1.8,mark:3,seed:388,tx:['grass','jungle','dirt','water'],dk:['o_tree_c','o_boulder','o_fence','o_bush'],bgm:'grass',t:[['emberhorn',3],['jadehorn',3],['tidehorn',3],['silverhorn',1]],boss:'silverhorn'},
    {id:'hg9',n:'라키오 숲',lv:[85,94],xp:2,mark:3,seed:399,tx:['primal','primaldeep','dirt','water'],gr:'#4a8a3a',gr2:'#3a6a30',dk:['o_fern','o_boulder_moss','o_tree_p','o_fern'],bgm:'primal',t:[['dino_red',3],['dino_blue',3],['dino_brown',2],['dino_yellow',2]],boss:'amberneck'},
-   {id:'hg10',n:'레오 언덕',lv:[95,104],xp:2,mark:4,seed:410,tx:['dirt','sand','grass','water'],gr:'#d9b26a',gr2:'#e2cf98',dk:['o_crag','o_tree_v','o_boulder','o_tree_dry'],bgm:'grass',t:[['lion_green',3],['lion_tawny',4],['lion_red',2],['lion_gold',1]],boss:'lion_gold'},
+   {id:'hg10',n:'팬서 언덕',lv:[95,104],xp:2,mark:4,seed:410,tx:['dirt','sand','grass','water'],gr:'#d9b26a',gr2:'#e2cf98',dk:['o_crag','o_tree_v','o_boulder','o_tree_dry'],bgm:'grass',t:[['lion_green',3],['lion_tawny',4],['lion_red',2],['lion_gold',1]],boss:'lion_gold'},
    {id:'hg11',n:'얼음 왕국',lv:[105,114],xp:2,mark:4,seed:421,tx:['glacier','ice','snow','water'],gr:'#b8dcf0',gr2:'#9cc8e8',pc:'#eaf6ff',dk:['o_crag_ice','o_boulder_ice','o_tree_pine_snow'],bgm:'aurora',t:[['icegator',3],['frosthorn',3],['frostneck',2],['snowtiger',2]],boss:'steamback'},
    {id:'hg12',n:'별밤 끝',lv:[115,120],xp:1.8,mark:5,water:0,seed:432,tx:['stardust','starglass','stardust','water'],gr:'#3c2c5c',gr2:'#4c3a70',pc:'#5c4a80',dk:['o_crystal_star','o_boulder_star','o_crag_star'],bgm:'starfall',t:[['starhorn',3],['shadefang',3],['boltfang',3],['moonmane',1]],boss:'primelion'}],
   trade:[[3,{item:[['big',3]],d:'체력 120 회복 약 세 개'}],[25,{item:[['elixir',3]],d:'체력을 모두 회복하는 약 세 개'}],
@@ -319,12 +319,12 @@ window.V38={
 /* ---------- 만렙 120: 앞선 표에 새 줄을 더한다 ---------- */
 (()=>{const A=window.V34,B=window.V35,V=window.V37;if(!A||!B||!V||!window.V38.ground)return;V.lvmax=120;
  A.mat.hmark={n:'사냥 징표',p:8};
- Object.assign(A.wep,{g65:{n:'바람깃털 창',v:118,lv:65,g:4},g80:{n:'뿔왕 도끼',v:148,lv:80,g:4},g95:{n:'레오 발톱칼',v:180,lv:95,g:4},g110:{n:'별밤 창',v:216,lv:110,g:4},byeorak_d:{n:'벼락신의 뿔창',v:192,lv:90,g:4}});
- Object.assign(A.arm,{g65:{n:'바람깃털 옷',v:102,lv:65,g:4},g80:{n:'뿔왕 갑옷',v:128,lv:80,g:4},g95:{n:'레오 갈기옷',v:156,lv:95,g:4},g110:{n:'별밤 갑주',v:188,lv:110,g:4},taesan_d:{n:'태산신의 갑주',v:166,lv:90,g:4}});
+ Object.assign(A.wep,{g65:{n:'바람깃털 창',v:118,lv:65,g:4},g80:{n:'뿔왕 도끼',v:148,lv:80,g:4},g95:{n:'팬서 발톱칼',v:180,lv:95,g:4},g110:{n:'별밤 창',v:216,lv:110,g:4},byeorak_d:{n:'벼락신의 뿔창',v:192,lv:90,g:4}});
+ Object.assign(A.arm,{g65:{n:'바람깃털 옷',v:102,lv:65,g:4},g80:{n:'뿔왕 갑옷',v:128,lv:80,g:4},g95:{n:'팬서 가죽옷',v:156,lv:95,g:4},g110:{n:'별밤 갑주',v:188,lv:110,g:4},taesan_d:{n:'태산신의 갑주',v:166,lv:90,g:4}});
  const ac=(n,a,s,d2,h,lv)=>({n,d:`공격력 +${a} · 순발력 +${s} · 방어력 +${d2} · 체력 +${h}`,need:1,a,s,d2,h,g:4,lv});
- Object.assign(A.acc,{g65:ac('바람깃털 장식',46,19,15,170,65),g80:ac('뿔왕 피리',58,23,20,220,80),g95:ac('레오 송곳니',72,27,26,280,95),g110:ac('별밤 고리',90,32,33,350,110),geumeum_d:ac('검은 달의 눈동자',78,30,28,300,90)});
+ Object.assign(A.acc,{g65:ac('바람깃털 장식',46,19,15,170,65),g80:ac('뿔왕 피리',58,23,20,220,80),g95:ac('팬서 송곳니',72,27,26,280,95),g110:ac('별밤 고리',90,32,33,350,110),geumeum_d:ac('검은 달의 눈동자',78,30,28,300,90)});
  B.sets.push({k:'g65',n:'바람을 가르는 자',wep:'g65',arm:'g65',acc:'g65',two:{a:18,s:6},three:{a:40,s:16,h:140}},{k:'g80',n:'뿔왕을 이긴 자',wep:'g80',arm:'g80',acc:'g80',two:{h:120,d:12},three:{h:260,d:32,a:36}},
-  {k:'g95',n:'사자의 심장',wep:'g95',arm:'g95',acc:'g95',two:{a:30,d:12},three:{a:66,d:30,h:240,s:10}},{k:'g110',n:'별밤의 주인',wep:'g110',arm:'g110',acc:'g110',two:{a:40,h:160},three:{a:90,d:44,h:360,s:18}},
+  {k:'g95',n:'팬서의 심장',wep:'g95',arm:'g95',acc:'g95',two:{a:30,d:12},three:{a:66,d:30,h:240,s:10}},{k:'g110',n:'별밤의 주인',wep:'g110',arm:'g110',acc:'g110',two:{a:40,h:160},three:{a:90,d:44,h:360,s:18}},
   {k:'giant_d',n:'신이 된 사냥꾼',wep:'byeorak_d',arm:'taesan_d',acc:'geumeum_d',two:{h:180,a:28,d:12},three:{h:380,a:70,d:42,s:18}});
  for(const[t,k]of[['arm','taesan_d'],['wep','byeorak_d'],['acc','geumeum_d']])A.craft.push({out:[t,k],need:{giantheart:12},sh:40000,lv:90});
  // 거대 보스의 네 번째 토벌

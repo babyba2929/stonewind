@@ -15,19 +15,19 @@
 //  drops    물리쳤을 때 나오는 재료 [{item, rate}] (세 가지까지, 선택). rate 는 한 마리마다 나올 확률 0~1. 적지 않으면 바탕 종의 재료를 따른다
 //           item: hide 두꺼운 가죽, bone 단단한 뼈, tusk 날카로운 송곳니, horn 굽은 뿔, scale 매끈한 비늘, down 고운 깃털, frond 넓은 잎사귀, cord 질긴 덩굴, cinder 불씨 돌, flint 부싯돌
 window.SPECIES={v:1,species:[
- {id:'lion_green',name:'그린레오',element:'땅',elements:{지:7,풍:3},base:'fang',size:1.3,
+ {id:'lion_green',name:'그린팬서',element:'땅',elements:{지:7,풍:3},base:'fang',size:1.3,
   stats:{hp:29,atk:13,def:6,spd:11},growth:{hp:1,atk:1.05,def:.95,spd:1.1},capture:.25,reward:{xp:21,shells:15},
   skills:[{name:'바람 발톱',kind:'one'},{name:'숲바람 포효',kind:'all'},{name:'잎그늘 숨결',kind:'mend'}],
   ride:{front:[.3,.72],back:[.1,.75]},drops:[{item:'hide',rate:.5},{item:'tusk',rate:.35}],wild:[{map:'jungle',weight:1}],solo:true},
- {id:'lion_red',name:'레드레오',element:'불',elements:{화:9,풍:1},base:'dusk',size:1.3,
+ {id:'lion_red',name:'레드팬서',element:'불',elements:{화:9,풍:1},base:'dusk',size:1.3,
   stats:{hp:28,atk:15,def:6,spd:10},growth:{hp:.95,atk:1.12,def:.95,spd:1.05},capture:.22,reward:{xp:23,shells:17},
   skills:[{name:'불꽃 발톱',kind:'one'},{name:'달군 송곳니',kind:'drain'},{name:'붉은 포효',kind:'all'}],
   ride:{front:[.3,.72],back:[.1,.75]},drops:[{item:'hide',rate:.5},{item:'tusk',rate:.35}],wild:[{map:'cave',weight:1}],solo:true},
- {id:'lion_tawny',name:'브라운레오',element:'바람',elements:{풍:6,지:4},base:'sand',size:1.3,
+ {id:'lion_tawny',name:'브라운팬서',element:'바람',elements:{풍:6,지:4},base:'sand',size:1.3,
   stats:{hp:32,atk:12,def:8,spd:8},growth:{hp:1.08,atk:1,def:1.08,spd:.95},capture:.28,reward:{xp:18,shells:13},
   skills:[{name:'앞발 내리치기',kind:'one'},{name:'들판의 포효',kind:'stun'},{name:'대지 가르기',kind:'big'}],
   ride:{front:[.3,.72],back:[.1,.75]},drops:[{item:'hide',rate:.5},{item:'tusk',rate:.35}],wild:[{map:'grass',weight:1}],solo:true},
- {id:'lion_gold',name:'골드레오',element:'바람',elements:{풍:8,화:2},base:'sand',size:1.4,
+ {id:'lion_gold',name:'골드팬서',element:'바람',elements:{풍:8,화:2},base:'sand',size:1.4,
   stats:{hp:34,atk:14,def:9,spd:9},growth:{hp:1.1,atk:1.08,def:1.05,spd:1.05},capture:.15,reward:{xp:28,shells:24},
   skills:[{name:'황금 발톱',kind:'one',power:1.7},{name:'눈부신 갈기',kind:'stun'},{name:'왕의 포효',kind:'all',power:.95,mp:8}],
   ride:{front:[.3,.72],back:[.1,.75]},drops:[{item:'hide',rate:.5},{item:'tusk',rate:.35}],wild:[{map:'cave',weight:1}],solo:true},

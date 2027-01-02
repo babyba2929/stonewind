@@ -40,7 +40,7 @@ const LZCK=[];let LZCT=0;function lzCheck(k,list,drop){LZCK.push([k,list,drop]);
 async function lzGet(k,z){const r=z.r;let q=null;const b=!z.raw&&!window.BAKE38&&EXT.bk&&EXT.bk[r.id];
    if(b&&b.s==lzSig(r))q=await lzSlot(async()=>{const a=await fetch(`${EXTD}baked/${b.f}?h=${b.h}`,(()=>{const o=extOpt();o.cache='default';return o})());if(!a.ok)return null;const c=await lzImg(await a.blob());if(!z.ck){z.ck=1;lzCheck(k,b.z)}return lzRec(b.p,c)}).catch(()=>null);
    if(!q&&!z.raw&&!window.BAKE38){let c=null;try{c=await cutTx('readonly',s=>s.get(r.id))}catch(e){}if(c&&c.s==lzSig(r)&&c.b)try{q=lzRec(c.p,await lzImg(c.b));if(!z.ck){z.ck=1;lzCheck(k,c.z,()=>cutTx('readwrite',s=>s.delete(r.id)))}}catch(e){q=null}}
-   return q||await lzRaw(k,z)}
+   return kndArt(k,q||await lzRaw(k,z))}
 function extNeed(k){const z=LZ&&LZ[k];if(!z)return Promise.resolve(!!CUST0[k]);if(z.p)return z.p;return z.p=(async()=>{const r=z.r;try{let q=await lzGet(k,z);
    if(k[1]!='_'&&!window.BAKE38)q=lzLite(q);q.def=1;q.ext=1;q.u=LZU.n;if(z.raw&&CUST0[k]&&CUST0[k].ext)delete CUST0[k];EXT.items[k]=q;const c=CUST0[k];if(c&&c.der36)delete CUST0[k];if(!CUST0[k]||CUST0[k].def&&!CUST0[k].ext)CUST0[k]=q;if(k[1]!='_')lzTrim();return true}
   catch(e){extWarn(`${r.id}: ${String(e&&e.message||e).slice(0,260)} → 건너뛴다`);z.bad=1;try{await artDefault(k)}catch(x){}setTimeout(()=>{z.bad=0;z.p=null},6e4);return false}})()}

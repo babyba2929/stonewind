@@ -4,7 +4,7 @@
    - 이어지는 말을 안다: 「네」「거기 가자」「왜?」「달리는곰님만」. 마지막 이야기는 TK 에 둔다 (저장하지 않는다)
    - 말은 data/v38_talk.js. CRW.brain(글) 이 1 을 돌려주면 답한 것이고, 0 이면 예전 방식(crReply)으로 답한다. 진짜 사람인지 물으면 게임이 움직이는 사냥꾼이라고 솔직히 말한다 */
 if(CRD&&V38.talk&&typeof recZ=='function'){
-const TD=V38.talk,TK={off:[],ask:'',till:0,z:null,t:null,why:'',who:null,n:{},lz:[]},nw=()=>Date.now(),nr=t=>(t||'').toLowerCase().replace(/[\s~!?.…,^*'"‘’“”「」·]+/g,'');
+const TD=V38.talk,TK={off:[],ask:'',till:0,z:null,t:null,why:'',who:null,n:{},lz:[]},nw=()=>Date.now(),nr=t=>(t||'').toLowerCase().replace(/[\s~!?.…,^*'"‘’“”「」·]+/g,'').replace(/(그린|브라운|레드|골드)레오/g,'$1팬서').replace(/실버피그/g,'그린피그')/* 옛 이름으로 물어도 알아듣게 (0-114) */;
 CRD.quick=TD.quick;
 // 같은 말을 이어서 쓰지 않는다
 const PK=(k,L)=>{let i=Math.floor(Math.random()*L.length);if(L.length>1&&TK.n[k]===i)i=(i+1)%L.length;TK.n[k]=i;return L[i]},
