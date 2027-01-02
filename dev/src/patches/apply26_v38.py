@@ -310,7 +310,7 @@ rep("return aqLv(13,'타오름과 싸우기')||", "return aqLv(12,'타오름과 
 # ---- 새 구획 ----
 MARK = '/* ---------- 시작 ---------- */'
 assert s.count(MARK) == 1
-MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_store.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_team.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_new.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_result.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_cut.js', 'v38_boot.js', 'v38_slice.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_dodge.js', 'v38_over.js', 'v38_party.js', 'v38_life.js', 'v38_tribe.js', 'v38_fire.js', 'v38_water.js', 'v38_earth.js', 'v38_wind.js', 'v38_fland.js', 'v38_fire2.js', 'v38_wland.js', 'v38_wind2.js', 'v38_eland.js', 'v38_earth2.js', 'v38_sea.js', 'v38_water2.js', 'v38_days.js', 'v38_pass.js', 'v38_wind3.js', 'v38_band.js', 'v38_earth3.js', 'v38_isle.js', 'v38_water3.js', 'v38_arena.js', 'v38_fire3.js', 'v38_guest.js', 'v38_down.js', 'v38_again.js', 'v38_ring.js', 'v38_guide.js', 'v38_exit.js', 'v38_gear.js', 'v38_drop.js', 'v38_talk.js', 'v38_dlg.js', 'v38_learn.js', 'v38_cmd.js', 'v38_noauto.js', 'v38_foetag.js', 'v38_each.js', 'v38_elm.js', 'v38_statue.js', 'v38_pty.js', 'v38_fall.js', 'v38_ios.js', 'v38_calm.js', 'v38_pm.js', 'v38_wall.js', 'v38_ore.js', 'v38_wide.js', 'v38_town.js', 'v38_fill.js', 'v38_ko.js', 'v38_body.js', 'v38_use.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
+MODS = [f for f in ['v38_fast.js', 'v38_zoom.js', 'v38_hero.js', 'v38_enc.js', 'v38_fame.js', 'v38_sky.js', 'v38_ride.js', 'v38_skill.js', 'v38_ground.js', 'v38_cave.js', 'v38_win.js', 'v38_reb.js', 'v38_sky5.js', 'v38_wear.js', 'v38_pet.js', 'v38_pwin.js', 'v38_dex.js', 'v38_music1.js', 'v38_menu.js', 'v38_craft.js', 'v38_store.js', 'v38_crowd.js', 'v38_juice.js', 'v38_event.js', 'v38_duel.js', 'v38_team.js', 'v38_wins.js', 'v38_sound.js', 'v38_emote.js', 'v38_wins2.js', 'v38_limb.js', 'v38_new.js', 'v38_start.js', 'v38_flee.js', 'v38_auto.js', 'v38_first.js', 'v38_tier.js', 'v38_village.js', 'v38_lotto.js', 'v38_sell.js', 'v38_story.js', 'v38_quest.js', 'v38_coin.js', 'v38_rev.js', 'v38_result.js', 'v38_look.js', 'v38_gift.js', 'v38_land.js', 'v38_light.js', 'v38_field.js', 'v38_noegg.js', 'v38_noshy.js', 'v38_magic.js', 'v38_cut.js', 'v38_boot.js', 'v38_slice.js', 'v38_world.js', 'v38_tiles.js', 'v38_gang.js', 'v38_dodge.js', 'v38_over.js', 'v38_party.js', 'v38_life.js', 'v38_tribe.js', 'v38_fire.js', 'v38_water.js', 'v38_earth.js', 'v38_wind.js', 'v38_fland.js', 'v38_fire2.js', 'v38_wland.js', 'v38_wind2.js', 'v38_eland.js', 'v38_earth2.js', 'v38_sea.js', 'v38_water2.js', 'v38_days.js', 'v38_pass.js', 'v38_wind3.js', 'v38_band.js', 'v38_earth3.js', 'v38_isle.js', 'v38_water3.js', 'v38_arena.js', 'v38_fire3.js', 'v38_guest.js', 'v38_down.js', 'v38_again.js', 'v38_ring.js', 'v38_guide.js', 'v38_exit.js', 'v38_gear.js', 'v38_drop.js', 'v38_talk.js', 'v38_dlg.js', 'v38_learn.js', 'v38_cmd.js', 'v38_noauto.js', 'v38_foetag.js', 'v38_each.js', 'v38_elm.js', 'v38_statue.js', 'v38_pty.js', 'v38_fall.js', 'v38_ios.js', 'v38_calm.js', 'v38_pm.js', 'v38_wall.js', 'v38_ore.js', 'v38_wide.js', 'v38_town.js', 'v38_fill.js', 'v38_ko.js', 'v38_body.js', 'v38_use.js', 'v38_mount.js', 'v38_rec.js'] if os.path.exists(os.path.join(HERE, f))]
 s = s.replace(MARK, '\n\n'.join(open(os.path.join(HERE, f), encoding='utf8').read().rstrip('\n') for f in MODS) + '\n\n' + MARK)
 _k = s.count('t.hp=Math.max(0,t.hp-'); assert _k >= 4, _k; s = s.replace('t.hp=Math.max(0,t.hp-', 't.hp=Math.max(bMercy(t),t.hp-'); print('포획 보호 자리', _k)
 # ---- 펫 이름과 용어 통일: 만들어진 글 전체에 마지막으로 (tools/text/words38.py) ----
@@ -736,6 +736,48 @@ one("function pySpd(q,i){const H=st(S.hero).spd,", "function pySpd(q,i){const H=
 one("const a=st(q.u).spd,b=st(q.pet).spd;[q.u.xs", "const a=bdS(q.u),b=bdS(q.pet);[q.u.xs")
 one("(v=>`${v[0][1]} · 펫 ${v[1][1]} (나 ${st(S.hero).spd})`)", "(v=>`${Math.max(1,v[0][1]-bdS(D.u)+st(D.u).spd)} · 펫 ${v[1][1]} (나 ${st(S.hero).spd})`)")
 one("t+='\\n성장 점수 3점을 얻었다. 「캐릭터」 창에서 저장한다.'", "t+='\\n성장 점수 3'")
+
+# 탄 펫의 체력은 누구든 같은 규칙으로, 주인이 누우면 그 펫은 가만히 (01-02 사용자, 추가할 일 0-99, 0-100. v38_mount.js)
+one("const m=t==S.hero&&B.rp&&B.rp.hp>0?B.rp:null;if(!m)return[dm,0,null];", "const m=mt99(t);if(!m)return[dm,0,null];")
+one("B.ft.push({u:t,t:'-'+dm2,t0:now(),c:'#ffc680',dy:24});if(rm.hp<=0)", "B.ft.push({u:t,t:'-'+dm2,t0:now(),c:'#ffb04a',jx:34,dy:26,cr:0,mt:1});if(rm.hp<=0)")
+one("B.ft.push({u:t,t:'-'+dm,t0:now(),c:e>=EGOOD?'#ffe066':e<=EBAD?'#bcd':'#fff'});if(V35.batEl", "B.ft.push({u:t,t:'-'+dm,t0:now(),c:e>=EGOOD?'#ffe066':e<=EBAD?'#bcd':'#fff',...(rm?{jx:-14}:{})});if(V35.batEl")
+one("if(fell&&t.hp>0){snd('faint');await msg(`${nm(fell)}${j(nm(fell),'이','가')} 쓰러졌다. 나루는 땅으로 내려섰다.`,900)}", "if(fell&&t.hp>0){snd('faint');await sleep(260)}")
+one("let mt=0,fell=null;const bk=[];", "const mt=new Map;let fell=null;const bk=[];")
+one("mt+=rs[1];if(rs[2].hp<=0){fell=rs[2];rideOff(rs[2])}", "mt.set(t,(mt.get(t)||0)+rs[1]);if(rs[2].hp<=0){fell=rs[2];rideOff(rs[2])}")
+one("b.rx=reduce?8:13;B.ft.push({u:t,t:'-'+v,t0:now(),c:'#fff'})", "b.rx=reduce?8:13;B.ft.push({u:t,t:'-'+v,t0:now(),c:'#fff',...(mt.has(t)?{jx:-14}:{})})")
+one("if(mt)B.ft.push({u:S.hero,t:'-'+mt,t0:now(),c:'#ffc680',dy:24});", "for(const[t,v]of mt)B.ft.push({u:t,t:'-'+v,t0:now(),c:'#ffb04a',jx:34,dy:26,cr:0,mt:1});")
+one("if(fell&&S.hero.hp>0){snd('faint');await msg(`${nm(fell)}${j(nm(fell),'이','가')} 쓰러졌다. 나루는 땅으로 내려섰다.`,900)}", "if(fell)snd('faint');")
+one("const b=bx(t==B.rp?S.hero:t),d=foe(t)", "const b=bx(ow99(t)||t),d=foe(t)")
+one("if(S.pets.includes(t))GO.out.add(t);return true};", "if(S.pets.includes(t))GO.out.add(t);{const m=t.hero&&mt99(t);if(m)F().set(m,{...F().get(t),t0:now()+60,y:b.y+6})}return true};")
+one("f.jx=(hash(f.t0|0,i)-.5)*22}", "f.jx=f.jx||(hash(f.t0|0,i)-.5)*22}")
+one("us&&f.c=='#ffc680'?19:", "f.mt?22:")
+one("us?'#ff6a55':f.sz?f.c:'#fff'", "f.mt?'#ffab3d':us?'#ff6a55':f.sz?f.c:'#fff'")
+# 막대
+one("const rd=u==S.hero&&B.rp,rm59=rd&&on59(),tx=rm59?b.x:rd?x+bw+3:b.x,k4=RG40&&u==S.hero&&RG40.bar()?4:0,ty=rd?top+bh/2+3.5:top+bh+(pn?11.5:10)+k4;g.textAlign=rd&&!rm59?'left':'center';if(rd)g.font='bold 9px '+FONT;", "const rd=mt99(u),me=u==S.hero,rm59=rd&&me&&on59(),tx=rm59||pn?b.x:rd?x+bw+3:b.x,k4=RG40&&me&&RG40.bar()?4:0,ty=pn?top+bh+11.5+(rd?bh+2:0):rd?top+bh/2+3.5:top+bh+10+k4;g.textAlign=rd&&me&&!rm59?'left':'center';if(rd&&me)g.font='bold 9px '+FONT;")
+one("if(rd)bBarRide(B.rp,b,top+bh+4+k4)}", "if(rd)bBarRide(rd,b,top+bh+(me?4+k4:2),me)}")
+one("function bBarRide(m,b,y){const s=st(m)", "function bBarRide(m,b,y,me){const s=st(m)")
+one("uiDraw(g,'mark_mount',x-14,y+bh/2-5.5,11,11);g.font='bold 9px '+FONT;", "uiDraw(g,'icon_pet',x-14,y+bh/2-6,12,12);if(!me)return;g.font='bold 9px '+FONT;")
+one("bBarRide=function(m,b,y){r0(m,b,y);if(!V35.batLv||m.hp<=0)return;const fq=UISK.bar_frame_foe,bh=fq&&UISK.bar_hp?fq.h*46/fq.w:5;lvMine(m.lv,b.x-23-4,y+bh/2+3.5)}", "bBarRide=function(m,b,y,me){r0(m,b,y,me)}")
+one("B.box=[x0,y0,x1,y1+(B.rp?13:0)]", "B.box=[x0,y0,x1,y1+(B.rp||B.ex.some(e=>mt99(e.u))?13:0)]")
+one("bx(u).y+(u==S.hero&&B.rp?41:28)", "bx(u).y+(u==S.hero&&B.rp?41:mt99(u)?37:28)")
+one("bx(u).y+(u==S.hero&&B.rp?44:30)", "bx(u).y+(u==S.hero&&B.rp?44:mt99(u)?39:30)")
+# 파티원이 탄 펫은 진짜 체력이 있다
+one("q.u.rm=m?{id:m}:null;q.u.xr=pyRB(i)}", "q.u.rm=m?pm99(i,m):null;q.u.xr=pyRB(i)}")
+one("const n=pyNext(p[0],c);if(n==c)continue;", "const n=p[5]?(p.length=5,pick(pyPool(p[0]))||0):pyNext(p[0],c);if(n==c)continue;")
+# 회복: 탄 사람에게 쓰면 펫도 함께
+one("function rdHeal(raw){const h=S.hero,m=rdPet(),", "function rdHeal(raw,h=S.hero){const m=h==S.hero?rdPet():mt99(h),")
+one("const rp=t.hero&&rdPet(),m=st(t).mhp,x=rp?rdHeal(v)[0]", "const rp=t==S.hero?rdPet():t.hero?mt99(t):null,m=st(t).mhp,x=rp?rdHeal(v,t)[0]")
+one("v=Math.max(0,Math.min(m-t.hp,Math.round(m*.28)));t.hp+=v;snd('heal');", "rp=t==S.hero?rdPet():t.hero?mt99(t):null,v=rp?rdHeal(Math.round(m*.28),t)[0]:Math.max(0,Math.min(m-t.hp,Math.round(m*.28)));if(!rp)t.hp+=v;snd('heal');")
+one("const al=[...bAl(),...bRp()].sort((p,q)=>p.hp/st(p).mhp-q.hp/st(q).mhp)[0]", "const al=[...bAl(),...bRa()].sort((p,q)=>p.hp/st(p).mhp-q.hp/st(q).mhp)[0]", 2)
+one("B.ft.push({u:al,t:'+'+v", "B.ft.push({u:ow99(al)||al,t:'+'+v", 2)
+one("else if(p.rst)tg.append(mkEl('span','대기','tag'))", "else if(p.rst||p.rw9)tg.append(mkEl('span','대기','tag'))")
+# 주인이 누우면 그 펫은 가만히
+one("acts.forEach(a=>{a.s=spdRoll(a.u);if(a.t=='guard')", "for(let i=acts.length-1;i>=0;i--)if(hold100(acts[i].u))acts.splice(i,1);acts.forEach(a=>{a.s=spdRoll(a.u);if(a.t=='guard')")
+one("for(const a of acts){const u=a.u;if(u.hp<=0||", "for(const a of acts){const u=a.u;if(u.hp<=0||hold100(u)||")
+one("const m=a.grp.filter(b=>b.u.hp>0&&!b.used);", "const m=a.grp.filter(b=>b.u.hp>0&&!b.used&&!hold100(b.u));")
+one("u.hp>0&&skHas(t,'counter')&&!sfx(t).sleep", "u.hp>0&&skHas(t,'counter')&&!hold100(t)&&!sfx(t).sleep")
+one("t.hp>0&&u.hp>0&&skHas(t,'counter')&&Math.random()", "t.hp>0&&u.hp>0&&skHas(t,'counter')&&!hold100(t)&&Math.random()")
+one("const petSpare=()=>!B||", "const petSpare=()=>!B||S.hero.hp<=0||")
 
 s = elem_text(s)
 open(dst, 'w', encoding='utf8').write(s)

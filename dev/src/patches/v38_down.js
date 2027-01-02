@@ -30,7 +30,7 @@ return{get,has:u=>!!get(u),
  // 나온 사람 것을 미리 받는다
  pre(){if(!B)return;for(const u of[S.hero,...bExU(),...B.foes])if(u.hero||u.id=='h38')get(u)},
  draw(u,x,y,tm,foe){const I=get(u);if(!I)return false;const s=time(u),e=reduce?1e5:tm-s.t,d=foe?-1:1,h5=I.k.startsWith('hero5'),S0=refH('h_hero')/SRC[I.k.replace(/_a\d$/,'')],c=e<T1?0:1,k=e<T1?e/T1:1,f=Math.min(1,Math.max(0,(e-T1)/T2)),b=Math.min(1,Math.max(0,(e-T1-T2)/T3));
-  if(foe&&!u.dn40)Object.defineProperty(u,'dn40',{value:1,enumerable:false,configurable:true});
+  if(!u.dn40)/* 파티원도 누운 채로 남는다. 전에는 0.9초 뒤에 사라졌다 (01-02) */Object.defineProperty(u,'dn40',{value:1,enumerable:false,configurable:true});
   const X=x+d*(5*Math.sin(k*Math.PI/2)+5*f),Y=y+d*(2.4*k+2.4*f)-(c?7*f:0)-(c?(1-f*f)*13+(h5||b>=1?0:Math.sin(b*Math.PI)*5):0);
   if(f>=1&&!s.hit){s.hit=1;snd('hit');try{jDust({x:X,y:y+8},h5?10:6,h5?1:.7)}catch(e){}if(h5&&!reduce)B.shk40=tm}
   // 탄 채로 쓰러지면 펫은 서 있고 그 앞에 눕는다
