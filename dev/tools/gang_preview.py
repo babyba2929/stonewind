@@ -20,10 +20,9 @@ TG=(310,290)
 OUR=[]
 for i,p in enumerate(('hero2','hero3','hero4','hero5','hero2')):OUR.append((p,(560+i*104,612-i*58)))
 for i,p in enumerate(('pig','boar','mam','boar','pig')):OUR.append((p,(440+i*112,560-i*62)))
-# 모이는 자리: 상대 앞을 두 겹으로 감싼다. 서 있는 차례 그대로라 엇갈리지 않는다
-SP=[]
-for i in range(5):a=math.radians(108-i*31);SP.append((TG[0]+70+math.cos(a)*265,TG[1]+22+math.sin(a)*212))
-for i in range(5):a=math.radians(112-i*32);SP.append((TG[0]+55+math.cos(a)*172,TG[1]+18+math.sin(a)*128))
+# 모이는 자리: 서 있던 모양을 그대로 줄여 상대 바로 앞에 한 덩어리로 뭉친다(겹쳐도 된다)
+mx=sum(h[0] for _,h in OUR)/10;my=sum(h[1] for _,h in OUR)/10
+SP=[(TG[0]+122+(h[0]-mx)*.26,TG[1]+62+(h[1]-my)*.3+(14 if i<5 else -8)) for i,(_,h) in enumerate(OUR)]
 ORD=[5,0,6,1,8,3,9,4,7,2]  # 펫 다음에 그 주인. 가운데의 큰 펫과 주인이 마지막
 DM=[41,96,118,104,121,99,38,102,236,329];N=10
 t0=.3;run=.42;t1=t0+run;rest=.16;gap=.19;lun=.13;back=.42
@@ -40,7 +39,7 @@ for n in range(int(end*FPS)):
     J.append((by,'foe',ds,dk,0,bx,by-dz,dx,dy,w,by))
     for i,(p,(hx,hy)) in enumerate(OUR):
         h=HT[ORD.index(i)];ax,ay=SP[i];X,Y=hx,hy;s,k,sx,sy,z=('idle',0,1,1,0)
-        L=math.hypot(TG[0]-ax,TG[1]-ay);f=max(0,(L-(118 if p[0]!='h' else 128))/L);cx,cy=ax+(TG[0]-ax)*f,ay+(TG[1]-ay)*f
+        L=math.hypot(TG[0]-ax,TG[1]-ay);f=min(.5,max(0,(L-72)/L));cx,cy=ax+(TG[0]-ax)*f,ay+(TG[1]-ay)*f
         W=p[0]=='h'
         if t0<=t<t1:
             q=sm((t-t0)/run);X=hx+(ax-hx)*q;Y=hy+(ay-hy)*q;z=abs(math.sin(q*math.pi*3))*6
