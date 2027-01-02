@@ -1,8 +1,8 @@
-// 이름 정하기(8자, 12-31)와 캐릭터 창·펫 창이 화면 가운데에 오는지. NM=이름. 화면은 /tmp/sw/nm*.png
+// (01-02 부터 이름은 한 번만 정한다. 바꾸는 부분은 s281_name 이 본다) 이름 정하기(8자, 12-31)와 캐릭터 창·펫 창이 화면 가운데에 오는지. NM=이름. 화면은 /tmp/sw/nm*.png
 module.exports=async(ev,p,W)=>{const NM=process.env.NM||'김민준';await ev(()=>{window.GDOFF=1;localStorage.clear();S=fresh();window.HERO_OFF=0;boot()});for(let i=0;i<80;i++){await W(200);if(await ev(()=>!!document.querySelector('#nw38[data-go] .hb')))break}await W(800);
- const C=t=>ev(t=>{const b=[...document.querySelectorAll('#nw38 button')].find(b=>b.textContent.includes(t));if(!b||b.disabled)return'못 누름 '+t;b.click();return t},t),sh=n=>p.screenshot({path:`/tmp/sw/nm${n}.png`});
+ const C=t=>ev(t=>{const b=[...document.querySelectorAll('#nm106 button,#nw38 button')].find(b=>b.textContent.includes(t));if(!b||b.disabled)return'못 누름 '+t;b.click();return t},t),sh=n=>p.screenshot({path:`/tmp/sw/nm${n}.png`});
  await ev(()=>document.querySelector('#nw38 .hb[data-k=hero4]').click());await C('다음');await W(500);await sh(0);await p.click('#newname');await p.keyboard.type(NM+'가나다라마바사아');await W(300);await sh(1);console.log('적은 이름',await ev(()=>[$('newname').value,document.querySelector('#nw38 .me b').textContent]));
- await ev(v=>{const i=$('newname');i.value=v;i.oninput()},NM);await C('다음');await W(300);await C('물의 원소');await C('다음');await W(300);for(let i=0;i<10;i++)await ev(()=>{const L=[...document.querySelectorAll('#nw38 button[aria-label$="올리기"]')].filter(b=>!b.disabled);if(L.length)L[0].click()});await C('모험 시작');await W(2500);
+ await ev(v=>{const i=$('newname');i.value=v;i.oninput()},NM);await C('다음');await W(300);await C('물의 원소');await C('다음');await W(300);for(let i=0;i<10;i++)await ev(()=>{const L=[...document.querySelectorAll('#nw38 button[aria-label$="올리기"]')].filter(b=>!b.disabled);if(L.length)L[0].click()});await C('모험 시작');await W(300);await C('네');await W(2500);
  console.log('저장',await ev(()=>[S.fl.nm,window.HN38,CRW.me()]));
  console.log(await ev(()=>['나루야, 왔구나','나루가 웃었다','나루는 걸었다','나루를 보았다','나루와 늑돌이','나루의 공격!','자네가 그 나루구먼','나루에게 준다','바람 나루로 간다','나루터에서','나루보다'].map(t=>hnm(t)).join(' / ')));
  console.log(await ev(()=>{const o=window.HN38,R=[];for(const n of['나루비','Tom','별','돌쇠','나루']){window.HN38=n;R.push(n+': '+hnm(hnm('나루야 나루가 나루로 나루를')))}window.HN38=o;return R.join(' / ')}));

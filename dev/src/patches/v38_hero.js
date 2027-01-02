@@ -8,9 +8,12 @@ const HR38=window.V38&&V38.heroes||null;
 const HNJ=[['야','아'],['가','이'],['는','은'],['를','을'],['와','과'],['로','으로'],['라','이라'],['랑','이랑'],['구먼','이구먼'],['였','이었']];
 function hnm(t){const n=window.HN38;if(!n||n=='나루'||typeof t!='string'||!t.includes('나루'))return t;
  const f=x=>x.replace(/(바람 )?나루(?!터|말)(구먼|야|가|는|를|와|로|라|랑|였)?/g,(m,w,p)=>{if(w)return m;if(!p)return n;const q=HNJ.find(a=>a[0]==p);return n+j(n,q[1],q[0])});return n.includes('나루')?t.split(n).map(f).join(n):f(t)}
-// 이름: 처음에 사용자가 정한다(8자까지, 12-31). 비워 두면 고른 캐릭터의 이름. 저장 S.fl.nm
+// 이름: 처음에 사용자가 정한다(8자까지, 12-31). **한 번 정하면 끝이다**(01-02 사용자, 0-106). 비워 두면 고른 캐릭터의 이름으로 정한 것으로 친다. 저장 S.fl.nm. 아직 정한 적 없는 하던 저장만 캐릭터 창에 연필이 한 번 보인다
 const heroNmOk=v=>[...String(v||'').replace(/[\x00-\x1f<>:{}`"'\\]/g,'').replace(/\s+/g,' ').trim()].slice(0,8).join('').trim(),heroNm=()=>S.fl&&S.fl.nm||(HR38?HR38[heroNow()].n:'나루');
 function heroNmSet(v){v=heroNmOk(v);if(v)S.fl.nm=v;else delete S.fl.nm;window.HN38=heroNm()}
+// 정하기 전에 한 번 묻는다. 예면 true
+function nmAsk(n){return new Promise(res=>{const o=mkEl('div'),c=mkEl('div'),r=mkEl('div'),end=v=>{removeEventListener('keydown',key,true);o.remove();snd('tap');res(v)},key=e=>{if(e.key!='Escape'&&e.key!='Enter')return;e.preventDefault();e.stopPropagation();end(e.key=='Enter')},no=btn('다시 쓸게요',()=>end(false)),ok=btn('네',()=>end(true));o.id='nm106';c.setAttribute('role','dialog');c.setAttribute('aria-modal','true');const q=mkEl('p');q.append(mkEl('b',n),`${j(n,'으로','로')} 할까요?`);c.append(q,mkEl('small','이름은 다시 바꿀 수 없어요.'));r.append(no,ok);c.append(r);o.append(c);for(const t of['pointerdown','click'])o.addEventListener(t,e=>e.stopPropagation());stage.append(o);addEventListener('keydown',key,true);c.tabIndex=-1;c.focus({preventScroll:true})})}
+{const e=mkEl('style');e.textContent=`#nm106{position:absolute;inset:0;z-index:70;display:grid;place-items:center;background:rgba(14,7,2,.6)}#nm106>div{outline:0;display:grid;justify-items:center;gap:3px;min-width:min(340px,80%);padding:18px 24px 16px;border-radius:14px;background:#33200f;border:2px solid #c9a25e;box-shadow:0 8px 30px rgba(0,0,0,.6);font:400 17px/1.3 'Jua',sans-serif;color:#fff1d6}#nm106 b{font-weight:400;font-size:27px;color:#ffd84a;margin-right:1px}#nm106 p{margin:0 0 3px;font-size:20px;white-space:nowrap}#nm106 small{font-size:14.5px;color:#e2c896}#nm106>div>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:12px}#nm106 button{min-height:46px;font:400 17px 'Jua',sans-serif;white-space:nowrap}`;document.head.append(e)}
 
 /* ----- 주인공 ----- */
 for(const k in HR38||{})if(k!='hero'){NPC0[k]=HR38[k].n;REFH['h_'+k]=refH('h_hero');for(const n in AT)if(n.startsWith('h_hero_'))AT['h_'+k+n.slice(6)]=AT[n]}
