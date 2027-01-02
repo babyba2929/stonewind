@@ -161,10 +161,7 @@ bagWin=function(tab0){return new Promise(res=>{let tab=typeof tab0=='string'&&BT
   else B1.append(mkEl('p','왼쪽에서 하나를 고르면 설명이 나온다.','note'));
   if(!ac.children.length)ac.append(btn('닫기',shut));D.append(B1,ac);C.append(L,D);w.append(C)};
  // 사용: 누구에게 쓸지 고른다
- const who=k=>{const tg=k=='feather'?S.pets.filter(p=>p.hp<=0):ITEM[k].book||ITEM[k].bond?S.pets.filter(p=>p.hp>0):[S.hero,...S.pets.filter(p=>p.hp>0)],full=u=>k!='feather'&&!ITEM[k].bond&&!ITEM[k].book&&u.hp>=st(u).mhp&&!(u.hero&&rdPet()&&rdPet().hp<st(rdPet()).mhp);if(!tg.length){note=k=='feather'?'지금은 쓰러진 펫이 없다.':'쓸 펫이 없다.';return draw()}
-  if(ITEM[k].lure){note=useItem(k,S.hero);hud();save();return draw()}
-  const w=winOpen(`${ITEM[k].n}, 누구에게 사용할까?`,1,()=>draw()),G=mkEl('div');G.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px';for(const u of tg){const b=mkEl('button',null,'g38'),t=mkEl('div',null,'t');b.type='button';t.append(mkEl('b',`${nm(u)} Lv ${u.lv}`),hpBar(u));let pc;if(u.hero){pc=heroPic(46);pc.className=''}else pc=petMini(u.id,true,52);b.append(pc,t,mkEl('span',full(u)?'체력 가득':'사용','go'));b.disabled=full(u);if(full(u))b.style.opacity=.6;b.setAttribute('aria-label',`${nm(u)} Lv ${u.lv} 체력 ${u.hp}/${st(u).mhp}`);b.onclick=()=>{note=useItem(k,u);hud();save();draw()};G.append(b)}
-  w.append(G);const c=btn('뒤로',()=>draw());c.style.cssText='width:100%;margin-top:9px';w.append(c)};
+ const who=k=>{if(ITEM[k].lure){note=useItem(k,S.hero);hud();save();return draw()}useWin(k,t=>{note=t||'';draw()})}; // 그 창에 남아 이어서 쓴다 (v38_use.js)
  draw()})};
 // 「장비」 창은 가방의 무기 탭이다
 equipWin=()=>bagWin('wep');
