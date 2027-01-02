@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2027-01-02 15:39 KST';window.__FILES='34b1d64376'</script>
+<script>window.__BUILD='2027-01-02 16:00 KST';window.__FILES='34b1d64376'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -5752,7 +5752,7 @@ function crTick(tm){if(tm<CRW.tk)return;CRW.tk=tm+90;const b=crBase();if(CRW.b!=
  for(let k=CRW.Q.length-1;k>=0;k--)if(CRW.Q[k][0]<tm){const f=CRW.Q.splice(k,1)[0][1];try{f()}catch(e){console.warn('crowd',e)}}
  if(CRW.nx<tm){if(CRW.nx&&crOn()&&!document.hidden){if(!S.fl.crt){S.fl.crt=1;crSys('사냥꾼을 누르면 파티에 초대할 수 있다. 넷까지 함께 다니며 같이 싸운다.')}else crIdle()}CRW.nx=tm+13000+Math.random()*24000}
  // 파티원: 걸어온 자취를 따라온다
- const T=CRW.tr,l=T[T.length-1];if(!l||l[0]!=S.x||l[1]!=S.y){if(l&&Math.max(Math.abs(l[0]-S.x),Math.abs(l[1]-S.y))>2)T.length=0;T.push([S.x,S.y]);if(T.length>9)T.shift();const o=fol||S.ride&&activePet()&&SP[activePet().id].z>1.25?2:1;/* 펫이 들판에서 뒤따라 걷거나(설정의 「펫 데리고 걷기」) 몸이 큰 펫을 탔을 때만 한 칸 비운다(첫째가 몸에 가린다) (01-02, 추가할 일 0-39) */crOn()&&crS().ps.forEach(([i],n)=>{let a=CRW.at(i);const g=T[T.length-1-o-n]||T[0];if(!a){a={i,x:g[0],y:g[1],fx:g[0],fy:g[1],t0:0,dur:0,d:S.d8||'s',hd:1,wd:0,ride:pyRideOf(i),pet:0,st:'idle',u:0,fol:1};CRW.act.push(a)}a.fol=1;a.pet=0;if(Math.hypot(a.x-g[0],a.y-g[1])>4){a.x=a.fx=g[0];a.y=a.fy=g[1];a.dur=0}else if(a.x!=g[0]||a.y!=g[1])crStep(a,mv?mv.t0:tm,g[0],g[1],mv?mv.dur:225)})}
+ const T=CRW.tr,l=T[T.length-1];const mvd=!l||l[0]!=S.x||l[1]!=S.y;if(mvd||crOn()&&crS().ps.some(([i])=>!CRW.at(i)?.fol)/* 서 있는 동안 들어온 사람도 바로 곁에 선다 */){if(mvd&&l&&Math.max(Math.abs(l[0]-S.x),Math.abs(l[1]-S.y))>2)T.length=0;if(mvd)T.push([S.x,S.y]);if(T.length>9)T.shift();const o=fol||S.ride&&activePet()&&SP[activePet().id].z>1.25?2:1;/* 펫이 들판에서 뒤따라 걷거나(설정의 「펫 데리고 걷기」) 몸이 큰 펫을 탔을 때만 한 칸 비운다(첫째가 몸에 가린다) (01-02, 추가할 일 0-39) */const us=new Set;crOn()&&crS().ps.forEach(([i],n)=>{let a=CRW.at(i);const g=crSpread(i,T[T.length-1-o-n],us);if(!a){a={i,x:g[0],y:g[1],fx:g[0],fy:g[1],t0:0,dur:0,d:S.d8||'s',hd:1,wd:0,ride:pyRideOf(i),pet:0,st:'idle',u:0,fol:1};CRW.act.push(a)}a.fol=1;a.pet=0;if(Math.hypot(a.x-g[0],a.y-g[1])>4){a.x=a.fx=g[0];a.y=a.fy=g[1];a.dur=0}else if(a.x!=g[0]||a.y!=g[1])crStep(a,mv?mv.t0:tm,g[0],g[1],mv?mv.dur:225)})}
  for(const a of CRW.act)if(a.fol){const r=pyRideOf(a.i);if(a.ride!=r){a.ride=r;if(r)extNeed(r)}}
  if(CRW.sx<tm){CRW.sx=tm+1700;CRW.act=CRW.act.filter(a=>a.fol?crIn(a.i)&&crOn():crOn()&&Math.hypot(a.x-S.x,a.y-S.y)<19);if(CRW.act.filter(a=>!a.fol).length<crMax())crSpawn(0);
   // 파티원은 가진 장비가 보인다 (넷까지)
@@ -9644,21 +9644,21 @@ const hgN=()=>on()&&!window.GDOFF?Math.max(1,S.fl.hgo|0):99,prog=()=>[S.q,S.ch,S
 /* ----- 살피기 ----- 0.4초마다 */
 let pg='';
 setInterval(()=>{try{if(!S||!S.fl)return;$('ui').classList.toggle('nc39',on()&&!window.GDOFF&&!LRN39.open('chat'));let d=$('menuB').querySelector('.mdot');const w=on()&&!!S.fl.mn;if(w&&!d){d=mkEl('i',null,'mdot');$('menuB').append(d)}if(d)d.hidden=!w;
- {const c=$('b0');let e=c&&c.querySelector('.mdot');const t=on()&&!!S.fl.ntt&&has('ttw');if(t&&!$('win').hidden&&$('win').querySelector('.tg38'))delete S.fl.ntt;if(c&&t&&!e){e=mkEl('i',null,'mdot');c.append(e)}if(e)e.hidden=!t||S.hero.pts>0;if(window.PTDOT)PTDOT()}
+ {const c=$('b0');let e=c&&c.querySelector('.mdot');const t=on()&&!!S.fl.ntt&&has('ttw');if(t&&!$('win').hidden&&$('win').querySelector('.tg38')&&!S.fl.ntn)delete S.fl.ntt;if(c&&t&&!e){e=mkEl('i',null,'mdot');c.append(e)}if(e)e.hidden=!t||S.hero.pts>0;if(window.PTDOT)PTDOT()}
  if(!on()||window.GDOFF)return;
  if($('gd5')&&$('win').hidden)$('gd5').remove();
  const fr=MAPS[S.map]&&MAPS[S.map].fr39;if(fr&&TR39[fr]){const V=S.fl.vt39||(S.fl.vt39={});if(!V[TR39[fr].id])V[TR39[fr].id]=1;if(!FR39.on()&&S.fl.tr==fr&&S.map==TR39[fr].vm&&moS().fly&&!S.fl.gdf){S.fl.gdf=1;save()}}
  if(!calm()||$('bg39')||BQ.length||document.getElementById('nw38'))return;
- for(const[id,n,t,c]of MO)if(!moS()[id]&&c()){moS()[id]=1;S.fl.mn=1;save();const m=MENU38.find(m=>m.id==id);if(m&&id!='chat')LRN39.show({h:'새 메뉴가 열렸다!',ic:()=>uiIco(UISK['menu_'+id]?'menu_'+id:m.ic,'',78),t:n,d:t});break}
+ for(const[id,n,t,c]of MO)if(!moS()[id]&&c()){moS()[id]=1;S.fl.mn=1;S.fl.mnl=[...(S.fl.mnl||[]),id];save();const m=MENU38.find(m=>m.id==id);if(m&&id!='chat')LRN39.show({h:'새 메뉴가 열렸다!',ic:()=>uiIco(UISK['menu_'+id]?'menu_'+id:m.ic,'',78),t:n,d:t});break}
  if(!moS().fly&&!FR39.on()&&S.q>=3&&!ST40.at())moS().fly=1;
  if(moS().fly&&othTr()&&!S.fl.trv){S.fl.trv=1;save();toast('이제 새 석상에서 다른 부족의 마을에도 갈 수 있다.',3600)}
- if(moS().ground&&has('hg')&&hgOK()){const p=prog();if(!S.fl.hgo){S.fl.hgo=1;S.fl.hgp=p;save()}else if(p!=S.fl.hgp){const q=HGL[S.fl.hgo];if(q&&S.hero.lv>=q.lv[0]){S.fl.hgp=p;S.fl.hgo++;S.fl.mn=1;save();toast(`새 사냥터 「${q.n}」에 갈 수 있다. (메뉴 → 사냥터)`,3600)}}}}catch(e){console.warn('learn',e)}},400);
+ if(moS().ground&&has('hg')&&hgOK()){const p=prog();if(!S.fl.hgo){S.fl.hgo=1;S.fl.hgp=p;save()}else if(p!=S.fl.hgp){const q=HGL[S.fl.hgo];if(q&&S.hero.lv>=q.lv[0]){S.fl.hgp=p;S.fl.hgo++;S.fl.mn=1;S.fl.mnl=[...(S.fl.mnl||[]),'ground'];save();toast(`새 사냥터 「${q.n}」에 갈 수 있다. (메뉴 → 사냥터)`,3600)}}}}catch(e){console.warn('learn',e)}},400);
 // 예전의 「사냥터가 열렸다」 알림은 배우기 전에는 띄우지 않는다 (hgs 에 알린 레벨을 적어 두면 뜨지 않는다)
 {const i0=idle;idle=function(){if(on()&&!window.GDOFF&&S.hero)S.fl.hgs=999;return i0()}}
 /* ----- 퀘스트 창의 「배우기」 ----- 끝낸 것은 체크, 지금 할 것은 밝게, 다음 것은 이름만 */
 const ptOld=()=>!S.fl.pty&&(has('inv')||!ptLock()),past=n=>!FR39.on()&&S.q>=3||f0()>=n,Q17=[['첫 벗','펫은 늘 함께 싸운다',()=>has('pat')],['첫 사냥','무기는 공격력을 올린다',()=>has('wep')],['짐승 더 이기기','방어구는 방어력을 올린다',()=>has('arm')],['강해지기','레벨이 오르면 점수를 받는다',()=>has('stat')],['마을의 새 석상','쓰러지면 저장한 마을로 돌아온다',()=>has('sav')||!!S.fl.sv],['지킴이의 부탁','반지를 끼면 기술이 생긴다',()=>has('skl')],['셋을 모으는 부탁','켜 두면 알아서 공격한다',()=>has('auto')],['새 벗 잡기','체력을 줄이면 잘 잡힌다',()=>has('cap')],['펫 등급 보기','같은 펫도 등급이 다르다',()=>has('grd')],['장인의 가르침','재료를 모아 만든다',()=>has('make')||past(5)||S.q==1&&E1()>=3],['상점에서 사기','스톤으로 산다',()=>has('shp')||past(6)],['원소의 힘겨루기','이기는 원소를 치면 더 아프다',()=>has('elm')||past(6)],['중간 보스','체력을 채우고 만나자',()=>past(6)||S.q==1&&E1()>=4],['첫 칭호','달면 능력치가 오른다',()=>has('ttw')||!!S.fl.ttl],['굴의 보스','장신구를 얻는다',()=>has('acc')||!!S.hero.acc],['함께 갈 사람','여럿이 치면 더 세다',()=>has('pwin')||ptOld()],['파티에서 내보내기','언제든 내보낼 수 있다',()=>has('out')||ptOld()],['먼저 온 신청','싫으면 거절해도 된다',()=>has('req')||ptOld()],['돌바람 마을로','가 본 마을만 갈 수 있다',()=>has('fly')||!S.fl.tr&&S.q>=3],['돌바람의 첫 퀘스트','날마다 새로 할 수 있다',()=>has('evt')],['첫 사냥터','다섯 마리씩 나온다',()=>has('hg')]];
 // 새 칭호(버그목록 10번): 칭호를 배운 뒤에 능력치가 붙은 업적을 이루면 화면 위에 짧게 알리고 캐릭터 단추에 노란 점. 이벤트 메뉴가 열리기 전에는 「이벤트에서 보상을 받자」를 말하지 않는다(보상은 그대로 남아 있다)
-{const a0=achNew;achNew=function(){const L=a0();if(!on()||window.GDOFF||!L.length)return L;const T=L.filter(a=>titleBonus(a[0]));if(T.length&&has('ttw')){S.fl.ntt=1;setTimeout(()=>toast('새 칭호: '+T.map(a=>a[1]).join(', '),2600),900)}return LRN39.open('event')?L:[]}}
+{const a0=achNew;achNew=function(){const L=a0();if(!on()||window.GDOFF||!L.length)return L;const T=L.filter(a=>titleBonus(a[0]));if(T.length&&has('ttw')){S.fl.ntt=1;S.fl.ntn=[...(S.fl.ntn||[]),...T.map(a=>a[1])].slice(-12);setTimeout(()=>toast('새 칭호: '+T.map(a=>a[1]).join(', '),2600),900)}return LRN39.open('event')?L:[]}}
 LRN39.list=()=>Q17.map(([n,d,f])=>[n,!!f()]);LRN39.tab=()=>on()&&!window.GDOFF&&Q17.some(q=>!q[2]());
 LRN39.draw=box=>{let cur=1;Q17.forEach(([n,d,f],i)=>{const ok=f(),now=!ok&&cur;if(now)cur=0;const r=mkEl('div',null,'ln39'+(ok?' dn':now?' on':''));r.append(mkEl('i',ok?'✔':now?'▶':String(i+1)),mkEl('span',n));if(now){r.append(mkEl('small',d));setTimeout(()=>r.scrollIntoView({block:'center'}),40)}box.append(r)})};
 }
@@ -10276,6 +10276,45 @@ if(TN64.on){const t0=landTile,ST={10:['o_mk_stall',1.3],12:['o_mk_stall',1.36]};
     if(p.nt!==LTICK){p.nt=LTICK;p.cut=tnNear(p)}if(p.cut)L.push({d:x+y,f:()=>cliff5(g,o)});else if(o.s==p.sm)L.push({d:p.df,f:()=>tnDraw(g,p)})}return}
   const s=ST[t];if(s){const fl=lh(x,y,351)>.5;L.push({d:x+y,f:()=>A(g,s[0],cx,cy+14,s[1],fl)});return}
   return t0(L,M,x,y,cx,cy,tm)}}
+
+/* ---------- 내가 쓰러진 것 알아보기, 단추의 표시 ---------- (2027-01-02 사용자, 추가할 일 0-87, 0-88)
+   1. 파티와 싸우다 내가 쓰러지면(FL45.on47) 화면이 어두워지고 나만 밝게 남은 채 「쓰러졌다!」가 1.2초 뜬다. 누워 있는 동안 ROUND 아래에 띠, 가장자리는 옅은 잿빛, 발치에 내 이름. 「자동」 단추는 숨긴다
+      혼자 지는 전투와 날아가는 때에는 나오지 않는다(그쪽 연출이 따로 있다). 일어나면 모두 걷힌다
+   2. 전투 뒤 체력이 1 이면 지도에서 머리 위의 체력 막대가 4초 깜박인다
+   3. 노란 점: 단추 → 「칭호」 탭 → 새 칭호의 칸으로 이어진다(S.fl.ntn 새 칭호의 이름). 메뉴의 점은 새로 열린 칸으로(S.fl.mnl)
+      체력이 35% 아래면 캐릭터 단추에 느낌표가 아니라 작은 하트 */
+const KO87=window.KO87=(()=>{let on=false,t0=-1e9,el=null,bd=null,vg=null,low=0;const MS=1200;
+ {const H="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 20.4C4.6 14.6 1.6 11 1.6 7.2 1.6 4 4 1.8 6.9 1.8c2 0 3.9 1.1 5.1 3 1.2-1.9 3.1-3 5.1-3 2.9 0 5.3 2.2 5.3 5.4 0 3.8-3 7.4-10.4 13.2z' fill='%23ee3b2f' stroke='%233a1410' stroke-width='2'/%3E%3Cpath d='M6.2 4.8c-1.3.3-2 1.3-2 2.6' fill='none' stroke='%23ffd0c4' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E\")",s=mkEl('style');
+  s.textContent=`#b0.low::after{content:'';left:-5px;top:-5px;width:21px;height:19px;border:0;border-radius:0;background:${H} center/contain no-repeat;animation:ko87h 1.1s ease-in-out infinite}@keyframes ko87h{50%{transform:scale(1.16)}}
+#ko87{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:9;pointer-events:none;font:400 calc(54px*var(--k,1))/1 'Jua',sans-serif;color:#fff1ea;letter-spacing:.02em;white-space:nowrap;text-shadow:0 0 14px rgba(190,24,16,.9),0 3px 0 #5a120c,3px 0 0 #5a120c,-3px 0 0 #5a120c,0 -3px 0 #5a120c;animation:ko87 1.2s ease-out both}#ko87[hidden]{display:none}@keyframes ko87{0%{opacity:0;transform:translate(-50%,-50%) scale(1.7)}14%{opacity:1;transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
+#kb87{position:absolute;left:50%;top:calc(var(--st,0px) + 37px);transform:translateX(-50%);z-index:5;pointer-events:none;padding:3px 13px 4px;border-radius:10px;background:rgba(52,46,48,.9);border:1.5px solid #8d8588;color:#f3ecec;font:400 14px/1.25 'Jua',sans-serif;white-space:nowrap}#kb87[hidden]{display:none}#ui.ko87 #nt56{top:calc(var(--st) + 72px)}#ui.ko87 #toast{margin-top:34px}
+#ui.ko87 #auto{display:none!important}#kg87{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(70,70,78,0) 46%,rgba(70,70,78,.5) 100%)}#kg87[hidden]{display:none}
+.tabs .mdot{display:inline-block;width:11px;height:11px;margin-left:5px;vertical-align:1px}.tabs .mdot[hidden]{display:none}#win .tt38>.mdot{position:absolute;right:5px;top:5px}#menu .mt>.mdot{position:absolute;right:6px;top:6px}@media(prefers-reduced-motion:reduce){#b0.low::after,#ko87{animation:none}}`;document.head.append(s)}
+ const mk=()=>{if(el)return;el=mkEl('div','쓰러졌다!');el.id='ko87';el.hidden=true;el.setAttribute('role','status');bd=mkEl('div','나는 쓰러짐 · 파티가 싸우는 중');bd.id='kb87';bd.hidden=true;vg=mkEl('div');vg.id='kg87';vg.hidden=true;cv.after(vg);$('ui').append(el,bd)};
+ const set=v=>{if(v==on)return;mk();on=v;$('ui').classList.toggle('ko87',v);bd.hidden=vg.hidden=!v;if(v){t0=now();el.hidden=true;void el.offsetWidth;el.hidden=false;snd('ko87')}else el.hidden=true};
+ FX.ko87=(o,t)=>{[[45,0,.5],[40,.2,.62],[33,.44,1]].forEach(([n,d,l])=>tone(o,t+d,hz(n),l,.34,{w:'triangle',a:.02}));nz(o,t,.3,.3,160,{q:.8})};
+ // 전투 그림 위: 어둠과 나만 밝은 자리, 발치의 이름
+ const over=tm=>{const v=!!(B&&FL45.on47());set(v);if(!v)return;const e=now()-t0,b=bx(S.hero),z=bZ(),X=bX()+(b.x-360)*z,Y=bY()+(b.y-250)*z;if(el&&!el.hidden&&e>MS)el.hidden=true;
+  const k=e<160?e/160:e<MS-260?1:Math.max(0,(MS-e)/260);if(k>0){const r=72*z,q=g.createRadialGradient(X,Y-14*z,r*.55,X,Y-14*z,r*1.9);q.addColorStop(0,'rgba(12,8,14,0)');q.addColorStop(1,`rgba(12,8,14,${.68*k})`);g.fillStyle=q;g.fillRect(0,0,W,H)}
+  g.save();g.globalAlpha=.62;g.font=`${Math.round(13*Math.max(1,z))}px ${FONT}`;g.textAlign='center';g.lineWidth=3;g.strokeStyle='rgba(20,16,18,.85)';const t=CRW.me?CRW.me():hnm('나루');g.strokeText(t,X,Y+26*z);g.fillStyle='#d9d3d6';g.fillText(t,X,Y+26*z);g.restore()};
+ {const d0=drawBattle;drawBattle=function(tm){const r=d0(tm);try{over(tm)}catch(e){if(!KO87.er){KO87.er=1;console.warn('ko87',e)}}return r}}
+ // 쓰러지는 순간 전투도 잠깐 멈춘다
+ {const w0=FL45.wait;FL45.wait=async function(u){const r=await w0.apply(this,arguments);if(u===S.hero&&B&&FL45.on47())for(let i=0;i<30&&now()-t0<MS&&t0>0;i++)await sleep(50);return r}}
+ {const b0=battle;battle=async function(f,b,o={}){t0=-1e9;try{return await b0(f,b,o)}finally{set(false);if(!(o&&o.test)&&S.hero.hp<=1)low=now()+4200}}}
+ // 지도의 체력 막대
+ {const c0=CRW.draw;CRW.draw=function(L,tm,vis){const r=c0.apply(this,arguments);if(low>now()&&!B&&S.hero.hp<st(S.hero).mhp*.35)L.push({d:1e9,f:()=>{const[x,y]=iso(S.fx,S.fy),a=reduce?1:.35+.65*Math.abs(Math.sin(now()/190)),w=46,Y=y-(S.ride?104:78);g.save();g.globalAlpha=a;g.fillStyle='#24120c';g.fillRect(x-w/2-2,Y-2,w+4,9);g.fillStyle='#5a2018';g.fillRect(x-w/2,Y,w,5);g.fillStyle='#ff4a3a';g.fillRect(x-w/2,Y,Math.max(4,w*S.hero.hp/st(S.hero).mhp),5);g.restore()}});return r}}
+ // 창 안의 점
+ let seen=null;const mark=()=>{const w=$('win');if(!w||w.hidden||!w.querySelector('.c38')){seen=null;return}const tg=w.querySelector('.tg38');if(tg&&(S.fl.ntn||S.fl.ntt)){seen=S.fl.ntn||seen;delete S.fl.ntn;delete S.fl.ntt;save()}
+  for(const b of w.querySelectorAll('.tabs button'))if(/^칭호/.test(b.textContent)){let d=b.querySelector('.mdot');if(S.fl.ntt&&!d){d=mkEl('i',null,'mdot');b.append(d)}if(d)d.hidden=!S.fl.ntt}
+  if(tg&&seen)for(const b of tg.querySelectorAll('.tt38'))if(!b.querySelector('.mdot')&&seen.includes(b.querySelector('b')?.textContent))b.append(mkEl('i',null,'mdot'))};
+ new MutationObserver(()=>{try{mark()}catch(e){}}).observe($('win'),{childList:true,attributes:true,attributeFilter:['hidden']});
+ {const m0=menuDraw;menuDraw=function(){const r=m0.apply(this,arguments);if(S.fl&&S.fl.mnl){KO87.mn=S.fl.mnl;delete S.fl.mnl;save()}for(const id of KO87.mn||[]){const b=MBOX.querySelector(`[data-m="${id}"]`);if(b&&!b.querySelector('.mdot')){b.style.position='relative';b.append(mkEl('i',null,'mdot'))}}return r}}
+ {const s0=menuShut;menuShut=function(){KO87.mn=null;return s0.apply(this,arguments)}}
+ return{on:()=>on,mark,blink:()=>low>now(),mn:null}})();
+/* ----- 파티원이 한 칸에 겹쳐 서지 않게 ----- 지나온 길이 짧으면(전투 뒤, 땅을 옮긴 뒤) 내 둘레의 빈 칸으로 저마다 벌려 선다. crTick 이 부른다 */
+function crSpread(n,g,used){const K=(x,y)=>x+','+y,ok=(x,y)=>okT(MAPS[S.map],x,y)&&!(x==S.x&&y==S.y)&&!used.has(K(x,y))&&!(MAPS[S.map].exits||[]).some(e=>e.x==x&&e.y==y);if(g&&ok(g[0],g[1])){used.add(K(...g));return g}
+ const a=CRW.at(n);if(a&&Math.hypot(a.x-S.x,a.y-S.y)<2.9&&ok(a.x,a.y)){used.add(K(a.x,a.y));return[a.x,a.y]}
+ for(const[x,y]of[[-1,1],[1,-1],[-1,0],[0,-1],[-1,-1],[1,1],[0,1],[1,0],[-2,1],[1,-2],[-2,0],[0,-2],[2,-1],[-1,2]])if(ok(S.x+x,S.y+y)){used.add(K(S.x+x,S.y+y));return[S.x+x,S.y+y]}return g||[S.x,S.y]}
 
 /* ---------- 화면 속도 기록 ---------- 폰에서 느려지는지 숫자로 보려고 지도에서 걷는 동안의 속도를 적어 둔다 (저장하지 않는다). 설정 창 맨 아래에 한 줄로 나온다
    a 켜고 처음 20초, z 가장 최근 20초: 초당 장 수 / 한 장을 그리는 데 걸린 시간(ms) / 50ms 넘게 멈춘 비율(%) */

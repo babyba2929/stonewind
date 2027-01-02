@@ -118,21 +118,21 @@ const hgN=()=>on()&&!window.GDOFF?Math.max(1,S.fl.hgo|0):99,prog=()=>[S.q,S.ch,S
 /* ----- 살피기 ----- 0.4초마다 */
 let pg='';
 setInterval(()=>{try{if(!S||!S.fl)return;$('ui').classList.toggle('nc39',on()&&!window.GDOFF&&!LRN39.open('chat'));let d=$('menuB').querySelector('.mdot');const w=on()&&!!S.fl.mn;if(w&&!d){d=mkEl('i',null,'mdot');$('menuB').append(d)}if(d)d.hidden=!w;
- {const c=$('b0');let e=c&&c.querySelector('.mdot');const t=on()&&!!S.fl.ntt&&has('ttw');if(t&&!$('win').hidden&&$('win').querySelector('.tg38'))delete S.fl.ntt;if(c&&t&&!e){e=mkEl('i',null,'mdot');c.append(e)}if(e)e.hidden=!t||S.hero.pts>0;if(window.PTDOT)PTDOT()}
+ {const c=$('b0');let e=c&&c.querySelector('.mdot');const t=on()&&!!S.fl.ntt&&has('ttw');if(t&&!$('win').hidden&&$('win').querySelector('.tg38')&&!S.fl.ntn)delete S.fl.ntt;if(c&&t&&!e){e=mkEl('i',null,'mdot');c.append(e)}if(e)e.hidden=!t||S.hero.pts>0;if(window.PTDOT)PTDOT()}
  if(!on()||window.GDOFF)return;
  if($('gd5')&&$('win').hidden)$('gd5').remove();
  const fr=MAPS[S.map]&&MAPS[S.map].fr39;if(fr&&TR39[fr]){const V=S.fl.vt39||(S.fl.vt39={});if(!V[TR39[fr].id])V[TR39[fr].id]=1;if(!FR39.on()&&S.fl.tr==fr&&S.map==TR39[fr].vm&&moS().fly&&!S.fl.gdf){S.fl.gdf=1;save()}}
  if(!calm()||$('bg39')||BQ.length||document.getElementById('nw38'))return;
- for(const[id,n,t,c]of MO)if(!moS()[id]&&c()){moS()[id]=1;S.fl.mn=1;save();const m=MENU38.find(m=>m.id==id);if(m&&id!='chat')LRN39.show({h:'새 메뉴가 열렸다!',ic:()=>uiIco(UISK['menu_'+id]?'menu_'+id:m.ic,'',78),t:n,d:t});break}
+ for(const[id,n,t,c]of MO)if(!moS()[id]&&c()){moS()[id]=1;S.fl.mn=1;S.fl.mnl=[...(S.fl.mnl||[]),id];save();const m=MENU38.find(m=>m.id==id);if(m&&id!='chat')LRN39.show({h:'새 메뉴가 열렸다!',ic:()=>uiIco(UISK['menu_'+id]?'menu_'+id:m.ic,'',78),t:n,d:t});break}
  if(!moS().fly&&!FR39.on()&&S.q>=3&&!ST40.at())moS().fly=1;
  if(moS().fly&&othTr()&&!S.fl.trv){S.fl.trv=1;save();toast('이제 새 석상에서 다른 부족의 마을에도 갈 수 있다.',3600)}
- if(moS().ground&&has('hg')&&hgOK()){const p=prog();if(!S.fl.hgo){S.fl.hgo=1;S.fl.hgp=p;save()}else if(p!=S.fl.hgp){const q=HGL[S.fl.hgo];if(q&&S.hero.lv>=q.lv[0]){S.fl.hgp=p;S.fl.hgo++;S.fl.mn=1;save();toast(`새 사냥터 「${q.n}」에 갈 수 있다. (메뉴 → 사냥터)`,3600)}}}}catch(e){console.warn('learn',e)}},400);
+ if(moS().ground&&has('hg')&&hgOK()){const p=prog();if(!S.fl.hgo){S.fl.hgo=1;S.fl.hgp=p;save()}else if(p!=S.fl.hgp){const q=HGL[S.fl.hgo];if(q&&S.hero.lv>=q.lv[0]){S.fl.hgp=p;S.fl.hgo++;S.fl.mn=1;S.fl.mnl=[...(S.fl.mnl||[]),'ground'];save();toast(`새 사냥터 「${q.n}」에 갈 수 있다. (메뉴 → 사냥터)`,3600)}}}}catch(e){console.warn('learn',e)}},400);
 // 예전의 「사냥터가 열렸다」 알림은 배우기 전에는 띄우지 않는다 (hgs 에 알린 레벨을 적어 두면 뜨지 않는다)
 {const i0=idle;idle=function(){if(on()&&!window.GDOFF&&S.hero)S.fl.hgs=999;return i0()}}
 /* ----- 퀘스트 창의 「배우기」 ----- 끝낸 것은 체크, 지금 할 것은 밝게, 다음 것은 이름만 */
 const ptOld=()=>!S.fl.pty&&(has('inv')||!ptLock()),past=n=>!FR39.on()&&S.q>=3||f0()>=n,Q17=[['첫 벗','펫은 늘 함께 싸운다',()=>has('pat')],['첫 사냥','무기는 공격력을 올린다',()=>has('wep')],['짐승 더 이기기','방어구는 방어력을 올린다',()=>has('arm')],['강해지기','레벨이 오르면 점수를 받는다',()=>has('stat')],['마을의 새 석상','쓰러지면 저장한 마을로 돌아온다',()=>has('sav')||!!S.fl.sv],['지킴이의 부탁','반지를 끼면 기술이 생긴다',()=>has('skl')],['셋을 모으는 부탁','켜 두면 알아서 공격한다',()=>has('auto')],['새 벗 잡기','체력을 줄이면 잘 잡힌다',()=>has('cap')],['펫 등급 보기','같은 펫도 등급이 다르다',()=>has('grd')],['장인의 가르침','재료를 모아 만든다',()=>has('make')||past(5)||S.q==1&&E1()>=3],['상점에서 사기','스톤으로 산다',()=>has('shp')||past(6)],['원소의 힘겨루기','이기는 원소를 치면 더 아프다',()=>has('elm')||past(6)],['중간 보스','체력을 채우고 만나자',()=>past(6)||S.q==1&&E1()>=4],['첫 칭호','달면 능력치가 오른다',()=>has('ttw')||!!S.fl.ttl],['굴의 보스','장신구를 얻는다',()=>has('acc')||!!S.hero.acc],['함께 갈 사람','여럿이 치면 더 세다',()=>has('pwin')||ptOld()],['파티에서 내보내기','언제든 내보낼 수 있다',()=>has('out')||ptOld()],['먼저 온 신청','싫으면 거절해도 된다',()=>has('req')||ptOld()],['돌바람 마을로','가 본 마을만 갈 수 있다',()=>has('fly')||!S.fl.tr&&S.q>=3],['돌바람의 첫 퀘스트','날마다 새로 할 수 있다',()=>has('evt')],['첫 사냥터','다섯 마리씩 나온다',()=>has('hg')]];
 // 새 칭호(버그목록 10번): 칭호를 배운 뒤에 능력치가 붙은 업적을 이루면 화면 위에 짧게 알리고 캐릭터 단추에 노란 점. 이벤트 메뉴가 열리기 전에는 「이벤트에서 보상을 받자」를 말하지 않는다(보상은 그대로 남아 있다)
-{const a0=achNew;achNew=function(){const L=a0();if(!on()||window.GDOFF||!L.length)return L;const T=L.filter(a=>titleBonus(a[0]));if(T.length&&has('ttw')){S.fl.ntt=1;setTimeout(()=>toast('새 칭호: '+T.map(a=>a[1]).join(', '),2600),900)}return LRN39.open('event')?L:[]}}
+{const a0=achNew;achNew=function(){const L=a0();if(!on()||window.GDOFF||!L.length)return L;const T=L.filter(a=>titleBonus(a[0]));if(T.length&&has('ttw')){S.fl.ntt=1;S.fl.ntn=[...(S.fl.ntn||[]),...T.map(a=>a[1])].slice(-12);setTimeout(()=>toast('새 칭호: '+T.map(a=>a[1]).join(', '),2600),900)}return LRN39.open('event')?L:[]}}
 LRN39.list=()=>Q17.map(([n,d,f])=>[n,!!f()]);LRN39.tab=()=>on()&&!window.GDOFF&&Q17.some(q=>!q[2]());
 LRN39.draw=box=>{let cur=1;Q17.forEach(([n,d,f],i)=>{const ok=f(),now=!ok&&cur;if(now)cur=0;const r=mkEl('div',null,'ln39'+(ok?' dn':now?' on':''));r.append(mkEl('i',ok?'✔':now?'▶':String(i+1)),mkEl('span',n));if(now){r.append(mkEl('small',d));setTimeout(()=>r.scrollIntoView({block:'center'}),40)}box.append(r)})};
 }
