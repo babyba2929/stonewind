@@ -1,6 +1,6 @@
 # GPT 그림 요청 v45: 돌바람 대륙과 마을을 더 넓고 더 멋지게 (2027-01-02)
 
-**기다리는 중.** 그림 12장. 사용자(11:36, 11:38): 대륙을 더 넓찍하게, 마을도 크게, 지금 디자인을 더 낫게, 마을 석상은 각도가 어색하니 바꾼다. 넓히는 법은 `기획_돌바람대륙.md`. 묶음은 `python3 dev/tools/make_gptreq45.py` 가 만든다(`stonewind_gpt_request_v45.zip`). 직접 넣은 18종은 묶음에 없다(화면은 펫을 감추고 찍었다).
+**왔다(01-02 12:07). 12장 모두 쓴다.** 원본 `dev/art_src/v45/`, 오리기 `dev/tools/art_v45/cut.py`, 넣는 일은 `추가할일.md` 0-61 ~ 0-66. 사용자(11:36, 11:38): 대륙을 더 넓찍하게, 마을도 크게, 지금 디자인을 더 낫게, 마을 석상은 각도가 어색하니 바꾼다. 넓히는 법은 `기획_돌바람대륙.md`. 묶음은 `python3 dev/tools/make_gptreq45.py` 가 만든다(`stonewind_gpt_request_v45.zip`). 직접 넣은 18종은 묶음에 없다(화면은 펫을 감추고 찍었다).
 
 쓰는 법: ZIP 을 GPT에 붙이고 아래 글을 넣는다. 멈추면 「계속」. 받은 ZIP 은 원본 그대로 `dev/art_src/v45/` 에 넣는다(무손실 webp).
 
@@ -74,5 +74,17 @@
 [결과]
 stonewind_continent.zip 하나. 그 안에 1_map.png 처럼 위의 이름 그대로 12장. PNG.
 ```
+
+## 오린 이름
+| 그림 | 이름 |
+|---|---|
+| 2 | `st_hand` `st_pair` `st_stones` `st_bird` |
+| 5 | `mk_stall` `mk_shelf` `mk_shade` / `mk_wall_l` `mk_wall_r` `mk_pole` / `mk_fire` `mk_spring` `mk_pile` |
+| 6 | `rn_fence_l` `rn_fence_r` `rn_gate` / `rn_trough` `rn_tub` `rn_shed` / `rn_hay` `rn_boat` `rn_dock` |
+| 7 | `tr_ring` `tr_ball` `tr_groove` / `tr_tower` `tr_dummy` `tr_logs` / `tr_rack` `tr_bench` `tr_drum` |
+| 8, 9 | `fl_grass` `fl_jungle` `fl_lake` `fl_coast` / `fl_high` `fl_dry` `fl_south` `fl_village` |
+| 10 | `t_gr1~3` 초원 / `t_ju1~3` 밀림 / `t_la1~3` 호숫가 |
+| 11 | `t_co1~3` 바닷가 / `t_hi1~3` 고원 / `t_dr1~3` 마른 들 |
+| 12 | `cl_g1~3` 이끼 / `cl_v1~3` 붉은 산 / `cl_d1~3` 마른 들 |
 
 받으면: 2번(석상)은 화면에 얹어 사용자가 고른다. 나머지는 오려서 2번 클로드가 땅을 넓힐 때 함께 넣는다.
