@@ -7,6 +7,8 @@ if(!process.env.HERO)await p.addInitScript(()=>{window.HERO_OFF=1}); // 주인�
 if(!process.env.ENC)await p.addInitScript(()=>{window.ENC_OFF=1}); // 싸움에 들어가는 장면을 건너뛴다 (예전 조각은 battle() 바로 뒤에 B 를 읽는다). ENC=1 이면 그대로 나온다
 if(!process.env.NA)await p.addInitScript(()=>{window.NAOFF=1}); // 이벤트 싸움에서도 자동이 되게 한다(보스를 자동으로 싸우는 검사들). NA=1 이면 진짜 규칙(v38_noauto.js)
 const K=+process.env.K||1;if(K>1)await p.addInitScript(K=>{const pn=performance.now.bind(performance),st=window.setTimeout.bind(window),ra=window.requestAnimationFrame.bind(window);performance.now=()=>pn()*K;window.setTimeout=(f,d,...a)=>st(f,(d||0)/K,...a);window.requestAnimationFrame=f=>ra(t=>f(performance.now()));delete window.AudioContext;window.AudioContext=undefined;window.webkitAudioContext=undefined},K);
+// NODRAW=1: 그리지 않고 셈만 돌린다(싸움을 많이 잴 때. K=40 쯤과 함께). window.__draw(1) 로 다시 그린다
+if(process.env.NODRAW)await p.addInitScript(()=>{const P=CanvasRenderingContext2D.prototype,M=['drawImage','fillRect','clearRect','fill','stroke','fillText','strokeText','strokeRect'],O={};let on=true;for(const m of M){O[m]=P[m];P[m]=function(...a){if(on)return O[m].apply(this,a)}}window.__draw=v=>{on=!!v}});
 if(process.argv[3])await p.addInitScript(([k,v])=>{try{if(!sessionStorage.getItem('o1')){localStorage.setItem(k,v);sessionStorage.setItem('o1','1')}}catch(e){}},[KEY,fs.readFileSync(process.argv[3],'utf8')]);
 await p.route(U+'index.html',async r=>{const res=await r.fetch();let h=await res.text();const at="window.claude?.hot?.snapshot?.(()=>S);";if(h.split(at).length!=2)throw new Error('hook');h=h.replace(at,"window.__e=(c,v)=>eval('('+c+')')(v);"+at);r.fulfill({response:res,body:h})});
 await p.goto(U+'index.html');
