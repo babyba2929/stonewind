@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2027-01-02 18:42 KST';window.__FILES='1d440e411c'</script>
+<script>window.__BUILD='2027-01-02 18:59 KST';window.__FILES='b2430ae79d'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -1909,9 +1909,9 @@ async function battle(foes,boss,opt={}){mode='battle';held=null;const hero=S.her
    else{log('누구와 교체할까?');const k=await choose([...others.map(p=>`${nm(p)} Lv${p.lv} [${eaTxt(eaOf(p.id))}]`),'뒤로']);if(others[k]){acts.push({u:pet,t:'swap',to:others[k]});break}}}}
   B.cur=null;pyPlan(acts,ha);for(const p of B.ex){if(p.u.hp>0)acts.push(exAct(p.u,alive()));if(p.pet&&p.pet.hp>0)acts.push(exAct(p.pet,alive()))}
   alive().forEach(f=>acts.push({u:f,foe:1,t:f.lv>=4&&bossOf(f)&&Math.random()<.4?'skill':'atk'}));
-  for(let i=acts.length-1;i>=0;i--)if(hold100(acts[i].u))acts.splice(i,1);acts.forEach(a=>{a.s=spdRoll(a.u);if(a.t=='guard'){bx(a.u).guard=1;a.s=1e9}if(a.t=='swap'||a.t=='out')a.s=1e8;if(a.t=='cap'){a.s=2e8;B.capT=a.tg}});acts.sort((a,b)=>b.s-a.s);gangPlan(acts);ggSort(acts);
+  for(let i=acts.length-1;i>=0;i--)if(hold100(acts[i].u))acts.splice(i,1);acts.forEach(a=>{a.s=spdRoll(a.u);if(a.t=='guard'){bx(a.u).guard=1;a.s=1e9}if(a.t=='swap'||a.t=='out')a.s=1e8;if(a.t=='cap'){a.s=2e8;B.capT=a.tg}});acts.sort((a,b)=>b.s-a.s);fgPlan(acts);gangPlan(acts);ggSort(acts);
   for(const a of acts){const u=a.u;if(u.hp<=0||hold100(u)||hero.hp<=0&&!FL45.on47()||!alive().length)continue;if(await bSkip(u))continue;
-   if(a.used)continue;tgNow(a,alive());{const gm=gangNow(a);if(gm){for(const b of gm)b.used=1;await gang(gm.map(b=>b.u),a.tg);continue}}
+   if(a.used)continue;{const gf=fgNow(a);if(gf){for(const b of gf)b.used=1;await fgHit(gf,a.ft);continue}}tgNow(a,alive());{const gm=gangNow(a);if(gm){for(const b of gm)b.used=1;await gang(gm.map(b=>b.u),a.tg);continue}}
    const tf=()=>a.tg&&a.tg.hp>0?a.tg:pick(alive());
    if(a.foe&&opt.pack){await pack38([a]);continue}
    if(a.foe){const al=bAl();
@@ -2330,7 +2330,7 @@ function capMod(t){const f=B?sfx(t):{};return(CAPR[rar(t.id)]||1)*(f.sleep?1.5:f
 const foeTg=al=>Math.random()<(window.V38&&V38.foeLow!=null?V38.foeLow:.3)?al.slice().sort((p,q)=>bdHp(p)-bdHp(q))[0]:pick(al);
 // 이 전투의 진짜 보스인가. 이야기 전투(sy38)는 이름 있는 한 마리만 보스로 친다
 const bossOf=u=>!!(B&&B.boss&&B.foes[0]===u&&(B.opt.id!='sy38'||B.foes.length==1&&(B.opt.title||B.opt.bp)));
-async function foeAct(u,a,al,boss,opt){if(!al.length)return;if(!bossOf(u))return hit(u,foeTg(al),1);
+async function foeAct(u,a,al,boss,opt){if(!al.length)return;if(!bossOf(u))return hit(u,fgT(a,al),1);
  if(boss&&B.bp){for(let i=0;i<(B.bp.acts||1);i++){const live=bAl();if(u.hp<=0||!live.length||S.hero.hp<=0&&!FL45.on47())return;await bossAct(u,live,B.bp)}return}
  if(boss){if(a.t=='skill'){for(const t of al)if(t.hp>0)await hit(u,t,1.1,SP[u.id].sk)}else await hit(u,pick(al),1);return}
  if(a.t!='skill')return hit(u,foeTg(al),1);
@@ -4955,7 +4955,7 @@ if(HG38){const w0=wild;wild=function(M){return M.hg?hgFoes(hgHere()||hgOf(S.map)
  // 화면이 꺼지지 않게 한다 (자동 사냥을 하는 동안)
  const a0=autoSet;autoSet=function(v,why){const r=a0(v,why);try{if(!AQ.on)aqWake(AUTO.on)}catch(e){}return r}}
 // 짐승 여럿이 한꺼번에 덤벼든다. 같은 상대에게 준 피해는 모아서 보여 준다
-async function pack38(fs){const L=[],sm=new Map;for(const f of fs)f.used=1;for(const f of fs){const u=f.u;if(u.hp<=0||await bSkip(u))continue;const al=bAl().filter(t=>t.hp>0);if(!al.length)return;let t=foeTg(al);if(SKL&&t===S.hero){const g=B.pets.find(p=>p.hp>0&&skHas(p,'guard')&&!sfx(p).sleep&&!sfx(p).stun);if(g&&Math.random()<SKL.guard.k.p){t=g;if(!sm.has(g))B.ft.push({u:g,t:'내가 막는다!',t0:now(),c:'#ffe066',dy:-22})}}sm.set(t,sm.get(t)||0);L.push([u,t])}
+async function pack38(fs){const L=[],sm=new Map;for(const f of fs)f.used=1;for(const f of fs){const u=f.u;if(u.hp<=0||await bSkip(u))continue;const al=bAl().filter(t=>t.hp>0);if(!al.length)return;let t=fgT(f,al);if(SKL&&t===S.hero){const g=B.pets.find(p=>p.hp>0&&skHas(p,'guard')&&!sfx(p).sleep&&!sfx(p).stun);if(g&&Math.random()<SKL.guard.k.p){t=g;if(!sm.has(g))B.ft.push({u:g,t:'내가 막는다!',t0:now(),c:'#ffe066',dy:-22})}}sm.set(t,sm.get(t)||0);L.push([u,t])}
  if(!L.length)return;for(const[u,t]of L){const b=bx(u),q=bx(t),dx=q.x-b.x,dy=q.y-b.y,D=Math.hypot(dx,dy)||1;if(!reduce){b.at=now();b.sk=0;b.big=0;const k=1-Math.min(.6,(30+18*SP[u.id].z)/D);b.lx=dx*k+rnd(-10,10);b.ly=dy*k+4+rnd(-6,6)}else{b.lt=now();b.lx=dx*.5;b.ly=dy*.5}}
  log(L.length>1?'짐승들이 한꺼번에 덤벼든다!':`${nm(L[0][0])}의 공격!`);snd('swing');await sleep(reduce?170:390);const mt=new Map;let fell=null;const bk=[];
  for(const[u,t]of L){if(t.hp<=0)continue;const a=bSt(u),d=bSt(t);if(bDodge(u,t,a,d))continue;const e=a.ea&&d.ea?emul2(a.ea,d.ea):1,cr=Math.random()<bCrit(a,d);let dm=Math.max(1,Math.round((a.atk*bdA(u,t)*e-d.def*.4)*rnd(.9,1.1)*([.9,.85,.78,.7,.62][B.foes.length-1]||.6)));if(cr)dm=Math.round(dm*1.5);if(bx(t).guard)dm=Math.ceil(dm/2);const rs=rideSplit(u,t,a,1,e,cr,dm);dm=rs[0];t.hp=flyHp(t,dm);bWake(t);sm.set(t,sm.get(t)+dm);B.fx.push({u:t,t0:now()+bk.length*50,el:0,by:u,cr,ko:t.hp<=0});bk.push([u,t,dm+(rs[2]?rs[1]:0)]);if(rs[2]){rs[2].hp=Math.max(0,rs[2].hp-rs[1]);if(rs[2].hp<=0)FL45.mark(rs[2],rs[1]);mt.set(t,(mt.get(t)||0)+rs[1]);if(rs[2].hp<=0){fell=rs[2];rideOff(rs[2])}}}
@@ -5801,8 +5801,8 @@ function jPart(tm){const P=JU.P;if(!P.length)return;let n=0;g.save();g.lineCap='
   else{g.fillStyle=p.c;const w=p.r*(1+.5*Math.sin(e/60));g.beginPath();g.moveTo(x,y-w*2);g.lineTo(x+w*.6,y);g.lineTo(x,y+w*2);g.lineTo(x-w*.6,y);g.closePath();g.fill()}}P.length=n;g.restore()}
 // 피해 숫자: 튀어나왔다가 포물선으로 뜬다. 우리 편이 맞으면 빨강, 치명타는 크게
 function jFt(tm){const N=new Map;g.save();g.textAlign='center';g.lineJoin='round';for(const f of B.ft){const e=tm-f.t0;if(e<0)continue;const b=bx(f.u),dmg=/^-\d/.test(f.t),us=!B.foes.includes(f.u),i=N.get(f.u)||0;N.set(f.u,i+1);if(dmg&&f.cr===void 0){const x=B.fx.find(q=>q.u===f.u&&Math.abs(q.t0-f.t0)<40);f.cr=x&&x.cr?1:0;f.ov=x&&x.ov||'';f.jx=f.jx||(hash(f.t0|0,i)-.5)*22}
-  const k=Math.min(1,e/(f.life||900)),pop=!jOn()?1:e<70?.5+e/70*1.05:e<170?1.55-(e-70)/100*.55:1,sz=f.sz||0?f.sz:dmg?(f.cr?(f.c=='#ffe066'?43:35):f.mt?22:f.c=='#ffe066'?37:f.ov?33:f.c=='#bcd'?19:26):20/* #ffe066 이기는 원소, #bcd 지는 원소 (v38_elm.js) */,x=b.x+(f.jx||0)*(f.sz?1:jOn()?jE(Math.min(1,k*1.6)):0),zz=f.u.hero?1:Math.min(1.5,SP[f.u.id].z),y=Math.max(b.y-46*zz-(dmg?30*jE(Math.min(1,k*1.5)):16+k*22)+(f.dy||0),f.sz?250+((f.lb?90:62)-bY())/bZ():-1e9);
-  g.save();g.globalAlpha=k<.72?1:Math.max(0,(1-k)/.28);g.translate(x,y);g.scale(pop,pop);g.font=`400 ${sz}px Jua,sans-serif`;g.lineWidth=dmg?6:4.5;g.strokeStyle=f.cr||us&&f.c=='#ffe066'?'#7a1206':f.ov?OVN[f.ov][1]:'#24140c';g.strokeText(dmg?f.t.slice(1):f.t,0,0);g.fillStyle=dmg?(f.cr?'#ffe04a':f.ov?OVN[f.ov][0]:f.c=='#ffe066'?'#ffd93a':f.c=='#bcd'?'#a9c8ea':f.mt?'#ffab3d':us?'#ff6a55':f.sz?f.c:'#fff'):f.c;g.fillText(dmg?f.t.slice(1):f.t,0,0);if(f.lb){g.font='400 19px Jua,sans-serif';g.lineWidth=5;g.strokeText(f.lb,0,-36);g.fillStyle='#fff';g.fillText(f.lb,0,-36)}if(f.cr){g.font='400 15px Jua,sans-serif';g.lineWidth=4;g.strokeText('치명타!',0,-31);g.fillStyle='#fff';g.fillText('치명타!',0,-31)}g.restore()}g.restore()}
+  const k=Math.min(1,e/(f.life||900)),pop=!jOn()?1:e<70?.5+e/70*1.05:e<170?1.55-(e-70)/100*.55:1,sz=f.sz||0?f.sz:dmg?(f.cr?(f.c=='#ffe066'?43:35):f.mt?22:f.c=='#ffe066'?37:f.ov?33:f.c=='#bcd'?19:26):20/* #ffe066 이기는 원소, #bcd 지는 원소 (v38_elm.js) */,x=b.x+(f.jx||0)*(f.sz?1:jOn()?jE(Math.min(1,k*1.6)):0),zz=f.u.hero?1:Math.min(1.5,SP[f.u.id].z),y=Math.max(b.y-46*zz-(dmg?30*jE(Math.min(1,k*1.5)):16+k*22)+(f.dy||0),f.sz&&!f.fq?250+((f.lb?90:62)-bY())/bZ():-1e9);
+  g.save();g.globalAlpha=k<.72?1:Math.max(0,(1-k)/.28);g.translate(x,y);g.scale(pop,pop);g.font=`400 ${sz}px Jua,sans-serif`;g.lineWidth=dmg?6:4.5;g.strokeStyle=f.cr||us&&f.c=='#ffe066'?'#7a1206':f.ov?OVN[f.ov][1]:'#24140c';g.strokeText(dmg?f.t.slice(1):f.t,0,0);g.fillStyle=dmg?(f.cr?'#ffe04a':f.ov?OVN[f.ov][0]:f.c=='#ffe066'?'#ffd93a':f.c=='#bcd'?'#a9c8ea':f.mt?'#ffab3d':us?'#ff6a55':f.sz?f.c:'#fff'):f.c;g.fillText(dmg?f.t.slice(1):f.t,0,0);if(f.lb){g.font='400 19px Jua,sans-serif';g.lineWidth=5;g.strokeText(f.lb,0,-36);g.fillStyle=f.lc||'#fff';g.fillText(f.lb,0,-36)}if(f.cr){g.font='400 15px Jua,sans-serif';g.lineWidth=4;g.strokeText('치명타!',0,-31);g.fillStyle='#fff';g.fillText('치명타!',0,-31)}g.restore()}g.restore()}
 {const d0=drawBattle;drawBattle=function(tm){for(const f of B.fx)if(!JU.seen.has(f)){JU.seen.add(f);try{jHit(f,tm)}catch(e){}}
  let dx=0,dy=0,z=1;const s=JU.sh;if(s){const e=(tm-s.t0)/s.d;if(e>=1)JU.sh=null;else if(e>=0){const a=s.a*(1-e)*(1-e);dx=Math.sin(tm*.13+s.t0)*a;dy=Math.cos(tm*.17+s.t0)*a*.7;z=1+a*2.4/Math.min(W,H)}}
  const T=tm<JU.stop&&JU.fz?JU.fz:tm;let cx=W/2,cy=H/2;const m=JU.cm;if(m&&jOn()){const e=tm-m.t0,k=e<0?0:e<m.a?jE(e/m.a):e<m.a+m.h?1:Math.max(0,1-(e-m.a-m.h)/m.b)**2;if(e>m.a+m.h+m.b)JU.cm=null;else if(k>0){const q=bZ(),Z=1+(m.z-1)*k,fx=bX()+(m.x-360)*q,fy=bY()+(m.y-250)*q;z*=Z;const lx=W/2/z,ly=H/2/z;cx=Math.max(lx,Math.min(W-lx,W/2+(fx-W/2)*k));cy=Math.max(ly,Math.min(H-ly,H/2+(fy-H/2)*k))}}
@@ -9179,7 +9179,7 @@ const rw=r=>r;
 const card=k=>LRN39.show({h:'받았다!',ic:()=>ic(k,78),t:BY[k].n,d:txt(k)});
 const fix=q=>{if(!S||!S.fl||!S.hero)return;const old=!S.rings,G=[];if(old)S.rings=[];for(const k of due())if(!has(k)){give(k);G.push(k)}if(!G.length||q)return;save();if(old)LRN39.show({h:'기술이 반지로 바뀌었다',ic:()=>{const d=mkEl('div');d.style.cssText='display:flex;gap:10px;justify-content:center';for(const k of G)d.append(ic(k,56));return d},t:G.map(k=>BY[k].n).join(', '),d:'낀 반지의 기술을 쓴다. 두 개까지 낀다'});else G.forEach(card)};
 {const i0=idle;idle=function(){i0();try{if(mode!='map'||B||!S.fl||S.hero.lv<1)return;fix();if(UPQ.length){const t=UPQ.join('\n');UPQ=[];setTimeout(()=>toast(t,3600),900)}}catch(e){console.warn('ring',e)}}}
-const use40={D,L,BY,own,on,has,worn,any,val,num,txt,ki,add,ic,give,put,off,due,no,use,back,mir,bar,fix,card,got,rw,cnt,price,spare,sell};return use40})():null;
+const use40={D,L,mark,BY,own,on,has,worn,any,val,num,txt,ki,add,ic,give,put,off,due,no,use,back,mir,bar,fix,card,got,rw,cnt,price,spare,sell};return use40})():null;
 
 /* ---------- 가이드 퀘스트 (12-29) ----------
    처음 하는 사람에게 펫과 장비를 하나씩 주고, 받을 때마다 쓰는 법을 한 가지씩 직접 해 보게 하는 짧은 퀘스트다. 모바일 게임의 가이드 퀘스트처럼 퀘스트 칸을 누르면 그 창이 바로 열리고,
@@ -10438,6 +10438,37 @@ function hold100(u){if(!B||!u||u.hero||u.id=='h38')return false;if(B.pets.includ
 {const u0=FL45.up;FL45.up=function(u,hp){const m=u&&u.hero&&(u==S.hero?B&&B.rp:u.rm),r=u0(u,hp);if(r&&m){const h=m.hp;m.hp=Math.max(1,h);if(u==S.hero){S.ride=false;B.rp=null;BX.delete(m)}else{u.rm=null;if(u.xr){u.xs-=u.xr.spd;u.xr=null}}m.hp=h}return r}}
 // 「대기」는 내가 다시 태우거나 내보내면 풀린다
 {const h0=hud;hud=function(){if(S&&S.pets&&!B){const r=S.ride&&S.pets[S.act];if(r&&r.rw9)delete r.rw9;for(const p of S.pets)if(p.fgt&&p.rw9)delete p.rw9}return h0.apply(this,arguments)}}
+
+/* ---------- 상대팀의 다굴 ---------- (01-02 사용자, 추가할 일 0-101)
+   따로 확률을 뽑지 않는다. 라운드가 시작될 때 상대들이 저마다 누구를 칠지 고르고(foeTg 그대로), 둘 이상이 마침 같은 상대를 골랐고 순발력도 비슷하면(GANG) 가장 먼저 차례가 온 쪽이 움직일 때 함께 친다
+   - 받는 피해의 합은 따로 맞을 때와 같다. 저마다 피하기, 급소, 원소를 셈하고 덤은 없다. 방어 중이면 저마다 반. 탄 사람이면 펫과 나눈다
+   - 덜 나오는 때: 서 있는 우리 편이 few 이하면 half 배, 맞는 쪽이 묶인 상대의 평균보다 빠르면 spd 표만큼. 안 되면 저마다 제 차례에 친다. 그 사이에 노리던 쪽이 쓰러지면 풀고 다시 고른다
+   - 보스, 기절하거나 잠든 것은 끼지 않는다. 레벨 1~10 의 들판과 다굴을 배우기 전에는 나오지 않는다. 값은 V38.fgang */
+const FG1=V38.fgang;
+// 이 전투에서 한 번에 몇까지 (0 이면 나오지 않는다)
+function fgMax(){if(!FG1||!B||B.opt.nofg)return 0;if(B.foes.some(f=>f.id=='h38'))return 99;if(S.fl&&S.fl.gl2&&!S.fl.gdg&&!(S.fl.gd&&S.fl.gd.gang))return 0;const field=!B.boss&&!B.opt.id;if(field&&Math.max(...B.foes.map(f=>f.lv))<=FG1.lv)return 0;return field?FG1.max[0]:FG1.max[1]}
+const fgOut=u=>{const f=sfx(u);return!!(f.stun||f.sleep||f.stone)};
+const fgLike=(a,b)=>{const d=Math.abs(a-b);return d<=GANG.d||d/Math.max(1,a,b)<=GANG.r};
+// acts 는 차례대로 놓인 뒤다
+function fgPlan(acts){const al=bAl(),F=acts.filter(a=>a.foe&&a.u.hp>0&&a.t=='atk'&&!bossOf(a.u));if(!al.length)return;for(const a of F)a.ft=foeTg(al);const mx=fgMax();if(mx<2)return;
+ for(const t of new Set(F.map(a=>a.ft))){const L=F.filter(a=>a.ft==t&&!fgOut(a.u)),m=[];for(const a of L)if(m.length<mx&&(!m.length||m.some(b=>fgLike(bdS(b.u),bdS(a.u)))))m.push(a);if(m.length<2)continue;
+  const av=m.reduce((s,a)=>s+bdS(a.u),0)/m.length,p=(al.length<=FG1.few?FG1.half:1)*bdT(FG1.spd,bdS(t)/Math.max(1,av));if(Math.random()<p)for(const a of m)a.fg=m}}
+function fgNow(a){if(!a.fg||!a.ft||a.ft.hp<=0)return null;const m=a.fg.filter(b=>b.u.hp>0&&!b.used&&!hold100(b.u)&&!fgOut(b.u));return m.length>1&&m.includes(a)?m:null}
+const fgT=(a,al)=>a&&a.ft&&a.ft.hp>0?a.ft:foeTg(al);
+async function fgHit(as,t){const us=as.map(a=>a.u),k=us.length;if(window.RG40&&RG40.mark)for(const u of us)RG40.mark(u);
+ if(SKL&&t===S.hero){const g=B.pets.find(p=>p.hp>0&&skHas(p,'guard')&&!hold100(p)&&!sfx(p).sleep&&!sfx(p).stun);if(g&&Math.random()<SKL.guard.k.p){B.ft.push({u:g,t:'내가 막는다!',t0:now(),c:'#ffe066',dy:-20});snd('guard');t=g;await sleep(160)}}
+ log(`${us.map(nm).join(', ')}${j(nm(us[k-1]),'이','가')} 함께 달려든다!`);snd('swing');const q=bx(t);
+ us.forEach((u,i)=>{const b=bx(u),hs=u.id=='h38',dx=q.x-b.x,dy=q.y-b.y,L=Math.hypot(dx,dy)||1,f=hs?.74:1-Math.min(.6,(26+18*(SP[u.id]?SP[u.id].z:1))/L);if(!reduce){b.at=now();b.sk=0;b.big=0;b.lx=dx*f+(i-(k-1)/2)*13;b.ly=dy*f+4+(i%2?-7:5)}else{b.lt=now();b.lx=dx*.5;b.ly=dy*.5}});await sleep(reduce?170:390);
+ const d=bSt(t),gd=q.guard,ps=[];let mt=0;for(const u of us){const a=bSt(u);if(bDodge(u,t,a,d))continue;const e=a.ea&&d.ea?emul2(a.ea,d.ea):1,cr=Math.random()<bCrit(a,d);let dm=Math.max(1,Math.round((a.atk*bdA(u,t)*e-d.def*.4)*rnd(.9,1.1)*(u.w?[.9,.85,.78,.7,.62][B.foes.length-1]||.6:1)));if(cr)dm=Math.round(dm*1.5);if(gd)dm=Math.ceil(dm/2);const r=rideSplit(u,t,a,1,e,cr,dm);mt+=r[2]?r[1]:0;ps.push({u,dm:r[0],all:r[0]+(r[2]?r[1]:0),e,cr})}
+ if(!ps.length){dgGo(us[0],t);B.ft.push({u:t,t0:now(),c:'#cfe3ff',t:'모두 피했다!'});snd('miss');await sleep(620);return}
+ const sum=ps.reduce((x,p)=>x+p.dm,0),m=mt99(t),T=now(),n=ps.length,gap=Math.min(80,240/n);let fell=null;t.hp=flyHp(t,sum);bWake(t);if(m&&mt){m.hp=Math.max(0,m.hp-mt);if(m.hp<=0){FL45.mark(m,mt);rideOff(m);fell=m}}
+ q.fl=T;q.rx=Math.sign(q.x-bx(us[0]).x)*(reduce?9:16);B.fx.push({u:t,t0:T,el:0,e:1,by:us[0],cr:0,ko:t.hp<=0,gang:1,us});snd(gd?'guard':'hit');
+ ps.forEach((p,i)=>{const a=n>1?i/(n-1)-.5:0;B.ft.push({u:t,t:'-'+p.dm,t0:T+i*gap,c:'#fff',cr:0,sz:19,life:Math.max(420,(n-i)*gap+200),jx:a*64,dy:22-Math.cos(a*3)*10,fq:1});if(i)setTimeout(()=>snd('hit'),i*gap)});
+ B.ft.push({u:t,t:'-'+sum,t0:T+n*gap+40,c:'#ff6a55',cr:0,sz:36,jx:0,dy:-22,lb:`다굴 ${k}명!`,lc:'#ff5a44',fq:1});if(m&&mt)B.ft.push({u:t,t:'-'+mt,t0:T+n*gap+60,c:'#ffb04a',jx:40,dy:26,cr:0,mt:1});
+ if(jOn())setTimeout(()=>{if(B)JU.sh={t0:now(),a:k>2?10:7,d:300}},n*gap+40);hud();await sleep(820);if(fell)snd('faint');
+ if(t.hp<=0){q.dt=now();snd('faint');await msg(FL45.tx(t),600)}
+ if(window.RG40)await RG40.back(ps.map(p=>[p.u,p.all]),ps.map(()=>t));
+ if(SKL&&t!==S.hero&&t.hp>0&&skHas(t,'counter')&&!hold100(t)&&!sfx(t).sleep&&!sfx(t).stun){const u=pick(us.filter(u=>u.hp>0));if(u&&Math.random()<SKL.counter.k.p)await hit(t,u,SKL.counter.k.m,'반격')}}
 
 /* ---------- 화면 속도 기록 ---------- 폰에서 느려지는지 숫자로 보려고 지도에서 걷는 동안의 속도를 적어 둔다 (저장하지 않는다). 설정 창 맨 아래에 한 줄로 나온다
    a 켜고 처음 20초, z 가장 최근 20초: 초당 장 수 / 한 장을 그리는 데 걸린 시간(ms) / 50ms 넘게 멈춘 비율(%) */

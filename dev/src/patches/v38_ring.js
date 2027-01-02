@@ -77,4 +77,4 @@ const rw=r=>r;
 const card=k=>LRN39.show({h:'받았다!',ic:()=>ic(k,78),t:BY[k].n,d:txt(k)});
 const fix=q=>{if(!S||!S.fl||!S.hero)return;const old=!S.rings,G=[];if(old)S.rings=[];for(const k of due())if(!has(k)){give(k);G.push(k)}if(!G.length||q)return;save();if(old)LRN39.show({h:'기술이 반지로 바뀌었다',ic:()=>{const d=mkEl('div');d.style.cssText='display:flex;gap:10px;justify-content:center';for(const k of G)d.append(ic(k,56));return d},t:G.map(k=>BY[k].n).join(', '),d:'낀 반지의 기술을 쓴다. 두 개까지 낀다'});else G.forEach(card)};
 {const i0=idle;idle=function(){i0();try{if(mode!='map'||B||!S.fl||S.hero.lv<1)return;fix();if(UPQ.length){const t=UPQ.join('\n');UPQ=[];setTimeout(()=>toast(t,3600),900)}}catch(e){console.warn('ring',e)}}}
-const use40={D,L,BY,own,on,has,worn,any,val,num,txt,ki,add,ic,give,put,off,due,no,use,back,mir,bar,fix,card,got,rw,cnt,price,spare,sell};return use40})():null;
+const use40={D,L,mark,BY,own,on,has,worn,any,val,num,txt,ki,add,ic,give,put,off,due,no,use,back,mir,bar,fix,card,got,rw,cnt,price,spare,sell};return use40})():null;
