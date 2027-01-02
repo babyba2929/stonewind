@@ -17,7 +17,9 @@ const LZQ={run:0,q:[]},LZTX=t=>new Promise(r=>setTimeout(r,t));
 // 다듬는 일은 한 번에 하나씩, 받는 일은 여섯까지 함께
 const lzSlot=async(f,n=6)=>{while(LZQ.run>=n)await new Promise(r=>LZQ.q.push(r));LZQ.run++;try{return await f()}finally{LZQ.run--;const g=LZQ.q.shift();g&&g()}};
 let LZCUT=Promise.resolve();const lzOne=f=>{const p=LZCUT.then(f,f);LZCUT=p.catch(()=>{});return p};
-const lzSig=r=>{const s=JSON.stringify(r);let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)+s.length.toString(36)};
+// 펫 그림의 높이 (0-122): 전투에서 배율 3 인 폰(폭 2577)에 보이는 점의 수. 종의 키에 맞춘다. 원본이 이보다 작으면 원본 그대로 쓴다. 만을 더한 것은 「가장자리를 원본 그대로」라는 표시다
+const capP=id=>{if(window.BIG122)return 19999;const K=V38.kind,h=K&&K.hOf&&K.hOf[id];return 1e4+(h?Math.max(180,Math.round(h*203)):260)};
+const lzSig=r=>{const s=JSON.stringify(r);let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)+s.length.toString(36)+(String(r.id).startsWith('pets/')&&!(r.cap|0)?'n'+capP(String(r.id).slice(5)):'')};
 const lzKey=id=>{const m=/^([a-z]+)\/([a-z0-9_]+)$/.exec(String(id||'')),t=m&&CATS[m[1]];return t?(t=='m'?m[2]:t+'_'+m[2]):null};
 const lzFiles=r=>{const o=new Set,add=f=>{if(!extPath(f))return;if(f.includes('{dir}'))for(const d of DIR8)o.add(f.replace('{dir}',d));else o.add(f)};for(const s of Array.isArray(r.sheets)?r.sheets:[])if(s)add(s.file);if(r.ride&&r.ride.front)add(r.ride.front.file);return[...o]};
 // 목록(resource-pack.json)을 읽자마자 부른다. 건물, 자연물, 사람은 바로 받고 짐승과 고르지 않은 주인공은 필요할 때 받는다
@@ -58,7 +60,7 @@ const lzWait=id=>LZ!==null&&!CUST0[id]&&LZ[id]&&!LZ[id].bad;let LZM=null;
 function lzZone(k){const M=MAPS[k],o=new Set;if(!M)return o;for(const e of M.enc&&M.enc.t||[])o.add(e[0]);for(const e of(V37&&V37.night||{})[k]||[])o.add(e[0]);for(const n of M.npcs||[])if(n.mon&&(!M.land||zkey(n.x,n.y)==k))o.add(n.mon);for(const a of M.crit||[])if(!M.land||zkey(a[1],a[2])==k)o.add(a[0]);try{const q=typeof hgOf=='function'&&hgOf(k);if(q)for(const e of q.f||q.t||[])o.add(Array.isArray(e)?e[0]:e)}catch(e){}return o}
 /* 메모리: 짐승 그림은 LZMB 를 넘으면 오래 안 그린 것부터 비운다 (CUST 를 읽을 때마다 q.u 에 때를 적는다). 지금 지역과 데리고 있는 펫(LZH)은 나중에, 방금 그린 것은 비우지 않는다
    서 있는 그림만(lite): 공격, 맞기, 쓰러지기, 기뻐하기는 전투에서만 쓰므로 평소에는 서 있는 칸만 남긴다. 전투가 시작되거나 그 동작이 필요하면 extFull 이 온전한 그림으로 바꾼다 */
-const LZMB=80,LZACT=/^(attack|skill|hit|death|victory)$/,lzMB=q=>q&&q.cv?q.cv.width*q.cv.height/262144:0;let LZH=new Set;
+const LZMB=130/* 원본 크기라 한 벌이 전의 1.6배(0-122) */,LZACT=/^(attack|skill|hit|death|victory)$/,lzMB=q=>q&&q.cv?q.cv.width*q.cv.height/262144:0;let LZH=new Set;
 const lzShut=q=>{if(!q)return;q.gc=null;q.lm=null;const c=q.cv;if(c&&c.close&&!q.shared)setTimeout(()=>{try{c.close()}catch(e){}},3000)};
 function lzDrop(k){const q=CUST0[k];delete CUST0[k];delete EXT.items[k];const z=LZ[k];z.p=null;z.fp=null;z.raw=0;lzShut(q)}
 function lzTrim(){if(LZ===null)return;const L=[];let t=0;for(const k in LZ){if(k[1]=='_')continue;const q=CUST0[k];if(!q||!q.ext)continue;t+=lzMB(q);if(LZU.n-(q.u||0)>3)L.push([k,q])}if(t<=LZMB)return;L.sort((a,b)=>LZH.has(a[0])-LZH.has(b[0])||(a[1].u||0)-(b[1].u||0));for(const[k,q]of L){if(t<=LZMB*.8)break;t-=lzMB(q);lzDrop(k)}}
@@ -87,8 +89,12 @@ function frTick(tm){const d=tm-FR38.l;FR38.l=tm;if(mode!='map'||!mv||d>250||d<=0
 /* ----- 작은 그림 모음 ----- ext/baked/mini.webp: 미리 다듬은 짐승의 얼굴 그림(한 칸 112). 도감, 가방, 보상 칸은 이것만 쓰고 큰 그림을 받지 않는다. tools/bake_ext.js 가 만든다. 직접 넣은 그림은 여기에 없다 */
 const MN38={im:null,p:null,ix:null};
 const mini38=id=>{const m=EXT.bk&&EXT.mini,z=LZ&&LZ[id];if(!m||!z||z.raw||EXT.usr&&EXT.usr.has(z.r.id))return-1;const i=m.k.indexOf(id);if(i<0||!EXT.bk[z.r.id]||EXT.bk[z.r.id].s!=lzSig(z.r))return-1;if(!MN38.p)MN38.p=(async()=>{const o=extOpt();o.cache='default';const a=await fetch(`${EXTD}baked/${m.f}?h=${m.h}`,o);MN38.im=await lzImg(await a.blob())})().catch(()=>{MN38.im=0});return MN38.im===0?-1:i};
-const mini38To=(c,i,W,after)=>{const go=()=>{if(!MN38.im)return;const x=c.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,W);x.imageSmoothingQuality='high';x.drawImage(MN38.im,i%12*112,(i/12|0)*112,112,112,0,0,W,W);if(after)after(x);x.restore()};if(MN38.im)go();else MN38.p.then(go)};
-{const p0=petMini;petMini=function(id,known=true,px=48){const i=SP[id]?mini38(id):-1;if(i<0)return p0(id,known,px);const c=mkEl('canvas');c.width=c.height=96;mini38To(c,i,96,known?null:x=>{x.globalCompositeOperation='source-in';x.fillStyle='#1a120c';x.fillRect(0,0,96,96)});c.style.width=c.style.height=px+'px';return c}}
+const mini38To=(c,i,W,after)=>{const go=()=>{if(!MN38.im)return;const x=c.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,W);const Z=EXT.mini.s||112;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(MN38.im,i%12*Z,(i/12|0)*Z,Z,Z,0,0,W,W);if(after)after(x);x.restore()};if(MN38.im)go();else MN38.p.then(go)};
+// 한 칸이 156 이라 화면에서 52(배율 3) 까지는 이것으로 또렷하다. 그보다 크게 보이는 것은 이것을 먼저 보이고 원본이 오면 원본에서 한 번에 그린다(petSharp, 0-122)
+const PXR=()=>Math.max(1.5,Math.min(3,window.devicePixelRatio||1));
+function petSharp(c,id,px,after){const W=Math.round(px*PXR()),i=SP[id]?mini38(id):-1,x=c.getContext('2d');c.width=c.height=W;if(i>=0)mini38To(c,i,W,after);const dr=()=>{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,W);const ok=monFit(x,id,W,W);if(ok&&after){x.save();after(x);x.restore()}return ok};if(CUST0[id])dr();else if(LZ&&LZ[id])extNeed(id).then(ok=>{c.lz38=(c.lz38||0)+1;if(CUST0[id])dr()});else dr();return c}
+petPic=function(id,cw=88){const pc=petSharp(mkEl('canvas',null,'pt'),id,cw);pc.style.width=pc.style.height=cw+'px';pc.setAttribute('role','img');pc.setAttribute('aria-label',SP[id].n+'의 모습');return pc};
+{const p0=petMini;petMini=function(id,known=true,px=48){const i=SP[id]?mini38(id):-1,sil=known?null:x=>{x.globalCompositeOperation='source-in';x.fillStyle='#1a120c';x.fillRect(0,0,x.canvas.width,x.canvas.height)};if(known&&SP[id]&&px>52){const c=petSharp(mkEl('canvas'),id,px);c.style.width=c.style.height=px+'px';return c}if(i<0)return p0(id,known,px);const c=mkEl('canvas');c.width=c.height=156;mini38To(c,i,156,sil);c.style.width=c.style.height=px+'px';return c}}
 
 // 걷기 묶음(한 방향 여덟 장)은 GTMB 까지만 두고, 오래 안 쓴 것부터 버린다. 다시 걸으면 새로 만든다
 const GTMB=32,GTL=[];let GTS=0;{const g0=gait;gait=function(key,...a){LZU.gm=null;const G=g0(key,...a);if(!G||!LZU.gm)return G;const mb=G.cv.reduce((s,c)=>s+c.width*c.height/262144,0);G.u=LZU.n;GTL.push([LZU.gm[0],key,G,mb]);GTS+=mb;LZU.gm=null;if(GTS>GTMB){GTL.sort((x,y)=>x[2].u-y[2].u);while(GTL.length&&GTS>GTMB*.8&&GTL[0][2].u<LZU.n-1){const[M,k,o,m]=GTL.shift();if(M.get(k)===o)M.delete(k);GTS-=m;bmFree(o.cv)}}return G}}

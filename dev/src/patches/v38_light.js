@@ -24,7 +24,7 @@ setInterval(()=>{try{if(LZ===null||!S||B||mode!='map'||LG38.go||window.VLBAKE)re
 function lgWear(){for(const L of WRL.values())L.q&&L.q.act&&L.cv.forEach((c,i)=>{if(c&&LZACT.test(L.q.act[i]||'')){L.cv[i]=void 0;bmFree([c])}})}
 
 /* ----- 조각 ----- im 은 ImageBitmap(없는 브라우저에서는 그림판). PCL 에 든 것이 PCMB 를 넘으면 오래 안 쓴 것부터 버린다 */
-const PCMB=26,PCL=new Set;let PCS=0;
+const PCMB=42,PCL=new Set;let PCS=0;
 const bmOff=typeof OffscreenCanvas=='function'&&(()=>{try{const o=new OffscreenCanvas(2,2),x=o.getContext('2d');return!!(x&&o.transferToImageBitmap&&o.transferToImageBitmap())}catch(e){return false}})();
 // 작은 그림판 하나에 그려 조각으로 만든다
 function bmDraw(w,h,f){w=Math.max(1,Math.ceil(w));h=Math.max(1,Math.ceil(h));const o=bmOff?new OffscreenCanvas(w,h):mkC(w,h);f(o.getContext('2d',{willReadFrequently:true}));return bmOff?o.transferToImageBitmap():o}

@@ -1,0 +1,7 @@
+// 펫 그림이 또렷한가(0-122): 펫 창, 전투, 도감, 들판을 DPR=3 으로 찍는다. 이름 앞에 P= 를 붙인다 (U= 로 전 판과 견준다)
+module.exports=async(ev,p,W)=>{const P=process.env.P||'n',sh=n=>p.screenshot({path:`/tmp/sw/sp_${P}_${n}.png`});await W(3000);const I=(process.env.IDS||'wyvern_blue,mammoth,hyeonmu,neukdae_f,lion_red').split(',');
+ await ev(I=>{window.GDOFF=1;S.pets=I.slice(0,5).map(k=>mk(k,40));S.act=0;S.pets[0].fgt=1;healAll();Object.assign(S.fl,{hcs:1,hea:1,mu38:1,gl2:1,eas:1,an:1,crt:1,rlg:1});S.q=9;save();hud()},I);
+ for(let i=0;i<I.length;i++){await ev(i=>{petWin(i)},i);await W(2200);if(i)await ev(n=>{const e=[...$('win').querySelectorAll('.pr38')][n];e&&e.click()},i);await W(1500);await sh('w'+i);await ev(()=>{const x=$('win').querySelector('.xbtn');x&&x.click()});await W(250)}
+ await ev(()=>{dexWin()});await W(2500);await sh('dex');await ev(()=>{const x=$('win').querySelector('.xbtn');x&&x.click()});await W(300);
+ await ev(async I=>{for(const i of I)await extNeed(i);S.ao.bt=0;healAll();mode='talk';battle(I.map(i=>mk(i,40)),false,{soft:1,nc:1})},I);for(let i=0;i<200&&!(await ev(()=>!!(B&&pending)));i++)await W(100);await W(1500);await sh('b');console.log('그림판',await ev(()=>[cv.width,cv.height,W,DK].join(' ')));
+ await ev(()=>{for(const f of B.foes)f.hp=1;S.hero.a=[200,200,200,200];healAll();$('auto').click()});for(let i=0;i<300&&await ev(()=>{if(resShut)resShut(1);return!!B});i++)await W(100);await ev(()=>{FOLLOW=true;S.ride=false;mode='map';ui()});await W(1500);await sh('f');console.log('그림판',await ev(()=>[cv.width,cv.height].join(' ')))};

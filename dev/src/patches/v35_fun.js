@@ -12,7 +12,7 @@ function fitDraw(x,W,H,draw,pad=.07){try{const N=360;if(!FITC){FITC=document.cre
  // 바닥 그림자(반투명)와 흐린 점이 테두리를 넓히지 않게, 또렷한 점(알파 150 초과)이 셋 이상 있는 줄과 칸만 센다
  const d=o.getImageData(0,0,N,N).data,R=new Uint16Array(N),C=new Uint16Array(N);for(let y=0;y<N;y++){const r=y*N*4+3;for(let i=0;i<N;i++)if(d[r+i*4]>150){R[y]++;C[i]++}}
  let x0=0,y0=0,x1=N-1,y1=N-1;while(x0<N&&C[x0]<3)x0++;while(x1>x0&&C[x1]<3)x1--;while(y0<N&&R[y0]<3)y0++;while(y1>y0&&R[y1]<3)y1--;
- if(x0>=N||y0>=N)return false;const w=x1-x0+1,h=y1-y0+1,k=Math.min(W*(1-2*pad)/w,H*(1-2*pad)/h),dw=w*k,dh=h*k;x.save();x.setTransform(1,0,0,1,0,0);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(FITC,0,0,N,N,(W-dw)/2-x0*k,H-H*pad-dh-y0*k,N*k,N*k);x.restore();return true}catch(e){return false}}
+ if(x0>=N||y0>=N)return false;const w=x1-x0+1,h=y1-y0+1,k=Math.min(W*(1-2*pad)/w,H*(1-2*pad)/h),dw=w*k,dh=h*k;x.save();x.setTransform(k,0,0,k,(W-dw)/2-x0*k,H-H*pad-dh-y0*k);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';draw(x,N);x.restore();return true}catch(e){return false}}
 const monFit=(x,id,W,H)=>fitDraw(x,W,H,(o,N)=>mon(o,id,N/2,N*.82,1.5/SP[id].z,1,0,false,true));
 
 /* ----- 지도 확대·축소와 옮겨 보기 -----

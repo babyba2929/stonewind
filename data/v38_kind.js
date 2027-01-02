@@ -85,5 +85,5 @@ V38.kind={unit:1.15,list:[
  g0:{glowtail:5.05,snowbull:5.05,cloudsheep:5.05,bloomhare:5.2,fossilcrest:5.2,flamecrest:5.2,ashcrest:5.2,snowcrest:5.2,cloudcrest:5.2,icegator:5.4,dino_brown:5.4,
   pearlneck:5.4,dino_red:5.4,amberneck:5.4,primelion:5.6,moonmane:5.6,sunmane:5.6,aurorabird:5.6,dawnwing:5.6,mammoth_green:5.6,mammoth:5.6,mammoth_red:5.6,
   mammoth_gold:5.6}};
-(()=>{const K=V38.kind,A=window.V34,T=V38.tier,G=V38.grow,Z=V38.size&&V38.size.z;if(!A||!T||!G)return;K.of={};K.at={};let n=0;
- for(const[g,nm,h,c,gw,I]of K.list){const v=Math.max(...I.map(i=>G.v0p[i]||0));I.forEach(i=>{K.of[i]=nm;K.at[i]=n++;A.rarity[i]=g;if(c)T.cap[i]=K.keep[i]||c;if(gw)G.pets[i]=gw;if(v&&!G.v0p[i])G.v0p[i]=K.v0[i]||v;Z[i]=h/K.unit})}})();
+(()=>{const K=V38.kind,A=window.V34,T=V38.tier,G=V38.grow,Z=V38.size&&V38.size.z;if(!A||!T||!G)return;K.of={};K.hOf={};K.at={};let n=0;
+ for(const[g,nm,h,c,gw,I]of K.list){const v=Math.max(...I.map(i=>G.v0p[i]||0));I.forEach(i=>{K.hOf[i]=h;K.of[i]=nm;K.at[i]=n++;A.rarity[i]=g;if(c)T.cap[i]=K.keep[i]||c;if(gw)G.pets[i]=gw;if(v&&!G.v0p[i])G.v0p[i]=K.v0[i]||v;Z[i]=h/K.unit})}})();

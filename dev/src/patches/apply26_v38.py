@@ -102,7 +102,7 @@ rep("const CUST={};", "let LZ=null;const CUST0={},LZU={n:1},CUST=new Proxy(CUST0
 rep("tex:{},skip:0};", "tex:{},skip:0,usr:new Set,bk:null};")
 rep("...m2.resources.filter(r=>r&&!have.has(r.id))]", "...m2.resources.filter(r=>r&&!have.has(r.id)&&EXT.usr.add(r.id))]")
 rep(" const want=new Set(),add=f=>{if(!extPath(f))return;if(f.includes('{dir}'))for(const d of DIR8)want.add(f.replace('{dir}',d));else want.add(f)};\n for(const r of(Array.isArray(man.resources)?man.resources:[]).slice(0,EXTMAX)){if(!r||typeof r!='object')continue;for(const s of Array.isArray(r.sheets)?r.sheets:[])if(s)add(s.file);if(r.ride&&r.ride.front)add(r.ride.front.file)}\n",
-    " if(!window.BAKE38)try{const b=await bk0;if(b&&b.items){EXT.bk=b.items;EXT.mini=b.mini}}catch(e){}\n extLzAll(man);const want=new Set(),add=f=>{if(!extPath(f))return;if(f.includes('{dir}'))for(const d of DIR8)want.add(f.replace('{dir}',d));else want.add(f)};\n")
+    " if(!window.BAKE38)try{const b=await bk0;if(b&&b.items){EXT.bk=b.items;EXT.mini=b.mini;EXT.big=b.big}}catch(e){}\n extLzAll(man);const want=new Set(),add=f=>{if(!extPath(f))return;if(f.includes('{dir}'))for(const d of DIR8)want.add(f.replace('{dir}',d));else want.add(f)};\n")
 rep(" let man=null;\n try{const r=await fetch(EXTD+EXTF,extOpt());", " let man=null;const bk0=fetch(EXTD+'baked/index.json',extOpt()).then(r=>r.ok?r.json():null).catch(()=>null);\n try{const r=await fetch(EXTD+EXTF,extOpt());")
 rep("async function artDefault(only){if(only&&extPut(only))return 1;const I=window.ART_DEFAULT&&window.ART_DEFAULT.items;if(!I)return 0;let n=0;", "async function artDefault(only){if(only&&extPut(only))return 1;const I=window.ART_DEFAULT&&window.ART_DEFAULT.items;if(!I)return 0;let n=0;if(!only)await Promise.race([EXT.mp,extGo()]);")
 rep("const v=I[k];if(!v||CUST[k]||typeof v.file!='string'||!Array.isArray(v.fr))return;", "const v=I[k];if(!v||CUST0[k]||!only&&LZ&&LZ[k]&&!LZ[k].bad||typeof v.file!='string'||!Array.isArray(v.fr))return;")
@@ -816,6 +816,19 @@ one("await sleep(620);\n if(fell&&t.hp>0)", "await sleep(HT15?HT15.tail(u,t.hp<=
 one(" await sleep(run?380:170);\n t.hp=flyHp(t,sum);if(t.hp<=0){t.gk=1;", " const gh=run&&HT15?HT15.gang(us,t,ps.map(p=>({...p,big:p.dm>=sum/ps.length*1.3})),{gd}):null;await sleep(gh?gh.wait:run?380:170);if(!B)return;\n t.hp=flyHp(t,sum);if(t.hp<=0){t.gk=1;")
 one("snd(gd?'guard':cr?'crit':'hit');ggShow(us,t,ps,sum,e)||B.ft.push(", "if(!gh)snd(gd?'guard':cr?'crit':'hit');else if(cr)snd('crit');gh?HT15.sum(t,sum,us.length,e):ggShow(us,t,ps,sum,e)||B.ft.push(")
 one("await sleep(GG38&&us.length>2?620:700);", "await sleep(gh?gh.tail():GG38&&us.length>2?620:700);")
+
+# 펫 그림을 원본 그대로 (0-122): 전에는 칸을 잘라 낼 때 몸 높이를 180 으로 줄이고 가장자리의 흐린 점을 있음/없음으로 바꿨다(도트처럼 깨졌다).
+# 이제 가장자리를 원본 그대로 두고, 높이는 전투에서 배율 3 인 폰의 점으로 보이는 만큼까지 쓴다(capP. 원본이 그보다 작으면 원본 그대로). 만 이상의 cap 이 그 표시다
+one("const miss=box.filter(b=>!b).length;for(let i=0;i<N;i++)if(!on[i]||cm[lab[i]].k<0)p[i*4+3]=0;else p[i*4+3]=255;",
+ "const miss=box.filter(b=>!b).length,soft=cap>8999&&clear>N*.05,PD=soft?2:0,Hraw=Math.max(...box.filter(b=>b).map(b=>b.d-b.b+1));if(soft){for(let t=0;t<3;t++){const ad=[];for(let i=0;i<N;i++){if(on[i]||lab[i]||!p[i*4+3])continue;const a=i%w;for(const j of[a?i-1:-1,a<w-1?i+1:-1,i-w,i+w])if(j>=0&&j<N&&lab[j]&&cm[lab[j]].k>=0){ad.push(i,lab[j]);break}}for(let j=0;j<ad.length;j+=2)lab[ad[j]]=ad[j+1]}for(let i=0;i<N;i++)if(!lab[i]||cm[lab[i]].k<0)p[i*4+3]=0;for(const b of box)if(b){b.a=Math.max(0,b.a-PD);b.b=Math.max(0,b.b-PD);b.c=Math.min(w-1,b.c+PD);b.d=Math.min(h-1,b.d+PD)}}else for(let i=0;i<N;i++)if(!on[i]||cm[lab[i]].k<0)p[i*4+3]=0;else p[i*4+3]=255;")
+one("const H=Math.max(...box.filter(b=>b).map(b=>b.d-b.b+1)),N0=norm", "if(cap>8999)cap-=1e4;const H=Hraw,N0=norm")
+one("m[i]=q[i*4+3]>=128?1:0;q[i*4+3]=m[i]?255:0;", "m[i]=q[i*4+3]>=128?1:0;if(!soft)q[i*4+3]=m[i]?255:0;")
+one("const fy=H2-Math.max(2,H2*.03);", "const fy=H2-PD*r-Math.max(2,H2*.03);")
+one("m[sy*OW+sx]){q[i*4]=22;q[i*4+1]=18;q[i*4+2]=12;q[i*4+3]=96}", "m[sy*OW+sx]){const A=q[i*4+3]/255;if(A>0){const B=.376*(1-A),T1=A+B;q[i*4]=(q[i*4]*A+22*B)/T1;q[i*4+1]=(q[i*4+1]*A+18*B)/T1;q[i*4+2]=(q[i*4+2]*A+12*B)/T1;q[i*4+3]=T1*255}else{q[i*4]=22;q[i*4+1]=18;q[i*4+2]=12;q[i*4+3]=96}}")
+one("tp=='o'?OC:Math.min(520,r.cap|0||180))}catch", "tp=='o'?OC:tp=='m'&&!(r.cap|0)?capP(key):Math.min(520,r.cap|0||180))}catch")
+one("b0?[b0.raw,b0.da]:norm,1)}catch", "b0?[b0.raw,b0.da]:norm,1,tp=='m'&&!(r.cap|0)?capP(o.key):180)}catch")
+
+one("1920/w,Math.sqrt([2.2e6,1.35e6,.85e6][UI.q|0]/(w*h)))", "(window.HB122?2800:1920)/w,Math.sqrt([window.HB122?3.5e6:2.2e6,1.35e6,.85e6][UI.q|0]/(w*h)))")
 
 s = elem_text(s)
 open(dst, 'w', encoding='utf8').write(s)
