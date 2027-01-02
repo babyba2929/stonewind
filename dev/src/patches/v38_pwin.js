@@ -30,7 +30,7 @@ const EA4C=['#3f8a34','#2f78b8','#b8432a','#c08a1c'],ELE=['earth','water','fire'
  // 원소 그림: 전투 효과 그림의 셋째 칸(가장 큰 모습)
  elPic=(i,sz)=>{const o=mkEl('i',null,'elp'),q=UISK['fx_el_'+ELE[i]];o.style.cssText=`width:${sz}px;height:${sz}px;background-image:url(${q?q.src:EXTD+'ui/fx_el_'+ELE[i]+'.png'})`;return o},
  ea4=(ea,s)=>{const i=elI(ea),d=mkEl('div',null,'ea1'+(s?' s':''));if(i<0)return d;d.style.setProperty('--c',EA4C[i]);d.append(elPic(i,s?22:34),mkEl('b',s?ELN[ELK[i]]:ELN[ELK[i]]+' 원소'));d.setAttribute('role','img');d.setAttribute('aria-label',ELN[ELK[i]]+' 원소');return d};
-const petBig=id=>{const c=mkEl('canvas',null,'pt'),x=c.getContext('2d');c.width=c.height=380;if(!monFit(x,id,380,380)){x.scale(5,5);mon(x,id,38,66,1.25/Math.max(1,SP[id].z),1,0,false,true)}c.setAttribute('role','img');c.setAttribute('aria-label',SP[id].n+'의 모습');return c};
+const petBig=id=>{const c=mkEl('canvas',null,'pt'),x=c.getContext('2d');c.width=c.height=380;if(!monFit(x,id,380,380)){x.scale(5,5);mon(x,id,38,66,1.25/Math.max(1,SP[id].z),1,0,false,true)}c.style.transformOrigin='50% 88%';c.style.scale=Math.min(1,Math.pow(SP[id].z*V38.kind.unit/2.1,.3)).toFixed(3);/* 작은 펫은 조금 작게: 창에서도 크고 작은 것이 보인다(0-112) */c.setAttribute('role','img');c.setAttribute('aria-label',SP[id].n+'의 모습');return c};
 let PWSP=null;
 petWin=function(i0){return new Promise(res=>{let i=Math.max(0,Math.min(S.pets.length-1,i0|0)),tab='st',ren=false,cmp=false,note='',del=null;const fin=a=>{winShut();giftRun();save();res(a?{a,i}:null)};
  const draw=()=>{if(!S.pets.length)return fin();i=Math.min(i,S.pets.length-1);const p=S.pets[i],s=st(p),sp=SP[p.id],w=winOpen(`펫 ${S.pets.length}/5`,2,()=>fin()),C=mkEl('div',null,'p38'),A=mkEl('div',null,'sc ls'),L=mkEl('div',null,'lc'),R=mkEl('div',null,'rc');

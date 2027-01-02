@@ -57,9 +57,51 @@ def scene(at,df,ours,dmg,act,text):
             q=1-(t-tb)/(.1+.09*wa);a=(4 if wa==2 else 11)*q*(1 if n%2 else -1);o2=Image.new('RGBA',o.size,(111,140,96,255));o2.paste(o,(int(a*.5),int(a)));o=o2
         ImageDraw.Draw(o).text((16,604),text,font=F2,fill=(255,240,180));out.append(o.convert('RGB').resize((780,480),3))
     return out
+def gang(text):
+    """다굴: 가벼운 것부터 무거운 것 차례로 꽂힌다. 먼저 꽂힌 펫은 붙어서 누르고 있다가 마지막 한 방에 상대가 크게 날아가면 함께 물러난다"""
+    G=[('pig',(560,590),(-6,-64),1),('boar',(700,520),(-104,10),2),('mam',(860,600),(-150,-20),3)];TG=(330,300);df='boar';gap=.2;t0=.3;t1=.95;last=t1+gap*(len(G)-1);hold=.2;tk=last+hold;tf=tk+.55;tr=tf+.5;end=tr+.35;out=[];dm=(23,86,214)
+    spot=[(TG[0]+78,TG[1]+92),(TG[0]+128,TG[1]+20),(TG[0]+185,TG[1]+120)]
+    dust=[(random.uniform(-1,1),random.uniform(.2,1),random.uniform(.5,1)) for _ in range(26)]
+    for n in range(int(end*FPS)):
+        t=n/FPS;o=Image.new('RGBA',(1040,640),(111,140,96,255));J=[];bx,by=TG;dz=0;ds,dk,dsx,dsy,w=('idle',0,1,1,0);hits=[t1+gap*i for i in range(len(G))]
+        for i,h in enumerate(hits):
+            if h<=t<h+gap or i==len(G)-1 and h<=t<tk:
+                e=t-h;q=max(0,1-e/.12);ds,dk=('react',0);w=.7 if e<.05 else 0;sq=(.05+.05*i)*max(.35,q);dsx,dsy=1+sq,1-sq*1.4;bx-=6*(i+1)*.8;by-=3*(i+1)*.8;bx+=(3+3*i)*(1 if n%2 else -1)*(q>0)
+        if tk<=t<tf:q=(t-tk)/(tf-tk);e=ez(q);bx-=14+120*e;by-=7+44*e;dz=math.sin(q*math.pi)*70;ds,dk=('react',1 if q<.92 else 0)
+        elif tf<=t<tr:q=(t-tf)/(tr-tf);q=q*q*(3-2*q);bx-=134*(1-q);by-=51*(1-q);ds,dk=('react',0) if q<.4 else ('idle',0)
+        J.append((by,df,ds,dk,0,bx,by-dz,dsx,dsy,w,by))
+        for i,(p,(hx,hy),_,wa) in enumerate(G):
+            h=hits[i];b=TM[wa]['b'];X,Y=hx,hy;s,k,sx,sy,z=('idle',0,1,1,0);sx0,sy0=spot[i]
+            if t0<=t<h-b:q=ez(min(1,(t-t0)/.35));s,k='attack',0;X+=12*wa*q;Y+=6*wa*q;sx,sy=1+.05*q,1-.07*q
+            elif h-b<=t<h:q=(t-h+b)/b;q=ein(q) if wa>1 else q;s,k='attack',1;X=hx+12*wa+(sx0-hx-12*wa)*q;Y=hy+6*wa+(sy0-hy-6*wa)*q;z=math.sin(q*math.pi)*(46 if wa!=2 else 12)
+            elif h<=t<tk:s,k='attack',2;X,Y=sx0,sy0;e=max(0,1-(t-h)/.12);sx,sy=1+.07*e,1-.07*e
+            elif tk<=t<tk+.25:s,k='attack',3;X,Y=sx0,sy0
+            elif tk+.25<=t<tk+.7:q=(t-tk-.25)/.45;q=q*q*(3-2*q);X=sx0+(hx-sx0)*q;Y=sy0+(hy-sy0)*q;z=abs(math.sin(q*math.pi*2))*10
+            J.append((Y,p,s,k,1,X,Y-z,sx,sy,0,Y))
+        for _,p,s,k,bk,X,Y,sx,sy,w_,gr in sorted(J,key=lambda v:v[0]):draw.g=gr;draw(o,p,s,k,bk,X,Y,sx,sy,0,w_)
+        d=ImageDraw.Draw(o)
+        for i,h in enumerate(hits):
+            if h<=t<h+.14:
+                R=(44,64,104)[i]*(1-.4*(t-h)/.14);cx,cy=TG[0]+(20,34,26)[i],TG[1]-(40,70,40)[i]
+                for c,m in(((255,214,90),1),((255,255,240),.6)):d.polygon([(cx+math.cos(a*math.pi/8+.3+i)*R*m*(1 if a%2==0 else .4),cy+math.sin(a*math.pi/8+.3+i)*R*m*(1 if a%2==0 else .4)) for a in range(16)],fill=c)
+            q=(t-h)/.55
+            if 0<=q<1:d.text((TG[0]-120+i*88,TG[1]-150-30*ez(q)-i*8),f'-{dm[i]}',font=F.font_variant(size=(26,32,40)[i]),fill=(255,255,255),stroke_width=4,stroke_fill=(60,30,10))
+        if t>=last:
+            q=(t-last)/.5
+            if q<1:
+                for(a,b,c) in dust:X=spot[2][0]-40+a*200*(.5+ez(q));Y=spot[2][1]+6-b*28*ez(q);r=16*c*(1-q);d.ellipse([X-r,Y-r*.7,X+r,Y+r*.7],fill=(214,200,160))
+        if t>=tk:
+            q=(t-tk)/1.1
+            if q<1:
+                k=1+.5*max(0,1-q*7);d.text((210,40),'다굴 3명!',font=F.font_variant(size=int(30*k)),fill=(255,120,90),stroke_width=4,stroke_fill=(60,20,10));d.text((200,82),f'-{sum(dm)}',font=F.font_variant(size=int(56*k)),fill=(255,224,74),stroke_width=5,stroke_fill=(60,30,10))
+        for h,A,l in((last,13,.28),(hits[1],4,.14)):
+            if h<=t<h+l:a=A*(1-(t-h)/l)*(1 if n%2 else -1);o2=Image.new('RGBA',o.size,(111,140,96,255));o2.paste(o,(int(a*.5),int(a)));o=o2
+        ImageDraw.Draw(o).text((16,604),text,font=F2,fill=(255,240,180));out.append(o.convert('RGB').resize((780,480),3))
+    return out
 if __name__=='__main__':
     I=[('attack',i) for i in range(4)]
     fr=scene('boar','pig',1,86,I,'보통 무게: 보어가 들이받는다')+scene('mam','boar',0,214,I,'무겁다: 맘모스가 내려찍는다')+scene('pig','mam',1,23,I,'가볍다: 피그의 박치기. 맘모스는 꿈쩍 안 한다')
+    if 'gang' in sys.argv:fr=gang('다굴: 셋이 차례로 꽂고 마지막에 날아간다')
     pal=fr[20].quantize(160,dither=0);q=[x.quantize(palette=pal,dither=0) for x in fr];q[0].save(sys.argv[1],save_all=True,append_images=q[1:],duration=40,loop=0)
     ks=[int(i*len(fr)/16) for i in range(16)];o=Image.new('RGB',(1560,960))
     for i,k in enumerate(ks):o.paste(fr[k].resize((390,240)),(i%4*390,i//4*240))

@@ -47,7 +47,7 @@ V38.kind={unit:1.15,list:[
  [5,'라노',1.4,0,0,['jade_cragdragon','river_cragdragon','ruby_cragdragon','silver_cragdragon']],
  [6,'사신수',2.1,0,0,['hyeonmu','baekho','jujak','cheongryong']],
 ],
- keep:{leaf:.65,ppul:.6},
+ v0:{goldhorn:1.24},row:[.82,-.1],part:[.35,46],keep:{leaf:.65,ppul:.6},
  art:{glowtail:1.531,pond:1.521,dungji_e:.683,dungji_w:.683,dungji_f:.683,dungji_a:.689,dotoram_e:.683,dotoram_w:.677,dotoram_f:.677,dotoram_a:.683,gaegol_e:.689,gaegol_w:.683,
   gaegol_f:.683,gaegol_a:.683,dolpaeng_e:.684,dolpaeng_w:.678,dolpaeng_f:.678,dolpaeng_a:.678,sorakong_e:.678,sorakong_w:.678,sorakong_f:.678,sorakong_a:.678,bamtol_e:.677,
   bamtol_w:.677,bamtol_f:.677,bamtol_a:.677,ttangkko_e:.683,ttangkko_w:.683,ttangkko_f:.683,ttangkko_a:.683,dodomong_e:.68,dodomong_w:.68,dodomong_f:.68,dodomong_a:.68,
@@ -86,4 +86,4 @@ V38.kind={unit:1.15,list:[
   pearlneck:5.4,dino_red:5.4,amberneck:5.4,primelion:5.6,moonmane:5.6,sunmane:5.6,aurorabird:5.6,dawnwing:5.6,mammoth_green:5.6,mammoth:5.6,mammoth_red:5.6,
   mammoth_gold:5.6}};
 (()=>{const K=V38.kind,A=window.V34,T=V38.tier,G=V38.grow,Z=V38.size&&V38.size.z;if(!A||!T||!G)return;K.of={};K.at={};let n=0;
- for(const[g,nm,h,c,gw,I]of K.list){const v=Math.max(...I.map(i=>G.v0p[i]||0));I.forEach(i=>{K.of[i]=nm;K.at[i]=n++;A.rarity[i]=g;if(c)T.cap[i]=K.keep[i]||c;if(gw)G.pets[i]=gw;if(v&&!G.v0p[i])G.v0p[i]=v;Z[i]=h/K.unit})}})();
+ for(const[g,nm,h,c,gw,I]of K.list){const v=Math.max(...I.map(i=>G.v0p[i]||0));I.forEach(i=>{K.of[i]=nm;K.at[i]=n++;A.rarity[i]=g;if(c)T.cap[i]=K.keep[i]||c;if(gw)G.pets[i]=gw;if(v&&!G.v0p[i])G.v0p[i]=K.v0[i]||v;Z[i]=h/K.unit})}})();
