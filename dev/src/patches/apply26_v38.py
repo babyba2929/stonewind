@@ -806,7 +806,6 @@ one("const b=bx(u),lp=(tm-b.lt)/320,q=", "const b=bx(u),hp=HT15?HT15.at(u,b,tm,B
 one("bk=(!u.hero||mtd)&&b.at&&tm>=b.at&&", "bk=hp?hp.bk:(!u.hero||mtd)&&b.at&&tm>=b.at&&")
 one("ak=u.hero&&!mtd&&b.at?(tm-b.at)*(b.av||1):-1", "ak=hp&&hp.ak!=null?hp.ak:u.hero&&!mtd&&b.at?(tm-b.at)*(b.av||1):-1")
 one("x=b.x+qa*(b.lx||0)+rc*(b.rx||0)+jo[0]+dgX(b,tm),y=b.y+qa*(b.ly||0)-rc*3+jo[1]+dgY(b,tm),fl=tm-b.fl<260&&", "x=b.x+(hp&&hp.m?0:qa*(b.lx||0))+(hp?hp.x:rc*(b.rx||0))+jo[0]+dgX(b,tm),y=b.y+(hp&&hp.m?0:qa*(b.ly||0))+(hp?hp.y-hp.z:-rc*3)+jo[1]+dgY(b,tm),fl=!(hp&&hp.nf)&&tm-b.fl<260&&")
-one("jo=jIn(u,tm),", "jo=hp&&hp.jo||jIn(u,tm),")
 one("hop=bk>=330&&bk<500?Math.sin((bk-330)/170*Math.PI)*16*z:0", "hop=!hp&&bk>=330&&bk<500?Math.sin((bk-330)/170*Math.PI)*16*z:0")
 one("(HU38=u,u.gh38?gh38:mon)(", "(hp&&!dd&&HT15.ca(hp),HU38=u,u.gh38?gh38:mon)(")
 one("us.sort((p,q)=>bx(p).y-bx(q).y);", "us.sort((p,q)=>HY15(p)-HY15(q));")
@@ -826,7 +825,7 @@ one("const H=Math.max(...box.filter(b=>b).map(b=>b.d-b.b+1)),N0=norm", "if(cap>8
 one("m[i]=q[i*4+3]>=128?1:0;q[i*4+3]=m[i]?255:0;", "m[i]=q[i*4+3]>=128?1:0;if(!soft)q[i*4+3]=m[i]?255:0;")
 one("const fy=H2-Math.max(2,H2*.03);", "const fy=H2-PD*r-Math.max(2,H2*.03);")
 one("m[sy*OW+sx]){q[i*4]=22;q[i*4+1]=18;q[i*4+2]=12;q[i*4+3]=96}", "m[sy*OW+sx]){const A=q[i*4+3]/255;if(A>0){const B=.376*(1-A),T1=A+B;q[i*4]=(q[i*4]*A+22*B)/T1;q[i*4+1]=(q[i*4+1]*A+18*B)/T1;q[i*4+2]=(q[i*4+2]*A+12*B)/T1;q[i*4+3]=T1*255}else{q[i*4]=22;q[i*4+1]=18;q[i*4+2]=12;q[i*4+3]=96}}")
-one("tp=='o'?OC:Math.min(520,r.cap|0||180))}catch", "tp=='o'?OC:tp=='m'&&!(r.cap|0)?capP(key):Math.min(520,r.cap|0||180))}catch")
+one("tp=='o'?OC:Math.min(520,r.cap|0||180))}catch", "tp=='o'?OC:tp=='m'&&!(r.cap|0)?capA(r,cur0)||capP(key):Math.min(520,r.cap|0||180))}catch")
 one("b0?[b0.raw,b0.da]:norm,1)}catch", "b0?[b0.raw,b0.da]:norm,1,tp=='m'&&!(r.cap|0)?capP(o.key):180)}catch")
 
 one("1920/w,Math.sqrt([2.2e6,1.35e6,.85e6][UI.q|0]/(w*h)))", "(window.HB122?2800:1920)/w,Math.sqrt([window.HB122?3.5e6:2.2e6,1.35e6,.85e6][UI.q|0]/(w*h)))")

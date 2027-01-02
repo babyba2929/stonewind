@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>window.__BUILD='2027-01-03 02:40 KST';window.__FILES='8ed5b11ad8'</script>
+<script>window.__BUILD='2027-01-03 02:49 KST';window.__FILES='fe6aed2e5c'</script>
 <script src="pwa.js" defer></script>
 <meta name="claude:search" content="돌바람 부족은 브라우저에서 바로 하는 오리지널 원시시대 펫 롤플레잉 게임이다. 비스듬히 내려다보는 쿼터뷰 필드에서 땅을 눌러 걸어 다니고, 어린 야생 짐승을 포획해 펫으로 삼아, 양 진영이 대각선으로 늘어서는 턴제 전투로 키운다. 휴대폰에서는 가로 화면으로, 왼쪽 아래 조이스틱과 오른쪽 아래 행동 단추로 조작한다. 내가 가진 2행 3열 PNG로 펫 그림을 바꿀 수 있다. 석기시대 RPG, 펫 육성 RPG, 턴제 RPG.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -1641,7 +1641,7 @@ async function packItem(r,files,ver=1,CU=CUST,OC=180){const o={id:String(r.id||'
    if(got.length<8)o.warn.push(`${s.file}: ${DIR8.filter(d=>!got.includes(d)).join(', ')} 방향 파일이 없어 가까운 방향 그림으로 채운다.`);for(const d of got)sh.push({...s,file:s.file.replace('{dir}',d),rows:1,cols:s.cols|0||1,directions:[d],layout:null,_g:gi})}else sh.push(s||{})});
  let q=null,norm=cur0&&!cur0.part&&cur0.raw&&cur0.dim?[cur0.raw,cur0.dim]:null;const GD={};
  for(const s of sh){const f=files[s.file];if(!f){o.err.push(`그림 파일이 ZIP에 없다: ${s.file}`);continue}const L8=s.layout=='dir8',rows=s.rows|0||(L8?2:1),cols=s.cols|0||(L8?4:1),act=s.action||'idle';if(s.layout&&!L8)o.warn.push(`${s.file}: layout에는 "dir8"만 쓸 수 있다.`);if(act=='over'){o.err.push(`${s.file}: 앞 레이어 그림은 sheets 가 아니라 ride.front 칸에 적는다.`);continue}if(!ACTS[act]){o.err.push(`${s.file}: action "${act}"은 없는 동작이다. 쓸 수 있는 값: ${Object.keys(ACTS).join(', ')}`);continue}
-  let p;try{p=await cutSheet(new Blob([f],{type:'image/png'}),`${rows}x${cols}`,norm,(s.shadow??r.shadow)===false||((s.shadow??r.shadow)==null&&ver>=2&&act=='ride'),tp=='o'?OC:tp=='m'&&!(r.cap|0)?capP(key):Math.min(520,r.cap|0||180))}catch(e){o.err.push(`${s.file}: ${e.say?e.message:'그림을 읽지 못했다.'}`);continue}
+  let p;try{p=await cutSheet(new Blob([f],{type:'image/png'}),`${rows}x${cols}`,norm,(s.shadow??r.shadow)===false||((s.shadow??r.shadow)==null&&ver>=2&&act=='ride'),tp=='o'?OC:tp=='m'&&!(r.cap|0)?capA(r,cur0)||capP(key):Math.min(520,r.cap|0||180))}catch(e){o.err.push(`${s.file}: ${e.say?e.message:'그림을 읽지 못했다.'}`);continue}
   if(cur0&&!cur0.part&&cur0.dim&&p.dim.join()!=cur0.dim.join()&&!o.dw){o.dw=1;o.warn.push(`${s.file}: 지금 쓰는 그림과 가로세로 크기가 달라 몸 크기가 서로 다르게 보일 수 있다. 처음 넣은 그림과 같은 크기로 맞추자.`)}
   if(!norm)norm=[p.raw,p.dim];const D=s.directions,n=rows*cols;
   if(Array.isArray(D)&&(D.length==n||D.length==rows)){if(D.some(d=>d!==''&&!ALLD.includes(d))){o.err.push(`${s.file}: directions에는 ${ALLD.join(', ')} 또는 빈 글자만 쓸 수 있다.`);continue}p.map=p.fr.map((_,i)=>D.length==n?D[i]:D[i/cols|0])}
@@ -4483,7 +4483,9 @@ const lzSlot=async(f,n=6)=>{while(LZQ.run>=n)await new Promise(r=>LZQ.q.push(r))
 let LZCUT=Promise.resolve();const lzOne=f=>{const p=LZCUT.then(f,f);LZCUT=p.catch(()=>{});return p};
 // 펫 그림의 높이 (0-122): 전투에서 배율 3 인 폰(폭 2577)에 보이는 점의 수. 종의 키에 맞춘다. 원본이 이보다 작으면 원본 그대로 쓴다. 만을 더한 것은 「가장자리를 원본 그대로」라는 표시다
 const capP=id=>{if(window.BIG122)return 19999;const K=V38.kind,h=K&&K.hOf&&K.hOf[id];return 1e4+(h?Math.max(180,Math.round(h*203)):260)};
-const lzSig=r=>{const s=JSON.stringify(r);let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)+s.length.toString(36)+(String(r.id).startsWith('pets/')&&!(r.cap|0)?'n'+capP(String(r.id).slice(5)):'')};
+// 선 그림에 다른 동작을 더하는 펫(add: 팬서 넷, 라키오 넷)은 선 그림과 같은 배율로 자른다. 따로 크게 자르면 걸을 때만 몸이 커진다 (2027-01-03)
+const capA=(r,c)=>r.mode=='add'&&c&&c.raw&&c.H&&!c.part?1e4+c.H:0;
+const lzSig=r=>{const s=JSON.stringify(r);let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)+s.length.toString(36)+(String(r.id).startsWith('pets/')&&!(r.cap|0)?'n'+(r.mode=='add'?'a':'')+capP(String(r.id).slice(5)):'')};
 const lzKey=id=>{const m=/^([a-z]+)\/([a-z0-9_]+)$/.exec(String(id||'')),t=m&&CATS[m[1]];return t?(t=='m'?m[2]:t+'_'+m[2]):null};
 const lzFiles=r=>{const o=new Set,add=f=>{if(!extPath(f))return;if(f.includes('{dir}'))for(const d of DIR8)o.add(f.replace('{dir}',d));else o.add(f)};for(const s of Array.isArray(r.sheets)?r.sheets:[])if(s)add(s.file);if(r.ride&&r.ride.front)add(r.ride.front.file);return[...o]};
 // 목록(resource-pack.json)을 읽자마자 부른다. 건물, 자연물, 사람은 바로 받고 짐승과 고르지 않은 주인공은 필요할 때 받는다
